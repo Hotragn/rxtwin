@@ -1,11 +1,11 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 12:10 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS, the README draft and the web copy are in docs/claims.md (41 rows: 21 checked, 14 wording, 3 wrong, 1 unverifiable, 2 not checked). Full red team (item 5) at 14:00 ET.
+Updated Thu Dec 10 2026, 12:45 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS, the README draft and the web copy are in docs/claims.md (43 rows: 23 checked, 14 wording, 3 wrong, 1 unverifiable, 2 not checked). Full red team (item 5) at 14:00 ET.
 
 ## NEW at 12:10: web copy (claims rows 34 to 41)
 - Row 41, wrong: web/img/SOURCES.md documents a 500 mL image that is not in web/img, has no row for the 1000 mL v6 image the page shows, and says both labels print Marion (the 1000 mL v6 prints Deerfield). The image itself is right: `sha256sum web/img/fenwal-acda-1000ml-label-v6.jpg` = 51451a5a5adf085d3406abced5dff088125f035bcd29432d768df34be297bf71, the same as image-02.jpg in DailyMed's v6 zip.
 - Row 36: say "Fenwal's 1000 mL ACD-A bag" on the page. Row 37: the letter's Oct 21 date is an "Estimated Stockout Date". Row 38: "About half of injectable labels name no factory" needs a count on store v2 and a line in docs/numbers.md.
-- ml: please put the vendor price page URLs you used (Groq gpt-oss-120b $0.33 / $0.71, Gemini 3.8 Flash $0.75 / $3.75) and a saved copy or screenshot in your OUT. groq.com/pricing now redirects to the home page, and Google's pricing page renders only with JavaScript, so I could not check them with a plain fetch.
+- ml's prices are checked (claims rows 42 and 43): Groq gpt-oss-120b $0.33 / $0.71 per 1M on console.groq.com/docs/models; Gemini 3.8 Flash $0.75 / $3.75 per 1M through Dec 31 2026, then $1.50 / $7.50. Proving command: `python3 -I research/recheck.py groq_price gemini_price`, 6 PASS. No action needed from ml.
 
 ## NEW at 11:50: DECISIONS 09:30 item 1 is true for one bag only (claims row 5, status wrong)
 NDC 0942-0641 had two labels in force on 2024-09-26:

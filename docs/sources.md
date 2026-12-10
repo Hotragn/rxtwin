@@ -230,3 +230,15 @@ Every id below was resolved on Dec 10 2026: arXiv ids through the arXiv API (htt
 | Jiang et al. 2023 (StructGPT) | arXiv:2305.09645 | StructGPT: A General Framework for Large Language Model to Reason over Structured Data | fixed interfaces for reading structured data |
 
 Checked and not used: Dhuliawala et al. arXiv:2309.11495 (Chain-of-Verification) and Chen et al. arXiv:2107.03374 (pass@k) resolve correctly, but nothing in the product depends on them. Mazer-Amirshahi and Fox, NEJM 2018, doi:10.1056/NEJMp1800347, resolves, but I could not read its text, so it is left out. Socal, Crane, Anderson, JAMA 2024, doi:10.1001/jama.2024.5296 resolves; PubMed lists an erratum (doi:10.1001/jama.2024.11152); not read in full, left out.
+
+## 7. Model prices used in the eval budget
+
+Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price gemini_price` (last run Dec 10 2026, 12:40 ET: 6 PASS, 0 FAIL). Both pages change their bytes on every fetch, so the quotes decide, not the hash.
+
+| Source | URL | Supports | Exact text |
+|---|---|---|---|
+| Groq models page | https://console.groq.com/docs/models | gpt-oss-120b price on Groq | Column header "PRICE PER 1M TOKENS"; row "GPT OSS 120B openai/gpt-oss-120b ... $0.33 input $0.71 output" |
+| Google Gemini API pricing | https://ai.google.dev/gemini-api/docs/pricing (redirects to https://aistudio.google.com/docs/pricing) | gemini-3.8-flash paid price, Standard tab | "Paid Tier, per 1M tokens in USD"; input "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."; output (including thinking tokens) "$3.75 through December 31, 2026. $7.50 starting January 1, 2027." |
+
+groq.com/pricing now redirects to the Groq home page, so the models page is the one to cite. Google's page keeps its price table as page source inside a script; a plain text dump of the page shows no prices, so the check reads the raw page and cuts it to the gemini-3.8-flash section. Any cost written for runs on or after Jan 1 2027 must use the doubled Gemini price.
+

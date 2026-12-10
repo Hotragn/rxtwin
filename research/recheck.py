@@ -126,6 +126,21 @@ SOURCES = [
          "Rainfall amounts of 20 to 30 inches occurred over a large area within the mountainous region of western North Carolina.",
      ], []),
     # Prior work we credit
+    # Model prices quoted by ml (team/out/ml.md) and STATUS. The Groq table is plain HTML.
+    ("groq_price", "https://console.groq.com/docs/models",
+     "html", "2a0b5bdfdc29a8201c48245bd52c410659921ef8a27a43e86148538b231e0b76", [
+         "PRICE PER 1M TOKENS",
+         "GPT OSS 120B openai/gpt-oss-120b",
+         "$0.33 input $0.71 output",
+     ], []),
+    # Google keeps the price table as page source inside a script, so this one is read raw
+    # and cut to the gemini-3.8-flash section (see run_source).
+    ("gemini_price", "https://ai.google.dev/gemini-api/docs/pricing",
+     "raw", "ba4ce17a4c73b0c46e75dcd0065dd8a4991c895119bc70719bb883dadbf101ed", [
+         "Paid Tier, per 1M tokens in USD",
+         "* Input price * Free of charge * $0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+         "* Output price (including thinking tokens) * Free of charge * $3.75 through December 31, 2026. $7.50 starting January 1, 2027.",
+     ], []),
     ("propublica", "https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology",
      "html", "3f8a02f0d9953977481b41208b55e204180c6c29ad8bb4602689bf4582b0a973", [
          "How We Created a Tool That Tells You Where Your Generic Drugs Were Made",
@@ -245,6 +260,10 @@ def fetch(url):
 def to_text(data, kind, path):
     if kind == "pdf":
         return subprocess.run(["pdftotext", "-raw", path, "-"], capture_output=True, text=True, check=True).stdout
+    if kind == "raw":
+        t = html.unescape(data.decode("utf-8", errors="replace")).replace("\\n", "\n")
+        i = t.find('id="gemini-3.8-flash"')
+        return t[i:i + 1500] if i >= 0 else ""
     t = data.decode("utf-8", errors="replace")
     if "sec.gov" in path or t.count("&#") > 50:
         t = data.decode("latin-1")
