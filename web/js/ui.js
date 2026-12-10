@@ -1,6 +1,6 @@
 // Small building blocks shared by every section of the page.
 
-import { pathFigure, toGraph } from './path-diagram.js';
+import { pathFigure, toChains } from './path-diagram.js';
 import { liveHashOf } from './engine.js';
 
 export function h(tag, attrs = {}, ...kids) {
@@ -21,7 +21,10 @@ export const VERDICTS = {
   SAME_PLANT: { label: 'Same plant', cls: 'v-same-plant', says: 'Both labels name the same factory. If that plant goes down, so does the backup.' },
   SAME_REGISTRANT: { label: 'Same registrant', cls: 'v-same-registrant', says: 'The factories differ, but one company registers a factory of each with the FDA.' },
   NO_SHARED_SOURCE: { label: 'No shared source', cls: 'v-no-shared', says: 'Both labels name a factory, and the two share no factory and no registrant.' },
-  UNKNOWN: { label: 'Unknown', cls: 'v-unknown', says: 'A label in force on that date names no factory. The tool does not guess.' },
+  UNKNOWN: { label: 'Unknown', cls: 'v-unknown', says: 'A label in force on that date names no factory, so the check cannot say. That is not a sign of independence.' },
+  FOUND: { label: 'Found', cls: 'v-no-shared', says: 'A product of the same drug, or of one substitute, whose label names a factory that shares nothing with this one.' },
+  NONE_FOUND: { label: 'None found', cls: 'v-same-plant', says: 'No product of the same drug or of one substitute names an independent factory on that date.' },
+  NOT_FOUND: { label: 'Not found', cls: 'v-not-found', says: 'That NDC or event is not in the graph.' },
 };
 
 // Each verdict has its own glyph, so the stamp reads without colour.
@@ -29,6 +32,9 @@ const GLYPHS = {
   SAME_PLANT: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="2.6" fill="currentColor"/>',
   SAME_REGISTRANT: '<path d="M4.4 7V3.2h7.2V7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4.4" cy="10.4" r="3" fill="currentColor"/><circle cx="11.6" cy="10.4" r="3" fill="currentColor"/>',
   NO_SHARED_SOURCE: '<circle cx="3.9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12.1" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  FOUND: '<circle cx="3.9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12.1" cy="8" r="3" fill="currentColor"/>',
+  NONE_FOUND: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 12.2 12.2 3.8" stroke="currentColor" stroke-width="1.8"/>',
+  NOT_FOUND: '<rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 1.8"/>',
   UNKNOWN: '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2"/><path d="M6.2 6.4a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.6-.8 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".95" fill="currentColor"/>',
 };
 
@@ -49,13 +55,18 @@ const COLUMN_TITLES = {
   site_duns: 'Factory DUNS', site_name: 'Factory', registrant: 'Registrant', from: 'Label from', to: 'Label to',
   version: 'Label version', side: 'Side', setid: 'Set id', hops: 'Hops', labelers: 'Labelers', products: 'Products',
   current_ndc: 'Current NDC', candidate_ndc: 'Backup NDC', verdict: 'Verdict', shared_site: 'Shared factory',
-  shared_duns: 'Shared DUNS', note: 'Note', down: 'Down in this what-if',
+  shared_duns: 'Shared DUNS', note: 'Note', down: 'Down in this what-if', pair: 'Pair', fact: 'Why',
+  current_labeler: 'Current labeler', candidate_labeler: 'Backup labeler', candidate_name: 'Backup product',
+  candidate_site_name: 'Backup factory', candidate_site_duns: 'Backup DUNS', registrant_duns: 'Registrant DUNS',
+  on_date: 'Labels on', status: 'Status', role: 'Role', ops: 'Operations', event: 'Event', event_name: 'Event',
+  same_drug: 'Same drug', substitutes: 'Substitutes', products_no_factory: 'Products naming no factory', plant_drugs: 'Drugs at this plant',
 };
-const MONO = new Set(['ndc', 'site_duns', 'drug_id', 'setid', 'current_ndc', 'candidate_ndc', 'shared_duns', 'from', 'to']);
+const MONO = new Set(['ndc', 'site_duns', 'drug_id', 'setid', 'current_ndc', 'candidate_ndc', 'shared_duns', 'from', 'to', 'registrant_duns', 'candidate_site_duns', 'on_date']);
+const HIDDEN = new Set(['nodes', 'rels', 'avoid_sites', 'avoid_registrants', 'current_input', 'candidate_input']);
 
 export function rowsTable(rows, { caption, columns, limit = 50 } = {}) {
   if (!rows?.length) return h('p', { class: 'muted' }, 'No rows.');
-  const cols = columns ?? Object.keys(rows[0]).filter((c) => !c.startsWith('_'));
+  const cols = columns ?? Object.keys(rows[0]).filter((c) => !c.startsWith('_') && !HIDDEN.has(c));
   const shown = rows.slice(0, limit);
   const table = h('table', { class: 'rows' },
     caption ? h('caption', {}, caption) : null,
@@ -149,7 +160,13 @@ export function sourceCheckControl(row) {
 
 // ---- One tool result, as a card: arguments, verdict, path, rows, hash, Cypher.
 
-const PATH_TOOLS = new Set(['check_backup', 'who_makes', 'nearest_independent_source']);
+const PATH_TOOLS = new Set(['check_backup', 'check_backup_list', 'check_against_event', 'who_makes', 'nearest_independent_source']);
+
+const EVENT_SAYS = {
+  SAME_PLANT: 'The label names the factory the event hit.',
+  SAME_REGISTRANT: 'The label names a factory registered by the same company as the plant the event hit.',
+  NO_SHARED_SOURCE: 'The label names a factory that shares nothing with the plant the event hit.',
+};
 
 export function argsLine(name, args) {
   const parts = Object.entries(args ?? {}).filter(([, v]) => v !== null && v !== undefined && v !== '')
@@ -157,21 +174,27 @@ export function argsLine(name, args) {
   return h('code', { class: 'call' }, h('span', { class: 'call-name' }, name), '(', ...parts.flatMap((p, i) => (i ? [', ', p] : [p])), ')');
 }
 
-export function resultBody(result, { event, showPath = true } = {}) {
+export function resultBody(result, { showPath = true } = {}) {
   const body = h('div', { class: 'result-body' });
+  // The words come from the tool itself (templates.json notes) where it gives them.
+  const isEvent = result.tool === 'check_against_event';
   if (result.verdict) {
-    const says = result.args?.against_event
-      ? { SAME_PLANT: 'The label names the factory the event hit.', SAME_REGISTRANT: 'The label names a factory registered by the same company as the plant the event hit.', NO_SHARED_SOURCE: 'The label names a factory that shares nothing with the plant the event hit.' }[result.verdict] ?? VERDICTS[result.verdict]?.says
-      : VERDICTS[result.verdict]?.says;
-    body.append(h('div', { class: 'verdict-line' }, verdictChip(result.verdict), h('span', {}, says ?? '')));
+    const says = (isEvent && EVENT_SAYS[result.verdict]) || result.note || VERDICTS[result.verdict]?.says || '';
+    const cls = ['UNKNOWN'].includes(result.verdict) ? 'verdict-line is-unknown' : 'verdict-line';
+    body.append(h('div', { class: cls }, verdictChip(result.verdict), h('span', {}, says)));
+  } else if (result.status === 'LABEL_NAMES_NO_FACTORY') {
+    body.append(h('p', { class: 'unknown-note' }, result.note ?? 'No label of this product names a factory.'));
+  } else if (result.note) {
+    body.append(h('p', { class: 'note' }, result.note));
   }
-  if (result.status === 'LABEL_NAMES_NO_FACTORY') {
-    body.append(h('p', { class: 'unknown-note' }, 'This label names no factory. Many injectable labels do not, and the tool reports that instead of guessing.'));
+  if (result.verdicts) {
+    const counts = {};
+    for (const v of Object.values(result.verdicts)) counts[v] = (counts[v] ?? 0) + 1;
+    body.append(h('div', { class: 'tally' }, ...Object.keys(VERDICTS).filter((v) => counts[v]).map((v) => h('span', {}, h('b', {}, String(counts[v])), verdictChip(v)))));
   }
-  if (result.note) body.append(h('p', { class: result.verdict === 'UNKNOWN' ? 'unknown-note' : 'note' }, result.note));
-  const products = new Set((result.rows ?? []).map((r) => r.ndc)).size;
-  if (showPath && PATH_TOOLS.has(result.tool) && result.rows?.length && products <= 8) {
-    body.append(pathFigure(toGraph(result, { event }), { label: `Path returned by ${result.tool}` }));
+  if (showPath && PATH_TOOLS.has(result.tool) && result.rows?.length) {
+    const graph = toChains(result);
+    if (graph.chains.length) body.append(pathFigure(graph, { label: `Path returned by ${result.tool}` }));
   }
   body.append(h('details', { class: 'rows-details' },
     h('summary', {}, `${result.rows?.length ?? 0} row${result.rows?.length === 1 ? '' : 's'} returned`),

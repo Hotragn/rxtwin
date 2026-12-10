@@ -5,6 +5,7 @@ import { h, argsLine, resultBody, hashBadge, hashStateFor, sourceCheckControl } 
 
 const TOOLS = [
   { id: 'check_backup', what: 'Do two products share a factory or a registrant?', needs: ['a', 'b'] },
+  { id: 'check_against_event', what: 'Does the label name the plant an event hit?', needs: ['a', 'event'] },
   { id: 'who_makes', what: 'Which factory does the label name, and who registers it?', needs: ['a'] },
   { id: 'nearest_independent_source', what: 'The closest product that shares nothing with this one.', needs: ['a', 'event'] },
   { id: 'label_history', what: 'Every label version and the factories each one named.', needs: ['a'] },
@@ -67,7 +68,7 @@ export function mountBench(root, { defaults = {} } = {}) {
     h('input', { type: 'text', id: 'bench-plant', value: defaults.plant ?? '059140764', inputmode: 'text', 'aria-describedby': 'bench-plant-hint' }),
     h('span', { class: 'hint', id: 'bench-plant-hint' }, 'A DUNS number is nine digits, leading zeros included.'));
   const eventSel = h('div', { class: 'field' },
-    h('label', { for: 'bench-event' }, 'Also avoid the plant hit by'),
+    h('label', { for: 'bench-event' }, 'Event'),
     h('select', { id: 'bench-event' },
       h('option', { value: '' }, 'No event'),
       h('option', { value: 'helene-2024' }, 'Hurricane Helene, 2024 (North Cove)'),
@@ -101,11 +102,13 @@ export function mountBench(root, { defaults = {} } = {}) {
     if (need.includes('a') && !ndcA) { A.input.focus(); out.replaceChildren(h('p', { class: 'note' }, 'Pick a product first.')); return; }
     if (need.includes('b') && !ndcB) { B.input.focus(); out.replaceChildren(h('p', { class: 'note' }, 'Pick the backup to compare.')); return; }
     if (state.tool === 'check_backup') Object.assign(args, { current_ndc: ndcA, candidate_ndc: ndcB });
-    if (['who_makes', 'label_history', 'nearest_independent_source'].includes(state.tool)) args.ndc = ndcA;
-    if (state.tool === 'plant_exposure') args.duns_or_name = form.querySelector('#bench-plant').value.trim();
-    if (state.tool === 'nearest_independent_source') {
-      const ev = form.querySelector('#bench-event').value;
-      if (ev) args.avoid_event = ev;
+    if (['who_makes', 'label_history', 'nearest_independent_source', 'check_against_event'].includes(state.tool)) args.ndc = ndcA;
+    if (state.tool === 'plant_exposure') args.plant = form.querySelector('#bench-plant').value.trim();
+    const ev = form.querySelector('#bench-event').value;
+    if (state.tool === 'nearest_independent_source' && ev) args.avoid_event = ev;
+    if (state.tool === 'check_against_event') {
+      if (!ev) { form.querySelector('#bench-event').focus(); out.replaceChildren(h('p', { class: 'note' }, 'Pick the event to check against.')); return; }
+      args.event = ev;
     }
     if (onDate && state.tool !== 'label_history') args.on_date = onDate;
     run.disabled = true;

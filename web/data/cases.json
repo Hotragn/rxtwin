@@ -2,52 +2,24 @@
   "_about": "Words and facts for each case on the page. Every fact here has a source in 'sources' or in web/img/SOURCES.md. Change the words here, not in the code.",
   "north-cove": {
     "nav": "North Cove",
-    "kicker": "Fenwal ACD-A, NDC 0942-0641",
+    "kicker": "Fenwal ACD-A 1000 mL, NDC 0942-0641",
     "title": "Different company. Same plant.",
     "lede": [
-      "The brand on this bag is Fenwal. The small print says Baxter Healthcare Corporation makes it in Marion, North Carolina, where Baxter's North Cove plant stands. Hurricane Helene hit that plant in 2024."
+      "When Hurricane Helene flooded Baxter's North Cove plant in late September 2024, this was the label on Fenwal's 1000 mL ACD-A bag. A buyer could read that Baxter made it, but not which plant. The printed line names the company and a Deerfield, Illinois address.",
+      "The 500 mL bag sold under the same NDC printed the Marion address."
     ],
-    "history": "Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. The brand changed hands twice. The factory line on the label still names Baxter.",
-    "question": "Baxter's North Cove plant is down after Hurricane Helene. Is Fenwal's ACD-A a safe backup?",
+    "history": "Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. The point is not who owns the brand. It is which plant fills the bag, and that the 1000 mL bag's print did not say.",
+    "question": "Baxter's North Cove plant is down after Hurricane Helene. Is Fenwal's ACD-A, NDC 0942-0641, a safe backup?",
     "event": {
       "id": "helene-2024",
       "name": "Hurricane Helene, 2024",
       "site_duns": "059140764"
     },
-    "image": {
-      "src": "img/fenwal-acda-1000ml-label-v7.jpg",
-      "width": 642,
-      "height": 1065,
-      "alt": "The Fenwal ACD-A 1000 mL bag label. Near the top, the Fenwal logo. Near the bottom, in small type: Manufactured by: Baxter Healthcare Corporation, 65 Pitts Station Rd., Marion, NC 28752, USA. Below it: Manufactured for: Fenwal, Inc., Lake Zurich, IL.",
-      "caption": "The 1000 mL bag label as published on DailyMed, set id ab19b011, label version 7. Fetched Dec 10, 2026.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae",
-      "marks": [
-        {
-          "kind": "circle",
-          "cx": 200,
-          "cy": 886,
-          "rx": 133,
-          "ry": 48,
-          "note": [
-            "the factory",
-            "Baxter,",
-            "Marion, NC"
-          ]
-        },
-        {
-          "kind": "underline",
-          "x1": 80,
-          "x2": 242,
-          "y": 368,
-          "note": "the brand"
-        }
-      ]
-    },
     "hero_call": {
-      "tool": "check_backup",
+      "tool": "check_against_event",
       "args": {
-        "against_event": "helene-2024",
-        "candidate_ndc": "0942-0641",
+        "ndc": "0942-0641",
+        "event": "helene-2024",
         "on_date": "2024-09-26"
       }
     },
@@ -64,25 +36,248 @@
         "label": "Baxter 2007 annual report, note 3 (the Fenwal divestiture)",
         "url": "https://www.sec.gov/Archives/edgar/data/0000010456/000095013708002771/c22852exv13.htm",
         "quote": "On February 28, 2007, the company divested substantially all of the assets and liabilities of its TT business to an affiliate of TPG Capital, L.P. (TPG), which established the new company as Fenwal Inc.",
-        "checked": "research session, 2026-12-10"
+        "checked": "2026-12-10"
       },
       {
         "label": "Fresenius, closing of the Fenwal acquisition, Dec 14, 2012",
         "url": "https://www.fresenius.com/sites/default/files/2021-11/Kabi_Fenwal_Closing_eng.pdf",
         "quote": "Fresenius Kabi has successfully closed the acquisition of Fenwal Holdings, Inc.",
-        "checked": "research session, 2026-12-10"
+        "checked": "2026-12-10"
       }
     ],
     "context": [
-      "On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A \"is manufactured at the Baxter North Cove facility\", that Helene's rain and storm surge had hit the plant, and that it would run out on October 21."
-    ]
+      "On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A 1000 mL \"is manufactured at the Baxter North Cove facility\", and gave October 21 as the estimated stockout date. Its product code is C4B7891X; the US 1000 mL label prints CODE 4B7891X. That corroborates the link. It does not prove the two are the same product."
+    ],
+    "reveal": {
+      "title": "The plant is in the label's data, not its print",
+      "text": "Every FDA label comes with structured data that lists each establishment and what it does. For both bags of this NDC, that data names one factory with a manufacture operation:",
+      "decrs": "FDA's registration list places DUNS 059140764 at 65 Pitts Station Rd, Marion, North Carolina, the address of the plant Baxter calls North Cove.",
+      "decrs_source": {
+        "label": "FDA establishment registration list (DECRS), downloaded Dec 10, 2026",
+        "url": "https://www.accessdata.fda.gov/cder/drls_reg.zip"
+      },
+      "image_setid": "ab19b011",
+      "other_label_note": "The row above comes from the 500 mL bag's label (set id 22805f0d, version 6), which names the same plant and prints its Marion address. The store does not yet carry version 6 of the 1000 mL bag's label shown here.",
+      "_why_note": "Checked Dec 10 2026 in tests/fixtures/live/0942-0641: spl_22805f0d v6, effectiveTime 20220211, package 0942-0641-03 500 mL, prints 'Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Road Marion, North Carolina 28752'. data/csv/made_at.csv has rows for 22805f0d v6 and ab19b011 v7 only."
+    },
+    "changed": {
+      "title": "What the label says now",
+      "text": "Version 7 of the 1000 mL bag's label, the one that prints the Marion address, carries an effective date of Nov 25, 2025. Its own print reads LABEL ISSUE DATE 07/2023, so the page makes no claim about when bags with this line first shipped."
+    },
+    "images": [
+      {
+        "id": "v6",
+        "tab": "Sep 26, 2024",
+        "tab_sub": "label version 6",
+        "src": "img/fenwal-acda-1000ml-label-v6.jpg",
+        "width": 455,
+        "height": 751,
+        "alt": "The Fenwal ACD-A 1000 mL bag label, version 6. Near the top, CODE 4B7891X and NDC 0942-0641-04, then the Fenwal logo. Near the bottom, in small type: Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA. Below it: Manufactured for: Fenwal, Inc., Lake Zurich, IL.",
+        "caption": "The 1000 mL bag's label, version 6 of set id ab19b011, in force from Feb 11, 2022 to Nov 25, 2025. From the DailyMed archive for that version, fetched Dec 10, 2026.",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6",
+        "marks": [
+          {
+            "kind": "lasso",
+            "_why": "Measured in the JPEG (dark = grey below 140): the three printed lines fill rows 607 to 640, x 56 to 223. 'Rx only' ends at row 601, except the descender of its 'y' at x 93 to 96, which reaches row 604. Rows 605 and 606 are clear there, rows 602 to 606 to its left. Below the block, rows 641 to 644 are clear left of x 72 (the factory icon starts at row 645, x 72 to 76) and rows 641 to 667 are clear right of x 78. The label's own '8 -' gauge ends at x 47. The loop is a 1.8 px stroke through those clear rows, so it encloses the three lines and crosses no printed mark.",
+            "points": [
+              [
+                112,
+                600.5
+              ],
+              [
+                170,
+                598.5
+              ],
+              [
+                228,
+                601
+              ],
+              [
+                237,
+                612
+              ],
+              [
+                237.5,
+                630
+              ],
+              [
+                231,
+                645
+              ],
+              [
+                170,
+                649
+              ],
+              [
+                100,
+                648
+              ],
+              [
+                84,
+                644
+              ],
+              [
+                58,
+                643
+              ],
+              [
+                51.5,
+                632
+              ],
+              [
+                51.5,
+                614
+              ],
+              [
+                53.5,
+                606.8
+              ],
+              [
+                70,
+                605.2
+              ],
+              [
+                90,
+                606
+              ],
+              [
+                98,
+                605.6
+              ],
+              [
+                104,
+                602
+              ],
+              [
+                140,
+                599.5
+              ]
+            ],
+            "note": [
+              "printed:",
+              "Baxter,",
+              "Deerfield, IL"
+            ],
+            "note_x": 246,
+            "note_y": 628,
+            "note_size": 22,
+            "fine": true
+          }
+        ]
+      },
+      {
+        "id": "v7",
+        "tab": "Since Nov 25, 2025",
+        "tab_sub": "label version 7",
+        "src": "img/fenwal-acda-1000ml-label-v7.jpg",
+        "width": 642,
+        "height": 1065,
+        "alt": "The Fenwal ACD-A 1000 mL bag label, version 7. Near the bottom, in small type: Manufactured by: Baxter Healthcare Corporation, 65 Pitts Station Rd., Marion, NC 28752, USA. Below it: Manufactured for: Fenwal, Inc., Lake Zurich, IL.",
+        "caption": "The 1000 mL bag's label, version 7 of set id ab19b011, in force since Nov 25, 2025, as published on DailyMed. Fetched Dec 10, 2026.",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "marks": [
+          {
+            "kind": "lasso",
+            "_why": "Measured in the JPEG: the factory block spans x 78 to 311, y 847 to 925. The label's own '8 -' gauge ends at x 67 and the next block starts at y 941, so the loop runs through those gaps and crosses no printed word.",
+            "points": [
+              [
+                96,
+                839
+              ],
+              [
+                200,
+                836
+              ],
+              [
+                300,
+                838
+              ],
+              [
+                322,
+                846
+              ],
+              [
+                329,
+                866
+              ],
+              [
+                328,
+                895
+              ],
+              [
+                320,
+                926
+              ],
+              [
+                296,
+                933
+              ],
+              [
+                200,
+                934
+              ],
+              [
+                100,
+                933
+              ],
+              [
+                78,
+                929
+              ],
+              [
+                72.5,
+                905
+              ],
+              [
+                72,
+                870
+              ],
+              [
+                76,
+                846
+              ],
+              [
+                98,
+                838
+              ],
+              [
+                146,
+                835
+              ]
+            ],
+            "note": [
+              "printed now:",
+              "Baxter,",
+              "Marion, NC"
+            ],
+            "note_x": 346,
+            "note_y": 900
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "title": "A pair with no ownership tie",
+      "text": "Fenwal's history with Baxter makes the North Cove case easy to explain away. This pair has no such history. Both are today's labels.",
+      "call": {
+        "tool": "check_backup",
+        "args": {
+          "current_ndc": "14537-820",
+          "candidate_ndc": "43203-852"
+        }
+      }
+    },
+    "bags": {
+      "ab19b011": "1000 mL bag",
+      "22805f0d": "500 mL bag"
+    }
   },
   "rocky-mount": {
     "nav": "Rocky Mount",
     "kicker": "Pfizer's Rocky Mount plant, North Carolina",
-    "title": "One factory, four labelers.",
+    "title": "One factory, many labels.",
     "lede": [
-      "A tornado hit Pfizer's sterile injectables plant in Rocky Mount, North Carolina, in July 2023. Pfizer's letter to customers lists Hospira products.",
+      "A tornado hit Pfizer's sterile injectables plant in Rocky Mount, North Carolina, on July 19, 2023. Pfizer's letter to customers lists Hospira products.",
       "The graph asks a different question: whose labels name that same factory?"
     ],
     "history": "",
@@ -96,7 +291,7 @@
     "hero_call": {
       "tool": "plant_exposure",
       "args": {
-        "duns_or_name": "093132819"
+        "plant": "093132819"
       }
     },
     "tape": "data/tapes/rocky-mount-typed.json",

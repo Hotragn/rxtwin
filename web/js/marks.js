@@ -10,7 +10,7 @@ function rng(seed) {
 }
 
 // Catmull-Rom through the points, written as cubic Beziers.
-function smooth(pts) {
+export function smooth(pts) {
   let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[Math.max(0, i - 1)]; const p1 = pts[i]; const p2 = pts[i + 1]; const p3 = pts[Math.min(pts.length - 1, i + 2)];
@@ -60,19 +60,21 @@ export function drawMarks(svg, marks = []) {
   svg.replaceChildren();
   let delay = 0.35;
   for (const m of marks) {
-    if (m.kind === 'circle') {
-      const d = penCircle(m);
-      const path = node('path', { d, class: 'mark-stroke draw' });
+    if (m.kind === 'circle' || m.kind === 'lasso') {
+      // A lasso is a loop through hand-placed points, for a block an ellipse cannot fit around.
+      const d = m.kind === 'lasso' ? smooth(m.points) : penCircle(m);
+      const path = node('path', { d, class: `mark-stroke draw${m.fine ? ' fine' : m.thin ? ' thin' : ''}` });
       svg.append(path);
       const len = path.getTotalLength?.() ?? 1200;
       path.style.setProperty('--len', len.toFixed(0));
       path.style.setProperty('--delay', `${delay}s`);
       delay += 1.0;
       if (m.note) {
-        const nx = m.cx + m.rx + 22; const ny = m.cy + 12;
+        const nx = m.note_x ?? m.cx + m.rx + 22; const ny = m.note_y ?? m.cy + 12;
         const lines = Array.isArray(m.note) ? m.note : [m.note];
-        const t = node('text', { x: nx, y: ny, class: 'mark-note fade' });
-        lines.forEach((line, i) => t.append(node('tspan', { x: nx, dy: i ? 32 : 0 }, line)));
+        const size = m.note_size ?? 28;
+        const t = node('text', { x: nx, y: ny, class: 'mark-note fade', style: `font-size:${size}px` });
+        lines.forEach((line, i) => t.append(node('tspan', { x: nx, dy: i ? Math.round(size * 1.15) : 0 }, line)));
         t.style.setProperty('--delay', `${delay - 0.2}s`);
         svg.append(t);
       }

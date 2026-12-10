@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pen marks cross no printed pixel</title></head>
+<body>
+<pre id="out">running</pre>
+<link rel="icon" href="data:,">
+<script type="module">
+// For every label image in web/data/cases.json, draws each pen loop the way the page does (same
+// path, same stroke width) at 4x and counts label pixels darker than grey 140 under the stroke.
+// Served from the repo root. tests/web/test_marks.py runs it in headless Chrome; it can also be
+// opened by hand from any static server at the repo root.
+import { smooth, penCircle } from '../../web/js/marks.js';
+const WIDTH = { fine: 1.8, thin: 3, normal: 3.4 };
+const S = 4;
+const out = [];
+const cases = await (await fetch('../../web/data/cases.json')).json();
+// Fetch every image first, in parallel, then do the pixel work.
+const jobs = Object.entries(cases).flatMap(([id, c]) => (c?.images ?? []).map((im) => [id, im]));
+const bitmaps = await Promise.all(jobs.map(async ([, im]) => createImageBitmap(await (await fetch(`../../web/${im.src}`)).blob())));
+for (const [n, [id, im]] of jobs.entries()) {
+  {
+    const img = bitmaps[n];
+    const a = new OffscreenCanvas(im.width, im.height).getContext('2d', { willReadFrequently: true });
+    a.drawImage(img, 0, 0, im.width, im.height);
+    const base = a.getImageData(0, 0, im.width, im.height).data;
+    for (const m of im.marks ?? []) {
+      if (m.kind !== 'lasso' && m.kind !== 'circle') continue;
+      const b = new OffscreenCanvas(im.width * S, im.height * S).getContext('2d', { willReadFrequently: true });
+      b.scale(S, S);
+      b.lineWidth = m.fine ? WIDTH.fine : m.thin ? WIDTH.thin : WIDTH.normal;
+      b.lineCap = 'round';
+      b.lineJoin = 'round';
+      b.strokeStyle = '#f00';
+      b.stroke(new Path2D(m.kind === 'lasso' ? smooth(m.points) : penCircle(m)));
+      const st = b.getImageData(0, 0, im.width * S, im.height * S).data;
+      const hits = new Set();
+      let painted = 0;
+      for (let Y = 0; Y < im.height * S; Y++) {
+        for (let X = 0; X < im.width * S; X++) {
+          if (st[(Y * im.width * S + X) * 4 + 3] <= 40) continue;
+          painted++;
+          const x = Math.floor(X / S); const y = Math.floor(Y / S);
+          const i = (y * im.width + x) * 4;
+          const grey = 0.299 * base[i] + 0.587 * base[i + 1] + 0.114 * base[i + 2];
+          if (grey < 140) hits.add(`${x},${y}`);
+        }
+      }
+      out.push(`${id} ${im.id} ${m.kind} painted=${painted} dark_under_stroke=${hits.size}${hits.size ? ' ' + [...hits].slice(0, 8).join(' ') : ''}`);
+    }
+  }
+}
+document.getElementById('out').textContent = out.join('\n');
+// tests/web/test_marks.py serves this page and reads the result from this POST.
+fetch('/result', { method: 'POST', body: JSON.stringify(out) }).catch(() => {});
+</script>
+</body>
+</html>

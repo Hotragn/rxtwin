@@ -3,7 +3,7 @@
 
 import { runTool, whatIf, liveHashOf } from './engine.js';
 import { h, rowsTable, verdictChip, hashBadge, hashStateFor, VERDICTS } from './ui.js';
-import { pathFigure, toGraph } from './path-diagram.js';
+import { pathFigure, toChains } from './path-diagram.js';
 
 // ---------- Plants you can't lose
 
@@ -25,7 +25,7 @@ export async function mountCantLose(root) {
 
 // ---------- Check your backup list
 
-const SAMPLE_LIST = 'current_ndc,backup_ndc\n14537-967,0942-0641\n43203-852,14537-820\n0942-0641,14537-967';
+const SAMPLE_LIST = 'current_ndc,backup_ndc\n14537-967,0942-0641\n14537-820,43203-852\n0942-0641,14537-967';
 
 export function parsePairs(text) {
   const pairs = []; const bad = [];
@@ -64,20 +64,37 @@ export function mountBackupList(root) {
     run.disabled = true;
     try {
       const r = await runTool('check_backup_list', { pairs });
+      // One summary row per pair; the full path rows stay in the details.
+      const byPair = new Map();
+      for (const row of r.rows) if (!byPair.has(row.pair)) byPair.set(row.pair, []), byPair.get(row.pair).push(row); else byPair.get(row.pair).push(row);
+      const summary = [...byPair.entries()].sort((x, y) => x[0] - y[0]).map(([pair, rows]) => {
+        const f = rows[0];
+        const sharedRow = rows.find((x) => x.side === 'both');
+        const mid = sharedRow?.nodes?.[Math.floor(sharedRow.nodes.length / 2)];
+        return {
+          pair: pair + 1, current_ndc: f.current_ndc ?? f.current_input, current_labeler: f.current_labeler, candidate_ndc: f.candidate_ndc ?? f.candidate_input,
+          candidate_labeler: f.candidate_labeler, verdict: r.verdicts?.[pair] ?? f.verdict, shared: mid ? `${mid.name}${/^[SR]\d{9}$/.test(mid.key) ? ` (DUNS ${mid.key.slice(1)})` : ''}` : '',
+        };
+      });
       const counts = {};
-      for (const row of r.rows) counts[row.verdict] = (counts[row.verdict] ?? 0) + 1;
-      const cols = Object.keys(r.rows[0] ?? {}).filter((c) => !c.startsWith('_') && typeof r.rows[0][c] !== 'object');
+      for (const row of summary) counts[row.verdict] = (counts[row.verdict] ?? 0) + 1;
+      const cols = ['pair', 'current_ndc', 'current_labeler', 'candidate_ndc', 'candidate_labeler', 'verdict', 'shared'];
       const dl = h('button', { type: 'button', class: 'btn-quiet' }, 'Download as CSV');
       dl.addEventListener('click', () => {
-        const blob = new Blob([toCsv(r.rows, cols)], { type: 'text/csv' });
+        const blob = new Blob([toCsv(summary, cols)], { type: 'text/csv' });
         const a = h('a', { href: URL.createObjectURL(blob), download: 'backup-check.csv' });
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       });
+      const paths = [...byPair.entries()].slice(0, 20).map(([pair, rows]) => {
+        const g = toChains({ rows, verdict: r.verdicts?.[pair] });
+        return h('div', { class: 'kept' }, h('p', { class: 'small' }, `Pair ${pair + 1}: `, verdictChip(r.verdicts?.[pair] ?? rows[0].verdict)), pathFigure(g, { label: `Path for pair ${pair + 1}` }));
+      });
       out.replaceChildren(
         h('div', { class: 'tally' }, ...Object.keys(VERDICTS).filter((v) => counts[v]).map((v) => h('span', {}, h('b', {}, String(counts[v])), verdictChip(v)))),
         bad.length ? h('p', { class: 'note' }, `Skipped line${bad.length === 1 ? '' : 's'} ${bad.join(', ')}: not two NDCs.`) : '',
-        rowsTable(r.rows, { caption: `${r.rows.length} pairs checked`, columns: cols }),
+        rowsTable(summary, { caption: `${summary.length} pairs checked`, columns: cols }),
+        h('details', { class: 'rows-details' }, h('summary', {}, 'The path behind each verdict'), ...paths),
         h('div', { class: 'row-actions' }, dl, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
       );
     } catch (err) {
@@ -109,45 +126,36 @@ export function mountOffline(root, { plants = [] } = {}) {
     run.disabled = true;
     out.replaceChildren(h('p', { class: 'muted' }, 'Opening a transaction and marking the plant down...'));
     try {
-      const exposure = await runTool('plant_exposure', { duns_or_name: duns });
-      const seen = new Set();
-      const hit = exposure.rows.filter((r) => { const k = r.drug_id ?? r.product; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
-      // "$whatif" is replaced by the engine with the id of the event it creates inside the transaction.
+      // "whatif" is the id of the event the engine creates inside the transaction. After the
+      // rollback the same probes run again, when that event no longer exists.
       const probes = [
-        { tool: 'plants_you_cant_lose', args: { limit: 25, avoid_event: '$whatif' } },
-        ...hit.map((r) => ({ tool: 'nearest_independent_source', args: { ndc: r.ndc, avoid_event: '$whatif' } })),
+        { tool: 'outage_impact', args: { event: 'whatif' } },
+        { tool: 'plants_you_cant_lose', args: { limit: 50, avoid_event: 'whatif' } },
       ];
-      const before = [];
-      for (const p of probes) before.push(await runTool(p.tool, { ...p.args, avoid_event: undefined }));
+      const before = await runTool('plants_you_cant_lose', { limit: 50, avoid_event: 'whatif' });
       const res = await whatIf({ duns, probes });
-      const plantName = exposure.rows[0]?.site_name ?? `DUNS ${duns}`;
-
-      const lost = res.during.slice(1).map((d, i) => ({ product: hit[i], r: d })).filter((x) => !x.r.rows.length);
-      const kept = res.during.slice(1).map((d, i) => ({ product: hit[i], r: d })).filter((x) => x.r.rows.length);
-      const single = (res.during[0].rows ?? []).filter((r) => r.site_duns === duns);
-
-      // Rolled back: every probe must give the same rows as before the outage.
-      const beforeHashes = before.map((b) => liveHashOf(b));
-      const afterHashes = await Promise.all(res.after.map(async (a) => a.rows_sha256));
-      const same = afterHashes.every((x, i) => x === (before[i].rows_sha256 ?? beforeHashes[i]));
+      const [impact, cant] = res.during;
+      const plantName = cant.rows.find((x) => x.site_duns === duns)?.site_name ?? `DUNS ${duns}`;
+      const none = impact.rows.filter((x) => x.verdict === 'NONE_FOUND');
+      const found = impact.rows.filter((x) => x.verdict === 'FOUND');
+      const single = cant.rows.filter((x) => x.down || x.site_duns === duns);
+      const same = res.rolled_back && res.after[1]?.rows_sha256 === before.rows_sha256;
 
       out.replaceChildren(
-        h('p', {}, h('strong', {}, plantName), ` is named as the factory on ${exposure.rows.length} product label${exposure.rows.length === 1 ? '' : 's'} in the graph.`),
+        h('p', {}, h('strong', {}, plantName), ` is named as the factory on ${impact.rows.length} product label${impact.rows.length === 1 ? '' : 's'} in the graph.`),
         h('div', { class: 'broke' },
           h('h4', { class: 'mini-head' }, 'With the plant down'),
-          single.length
-            ? h('p', {}, `${single.length} drug${single.length === 1 ? '' : 's'} on the plants-you-can't-lose list name only this factory: ${single.map((s) => s.drug).join(', ')}.`)
-            : h('p', {}, 'No drug on the plants-you-can\'t-lose list names only this factory.'),
-          lost.length
-            ? h('p', {}, `${lost.length} of the ${hit.length} products checked have no independent source on any label: `, lost.map((x) => `${x.product.product} (${x.product.ndc})`).join(', '), '.')
-            : h('p', {}, `All ${hit.length} products checked still have an independent source.`),
-          kept.length ? h('details', { class: 'rows-details' }, h('summary', {}, 'Where each product could come from instead'),
-            ...kept.map((x) => h('div', { class: 'kept' }, h('p', { class: 'small' }, `${x.product.product} (${x.product.ndc})`), pathFigure(toGraph(x.r), { label: `Independent source for ${x.product.ndc}` })))) : ''),
+          h('p', {}, none.length
+            ? `${none.length} of those ${impact.rows.length} products have no independent source on any label: no product of the same drug, or of one substitute, names a factory that shares nothing with this plant.`
+            : `Every one of the ${impact.rows.length} products still has an independent source.`),
+          single.length ? h('p', {}, `${single.length} drug${single.length === 1 ? '' : 's'} on the plants-you-can't-lose list name only this factory: ${single.slice(0, 8).map((x) => x.drug).join(', ')}${single.length > 8 ? ', and more' : ''}.`) : '',
+          rowsTable(impact.rows, { caption: 'Each product the plant makes, and where else to get it', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name'], limit: 60 })),
         h('div', { class: same ? 'restored' : 'broke' },
           h('h4', { class: 'mini-head' }, res.rolled_back ? 'Rolled back' : 'Not rolled back'),
           h('p', {}, same
-            ? `The transaction was rolled back. All ${probes.length} checks give the same rows as before the outage, hash for hash.`
-            : 'After the rollback, some checks differ from before the outage. That is a bug: please report it.')),
+            ? 'The transaction was rolled back. plants_you_cant_lose gives the same rows as before the outage, hash for hash.'
+            : 'After the rollback the rows differ from before the outage. That is a bug, and the page says so instead of hiding it.')),
+        h('p', { class: 'small muted' }, `${found.length} products have a source elsewhere. Rows come from outage_impact and plants_you_cant_lose, run inside the transaction.`),
       );
     } catch (err) {
       out.replaceChildren(h('p', { class: 'unknown-note' }, `The what-if failed: ${err.message}`));

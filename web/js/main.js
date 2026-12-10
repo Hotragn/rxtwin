@@ -3,7 +3,7 @@
 import { connect, runTool, liveHashOf } from './engine.js';
 import { drawMarks } from './marks.js';
 import { h, verdictChip, hashBadge, hashStateFor, rowsTable, sourceCheckControl, VERDICTS, shortHash } from './ui.js';
-import { pathFigure, toGraph } from './path-diagram.js';
+import { pathFigure, toChains } from './path-diagram.js';
 import { loadTape, verifyTape, mountTape, summarize, summaryText } from './tape.js';
 import { mountBench } from './bench.js';
 import { mountCantLose, mountBackupList, mountOffline } from './buyer.js';
@@ -29,18 +29,36 @@ function renderCaseText(c) {
   hist.hidden = !c.history;
   $('#case-question').textContent = c.question;
   const spec = $('#specimen');
-  if (c.image) {
+  const images = c.images ?? (c.image ? [c.image] : []);
+  if (images.length) {
     spec.hidden = false;
-    const img = $('#label-img');
-    if (!img.src.endsWith(c.image.src)) img.src = c.image.src;
-    img.alt = c.image.alt;
-    $('#label-caption').textContent = c.image.caption;
-    $('#label-source').href = c.image.source;
-    $('#label-marks').setAttribute('viewBox', `0 0 ${c.image.width} ${c.image.height}`);
-    drawMarks($('#label-marks'), c.image.marks);
+    showImage(images[0]);
+    const tabs = $('#label-tabs');
+    tabs.hidden = images.length < 2;
+    tabs.replaceChildren(...images.map((im, i) => h('button', {
+      type: 'button', class: 'label-tab', 'aria-pressed': String(i === 0), 'data-id': im.id,
+      onclick: () => selectImage(images, im.id),
+    }, h('span', { class: 'label-tab-date' }, im.tab), h('span', { class: 'label-tab-sub' }, im.tab_sub ?? ''))));
   } else {
     spec.hidden = true;
     document.querySelector('.hero-grid').classList.add('no-image');
+  }
+  if (c.reveal) {
+    $('#case-reveal').hidden = false;
+    $('#reveal-title').textContent = c.reveal.title;
+    $('#reveal-text').textContent = c.reveal.text;
+    $('#reveal-decrs').replaceChildren(c.reveal.decrs, ' ',
+      h('a', { href: c.reveal.decrs_source.url, target: '_blank', rel: 'noopener' }, c.reveal.decrs_source.label));
+  }
+  if (c.changed) {
+    $('#case-changed').hidden = false;
+    $('#changed-title').textContent = c.changed.title;
+    $('#changed-text').textContent = c.changed.text;
+  }
+  if (c.pair) {
+    $('#case-pair').hidden = false;
+    $('#pair-title').textContent = c.pair.title;
+    $('#pair-text').textContent = c.pair.text;
   }
   $('#case-sources').replaceChildren(...(c.sources ?? []).slice(0, 3).map((s) => h('blockquote', { class: 'quote' },
     h('p', {}, `"${s.quote}"`),
@@ -48,17 +66,126 @@ function renderCaseText(c) {
   document.title = `RxTwin: ${c.title.replace(/\.$/, '')}`;
 }
 
+function showImage(im) {
+  const img = $('#label-img');
+  if (!img.src.endsWith(im.src)) {
+    img.src = im.src;
+    img.width = im.width;
+    img.height = im.height;
+  }
+  img.alt = im.alt;
+  $('#label-caption').textContent = im.caption;
+  $('#label-source').href = im.source;
+  $('#label-marks').setAttribute('viewBox', `0 0 ${im.width} ${im.height}`);
+  drawMarks($('#label-marks'), im.marks);
+}
+
+function selectImage(images, id) {
+  const im = images.find((x) => x.id === id);
+  if (!im) return;
+  for (const b of document.querySelectorAll('#label-tabs .label-tab')) b.setAttribute('aria-pressed', String(b.dataset.id === id));
+  showImage(im);
+}
+
+const fmtDate = (d) => (!d || d.startsWith('9999') ? 'no end date' : d);
+
+// One NDC can cover more than one bag, each with its own label. Name the bag from the set id.
+function labelName(c, setid, version) {
+  const id = String(setid ?? '').slice(0, 8);
+  const bag = c.bags?.[id];
+  return `${bag ? `the ${bag}'s label, ` : 'label '}set id ${id || '?'} version ${version ?? '?'}`;
+}
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Card A: what the label's structured data names on the day, read live with who_makes.
+async function runReveal(c) {
+  const slot = $('#reveal-live');
+  try {
+    const r = await runTool('who_makes', { ndc: c.hero_call.args.ndc, on_date: c.hero_call.args.on_date });
+    const rows = r.rows.filter((x) => x.site_duns);
+    if (!rows.length) {
+      slot.replaceChildren(h('p', { class: 'unknown-note' }, r.note ?? 'The label data names no factory on that date.'));
+      return;
+    }
+    slot.replaceChildren(
+      h('ul', { class: 'fact-list' }, ...rows.map((x) => h('li', {},
+        h('span', { class: 'fact-name' }, x.site_name), ' ',
+        h('span', { class: 'mono' }, `DUNS ${x.site_duns}`),
+        h('span', { class: 'fact-sub' }, `${cap(labelName(c, x.setid, x.version))}, from ${x.from} to ${fmtDate(x.to)}. Registered by ${x.registrant ?? 'no registrant in the data'}.`)))),
+      h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
+        h('code', { class: 'call small' }, `who_makes(ndc="${r.args?.ndc}", on_date="${r.args?.on_date}")`)),
+      c.reveal.image_setid && rows.some((x) => !String(x.setid ?? '').startsWith(c.reveal.image_setid)) && c.reveal.other_label_note
+        ? h('p', { class: 'unknown-note small' }, c.reveal.other_label_note) : '');
+  } catch (err) {
+    slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+  }
+}
+
+// Card B: every label version and the factory each names, read live with label_history.
+async function runChanged(c, images) {
+  const slot = $('#changed-live');
+  try {
+    const r = await runTool('label_history', { ndc: c.hero_call.args.ndc });
+    const rows = [...r.rows].sort((x, y) => String(x.from).localeCompare(String(y.from)))
+      .map((x) => {
+        const id = String(x.setid ?? '').slice(0, 8);
+        return { ...x, setid: c.bags?.[id] ? `${id} (${c.bags[id].replace(/ bag$/, '')})` : id, to: fmtDate(x.to) };
+      });
+    const kids = [rowsTable(rows, { caption: `label_history(ndc="${r.args?.ndc}")`, columns: ['setid', 'version', 'from', 'to', 'site_duns'] }),
+      h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }))];
+    const later = images.at(-1);
+    if (images.length > 1) {
+      kids.push(h('p', {}, h('button', { type: 'button', class: 'btn', onclick: () => {
+        selectImage(images, later.id);
+        $('#specimen').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      } }, `Show the ${later.tab_sub ?? later.tab} image`)));
+    }
+    slot.replaceChildren(...kids);
+  } catch (err) {
+    slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+  }
+}
+
+// The pair with no ownership tie.
+async function runPair(c) {
+  const slot = $('#pair-out');
+  try {
+    const r = await runTool(c.pair.call.tool, c.pair.call.args);
+    const row = r.rows[0] ?? {};
+    const site = row.nodes?.find((n) => n.label === 'Site');
+    const says = r.verdict === 'SAME_PLANT' && site
+      ? `${row.current_labeler}'s label (NDC ${row.current_ndc}) and ${row.candidate_labeler}'s label (NDC ${row.candidate_ndc}) both name ${site.name}, DUNS ${site.key.slice(1)}, as their factory.`
+      : (r.note ?? '');
+    const graph = toChains(r);
+    slot.replaceChildren(
+      h('div', { class: 'pair-head' }, r.verdict ? verdictChip(r.verdict) : '', h('p', { class: 'hero-says' }, says)),
+      r.note ? h('p', { class: 'note' }, r.note) : '',
+      graph.chains.length ? pathFigure(graph, { label: `Path: ${says}` }) : '',
+      h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
+        h('code', { class: 'call small' }, `${r.tool}(${Object.entries(r.args ?? {}).map(([k, v]) => `${k}="${v}"`).join(', ')})`)));
+  } catch (err) {
+    slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+  }
+}
+
 function heroSentence(c, r) {
-  const site = (r.rows ?? []).find((x) => x.site_duns === c.event?.site_duns) ?? (r.rows ?? [])[0];
-  if (r.args?.against_event && site) {
-    if (r.verdict === 'SAME_PLANT') return `The label of ${site.labeler}'s ${site.product ?? ''} (NDC ${site.ndc}) names ${site.site_name}, DUNS ${site.site_duns}: the plant ${c.event.name.replace(/, \d{4}$/, '')} hit.`;
-    return VERDICTS[r.verdict]?.says ?? '';
+  const row = (r.rows ?? []).find((x) => x.nodes?.length) ?? (r.rows ?? [])[0];
+  if (r.tool === 'check_against_event' && row) {
+    const product = row.nodes?.find((n) => n.label === 'Product');
+    const site = row.nodes?.find((n) => n.label === 'Site');
+    const who = `${row.labeler}'s ${product?.name ?? 'product'} (NDC ${row.ndc})`;
+    const eventName = c.event.name.replace(/, \d{4}$/, '');
+    const made = row.rels?.find((x) => x.type === 'MADE_AT' && x.setid);
+    const which = made && c.bags ? ` In the graph, the edge comes from ${labelName(c, made.setid, made.version)}.` : '';
+    if (r.verdict === 'SAME_PLANT' && site) return `The label of ${who} names ${site.name}, DUNS ${site.key.slice(1)}, as its factory. That is the plant ${eventName} hit.${which}`;
+    if (r.verdict === 'UNKNOWN') return `The label of ${who} names no factory, so the graph cannot say.`;
+    return `The label of ${who} names a factory that shares nothing with the plant ${eventName} hit.`;
   }
   if (r.tool === 'plant_exposure') {
     const labelers = new Set(r.rows.map((x) => x.labeler));
     return `${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this factory: ${[...labelers].join(', ')}.`;
   }
-  return VERDICTS[r.verdict]?.says ?? '';
+  return r.note ?? VERDICTS[r.verdict]?.says ?? '';
 }
 
 async function runHero(c) {
@@ -72,18 +199,26 @@ async function runHero(c) {
     kids.push(h('p', { class: 'hero-hash' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
       h('code', { class: 'call small' }, `${r.tool}(${Object.entries(r.args ?? {}).map(([k, v]) => `${k}="${v}"`).join(', ')})`)));
     slot.replaceChildren(...kids);
-    const products = new Set(r.rows.map((x) => x.ndc)).size;
-    if (products && products <= 8) {
+    const graph = toChains(r);
+    if (graph.chains.length) {
       $('#hero-path').replaceChildren(
         h('p', { class: 'panel-label' }, 'The path the graph returned'),
-        pathFigure(toGraph(r, { event: c.event }), { label: `Path: ${heroSentence(c, r)}` }),
+        pathFigure(graph, { label: `Path: ${heroSentence(c, r)}` }),
         sourceCheckControl(r.rows.find((x) => x.setid) ?? r.rows[0]) ?? '');
     } else {
-      $('#hero-path').replaceChildren(rowsTable(r.rows, { caption: `Rows from ${r.tool}`, columns: ['labeler', 'ndc', 'product'] }));
+      $('#hero-path').replaceChildren(rowsTable(r.rows, { caption: `Rows from ${r.tool}`, columns: ['labeler', 'ndc', 'product'].filter((k) => k in (r.rows[0] ?? {})) }));
     }
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
   }
+}
+
+// The live engine reports {stage, done, total}; the sample engine may send plain text.
+function progressText(msg) {
+  if (typeof msg === 'string') return msg;
+  if (msg?.stage === 'fetch') return 'Starting Relate in this tab and downloading the graph...';
+  if (msg?.stage === 'build') return `Building the graph in this tab: step ${msg.done} of ${msg.total}...`;
+  return 'Starting Relate in this tab...';
 }
 
 function engineStrip(info, err) {
@@ -145,7 +280,7 @@ async function mountRockyMount(cases) {
     for (const row of r.rows) byLab.set(row.labeler, (byLab.get(row.labeler) ?? 0) + 1);
     const tally = h('ul', { class: 'labeler-tally' }, ...[...byLab].sort((a, b) => b[1] - a[1]).map(([l, n]) => h('li', {}, h('b', {}, String(n)), ` ${l}`)));
     root.replaceChildren(
-      h('p', {}, `Labels that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler:`),
+      h('p', {}, `Labels in force today that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler. Counts for the day of the tornado wait for the next store build.`),
       tally,
       h('p', {}, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
       h('details', { class: 'rows-details' }, h('summary', {}, `All ${r.rows.length} rows`), rowsTable(r.rows, { caption: 'plant_exposure rows', columns: ['labeler', 'ndc', 'product'], limit: 200 })));
@@ -163,7 +298,7 @@ async function boot() {
 
   let info;
   try {
-    info = await connect({ onProgress: (msg) => { $('#engine-text').textContent = msg; } });
+    info = await connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
     engineStrip(info);
   } catch (err) {
     engineStrip(null, err);
@@ -171,6 +306,9 @@ async function boot() {
   }
 
   await runHero(c);
+  if (c.reveal) runReveal(c);
+  if (c.changed) runChanged(c, c.images ?? []);
+  if (c.pair) runPair(c);
 
   // Verify the recorded run once; the hero and the player share the result.
   const tape = c.tape ? (await loadTape(c.tape)) ?? (info.mode === 'sample' ? await loadTape(`data/sample/tape-${caseId}.json`) : null) : null;
