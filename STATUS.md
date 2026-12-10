@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Thu Dec 10, 06:50 ET by the CTO session.
+Updated Thu Dec 10, 07:55 ET by the CTO session.
 
 ## Needs Hotragn
 - Nothing blocking yet. For your information: the eval uses your GEMINI_API_KEY and GROQ_API_KEY from this box (no Anthropic key here). Spend is logged in eval/spend.csv, with a stop and ask point at about $40.
@@ -17,6 +17,7 @@ Updated Thu Dec 10, 06:50 ET by the CTO session.
 - The opening says it plainly: the brand on the box changed twice, and the label's factory line still names Baxter North Cove. We sell the check an agent can run at the moment of choice, not a hidden discovery. Rocky Mount stays the second case, pending research's check of its other labelers' history.
 
 ## Done
+- Verified by the CTO, Thu 07:50 ET: the free-form Cypher gate (rxtwin/guard.py). 61 of 61 tests pass. My own attacks: chained statements fail to parse; LOAD CSV (local file and remote URL), MERGE, FOREACH SET, a writing CALL subquery are all classified rw by Relate and refused; DROP CONSTRAINT is classified s and refused; a 5-way cartesian read is cancelled by the 2 s timeout; no write reached the store.
 - Private remote github.com/Hotragn/rxtwin (origin, master). The CTO pushes with team/bin/safe_push.sh, which checks the repo is still private, refuses tracked .env and context/ files, and scans history for the real key values on this box and for key-shaped strings.
 - Relate 1.6.0 installed from the official installer (signature checked).
 - G0 checks on 1.6.0 pass: `import --graph-type` keeps `duns:string` leading zeros and refuses mistyped values and duplicate keys (untyped columns still drop zeros); `query --classify` gives r, w, s and runs nothing; a read-only CALL subquery classifies as r; date predicates inside `ANY SHORTEST` filter during the search; `serve --read-only --mcp stdio` works (tools: read_cypher, get_schema). relate-db 1.6.0 (Python) and @relate/relate-wasm 1.6.0 install.
@@ -29,6 +30,10 @@ Updated Thu Dec 10, 06:50 ET by the CTO session.
 - ui: judge page design and build.
 - research: live re-checks of the opening case, credits, citations, red team.
 - qa: starts Thu afternoon.
+
+## Risks
+- This VM paused for about 4 hours overnight and about 1 hour this morning (wall-clock timers jumped while process clocks did not). Build time can vanish without warning. Long jobs must be resumable, and the plan keeps buffer for it.
+- Store v1 is late: kg's DailyMed refresh was too slow (2.3 s per set id). kg is switching to the Dec 8 cache plus a parallel history refresh.
 
 ## Deadline
 Fri Dec 11, 9:00 PM ET (6:00 PM PT). Our target for an approved package: Fri 3:00 PM ET.
