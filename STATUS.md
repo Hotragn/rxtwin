@@ -3,6 +3,7 @@
 Updated Thu Dec 10, 08:30 ET by the CTO session.
 
 ## Needs Hotragn
+- **Approve about $20 of model spend for the eval?** Both keys on this box are free tier: Gemini allows 20 requests per model per day, and Groq 8,000 tokens per minute. The full three-agent eval needs about 10M tokens (810 runs). ml's recommendation: Groq paid plan with openai/gpt-oss-120b as the headline model (about $6 including dev and tapes, at $0.33 in and $0.71 out per 1M tokens) plus Gemini paid gemini-3.8-flash as a second model (about $11 to $15). Without it, we run a smaller set on Groq's free tier and say so. Also: what are the "Adaption credits"? If there is a key, tell us its env var name and base URL.
 - Nothing blocking yet. For your information: the eval uses your GEMINI_API_KEY and GROQ_API_KEY from this box (no Anthropic key here). Spend is logged in eval/spend.csv, with a stop and ask point at about $40.
 - The demo video waits for your go, and will show only the real product and real results.
 
