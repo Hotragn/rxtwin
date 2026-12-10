@@ -10,4 +10,4 @@
 - Relate: pin 1.6.0, work from the full docs in context/relate_docs/, test each 1.6.0 feature before relying on it.
 - Tech stack: the team chooses it from expert judgment and the current market (record why in team/STACK.md).
 - All writing must be natural human language anyone can understand. No em dashes, no vague AI phrasing, no slop.
-- Skills allowed: Superpowers (superpowers@claude-plugins-official), hyperframes, design, figma, canva and the other installed plugins. Skills yes, Task and Agent tools no.
+- Skills allowed: pstack (/pstack:poteto-mode for non-trivial work, /pstack:unslop and /pstack:technical-writing for all writing, /pstack:interrogate, /pstack:architect, /pstack:benchmark-checklist), Superpowers, hyperframes, design, figma, canva and the other installed plugins. pstack's /swarm and /arena may spawn subagents: use that idea only through separate sessions (tmux or claude -p), never the Task or Agent tool.
