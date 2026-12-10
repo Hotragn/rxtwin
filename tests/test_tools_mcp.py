@@ -1,5 +1,6 @@
 """A real MCP client starts the server over stdio, lists the tools and calls them."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,9 +26,10 @@ def store(tmp_path_factory):
 
 
 def documented_params(store, cwd):
-    """The documented `claude mcp add` line: PYTHONPATH=<repo> <venv python> -m rxtwin serve-mcp --store <abs path>."""
+    """The README's `claude mcp add` line, from another folder, with no PYTHONPATH:
+    <repo>/.venv/bin/python -m rxtwin serve-mcp --store <abs path>. `make setup` installs rxtwin editable."""
     return StdioServerParameters(command=sys.executable, args=["-m", "rxtwin", "serve-mcp", "--store", str(store)],
-                                 env={"PYTHONPATH": str(ROOT)}, cwd=str(cwd))
+                                 env={"PATH": os.environ.get("PATH", "")}, cwd=str(cwd))
 
 
 async def session_run(store, calls, cwd):
@@ -74,7 +76,7 @@ def test_server_exits_cleanly_when_stdin_closes(store, tmp_path):
     import os
     import subprocess
     proc = subprocess.run([sys.executable, "-m", "rxtwin", "serve-mcp", "--store", str(store)], stdin=subprocess.DEVNULL,
-                          capture_output=True, text=True, timeout=30, cwd=tmp_path, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                          capture_output=True, text=True, timeout=30, cwd=tmp_path, env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"})
     assert "panicked" not in proc.stderr
     assert "Traceback" not in proc.stderr
     assert proc.returncode == 0

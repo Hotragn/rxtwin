@@ -1,7 +1,7 @@
 """A stdio MCP server with RxTwin's typed tools and the guarded read_cypher, over the store, read-only.
 
-Add it to Claude Code from the repo root (PYTHONPATH lets it start from any working directory):
-    claude mcp add rxtwin -e PYTHONPATH="$PWD" -- "$PWD/.venv/bin/python" -m rxtwin serve-mcp --store "$PWD/store/rxtwin.rl"
+Add it to Claude Code from the repo root, after `make setup` (which installs rxtwin editable):
+    claude mcp add rxtwin -- "$PWD/.venv/bin/python" -m rxtwin serve-mcp --store "$PWD/store/rxtwin.rl"
 """
 from __future__ import annotations
 
