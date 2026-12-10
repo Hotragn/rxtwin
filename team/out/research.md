@@ -1,6 +1,14 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 08:10 ET. Items 1 to 4 of the brief done. Red team (item 5) starts 14:00 ET.
+Updated Thu Dec 10 2026, 11:35 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS and the README draft are in docs/claims.md (32 rows). Full red team (item 5) at 14:00 ET.
+
+## NEW at 11:35: README fixes from docs/claims.md (for the CTO and whoever owns README.md)
+- Row 22, unverifiable: "On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant". No source gives the day the plant flooded. Baxter says "late September 2024". NHC puts landfall at 0310 UTC Sep 27 (11:10 pm EDT Sep 26) and the first weather-driven flash flood emergency in the western Carolinas at 0739 UTC Sep 27. Write "In late September 2024". If the Event node keeps 2024-09-26, call it the landfall date and cite NHC. The verdict is the same for any date from Sep 25 to Sep 29.
+  Proving command: `python3 -I research/recheck.py baxter_summary nhc_helene` (0 failed checks).
+- Row 31, wrong: the README says the guard tests feed it FOREACH. `grep -rn -i foreach tests/` returns nothing. Add a FOREACH test or drop the word.
+- Row 24, wording: ACD-A's label says "FOR USE WITH CYTAPHERESIS DEVICE ONLY NOT FOR DIRECT INTRAVENOUS INFUSION". Say "for apheresis machines", not "used in blood collection".
+- Rows 6, 26, 27, wording: FDA's registration list says "65 Pitts Station Rd, Marion", not "North Cove"; quote the label exactly (no comma after "Corporation"); "head office" needs a source or becomes "Baxter's Deerfield, IL address".
+- Row 18, wording: ProPublica linked products through FEI, application numbers and addresses, not by DUNS alone.
 
 ## READ FIRST: three things that change the opening or the claims
 
