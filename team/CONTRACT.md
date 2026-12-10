@@ -2,7 +2,7 @@
 
 Owner: CTO. Change this file only through the CTO. If your work needs a change, write the request in your OUT file under "Contract change requests" and keep going with the current version.
 
-Working name of the entry: **Same Plant**. Tagline: "Different company. Same plant." Python package: `sameplant`.
+Product name: **RxTwin** (code and packages: `rxtwin`). Tagline: "Different company. Same plant." Python package: `rxtwin`.
 
 ## 1. Repo layout
 
@@ -10,14 +10,14 @@ Working name of the entry: **Same Plant**. Tagline: "Different company. Same pla
 ingest/            fetch and parse public data, write CSVs (owner: kg)
 data/raw/          downloaded source files (gitignored except small manifests)
 data/csv/          the CSVs the store is built from (committed, they are small)
-store/sameplant.rl the persistent Relate store, single file (committed)
+store/rxtwin.rl the persistent Relate store, single file (committed)
 store/build.sh     one command that rebuilds the store from data/csv
-sameplant/         Python package (owner: relate, except eval/ and agent/)
+rxtwin/         Python package (owner: relate, except eval/ and agent/)
   templates.json   THE single source of every typed tool's Cypher (owner: relate)
   tools.py         typed tools over relate-db, reading templates.json
   guard.py         free-form Cypher gate (--classify must say r)
   mcp_server.py    stdio MCP server exposing the typed tools
-  cli.py           `python -m sameplant ...`
+  cli.py           `python -m rxtwin ...`
   agent/           agent loop, providers, replay recorder (owner: ml)
 eval/              questions, manifests, arms, runs, scoring (owner: ml)
 web/               the static judge page with Relate WASM (owner: ui, wasm worker by relate)
@@ -82,12 +82,12 @@ Every tool returns JSON: `{"tool", "args" (normalized), "template_id", "rows": [
 8. `plants_you_cant_lose(on_date?, limit?)` → drugs where every label that names a factory names the same single plant, with how many labelers and products sell it, sorted by labeler count. Also per plant: how many drugs it is the only named factory for. This is the buyer's "single points of failure" list.
 9. `check_backup_list(pairs, on_date?)` → runs check_backup over a buyer's list of (current NDC, backup NDC) pairs and returns one row per pair with the verdict and path. The page accepts a pasted or uploaded CSV. This is the buyer's real job: audit the backup plan before the plant goes down.
 10. What-if outage: the templates treat any plant with an `(:Event)-[:HIT]->(:Site)` as down. In the browser, the page opens a WASM transaction with `begin()`, creates an Event and a HIT edge for a plant the judge picks, reruns nearest_independent_source and plants_you_cant_lose, shows what broke, then calls `rollback()`. In Python the same runs inside a transaction that is rolled back on a throwaway in-memory copy, never the committed store.
-11. Source check: `python -m sameplant verify <ndc>` rechecks each hop of a path at the agency that owns it, live: openFDA NDC API (labeler, set id) and the DailyMed SPL XML for that set id (the DUNS appears with a manufacture operation). It saves the responses under tests/fixtures/live/ so a test replays them offline. openFDA allows browser requests (checked: access-control-allow-origin *), DailyMed does not, so the page rechecks the openFDA hop live and links the DailyMed label.
+11. Source check: `python -m rxtwin verify <ndc>` rechecks each hop of a path at the agency that owns it, live: openFDA NDC API (labeler, set id) and the DailyMed SPL XML for that set id (the DUNS appears with a manufacture operation). It saves the responses under tests/fixtures/live/ so a test replays them offline. openFDA allows browser requests (checked: access-control-allow-origin *), DailyMed does not, so the page rechecks the openFDA hop live and links the DailyMed label.
 
 ## 7. Makefile targets (CTO owns the Makefile; you own the command it calls)
 - kg: `make store` (store/build.sh), `make data` (`python -m ingest all`).
-- relate: `make demo` (`python -m sameplant check 0942-0641 --against-event helene-2024`, prints verdict and path), `make verify`, `make mcp` (`python -m sameplant serve-mcp`).
-- ml: `make replay` (`python -m sameplant.agent.replay web/tapes`), `make eval-check` (`python -m eval.run --check 10`).
+- relate: `make demo` (`python -m rxtwin check 0942-0641 --against-event helene-2024`, prints verdict and path), `make verify`, `make mcp` (`python -m rxtwin serve-mcp`).
+- ml: `make replay` (`python -m rxtwin.agent.replay web/tapes`), `make eval-check` (`python -m eval.run --check 10`).
 - research and CTO: `make numbers` (`python -m docs.numbers --check`).
 - everyone: `make test` runs all of pytest. Keep your tests fast; mark slow or network tests with `@pytest.mark.slow` or `@pytest.mark.network` (skipped by default).
 If a command signature does not fit, put a request in your OUT file and the CTO will change the Makefile.

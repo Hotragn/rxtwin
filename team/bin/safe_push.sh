@@ -2,7 +2,7 @@
 # Push to the private origin only after safety checks. Usage: team/bin/safe_push.sh
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-vis=$(gh repo view Hotragn/same-plant --json visibility -q .visibility)
+vis=$(gh repo view Hotragn/rxtwin --json visibility -q .visibility)
 [ "$vis" = "PRIVATE" ] || { echo "STOP: origin is $vis, expected PRIVATE"; exit 1; }
 if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then echo "STOP: .env file tracked"; exit 1; fi
 if git ls-files | grep -E '^context(/|$)'; then echo "STOP: context/ tracked"; exit 1; fi

@@ -2,7 +2,7 @@
 
 Each choice names the reason. Sessions add their own sections and reasons. The CTO reviews.
 
-## Store: Relate 1.6.0, single file (`store/sameplant.rl`)
+## Store: Relate 1.6.0, single file (`store/rxtwin.rl`)
 - The rules ask for a persistent store judges can inspect. One file is the simplest thing to clone, open with `relate query`, and serve with `relate serve --mcp stdio --read-only`.
 - Built by `relate import --graph-type` from typed CSVs. The graph type makes the store refuse a mistyped DUNS or a duplicate key after import. We hit the leading-zero DUNS bug before (023648251 became 23648251), and a typed `duns:string` column with the graph type stops it.
 - 1.6.0 features we use, each tested before we relied on it: graph types on import, `query --classify` to gate free-form Cypher, relationship predicates inside shortest path search (dated label edges, `nearest_independent_source`), and the read-only MCP server.
@@ -12,7 +12,7 @@ Each choice names the reason. Sessions add their own sections and reasons. The C
 - The code-sandbox baseline arm is pandas and DuckDB. Writing the harness in the same language keeps the arms comparable and the setup to one venv.
 - The official `mcp` Python SDK gives a stdio MCP server for the typed tools.
 
-## One source of truth for queries: `sameplant/templates.json`
+## One source of truth for queries: `rxtwin/templates.json`
 - Every typed tool is a Cypher template with parameters. Python, the MCP server and the browser all read the same file, so a tool cannot drift between the CLI, the agent and the page. A parity test checks it by hashing rows.
 
 ## Browser: Relate WASM 1.6.0 (`@relate/relate-wasm`) in a module worker

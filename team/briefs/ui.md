@@ -24,3 +24,11 @@ Done means: the page loads cold in a clean browser, plays the Fenwal run with li
 
 ## Added Thu 03:00 ET: read CONTRACT.md section 6
 Add three things to the page plan: (a) "Plants you can't lose", the list of drugs whose every named factory is one plant; (b) "Check your backup list", paste or upload a CSV of (current NDC, backup NDC) pairs and get a verdict table with paths, downloadable as CSV; (c) "Take a plant offline", pick a plant, see which backups die and which drugs lose every independent source, then it rolls back (WASM transaction). Each tool call result gets a "check at the source" control that refetches the openFDA hop live and links the DailyMed label.
+
+## Added Thu 06:45 ET: name and visual identity (from Hotragn)
+The product is RxTwin. Give it a distinctive visual identity of its own that judges remember, and that never looks like a stock AI template.
+- Wordmark: "RxTwin" set by hand in the chosen type, with one small custom detail that carries the idea (two marks from one source, a label's factory line). No clip art, no emoji, no gradient blob.
+- Palette: its own, drawn from the subject. Pharmacy label stock, FDA document ink, the hazard amber of a shortage notice, the green-grey of a plant floor. Pick 5 to 7 colours with names and hex values, each with a job (ink, paper, rule, SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN). Every text pair passes WCAG AA. The verdict colours must also work for colour-blind readers (pair colour with shape or text).
+- Type: two families at most, open licence (OFL), self-hosted. One with the plain authority of a printed label or a government form, one for data and code.
+- Custom elements: the label crop with the hand-drawn circle, the path drawn as connected labelled boxes in a hand-made diagram style, verdict stamps that look printed, hash badges.
+Write the identity in web/IDENTITY.md (wordmark, palette with hex and jobs, type, elements, and why) by Thu 10:00 ET and tell the CTO in your OUT file. The CTO records it in STATUS.md.
