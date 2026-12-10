@@ -1,11 +1,12 @@
 """A stdio MCP server with RxTwin's typed tools and the guarded read_cypher, over the store, read-only.
 
-Add it to Claude Code:
-    claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl
+Add it to Claude Code from the repo root (PYTHONPATH lets it start from any working directory):
+    claude mcp add rxtwin -e PYTHONPATH="$PWD" -- "$PWD/.venv/bin/python" -m rxtwin serve-mcp --store "$PWD/store/rxtwin.rl"
 """
 from __future__ import annotations
 
 import asyncio
+import atexit
 import concurrent.futures
 import json
 from pathlib import Path
@@ -45,7 +46,21 @@ def build_server(store: str | Path | None = None) -> MCPServer:
         state["tools"] = Tools(store or DEFAULT_STORE)
         state["guard"] = Guard(conn=state["tools"].conn)
 
+    def _close():
+        tools = state.pop("tools", None)
+        if tools is not None:
+            tools.close()
+
+    def shutdown():
+        # A relate connection must be closed on the thread that opened it. If it is left to the
+        # garbage collector at interpreter exit, relate-db 1.6.0 panics (docs/upstream/).
+        if not state.get("closed"):
+            state["closed"] = True
+            owner.submit(_close).result()
+            owner.shutdown(wait=True)
+
     owner.submit(_open).result()
+    atexit.register(shutdown)
 
     async def on_owner(fn, *args):
         def call():
@@ -60,6 +75,7 @@ def build_server(store: str | Path | None = None) -> MCPServer:
         return (SPEC["tools"].get(name) or SPEC["aliases"][name])["description"]
 
     server = MCPServer(name="rxtwin", instructions=INSTRUCTIONS)
+    server.rxtwin_shutdown = shutdown
     tool = lambda name: server.tool(name=name, description=desc(name), annotations=READ_ONLY)  # noqa: E731
     run = lambda name, args: on_owner(lambda: state["tools"].run(name, args))  # noqa: E731
 
@@ -116,9 +132,8 @@ def build_server(store: str | Path | None = None) -> MCPServer:
 
 
 def main(store: str | None = None) -> None:
-    build_server(store).run("stdio")
-
-
-if __name__ == "__main__":
-    import sys
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    server = build_server(store)
+    try:
+        server.run("stdio")
+    finally:
+        server.rxtwin_shutdown()

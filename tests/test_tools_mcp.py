@@ -24,8 +24,14 @@ def store(tmp_path_factory):
     return path
 
 
-async def session_run(store, calls):
-    params = StdioServerParameters(command=sys.executable, args=["-m", "rxtwin.mcp_server", str(store)], cwd=str(ROOT))
+def documented_params(store, cwd):
+    """The documented `claude mcp add` line: PYTHONPATH=<repo> <venv python> -m rxtwin serve-mcp --store <abs path>."""
+    return StdioServerParameters(command=sys.executable, args=["-m", "rxtwin", "serve-mcp", "--store", str(store)],
+                                 env={"PYTHONPATH": str(ROOT)}, cwd=str(cwd))
+
+
+async def session_run(store, calls, cwd):
+    params = documented_params(store, cwd)
     async with stdio_client(params) as streams:
         async with ClientSession(*streams) as session:
             init = await session.initialize()
@@ -37,14 +43,14 @@ async def session_run(store, calls):
             return init, listed, results
 
 
-def test_handshake_list_and_call(store):
+def test_handshake_list_and_call(store, tmp_path):
     init, listed, results = anyio.run(session_run, store, [
         ("check_backup", {"current_ndc": "0001-0001", "candidate_ndc": "0002-0002"}),
         ("nearest_independent_source", {"ndc": "0001-0001", "avoid_event": "fixture-flood"}),
         ("read_cypher", {"statement": "MATCH (n) DETACH DELETE n"}),
         ("read_cypher", {"statement": "MATCH (p:Product) RETURN count(p) AS n"}),
         ("who_makes", {"ndc": ""}),
-    ])
+    ], tmp_path)
     assert init.server_info.name == "rxtwin"
     tools = {t.name: t for t in listed.tools}
     assert set(tools) == EXPECTED_TOOLS
@@ -54,3 +60,21 @@ def test_handshake_list_and_call(store):
     assert results[2]["refused"] is True and results[2]["query_type"] == "w"
     assert results[3]["rows"] == [{"n": 13}]
     assert "error" in results[4]
+
+
+def test_mcp_rows_match_the_python_tools(store, tmp_path):
+    from rxtwin.tools import Tools
+    _, _, results = anyio.run(session_run, store, [("plants_you_cant_lose", {"on_date": "2026-12-10"})], tmp_path)
+    direct = Tools(store).plants_you_cant_lose("2026-12-10")
+    assert results[0]["rows_sha256"] == direct["rows_sha256"]
+
+
+def test_server_exits_cleanly_when_stdin_closes(store, tmp_path):
+    """relate-db 1.6.0 panics if a connection owned by a worker thread is left to interpreter teardown."""
+    import os
+    import subprocess
+    proc = subprocess.run([sys.executable, "-m", "rxtwin", "serve-mcp", "--store", str(store)], stdin=subprocess.DEVNULL,
+                          capture_output=True, text=True, timeout=30, cwd=tmp_path, env={**os.environ, "PYTHONPATH": str(ROOT)})
+    assert "panicked" not in proc.stderr
+    assert "Traceback" not in proc.stderr
+    assert proc.returncode == 0
