@@ -108,3 +108,12 @@ ui had fixed rows 36 and 37 in the working tree: the page now says "1000 mL" eve
 | 62 | "Sources and fetch dates are in data/SOURCES.md in the repository." | web/index.html footer | `ls data/SOURCES.md`: no such file | wrong | Same as row 51. |
 | 63 | "ProPublica Rx Inspector matched products to factories with FDA establishment identifiers and DUNS numbers." | web/index.html credits | row 39 | wording | Still open from pass 1c: say generic drugs and "more than 39,250", as the README does. |
 | 64 | web/img/SOURCES.md: v6 image "label issue date 05/2008"; v7 image is DailyMed's current image-02.jpg, SHA-256 094013acd087... | web/img/SOURCES.md | `grep -o -i 'LABEL ISSUE DATE[^<]*' research/dl/ab19_v6/*.xml` gives "LABEL ISSUE DATE    05/2008"; `sha256sum` of image-02.jpg fetched from DailyMed's image.cfm for ab19b011 and of web/img/fenwal-acda-1000ml-label-v7.jpg both give 094013acd08770b24ad3d4c642318fd9e26421b1478b5c14704f0d0a13e0781a | checked | |
+
+### Pass 2, judges page (web/judges.html, web/data/judges.json, Thu 15:10 ET)
+
+| # | Claim | Where | Source | Status | Fix or note |
+|---|---|---|---|---|---|
+| 65 | "Every number on this page maps to its query and its test in docs/numbers.md." | web/data/judges.json, Documentation row | `ls docs/numbers.md`: no such file; the Makefile has a `numbers` target that recomputes it | wrong | Not yet written. Do not ship the page until docs/numbers.md exists and `make numbers` runs. |
+| 66 | "nearest_independent_source is a shortest path with relationship predicates (Relate 1.6.0)" | web/data/judges.json, Relate row | rxtwin/templates.json:284: `OPTIONAL MATCH path = ALL SHORTEST (start)-[:IS]->(:Drug)-[:SUBSTITUTE]-{0,1}(:Drug)<-[:IS]-(q:Product ...)-[m:MADE_AT WHERE m.from <= d AND m.to > d]->(s:Site)` | checked | README line 55 says the same. |
+| 67 | Commands named on the judges page: `make demo`, `make replay`, `make verify`, `make numbers && make test`, `python -m rxtwin history 0942-0641` | web/data/judges.json | Makefile targets listed by `grep -n '^[a-z-]*:' Makefile` include demo, replay, verify, numbers, test; `.venv/bin/python -m rxtwin history 0942-0641` prints two rows and "rows_sha256: 2d2d3f2ba7ffb47d..." | checked | The commands exist. `make replay` and `make numbers` were not run here (no tapes or numbers file yet). On store v1, `history` shows 22805f0d v6 and ab19b011 v7 only. |
+| 68 | "Checked against an outside record: Fresenius Kabi Canada's Oct 18, 2024 letter names the North Cove plant." | web/data/judges.json, Usefulness row | recheck fk_1018 | checked | |

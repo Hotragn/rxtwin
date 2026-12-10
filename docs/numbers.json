@@ -1,0 +1,913 @@
+{
+  "_about": "Registry for docs/numbers.md and `make numbers`. See docs/numbers.py for the entry kinds. Owner: research. Never put a value on a pending entry.",
+  "numbers": [
+    {
+      "id": "store.nodes",
+      "value": "11689",
+      "format": "int",
+      "what": "Nodes in store/rxtwin.rl",
+      "kind": "cypher",
+      "cypher": "MATCH (n) RETURN count(n) AS v",
+      "appears": [
+        {
+          "file": "web/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "id": "store.relationships",
+      "value": "29775",
+      "format": "int",
+      "what": "Relationships in store/rxtwin.rl",
+      "kind": "cypher",
+      "cypher": "MATCH ()-[r]->() RETURN count(r) AS v",
+      "appears": [
+        {
+          "file": "web/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "id": "fenwal.verdict",
+      "value": "SAME_PLANT",
+      "what": "Verdict for Fenwal ACD-A 0942-0641 against Hurricane Helene",
+      "kind": "tool",
+      "tool": {
+        "name": "check_against_event",
+        "args": {
+          "ndc": "0942-0641",
+          "event": "helene-2024"
+        },
+        "measure": "verdict"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Verdict: SAME_PLANT"
+        },
+        {
+          "file": "web/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "id": "fenwal.on_date",
+      "value": "2024-09-26",
+      "what": "Date the Fenwal check is asked for (the event's date in the store)",
+      "kind": "tool",
+      "tool": {
+        "name": "check_against_event",
+        "args": {
+          "ndc": "0942-0641",
+          "event": "helene-2024"
+        },
+        "measure": "first:on_date"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "On date: 2024-09-26"
+        }
+      ]
+    },
+    {
+      "id": "fenwal.duns",
+      "value": "059140764",
+      "what": "The one factory (DUNS) every label of NDC 0942-0641 names",
+      "kind": "cypher",
+      "cypher": "MATCH (:Product {id:'0942-0641'})-[:MADE_AT]->(s:Site) WITH collect(DISTINCT s.duns) AS d WHERE size(d) = 1 RETURN d[0] AS v",
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "(Site DUNS 059140764, Baxter Healthcare Corporation)"
+        },
+        {
+          "file": "README.md",
+          "text": "in their structured data: DUNS 059140764"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "FDA's registration list places DUNS 059140764 at 65 Pitts Station Rd"
+        }
+      ]
+    },
+    {
+      "id": "fenwal.ndc",
+      "value": "0942-0641",
+      "what": "Fenwal's ACD-A product NDC, labeled by Fenwal, Inc.",
+      "kind": "cypher",
+      "cypher": "MATCH (:Labeler {name:'Fenwal, Inc.'})-[:LABELS]->(p:Product {id:'0942-0641'}) RETURN p.id AS v",
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Fenwal sells ACD-A (NDC 0942-0641)"
+        },
+        {
+          "file": "README.md",
+          "text": "(Product 0942-0641, ACD-A)"
+        },
+        {
+          "file": "README.md",
+          "text": "rxtwin check 0942-0641 --against-event helene-2024"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Fenwal ACD-A, NDC 0942-0641"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Fenwal ACD-A 1000 mL, NDC 0942-0641"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Is Fenwal's ACD-A, NDC 0942-0641, a safe backup?"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Is Fenwal's ACD-A, NDC 0942-0641, a safe backup?"
+        },
+        {
+          "file": "web/data/judges.json",
+          "text": "python -m rxtwin history 0942-0641"
+        }
+      ]
+    },
+    {
+      "id": "rocky.product_labels",
+      "value": "153",
+      "format": "int",
+      "what": "Product and set id pairs whose label in force today names Rocky Mount (DUNS 093132819); the page prints it as 'product labels'",
+      "kind": "tool",
+      "tool": {
+        "name": "plant_exposure",
+        "args": {
+          "plant": "093132819"
+        },
+        "measure": "rows"
+      },
+      "appears": [
+        {
+          "file": "web/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "id": "rocky.labelers",
+      "value": "4",
+      "format": "int",
+      "what": "Labelers whose label in force today names Rocky Mount (DUNS 093132819)",
+      "kind": "tool",
+      "tool": {
+        "name": "plant_exposure",
+        "args": {
+          "plant": "093132819"
+        },
+        "measure": "distinct:labeler"
+      },
+      "appears": [
+        {
+          "file": "web/index.html",
+          "live": true
+        }
+      ]
+    },
+    {
+      "id": "csv.setids",
+      "value": "5967",
+      "format": "int",
+      "what": "Label set ids in scope (Rx injectables and irrigation in openFDA NDC)",
+      "kind": "csv",
+      "csv": {
+        "file": "product.csv",
+        "distinct_list": 4
+      },
+      "appears": []
+    },
+    {
+      "id": "propublica.matched",
+      "value": "39,250",
+      "what": "Products ProPublica's Rx Inspector matched to a manufacturing facility",
+      "kind": "source",
+      "source": {
+        "where": "section 5.1",
+        "quote": "In total, we were able to match more than 39,250 products to a manufacturing facility."
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "matched more than 39,250 generic drug products"
+        }
+      ]
+    },
+    {
+      "id": "baxter.north_cove_opened",
+      "value": "1972",
+      "what": "Year North Cove opened, in Baxter's words",
+      "kind": "source",
+      "source": {
+        "where": "section 1.7",
+        "quote": "Opened in 1972, North Cove is Baxter's largest manufacturing facility"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "\"Opened in 1972, North Cove is Baxter's largest manufacturing facility\""
+        }
+      ]
+    },
+    {
+      "id": "helene.when",
+      "value": "late September 2024",
+      "what": "When Helene hit North Cove, in Baxter's words (no source gives the day)",
+      "kind": "source",
+      "source": {
+        "where": "section 1.8",
+        "quote": "Baxter's North Cove manufacturing site was significantly impacted by the rain and storm surge in late September 2024 from Hurricane Helene"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "In late September 2024, Hurricane Helene flooded"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "flooded Baxter's North Cove plant in late September 2024"
+        },
+        {
+          "file": "web/index.html",
+          "text": "flooded Baxter's North Cove plant in late September 2024"
+        }
+      ]
+    },
+    {
+      "id": "helene.landfall",
+      "value": "September 26",
+      "what": "Landfall date in US Eastern time: NHC gives 0310 UTC 27 September, which is 11:10 pm EDT on September 26",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "around 0310 UTC 27 September\" (11:10 pm EDT on Sep 26)"
+        ],
+        "why": "NHC Tropical Cyclone Report, docs/sources.md section 1.11; UTC minus 4 hours"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "The storm made landfall late on September 26"
+        }
+      ]
+    },
+    {
+      "id": "fenwal.divested",
+      "value": "2007",
+      "what": "Year Baxter sold its Transfusion Therapies business, which became Fenwal",
+      "kind": "source",
+      "source": {
+        "where": "section 2.1",
+        "quote": "On February 28, 2007, the company divested substantially all of the assets and liabilities of its TT business to an affiliate of TPG Capital, L.P. (TPG), which established the new company as Fenwal Inc."
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Fenwal was Baxter's blood business until 2007"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Fenwal was Baxter's blood business until 2007"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Fenwal was Baxter's blood business until 2007"
+        }
+      ]
+    },
+    {
+      "id": "fenwal.fresenius_since",
+      "value": "2012",
+      "what": "Year Fresenius Kabi closed its purchase of Fenwal",
+      "kind": "source",
+      "source": {
+        "where": "section 2.2",
+        "quote": "Fenwal will be consolidated as of December 1, 2012."
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Fresenius Kabi has owned it since 2012"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Fresenius Kabi has owned it since 2012"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Fresenius Kabi has owned it since 2012"
+        }
+      ]
+    },
+    {
+      "id": "fk.letter_date",
+      "value": "October 18, 2024",
+      "what": "Date of Fresenius Kabi Canada's ACD-A backorder letter",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "### 1.1 Fresenius Kabi Canada, ACD-A backorder letter, Oct 18 2024"
+        ],
+        "why": "date printed on the letter; research/recheck.py fk_1018"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
+        },
+        {
+          "file": "web/index.html",
+          "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
+        }
+      ]
+    },
+    {
+      "id": "fk.stockout",
+      "value": "October 21",
+      "what": "Estimated stockout date in Fresenius Kabi Canada's letter",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "C4B7891X Anticoagulant Citrate Dextrose USP Formula A 1000 mL Oct 21, 2024"
+        ],
+        "why": "the letter's table row, column Estimated Stockout Date; research/recheck.py fk_1018"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "with an estimated stockout date of October 21"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "gave October 21 as the estimated stockout date"
+        },
+        {
+          "file": "web/index.html",
+          "text": "gave October 21 as the estimated stockout date"
+        }
+      ]
+    },
+    {
+      "id": "fk.code",
+      "value": "C4B7891X",
+      "what": "Product code in Fresenius Kabi Canada's letter",
+      "kind": "source",
+      "source": {
+        "where": "section 1.1",
+        "quote": "C4B7891X Anticoagulant Citrate Dextrose USP Formula A 1000 mL Oct 21, 2024"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "the Canadian code C4B7891X"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Its product code is C4B7891X"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Its product code is C4B7891X"
+        }
+      ]
+    },
+    {
+      "id": "label.code_1000ml",
+      "value": "4B7891X",
+      "what": "Product code printed on Fenwal's 1000 mL ACD-A label",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+          "CODE 4B7891X"
+        ],
+        "why": "printed on the label (set id ab19b011, committed copy of the current version)"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "The US label's product code, 4B7891X"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "the US 1000 mL label prints CODE 4B7891X"
+        },
+        {
+          "file": "web/index.html",
+          "text": "the US 1000 mL label prints CODE 4B7891X"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Near the top, CODE 4B7891X and NDC 0942-0641-04"
+        }
+      ]
+    },
+    {
+      "id": "label.size_1000ml",
+      "value": "1000 mL",
+      "what": "Bag size of the label shown in the opening (set id ab19b011)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+          "1000 mL"
+        ],
+        "why": "printed on the label"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "the printed label on Fenwal's 1000 mL bag"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "this was the label on Fenwal's 1000 mL ACD-A bag"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "its ACD-A 1000 mL \"is manufactured at the Baxter North Cove facility\""
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The 1000 mL bag's label, version 6 of set id ab19b011"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The 1000 mL bag's label, version 7 of set id ab19b011"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Version 7 of the 1000 mL bag's label"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The store does not yet carry version 6 of the 1000 mL bag's label shown here"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The Fenwal ACD-A 1000 mL bag label, version 6"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The Fenwal ACD-A 1000 mL bag label, version 7"
+        },
+        {
+          "file": "web/index.html",
+          "text": "this was the label on Fenwal's 1000 mL ACD-A bag"
+        },
+        {
+          "file": "web/index.html",
+          "text": "its ACD-A 1000 mL \"is manufactured at the Baxter North Cove facility\""
+        },
+        {
+          "file": "web/index.html",
+          "text": "The 1000 mL bag's label, version 6 of set id ab19b011"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "that the 1000 mL bag's print did not say"
+        },
+        {
+          "file": "web/index.html",
+          "text": "that the 1000 mL bag's print did not say"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "1000 mL bag"
+        }
+      ]
+    },
+    {
+      "id": "label.size_500ml",
+      "value": "500 mL",
+      "what": "Bag size of the other label under NDC 0942-0641 (set id 22805f0d)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_22805f0d-ba58-41ea-b245-19980abcda22.xml",
+          "500 mL"
+        ],
+        "why": "printed on the label"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "The 500 mL bag's label printed the Marion address"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The 500 mL bag sold under the same NDC printed the Marion address"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The row above comes from the 500 mL bag's label (set id 22805f0d, version 6)"
+        },
+        {
+          "file": "web/index.html",
+          "text": "The 500 mL bag sold under the same NDC printed the Marion address"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "500 mL bag"
+        }
+      ]
+    },
+    {
+      "id": "label.v6_span_page",
+      "value": "Feb 11, 2022 to Nov 25, 2025",
+      "what": "Effective dates of version 6 and version 7 of the 1000 mL label (set id ab19b011)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "| ab19b011-0a51-4f04-9881-d9fc7cae95ae | 6 | 2022-02-11 |"
+        ],
+        "why": "SPL effectiveTime 20220211 (v6) and 20251125 (v7); research/recheck.py fenwal_ab19_v6 fenwal_ab19_v7"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "in force from Feb 11, 2022 to Nov 25, 2025"
+        },
+        {
+          "file": "web/index.html",
+          "text": "in force from Feb 11, 2022 to Nov 25, 2025"
+        }
+      ]
+    },
+    {
+      "id": "label.v7_effective",
+      "value": "Nov 25, 2025",
+      "what": "Effective date of version 7 of the 1000 mL label",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+          "effectiveTime value=\"20251125\""
+        ],
+        "why": "SPL effectiveTime of the committed current version"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "version 7 of set id ab19b011, in force since Nov 25, 2025"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "carries an effective date of Nov 25, 2025"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Since Nov 25, 2025"
+        }
+      ]
+    },
+    {
+      "id": "label.v6_span_readme",
+      "value": "February 2022 to November 2025",
+      "what": "Months DailyMed published version 6 (Feb 14, 2022) and version 7 (Nov 26, 2025) of the 1000 mL label",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/claims.md",
+          "v7 \"Nov 26, 2025\", v6 \"Feb 14, 2022\""
+        ],
+        "why": "DailyMed history.json for set id ab19b011 (claims row 54)"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "label version 6, in force from February 2022 to November 2025"
+        }
+      ]
+    },
+    {
+      "id": "label.v7_issue",
+      "value": "07/2023",
+      "what": "Issue date printed on version 7 of the 1000 mL label",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+          "07/2023"
+        ],
+        "why": "printed on the label"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Its own print reads LABEL ISSUE DATE 07/2023"
+        }
+      ]
+    },
+    {
+      "id": "rocky.tornado",
+      "value": "July 19",
+      "what": "Day the tornado hit Pfizer's Rocky Mount plant (2023)",
+      "kind": "source",
+      "source": {
+        "where": "section 3.1",
+        "quote": "following severe damage from a tornado that occurred on July 19."
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Rocky Mount, North Carolina, on July 19, 2023"
+        }
+      ]
+    },
+    {
+      "id": "judging.weights",
+      "value": "30, 25, 20, 15, 10",
+      "what": "Judging weights of the five criteria",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "CLAUDE.md",
+          "Judging weights: Relate and connected context 30, functionality and completeness 25, usefulness 20, documentation and reproducibility 15, creativity 10."
+        ],
+        "why": "the hackathon's judging criteria, as recorded in CLAUDE.md"
+      },
+      "appears": []
+    },
+    {
+      "id": "label.v6_print",
+      "value": "Deerfield, IL 60015",
+      "what": "Address printed on version 6 of the 1000 mL label (Baxter's head office, not the plant)",
+      "kind": "source",
+      "source": {
+        "where": "section 1.4",
+        "quote": "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "\"Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA\""
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA"
+        }
+      ]
+    },
+    {
+      "id": "label.v7_print",
+      "value": "65 Pitts Station Rd.",
+      "what": "Street address printed on version 7 of the 1000 mL label (the plant, Marion, NC 28752)",
+      "kind": "source",
+      "source": {
+        "where": "section 1.4",
+        "quote": "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Baxter Healthcare Corporation, 65 Pitts Station Rd., Marion, NC 28752, USA"
+        }
+      ]
+    },
+    {
+      "id": "decrs.address",
+      "value": "65 Pitts Station Rd",
+      "what": "Address FDA's registration list gives for DUNS 059140764",
+      "kind": "source",
+      "source": {
+        "where": "section 1.5",
+        "quote": "FEI 1025114, DUNS 059140764, \"Baxter Healthcare Corporation\", \"65 Pitts Station Rd, Marion, North Carolina (NC) 28752, United States (USA)\""
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "puts that DUNS at 65 Pitts Station Rd, Marion, North Carolina"
+        }
+      ]
+    },
+    {
+      "id": "label.event_version",
+      "value": "6",
+      "what": "Version of the 1000 mL label (set id ab19b011) in force on 2024-09-26",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "| ab19b011-0a51-4f04-9881-d9fc7cae95ae | 6 | 2022-02-11 | yes (v7 replaced it Nov 2025)"
+        ],
+        "why": "DailyMed history and the v6 SPL; research/recheck.py fenwal_ab19_v6"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "label version 6"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The Fenwal ACD-A 1000 mL bag label, version 6"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "version 6 of set id ab19b011"
+        },
+        {
+          "file": "web/index.html",
+          "text": "version 6 of set id ab19b011"
+        },
+        {
+          "file": "README.md",
+          "text": "label version 6"
+        }
+      ]
+    },
+    {
+      "id": "label.current_version",
+      "value": "7",
+      "what": "Current version of the 1000 mL label (set id ab19b011)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "tests/fixtures/live/0942-0641/spl_ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+          "versionNumber value=\"7\""
+        ],
+        "why": "the committed current SPL"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "label version 7"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "The Fenwal ACD-A 1000 mL bag label, version 7"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "version 7 of set id ab19b011"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "Version 7 of the 1000 mL bag's label"
+        }
+      ]
+    },
+    {
+      "id": "label.event_tab",
+      "value": "Sep 26, 2024",
+      "what": "Tab on the page for the label in force on the Helene date (2024-09-26, the store's event date)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "| Set id | Version | Effective | In force on Sep 26 2024? |"
+        ],
+        "why": "the store's helene-2024 event date (entry fenwal.on_date); landfall date per NHC (entry helene.landfall)"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Sep 26, 2024"
+        }
+      ]
+    },
+    {
+      "id": "helene.year",
+      "value": "2024",
+      "what": "Year of Hurricane Helene",
+      "kind": "source",
+      "source": {
+        "where": "section 1.8",
+        "quote": "Baxter's North Cove manufacturing site was significantly impacted by the rain and storm surge in late September 2024 from Hurricane Helene"
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Hurricane Helene, 2024"
+        }
+      ]
+    },
+    {
+      "id": "rocky.year",
+      "value": "2023",
+      "what": "Year of the Rocky Mount tornado",
+      "kind": "source",
+      "source": {
+        "where": "section 3.1",
+        "quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19."
+      },
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "Rocky Mount tornado, 2023"
+        }
+      ]
+    },
+    {
+      "id": "galdin.year",
+      "value": "2023",
+      "what": "Year of Galdin's working paper (Nov 2023 version cited)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "### 5.2 Galdin 2023, working paper"
+        ],
+        "why": "docs/sources.md section 5.2"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Galdin (2023, \"Resilience"
+        },
+        {
+          "file": "web/index.html",
+          "text": "Galdin (2023), working paper"
+        }
+      ]
+    },
+    {
+      "id": "fk.letter_date_short",
+      "value": "Oct 18, 2024",
+      "what": "Date of Fresenius Kabi Canada's ACD-A letter, short form",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "### 1.1 Fresenius Kabi Canada, ACD-A backorder letter, Oct 18 2024"
+        ],
+        "why": "date printed on the letter; research/recheck.py fk_1018"
+      },
+      "appears": [
+        {
+          "file": "web/data/judges.json",
+          "text": "Fresenius Kabi Canada's Oct 18, 2024 letter"
+        }
+      ]
+    },
+    {
+      "id": "labels.no_factory_share",
+      "kind": "pending",
+      "pending_on": "store v2: share of injectable labels in force that name no factory (README Limits)",
+      "what": "Share of injectable labels that name no factory",
+      "appears": []
+    },
+    {
+      "id": "north_cove.products_on_event_date",
+      "kind": "pending",
+      "pending_on": "store v2: products whose label in force on 2024-09-26 names DUNS 059140764",
+      "what": "Products whose label in force on the Helene date names North Cove",
+      "appears": []
+    },
+    {
+      "id": "eval.results",
+      "kind": "pending",
+      "pending_on": "the frozen eval (docs/results.md, web/data/results.json): accuracy, pass^3, confidently wrong, per arm",
+      "what": "Three-agent eval results",
+      "appears": []
+    }
+  ],
+  "ignore": [
+    {
+      "pattern": "Relate 1\\.6\\.0|relate-wasm 1\\.6\\.0|relate-db 1\\.6\\.0",
+      "why": "the pinned Relate version, not a measured number"
+    },
+    {
+      "pattern": "localhost:8000",
+      "why": "a port"
+    },
+    {
+      "pattern": "Python 3\\.10",
+      "why": "a requirement (claims row 52 tracks whether it is tested)"
+    },
+    {
+      "pattern": "\\((30|25|20|15|10)\\)",
+      "why": "judging weights, entry judging.weights"
+    },
+    {
+      "pattern": "9-digit text \\(an untyped column turns 023648251 into 23648251\\)",
+      "why": "Relate import behaviour, tested in tests/test_data_store.py (DUNS 023648251 stays text)"
+    },
+    {
+      "pattern": "MADE_AT label 22805f0d\\.\\.\\. v6",
+      "why": "demo output pasted in the README; marked TODO until store v2 (claims row 56)"
+    },
+    {
+      "pattern": "(fetched|Fetched|downloaded) Dec 10, 2026",
+      "why": "fetch date of an image or file, recorded in web/img/SOURCES.md and docs/sources.md"
+    }
+  ]
+}
