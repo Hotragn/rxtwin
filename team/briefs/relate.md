@@ -17,3 +17,6 @@ Work, in order:
 6. `python -m sameplant` CLI: `check`, `exposure`, `nearest`, `history`, `find`, `serve-mcp`, `export-json`. One `make demo` target that prints the Fenwal verdict and path from a fresh clone in under a minute.
 
 Done means: every tool tested on fixture and real store, Python and WASM give identical hashes, MCP works with a real client, docs/relate.md explains which 1.6.0 features we use, why, and the proof for each.
+
+## Added Thu 03:00 ET: read CONTRACT.md section 6
+Build tools 8 and 9, the what-if outage support (Event and HIT in templates, WASM begin/rollback in the worker), and `python -m sameplant verify`. Priority after the core tools and the guard, before polish. Note: Fenwal ACD-A has two set ids in DailyMed (ab19b011-0a51-4f04-9881-d9fc7cae95ae v7 and 22805f0d-ba58-41ea-b245-19980abcda22 v6); handle products with more than one set id.

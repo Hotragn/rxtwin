@@ -76,3 +76,10 @@ Every tool returns JSON: `{"tool", "args" (normalized), "template_id", "rows": [
 - Public FDA, NLM and openFDA data only. Record the URL, fetch date and licence of every source in `data/SOURCES.md`.
 - No contact columns, no personal names. Mask registrant names with no company marker.
 - Every number shown anywhere maps to a script or query in `docs/numbers.md` and a test.
+
+## 6. Added Thu 03:00 ET (v1.1): four product features
+
+8. `plants_you_cant_lose(on_date?, limit?)` → drugs where every label that names a factory names the same single plant, with how many labelers and products sell it, sorted by labeler count. Also per plant: how many drugs it is the only named factory for. This is the buyer's "single points of failure" list.
+9. `check_backup_list(pairs, on_date?)` → runs check_backup over a buyer's list of (current NDC, backup NDC) pairs and returns one row per pair with the verdict and path. The page accepts a pasted or uploaded CSV. This is the buyer's real job: audit the backup plan before the plant goes down.
+10. What-if outage: the templates treat any plant with an `(:Event)-[:HIT]->(:Site)` as down. In the browser, the page opens a WASM transaction with `begin()`, creates an Event and a HIT edge for a plant the judge picks, reruns nearest_independent_source and plants_you_cant_lose, shows what broke, then calls `rollback()`. In Python the same runs inside a transaction that is rolled back on a throwaway in-memory copy, never the committed store.
+11. Source check: `python -m sameplant verify <ndc>` rechecks each hop of a path at the agency that owns it, live: openFDA NDC API (labeler, set id) and the DailyMed SPL XML for that set id (the DUNS appears with a manufacture operation). It saves the responses under tests/fixtures/live/ so a test replays them offline. openFDA allows browser requests (checked: access-control-allow-origin *), DailyMed does not, so the page rechecks the openFDA hop live and links the DailyMed label.
