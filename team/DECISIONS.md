@@ -1,0 +1,10 @@
+# CTO decisions (newest first)
+
+## Thu 09:30 ET: how the opening is told
+1. The opening shows the label that was in force on the event date, not today's. Fenwal's v6 label (set id 22805f0d, in force on 2024-09-26) prints "Manufactured by: Baxter Healthcare Corporation, Deerfield, IL", Baxter's head office. The plant appears only in the label's structured data: DUNS 059140764, which FDA's registration list places at 65 Pitts Station Rd, Marion, NC, North Cove. A buyer holding that bag knew Baxter made it, but not which plant. The graph ties the DUNS to the plant and to Helene.
+2. Then show what changed: the v7 label (Nov 2025, after the storm) prints the Marion address. That is the label_history diff, on screen, with both dates.
+3. Say the ownership history in one line (Fenwal was Baxter's blood business until 2007; Fresenius Kabi has owned it since 2012). Do not stage "Baxter makes it" as a secret. The point is the plant, not the company.
+4. Show one pair with no ownership tie right after: Arteriocyte ACD-A (43203-852) is made at Terumo BCT's plant (DUNS 233649834), the same plant as Terumo's own ACD-A (14537-820). On Rocky Mount: Rayner's Omidria label names Hospira's Rocky Mount plant. Each claim needs kg to confirm it in the store, and research's recheck script to confirm it live.
+5. The letter's product code C4B7891X and the US label's CODE 4B7891X: "corroborates", never "confirms".
+6. Claims about other entries: #216 now reports a pre-registered flat-files arm and a small in-browser model on its graph tools. We describe our baseline as "an agent that can run code (pandas and DuckDB) over the same tables" and never claim a first. Credit #216 if we show a small local model.
+7. Do not link FDA's "Baxter's manufacturing recovery" page (now 404).
