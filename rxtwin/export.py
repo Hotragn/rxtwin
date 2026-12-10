@@ -68,13 +68,13 @@ def export_graph(store: str | Path | None = None) -> dict:
                                         f"CREATE (a)-[r:`{t}`]->(b) {_assignments('r', group_types[(t, la, lb)])}",
                               "rows": rows[i:i + BATCH]})
             counts["relationships"] += len(rows)
-        version = conn.execute("CALL dbms.components() YIELD name, versions RETURN versions[0] AS v").fetchall()[0]["v"]
+        version = conn.execute("CALL dbms.components() YIELD name, versions WHERE name = 'Relate' RETURN versions[0] AS v").fetchall()[0]["v"]
     finally:
         conn.close()
     body = {"schema": SCHEMA, "relate_version": version,
             "store_sha256": hashlib.sha256(store.read_bytes()).hexdigest(),
             "templates_sha256": hashlib.sha256(TEMPLATES_PATH.read_bytes()).hexdigest(),
-            "counts": counts, "steps": steps}
+            "counts": counts, "templates": json.loads(TEMPLATES_PATH.read_text(encoding="utf-8")), "steps": steps}
     body["graph_sha256"] = hashlib.sha256(json.dumps(steps, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     return body
 

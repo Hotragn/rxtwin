@@ -79,9 +79,11 @@ def _date(value, default, today: str):
     if text.lower() == "today":
         return today
     try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            raise ValueError(text)
         return datetime.date.fromisoformat(text).isoformat()
     except ValueError as e:
-        raise ToolInputError(f"date must be YYYY-MM-DD, got {value!r}") from e
+        raise ToolInputError(f'date must be YYYY-MM-DD, got "{value}"') from e
 
 
 def _required_text(value, name: str) -> str:
@@ -94,7 +96,7 @@ def normalize(tool: str, args: dict, today: str | None = None) -> tuple[dict, di
     """Return (normalized args shown to the caller, parameters bound to the template)."""
     spec = SPEC["tools"].get(tool) or SPEC["aliases"].get(tool)
     if spec is None:
-        raise ToolInputError(f"unknown tool {tool!r}")
+        raise ToolInputError(f'unknown tool "{tool}"')
     today = today or datetime.date.today().isoformat()
     args = dict(args or {})
     unknown = set(args) - set(spec["params"])
@@ -122,10 +124,10 @@ def normalize(tool: str, args: dict, today: str | None = None) -> tuple[dict, di
             ev = str(value).strip().lower() if value is not None and str(value).strip() else None
             shown[name] = params[name] = ev
         elif kind == "limit":
-            try:
-                n = int(p["default"] if value is None else value)
-            except (TypeError, ValueError) as e:
-                raise ToolInputError(f"{name} must be an integer") from e
+            raw = p["default"] if value is None else value
+            if isinstance(raw, bool) or not (isinstance(raw, int) or (isinstance(raw, str) and re.fullmatch(r"\s*\d+\s*", raw))):
+                raise ToolInputError(f"{name} must be a whole number")
+            n = int(raw)
             n = max(1, min(n, p["max"]))
             shown[name] = params[name] = n
         elif kind == "duns_or_name":
