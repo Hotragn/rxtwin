@@ -8,3 +8,13 @@
 5. The letter's product code C4B7891X and the US label's CODE 4B7891X: "corroborates", never "confirms".
 6. Claims about other entries: #216 now reports a pre-registered flat-files arm and a small in-browser model on its graph tools. We describe our baseline as "an agent that can run code (pandas and DuckDB) over the same tables" and never claim a first. Credit #216 if we show a small local model.
 7. Do not link FDA's "Baxter's manufacturing recovery" page (now 404).
+
+## Thu 11:20 ET: wording fixes from research's claims pass 1 (docs/claims.md)
+- Quote the v6 label exactly: "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA" (no comma after Corporation). Better still, show the label image.
+- Do not call Deerfield "Baxter's head office" (no opened source says it). Say the printed line names the company, not the plant.
+- FDA's registration list gives the Marion address, not the name "North Cove". Say "65 Pitts Station Rd, Marion, North Carolina, the address of the plant Baxter calls North Cove".
+- Not "a buyer knew Baxter made it". Say "a buyer could read that Baxter made it, but not which plant".
+- v7 prints "LABEL ISSUE DATE 07/2023", so do not say the Marion line appeared after the storm on physical bags. Say the SPL version that prints Marion took effect Nov 2025.
+- Arteriocyte and Terumo: both labels are 2025 versions, so say "today's labels".
+- Rayner's Omidria label names two manufacturers, Hospira Rocky Mount and Patheon. Say "names Hospira's Rocky Mount plant as one of two manufacturers".
+- Rocky Mount counts on the event date wait for store v2. Do not print "12 of 12" as an event-date number.
