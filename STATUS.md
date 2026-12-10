@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Thu Dec 10, 14:05 ET by the CTO session.
+Updated Thu Dec 10, 16:45 ET by the CTO session.
 
 ## Needs Hotragn
 - Eval capacity (Thu 14:05 ET): no paid spend, per Hotragn. ml is surveying free options one by one (GitHub Models through gh, OpenRouter, Cerebras, Mistral, NVIDIA NIM, vLLM on the Discovery cluster as access steps, local CPU models) and writes exact limits to team/out/ml_capacity.md. Results go here when ready, with any signup Hotragn or Grok Bot would need to do. Research found Groq's free tier caps at 200,000 tokens a day, so Groq alone cannot carry even a small set.
@@ -10,7 +10,11 @@ Updated Thu Dec 10, 14:05 ET by the CTO session.
 - Product name **RxTwin** (code, CLI and packages: `rxtwin`; repo github.com/Hotragn/rxtwin, private). Tagline: "Different company. Same plant."
 - Why: it says what the product finds. Two prescription products sold under different companies' names can be twins made in one plant. Six letters, easy to say, not a common word.
 - Clash check, run Thu 06:30 ET: 0 GitHub repositories named rxtwin, free on npm and PyPI, 0 mentions in the 330 gallery entries, and a web search for "RxTwin" found no product or company. Runner-up "Dunsight" was also free but reads like "gunsight". Known small risk: developers may think of ReactiveX (RxJS). The tagline settles it.
-- Palette and type: the ui session writes web/IDENTITY.md by Thu 10:00 ET. Recorded here once reviewed.
+- Look (full spec in web/IDENTITY.md, reviewed by the CTO): the identity borrows from an IV bag label and the pen a buyer uses to circle the factory line on it.
+  - Wordmark: "RxTwin" in Public Sans ExtraBold with a thin pen-red line under it that forks in two under "Twin" (two products, one line back to the plant). Favicon is the same mark at 32 px. No pills, molecules, gradients, glow or emoji.
+  - Palette, one job per colour: Label Stock #F6F4EE (paper), Docket Ink #17191C (text and borders), Ledger Rule #C9C1AF (hairlines), Pen Red #B42318 (SAME_PLANT and the hand-drawn circle), Stamp Violet #5B3A86 (SAME_REGISTRANT), Floor Green #33594A (NO_SHARED_SOURCE and "hash matches"), Shortage Amber #F2B833 (UNKNOWN and sample mode).
+  - Type: Public Sans for the interface, Source Serif 4 for reading text, IBM Plex Mono for codes, DUNS numbers and hashes.
+  - Every text and background pair passes WCAG AA (tests/web/test_contrast.py). Colour is never the only signal: each verdict also has its own glyph and prints its code.
 
 ## Decision: the Fenwal opening stays, with its history on screen
 - Research found (sources in docs/sources.md): Fenwal was Baxter's blood business until Feb 28 2007 (Baxter FY2007 annual report, Note 3), and Fresenius Kabi has owned it since Dec 14 2012. So "different company" is true on the event date, but the link is not a secret.
@@ -25,6 +29,10 @@ Updated Thu Dec 10, 14:05 ET by the CTO session.
 - Relate 1.6.0 installed from the official installer (signature checked).
 - G0 checks on 1.6.0 pass: `import --graph-type` keeps `duns:string` leading zeros and refuses mistyped values and duplicate keys (untyped columns still drop zeros); `query --classify` gives r, w, s and runs nothing; a read-only CALL subquery classifies as r; date predicates inside `ANY SHORTEST` filter during the search; `serve --read-only --mcp stdio` works (tools: read_cypher, get_schema). relate-db 1.6.0 (Python) and @relate/relate-wasm 1.6.0 install.
 - Team set up: team/README.md, team/CONTRACT.md, team/STACK.md, briefs in team/briefs/.
+
+- Verified by the CTO (Thu 16:40 ET): relate found that Relate 1.6.0 applies a node predicate containing a subquery with its own WHERE (EXISTS { ... WHERE ... }, COUNT { ... WHERE ... }) after the ALL SHORTEST selector, not during the search, which the docs' path selector table says it should. I reran the repro (docs/upstream/relate_shortest_subquery_predicate.py): the plain list test and the bare pattern predicate return the 3-hop path, and the two subquery forms return nothing. Our templates work around it by computing the blocked products first and testing `NOT q.id IN blocked` inside the pattern, which is applied during the search. The draft upstream issue is in docs/upstream/ and is not filed, because filing is public (Hotragn's call).
+- Verified by the CTO (Thu 16:35 ET): tests/test_tools_real_store.py, 11 of 11 pass on store v1.1 (reference cross-check on every same-drug pair per date, and Python, Node WASM and headless Chrome return the same rows on 257 real calls). An earlier run had 2 failures because kg rebuilt the store during the run. The rerun on the finished store passed.
+- Store v1.1 (kg, Thu 15:40 ET): full DailyMed history dates, Source nodes, drug key fix. Store v2, which adds the label versions in force on the event dates, is fetching: 1,651 of about 4,263 versions at 16:37 ET, about 2.7 a second.
 
 ## In progress (sessions)
 - kg: ingest and store v1, dated labels, claim checks.
