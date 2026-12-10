@@ -1,0 +1,115 @@
+# RxTwin
+
+**Different company. Same plant.** RxTwin checks whether a backup drug comes from the same factory as the one that just went down. It reads FDA labels, the factories they name and FDA's registration list as one Relate graph, and gives a hospital buyer's AI agent typed tools that answer with a verdict and the path behind it.
+
+<!-- TODO before publishing: page link, judges link, video link, screenshot of the Fenwal path. -->
+
+Built on Relate 1.6.0 (pinned). The store is one file: `store/rxtwin.rl`.
+
+Credit where it is due, first: ProPublica's Rx Inspector already matched generic drugs to their factories with FDA establishment identifiers and DUNS numbers ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different brands is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+
+## The decision it helps
+
+A plant goes down. A hospital pharmacy buyer has hours to line up a backup supplier. The obvious move is to buy the same drug from a different company. That only helps if the other company's product is not made in the same plant.
+
+The label tells you, if you know where to look. Every FDA drug label is published as a structured file (SPL) that lists the establishments that make, pack and test the product, each with a DUNS number. FDA's registration list ties each DUNS to an address and a registered firm. RxTwin joins those records into one graph and answers the buyer's question with a verdict:
+
+| Verdict | Meaning |
+|---|---|
+| `SAME_PLANT` | The two labels name the same factory. If one goes down, so does the other. |
+| `SAME_REGISTRANT` | Different factories, registered to the same firm. |
+| `NO_SHARED_SOURCE` | Both labels name a factory, and they share neither a factory nor a registrant. |
+| `UNKNOWN` | A label names no factory. RxTwin does not guess. |
+
+The verdict comes from fixed Cypher, never from the model. Each answer carries the path that proves it, and a hash of the rows so anyone can check it again.
+
+## The case: Hurricane Helene and North Cove
+
+On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. Baxter called it "Baxter's largest manufacturing facility".
+
+Fenwal sells ACD-A, an anticoagulant used in blood collection (NDC 0942-0641). Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. On the event date, the printed label on Fenwal's 1000 mL bag (label version 6, in force from February 2022 to November 2025) read "Manufactured by: Baxter Healthcare Corporation, Deerfield, IL", Baxter's head office. The plant was only in the label's structured data: DUNS 059140764. FDA's registration list puts that DUNS at 65 Pitts Station Rd, Marion, NC, the North Cove plant.
+
+On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A "is manufactured at the Baxter North Cove facility located in Marion, NC", and that supply would stop on October 21. The US label's product code, 4B7891X, matches the Canadian code C4B7891X after its first letter. That corroborates the link. It does not prove they are the same item.
+
+Ask RxTwin:
+
+```
+$ make demo
+Verdict: SAME_PLANT
+On date: 2024-09-26
+  (Product 0942-0641, ACD-A) -[MADE_AT label 22805f0d... v6]-> (Site DUNS 059140764, Baxter Healthcare Corporation) <-[HIT]- (Event helene-2024)
+```
+
+<!-- TODO: replace with the final demo output once store v2 (dated spans) lands. -->
+
+Then `make verify` checks the same path live against openFDA and DailyMed.
+
+<!-- TODO: second case (Pfizer Rocky Mount), the no-ownership-tie pair (Arteriocyte and Terumo BCT), once kg confirms them in the store. -->
+
+## How it uses Relate
+
+- **Mode: single file.** `store/rxtwin.rl`, committed. One file is the simplest thing for a judge to clone, open with `relate query`, and serve with `relate serve --read-only --mcp stdio`.
+- **What the graph models:** `(Labeler)-[:LABELS]->(Product)-[:IS]->(Drug)`, `(Product)-[:MADE_AT {from, to, setid, version}]->(Site)-[:REGISTERED_BY]->(Registrant)`, `(Drug)-[:SUBSTITUTE]-(Drug)`, `(Event)-[:HIT]->(Site)`. Each `MADE_AT` edge carries the dates its label version was in force, so a question can be asked as of any date.
+- **Relate 1.6.0 features, each tested before we relied on it:**
+  - `relate import --graph-type`: the store refuses a mistyped value or a duplicate key. DUNS numbers stay 9-digit text (an untyped column turns 023648251 into 23648251).
+  - Relationship predicates inside shortest-path search: `nearest_independent_source` walks to the closest product whose label in force on a date names a factory outside the outage.
+  - `query --classify`: an agent's own Cypher runs only if Relate classifies it as a read. Our tests feed it CREATE, MERGE, FOREACH, LOAD CSV, a writing CALL subquery and DROP; all are refused.
+  - WASM transactions: the page takes a plant offline inside `begin()`, shows what breaks, then calls `rollback()`.
+  - Relate's MCP server (`relate serve --read-only --mcp stdio`) is the free-form Cypher tool our agent uses.
+
+<!-- TODO: link docs/relate.md with the PROFILE and timings. -->
+
+## Results
+
+<!-- TODO: the three-agent comparison (code sandbox, free-form Cypher, typed tools), frozen and pre-registered, with whatever it shows. -->
+
+## Try it
+
+<!-- TODO: hosted page link (after Hotragn approves publishing). -->
+
+From a clone, with Python 3.10 or newer and Relate 1.6.0:
+
+```
+git clone <repo> rxtwin && cd rxtwin
+make setup      # venv and pinned packages
+make demo       # the Fenwal verdict and path
+make verify     # the same path, rechecked live at openFDA and DailyMed
+make test       # every test
+make web        # the judge page at http://localhost:8000
+```
+
+No `make`? Each target is one line in the `Makefile`; run it directly, for example `.venv/bin/python -m rxtwin check 0942-0641 --against-event helene-2024`.
+
+Use it from an agent:
+
+```
+claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl
+claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl --read-only --mcp stdio
+```
+
+## For judges: each criterion and the command that shows it
+
+<!-- TODO: fill once every command is final and tested from a fresh clone. -->
+
+| Criterion | What to look at | Command or click |
+|---|---|---|
+| Relate and connected context (30) | | |
+| Functionality and completeness (25) | | |
+| Usefulness (20) | | |
+| Documentation and reproducibility (15) | | |
+| Creativity (10) | | |
+
+## Where the data lives
+
+- `store/rxtwin.rl`: the Relate store.
+- `data/csv/`: the typed CSVs the store is built from (`make store` rebuilds it in under a second).
+- `data/SOURCES.md`: every source, its URL, fetch date and licence. `make data` fetches everything again from openFDA, DailyMed, FDA and NLM.
+- `docs/sources.md`: every outside page the write-up relies on, with the exact quote and a file hash.
+
+## Limits
+
+<!-- TODO: share of injectable labels that name no factory (measured on store v2), allocation letters are allocation lists, labels can lag the plant, ATC4 is a therapeutic class not a substitution list, self-graded truth except the letters. -->
+
+## AI use
+
+<!-- TODO: models used for code, docs and the eval; what the running product does with and without a model. -->
