@@ -14,3 +14,6 @@ Work, in order:
 5. Red team: from Thu 14:00 ET, read team/out/*.md, README.md and web/ copy, and check every claim, number and quote against its source. Write findings in docs/claims.md as a table: claim, where it appears, source, status (checked, wrong, unverifiable). Repeat Fri morning.
 
 Use the exa, tavily, firecrawl or WebFetch tools for search and fetch. Never cite a page you did not open. Unverifiable means left out.
+
+## Added Thu 14:20 ET: the numbers page
+Own docs/numbers.md and the checker behind `make numbers` (`python -m docs.numbers --check`, so docs/ needs an __init__.py and a numbers.py). Design: one registry (docs/numbers.json or a table inside numbers.py) where each entry has an id, the value as printed, the Cypher query (run read-only on store/rxtwin.rl) or the script that computes it, and every place it appears (README.md, web copy, Devpost draft). `--check` recomputes each value and fails on any mismatch. Also scan README.md and web/ for numbers that have no registry entry and list them. Add a pytest that runs the check. Fill in entries as the store v2 and the eval results land; mark entries waiting on them as pending, never with a guessed value.
