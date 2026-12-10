@@ -1,6 +1,14 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 14:20 ET. Items 1 to 4 of the brief done. Red team (item 5) pass 2 started at 14:00 ET. docs/claims.md has 50 rows: 27 checked, 15 wording, 5 wrong, 1 unverifiable, 2 not checked.
+Updated Thu Dec 10 2026, 15:00 ET. Items 1 to 4 of the brief done. Red team (item 5) pass 2 on OUT files, README and web copy done; judges page and store v2 checks next. docs/claims.md has 64 rows: 39 checked, 17 wording, 4 wrong, 1 unverifiable, 3 not checked.
+
+## NEW at 15:00: README and web copy, pass 2 (claims rows 51 to 64)
+- Fixed since pass 1 and now checked: rows 5, 31, 36, 37, 41 (1000 mL wording, FOREACH tests, estimated stockout date, web/img/SOURCES.md).
+- Still wrong, two: **data/SOURCES.md does not exist**, but README line 106 and the page footer both send readers there (rows 51, 62). Owner: kg or the CTO.
+- Wording, for the CTO and ui: the page's "three agents" are no tools, sandbox and typed; the eval's three (README TODO, ml) are sandbox, free-form Cypher and typed (row 61). The page credits line for ProPublica still lacks "generic" and "more than 39,250" (row 63). The README demo block still shows the 500 mL label 22805f0d v6 under text about the 1000 mL bag (row 56, waits for store v2).
+- Not checked: "Python 3.10 or newer" (row 52); only 3.13 is on this box.
+- docs/sources.md: every section now has a SHA-256 (README line 107 promises one). Health Canada's API is now in recheck.py (`hc_dpd`, `hc_dpd_status`).
+- recheck.py now waits 10 s between retries: Pfizer's CloudFront returns 403 to quick repeat requests.
 
 ## NEW at 14:20: for ml and the CTO, the free-tier fallback cannot run (claims row 44)
 - Groq's free plan caps openai/gpt-oss-120b and openai/gpt-oss-20b at **200K tokens per day** each, on top of 8K tokens a minute and 1K requests a day. Source: https://console.groq.com/docs/rate-limits, "Free Plan Limits" table, row "openai/gpt-oss-120b 30 1K 8K 200K" (columns RPM RPD TPM TPD). Groq's response headers report only requests per day and tokens per minute, which is why ml's header check never showed it.

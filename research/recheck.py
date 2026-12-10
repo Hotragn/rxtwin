@@ -168,39 +168,48 @@ SOURCES = [
          "Compared to their U.S.-made counterparts, drugs offshored to South-East Asia are 56% more likely to face shortages, which last 130 days longer on average.",
          "Using detailed U.S. customs records from a proprietary source (Descartes Datamyne), I use text analysis techniques to identify injectable drug names in detailed descriptions of U.S. import shipments.",
      ], []),
+    # Health Canada Drug Product Database API (JSON, read as text).
+    ("hc_dpd", "https://health-products.canada.ca/api/drug/drugproduct/?din=00788139&lang=en&type=json",
+     "html", "63c60d0d16b4e19d2985403758a77caeb5fdba772276153f0d66d11f54b4b526", [
+         '"brand_name":"ANTICOAGULANT CITRATE DEXTROSE SOLUTION USP (ACD) FORMULA A"',
+         '"descriptor":"FOR USE WITH CYTAPHERESIS DEVICE ONLY"',
+         '"company_name":"FRESENIUS KABI AG"',
+     ], []),
+    ("hc_dpd_status", "https://health-products.canada.ca/api/drug/status/?id=11376&lang=en&type=json",
+     "html", "64967ea3caaf4631465a3ad8afabfeec0aedd3bcf0dee33c90346a673e8dd0e0", ['"status":"Marketed"'], []),
     ("verigraph", "https://neo4j.com/blog/developer/graph-used-right-built-fast-neo4j-at-hackwithbay-3-0/",
-     "html", "", [
+     "html", "2bd132e4551d62c6cdea45db72635c56387b9b5e553be6522cbc917e35595f15", [
          "the model literally cannot write a verdict the numbers don't support.",
          "Only deterministic Python (curator.py, graph.py) ever writes to Neo4j; the agent reads via natural-language-to-Cypher but never writes.",
      ], []),
-    ("dp_097", "https://devpost.com/software/no-substitute", "html", "", [
+    ("dp_097", "https://devpost.com/software/no-substitute", "html", "640ad635df480ed027d349315efe6c4a05fa57ae690389bd01567ec6c027bab6", [
         "No Substitute shows in one look that every pack of its equivalence group was on the list that day",
         "109 blackouts in 76 equivalence groups",
         "It never suggests a switch and never says what a pharmacy holds.",
     ], []),
-    ("dp_131", "https://devpost.com/software/same-batch", "html", "", [
+    ("dp_131", "https://devpost.com/software/same-batch", "html", "8962a9d87cca19aa5bc51331a3262ec28caf2e01930cdfb8b7b77c934be8dd79", [
         "pick two products and see whether they trace back to the same recall",
         "A Cypher ANY SHORTEST query can explain how",
     ], []),
-    ("dp_216", "https://devpost.com/software/first-call", "html", "", [
+    ("dp_216", "https://devpost.com/software/first-call", "html", "dcff64008487a8bc72a3eaa813e8e8c3c0aa71152d3962a447aea8372db5f6e0", [
         "57 of 57 against 3 of 57.",
         "Web search is an easy opponent, so a separate pre-registered run gave the model the public files and no graph. Its median run named 75 of Asheboro's 77 systems, and 39 of 78 from Greensboro's T.Z. Osborne outfall.",
         "A recursive SQL query could return these rows too.",
     ], []),
-    ("dp_216_agentdoc", "https://raw.githubusercontent.com/esbuilds/first-call/main/docs/agent.md", "html", "", [
+    ("dp_216_agentdoc", "https://raw.githubusercontent.com/esbuilds/first-call/main/docs/agent.md", "html", "58bca1f0828c5e096b3484e2d02cce7bb4783d929ef824a18f8f9089dd684cf7", [
         "with four file tools over seven of the public files the pipeline downloads, and with Relate's MCP server on the committed store.",
         "With the graph it made the right call 9 of 9 times",
     ], []),
-    ("dp_288", "https://devpost.com/software/relate-1l4i37", "html", "", [
+    ("dp_288", "https://devpost.com/software/relate-1l4i37", "html", "854b607824f1e8fb989626334f0707c0fdf17611402e4079a034fa54e990c47c", [
         "incident reports resolved 21/22 vs 9/22 for plain text search (0 vs 13 confidently wrong)",
         "Two AI agents, one memory.",
         "The running application uses no AI for its results",
     ], []),
-    ("dp_n36", "https://devpost.com/software/red-thread-f5a8km", "html", "", [
+    ("dp_n36", "https://devpost.com/software/red-thread-f5a8km", "html", "8f768c0781e8424ab81abe9b25b4d4031fe37a56cc6fb1544d28d69af143c5a5", [
         "text 86 of 108, the graph 106 of 108",
         "No grader model, no answer key written by hand.",
     ], []),
-    ("dp_n40", "https://devpost.com/software/vestigium-972ef1", "html", "", [
+    ("dp_n40", "https://devpost.com/software/vestigium-972ef1", "html", "b014d2ace4914e3e652d649385a694b15b714cabc50020902f2ee2bf0b109243", [
         "A graph alone does not make an agent reliable (54% with the agent's own Cypher, at 39× the tokens). A graph with deterministic checks does (100%).",
         "Rule-backed agent 100% vs 56% for an agent reading documents alone",
     ], []),
@@ -260,8 +269,9 @@ def norm(s):
 
 def fetch(url):
     # curl, not urllib: some hosts (Devpost) refuse Python's TLS client with 403.
+    # Pfizer's CloudFront answers 403 to quick repeat requests, hence the retry delay.
     ua = UA_SEC if "sec.gov" in url else UA_BROWSER
-    r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "90", "--retry", "3", "--retry-all-errors", "-A", ua, url],
+    r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "90", "--retry", "3", "--retry-delay", "10", "--retry-all-errors", "-A", ua, url],
                        capture_output=True, check=False)
     if r.returncode != 0:
         raise RuntimeError(f"curl exit {r.returncode}: {r.stderr.decode(errors='replace').strip()}")

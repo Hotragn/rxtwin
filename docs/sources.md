@@ -30,6 +30,7 @@ Opened by the research session on Thu Dec 10 2026 between 02:08 and 02:15 ET unl
 
 ### 1.3 Health Canada Drug Product Database, DIN 00788139
 - URL: https://health-products.canada.ca/api/drug/drugproduct/?din=00788139&lang=en&type=json and https://health-products.canada.ca/api/drug/status/?id=11376&lang=en&type=json
+- SHA-256 as fetched Dec 10 2026 14:11 ET: drugproduct 63c60d0d16b4e19d2985403758a77caeb5fdba772276153f0d66d11f54b4b526, status 64967ea3caaf4631465a3ad8afabfeec0aedd3bcf0dee33c90346a673e8dd0e0. Proving command: `python3 -I research/recheck.py hc_dpd hc_dpd_status`.
 - Supports: the Canadian product in the letters is a Fresenius Kabi product.
 - Values: brand_name "ANTICOAGULANT CITRATE DEXTROSE SOLUTION USP (ACD) FORMULA A", descriptor "FOR USE WITH CYTAPHERESIS DEVICE ONLY", company_name "FRESENIUS KABI AG", status "Marketed".
 
@@ -150,7 +151,7 @@ Plain summary for the write-up: Fenwal was Baxter's blood business until Feb 200
 - Quotes:
   - "a destructive tornado that damaged predominantly the warehouse portion of its Rocky Mount manufacturing facility on July 19."
   - "The Rocky Mount facility produces nearly 50 high-quality medicines including anesthesia, analgesia, and micronutrients."
-  - "These medicines make up about 25 percent of Pfizer's sterile injectables used in U.S. hospitals, which equates to approximately 8 percent of the U.S. hospital supply."
+  - "These medicines make up about 25 percent of Pfizer's sterile injectables used in U.S. hospitals, which equates to approximately 8 percent of the U.S. hospital supply." (supports calling Rocky Mount a sterile injectables plant)
 
 ### 3.3 Other labelers whose labels name the Rocky Mount plant
 - Rayner Surgical Inc., Omidria, NDC 82604-600, set id f25d7a42-da2a-7310-e053-2995a90a590f v2 (effective 2023-07-07): manufacture establishments "Hospira" DUNS 093132819 and "Patheon Manufacturing Services LLC" DUNS 079415560. SHA-256 2a996c9eb85e9e979f9cc2fc7e9a321dea9a6b3b3a7a4e9f769b15b53b4f9f47.
@@ -180,6 +181,7 @@ Proving command for every quote in this section: `python3 -I research/recheck.py
 ### 5.1 ProPublica, Rx Inspector methodology
 - "How We Created a Tool That Tells You Where Your Generic Drugs Were Made", by Brandon Roberts, Nick McMillan, Ruth Talbot, Kevin Uhrmacher and Ken Schwencke, ProPublica, December 18, 2025.
 - URL: https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology
+- SHA-256: 3f8a02f0d9953977481b41208b55e204180c6c29ad8bb4602689bf4582b0a973 (HTML)
 - What they did, in their words:
   - The FDA registration list "has two numeric identifiers: the FDA Establishment Identifier and a Dun & Bradstreet, or DUNS, number."
   - "For repackaged or relabeled drugs, we traced back to the original label using the source NDC code."
@@ -197,10 +199,13 @@ Proving command for every quote in this section: `python3 -I research/recheck.py
 
 ### 5.3 VeriGraph (past Neo4j hackathon winner)
 - Neo4j blog, "Graph used right & built fast: Neo4j at HackwithBay 3.0", Jeremy Adams, July 10, 2026: https://neo4j.com/blog/developer/graph-used-right-built-fast-neo4j-at-hackwithbay-3-0/
+- SHA-256 as fetched Dec 10 2026 14:11 ET: 2bd132e4551d62c6cdea45db72635c56387b9b5e553be6522cbc917e35595f15 (HTML)
 - Quotes: "the model literally cannot write a verdict the numbers don't support." and "Only deterministic Python (curator.py, graph.py) ever writes to Neo4j; the agent reads via natural-language-to-Cypher but never writes."
 - What we take: our verdicts come from fixed Cypher, never from the model.
 
 ### 5.4 Gallery entries (Relate hackathon, Devpost)
+
+SHA-256 of each page as fetched Dec 10 2026 14:11 ET (Devpost pages change their bytes between fetches, so the quotes decide; proving command `python3 -I research/recheck.py dp_097 dp_131 dp_216 dp_216_agentdoc dp_288 dp_n36 dp_n40`, 0 failed checks): #97 640ad635df48..., #131 8962a9d87cca..., #216 dcff64008487..., #216 agent doc 58bca1f0828c..., #288 854b607824f1..., N36 8f768c0781e8..., N40 b014d2ace491.... Full hashes are in research/recheck.py.
 
 | Entry | URL | What it did (quoted from its live page) | Why we credit it |
 |---|---|---|---|
