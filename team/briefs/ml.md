@@ -17,3 +17,7 @@ Work, in order:
 6. docs/method.md and docs/results.md in plain words, including the tie or loss if that is what happens.
 
 Done means: frozen manifest committed before scoring, full results with CIs in docs/results.md, tapes in web/tapes/ (ask ui for the path) with hashes that replay, and a judge can rerun a 10-question check with their own key using one documented command.
+
+## Added Thu 03:20 ET: model spend and model choice (from Hotragn)
+- Use the Gemini and Groq keys on this box as far as their capacity allows. If you need more capacity, Adaption credits or open-weight models hosted elsewhere are allowed. Pick the best mix yourself and record why in docs/method.md. No payment of any kind without asking the CTO first, who asks Hotragn.
+- Keep the agent model-agnostic. It must work with any tool-calling model, and a stronger model should only make results better. Good evidence of this: run the typed-tools arm (and, if capacity allows, all three arms) on more than one model, for example a strong Gemini model and an open-weight model on Groq, and report each separately. The headline comparison still uses one model for all three arms.
