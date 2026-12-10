@@ -25,9 +25,9 @@ The verdict comes from fixed Cypher, never from the model. Each answer carries t
 
 ## The case: Hurricane Helene and North Cove
 
-On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. Baxter called it "Baxter's largest manufacturing facility".
+On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. In Baxter's own words: "Opened in 1972, North Cove is Baxter's largest manufacturing facility".
 
-Fenwal sells ACD-A, an anticoagulant used in blood collection (NDC 0942-0641). Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. On the event date, the printed label on Fenwal's 1000 mL bag (label version 6, in force from February 2022 to November 2025) read "Manufactured by: Baxter Healthcare Corporation, Deerfield, IL", Baxter's head office. The plant was only in the label's structured data: DUNS 059140764. FDA's registration list puts that DUNS at 65 Pitts Station Rd, Marion, NC, the North Cove plant.
+Fenwal sells ACD-A, an anticoagulant used in blood collection (NDC 0942-0641). Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. On the event date, the printed label on Fenwal's 1000 mL bag (label version 6, in force from February 2022 to November 2025) read "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA". That names the company, not the plant. The plant was only in the label's structured data: DUNS 059140764. FDA's registration list puts that DUNS at 65 Pitts Station Rd, Marion, North Carolina, the address of the plant Baxter calls North Cove.
 
 On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A "is manufactured at the Baxter North Cove facility located in Marion, NC", and that supply would stop on October 21. The US label's product code, 4B7891X, matches the Canadian code C4B7891X after its first letter. That corroborates the link. It does not prove they are the same item.
 
