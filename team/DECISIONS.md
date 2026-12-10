@@ -18,3 +18,11 @@
 - Arteriocyte and Terumo: both labels are 2025 versions, so say "today's labels".
 - Rayner's Omidria label names two manufacturers, Hospira Rocky Mount and Patheon. Say "names Hospira's Rocky Mount plant as one of two manufacturers".
 - Rocky Mount counts on the event date wait for store v2. Do not print "12 of 12" as an event-date number.
+
+## Thu 14:00 ET: two bags, one NDC (research claims row 5, wrong as first written)
+- NDC 0942-0641 covers two Fenwal ACD-A bags, both with labels in force on 2024-09-26:
+  - 1000 mL bag, set ab19b011 v6, CODE 4B7891X: printed "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA". It names the company, not the plant.
+  - 500 mL bag, set 22805f0d v6, CODE 4B7898Q: printed "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Road Marion, North Carolina 28752".
+- Both labels' structured data name DUNS 059140764. That is what the graph reads, whatever the print says.
+- Always say which bag. The opening uses the 1000 mL bag (it matches the Canadian code C4B7891X) and adds one line: the 500 mL bag of the same NDC printed the Marion address. The demo output and the text next to it must cite the same label.
+- The letter's Oct 21 date is an "Estimated Stockout Date". Say "estimated".
