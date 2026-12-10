@@ -175,6 +175,10 @@ def compute(e: dict, ctx: Ctx, sources_text: str):
             f, needle = lit["file_contains"]
             if norm(needle) not in norm((ROOT / f).read_text(encoding="utf-8", errors="replace")):
                 raise ValueError(f"{f} does not contain {needle!r}")
+        if "line_count" in lit:
+            n = len((ROOT / lit["line_count"]).read_text(encoding="utf-8").splitlines())
+            if str(n) != e["value"]:
+                raise ValueError(f"{lit['line_count']} has {n} lines")
         return e["value"]
     raise ValueError(f"unknown kind {kind}")
 
