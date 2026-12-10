@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import sys
+import threading
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -98,9 +99,10 @@ def fetch_version(sid, v):
     if not xs:
         open(path + ".404", "w").close()
         return
-    with open(path + ".part", "wb") as f:
+    tmp = "%s.part.%d.%d" % (path, os.getpid(), threading.get_ident())  # unique per job
+    with open(tmp, "wb") as f:
         f.write(z.read(xs[0]))
-    os.replace(path + ".part", path)
+    os.replace(tmp, path)  # atomic; if another job wrote it first, same bytes win
 
 
 def seed(sids):
@@ -132,6 +134,7 @@ def versions_phase(sids):
             v = in_force(hist, d)
             if v is not None and v != cur and not os.path.exists(version_path(sid, v)):
                 jobs.append(("ver", sid, v))
+    jobs = sorted(set(jobs))  # the same old version can be in force on both event dates: fetch it once
     print("version jobs:", sum(j[0] == "cur" for j in jobs), "newer current files,",
           sum(j[0] == "ver" for j in jobs), "event-date versions", flush=True)
     pool_map(lambda j: fetch_current(j[1]) if j[0] == "cur" else fetch_version(j[1], j[2]), jobs, "versions")
@@ -139,8 +142,15 @@ def versions_phase(sids):
 
 def pool_map(fn, items, name):
     t0 = time.time()
+
+    def safe(x):  # one failed job is logged and skipped; the rerun picks it up from the cache
+        try:
+            return fn(x)
+        except Exception as e:
+            print("JOB FAILED", x, repr(e), flush=True)
+
     with ThreadPoolExecutor(WORKERS) as ex:
-        for i, _ in enumerate(ex.map(fn, items)):
+        for i, _ in enumerate(ex.map(safe, items)):
             if i % 250 == 0:
                 print(time.strftime("%H:%M:%S"), name, i, "of", len(items), round(time.time() - t0), "s", flush=True)
     print(time.strftime("%H:%M:%S"), name, "done", len(items), round(time.time() - t0), "s", flush=True)

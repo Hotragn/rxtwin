@@ -37,16 +37,25 @@ def _parse(path):
     return path, r
 
 
+def _key(path):
+    st = os.stat(os.path.join(paths.ROOT, path))
+    return "%s|%d|%d" % (path, st.st_size, st.st_mtime_ns)  # a refreshed file at the same path parses again
+
+
 def parse_all(files):
     cache_path = os.path.join(paths.DERIVED, "parsed.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
-    todo = sorted(set(files) - set(cache))
+    keys = {f: _key(f) for f in files}
+    todo = sorted(f for f in files if keys[f] not in cache)
     if todo:
         with Pool(8) as p:
             for path, r in p.imap_unordered(_parse, todo, chunksize=20):
-                cache[path] = r
-        json.dump(cache, open(cache_path, "w"))
-    return cache
+                cache[keys[path]] = r
+        cache = {k: v for k, v in cache.items() if k in set(keys.values())}
+        tmp = cache_path + ".part"
+        json.dump(cache, open(tmp, "w"))
+        os.replace(tmp, cache_path)
+    return {f: cache[keys[f]] for f in files}
 
 
 def decrs():

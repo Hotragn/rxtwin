@@ -56,7 +56,7 @@ def get(url, cache=None, tries=5, timeout=30, refresh=False):
             log_fetch(url, len(body))
             if cache:
                 os.makedirs(os.path.dirname(cache), exist_ok=True)
-                tmp = cache + ".part"
+                tmp = "%s.part.%d.%d" % (cache, os.getpid(), threading.get_ident())
                 with open(tmp, "wb") as f:
                     f.write(body)
                 os.replace(tmp, cache)

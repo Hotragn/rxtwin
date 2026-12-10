@@ -1,0 +1,146 @@
+{
+ "queries": {
+  "fenwal_acda_north_cove": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id:'0942-0641'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2024-09-26') < m.to OR m.to = date('9999-12-31')\nRETURN l.name AS labeler, m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to,\n s.duns AS duns, m.from <= date('2024-09-26') < m.to AS in_force_on_helene ORDER BY setid, version",
+  "fenwal_acda_label_record": "MATCH (p:Product {id:'0942-0641'})\nRETURN p.label_setid AS setid, p.label_version AS version, [d IN p.label_from | toString(d)] AS from,\n [d IN p.label_to | toString(d)] AS to",
+  "north_cove_on_helene": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[m:MADE_AT]->(s:Site {duns:'059140764'})\nWHERE m.from <= date('2024-09-26') < m.to\nRETURN '2024-09-26' AS day, count(DISTINCT p) AS products, count(DISTINCT l) AS labelers,\n collect(DISTINCT l.name) AS labeler_names, count(DISTINCT m.setid) AS labels",
+  "north_cove_today": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[m:MADE_AT]->(s:Site {duns:'059140764'})\nWHERE m.from <= date('9999-12-30') < m.to\nRETURN '9999-12-30' AS day, count(DISTINCT p) AS products, count(DISTINCT l) AS labelers,\n collect(DISTINCT l.name) AS labeler_names, count(DISTINCT m.setid) AS labels",
+  "rocky_mount_on_tornado": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[m:MADE_AT]->(s:Site {duns:'093132819'})\nWHERE m.from <= date('2023-07-19') < m.to\nRETURN '2023-07-19' AS day, count(DISTINCT p) AS products, count(DISTINCT l) AS labelers,\n collect(DISTINCT l.name) AS labeler_names, count(DISTINCT m.setid) AS labels",
+  "rocky_mount_today": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[m:MADE_AT]->(s:Site {duns:'093132819'})\nWHERE m.from <= date('9999-12-30') < m.to\nRETURN '9999-12-30' AS day, count(DISTINCT p) AS products, count(DISTINCT l) AS labelers,\n collect(DISTINCT l.name) AS labeler_names, count(DISTINCT m.setid) AS labels",
+  "injectable_labels_naming_no_factory": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'})\nUNWIND range(0, size(coalesce(p.label_setid, [])) - 1) AS i\nWITH p, p.label_setid[i] AS sid, p.label_to[i] AS t WHERE t = date('9999-12-31')\nOPTIONAL MATCH (p)-[m:MADE_AT {setid: sid}]->() WHERE m.to = date('9999-12-31')\nWITH sid, count(m) AS k\nWITH sid, sum(k) AS made\nRETURN count(*) AS current_injectable_labels, sum(CASE WHEN made = 0 THEN 1 ELSE 0 END) AS name_no_factory,\n round(1000.0 * sum(CASE WHEN made = 0 THEN 1 ELSE 0 END) / count(*)) / 10 AS pct_no_factory",
+  "pfizer_letter_on_tornado": "MATCH (:Source {id:'pfizer-rocky-mount-2024-01-17'})-[:ABOUT]->(p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') < m.to\nWITH p, collect(DISTINCT s.duns) AS duns,\n any(i IN range(0, size(coalesce(p.label_from, [])) - 1)\n     WHERE p.label_from[i] <= date('2023-07-19') < p.label_to[i]) AS on_record\nRETURN '2023-07-19' AS day, count(p) AS letter_products_in_store,\n sum(CASE WHEN on_record THEN 1 ELSE 0 END) AS with_label_on_record,\n sum(CASE WHEN '093132819' IN duns THEN 1 ELSE 0 END) AS name_the_plant,\n sum(CASE WHEN on_record AND size(duns) = 0 THEN 1 ELSE 0 END) AS name_no_factory,\n collect(CASE WHEN on_record AND NOT '093132819' IN duns THEN p.id + ' ' + toString(duns) END) AS others",
+  "pfizer_letter_today": "MATCH (:Source {id:'pfizer-rocky-mount-2024-01-17'})-[:ABOUT]->(p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('9999-12-30') < m.to\nWITH p, collect(DISTINCT s.duns) AS duns,\n any(i IN range(0, size(coalesce(p.label_from, [])) - 1)\n     WHERE p.label_from[i] <= date('9999-12-30') < p.label_to[i]) AS on_record\nRETURN '9999-12-30' AS day, count(p) AS letter_products_in_store,\n sum(CASE WHEN on_record THEN 1 ELSE 0 END) AS with_label_on_record,\n sum(CASE WHEN '093132819' IN duns THEN 1 ELSE 0 END) AS name_the_plant,\n sum(CASE WHEN on_record AND size(duns) = 0 THEN 1 ELSE 0 END) AS name_no_factory,\n collect(CASE WHEN on_record AND NOT '093132819' IN duns THEN p.id + ' ' + toString(duns) END) AS others",
+  "baxter_letter_on_helene": "MATCH (:Source {id:'baxter-allocation-2024-10-01'})-[:ABOUT]->(p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') < m.to\nWITH p, collect(DISTINCT s.duns) AS duns,\n any(i IN range(0, size(coalesce(p.label_from, [])) - 1)\n     WHERE p.label_from[i] <= date('2024-09-26') < p.label_to[i]) AS on_record\nRETURN '2024-09-26' AS day, count(p) AS letter_products_in_store,\n sum(CASE WHEN on_record THEN 1 ELSE 0 END) AS with_label_on_record,\n sum(CASE WHEN '059140764' IN duns THEN 1 ELSE 0 END) AS name_the_plant,\n sum(CASE WHEN on_record AND size(duns) = 0 THEN 1 ELSE 0 END) AS name_no_factory,\n collect(CASE WHEN on_record AND NOT '059140764' IN duns THEN p.id + ' ' + toString(duns) END) AS others"
+ },
+ "results": {
+  "fenwal_acda_north_cove": [
+   {
+    "labeler": "Fenwal, Inc.",
+    "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+    "version": 6,
+    "from": "2022-02-14",
+    "to": "9999-12-31",
+    "duns": "059140764",
+    "in_force_on_helene": true
+   },
+   {
+    "labeler": "Fenwal, Inc.",
+    "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+    "version": 7,
+    "from": "2025-11-26",
+    "to": "9999-12-31",
+    "duns": "059140764",
+    "in_force_on_helene": false
+   }
+  ],
+  "fenwal_acda_label_record": [
+   {
+    "setid": [
+     "22805f0d-ba58-41ea-b245-19980abcda22",
+     "ab19b011-0a51-4f04-9881-d9fc7cae95ae"
+    ],
+    "version": [
+     6,
+     7
+    ],
+    "from": [
+     "2022-02-14",
+     "2025-11-26"
+    ],
+    "to": [
+     "9999-12-31",
+     "9999-12-31"
+    ]
+   }
+  ],
+  "north_cove_on_helene": [
+   {
+    "day": "2024-09-26",
+    "products": 14,
+    "labelers": 2,
+    "labeler_names": [
+     "Fenwal, Inc.",
+     "Baxter Healthcare Corporation"
+    ],
+    "labels": 9
+   }
+  ],
+  "north_cove_today": [
+   {
+    "day": "9999-12-30",
+    "products": 75,
+    "labelers": 2,
+    "labeler_names": [
+     "Baxter Healthcare Corporation",
+     "Fenwal, Inc."
+    ],
+    "labels": 37
+   }
+  ],
+  "rocky_mount_on_tornado": [
+   {
+    "day": "2023-07-19",
+    "products": 19,
+    "labelers": 2,
+    "labeler_names": [
+     "Rayner Surgical Inc.",
+     "Hospira, Inc."
+    ],
+    "labels": 11
+   }
+  ],
+  "rocky_mount_today": [
+   {
+    "day": "9999-12-30",
+    "products": 138,
+    "labelers": 5,
+    "labeler_names": [
+     "Rayner Surgical Inc.",
+     "Omeros Corporation",
+     "ICU Medical Inc.",
+     "Hospira, Inc."
+    ],
+    "labels": 97
+   }
+  ],
+  "injectable_labels_naming_no_factory": [
+   {
+    "current_injectable_labels": 5924,
+    "name_no_factory": 2981,
+    "pct_no_factory": 50.3
+   }
+  ],
+  "pfizer_letter_on_tornado": [
+   {
+    "day": "2023-07-19",
+    "letter_products_in_store": 12,
+    "with_label_on_record": 2,
+    "name_the_plant": 2,
+    "name_no_factory": 0,
+    "others": []
+   }
+  ],
+  "pfizer_letter_today": [
+   {
+    "day": "9999-12-30",
+    "letter_products_in_store": 12,
+    "with_label_on_record": 12,
+    "name_the_plant": 12,
+    "name_no_factory": 0,
+    "others": []
+   }
+  ],
+  "baxter_letter_on_helene": [
+   {
+    "day": "2024-09-26",
+    "letter_products_in_store": 81,
+    "with_label_on_record": 9,
+    "name_the_plant": 7,
+    "name_no_factory": 0,
+    "others": [
+     "0338-9147 [988899845]",
+     "0338-9143 [988899845]"
+    ]
+   }
+  ]
+ }
+}
