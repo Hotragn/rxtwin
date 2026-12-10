@@ -60,7 +60,7 @@ Key output: nine PASS lines, `RESULT: all papers resolve`. (The arXiv API was th
 Worth reading for the ml session: CodeAct reports code actions beat JSON or text tool calls by "up to 20% higher success rate" across 17 models. The pandas arm is a strong baseline and may tie or win. Say so before the result, not after.
 
 ### Item 4. docs/sources.md
-Every outside URL with open date, what it supports, exact quotes and SHA-256. 35 sources, 119 checks, all re-runnable by `python3 -I research/recheck.py` (needs network, curl, pdftotext). HTML pages change bytes on every fetch (FDA, Devpost), so for HTML the quotes are the check and a hash change is only a note.
+Every outside URL with open date, what it supports, exact quotes and SHA-256. 35 sources and 122 checks, all re-runnable by `python3 -I research/recheck.py` (needs network, curl, pdftotext). Last full run Thu 08:15 ET: `RESULT: 0 failed checks`. HTML pages change bytes on every fetch (FDA, Devpost), so for HTML the quotes are the check and a hash change is only a note.
 
 ## Not done yet
 - Item 5, red team: from 14:00 ET. Read team/out/*.md, README.md, web/ copy, docs/numbers.md; check every claim against its source; write docs/claims.md. Repeat Fri morning.
