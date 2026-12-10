@@ -8,6 +8,7 @@ Updated Thu Dec 10, 02:40 ET by the CTO session.
 - The demo video waits for your go, and will show only the real product and real results.
 
 ## Done
+- Private remote github.com/Hotragn/same-plant (origin, master). The CTO pushes with team/bin/safe_push.sh, which checks the repo is still private, refuses tracked .env and context/ files, and scans history for the real key values on this box and for key-shaped strings.
 - Relate 1.6.0 installed from the official installer (signature checked).
 - G0 checks on 1.6.0 pass: `import --graph-type` keeps `duns:string` leading zeros and refuses mistyped values and duplicate keys (untyped columns still drop zeros); `query --classify` gives r, w, s and runs nothing; a read-only CALL subquery classifies as r; date predicates inside `ANY SHORTEST` filter during the search; `serve --read-only --mcp stdio` works (tools: read_cypher, get_schema). relate-db 1.6.0 (Python) and @relate/relate-wasm 1.6.0 install.
 - Team set up: team/README.md, team/CONTRACT.md, team/STACK.md, briefs in team/briefs/.
