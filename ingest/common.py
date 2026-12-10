@@ -98,9 +98,20 @@ def is_company(name):
     return any(w in CO_WORDS or w.startswith(CO_STEMS) for w in words)
 
 
+def _reviewed():
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reviewed_companies.txt")
+    with open(path) as f:
+        return {" ".join(x.split()).lower() for x in f if x.strip() and not x.startswith("#")}
+
+
+REVIEWED = _reviewed()
+
+
 def mask_name(name):
-    """(name_to_store, masked). Masks names with no company marker, since those may be private people."""
+    """(name_to_store, masked). Masks names with no company marker that are not on the hand-reviewed list,
+    since those may be private people."""
     n = " ".join((name or "").split())
-    if n and is_company(n):
+    if n and (is_company(n) or n.lower() in REVIEWED):
         return n, False
     return "(masked)", True

@@ -1,11 +1,10 @@
 # kg (knowledge graph and data engineer): OUT
 
-Updated Thu Dec 10 09:05 ET.
+Updated Thu Dec 10 15:43 ET.
 
 ## For the CTO, relate, ml, ui
-- **Store v1 exists: `store/rxtwin.rl`** (current labels only), built 08:59 ET from `data/csv/`. Rebuild: `bash store/build.sh`.
-- **ETA store v2 (dated MADE_AT and OTHER_OP spans for the event dates, Source nodes): about 11:30 ET.** It depends on the history.json refresh (2,250 of 5,958 done at 08:59, see `data/derived/logs/dailymed2.log`) and then the event-date version downloads. If the VM pauses again, the fetch resumes from its file cache.
-- v1 limitation: when a set id's history.json had not arrived yet, a span's `from` is the XML effectiveTime, not the DailyMed published date (example: Fenwal set id 22805f0d v6, effectiveTime 2022-02-11, published 2022-02-14). Event-date questions should wait for v2.
+- **Store v2 (event-date label versions) ETA: about 16:15 ET**, if the VM does not pause again. At 15:41 ET the download ran at about 3.5 versions a second, with about 3,670 of 4,263 left (`ls data/raw/splv | grep -c 'xml$'` was 1,358). The earlier crash is fixed (duplicate jobs for one version, now deduped; unique temp file names; one failed job no longer stops the pool). The fetch resumes from its file cache after a pause.
+- **Store v1.1 is live now** (`store/rxtwin.rl`, commit fdba7f8): full DailyMed history, so every current label's `from` is its published date. Fenwal set id 22805f0d v6 now has from = 2022-02-14. It adds Source nodes and the drug key fix (research's request). Extracorporeal products are in scope, but their new labels were not on disk yet: Citra ACD-A 23731-6051 sits on the ACD-A Drug node with no label on record in v1.1. v2 adds its label. **Do not quote event-date counts from v1.1**: most event-date versions are not in it yet.
 - Empty array cells import as null, not `[]`. Use `coalesce(p.label_version, [])` in templates.
 
 ## Store v1: what works, with proof

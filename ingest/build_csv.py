@@ -211,10 +211,14 @@ def build():
 
     # Labelers for products whose current label failed to fetch or parse: fall back to the openFDA name
     have = {n for _, n in labels}
+    by_name = {}
+    for lid, (d, nm) in sorted(labelers.items()):
+        if d:
+            by_name.setdefault(nm.upper(), lid)  # reuse a labeler with a DUNS rather than split a company
     for ndc in prod:
         if ndc not in have:
             lname = by_ndc[ndc][0].get("labeler_name") or ""
-            lid = "LN:" + lname.upper()
+            lid = by_name.get(lname.upper(), "LN:" + lname.upper())
             labelers.setdefault(lid, ("", lname))
             labels.add((lid, ndc))
 
