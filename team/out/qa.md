@@ -1,7 +1,15 @@
 # qa (testing and QA): OUT
 
-Updated Thu Dec 10, 14:20 ET. Round 1 of the brief, items 1 and 2 rechecked after the CTO's fixes. Full table: docs/qa_report.md. Store v1, page on the live WASM engine in the working tree, eval not run.
+Updated Thu Dec 10, 16:40 ET (VM paused twice since 14:20: about 80 and 55 minutes). Round 1 of the brief, items 1 and 2 rechecked after the CTO's fixes. Full table: docs/qa_report.md. Store v1, page on the live WASM engine in the working tree, eval not run.
 Note: my session lost about 3 hours (10:55 to 13:50 ET, VM pause or dropped connection). Round 1 findings were rechecked at HEAD 5061b75 before writing.
+
+## Round 2 so far (fresh clone of fdba7f8, store v1.1, 14:20 to 16:40 ET)
+- FIXED: `make web-data` works on a fresh clone: `wrote web/data/graph.json: 11689 nodes, 29775 relationships, 40 steps, graph_sha256 9bb2add9...` (item 2).
+- FIXED: `make verify` leaves the clone clean: `responses saved in /tmp/rxtwin-verify-0942-0641-... (pass --save to keep them in tests/fixtures/live)` (item 7, relate e392eeb).
+- FIXED: rxtwin.egg-info is now in .gitignore (CTO 883c823).
+- `make demo` on v1.1: SAME_PLANT, 22805f0d v6 "2022-02-14 to now" (published date now, was effectiveTime 2022-02-11), rows_sha256 34e2d21f.... Still the 500 mL set id until v2.
+- `make test`: `124 passed, 3 skipped, 24 deselected in 152.68s` (the 24 deselected are tests/e2e, marked slow). It took 16 s at round 1; finding out which tests are slow (could be the VM).
+- Round 2 at the newest HEAD (numbers, replay, page) is running.
 
 ## For the owners: what breaks for a judge today (most severe first)
 
