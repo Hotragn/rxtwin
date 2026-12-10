@@ -1,0 +1,439 @@
+{
+ "schema": "rxtwin.templates/v1",
+ "note": "The single source of every typed tool's Cypher. Python (rxtwin/tools.py), the MCP server and the browser (web/wasm) all read this file. A date is in force on d when from <= d < to.",
+ "tools": {
+  "find_product": {
+   "description": "Find products by NDC, product name, generic name, labeler name or drug id. Returns up to `limit` products, exact NDC matches first.",
+   "params": {
+    "text": {
+     "kind": "text",
+     "required": true
+    },
+    "limit": {
+     "kind": "limit",
+     "default": 10,
+     "max": 50
+    }
+   },
+   "derived": {
+    "ndcs": "ndc_candidates(text)"
+   },
+   "cypher": [
+    "MATCH (p:Product)",
+    "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "OPTIONAL MATCH (p)-[:IS]->(d:Drug)",
+    "WITH p, l, d",
+    "WHERE p.id IN $ndcs OR toUpper(p.name) CONTAINS $text OR toUpper(p.generic) CONTAINS $text OR toUpper(l.name) CONTAINS $text OR d.id CONTAINS $text",
+    "WITH p, l, d, CASE WHEN p.id IN $ndcs THEN 0 ELSE 1 END AS rank",
+    "ORDER BY rank, p.name, p.id",
+    "LIMIT $limit",
+    "RETURN p.id AS ndc, p.name AS name, l.name AS labeler, d.id AS drug_id"
+   ]
+  },
+  "who_makes": {
+   "description": "The factories (sites with a manufacture operation) named by the label versions of one product in force on a date, with each site's FDA registrant. status is NAMED, or LABEL_NAMES_NO_FACTORY when no label in force names a factory.",
+   "params": {
+    "ndc": {
+     "kind": "ndc",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    }
+   },
+   "cypher": [
+    "OPTIONAL MATCH (x:Product) WHERE x.id IN $ndc",
+    "WITH collect(x.id) AS found",
+    "WITH [c IN $ndc WHERE c IN found][0] AS pid, date($on_date) AS d",
+    "MATCH (p:Product {id: pid})",
+    "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "OPTIONAL MATCH (s)-[:REGISTERED_BY]->(g:Registrant)",
+    "RETURN p.id AS ndc, l.name AS labeler, s.duns AS site_duns, s.name AS site_name, g.name AS registrant, g.duns AS registrant_duns,",
+    "       toString(m.from) AS from, toString(m.to) AS to, m.setid AS setid, m.version AS version, toString(d) AS on_date,",
+    "       CASE WHEN s IS NULL THEN 'LABEL_NAMES_NO_FACTORY' ELSE 'NAMED' END AS status",
+    "ORDER BY site_duns, setid, version"
+   ]
+  },
+  "check_backup_list": {
+   "description": "For each (current, candidate) pair of products, compare the factories named by the labels in force on a date. verdict: SAME_PLANT (a shared factory), SAME_REGISTRANT (no shared factory, but a factory of each is registered by the same FDA registrant), NO_SHARED_SOURCE (both labels name a factory and nothing is shared), UNKNOWN (a label in force names no factory), NOT_FOUND (an NDC is not in the store). Each row is one path that proves the verdict.",
+   "params": {
+    "pairs": {
+     "kind": "pairs",
+     "required": true,
+     "max": 500
+    },
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    }
+   },
+   "cypher": [
+    "UNWIND range(0, size($pairs) - 1) AS pi",
+    "WITH pi, $pairs[pi] AS pair, date($on_date) AS d",
+    "CALL (pair) {",
+    "  OPTIONAL MATCH (x:Product) WHERE x.id IN pair.current",
+    "  RETURN collect(x.id) AS found_a",
+    "}",
+    "CALL (pair) {",
+    "  OPTIONAL MATCH (x:Product) WHERE x.id IN pair.candidate",
+    "  RETURN collect(x.id) AS found_b",
+    "}",
+    "WITH pi, pair, d, [c IN pair.current WHERE c IN found_a][0] AS a_id, [c IN pair.candidate WHERE c IN found_b][0] AS b_id",
+    "OPTIONAL MATCH (a:Product {id: a_id})",
+    "OPTIONAL MATCH (b:Product {id: b_id})",
+    "OPTIONAL MATCH (la:Labeler)-[:LABELS]->(a)",
+    "OPTIONAL MATCH (lb:Labeler)-[:LABELS]->(b)",
+    "CALL (a, b, d) {",
+    "  OPTIONAL MATCH p = (a)-[m1:MADE_AT]->(:Site)<-[m2:MADE_AT]-(b) WHERE m1.from <= d AND m1.to > d AND m2.from <= d AND m2.to > d",
+    "  RETURN collect(p) AS plant_paths",
+    "}",
+    "CALL (a, b, d) {",
+    "  OPTIONAL MATCH p = (a)-[m1:MADE_AT]->(s1:Site)-[:REGISTERED_BY]->(:Registrant)<-[:REGISTERED_BY]-(s2:Site)<-[m2:MADE_AT]-(b) WHERE s1 <> s2 AND m1.from <= d AND m1.to > d AND m2.from <= d AND m2.to > d",
+    "  RETURN collect(p) AS reg_paths",
+    "}",
+    "CALL (a, d) {",
+    "  OPTIONAL MATCH p = (a)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  OPTIONAL MATCH q = (a)-[m]->(s)-[:REGISTERED_BY]->(:Registrant)",
+    "  RETURN collect(coalesce(q, p)) AS a_paths",
+    "}",
+    "CALL (b, d) {",
+    "  OPTIONAL MATCH p = (b)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  OPTIONAL MATCH q = (b)-[m]->(s)-[:REGISTERED_BY]->(:Registrant)",
+    "  RETURN collect(coalesce(q, p)) AS b_paths",
+    "}",
+    "WITH pi, pair, d, a, b, la, lb, plant_paths, reg_paths, a_paths, b_paths,",
+    "     CASE WHEN a IS NULL OR b IS NULL THEN 'NOT_FOUND'",
+    "          WHEN size(a_paths) = 0 OR size(b_paths) = 0 THEN 'UNKNOWN'",
+    "          WHEN a = b THEN 'SAME_PLANT'",
+    "          WHEN size(plant_paths) > 0 THEN 'SAME_PLANT'",
+    "          WHEN size(reg_paths) > 0 THEN 'SAME_REGISTRANT'",
+    "          ELSE 'NO_SHARED_SOURCE' END AS verdict",
+    "WITH pi, pair, d, a, b, la, lb, verdict,",
+    "     CASE WHEN verdict = 'SAME_PLANT' AND a = b THEN [p IN a_paths | {fact: 'SAME_PRODUCT', side: 'both', p: p}] ELSE CASE verdict",
+    "       WHEN 'SAME_PLANT' THEN [p IN plant_paths | {fact: 'SHARED_SITE', side: 'both', p: p}]",
+    "       WHEN 'SAME_REGISTRANT' THEN [p IN reg_paths | {fact: 'SHARED_REGISTRANT', side: 'both', p: p}]",
+    "       WHEN 'NOT_FOUND' THEN [{fact: 'NOT_FOUND', side: CASE WHEN a IS NULL THEN 'current' ELSE 'candidate' END, p: null}]",
+    "       ELSE [p IN a_paths | {fact: 'OWN_FACTORY', side: 'current', p: p}] + [p IN b_paths | {fact: 'OWN_FACTORY', side: 'candidate', p: p}]",
+    "            + CASE WHEN size(a_paths) = 0 THEN [{fact: 'NO_FACTORY_ON_LABEL', side: 'current', p: null}] ELSE [] END",
+    "            + CASE WHEN size(b_paths) = 0 THEN [{fact: 'NO_FACTORY_ON_LABEL', side: 'candidate', p: null}] ELSE [] END",
+    "     END END AS proofs",
+    "UNWIND proofs AS proof",
+    "WITH pi, pair, d, a, b, la, lb, verdict, proof.fact AS fact, proof.side AS side, proof.p AS p",
+    "RETURN pi AS pair, pair.current_input AS current_input, pair.candidate_input AS candidate_input,",
+    "       a.id AS current_ndc, la.name AS current_labeler, b.id AS candidate_ndc, lb.name AS candidate_labeler,",
+    "       toString(d) AS on_date, verdict, fact, side,",
+    "       CASE WHEN p IS NULL THEN [] ELSE [n IN nodes(p) | {label: labels(n)[0], key: n.id, name: n.name}] END AS nodes,",
+    "       CASE WHEN p IS NULL THEN [] ELSE [r IN relationships(p) | {type: type(r), from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version}] END AS rels",
+    "ORDER BY pair, side, fact, CASE WHEN p IS NULL THEN '' ELSE reduce(k = '', n IN nodes(p) | k + n.id + '>') + reduce(k = '', r IN relationships(p) | k + coalesce(r.setid, '') + ':' + coalesce(toString(r.version), '') + '>') END"
+   ]
+  },
+  "check_against_event": {
+   "description": "Compare one product's factories, as named by its labels in force on a date (default: the event's date), with the plants an event hit. verdict: SAME_PLANT (the label names a plant the event hit), SAME_REGISTRANT (a named factory has the same FDA registrant as a hit plant), NO_SHARED_SOURCE, UNKNOWN (the label names no factory), NOT_FOUND.",
+   "params": {
+    "ndc": {
+     "kind": "ndc",
+     "required": true
+    },
+    "event": {
+     "kind": "event",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": null
+    }
+   },
+   "cypher": [
+    "OPTIONAL MATCH (x:Product) WHERE x.id IN $ndc",
+    "WITH collect(x.id) AS found",
+    "WITH [c IN $ndc WHERE c IN found][0] AS pid",
+    "OPTIONAL MATCH (a:Product {id: pid})",
+    "OPTIONAL MATCH (e:Event {id: $event})",
+    "OPTIONAL MATCH (la:Labeler)-[:LABELS]->(a)",
+    "WITH a, e, la, CASE WHEN $on_date IS NOT NULL THEN date($on_date) WHEN e IS NOT NULL THEN e.date ELSE date($today) END AS d",
+    "CALL (a, e, d) {",
+    "  OPTIONAL MATCH p = (a)-[m:MADE_AT]->(:Site)<-[:HIT]-(e) WHERE m.from <= d AND m.to > d",
+    "  RETURN collect(p) AS plant_paths",
+    "}",
+    "CALL (a, e, d) {",
+    "  OPTIONAL MATCH p = (a)-[m:MADE_AT]->(s1:Site)-[:REGISTERED_BY]->(:Registrant)<-[:REGISTERED_BY]-(s2:Site)<-[:HIT]-(e) WHERE s1 <> s2 AND m.from <= d AND m.to > d",
+    "  RETURN collect(p) AS reg_paths",
+    "}",
+    "CALL (a, d) {",
+    "  OPTIONAL MATCH p = (a)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  OPTIONAL MATCH q = (a)-[m]->(s)-[:REGISTERED_BY]->(:Registrant)",
+    "  RETURN collect(coalesce(q, p)) AS a_paths",
+    "}",
+    "CALL (e) {",
+    "  OPTIONAL MATCH p = (e)-[:HIT]->(s:Site)",
+    "  OPTIONAL MATCH q = (e)-[h]->(s)-[:REGISTERED_BY]->(:Registrant)",
+    "  RETURN collect(coalesce(q, p)) AS e_paths",
+    "}",
+    "WITH a, e, la, d, plant_paths, reg_paths, a_paths, e_paths,",
+    "     CASE WHEN a IS NULL OR e IS NULL THEN 'NOT_FOUND'",
+    "          WHEN size(a_paths) = 0 THEN 'UNKNOWN'",
+    "          WHEN size(plant_paths) > 0 THEN 'SAME_PLANT'",
+    "          WHEN size(reg_paths) > 0 THEN 'SAME_REGISTRANT'",
+    "          ELSE 'NO_SHARED_SOURCE' END AS verdict",
+    "WITH a, e, la, d, verdict,",
+    "     CASE verdict",
+    "       WHEN 'SAME_PLANT' THEN [p IN plant_paths | {fact: 'SHARED_SITE', side: 'both', p: p}]",
+    "       WHEN 'SAME_REGISTRANT' THEN [p IN reg_paths | {fact: 'SHARED_REGISTRANT', side: 'both', p: p}]",
+    "       WHEN 'NOT_FOUND' THEN [{fact: 'NOT_FOUND', side: CASE WHEN a IS NULL THEN 'product' ELSE 'event' END, p: null}]",
+    "       WHEN 'UNKNOWN' THEN [{fact: 'NO_FACTORY_ON_LABEL', side: 'product', p: null}] + [p IN e_paths | {fact: 'EVENT_SITE', side: 'event', p: p}]",
+    "       ELSE [p IN a_paths | {fact: 'OWN_FACTORY', side: 'product', p: p}] + [p IN e_paths | {fact: 'EVENT_SITE', side: 'event', p: p}]",
+    "     END AS proofs",
+    "UNWIND proofs AS proof",
+    "WITH a, e, la, d, verdict, proof.fact AS fact, proof.side AS side, proof.p AS p",
+    "RETURN a.id AS ndc, la.name AS labeler, e.id AS event, e.name AS event_name, toString(d) AS on_date, verdict, fact, side,",
+    "       CASE WHEN p IS NULL THEN [] ELSE [n IN nodes(p) | {label: labels(n)[0], key: n.id, name: n.name}] END AS nodes,",
+    "       CASE WHEN p IS NULL THEN [] ELSE [r IN relationships(p) | {type: type(r), from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version}] END AS rels",
+    "ORDER BY side, fact, CASE WHEN p IS NULL THEN '' ELSE reduce(k = '', n IN nodes(p) | k + n.id + '>') + reduce(k = '', r IN relationships(p) | k + coalesce(r.setid, '') + ':' + coalesce(toString(r.version), '') + '>') END"
+   ]
+  },
+  "plant_exposure": {
+   "description": "Every product and labeler whose label in force on a date names a plant as a factory. The plant is given by its 9-digit DUNS or by part of its name.",
+   "params": {
+    "plant": {
+     "kind": "duns_or_name",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    }
+   },
+   "cypher": [
+    "MATCH (s:Site)",
+    "WHERE s.duns = $duns OR ($name IS NOT NULL AND toUpper(s.name) CONTAINS $name)",
+    "WITH s, date($on_date) AS d",
+    "MATCH (p:Product)-[m:MADE_AT]->(s) WHERE m.from <= d AND m.to > d",
+    "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "OPTIONAL MATCH (p)-[:IS]->(dr:Drug)",
+    "OPTIONAL MATCH (s)-[:REGISTERED_BY]->(g:Registrant)",
+    "RETURN s.duns AS site_duns, s.name AS site_name, g.name AS registrant, p.id AS ndc, p.name AS product, l.name AS labeler, dr.id AS drug_id,",
+    "       toString(m.from) AS from, toString(m.to) AS to, m.setid AS setid, m.version AS version, toString(d) AS on_date",
+    "ORDER BY site_duns, labeler, ndc, setid, version"
+   ]
+  },
+  "label_history": {
+   "description": "Every label version we hold for one product, with the dates it was in force and the sites it named: role factory (a manufacture operation, MADE_AT) or other (pack, label, analysis and the like, OTHER_OP).",
+   "params": {
+    "ndc": {
+     "kind": "ndc",
+     "required": true
+    }
+   },
+   "cypher": [
+    "OPTIONAL MATCH (x:Product) WHERE x.id IN $ndc",
+    "WITH collect(x.id) AS found",
+    "WITH [c IN $ndc WHERE c IN found][0] AS pid",
+    "MATCH (p:Product {id: pid})-[m:MADE_AT|OTHER_OP]->(s:Site)",
+    "RETURN p.id AS ndc, m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to,",
+    "       CASE type(m) WHEN 'MADE_AT' THEN 'factory' ELSE 'other' END AS role, s.duns AS site_duns, s.name AS site_name, m.ops AS ops",
+    "ORDER BY setid, version, role, site_duns"
+   ]
+  },
+  "nearest_independent_source": {
+   "description": "Independent factories for a product, nearest first. A factory is independent when it is not the product's own factory, not a plant the event hit, and not registered by the same FDA registrant as either. For each independent factory, the rows give the nearest other products that name it on the date: hops 3 is the same drug, hops 4 is one therapeutic-substitute hop. A candidate product is kept only if none of its factories in force is avoided. The search is a shortest path whose dated label edges are filtered inside the search. verdict: FOUND, NONE_FOUND, UNKNOWN (the product's own label names no factory, so independence cannot be checked), NOT_FOUND.",
+   "params": {
+    "ndc": {
+     "kind": "ndc",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": null
+    },
+    "avoid_event": {
+     "kind": "event",
+     "default": null
+    },
+    "limit": {
+     "kind": "limit",
+     "default": 20,
+     "max": 100
+    }
+   },
+   "cypher": [
+    "OPTIONAL MATCH (x:Product) WHERE x.id IN $ndc",
+    "WITH collect(x.id) AS found",
+    "WITH [c IN $ndc WHERE c IN found][0] AS pid",
+    "OPTIONAL MATCH (start:Product {id: pid})",
+    "OPTIONAL MATCH (e:Event {id: $avoid_event})",
+    "WITH start, e, CASE WHEN $on_date IS NOT NULL THEN date($on_date) WHEN e IS NOT NULL THEN e.date ELSE date($today) END AS d",
+    "CALL (start, d) {",
+    "  OPTIONAL MATCH (start)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  RETURN collect(DISTINCT s.id) AS own_sites",
+    "}",
+    "CALL (e) {",
+    "  OPTIONAL MATCH (e)-[:HIT]->(s:Site)",
+    "  RETURN collect(DISTINCT s.id) AS event_sites",
+    "}",
+    "WITH start, e, d, own_sites, event_sites, own_sites + [x IN event_sites WHERE NOT x IN own_sites] AS avoid_sites",
+    "CALL (avoid_sites) {",
+    "  OPTIONAL MATCH (s:Site)-[:REGISTERED_BY]->(g:Registrant) WHERE s.id IN avoid_sites",
+    "  RETURN collect(DISTINCT g.id) AS avoid_regs",
+    "}",
+    "OPTIONAL MATCH path = ALL SHORTEST (start)-[:IS]->(:Drug)-[:SUBSTITUTE]-{0,1}(:Drug)<-[:IS]-(q:Product WHERE q <> start AND NOT EXISTS { MATCH (q)-[m0:MADE_AT]->(x:Site) WHERE m0.from <= d AND m0.to > d AND (x.id IN avoid_sites OR EXISTS { MATCH (x)-[:REGISTERED_BY]->(g:Registrant) WHERE g.id IN avoid_regs }) })-[m:MADE_AT WHERE m.from <= d AND m.to > d]->(s:Site)",
+    "WITH start, e, d, avoid_sites, avoid_regs, own_sites, path, q, m, s",
+    "OPTIONAL MATCH (lq:Labeler)-[:LABELS]->(q)",
+    "OPTIONAL MATCH (s)-[:REGISTERED_BY]->(gs:Registrant)",
+    "WITH start, e, d, avoid_sites, avoid_regs, own_sites, path, q, s, lq, gs,",
+    "     CASE WHEN start IS NULL OR ($avoid_event IS NOT NULL AND e IS NULL) THEN 'NOT_FOUND' WHEN size(own_sites) = 0 THEN 'UNKNOWN' END AS early",
+    "WITH start, e, d, avoid_sites, avoid_regs, early, collect(CASE WHEN early IS NULL AND path IS NOT NULL THEN {path: path, q: q, s: s, lq: lq, gs: gs} END) AS found",
+    "WITH start, e, d, avoid_sites, avoid_regs, coalesce(early, CASE WHEN size(found) > 0 THEN 'FOUND' ELSE 'NONE_FOUND' END) AS verdict, found",
+    "UNWIND CASE WHEN verdict = 'FOUND' THEN found ELSE [null] END AS f",
+    "WITH start, e, d, avoid_sites, avoid_regs, verdict, f",
+    "ORDER BY length(f.path), f.q.id, f.s.id",
+    "LIMIT $limit",
+    "RETURN start.id AS ndc, toString(d) AS on_date, e.id AS avoid_event, avoid_sites, avoid_regs AS avoid_registrants, verdict,",
+    "       f.q.id AS candidate_ndc, f.q.name AS candidate_name, f.lq.name AS candidate_labeler,",
+    "       f.s.duns AS site_duns, f.s.name AS site_name, f.gs.name AS registrant,",
+    "       CASE WHEN f IS NULL THEN null ELSE length(f.path) END AS hops,",
+    "       CASE WHEN f IS NULL THEN null ELSE length(f.path) = 3 END AS same_drug,",
+    "       CASE WHEN f IS NULL THEN [] ELSE [n IN nodes(f.path) | {label: labels(n)[0], key: n.id, name: n.name}] END AS nodes,",
+    "       CASE WHEN f IS NULL THEN [] ELSE [r IN relationships(f.path) | {type: type(r), from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version}] END AS rels"
+   ]
+  },
+  "outage_impact": {
+   "description": "For an event, every product whose label in force on the date (default: the event's date) names a hit plant as a factory, with its nearest independent source found by the same shortest-path search, or none.",
+   "params": {
+    "event": {
+     "kind": "event",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": null
+    }
+   },
+   "cypher": [
+    "MATCH (e:Event {id: $event})",
+    "WITH e, CASE WHEN $on_date IS NOT NULL THEN date($on_date) ELSE e.date END AS d",
+    "MATCH (e)-[:HIT]->(:Site)<-[mh:MADE_AT]-(start:Product) WHERE mh.from <= d AND mh.to > d",
+    "WITH DISTINCT e, d, start",
+    "CALL (start, e, d) {",
+    "  CALL (start, d) {",
+    "    OPTIONAL MATCH (start)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "    RETURN collect(DISTINCT s.id) AS own_sites",
+    "  }",
+    "  CALL (e) {",
+    "    OPTIONAL MATCH (e)-[:HIT]->(s:Site)",
+    "    RETURN collect(DISTINCT s.id) AS event_sites",
+    "  }",
+    "  WITH start, e, d, own_sites, event_sites, own_sites + [x IN event_sites WHERE NOT x IN own_sites] AS avoid_sites",
+    "  CALL (avoid_sites) {",
+    "    OPTIONAL MATCH (s:Site)-[:REGISTERED_BY]->(g:Registrant) WHERE s.id IN avoid_sites",
+    "    RETURN collect(DISTINCT g.id) AS avoid_regs",
+    "  }",
+    "  OPTIONAL MATCH path = ALL SHORTEST (start)-[:IS]->(:Drug)-[:SUBSTITUTE]-{0,1}(:Drug)<-[:IS]-(q:Product WHERE q <> start AND NOT EXISTS { MATCH (q)-[m0:MADE_AT]->(x:Site) WHERE m0.from <= d AND m0.to > d AND (x.id IN avoid_sites OR EXISTS { MATCH (x)-[:REGISTERED_BY]->(g:Registrant) WHERE g.id IN avoid_regs }) })-[m:MADE_AT WHERE m.from <= d AND m.to > d]->(s:Site)",
+    "  WITH path, q, s",
+    "  ORDER BY length(path), q.id, s.id",
+    "  LIMIT 1",
+    "  RETURN q.id AS candidate_ndc, s.duns AS candidate_site_duns, s.name AS candidate_site_name, length(path) AS hops",
+    "}",
+    "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(start)",
+    "OPTIONAL MATCH (start)-[:IS]->(dr:Drug)",
+    "OPTIONAL MATCH (lq:Labeler)-[:LABELS]->(:Product {id: candidate_ndc})",
+    "RETURN e.id AS event, toString(d) AS on_date, start.id AS ndc, start.name AS product, l.name AS labeler, dr.id AS drug_id,",
+    "       CASE WHEN candidate_ndc IS NULL THEN 'NONE_FOUND' ELSE 'FOUND' END AS verdict,",
+    "       candidate_ndc, lq.name AS candidate_labeler, candidate_site_duns, candidate_site_name, hops",
+    "ORDER BY verdict DESC, drug_id, labeler, ndc"
+   ]
+  },
+  "plants_you_cant_lose": {
+   "description": "Drugs where every label in force that names a factory names the same single plant: the buyer's single points of failure. Sorted by how many labelers sell the drug. plant_drugs is how many listed drugs that plant is the only named factory for. products_no_factory counts products of the drug whose label names no factory. With an event, down is true when the event hit that plant.",
+   "params": {
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    },
+    "limit": {
+     "kind": "limit",
+     "default": 50,
+     "max": 500
+    },
+    "avoid_event": {
+     "kind": "event",
+     "default": null
+    }
+   },
+   "cypher": [
+    "WITH date($on_date) AS d",
+    "OPTIONAL MATCH (e:Event {id: $avoid_event})",
+    "CALL (e) {",
+    "  OPTIONAL MATCH (e)-[:HIT]->(s:Site)",
+    "  RETURN collect(s.id) AS down_sites",
+    "}",
+    "MATCH (dr:Drug)<-[:IS]-(p:Product)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "WITH d, down_sites, dr, collect(DISTINCT s) AS sites, collect(DISTINCT p) AS prods",
+    "WHERE size(sites) = 1",
+    "WITH d, down_sites, dr, sites[0] AS s, prods",
+    "CALL (dr, prods) {",
+    "  MATCH (dr)<-[:IS]-(p2:Product)",
+    "  WHERE NOT p2 IN prods",
+    "  RETURN count(p2) AS products_no_factory",
+    "}",
+    "CALL (prods) {",
+    "  UNWIND prods AS p",
+    "  OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "  RETURN count(DISTINCT l) AS labelers",
+    "}",
+    "CALL (dr) {",
+    "  OPTIONAL MATCH (dr)-[:SUBSTITUTE]-(sub:Drug)",
+    "  RETURN count(DISTINCT sub) AS substitutes",
+    "}",
+    "OPTIONAL MATCH (s)-[:REGISTERED_BY]->(g:Registrant)",
+    "WITH collect({drug_id: dr.id, drug: dr.name, site_duns: s.duns, site_name: s.name, registrant: g.name, labelers: labelers, products: size(prods),",
+    "              products_no_factory: products_no_factory, substitutes: substitutes, down: s.id IN down_sites, on_date: toString(d)}) AS rs",
+    "UNWIND rs AS r",
+    "WITH r, size([x IN rs WHERE x.site_duns = r.site_duns]) AS plant_drugs",
+    "ORDER BY r.down DESC, r.labelers DESC, r.products DESC, r.drug_id",
+    "LIMIT $limit",
+    "RETURN r.drug_id AS drug_id, r.drug AS drug, r.site_duns AS site_duns, r.site_name AS site_name, r.registrant AS registrant,",
+    "       r.labelers AS labelers, r.products AS products, r.products_no_factory AS products_no_factory, r.substitutes AS substitutes,",
+    "       plant_drugs, r.down AS down, r.on_date AS on_date"
+   ]
+  }
+ },
+ "aliases": {
+  "check_backup": {
+   "of": "check_backup_list",
+   "description": "Compare the factories of a current product and a candidate backup, as named by the labels in force on a date. Same verdicts and rows as check_backup_list for one pair.",
+   "params": {
+    "current_ndc": {
+     "kind": "ndc_text",
+     "required": true
+    },
+    "candidate_ndc": {
+     "kind": "ndc_text",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    }
+   },
+   "pairs": [
+    [
+     "current_ndc",
+     "candidate_ndc"
+    ]
+   ]
+  }
+ },
+ "notes": {
+  "SAME_PLANT": "Both labels name the same factory. If that plant goes down, this backup goes down with it.",
+  "SAME_REGISTRANT": "No shared factory, but a factory of each is registered with the FDA by the same company.",
+  "NO_SHARED_SOURCE": "Both labels name at least one factory, and they share no factory and no registrant.",
+  "UNKNOWN": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence.",
+  "NOT_FOUND": "An NDC or event id is not in the store.",
+  "FOUND": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit.",
+  "NONE_FOUND": "No product of the same drug or of one therapeutic substitute names an independent factory on that date.",
+  "LABEL_NAMES_NO_FACTORY": "No label of this product in force on that date names a factory.",
+  "NAMED": "The labels in force on that date name these factories."
+ }
+}
