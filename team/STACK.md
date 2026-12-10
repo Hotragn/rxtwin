@@ -21,3 +21,13 @@ Each choice names the reason. Sessions add their own sections and reasons. The C
 
 ## Agent providers: bring your own key
 - Adapters for Anthropic, OpenAI-compatible APIs (Groq and others) and Gemini. Judges use whichever key they have. The eval model and the reason for picking it are in docs/method.md.
+
+## Relate's agent features (decided Thu 03:35 ET)
+- The free-form Cypher arm talks to Relate's own MCP server (`relate serve --read-only --mcp stdio`), not a wrapper we wrote, with `query --classify` in front as a second gate.
+- The typed tools ship as our own stdio MCP server beside it, plus a project skill (SKILL.md) a judge's coding agent can install, next to Relate's embedded skill bundle (`relate skill install`).
+- A Relate command extension (`relate run ...`) only if it is clean on 1.6.0.
+
+## Agent runtime
+- LiteLLM, if it keeps the loop simple, for one tool-calling loop across Gemini, Groq, Anthropic, OpenAI, Ollama and vLLM endpoints. "Any model works" is a requirement, and LiteLLM covers it with one adapter.
+- No LangGraph or LangChain: the loop is one agent with a tool budget, and a graph framework would add parts without making answers better. No vLLM: there is no GPU on this box.
+- The judge demo needs no key: recorded real runs replayed with live hash checks, plus typed tools run live in the browser.
