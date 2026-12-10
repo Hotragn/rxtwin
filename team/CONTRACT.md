@@ -91,3 +91,10 @@ Every tool returns JSON: `{"tool", "args" (normalized), "template_id", "rows": [
 - research and CTO: `make numbers` (`python -m docs.numbers --check`).
 - everyone: `make test` runs all of pytest. Keep your tests fast; mark slow or network tests with `@pytest.mark.slow` or `@pytest.mark.network` (skipped by default).
 If a command signature does not fit, put a request in your OUT file and the CTO will change the Makefile.
+
+## 8. Interfaces settled by the CTO (Thu 07:00 ET)
+- Tapes: `web/data/tapes/<case>-<arm>.json` in the shape ui proposed in team/out/ui.md (`{case, arm, model, provider, recorded_at, question, store_sha256, steps: [...], final_answer}`, each tool step's `result` is the full tool JSON from section 4). ml writes them, ui reads them.
+- Scoreboard: ml writes `web/data/results.json` alongside docs/results.md; the page reads the JSON.
+- Browser module: relate builds `web/wasm/rxtwin.js` with `init`, `runTool`, `whatIf` exactly as ui proposed in team/out/ui.md, unless relate finds a reason to change it, in which case relate writes the change in its OUT file and tells ui.
+- Canonical hash: `rows_sha256` = SHA-256 of `json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`. Dates are ISO strings, integers stay integers, no floats unless rounded in Cypher. relate confirms this in docs/relate.md and in a test; the page recomputes it with SubtleCrypto and must match byte for byte.
+- CSV file names and headers: kg follows the names relate listed in team/out/relate.md ("Requests" to kg) unless kg has a reason not to, written in kg.md. Event id for Helene: `helene-2024`; for Rocky Mount: `rocky-mount-2023`.
