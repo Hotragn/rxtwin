@@ -22,14 +22,13 @@ import os
 import re
 import subprocess
 import sys
-import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "dl", "recheck")
 UA_BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
-UA_SEC = "sameplant-research-check admin@example.org"  # SEC asks for a contact-style UA; generic on purpose
+UA_SEC = "rxtwin-research-check admin@example.org"  # SEC asks for a contact-style UA; generic on purpose
 NS = "{urn:hl7-org:v3}"
 
 # key, url, kind, recorded sha256 (Dec 10 2026), quotes that must appear
@@ -117,6 +116,59 @@ SOURCES = [
      "html", "53a10a581f6e1b4958744a5dacfc943788b8c38fccc3e510571929c1da21183b", [
          "today announced that it has completed the sale of OMIDRIA (phenylephrine and ketorolac intraocular solution) 1.0%/0.3% to Rayner Surgical Group Inc., an affiliate of Rayner Surgical Group Limited.",
      ], []),
+    # Prior work we credit
+    ("propublica", "https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology",
+     "html", "3f8a02f0d9953977481b41208b55e204180c6c29ad8bb4602689bf4582b0a973", [
+         "How We Created a Tool That Tells You Where Your Generic Drugs Were Made",
+         "December 18, 2025",
+         "It also has two numeric identifiers: the FDA Establishment Identifier and a Dun & Bradstreet, or DUNS, number.",
+         "For repackaged or relabeled drugs, we traced back to the original label using the source NDC code.",
+         "In total, we were able to match more than 39,250 products to a manufacturing facility.",
+         "Thus, Rx Inspector does not include brand-name or over-the-counter drugs, at least for now.",
+     ], []),
+    ("galdin_2023", "https://events.bse.eu/live/files/4821-a-galdinpdf",
+     "pdf", "3488869b0bf8a99af131305b55103a375c9dda6a15a1cabb2f69ee3b97c8ff2b", [
+         "Resilience of Global Supply Chains and Generic Drug Shortages",
+         "Job Market Paper November 14, 2023",
+         "Compared to their U.S.-made counterparts, drugs offshored to South-East Asia are 56% more likely to face shortages, which last 130 days longer on average.",
+         "Using detailed U.S. customs records from a proprietary source (Descartes Datamyne), I use text analysis techniques to identify injectable drug names in detailed descriptions of U.S. import shipments.",
+     ], []),
+    ("verigraph", "https://neo4j.com/blog/developer/graph-used-right-built-fast-neo4j-at-hackwithbay-3-0/",
+     "html", "", [
+         "the model literally cannot write a verdict the numbers don't support.",
+         "Only deterministic Python (curator.py, graph.py) ever writes to Neo4j; the agent reads via natural-language-to-Cypher but never writes.",
+     ], []),
+    ("dp_097", "https://devpost.com/software/no-substitute", "html", "", [
+        "No Substitute shows in one look that every pack of its equivalence group was on the list that day",
+        "109 blackouts in 76 equivalence groups",
+        "It never suggests a switch and never says what a pharmacy holds.",
+    ], []),
+    ("dp_131", "https://devpost.com/software/same-batch", "html", "", [
+        "pick two products and see whether they trace back to the same recall",
+        "A Cypher ANY SHORTEST query can explain how",
+    ], []),
+    ("dp_216", "https://devpost.com/software/first-call", "html", "", [
+        "57 of 57 against 3 of 57.",
+        "Web search is an easy opponent, so a separate pre-registered run gave the model the public files and no graph. Its median run named 75 of Asheboro's 77 systems, and 39 of 78 from Greensboro's T.Z. Osborne outfall.",
+        "A recursive SQL query could return these rows too.",
+    ], []),
+    ("dp_216_agentdoc", "https://raw.githubusercontent.com/esbuilds/first-call/main/docs/agent.md", "html", "", [
+        "with four file tools over seven of the public files the pipeline downloads, and with Relate's MCP server on the committed store.",
+        "With the graph it made the right call 9 of 9 times",
+    ], []),
+    ("dp_288", "https://devpost.com/software/relate-1l4i37", "html", "", [
+        "incident reports resolved 21/22 vs 9/22 for plain text search (0 vs 13 confidently wrong)",
+        "Two AI agents, one memory.",
+        "The running application uses no AI for its results",
+    ], []),
+    ("dp_n36", "https://devpost.com/software/red-thread-f5a8km", "html", "", [
+        "text 86 of 108, the graph 106 of 108",
+        "No grader model, no answer key written by hand.",
+    ], []),
+    ("dp_n40", "https://devpost.com/software/vestigium-972ef1", "html", "", [
+        "A graph alone does not make an agent reliable (54% with the agent's own Cypher, at 39× the tokens). A graph with deterministic checks does (100%).",
+        "Rule-backed agent 100% vs 56% for an agent reading documents alone",
+    ], []),
 ]
 
 # key, url, expected (setid, version, effective, labeler DUNS, {manufacture DUNS}), printed-text quotes
@@ -168,10 +220,13 @@ def norm(s):
 
 
 def fetch(url):
+    # curl, not urllib: some hosts (Devpost) refuse Python's TLS client with 403.
     ua = UA_SEC if "sec.gov" in url else UA_BROWSER
-    req = urllib.request.Request(url, headers={"User-Agent": ua})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+    r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "90", "--retry", "2", "-A", ua, url],
+                       capture_output=True, check=False)
+    if r.returncode != 0:
+        raise RuntimeError(f"curl exit {r.returncode}: {r.stderr.decode(errors='replace').strip()}")
+    return r.stdout
 
 
 def to_text(data, kind, path):
