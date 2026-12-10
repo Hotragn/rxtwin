@@ -38,3 +38,13 @@ def test_verify_says_when_the_label_changed_since_the_build():
     res = verify("0942-0641", store_like(duns="023648251", versions=(5, 6)), Fetcher(LIVE, offline=True))
     details = {h["setid"]: h["detail"] for h in res["hops"][1:]}
     assert details[SETIDS[1]].startswith("label changed since the store was built")
+
+
+def test_a_live_run_writes_outside_the_repo_unless_save_is_given():
+    from rxtwin.verify import LIVE_DIR, response_folder
+    live = response_folder("0942-0641")
+    assert LIVE_DIR not in live.parents and live.exists() and not any(live.iterdir())
+    live.rmdir()
+    assert response_folder("0942-0641", save=True) == LIVE_DIR / "0942-0641"
+    assert response_folder("0942-0641", offline=True) == LIVE_DIR / "0942-0641"
+    assert response_folder("0942-0641", "x/y", offline=True) == Path("x/y")

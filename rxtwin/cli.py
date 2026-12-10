@@ -141,7 +141,8 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser("verify", help="recheck a product's labeler and factories live at openFDA and DailyMed")
     v.add_argument("ndc")
     v.add_argument("--offline", action="store_true", help="replay saved responses instead of fetching")
-    v.add_argument("--dir", help="where responses are saved (default tests/fixtures/live/<ndc>)")
+    v.add_argument("--save", action="store_true", help="keep the live responses in tests/fixtures/live/<ndc> (default: a temp folder)")
+    v.add_argument("--dir", help="folder for the responses (overrides the default; --offline reads from it)")
     wi = sub.add_parser("whatif", help="take a plant offline in a rolled-back transaction and show what breaks")
     wi.add_argument("duns")
     wi.add_argument("--date")
@@ -183,13 +184,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     tools = Tools(args.store)
     if args.cmd == "verify":
-        from .verify import LIVE_DIR, Fetcher, verify
+        from .verify import Fetcher, response_folder, verify
         try:
             store_result = tools.who_makes(args.ndc)
         finally:
             tools.close()
         ndc = store_result["rows"][0]["ndc"] if store_result["rows"] else store_result["args"]["ndc"]
-        folder = Path(args.dir) if args.dir else LIVE_DIR / ndc
+        folder = response_folder(ndc, args.dir, offline=args.offline, save=args.save)
         res = verify(ndc, store_result, Fetcher(folder, offline=args.offline))
         if args.json:
             print(json.dumps(res, indent=1, ensure_ascii=False))
@@ -203,7 +204,10 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     print(f"  factory   {mark}: set id {h['setid']} store v{h.get('store_versions')} {h['store_duns']}, "
                           f"DailyMed v{h.get('live_version')} {h['live_duns']} ({h['detail']})")
-            print(f"  responses saved in {folder}")
+            if args.offline:
+                print(f"  replayed from {folder}")
+            else:
+                print(f"  responses saved in {folder}" + ("" if args.save or args.dir else " (pass --save to keep them in tests/fixtures/live)"))
         return 0 if res["verified"] else 1
     try:
         if args.cmd == "check" and args.against:

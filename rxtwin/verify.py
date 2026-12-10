@@ -6,7 +6,7 @@ operation (NCI code C43360) for this NDC.
 Then compare with what the store says (who_makes, today). The SPL parser here is written separately
 from ingest/, so a parsing bug on one side shows up as a mismatch.
 
-Responses are saved (default tests/fixtures/live/<ndc>/) so a test can replay them offline.
+A live run saves the responses in a temp folder, or with --save in tests/fixtures/live/<ndc>/, where the\ntests replay them offline.
 """
 from __future__ import annotations
 
@@ -93,6 +93,16 @@ def manufacture_duns(spl: dict, ndc: str) -> list[str]:
             if op["code"] == MANUFACTURE and est["duns"] and (not op["products"] or ndc in op["products"]):
                 out.add(est["duns"])
     return sorted(out)
+
+
+def response_folder(ndc: str, folder: str | Path | None = None, offline: bool = False, save: bool = False) -> Path:
+    """Where verify reads or writes responses. A plain live run never touches the repo."""
+    if folder:
+        return Path(folder)
+    if offline or save:
+        return LIVE_DIR / ndc
+    import tempfile
+    return Path(tempfile.mkdtemp(prefix=f"rxtwin-verify-{ndc}-"))
 
 
 class Fetcher:
