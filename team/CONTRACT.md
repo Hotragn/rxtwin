@@ -1,0 +1,78 @@
+# Contract: the shared shapes every session builds against
+
+Owner: CTO. Change this file only through the CTO. If your work needs a change, write the request in your OUT file under "Contract change requests" and keep going with the current version.
+
+Working name of the entry: **Same Plant**. Tagline: "Different company. Same plant." Python package: `sameplant`.
+
+## 1. Repo layout
+
+```
+ingest/            fetch and parse public data, write CSVs (owner: kg)
+data/raw/          downloaded source files (gitignored except small manifests)
+data/csv/          the CSVs the store is built from (committed, they are small)
+store/sameplant.rl the persistent Relate store, single file (committed)
+store/build.sh     one command that rebuilds the store from data/csv
+sameplant/         Python package (owner: relate, except eval/ and agent/)
+  templates.json   THE single source of every typed tool's Cypher (owner: relate)
+  tools.py         typed tools over relate-db, reading templates.json
+  guard.py         free-form Cypher gate (--classify must say r)
+  mcp_server.py    stdio MCP server exposing the typed tools
+  cli.py           `python -m sameplant ...`
+  agent/           agent loop, providers, replay recorder (owner: ml)
+eval/              questions, manifests, arms, runs, scoring (owner: ml)
+web/               the static judge page with Relate WASM (owner: ui, wasm worker by relate)
+docs/              numbers.md, sources.md, method.md, diagrams (owner: research and CTO)
+tests/             pytest and node tests (owner: each session for its code, qa audits)
+team/              briefs, OUT files, STACK.md, this contract
+```
+
+## 2. Graph schema (v1)
+
+All ids are strings. DUNS is always a 9-digit string with leading zeros, typed `:string` in every CSV header, imported with `relate import --graph-type`.
+
+Nodes:
+- `Labeler {id, name, duns}`: the company on the label (openFDA labeler / SPL author).
+- `Product {id: product NDC "LLLLL-PPPP" as openFDA writes it, name, generic, setid, route, dosage_form, marketing_category}`.
+- `Drug {id: "<INGREDIENT KEY>|<FORM CLASS>", name, form_class, short: boolean, shortage_status, shortage_snapshot: date}`.
+- `Site {id: "S"+duns, duns, name, country}`: a factory named on a label (SPL establishment).
+- `Registrant {id: "R"+duns, duns, name, masked: boolean}`: the FDA registrant of the site (DECRS). Names that look like private people are written as "(masked)" with masked=true.
+- `Event {id, name, date}`: a plant loss (Helene at North Cove, the Rocky Mount tornado).
+- `Source {id, title, publisher, date, url, quote}`: an outside record we cite (letters, FDA pages).
+
+Relationships:
+- `(Labeler)-[:LABELS]->(Product)`
+- `(Product)-[:IS]->(Drug)`
+- `(Product)-[:MADE_AT {from: date, to: date, setid, version: int, ops: string[]}]->(Site)`: the label version `version` of `setid` named this site with a manufacture operation, and that version was in force from `from` (its effective date) until `to` (the next version's effective date, or 9999-12-31 for the current one). One edge per (product, site, label version span).
+- `(Product)-[:OTHER_OP {from, to, setid, version, ops}]->(Site)`: same, for sites with no manufacture operation (pack, label, analysis, API). Kept for honesty and display. No verdict uses it.
+- `(Site)-[:REGISTERED_BY]->(Registrant)`
+- `(Drug)-[:SUBSTITUTE {basis: "ATC4", atc4}]->(Drug)`: therapeutic class neighbour. Tools walk it at most one hop.
+- `(Event)-[:HIT {from: date}]->(Site)`
+- `(Source)-[:ABOUT]->(Event|Site|Product|Labeler)`
+
+"Factory" always means MADE_AT (manufacture operation). Never MADE_AT or OTHER_OP.
+
+## 3. Verdicts
+
+`check_backup(current, candidate, on_date)` compares two products' factories as named by the label versions in force on `on_date` (default: today).
+- `SAME_PLANT`: they share a MADE_AT site.
+- `SAME_REGISTRANT`: no shared site, but a site of each is registered by the same registrant.
+- `NO_SHARED_SOURCE`: both labels name at least one factory, and no site or registrant is shared.
+- `UNKNOWN`: either label in force on that date names no factory. Never guess.
+Each verdict returns the path that proves it (or, for UNKNOWN, which label names no factory).
+
+## 4. Typed tools (names and return shapes are fixed; Cypher lives in templates.json)
+
+Every tool returns JSON: `{"tool", "args" (normalized), "template_id", "rows": [...], "rows_sha256", "verdict"?, "note"?}`. `rows_sha256` is SHA-256 over the canonical JSON of `rows` (sorted keys, no whitespace, business keys only, never element ids, no timings). Inputs are trimmed; NDCs normalized to the store's format.
+
+1. `find_product(text, limit=10)` → rows `{ndc, name, labeler, drug_id}`.
+2. `who_makes(ndc, on_date?)` → rows `{ndc, labeler, site_duns, site_name, registrant, from, to, version}`, plus `status` in {NAMED, LABEL_NAMES_NO_FACTORY}.
+3. `check_backup(current_ndc, candidate_ndc, on_date?)` → verdict plus path rows.
+4. `plant_exposure(duns_or_name, on_date?)` → every product and labeler whose label in force names that plant (this is where Fenwal shows up behind North Cove).
+5. `nearest_independent_source(ndc, on_date?, avoid_event?)` → the closest product (same drug first, then one SUBSTITUTE hop) whose label names a factory that shares neither site nor registrant with the product's own factories or the event's site. Built as a predicate-filtered shortest path (Relate 1.6.0). Returns the path and the hop count, or a clear "none found" with the reason.
+6. `label_history(ndc)` → each label version with its dates and the factories it named (the path-level diff across time).
+7. `read_cypher(statement)` (free-form arm and escape hatch) → refused unless `relate query --classify` reports `r`; read-only open; statement timeout.
+
+## 5. Data rules
+- Public FDA, NLM and openFDA data only. Record the URL, fetch date and licence of every source in `data/SOURCES.md`.
+- No contact columns, no personal names. Mask registrant names with no company marker.
+- Every number shown anywhere maps to a script or query in `docs/numbers.md` and a test.

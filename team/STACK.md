@@ -1,0 +1,23 @@
+# Tech stack and why
+
+Each choice names the reason. Sessions add their own sections and reasons. The CTO reviews.
+
+## Store: Relate 1.6.0, single file (`store/sameplant.rl`)
+- The rules ask for a persistent store judges can inspect. One file is the simplest thing to clone, open with `relate query`, and serve with `relate serve --mcp stdio --read-only`.
+- Built by `relate import --graph-type` from typed CSVs. The graph type makes the store refuse a mistyped DUNS or a duplicate key after import. We hit the leading-zero DUNS bug before (023648251 became 23648251), and a typed `duns:string` column with the graph type stops it.
+- 1.6.0 features we use, each tested before we relied on it: graph types on import, `query --classify` to gate free-form Cypher, relationship predicates inside shortest path search (dated label edges, `nearest_independent_source`), and the read-only MCP server.
+
+## Language for ingest, tools, agent and eval: Python 3.13
+- `relate-db` 1.6.0 is the embedded Python client, so tools run in process with no server.
+- The code-sandbox baseline arm is pandas and DuckDB. Writing the harness in the same language keeps the arms comparable and the setup to one venv.
+- The official `mcp` Python SDK gives a stdio MCP server for the typed tools.
+
+## One source of truth for queries: `sameplant/templates.json`
+- Every typed tool is a Cypher template with parameters. Python, the MCP server and the browser all read the same file, so a tool cannot drift between the CLI, the agent and the page. A parity test checks it by hashing rows.
+
+## Browser: Relate WASM 1.6.0 (`@relate/relate-wasm`) in a module worker
+- Judges explore with no install and no key. The same engine runs the same templates in the tab.
+- WASM cannot open a `.rl` file, so the page builds the same graph from a JSON export, and a row-parity test compares it with the `.rl` store.
+
+## Agent providers: bring your own key
+- Adapters for Anthropic, OpenAI-compatible APIs (Groq and others) and Gemini. Judges use whichever key they have. The eval model and the reason for picking it are in docs/method.md.
