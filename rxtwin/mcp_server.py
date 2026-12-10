@@ -1,0 +1,124 @@
+"""A stdio MCP server with RxTwin's typed tools and the guarded read_cypher, over the store, read-only.
+
+Add it to Claude Code:
+    claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl
+"""
+from __future__ import annotations
+
+import asyncio
+import concurrent.futures
+import json
+from pathlib import Path
+from typing import Annotated
+
+from mcp.server.mcpserver import MCPServer
+from mcp_types import ToolAnnotations
+from pydantic import Field
+
+from .guard import Guard
+from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools
+
+INSTRUCTIONS = """RxTwin answers one question for a hospital buyer: does this backup drug come from the same factory as the one that went down?
+
+Graph: (Labeler)-[:LABELS]->(Product {id: NDC like '0942-0641'})-[:IS]->(Drug).
+(Product)-[:MADE_AT {from, to, setid, version}]->(Site {duns})-[:REGISTERED_BY]->(Registrant).
+A MADE_AT edge means one FDA label version named that site with a manufacture operation, in force from `from` to `to`.
+(Drug)-[:SUBSTITUTE]-(Drug) is a therapeutic-class neighbour. (Event)-[:HIT]->(Site) is a plant loss.
+
+Verdicts are computed by Cypher in the tools, never by you. Report them as returned:
+SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN (a label names no factory: say you cannot tell, never call it independent).
+Start with find_product to get exact NDCs. Use read_cypher only when no typed tool fits; it refuses anything Relate does not classify as a read.
+Event ids: helene-2024 (Baxter North Cove, 2024-09-26), rocky-mount-2023 (Pfizer Rocky Mount, 2023-07-19)."""
+
+READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+Ndc = Annotated[str, Field(description="Product NDC, e.g. '0942-0641'. Package NDCs and 10 or 11 digit forms are accepted.")]
+Date = Annotated[str | None, Field(description="YYYY-MM-DD. Which label versions were in force on this date.")]
+Event = Annotated[str | None, Field(description="Event id, e.g. 'helene-2024'.")]
+
+
+def build_server(store: str | Path | None = None) -> MCPServer:
+    owner = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="relate")
+    state: dict = {}
+
+    def _open():
+        state["tools"] = Tools(store or DEFAULT_STORE)
+        state["guard"] = Guard(conn=state["tools"].conn)
+
+    owner.submit(_open).result()
+
+    async def on_owner(fn, *args):
+        def call():
+            try:
+                return fn(*args)
+            except ToolInputError as e:
+                return {"error": str(e)}
+        result = await asyncio.wrap_future(owner.submit(call))
+        return json.dumps(result, ensure_ascii=False)
+
+    def desc(name: str) -> str:
+        return (SPEC["tools"].get(name) or SPEC["aliases"][name])["description"]
+
+    server = MCPServer(name="rxtwin", instructions=INSTRUCTIONS)
+    tool = lambda name: server.tool(name=name, description=desc(name), annotations=READ_ONLY)  # noqa: E731
+    run = lambda name, args: on_owner(lambda: state["tools"].run(name, args))  # noqa: E731
+
+    @tool("find_product")
+    async def find_product(text: Annotated[str, Field(description="Drug name, labeler name or NDC")], limit: int = 10) -> str:
+        return await run("find_product", {"text": text, "limit": limit})
+
+    @tool("who_makes")
+    async def who_makes(ndc: Ndc, on_date: Date = None) -> str:
+        return await run("who_makes", {"ndc": ndc, "on_date": on_date})
+
+    @tool("check_backup")
+    async def check_backup(current_ndc: Ndc, candidate_ndc: Ndc, on_date: Date = None) -> str:
+        return await run("check_backup", {"current_ndc": current_ndc, "candidate_ndc": candidate_ndc, "on_date": on_date})
+
+    @tool("check_backup_list")
+    async def check_backup_list(
+        pairs: Annotated[list[list[str]], Field(description="List of [current_ndc, candidate_ndc] pairs")],
+        on_date: Date = None,
+    ) -> str:
+        return await run("check_backup_list", {"pairs": pairs, "on_date": on_date})
+
+    @tool("check_against_event")
+    async def check_against_event(ndc: Ndc, event: Annotated[str, Field(description="Event id, e.g. 'helene-2024'")], on_date: Date = None) -> str:
+        return await run("check_against_event", {"ndc": ndc, "event": event, "on_date": on_date})
+
+    @tool("plant_exposure")
+    async def plant_exposure(plant: Annotated[str, Field(description="9-digit DUNS of the plant, or part of its name")], on_date: Date = None) -> str:
+        return await run("plant_exposure", {"plant": plant, "on_date": on_date})
+
+    @tool("nearest_independent_source")
+    async def nearest_independent_source(ndc: Ndc, on_date: Date = None, avoid_event: Event = None, limit: int = 20) -> str:
+        return await run("nearest_independent_source", {"ndc": ndc, "on_date": on_date, "avoid_event": avoid_event, "limit": limit})
+
+    @tool("label_history")
+    async def label_history(ndc: Ndc) -> str:
+        return await run("label_history", {"ndc": ndc})
+
+    @tool("plants_you_cant_lose")
+    async def plants_you_cant_lose(on_date: Date = None, limit: int = 50, avoid_event: Event = None) -> str:
+        return await run("plants_you_cant_lose", {"on_date": on_date, "limit": limit, "avoid_event": avoid_event})
+
+    @tool("outage_impact")
+    async def outage_impact(event: Annotated[str, Field(description="Event id, e.g. 'helene-2024'")], on_date: Date = None) -> str:
+        return await run("outage_impact", {"event": event, "on_date": on_date})
+
+    @server.tool(name="read_cypher", annotations=READ_ONLY, description=(
+        "Run one read-only Cypher statement on the RxTwin graph. Refused unless Relate's classifier reports it as a read ('r'). "
+        "5 second timeout, at most 200 rows. Prefer the typed tools: their verdicts are checked; yours are not."))
+    async def read_cypher(statement: str, params: dict | None = None) -> str:
+        return await on_owner(lambda: state["guard"].read_cypher(statement, params))
+
+    return server
+
+
+def main(store: str | None = None) -> None:
+    build_server(store).run("stdio")
+
+
+if __name__ == "__main__":
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
