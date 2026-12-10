@@ -29,12 +29,20 @@ def _props(values: dict, types: dict) -> dict:
         if isinstance(v, datetime.date):
             types[k] = "date"
             v = v.isoformat()
+        elif isinstance(v, list) and v and all(isinstance(x, datetime.date) for x in v):
+            types[k] = "date[]"
+            v = [x.isoformat() for x in v]
         out[k] = v
     return out
 
 
 def _assignments(var: str, types: dict) -> str:
-    sets = [f"{var} = row.p"] + [f"{var}.`{k}` = date(row.p.`{k}`)" for k in sorted(k for k, t in types.items() if t == "date")]
+    sets = [f"{var} = row.p"]
+    for k in sorted(types):
+        if types[k] == "date":
+            sets.append(f"{var}.`{k}` = date(row.p.`{k}`)")
+        elif types[k] == "date[]":
+            sets.append(f"{var}.`{k}` = [x IN row.p.`{k}` | date(x)]")
     return "SET " + ", ".join(sets)
 
 
