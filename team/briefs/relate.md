@@ -20,3 +20,6 @@ Done means: every tool tested on fixture and real store, Python and WASM give id
 
 ## Added Thu 03:00 ET: read CONTRACT.md section 6
 Build tools 8 and 9, the what-if outage support (Event and HIT in templates, WASM begin/rollback in the worker), and `python -m sameplant verify`. Priority after the core tools and the guard, before polish. Note: Fenwal ACD-A has two set ids in DailyMed (ab19b011-0a51-4f04-9881-d9fc7cae95ae v7 and 22805f0d-ba58-41ea-b245-19980abcda22 v6); handle products with more than one set id.
+
+## Optional, last, only if everything above is done and verified
+Neo4j round trip: `relate push` the store into a local Neo4j Community server and `relate pull` it back, then show the Fenwal verdict query gives the same rows over Bolt. The box has no Java or Docker, so this needs a JDK and the Neo4j tarball in a scratch folder. Record it in docs/neo4j.md. Skip it if time is short.
