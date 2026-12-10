@@ -8,3 +8,6 @@
 - Honesty: publish real results, including ties and failures. Do not tune questions after seeing answers.
 - Keep STATUS.md in the repo root current. Put anything needing Hotragn at the top.
 - Relate: pin 1.6.0, work from the full docs in context/relate_docs/, test each 1.6.0 feature before relying on it.
+- Tech stack: the team chooses it from expert judgment and the current market (record why in team/STACK.md).
+- All writing must be natural human language anyone can understand. No em dashes, no vague AI phrasing, no slop.
+- Skills allowed: Superpowers (superpowers@claude-plugins-official), hyperframes, design, figma, canva and the other installed plugins. Skills yes, Task and Agent tools no.

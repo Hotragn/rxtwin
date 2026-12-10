@@ -73,3 +73,8 @@ Never commit secrets or keys. Make nothing public: no public repo push, no GitHu
 
 ## 9. Progress
 Keep STATUS.md in the repo root current: what is done, what is next, what each session is doing, any real result (including bad ones), and anything that needs Hotragn (approvals, logins, a missing key). Update it after every meaningful step. If you are blocked on something only Hotragn can do, write it at the top of STATUS.md and continue with everything else.
+
+## 10. Tech stack, writing, and skills (added by Hotragn)
+- The team chooses the product's tech stack itself. Decide it from the judgment of the expert personas and the current market, and write down why in team/STACK.md. Pick what makes the product best, not what is easiest.
+- Writing rule, stated strongly: all writing (README, UI copy, write-up, code comments, video script) must be natural human language that anyone can understand. No em dashes. No vague AI phrasing. No AI slop. Read it aloud: if it sounds like a brochure or a chatbot, rewrite it.
+- Skills and plugins available in Claude Code on this box: Superpowers (obra/superpowers, installed as superpowers@claude-plugins-official, version 7.0.2; use its brainstorming, planning, test-driven-development, systematic-debugging, verification-before-completion and code-review skills where they help; run /reload-plugins if it is not visible), plus the hyperframes, hyperframes-cli, hyperframes-registry, media-use and style-sampling skills in ~/.claude/skills (for the demo video and visuals), and the design, figma, canva, github, browser-use, modern-web-guidance, exa, tavily and langfuse plugins. Sub-sessions you start get the same skills. The no-subagent rule still applies: skills are fine, the Task and Agent tools are not.
