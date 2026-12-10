@@ -138,6 +138,13 @@ def build_parser() -> argparse.ArgumentParser:
     o.add_argument("--date")
     s = sub.add_parser("serve-mcp", help="run the stdio MCP server")
     s.add_argument("--store", dest="serve_store", help="the Relate store (absolute path when an agent host starts it)")
+    v = sub.add_parser("verify", help="recheck a product's labeler and factories live at openFDA and DailyMed")
+    v.add_argument("ndc")
+    v.add_argument("--offline", action="store_true", help="replay saved responses instead of fetching")
+    v.add_argument("--dir", help="where responses are saved (default tests/fixtures/live/<ndc>)")
+    wi = sub.add_parser("whatif", help="take a plant offline in a rolled-back transaction and show what breaks")
+    wi.add_argument("duns")
+    wi.add_argument("--date")
     x = sub.add_parser("export-json", help="export the store as build steps for the browser")
     x.add_argument("out")
     return p
@@ -158,7 +165,46 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {args.out}: {body['counts']['nodes']} nodes, {body['counts']['relationships']} relationships, "
               f"{len(body['steps'])} steps, graph_sha256 {body['graph_sha256']}")
         return 0
+    if args.cmd == "whatif":
+        from .whatif import what_if
+        res = what_if(args.duns, args.date, [{"tool": "outage_impact", "args": {"event": "whatif"}},
+                                             {"tool": "plants_you_cant_lose", "args": {"avoid_event": "whatif", "on_date": args.date}}],
+                      store=args.store)
+        if args.json:
+            print(json.dumps(res, indent=1, ensure_ascii=False))
+            return 0
+        impact, plants = res["during"]
+        lost = [r for r in impact["rows"] if r["verdict"] == "NONE_FOUND"]
+        print(f"What if plant {res['duns']} went offline on {res['on_date']} (rolled back afterwards):")
+        print(f"{len(impact['rows'])} products name it as a factory. {len(lost)} have no independent source.")
+        _print_rows(impact["rows"], ["ndc", "product", "labeler", "verdict", "candidate_ndc", "candidate_labeler", "hops"])
+        print("Drugs whose only named factory is this plant:")
+        _print_rows([r for r in plants["rows"] if r["down"]], ["drug_id", "labelers", "products", "substitutes"])
+        return 0
     tools = Tools(args.store)
+    if args.cmd == "verify":
+        from .verify import LIVE_DIR, Fetcher, verify
+        try:
+            store_result = tools.who_makes(args.ndc)
+        finally:
+            tools.close()
+        ndc = store_result["rows"][0]["ndc"] if store_result["rows"] else store_result["args"]["ndc"]
+        folder = Path(args.dir) if args.dir else LIVE_DIR / ndc
+        res = verify(ndc, store_result, Fetcher(folder, offline=args.offline))
+        if args.json:
+            print(json.dumps(res, indent=1, ensure_ascii=False))
+        else:
+            print(f"{ndc}: {'VERIFIED' if res['verified'] else 'NOT VERIFIED'} against live agency records"
+                  f"{' (saved responses)' if args.offline else ''}")
+            for h in res["hops"]:
+                mark = "match" if h["match"] else "MISMATCH"
+                if h["hop"] == "labeler":
+                    print(f"  labeler   {mark}: store {h['store']!r}, openFDA {h['live']}")
+                else:
+                    print(f"  factory   {mark}: set id {h['setid']} store v{h.get('store_versions')} {h['store_duns']}, "
+                          f"DailyMed v{h.get('live_version')} {h['live_duns']} ({h['detail']})")
+            print(f"  responses saved in {folder}")
+        return 0 if res["verified"] else 1
     try:
         if args.cmd == "check" and args.against:
             result = tools.check_backup(args.ndc, args.against, args.date)
