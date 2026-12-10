@@ -3,7 +3,8 @@ Usage: python -m eval.dev.pilot STORE MODEL [MODEL ...]"""
 import json, sys, time
 from rxtwin.agent.providers import parse_model
 from rxtwin.agent.loop import run_agent
-from rxtwin.agent.toolsets import RelateMCPToolset
+import os
+from rxtwin.agent.toolsets import RelateMCPToolset, TypedToolset
 from eval.prompts import system_prompt, relate_cypher_guide
 
 QS = [
@@ -22,8 +23,9 @@ def ok(final, kind, key):
     return set(final["keys"]) == key
 
 store = sys.argv[1]
-ts = RelateMCPToolset(store)
-system = system_prompt("D", cypher_guide=relate_cypher_guide("eval/assets/relate_skill_SKILL.md"))
+ARM = os.environ.get("ARM", "D")
+ts = RelateMCPToolset(store) if ARM == "D" else TypedToolset(store)
+system = system_prompt("D", cypher_guide=relate_cypher_guide("eval/assets/relate_skill_SKILL.md")) if ARM == "D" else system_prompt("E")
 for m in sys.argv[2:]:
     spec = parse_model(m)
     tot = {"ok": 0, "cost": 0.0, "calls": 0, "s": 0.0, "err": 0}
@@ -33,6 +35,6 @@ for m in sys.argv[2:]:
         tot["ok"] += good; tot["cost"] += tape.get("cost_usd") or 0; tot["calls"] += tape["tool_calls"]; tot["s"] += tape.get("wall_s", 0); tot["err"] += tape["tool_errors"]
         print(m, "|", good, tape["outcome"], "calls", tape["tool_calls"], "errs", tape["tool_errors"], "s", tape.get("wall_s"), "usage", tape["usage"],
               "|", json.dumps(tape["final"])[:200] if tape["final"] else tape.get("error", "")[:300], flush=True)
-        json.dump(tape, open(f"/tmp/claude-1000/s/317450218082/scratchpad/pilot_{m.replace('/','_').replace(':','_')}_{QS.index((q,kind,key))}.json", "w"), default=str, indent=1)
+        json.dump(tape, open(f"/tmp/claude-1000/s/317450218082/scratchpad/pilot_{ARM}_{m.replace('/','_').replace(':','_')}_{QS.index((q,kind,key))}.json", "w"), default=str, indent=1)
     print("TOTAL", m, tot, flush=True)
 ts.close()

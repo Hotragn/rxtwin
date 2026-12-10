@@ -67,21 +67,40 @@ def cost_usd(model: str, usage: dict) -> float | None:
     return (usage.get("input_tokens", 0) * p[0] + out * p[1]) / 1e6
 
 
+RETRY_LOG: list = []   # (time, url host, status or error), for the run log; never holds keys
+
+
 def _post(url, headers, body, timeout=180, tries=10):
-    """POST JSON with retries on 429 and 5xx. Raises ProviderError with the API's message otherwise."""
+    """POST JSON with retries on 429, 5xx and malformed tool calls (Groq answers those with a 400
+    'tool_use_failed'; it is a sampling failure, so the same request is sent again, at most 3 times).
+    Raises ProviderError with the API's message otherwise. Returns (json, retries)."""
     last = None
+    bad_tool_calls = 0
     for i in range(tries):
+        r = None
         try:
             r = requests.post(url, headers=headers, json=body, timeout=timeout)
         except requests.RequestException as e:
-            last = str(e)
+            last = f"{type(e).__name__}: {e}"
         else:
             if r.status_code == 200:
-                return r.json()
+                return r.json(), i
             last = f"HTTP {r.status_code}: {r.text[:500]}"
-            if r.status_code not in (408, 429, 500, 502, 503, 504):
+            retry = r.status_code in (408, 429, 500, 502, 503, 504)
+            if r.status_code == 400 and ("tool_use_failed" in r.text or "tool call" in r.text.lower()) and bad_tool_calls < 3:
+                bad_tool_calls += 1
+                retry = True
+            if not retry:
                 raise ProviderError(last)
-        time.sleep(min(90, 3 * 2 ** i) * (0.5 + random.random()))
+        RETRY_LOG.append((time.time(), url.split("/")[2], last[:120]))
+        if "tool" in (last or "") and "400" in (last or ""):
+            continue
+        ra = None
+        try:
+            ra = float(r.headers.get("retry-after", "")) if r is not None else None
+        except ValueError:
+            ra = None
+        time.sleep(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
     raise ProviderError(last or "request failed")
 
 
@@ -111,7 +130,7 @@ class GeminiSession:
             body["tools"] = self.tools
             body["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO"}}
         t0 = time.monotonic()
-        d = _post(self.URL.format(model=self.model), {"x-goog-api-key": self.key, "Content-Type": "application/json"}, body)
+        d, retries = _post(self.URL.format(model=self.model), {"x-goog-api-key": self.key, "Content-Type": "application/json"}, body)
         dt = time.monotonic() - t0
         cands = d.get("candidates") or []
         if not cands:
@@ -130,7 +149,7 @@ class GeminiSession:
         self._pending = calls
         u = d.get("usageMetadata", {})
         usage = {"input_tokens": u.get("promptTokenCount", 0), "output_tokens": u.get("candidatesTokenCount", 0),
-                 "thinking_tokens": u.get("thoughtsTokenCount", 0)}
+                 "thinking_tokens": u.get("thoughtsTokenCount", 0), "retries": retries}
         return Turn("".join(text), calls, usage, cands[0].get("finishReason", ""), dt)
 
     def add_tool_results(self, results):
@@ -170,7 +189,7 @@ class OpenAICompatSession:
             body["tools"] = self.tools
             body["tool_choice"] = "auto"
         t0 = time.monotonic()
-        d = _post(self.url, {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
+        d, retries = _post(self.url, {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
         dt = time.monotonic() - t0
         ch = d["choices"][0]
         m = ch["message"]
@@ -189,7 +208,7 @@ class OpenAICompatSession:
         u = d.get("usage", {})
         det = u.get("completion_tokens_details") or {}
         usage = {"input_tokens": u.get("prompt_tokens", 0), "output_tokens": u.get("completion_tokens", 0),
-                 "reasoning_tokens_in_output": det.get("reasoning_tokens", 0)}
+                 "reasoning_tokens_in_output": det.get("reasoning_tokens", 0), "retries": retries}
         return Turn(m.get("content") or "", calls, usage, ch.get("finish_reason", ""), dt)
 
     def add_tool_results(self, results):

@@ -54,10 +54,10 @@ write("registered_by.csv", [":START_ID(Site)", ":END_ID(Registrant)"], rows(f"{R
 write("substitute.csv", [":START_ID(Drug)", ":END_ID(Drug)", "basis", "atc4"],
       [[a, b, "ATC4", c] for a, b, c in rows(f"{SRC}/substitute.csv")])
 write("event.csv", ["id:ID(Event)", "name", "date:date"],
-      [["E_ROCKY_MOUNT", "Tornado at Pfizer Rocky Mount", "2023-07-19"],
-       ["E_NORTH_COVE", "Hurricane Helene floods Baxter North Cove", "2024-09-26"]])
+      [["rocky-mount-2023", "Tornado at Pfizer Rocky Mount", "2023-07-19"],
+       ["helene-2024", "Hurricane Helene floods Baxter North Cove", "2024-09-26"]])
 write("hit.csv", [":START_ID(Event)", ":END_ID(Site)", "from:date"],
-      [["E_ROCKY_MOUNT", "S093132819", "2023-07-19"], ["E_NORTH_COVE", "S059140764", "2024-09-26"]])
+      [["rocky-mount-2023", "S093132819", "2023-07-19"], ["helene-2024", "S059140764", "2024-09-26"]])
 with open(os.path.join(out, "build.sh"), "w") as f:
     nodes = ["Labeler=labeler.csv", "Product=product.csv", "Drug=drug.csv", "Site=site.csv",
              "Registrant=registrant.csv", "Event=event.csv"]
