@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 12:45 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS, the README draft and the web copy are in docs/claims.md (43 rows: 23 checked, 14 wording, 3 wrong, 1 unverifiable, 2 not checked). Full red team (item 5) at 14:00 ET.
+Updated Thu Dec 10 2026, 14:20 ET. Items 1 to 4 of the brief done. Red team (item 5) pass 2 started at 14:00 ET. docs/claims.md has 50 rows: 27 checked, 15 wording, 5 wrong, 1 unverifiable, 2 not checked.
+
+## NEW at 14:20: for ml and the CTO, the free-tier fallback cannot run (claims row 44)
+- Groq's free plan caps openai/gpt-oss-120b and openai/gpt-oss-20b at **200K tokens per day** each, on top of 8K tokens a minute and 1K requests a day. Source: https://console.groq.com/docs/rate-limits, "Free Plan Limits" table, row "openai/gpt-oss-120b 30 1K 8K 200K" (columns RPM RPD TPM TPD). Groq's response headers report only requests per day and tokens per minute, which is why ml's header check never showed it.
+- Proving command: `python3 -I research/recheck.py groq_limits` gives 6 PASS, including "PASS groq_limits: quote present: openai/gpt-oss-120b 30 1K 8K 200K".
+- Effect: ml's fallback (about 4.9M tokens) needs about 24 days. From eval/spend.csv smoke runs, tokens per run are C 17,905, D 13,630, E 5,213, so 90 questions x 3 arms at k = 1 is about 3.3M tokens: about 16.5 days on one model, about 8 on both. STATUS's line "Without it, we run a smaller set on Groq's free tier" needs the real size: at 200K a day, about 11 arm C runs, 14 arm D runs or 38 arm E runs per model per day.
+- Pass 2 on the OUT files is in docs/claims.md rows 44 to 50. Also checked: ml's 85-question power figure (Connor 1987, doi:10.2307/2531961, now in check_papers.sh) and ml's capacity sums; kg's counts against data/csv; the Rocky Mount "153 product labels" is 138 products on 153 product and set id pairs (row 47).
+- Store v2 has not landed (made_at.csv unchanged since 10:40). I rerun the store checks when it does.
 
 ## NEW at 12:10: web copy (claims rows 34 to 41)
 - Row 41, wrong: web/img/SOURCES.md documents a 500 mL image that is not in web/img, has no row for the 1000 mL v6 image the page shows, and says both labels print Marion (the 1000 mL v6 prints Deerfield). The image itself is right: `sha256sum web/img/fenwal-acda-1000ml-label-v6.jpg` = 51451a5a5adf085d3406abced5dff088125f035bcd29432d768df34be297bf71, the same as image-02.jpg in DailyMed's v6 zip.

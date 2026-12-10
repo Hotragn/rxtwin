@@ -223,6 +223,7 @@ Every id below was resolved on Dec 10 2026: arXiv ids through the arXiv API (htt
 | Miller 2024 | arXiv:2411.00640 | Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations | confidence intervals, clustered and paired comparisons |
 | McNemar 1947 | doi:10.1007/BF02295996 | Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages (Psychometrika 12(2):153-157) | paired test between two arms on the same items |
 | Gao, Yen, Yu, Chen 2023 | arXiv:2305.14627 | Enabling Large Language Models to Generate Text with Citations | citation precision and recall (ALCE) |
+| Connor 1987 | doi:10.2307/2531961 | Sample Size for Testing Differences in Proportions for the Paired-Sample Design (Biometrics 43(1):207) | how many paired questions the eval needs (ml's 85 for 80% power) |
 | Hatton, Leighton, Englander 2022 | doi:10.1177/10600280211069540 | Countries Manufacturing Pharmaceuticals for the US Market: A 10-Year Analysis of Public Data (Ann Pharmacother 56(10):1106-1112) | public FDA data can place manufacturing; they recommend labels show the manufacturer |
 | Socal, Ahn, Greene, Anderson 2023 | doi:10.1377/hlthaff.2022.01120 | Competition And Vulnerabilities In The Global Supply Chain For US Generic Active Pharmaceutical Ingredients (Health Affairs 42(3):407-415) | hidden concentration behind many finished-drug makers |
 | Wang et al. 2024 (CodeAct) | arXiv:2402.01030 | Executable Code Actions Elicit Better LLM Agents | the case for the code-sandbox baseline being strong |
@@ -233,12 +234,16 @@ Checked and not used: Dhuliawala et al. arXiv:2309.11495 (Chain-of-Verification)
 
 ## 7. Model prices used in the eval budget
 
-Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price gemini_price` (last run Dec 10 2026, 12:40 ET: 6 PASS, 0 FAIL). Both pages change their bytes on every fetch, so the quotes decide, not the hash.
+Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price gemini_price groq_limits` (last run Dec 10 2026, 14:15 ET: 12 PASS, 0 FAIL). Both pages change their bytes on every fetch, so the quotes decide, not the hash.
 
 | Source | URL | Supports | Exact text |
 |---|---|---|---|
 | Groq models page | https://console.groq.com/docs/models | gpt-oss-120b price on Groq | Column header "PRICE PER 1M TOKENS"; row "GPT OSS 120B openai/gpt-oss-120b ... $0.33 input $0.71 output" |
 | Google Gemini API pricing | https://ai.google.dev/gemini-api/docs/pricing (redirects to https://aistudio.google.com/docs/pricing) | gemini-3.8-flash paid price, Standard tab | "Paid Tier, per 1M tokens in USD"; input "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."; output (including thinking tokens) "$3.75 through December 31, 2026. $7.50 starting January 1, 2027." |
 
+| Groq rate limits page | https://console.groq.com/docs/rate-limits | Free plan limits for the eval models; what Groq's response headers report | Table "Free Plan Limits", columns "MODEL ID RPM RPD TPM TPD": "openai/gpt-oss-120b 30 1K 8K 200K" and "openai/gpt-oss-20b 30 1K 8K 200K". Headers: "x-ratelimit-limit-requests ... Always refers to Requests Per Day (RPD)", "x-ratelimit-limit-tokens ... Always refers to Tokens Per Minute (TPM)". |
+
 groq.com/pricing now redirects to the Groq home page, so the models page is the one to cite. Google's page keeps its price table as page source inside a script; a plain text dump of the page shows no prices, so the check reads the raw page and cuts it to the gemini-3.8-flash section. Any cost written for runs on or after Jan 1 2027 must use the doubled Gemini price.
 
+
+The Groq rate limits page shows the Free plan table by default (the Developer tab must be clicked). Its gpt-oss rows match the headers ml read on this box's key (1,000 requests a day, 8,000 tokens a minute). Groq's headers report requests per day and tokens per minute only, so the 200K tokens per day limit never shows up in a response header.

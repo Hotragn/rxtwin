@@ -133,6 +133,17 @@ SOURCES = [
          "GPT OSS 120B openai/gpt-oss-120b",
          "$0.33 input $0.71 output",
      ], []),
+    # Groq free plan limits. The Free tab is the one the page shows by default; its numbers
+    # match the response headers ml saw on the free key (1K requests a day, 8K tokens a minute).
+    ("groq_limits", "https://console.groq.com/docs/rate-limits",
+     "html", "262cb5d009b6943f17c4e1a092b0a6fe4d9bf84ea42ce84c84141f0a227df162", [
+         "Free Plan Limits",
+         "MODEL ID RPM RPD TPM TPD",
+         "openai/gpt-oss-120b 30 1K 8K 200K",
+         "openai/gpt-oss-20b 30 1K 8K 200K",
+         "x-ratelimit-limit-tokens 18000 Always refers to Tokens Per Minute (TPM)",
+         "x-ratelimit-limit-requests 14400 Always refers to Requests Per Day (RPD)",
+     ], []),
     # Google keeps the price table as page source inside a script, so this one is read raw
     # and cut to the gemini-3.8-flash section (see run_source).
     ("gemini_price", "https://ai.google.dev/gemini-api/docs/pricing",

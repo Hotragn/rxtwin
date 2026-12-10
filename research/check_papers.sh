@@ -55,6 +55,7 @@ arxiv 2305.09645 'StructGPT: A General Framework for Large Language Model to Rea
 doi 10.1007/BF02295996 'Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages'
 doi 10.1177/10600280211069540 'Countries Manufacturing Pharmaceuticals for the US Market: A 10-Year Analysis of Public Data'
 doi 10.1377/hlthaff.2022.01120 'Competition And Vulnerabilities In The Global Supply Chain For US Generic Active Pharmaceutical Ingredients'
+doi 10.2307/2531961 'Sample Size for Testing Differences in Proportions for the Paired-Sample Design'
 
 if [[ $fail -eq 0 ]]; then echo "RESULT: all papers resolve"; else echo "RESULT: some papers FAILED"; fi
 exit $fail
