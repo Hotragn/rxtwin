@@ -192,7 +192,7 @@ export async function shapeResult(spec, tool, shown, template, rows) {
     for (const r of rows) result.verdicts[String(r.pair)] = r.verdict;
   } else if (verdicts.length === 1) {
     result.verdict = verdicts[0];
-    result.note = spec.notes[verdicts[0]] ?? "";
+    result.note = spec.notes_by_tool?.[tool]?.[verdicts[0]] ?? spec.notes[verdicts[0]] ?? "";
   } else if (rows.length === 0 && NOT_FOUND_EMPTY.has(tool)) {
     result.note = "No rows: nothing in the store matches.";
   }

@@ -205,7 +205,7 @@ def shape_result(tool: str, shown: dict, template: str, rows: list[dict]) -> dic
         result["verdicts"] = {str(r["pair"]): r["verdict"] for r in rows}
     elif len(verdicts) == 1:
         result["verdict"] = verdicts[0]
-        result["note"] = SPEC["notes"].get(verdicts[0], "")
+        result["note"] = SPEC.get("notes_by_tool", {}).get(tool, {}).get(verdicts[0]) or SPEC["notes"].get(verdicts[0], "")
     elif not rows and tool in ("label_history", "plant_exposure", "find_product", "outage_impact"):
         result["note"] = "No rows: nothing in the store matches."
     return result

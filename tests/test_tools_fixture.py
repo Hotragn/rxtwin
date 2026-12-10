@@ -100,7 +100,9 @@ def test_duns_keeps_leading_zero(tools):
 
 
 def test_check_against_event(tools):
-    assert tools.check_against_event("0002-0002", FLOOD)["verdict"] == "SAME_PLANT"
+    hit = tools.check_against_event("0002-0002", FLOOD)
+    assert hit["verdict"] == "SAME_PLANT"
+    assert hit["note"].startswith("This label names a plant the event hit")
     assert tools.check_against_event("00003-001", FLOOD)["verdict"] == "SAME_REGISTRANT"
     assert tools.check_against_event("0005-0005", FLOOD)["verdict"] == "NO_SHARED_SOURCE"
     assert tools.check_against_event("0004-0004", FLOOD)["verdict"] == "UNKNOWN"
