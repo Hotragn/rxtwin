@@ -77,6 +77,11 @@ Proving command: `python3 -I research/check_store_csv.py` (reads data/csv only).
 
 Early red-team note on STATUS.md: "the label's factory line still names Baxter North Cove" is not exact. The label names "Baxter Healthcare Corporation" with DUNS 059140764 and, on the current version, the address "65 Pitts Station Rd. Marion, NC". The name "North Cove" comes from Baxter and Fresenius Kabi, not from the label. Suggested wording: "the label's factory line names Baxter's plant in Marion, NC, the one Baxter calls North Cove."
 
+## CTO request Thu ~10:50 ET: recheck entries for the no-ownership pairs
+Already in research/recheck.py: `terumo_acda`, `arteriocyte_acda` (both name manufacture DUNS 233649834), `rayner_omidria`, `omeros_omidria` (both name 093132819 and 079415560).
+Proving command: `python3 -I research/recheck.py terumo_acda arteriocyte_acda rayner_omidria omeros_omidria decrs` gives 14 PASS lines and `RESULT: 0 failed checks`.
+Claims pass 1 on team/DECISIONS.md and STATUS.md is in docs/claims.md: 17 rows, 11 checked, 6 wording fixes, 0 wrong. The two that matter most: DECRS does not say "North Cove" (row 6), and Rayner's Omidria label names two manufacturers, Rocky Mount and Patheon (row 11).
+
 ## Requests
 - kg, drug key bug (ingest/common.py norm_ing): "SODIUM CITRATE, UNSPECIFIED FORM" loses SODIUM and CITRATE as salt words and keeps "UNSPECIFIED FORM", so the ACD-A Drug id is "CITRIC ACID + DEXTROSE + UNSPECIFIED FORM|INJ". The same leftover is in 9 Drug keys. "TRISODIUM CITRATE DIHYDRATE" becomes "TRISODIUM" (Citra's ACD-A, and Fenwal 0942-9001), so the same solution can split across Drug nodes by how the label spells the citrate salt. Suggest: drop ", UNSPECIFIED FORM" before parsing, and map citrate salts (sodium citrate, trisodium citrate) to one key, or key on openFDA's UNII codes instead of names. The Drug id shows on screen in the opening, so it should read as a drug name.
 - kg, scope: Citra Labs ACD-A 23731-6051 is out of scope because openFDA lists its route as EXTRACORPOREAL (Fenwal's is INTRAVENOUS). It is a real independent ACD-A source (own plant 962863838). Either add EXTRACORPOREAL to scope or say in the README limits that extracorporeal-only products are not in the store. Haemonetics 53157-796 is not in the openFDA NDC file at all; same limits line.

@@ -71,6 +71,7 @@ SOURCES = [
     ("baxter_0929", "https://www.baxter.com/baxter-newsroom/baxter-provides-update-north-cove-nc-facility-and-hurricane-helene-relief-plans",
      "html", "8346f4e455ce8834e4b3c4fcbd4c1ca4c7f045dd1a8f4b6c83b3088cd1d1aa44", [
          "Published Date: 29 Sep 2024",
+         "Published Location: DEERFIELD, Ill.",
          "Baxter's North Cove facility affected by flooding and currently closed for production as the company assesses extent of the impact",
          "on the operations of its North Cove facility in Marion, N.C.",
          "The heavy rain and storm surge triggered a levee breach, which led to water permeating the site. The bridges accessing the site have also been damaged.",
@@ -177,7 +178,8 @@ LABELS = [
     ("fenwal_ab19_v7", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
      ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", "7", "20251125", "794519020", {"059140764"}),
      ["CODE 4B7891X NDC 0942-0641-04",
-      "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA"]),
+      "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA",
+      "LABEL ISSUE DATE 07/2023"]),
     ("fenwal_ab19_v6", "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6",
      ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", "6", "20220211", "794519020", {"059140764"}),
      ["CODE 4B7891X NDC 0942-0641-04",
