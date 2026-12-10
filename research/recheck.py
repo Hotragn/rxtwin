@@ -1,0 +1,305 @@
+"""Re-download every outside source in docs/sources.md and check it.
+
+For each source: fetch the URL, print its SHA-256 (and whether it matches the
+hash recorded on Dec 10 2026), turn it into text, and check that every quoted
+line is in it. For DailyMed labels it also checks which factory DUNS the label
+names. Exit code is 0 only if every quote and every factory check passes.
+
+Usage (from the repo root):
+    python3 -I research/recheck.py            # all sources
+    python3 -I research/recheck.py fk_1018    # one source by key
+
+Needs network and `pdftotext` (poppler-utils). Downloads go to
+research/dl/recheck/ which is gitignored. HTML pages can change their bytes
+without changing their words, so for HTML a hash change is printed as a note,
+not a failure; the quote checks are what count.
+"""
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+import zipfile
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "dl", "recheck")
+UA_BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+UA_SEC = "sameplant-research-check admin@example.org"  # SEC asks for a contact-style UA; generic on purpose
+NS = "{urn:hl7-org:v3}"
+
+# key, url, kind, recorded sha256 (Dec 10 2026), quotes that must appear
+SOURCES = [
+    ("fk_1018", "https://fresenius-kabi.com/content/dam/fresenius-kabi/ca/documents/product-supply-updates/2024/english/ACD-A%20Backorder%20Notification%2010.18.2024%20EN.pdf",
+     "pdf", "a6dd386ec4a67659d93ea0c8178283633bbbda93cef3231b955297dc04fd7be8", [
+         "October 18, 2024",
+         "Fresenius Kabi Canada regrets to advise that we are encountering a supply interruption on our Anticoagulant Citrate Dextrose USP Formula A 1000 mL effective Oct 21, 2024 until further notice.",
+         "C4B7891X Anticoagulant Citrate Dextrose USP Formula A 1000 mL Oct 21, 2024",
+         "Baxter International is a supplier to Fresenius Kabi for this product, which is manufactured at the Baxter North Cove facility located in Marion, NC.",
+         "Baxter's North Cove facility was significantly impacted by the rain and storm surge from Hurricane Helene, which was unprecedented in Western North Carolina.",
+     ], ["Fenwal"]),
+    ("fk_1031", "https://fresenius-kabi.com/content/dam/fresenius-kabi/ca/documents/product-supply-updates/2024/english/ACD-A%20Backorder%20Notification%2010.31.2024%20EN.pdf",
+     "pdf", "f957ec9534495147f809872fdfa559b0dc47983b8345c0c397d3525cedab9eef", [
+         "October 31, 2024",
+         "C4B7891X 00788139 Anticoagulant Citrate Dextrose USP Formula A 1000 mL",
+         "Open orders placed in Sep and Oct 2024 have been partially filled with 30 days supply based on historical monthly demand.",
+         "Given the unprecedented impact of Hurricane Helene on the supplier plant, we anticipate continued supply interruption on Anticoagulant Citrate Dextrose USP Formula A 1000 mL in the coming months.",
+     ], []),
+    ("baxter_alloc", "https://sponsors.aha.org/rs/710-ZLL-651/images/Allocation%20Letter_HH_10.1.2024%20FINAL.pdf?version=0",
+     "pdf", "e8d02963eb9f6f3185ef4af431db6ef4b4bbf27bb2ddd972b46b2edca807a6ba", [
+         "October 01, 2024",
+         "Product Allocations – Hurricane Impact on Baxter's North Cove, NC Facility",
+         "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+         "Additional information on Peritoneal Dialysis products will be following shortly",
+     ], ["ACD", "anticoagulant", "citrate", "Fenwal", "0942"]),
+    ("pfizer_rm_letter", "https://www.fda.gov/media/175558/download",
+     "pdf", "b1ffa24acdd228a5d1c96978877c2cb9496a37f3b0e8e68cce60667f9f2ff5a4", [
+         "January 17, 2024",
+         "Inventory Management Update for Pfizer Hospital Rocky Mount Products",
+         "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+     ], []),
+    ("pfizer_rm_0731", "https://cdn.pfizer.com/pfizercom/Rocky-Mount-Update-31JUL23.pdf",
+     "pdf", "144506cf27462db80b2863d3888b253bc01e4ab850ee0b571fc77d5c1d8c0d87", [
+         "a destructive tornado that damaged predominantly the warehouse portion of its Rocky Mount manufacturing facility on July 19.",
+         "The Rocky Mount facility produces nearly 50 high-quality medicines including anesthesia, analgesia, and micronutrients.",
+         "These medicines make up about 25 percent of Pfizer's sterile injectables used in U.S. hospitals, which equates to approximately 8 percent of the U.S. hospital supply.",
+     ], []),
+    ("baxter_0929", "https://www.baxter.com/baxter-newsroom/baxter-provides-update-north-cove-nc-facility-and-hurricane-helene-relief-plans",
+     "html", "8346f4e455ce8834e4b3c4fcbd4c1ca4c7f045dd1a8f4b6c83b3088cd1d1aa44", [
+         "Published Date: 29 Sep 2024",
+         "Baxter's North Cove facility affected by flooding and currently closed for production as the company assesses extent of the impact",
+         "on the operations of its North Cove facility in Marion, N.C.",
+         "The heavy rain and storm surge triggered a levee breach, which led to water permeating the site. The bridges accessing the site have also been damaged.",
+         "Opened in 1972, North Cove is Baxter's largest manufacturing facility and includes more than 2,500 employees. The site primarily manufactures intravenous and peritoneal dialysis solutions and is the largest manufacturer of these solutions in the United States.",
+     ], []),
+    ("baxter_summary", "https://www.baxter.com/baxter-newsroom/hurricane-helene-updates",
+     "html", "cacd88487c64891848f781f5e03a4829e46285227d356681b06f8a642c296e4c", [
+         "Published Date: 13 May 2025",
+         "Baxter's North Cove manufacturing site was significantly impacted by the rain and storm surge in late September 2024 from Hurricane Helene, which was unprecedented in Western North Carolina and resulted in water flooding the facility.",
+         "Today, we are proud to announce that our inventory levels are restored and therefore allocations have been removed for virtually all IV Solutions product codes manufactured at North Cove. This update follows the February announcement that North Cove had returned to pre-hurricane production levels, less than five months after the storm.",
+     ], []),
+    ("fda_1011", "https://www.fda.gov/news-events/press-announcements/fda-roundup-october-11-2024",
+     "html", "9956d693239937cd8a573cd6771f7c94df39e30dd757aaefba2f99e1516bcbb6", [
+         "Today, the FDA has issued an immediately-in-effect guidance, Temporary Policies for Compounding Certain Parenteral Drug Products, for compounders to help fill the gaps from the impact of Hurricane Helene on Baxter International's North Cove facility.",
+         "The agency now considers Dextrose 70% IV solution, Lactated Ringers IV Solution, and Peritoneal Dialysis Solution to not be commercially available in adequate supply to meet national demand.",
+     ], []),
+    ("fda_1018", "https://www.fda.gov/news-events/press-announcements/fda-roundup-october-18-2024",
+     "html", "1f8121adadf0981b0a81e037cf3be4593c5f3ebd9a1a180971543141c65419da", [
+         "This week, FDA continues ongoing efforts to increase access and supply of IV and peritoneal dialysis (PD) fluids following Hurricane Helene-related damage to Baxter International Inc.'s facility in Marion, North Carolina.",
+         "Specifically, FDA acted quickly to conduct scientific and regulatory assessments to help facilitate the temporary importation of 23 different IV and PD fluids from five Baxter facilities around the world.",
+     ], []),
+    ("baxter_10k_2007", "https://www.sec.gov/Archives/edgar/data/0000010456/000095013708002771/c22852exv13.htm",
+     "html", "9e70f8074dec32f827e63c3551ad7d68672eec638115a9001107560f1de84dd1", [
+         "On February 28, 2007, the company divested substantially all of the assets and liabilities of its TT business to an affiliate of TPG Capital, L.P. (TPG), which established the new company as Fenwal Inc. (Fenwal), for $540 million.",
+         "Under transition agreements, the company is providing manufacturing and support services to Fenwal for a period of time after divestiture, which varies based on the product or service provided and other factors, but generally approximates two years.",
+         "The TT product line included products and systems for use in the collection and preparation of blood and blood components.",
+     ], []),
+    ("fresenius_0720", "https://www.fresenius.com/sites/default/files/2021-11/IN_Fenwal_eng.pdf",
+     "pdf", "8258a024abc26abfcfe9208c8203aaa5f825efa7fb11116cc75a41be570e80a2", [
+         "July 20, 2012",
+         "Fresenius Kabi has signed a definitive agreement to acquire Fenwal Holdings, Inc., a leading U.S.-based provider of transfusion technology products for blood collection, separation and processing, from TPG and Maverick Capital.",
+     ], []),
+    ("fresenius_1214", "https://www.fresenius.com/sites/default/files/2021-11/Kabi_Fenwal_Closing_eng.pdf",
+     "pdf", "66d5e976d2e1c8e525f28587d61da925eff5bb5973827993557bdd5e727f8e88", [
+         "Fresenius Kabi has successfully closed the acquisition of Fenwal Holdings, Inc.",
+         "Fenwal will be consolidated as of December 1, 2012.",
+     ], []),
+    ("icu_10k_2018", "https://www.sec.gov/Archives/edgar/data/883984/000088398419000007/icui1231201810-k.htm",
+     "html", "9cd75f668ed34e9703d8408b56b788ea44d9e3f14b3254f12c534e1f1c2f5c60", [
+         "Our IV Solutions are manufactured at our manufacturing facility in Austin, Texas and by a third party manufacturer Pfizer in Rocky Mount, North Carolina.",
+         "Hospira Infusion Systems",
+     ], []),
+    ("omeros_1223", "https://www.sec.gov/Archives/edgar/data/1285819/000155837021017078/omer-20211223xex99d1.htm",
+     "html", "53a10a581f6e1b4958744a5dacfc943788b8c38fccc3e510571929c1da21183b", [
+         "today announced that it has completed the sale of OMIDRIA (phenylephrine and ketorolac intraocular solution) 1.0%/0.3% to Rayner Surgical Group Inc., an affiliate of Rayner Surgical Group Limited.",
+     ], []),
+]
+
+# key, url, expected (setid, version, effective, labeler DUNS, {manufacture DUNS}), printed-text quotes
+LABELS = [
+    ("fenwal_ab19_v7", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml",
+     ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", "7", "20251125", "794519020", {"059140764"}),
+     ["CODE 4B7891X NDC 0942-0641-04",
+      "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA"]),
+    ("fenwal_ab19_v6", "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6",
+     ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", "6", "20220211", "794519020", {"059140764"}),
+     ["CODE 4B7891X NDC 0942-0641-04",
+      "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA"]),
+    ("fenwal_2280_v6", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/22805f0d-ba58-41ea-b245-19980abcda22.xml",
+     ("22805f0d-ba58-41ea-b245-19980abcda22", "6", "20220211", "794519020", {"059140764"}), []),
+    ("rayner_omidria", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f25d7a42-da2a-7310-e053-2995a90a590f.xml",
+     ("f25d7a42-da2a-7310-e053-2995a90a590f", "2", "20230707", "118502278", {"093132819", "079415560"}), []),
+    ("omeros_omidria", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/21470688-4e81-4ea5-ac38-f72e10552e7e.xml",
+     ("21470688-4e81-4ea5-ac38-f72e10552e7e", "16", "20260408", "033364923", {"093132819", "079415560"}), []),
+    ("terumo_acda", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0130d7c8-d067-4528-beb7-166559c33be9.xml",
+     ("0130d7c8-d067-4528-beb7-166559c33be9", "2", "20250121", "233649834", {"233649834"}), []),
+    ("arteriocyte_acda", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b850deac-161f-4bb0-ac7f-bceac2a230c0.xml",
+     ("b850deac-161f-4bb0-ac7f-bceac2a230c0", "4", "20250123", "809012870", {"233649834"}), []),
+    ("citra_acda", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5bcd261e-ebba-4ecb-af22-e5aaeb04499b.xml",
+     ("5bcd261e-ebba-4ecb-af22-e5aaeb04499b", "5", "20230214", "962863838", {"962863838"}), []),
+    ("haemonetics_acda", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ec28b740-2fd1-453e-9ee9-1aa20d223d6c.xml",
+     ("ec28b740-2fd1-453e-9ee9-1aa20d223d6c", "1", "20150209", "078598396", {"078598396"}), []),
+    ("fenwal_acd_bloodpack", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ba894daa-688e-4a9e-bd74-e71797f951bb.xml",
+     ("ba894daa-688e-4a9e-bd74-e71797f951bb", "9", "20220427", "794519020", {"091164590"}), []),
+]
+
+DECRS_URL = "https://www.accessdata.fda.gov/cder/drls_reg.zip"
+DECRS_ROWS = {  # DUNS -> (FEI, firm, address, registrant DUNS)
+    "059140764": ("1025114", "Baxter Healthcare Corporation",
+                  "65 Pitts Station Rd, Marion, North Carolina (NC) 28752, United States (USA)", "005083209"),
+    "093132819": ("1021343", "Hospira, Inc.",
+                  "Highway 301 North, Rocky Mount, North Carolina (NC) 27801, United States (USA)", "141588017"),
+}
+
+FAILS = []
+
+
+def norm(s):
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = s.replace(" ", " ").replace("–", "–")
+    s = re.sub(r"\s+", " ", s)
+    # Tag stripping leaves "Inc . ," and "Products ,": drop spaces before punctuation.
+    s = re.sub(r" +([.,;:])", r"\1", s)
+    return s.strip()
+
+
+def fetch(url):
+    ua = UA_SEC if "sec.gov" in url else UA_BROWSER
+    req = urllib.request.Request(url, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def to_text(data, kind, path):
+    if kind == "pdf":
+        return subprocess.run(["pdftotext", "-raw", path, "-"], capture_output=True, text=True, check=True).stdout
+    t = data.decode("utf-8", errors="replace")
+    if "sec.gov" in path or t.count("&#") > 50:
+        t = data.decode("latin-1")
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    return html.unescape(t)
+
+
+def check(ok, msg):
+    print(("  PASS " if ok else "  FAIL ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def run_source(key, url, kind, sha, quotes, absent):
+    print(f"== {key}  {url}")
+    try:
+        data = fetch(url)
+    except Exception as e:  # network errors are failures, reported plainly
+        check(False, f"{key}: fetch failed: {e}")
+        return
+    path = os.path.join(OUT, key + "." + kind)
+    open(path, "wb").write(data)
+    got = hashlib.sha256(data).hexdigest()
+    same = got == sha
+    if kind == "pdf":
+        check(same, f"{key}: sha256 {got} {'matches' if same else 'DIFFERS from'} recorded")
+    else:
+        print(f"  NOTE {key}: sha256 {got} {'matches' if same else 'differs from'} recorded (HTML; quotes decide)")
+    text = norm(to_text(data, kind, path))
+    for q in quotes:
+        check(norm(q) in text, f"{key}: quote present: {q[:90]}")
+    if key == "pfizer_rm_letter":
+        ndcs = sorted(set(re.findall(r"00409- ?(\d{4})", text)))
+        check(len(ndcs) == 14, f"{key}: {len(ndcs)} distinct product NDCs, all labeler 00409: {' '.join(ndcs)}")
+    low = text.lower()
+    for a in absent:
+        check(a.lower() not in low, f"{key}: word absent: {a}")
+
+
+def spl_root(data):
+    if data[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(data))
+        name = [n for n in z.namelist() if n.endswith(".xml")][0]
+        data = z.read(name)
+    return ET.fromstring(data)
+
+
+def manufacture_duns(root):
+    found = set()
+    for ent in root.iter(f"{NS}assignedEntity"):
+        perf = ent.findall(f"{NS}performance")
+        org = ent.find(f"{NS}assignedOrganization")
+        if not perf or org is None:
+            continue
+        ops = {(a.find(f"{NS}code").get("displayName") or "").lower()
+               for p in perf for a in p.iter(f"{NS}actDefinition") if a.find(f"{NS}code") is not None}
+        codes = {a.find(f"{NS}code").get("code") for p in perf for a in p.iter(f"{NS}actDefinition")
+                 if a.find(f"{NS}code") is not None}
+        if "manufacture" in ops or "C43360" in codes:
+            for i in org.findall(f"{NS}id"):
+                if i.get("root") == "1.3.6.1.4.1.519.1":
+                    found.add(i.get("extension"))
+    return found
+
+
+def run_label(key, url, expected, quotes):
+    setid, version, eff, labeler, mfg = expected
+    print(f"== {key}  {url}")
+    try:
+        data = fetch(url)
+    except Exception as e:
+        check(False, f"{key}: fetch failed: {e}")
+        return
+    open(os.path.join(OUT, key + (".zip" if data[:2] == b"PK" else ".xml")), "wb").write(data)
+    root = spl_root(data)
+    got = (root.find(f"{NS}setId").get("root"), root.find(f"{NS}versionNumber").get("value"),
+           root.find(f"{NS}effectiveTime").get("value"))
+    check(got == (setid, version, eff), f"{key}: setid/version/effective {got}")
+    rep = root.find(f".//{NS}author/{NS}assignedEntity/{NS}representedOrganization")
+    lab = [i.get("extension") for i in rep.findall(f"{NS}id") if i.get("root") == "1.3.6.1.4.1.519.1"]
+    check(lab == [labeler], f"{key}: labeler DUNS {lab}")
+    m = manufacture_duns(root)
+    check(m == mfg, f"{key}: manufacture DUNS {sorted(m)}")
+    text = norm(html.unescape(re.sub(r"<[^>]+>", " ", ET.tostring(root, encoding="unicode"))))
+    for q in quotes:
+        check(norm(q) in text, f"{key}: printed text present: {q[:90]}")
+
+
+def run_decrs():
+    print(f"== decrs  {DECRS_URL}")
+    try:
+        data = fetch(DECRS_URL)
+    except Exception as e:
+        check(False, f"decrs: fetch failed: {e}")
+        return
+    z = zipfile.ZipFile(io.BytesIO(data))
+    name = [n for n in z.namelist() if n.endswith(".txt")][0]
+    print(f"  NOTE decrs: {name} dated {z.getinfo(name).date_time[:3]}")
+    rows = {}
+    for line in z.read(name).decode("latin-1").splitlines():
+        f = [c.strip() for c in line.split("\t")]
+        if len(f) > 10 and f[1] in DECRS_ROWS:
+            rows[f[1]] = (f[0], f[2], f[3], f[10])  # contact columns are never read out
+    for duns, exp in DECRS_ROWS.items():
+        check(rows.get(duns) == exp, f"decrs: DUNS {duns} -> {rows.get(duns)}")
+
+
+def main(keys):
+    os.makedirs(OUT, exist_ok=True)
+    for s in SOURCES:
+        if not keys or s[0] in keys:
+            run_source(*s)
+    for l in LABELS:
+        if not keys or l[0] in keys:
+            run_label(*l)
+    if not keys or "decrs" in keys:
+        run_decrs()
+    print(f"\nRESULT: {len(FAILS)} failed checks")
+    for f in FAILS:
+        print("  -", f)
+    sys.exit(1 if FAILS else 0)
+
+
+if __name__ == "__main__":
+    main(set(sys.argv[1:]))
