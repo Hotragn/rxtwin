@@ -23,3 +23,10 @@ Build tools 8 and 9, the what-if outage support (Event and HIT in templates, WAS
 
 ## Optional, last, only if everything above is done and verified
 Neo4j round trip: `relate push` the store into a local Neo4j Community server and `relate pull` it back, then show the Fenwal verdict query gives the same rows over Bolt. The box has no Java or Docker, so this needs a JDK and the Neo4j tarball in a scratch folder. Record it in docs/neo4j.md. Skip it if time is short.
+
+## Added Thu 03:35 ET: Relate's own agent features (from Hotragn)
+Use Relate's agent features where they do real work, and document each in docs/relate.md with proof:
+- `relate serve --read-only --mcp stdio` (and `--mcp PORT` for HTTP) is the free-form Cypher surface for agents. Our typed MCP server sits beside it. Document both `claude mcp add` lines and test both.
+- `relate skill install` and `relate skill check`: check that the embedded skill bundle helps an agent write correct Cypher on our store, and ship a short project skill (a SKILL.md for this store: schema, verdict rules, the typed tools) that a judge's coding agent can install.
+- `relate extension` and `relate run`: look at whether the typed tools can ship as a Relate command extension (`relate run sameplant check ...`). Build it only if it is clean and works on 1.6.0.
+- Agent mode (`--agent-mode`, TOON output, row cap) for any CLI path an agent drives.
