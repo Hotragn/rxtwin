@@ -47,6 +47,7 @@ Two label set ids carry this NDC. Both name the same factory.
 - Labeler on all three: Fenwal, Inc., DUNS 794519020.
 - Printed label text, current v7 (label issue date 07/2023): "CODE 4B7891X NDC 0942-0641-04 1000 mL Fenwal" and "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA".
 - Printed label text, v6, the version in force on Sep 26 2024 (label issue date 05/2008): "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA". This version's printed text does not say Marion. Only its structured establishment record (DUNS 059140764) points to the Marion plant.
+- What the product is for, printed on v6: "FOR USE WITH CYTAPHERESIS DEVICE ONLY NOT FOR DIRECT INTRAVENOUS INFUSION".
 - The US product code 4B7891X matches the Canadian code C4B7891X. That corroborates that the Canadian bag and the US bag are the same product line. It does not prove they are the same item, so we say "corroborates", never "confirms".
 
 ### 1.5 FDA Drug Establishments Current Registration Site (DECRS)
@@ -100,6 +101,17 @@ Two label set ids carry this NDC. Both name the same factory.
 - SHA-256: 1f8121adadf0981b0a81e037cf3be4593c5f3ebd9a1a180971543141c65419da (HTML)
 - Quote: "This week, FDA continues ongoing efforts to increase access and supply of IV and peritoneal dialysis (PD) fluids following Hurricane Helene-related damage to Baxter International Inc.'s facility in Marion, North Carolina. Specifically, FDA acted quickly to conduct scientific and regulatory assessments to help facilitate the temporary importation of 23 different IV and PD fluids from five Baxter facilities around the world."
 - Note: FDA's "Baxter's manufacturing recovery" page (https://www.fda.gov/drugs/updates-2024-hurricane-season/hurricane-helene-baxters-manufacturing-recovery-north-carolina) returned HTTP 404 on Dec 10 2026. Do not link it.
+
+### 1.11 National Hurricane Center, Tropical Cyclone Report: Hurricane Helene (AL092024)
+- URL: https://www.nhc.noaa.gov/data/tcr/AL092024_Helene.pdf (opened Dec 10 2026, 11:20 ET)
+- SHA-256: 1c26d49eb1c57032c2297c064038a6cb8363660ef044175eb0c72017f417c2cb
+- Supports: the timing of the storm. It does not name Baxter or the plant.
+- Quotes:
+  - Landfall "about 10 n mi southwest of Perry, Florida, around 0310 UTC 27 September" (11:10 pm EDT on Sep 26).
+  - Helene "produced a prolonged period of heavy rainfall from 25" to 27 September (the source writes the range with a dash).
+  - "the first weather-driven flash flood emergency was issued at 0739 UTC 27 September as the core of Helene approached the western Carolinas."
+  - "Rainfall amounts of 20 to 30 inches occurred over a large area within the mountainous region of western North Carolina."
+- What no source gives: the day North Cove flooded. Baxter says "late September 2024". Write "late September 2024", or call 2024-09-26 the landfall date.
 
 ## 2. Who Fenwal is (ownership history)
 

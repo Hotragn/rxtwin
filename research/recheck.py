@@ -118,6 +118,13 @@ SOURCES = [
      "html", "53a10a581f6e1b4958744a5dacfc943788b8c38fccc3e510571929c1da21183b", [
          "today announced that it has completed the sale of OMIDRIA (phenylephrine and ketorolac intraocular solution) 1.0%/0.3% to Rayner Surgical Group Inc., an affiliate of Rayner Surgical Group Limited.",
      ], []),
+    ("nhc_helene", "https://www.nhc.noaa.gov/data/tcr/AL092024_Helene.pdf",
+     "pdf", "1c26d49eb1c57032c2297c064038a6cb8363660ef044175eb0c72017f417c2cb", [
+         "made landfall about 10 n mi southwest of Perry, Florida, around 0310 UTC 27 September",
+         "produced a prolonged period of heavy rainfall from 25",
+         "the first weather-driven flash flood emergency was issued at 0739 UTC 27 September as the core of Helene approached the western Carolinas.",
+         "Rainfall amounts of 20 to 30 inches occurred over a large area within the mountainous region of western North Carolina.",
+     ], []),
     # Prior work we credit
     ("propublica", "https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology",
      "html", "3f8a02f0d9953977481b41208b55e204180c6c29ad8bb4602689bf4582b0a973", [
@@ -183,7 +190,8 @@ LABELS = [
     ("fenwal_ab19_v6", "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6",
      ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", "6", "20220211", "794519020", {"059140764"}),
      ["CODE 4B7891X NDC 0942-0641-04",
-      "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA"]),
+      "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA",
+      "FOR USE WITH CYTAPHERESIS DEVICE ONLY NOT FOR DIRECT INTRAVENOUS INFUSION"]),
     ("fenwal_2280_v6", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/22805f0d-ba58-41ea-b245-19980abcda22.xml",
      ("22805f0d-ba58-41ea-b245-19980abcda22", "6", "20220211", "794519020", {"059140764"}), []),
     ("rayner_omidria", "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f25d7a42-da2a-7310-e053-2995a90a590f.xml",
