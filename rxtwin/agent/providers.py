@@ -38,7 +38,9 @@ class Turn:
 
 
 class ProviderError(RuntimeError):
-    pass
+    def __init__(self, msg, body=None):
+        super().__init__(msg)
+        self.body = body
 
 
 # Prices in USD per 1M tokens, copied from the vendor pricing pages on Thu Dec 10 2026.
@@ -71,11 +73,10 @@ RETRY_LOG: list = []   # (time, url host, status or error), for the run log; nev
 
 
 def _post(url, headers, body, timeout=180, tries=10):
-    """POST JSON with retries on 429, 5xx and malformed tool calls (Groq answers those with a 400
-    'tool_use_failed'; it is a sampling failure, so the same request is sent again, at most 3 times).
-    Raises ProviderError with the API's message otherwise. Returns (json, retries)."""
+    """POST JSON with retries on 429 and 5xx. A 400 'tool_use_failed' (the model wrote a tool call the API
+    could not parse) is raised at once with the body, so the session can recover the call from
+    failed_generation. Raises ProviderError with the API's message otherwise. Returns (json, retries)."""
     last = None
-    bad_tool_calls = 0
     for i in range(tries):
         r = None
         try:
@@ -87,14 +88,15 @@ def _post(url, headers, body, timeout=180, tries=10):
                 return r.json(), i
             last = f"HTTP {r.status_code}: {r.text[:500]}"
             retry = r.status_code in (408, 429, 500, 502, 503, 504)
-            if r.status_code == 400 and ("tool_use_failed" in r.text or "tool call" in r.text.lower()) and bad_tool_calls < 3:
-                bad_tool_calls += 1
-                retry = True
+            if r.status_code == 400 and "tool_use_failed" in r.text:
+                try:
+                    body = r.json()
+                except ValueError:
+                    body = None
+                raise ProviderError(last, body=body)
             if not retry:
                 raise ProviderError(last)
         RETRY_LOG.append((time.time(), url.split("/")[2], last[:120]))
-        if "tool" in (last or "") and "400" in (last or ""):
-            continue
         ra = None
         try:
             ra = float(r.headers.get("retry-after", "")) if r is not None else None
@@ -189,7 +191,16 @@ class OpenAICompatSession:
             body["tools"] = self.tools
             body["tool_choice"] = "auto"
         t0 = time.monotonic()
-        d, retries = _post(self.url, {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
+        for attempt in range(3):
+            try:
+                d, retries = _post(self.url, {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
+                break
+            except ProviderError as e:
+                rec = _recover_tool_call(e.body)
+                if rec is not None:
+                    return self._recovered(rec, time.monotonic() - t0)
+                if e.body is None or attempt == 2:
+                    raise
         dt = time.monotonic() - t0
         ch = d["choices"][0]
         m = ch["message"]
@@ -211,12 +222,61 @@ class OpenAICompatSession:
                  "reasoning_tokens_in_output": det.get("reasoning_tokens", 0), "retries": retries}
         return Turn(m.get("content") or "", calls, usage, ch.get("finish_reason", ""), dt)
 
+    def _recovered(self, call, dt):
+        """The API refused the model's tool call as unparseable JSON, but failed_generation holds it.
+        Keep it as a normal tool call; the tape marks it recovered. Token counts are not returned for it."""
+        self._n_recovered = getattr(self, "_n_recovered", 0) + 1
+        call.id = f"recovered_{len(self.messages)}_{self._n_recovered}"
+        self.messages.append({"role": "assistant", "content": "", "tool_calls": [
+            {"id": call.id, "type": "function", "function": {"name": call.name, "arguments": json.dumps(call.args)}}]})
+        return Turn("", [call], {"input_tokens": 0, "output_tokens": 0, "recovered_tool_call": 1}, "tool_calls_recovered", dt)
+
     def add_tool_results(self, results):
         for call, content in results:
             self.messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
 
     def add_user(self, text):
         self.messages.append({"role": "user", "content": text})
+
+
+def _recover_tool_call(body):
+    """Parse failed_generation from an OpenAI-compatible 400 tool_use_failed. gpt-oss sometimes writes raw
+    Python as `arguments` (its built-in python tool's habit) instead of {"code": ...}. Returns a ToolCall or None."""
+    import re
+    try:
+        fg = body["error"]["failed_generation"]
+    except (TypeError, KeyError):
+        return None
+    if not isinstance(fg, str):
+        return None
+    try:
+        obj = json.loads(fg)
+        if isinstance(obj, dict) and obj.get("name"):
+            args = obj.get("arguments") or obj.get("parameters") or {}
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {"code": args}
+            return ToolCall("", obj["name"], args if isinstance(args, dict) else {"code": str(args)})
+    except json.JSONDecodeError:
+        pass
+    m = re.match(r'^\s*\{\s*"name"\s*:\s*"([A-Za-z_][\w]*)"\s*,\s*"arguments"\s*:\s*(.*?)\s*\}?\s*$', fg, re.S)
+    if not m:
+        return None
+    name, raw = m.group(1), m.group(2)
+    if raw.startswith("{"):
+        try:
+            return ToolCall("", name, json.loads(raw))
+        except json.JSONDecodeError:
+            pass
+    if raw.endswith('"'):
+        raw = raw[:-1]
+    if raw.startswith('"'):
+        raw = raw[1:]
+    if name != "run_python":
+        return None          # only code can be recovered from raw text; other tools need real arguments
+    return ToolCall("", name, {"code": raw})
 
 
 # ---------------------------------------------------------------- Anthropic (official SDK)

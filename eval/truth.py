@@ -110,6 +110,19 @@ class Truth:
             return "FOUND", 1, sub
         return "NONE_FOUND", None, set()
 
+    def independent_any(self, p, d=TODAY, event=None) -> set:
+        """Every product, same drug or one SUBSTITUTE step away, that is independent of p (any distance)."""
+        own = self.factories(p, d)
+        if not own:
+            return set()
+        avoid = set(own) | (self.event_sites.get(event, set()) if event else set())
+        avoid_regs = self.regs(avoid)
+        drug = self.drug_of.get(p)
+        pool = set(self.drug_products.get(drug, ()))
+        for d2 in self.subs.get(drug, ()):
+            pool |= self.drug_products.get(d2, set())
+        return {q for q in pool if q != p and self.independent(q, avoid, avoid_regs, d)}
+
     def label_spans(self, p):
         """[(from, to, setid, version, frozenset of factory sites)] for each version span of p's labels."""
         spans = defaultdict(set)
