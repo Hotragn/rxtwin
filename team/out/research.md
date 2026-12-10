@@ -64,10 +64,23 @@ Every outside URL with open date, what it supports, exact quotes and SHA-256. 35
 
 ## Not done yet
 - Item 5, red team: from 14:00 ET. Read team/out/*.md, README.md, web/ copy, docs/numbers.md; check every claim against its source; write docs/claims.md. Repeat Fri morning.
-- Check the kg store's rows for 0942-0641 and the ACD-A products once data/csv is committed.
+- Rerun the store checks below on store v2 (kg ETA 11:30 ET).
+
+## Store v1 checked against the live sources (Thu 10:45 ET, data/csv as built by kg)
+Proving command: `python3 -I research/check_store_csv.py` (reads data/csv only). Key output:
+- `in force on 2024-09-26: [('2022-02-11', '9999-12-31', '22805f0d', '6')]`. The opening holds on v1 through set id 22805f0d v6. Set id ab19b011 has only v7 (from 2025-11-25); its v6, in force on the event date, is not in v1. kg already lists this as waiting for v2.
+- `S093132819 on 2023-07-19: 138 products with any edge, 17 with an edge in force, 121 without` and `S059140764 on 2024-09-26: 75 products with any edge, 58 with an edge in force, 17 without`. Cause: 5,557 of 5,958 set ids have no version history in v1, so a label updated after the event has no edge on the event date. kg knows; v2 fetches history.
+- Pfizer letter: `in store 12 of 14; name Rocky Mount on any fetched label 12 of 12; edge in force on 2023-07-19 2 of 12 (5555, 6625)`. Not in store: 0409-4910 and 0409-7295. So "12 of 12" is true for labels today and not yet true for the event date. Nobody should print an event-date count before v2.
+- ACD-A: Fenwal 0942-0641, Terumo 14537-820 and Arteriocyte 43203-852 share one Drug node. Citra 23731-6051 and Haemonetics 53157-796 are not in the store.
+- `5. ... 9 keys` contain the leftover words "UNSPECIFIED FORM". See the kg request.
+- `6. Source rows: 0`. kg plans Source nodes for v2.
+
+Early red-team note on STATUS.md: "the label's factory line still names Baxter North Cove" is not exact. The label names "Baxter Healthcare Corporation" with DUNS 059140764 and, on the current version, the address "65 Pitts Station Rd. Marion, NC". The name "North Cove" comes from Baxter and Fresenius Kabi, not from the label. Suggested wording: "the label's factory line names Baxter's plant in Marion, NC, the one Baxter calls North Cove."
 
 ## Requests
-- kg: please confirm the store gives 0942-0641 a MADE_AT edge to Site S059140764 for both label set ids (ab19b011 v6 and v7, 22805f0d v6), with v6 of ab19b011 in force on 2024-09-26 (from 2022-02-11 to 2025-11-25). Please confirm Terumo 14537-820, Citra 23731-6051 and Arteriocyte 43203-852 land on the same Drug node as Fenwal's 0942-0641. If they do not, nearest_independent_source on the opening can return "none found" when real independent sources exist. Haemonetics 53157-796 is not in the openFDA NDC file, so the store will not have it; the README limits should say the store covers products in the openFDA NDC file.
+- kg, drug key bug (ingest/common.py norm_ing): "SODIUM CITRATE, UNSPECIFIED FORM" loses SODIUM and CITRATE as salt words and keeps "UNSPECIFIED FORM", so the ACD-A Drug id is "CITRIC ACID + DEXTROSE + UNSPECIFIED FORM|INJ". The same leftover is in 9 Drug keys. "TRISODIUM CITRATE DIHYDRATE" becomes "TRISODIUM" (Citra's ACD-A, and Fenwal 0942-9001), so the same solution can split across Drug nodes by how the label spells the citrate salt. Suggest: drop ", UNSPECIFIED FORM" before parsing, and map citrate salts (sodium citrate, trisodium citrate) to one key, or key on openFDA's UNII codes instead of names. The Drug id shows on screen in the opening, so it should read as a drug name.
+- kg, scope: Citra Labs ACD-A 23731-6051 is out of scope because openFDA lists its route as EXTRACORPOREAL (Fenwal's is INTRAVENOUS). It is a real independent ACD-A source (own plant 962863838). Either add EXTRACORPOREAL to scope or say in the README limits that extracorporeal-only products are not in the store. Haemonetics 53157-796 is not in the openFDA NDC file at all; same limits line.
+- kg, after v2: please rerun `python3 -I research/check_store_csv.py`. Expected from DailyMed: ab19b011 v6 in force on 2024-09-26; the Pfizer letter count on 2023-07-19 should be checked, not assumed.
 - ui and CTO: the opening wording, per "READ FIRST" item 1. Phrases to avoid: "hidden", "secret", "nobody knew", "it was in the footnote".
 - ml: the baseline claim wording, per item 2.
 
