@@ -48,4 +48,18 @@ Proving commands: `python3 -I research/recheck.py [keys]` (live sources), `bash 
 
 | 33 | ui OUT: "both printed labels say 'Manufactured by: Baxter Healthcare Corporation, 65 Pitts Station Rd., Marion, NC 28752'" | team/out/ui.md | current SPLs; `recheck.py fenwal_ab19_v7 fenwal_2280_v6` | wording | True of the current versions. Exact text differs: the 1000 mL v7 prints "65 Pitts Station Rd. Marion, NC 28752 USA"; the 500 mL v6 prints "65 Pitts Station Road Marion, North Carolina 28752". Neither has the commas. On the event date the 1000 mL label (v6) printed Deerfield, IL instead. |
 
+
+## Pass 1c, Thu Dec 10 2026, 12:10 ET: web/index.html text and web/img
+
+| # | Claim | Where | Source | Status | Fix or note |
+|---|---|---|---|---|---|
+| 34 | "Label version 6 of set id ab19b011, in force from Feb 11, 2022 to Nov 25, 2025" | web case caption | DailyMed history; `recheck.py fenwal_ab19_v6 fenwal_ab19_v7` | checked | Effective dates 2022-02-11 and 2025-11-25. |
+| 35 | The image shown is that label | web/img/fenwal-acda-1000ml-label-v6.jpg | SHA-256 equals image-02.jpg in DailyMed's v6 zip (`getFile.cfm?setid=ab19b011...&type=zip&version=6`) | checked | `sha256sum web/img/fenwal-acda-1000ml-label-v6.jpg research/dl/ab19_v6/image-02.jpg` gives the same hash (51451a5a5adf...). |
+| 36 | "this was the label on Fenwal's ACD-A bag. A buyer could read that Baxter made it, but not which plant." | web case text | rows 5 and 7 | wording | Say "Fenwal's 1000 mL ACD-A bag". The 500 mL bag's label in force on the same date printed the Marion address. |
+| 37 | Fresenius Kabi Canada said its ACD-A 1000 mL "is manufactured at the Baxter North Cove facility", and "that it would run out on October 21" | web case text | FK letter; `recheck.py fk_1018` | wording | The letter gives an "Estimated Stockout Date" of Oct 21, 2024. Say "expected to run out on October 21". |
+| 38 | "About half of injectable labels name no factory." | web limits | Dec 8 kill check: 50.2% of 5,907 Rx injectable labels (context/killchecks/behind_the_label/RESULT.md) | not checked on the store | Recount on store v2 and put the query in docs/numbers.md before the page states it. |
+| 39 | "ProPublica Rx Inspector matched products to factories with FDA establishment identifiers and DUNS numbers." | web credits | row 18 | wording | Same fix as row 18. |
+| 40 | "Type: Public Sans and IBM Plex Mono, both under the SIL Open Font License." | web footer | web/fonts/LICENSE-*.txt both say "licensed under the SIL Open Font License, Version 1.1" | checked | |
+| 41 | web/img/SOURCES.md lists fenwal-acda-500ml-label-v6.jpg and says both labels print the Marion address | web/img/SOURCES.md | `ls web/img` | wrong | The 500 mL file is not in web/img, and the 1000 mL v6 file the page shows has no row. The 1000 mL v6 label prints Deerfield, IL, not Marion. Add a row for fenwal-acda-1000ml-label-v6.jpg (set ab19b011 v6, SHA-256 51451a5a5adf085d3406...) and fix the "printed on both labels" line to say which versions. |
+
 Pass 2 (all OUT files, README, web copy, docs/numbers.md) starts Thu 14:00 ET.
