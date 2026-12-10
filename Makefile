@@ -2,10 +2,10 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: setup demo test store data verify mcp web eval-check replay numbers
+.PHONY: setup demo test store data verify mcp web web-data eval-check replay numbers
 
 setup:            ## create the venv and install pinned Python packages
-	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && .venv/bin/pip install -q --no-deps -e .
 
 demo:             ## the Fenwal case from the committed store: verdict and path
 	$(PY) -m rxtwin check 0942-0641 --against-event helene-2024
@@ -25,7 +25,10 @@ verify:           ## recheck the Fenwal path live at openFDA and DailyMed
 mcp:              ## the typed tools as a read-only stdio MCP server
 	$(PY) -m rxtwin serve-mcp
 
-web:              ## the judge page at http://localhost:8000
+web-data:         ## export the store as JSON for the page (the browser engine cannot open a .rl file)
+	$(PY) -m rxtwin export-json web/data/graph.json
+
+web: web-data      ## the judge page at http://localhost:8000
 	cd web && python3 -m http.server 8000
 
 replay:           ## re-run every recorded agent tool call against the store and check hashes
