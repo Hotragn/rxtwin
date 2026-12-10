@@ -120,7 +120,10 @@ def test_guarded_cypher_matches_python(built, tmp_path):
     statements = ["MATCH (p:Product)-[:MADE_AT]->(s:Site {duns: '023648251'}) RETURN p.id AS ndc",
                   "MATCH (s:Site {duns: '012345678'}) RETURN s",
                   "CREATE (:X)", "MATCH (n) DETACH DELETE n", "CREATE INDEX FOR (p:Product) ON (p.name)",
-                  "LOAD CSV FROM 'file:///etc/passwd' AS r RETURN r"]
+                  "LOAD CSV FROM 'file:///etc/passwd' AS r RETURN r",
+                  "MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1",
+                  "MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))",
+                  "MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n"]
     g = Guard(store)
     expected = [g.read_cypher(s) for s in statements]
     g.close()
@@ -129,6 +132,11 @@ def test_guarded_cypher_matches_python(built, tmp_path):
         assert j.get("refused") == e.get("refused") and j.get("query_type") == e.get("query_type"), s
         assert j.get("rows") == e.get("rows"), s
         assert j.get("rows_sha256") == e.get("rows_sha256"), s
+    by = dict(zip(statements, got))
+    assert by["MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1"]["refused"] is True
+    assert by["MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1"]["query_type"] == "rw"
+    assert by["MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))"]["refused"] is True
+    assert by["MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n"]["rows"] == [{"n": 0}]
 
 
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")

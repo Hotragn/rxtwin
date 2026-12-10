@@ -36,6 +36,8 @@ def guard(store):
     ("MATCH (p:Product) CALL (p) { CREATE (:Copy) } RETURN count(*) AS n", "rw"),
     ("PROFILE CREATE (:Zed)", "w"),
     ("LOAD CSV FROM 'file:///etc/passwd' AS row RETURN row", "rw"),
+    ("MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1", "rw"),
+    ("MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))", "w"),
 ])
 def test_writes_schema_and_write_procedures_are_refused(guard, statement, qtype):
     res = guard.read_cypher(statement)
@@ -48,6 +50,8 @@ def test_refused_statements_leave_the_store_unchanged(store, guard):
     before = hashlib.sha256(store.read_bytes()).hexdigest()
     guard.read_cypher("MATCH (n) DETACH DELETE n")
     guard.read_cypher("CREATE (:Zed)")
+    guard.read_cypher("MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1")
+    assert guard.read_cypher("MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n")["rows"] == [{"n": 0}]
     assert guard.read_cypher("MATCH (n) RETURN count(n) AS n")["rows"] == [{"n": 42}]
     assert hashlib.sha256(store.read_bytes()).hexdigest() == before
 
