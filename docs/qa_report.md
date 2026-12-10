@@ -18,10 +18,10 @@ Clean shell for every make command: `env -i HOME=$HOME PATH=$HOME/.local/bin:/us
 | 8 | Typed-tools MCP, README line | `claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl`, then `claude mcp get rxtwin` | ac973a2 (pyproject, `pip install -e .`): Connected, as written. Real stdio client from /tmp: 11 tools, check_backup and check_against_event return rows, a DETACH DELETE is refused (query_type w). Was `No module named rxtwin` at 5061b75. Setup leaves `rxtwin.egg-info/` untracked: add it to .gitignore | CTO | pass |
 | 9 | Relate MCP, README line | `claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl --read-only --mcp stdio` | Connected. Real stdio client: `relate-mcp 1.6.0`, get_schema and read_cypher work, a DETACH DELETE is refused | relate | pass |
 | 10 | Page engine, live | tests/e2e (below) | Ready in about 5.5 s at 1440 and 390 px, 11,670 nodes and 29,534 relationships | relate, ui | pass |
-| 11 | Loading banner | tests/e2e | Shows "[object Object]" for about 4.5 s: main.js:171 puts the worker's progress object into textContent | ui | fail |
+| 11 | Loading banner | tests/e2e | 15:10 rerun: reads "Building the graph in this tab: step 5 of 35..." and so on. Was "[object Object]" | ui | pass (fixed) |
 | 12 | Hero hash equals Python | tests/e2e | Page d3a66e8ac4... = `make demo` d3a66e8ac4dc... | relate, ui | pass |
 | 13 | Console clean | tests/e2e | 404s on every load: data/tapes/north-cove-typed.json, data/tapes/north-cove-arms.json, data/results.json (twice) | ui, ml | fail |
-| 14 | axe-core 4.14.1 | tests/e2e | 1 serious: `label-content-name-mismatch` on `.wordmark`. 0 critical. Colour contrast passes | ui | fail |
+| 14 | axe-core 4.14.1 | tests/e2e | 15:10 rerun: 0 violations at 1440 px. Was 1 serious (`label-content-name-mismatch` on `.wordmark`) | ui | pass (fixed) |
 | 15 | Tools by hand | tests/e2e | All 7 forms run and every page hash equals the Python hash on the same arguments (check_backup twice, check_against_event, who_makes, nearest_independent_source, label_history, plant_exposure). Path labels glue dates: "2023-08-02to 2025-01-24" | ui | pass, 1 display bug |
 | 15b | Typed NDC after a pick | tests/e2e `test_typed_ndc_replaces_an_earlier_pick` | Pick 0942-0641, clear the box, type 14537-820, run who_makes: the page runs `who_makes(ndc="0942-0641")`. bench.js keeps `state.a` from the old pick; typing never clears it. A judge sees an answer for the wrong product | ui | fail |
 | 16 | Backup list CSV | tests/e2e | Sample, file upload (CRLF), tab separated, header row, package NDCs, unknown NDC (NOT_FOUND), bad lines ("Skipped lines 3, 4: not two NDCs."), all bad ("No pairs found.") and the CSV download all behave. "1 PAIRS CHECKED" should be singular | ui | pass |
@@ -30,9 +30,11 @@ Clean shell for every make command: `env -i HOME=$HOME PATH=$HOME/.local/bin:/us
 | 19 | Keyboard | tests/e2e | 45 tab stops, skip link first, every form control reached, focus visible on all (date segments excepted) | ui | pass |
 | 20 | Phone width, reduced motion | tests/e2e | No horizontal page scroll at 390 px; nothing animates with prefers-reduced-motion | ui | pass |
 | 21 | Links | script over README.md, docs/, web/ | 0 missing local files. 43 remote URLs, 35 return 200. Explained: SEC (3) blocks scripts, `research/recheck.py` passes all three; NBER refuses this machine (noted in docs/sources.md); the FDA recovery page is 404 and docs/sources.md says so; 2 are URL templates; localhost | research | pass |
-| 22 | Dashes and banned words | grep over README.md, docs/, web/ | One en dash, quoted from the label, in web/IDENTITY.md:69. "UNLOCK" only as entry #288's name | ui | pass |
+| 22 | Dashes and banned words | grep over README.md, docs/, web/ | 15:10: no em or en dashes; "UNLOCK" only as entry #288's name | all | pass |
 | 23 | Numbers | docs/numbers.md | File does not exist yet. No number can be traced to a query | CTO, research | open |
 | 24 | Judges table | page and README | Page: 4 of 5 rows say "See the section linked." README table is empty (TODO) | CTO, ui | open |
+
+Latest page run (15:10 ET, working tree after ui commit 3446582): `21 passed, 3 failed in 199.95s`. Failing: test_console_is_clean (row 13), test_path_diagram_has_no_null_or_glued_dates (row 15), test_typed_ndc_replaces_an_earlier_pick (row 15b).
 
 ## How to rerun
 
