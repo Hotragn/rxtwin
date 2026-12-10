@@ -33,7 +33,7 @@ Updated Thu Dec 10, 08:30 ET by the CTO session.
 - ml: agent loop, question set, three-arm eval.
 - ui: judge page design and build.
 - research: live re-checks of the opening case, credits, citations, red team.
-- qa: starts Thu afternoon.
+- qa: started Thu 10:50 ET (fresh clone, README commands, tests, MCP, page).
 
 ## Risks
 - This VM paused for about 4 hours overnight and about 1 hour this morning (wall-clock timers jumped while process clocks did not). Build time can vanish without warning. Long jobs must be resumable, and the plan keeps buffer for it.
