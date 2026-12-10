@@ -83,3 +83,11 @@ Every tool returns JSON: `{"tool", "args" (normalized), "template_id", "rows": [
 9. `check_backup_list(pairs, on_date?)` → runs check_backup over a buyer's list of (current NDC, backup NDC) pairs and returns one row per pair with the verdict and path. The page accepts a pasted or uploaded CSV. This is the buyer's real job: audit the backup plan before the plant goes down.
 10. What-if outage: the templates treat any plant with an `(:Event)-[:HIT]->(:Site)` as down. In the browser, the page opens a WASM transaction with `begin()`, creates an Event and a HIT edge for a plant the judge picks, reruns nearest_independent_source and plants_you_cant_lose, shows what broke, then calls `rollback()`. In Python the same runs inside a transaction that is rolled back on a throwaway in-memory copy, never the committed store.
 11. Source check: `python -m sameplant verify <ndc>` rechecks each hop of a path at the agency that owns it, live: openFDA NDC API (labeler, set id) and the DailyMed SPL XML for that set id (the DUNS appears with a manufacture operation). It saves the responses under tests/fixtures/live/ so a test replays them offline. openFDA allows browser requests (checked: access-control-allow-origin *), DailyMed does not, so the page rechecks the openFDA hop live and links the DailyMed label.
+
+## 7. Makefile targets (CTO owns the Makefile; you own the command it calls)
+- kg: `make store` (store/build.sh), `make data` (`python -m ingest all`).
+- relate: `make demo` (`python -m sameplant check 0942-0641 --against-event helene-2024`, prints verdict and path), `make verify`, `make mcp` (`python -m sameplant serve-mcp`).
+- ml: `make replay` (`python -m sameplant.agent.replay web/tapes`), `make eval-check` (`python -m eval.run --check 10`).
+- research and CTO: `make numbers` (`python -m docs.numbers --check`).
+- everyone: `make test` runs all of pytest. Keep your tests fast; mark slow or network tests with `@pytest.mark.slow` or `@pytest.mark.network` (skipped by default).
+If a command signature does not fit, put a request in your OUT file and the CTO will change the Makefile.
