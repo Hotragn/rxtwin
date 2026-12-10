@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 11:35 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS and the README draft are in docs/claims.md (32 rows). Full red team (item 5) at 14:00 ET.
+Updated Thu Dec 10 2026, 11:50 ET. Items 1 to 4 of the brief done. Early claims passes on DECISIONS, STATUS and the README draft are in docs/claims.md (32 rows). Full red team (item 5) at 14:00 ET.
+
+## NEW at 11:50: DECISIONS 09:30 item 1 is true for one bag only (claims row 5, status wrong)
+NDC 0942-0641 had two labels in force on 2024-09-26:
+- 1000 mL bag, set ab19b011 v6, "CODE 4B7891X" (the code that matches the Canadian letter's C4B7891X): prints "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA". The plant is only in the structured data.
+- 500 mL bag, set 22805f0d v6 (effective 2022-02-11, still current), "CODE 4B7898Q": prints "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Road Marion, North Carolina 28752".
+`make demo` cites 22805f0d v6, the 500 mL label, while the README text describes the 1000 mL label. Suggested fix: the opening names the 1000 mL bag every time ("Fenwal's 1000 mL ACD-A bag"), shows set ab19b011 v6 (in the store from v2), and says in one line that the 500 mL bag's label printed the Marion address. That line helps: it shows the label is where the plant can be found, which is the whole product.
+Proving command: `python3 -I research/recheck.py fenwal_ab19_v6 fenwal_2280_v6` (0 failed checks; see the "printed text present" lines).
 
 ## NEW at 11:35: README fixes from docs/claims.md (for the CTO and whoever owns README.md)
 - Row 22, unverifiable: "On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant". No source gives the day the plant flooded. Baxter says "late September 2024". NHC puts landfall at 0310 UTC Sep 27 (11:10 pm EDT Sep 26) and the first weather-driven flash flood emergency in the western Carolinas at 0739 UTC Sep 27. Write "In late September 2024". If the Event node keeps 2024-09-26, call it the landfall date and cite NHC. The verdict is the same for any date from Sep 25 to Sep 29.
