@@ -10,7 +10,8 @@ PAR = {"INTRAVENOUS", "INTRAMUSCULAR", "SUBCUTANEOUS", "INTRATHECAL", "EPIDURAL"
        "INTRACAVITARY", "INTRAPLEURAL", "INTRAVASCULAR", "SUBARACHNOID", "INTRAOCULAR", "INTRASPINAL",
        "INTRABURSAL", "INTRAMEDULLARY", "INTRACORONARY", "INTRAVESICAL", "SUBMUCOSAL", "INTRATYMPANIC",
        "INTRA-AMNIOTIC", "INTRACAUDAL", "INTRAEPIDERMAL", "INTRALYMPHATIC", "INTRAUTERINE", "RETROBULBAR",
-       "SOFT TISSUE", "PERIARTICULAR", "INTRATUMORAL", "INTRADISCAL", "CAUDAL BLOCK", "NERVE BLOCK", "PARENTERAL"}
+       "SOFT TISSUE", "PERIARTICULAR", "INTRATUMORAL", "INTRADISCAL", "CAUDAL BLOCK", "NERVE BLOCK", "PARENTERAL",
+       "EXTRACORPOREAL"}  # added: extracorporeal solutions (ACD-A, citrate) enter the blood path
 
 
 def form_class(dosage_form, routes):
@@ -33,14 +34,24 @@ SALT = re.compile(r"\b(HYDROCHLORIDE|HCL|SODIUM|POTASSIUM|CALCIUM|MAGNESIUM|SULF
                   r"PALMITATE|PAMOATE|TOSYLATE|ESTOLATE|STEARATE|LYSINE|ARGININE|BENZOATE|OXALATE|SALICYLATE)\b")
 
 
+HYDRATE = re.compile(r"\b(MONOHYDRATE|DIHYDRATE|TRIHYDRATE|HEMIHYDRATE|HEMIPENTAHYDRATE|HEPTAHYDRATE|PENTAHYDRATE|"
+                     r"HEXAHYDRATE|SESQUIHYDRATE|ANHYDROUS)\b")
+
+
 def norm_ing(name):
-    """One active ingredient name to a moiety key (salt and hydrate words removed)."""
+    """One active ingredient name to a moiety key (salt and hydrate words removed).
+    openFDA's ", UNSPECIFIED FORM" marker and hydrate words go first, and TRISODIUM CITRATE is read as SODIUM
+    CITRATE, so one solution does not split across keys by how a label spells the citrate salt. When removing
+    salt words would leave nothing (SODIUM CITRATE, MAGNESIUM SULFATE), the whole salt name is the key."""
     s = (name or "").upper()
+    s = re.sub(r",?\s*UNSPECIFIED( FORM)?\b", " ", s)
     s = re.sub(r"\(.*?\)", " ", s)
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
+    s = HYDRATE.sub(" ", s)
+    s = re.sub(r"\bTRISODIUM CITRATE\b", "SODIUM CITRATE", " ".join(s.split()))
     full = " ".join(s.split())
     t = " ".join(SALT.sub(" ", full).split())
-    return t if t else full  # SODIUM CHLORIDE stays whole
+    return t if t else full
 
 
 def ing_key(names):

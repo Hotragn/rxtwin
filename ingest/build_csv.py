@@ -281,9 +281,14 @@ def build():
                                        "quote:string", "checked:date"],
                         [(s["id"], s["title"], s["publisher"], s["date"], s["url"], s["quote"], s["checked"]) for s in srcs])
     about = collections.defaultdict(list)
+    by54 = {p["ndc54"]: ndc for ndc, p in prod.items()}
     for s in srcs:
         for label, target in s["about"]:
-            about[label].append((s["id"], target))
+            if label == "Product54":  # letter NDCs: link only products that are in the store
+                if target in by54:
+                    about["Product"].append((s["id"], by54[target]))
+            else:
+                about[label].append((s["id"], target))
     for label in ("Event", "Site", "Product", "Labeler"):
         rel["ABOUT_" + label] = write("about_%s.csv" % label.lower(), [":START_ID(Source)", ":END_ID(%s)" % label],
                                       about.get(label, []))
