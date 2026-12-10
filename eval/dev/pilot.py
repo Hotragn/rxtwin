@@ -1,9 +1,9 @@
 """Model pilot on the dev fixture (never the frozen set): do models call tools reliably?
 Usage: python -m eval.dev.pilot STORE MODEL [MODEL ...]"""
 import json, sys, time
-from sameplant.agent.providers import parse_model
-from sameplant.agent.loop import run_agent
-from sameplant.agent.toolsets import RelateMCPToolset
+from rxtwin.agent.providers import parse_model
+from rxtwin.agent.loop import run_agent
+from rxtwin.agent.toolsets import RelateMCPToolset
 from eval.prompts import system_prompt, relate_cypher_guide
 
 QS = [

@@ -67,7 +67,7 @@ def cost_usd(model: str, usage: dict) -> float | None:
     return (usage.get("input_tokens", 0) * p[0] + out * p[1]) / 1e6
 
 
-def _post(url, headers, body, timeout=180, tries=6):
+def _post(url, headers, body, timeout=180, tries=10):
     """POST JSON with retries on 429 and 5xx. Raises ProviderError with the API's message otherwise."""
     last = None
     for i in range(tries):
@@ -81,7 +81,7 @@ def _post(url, headers, body, timeout=180, tries=6):
             last = f"HTTP {r.status_code}: {r.text[:500]}"
             if r.status_code not in (408, 429, 500, 502, 503, 504):
                 raise ProviderError(last)
-        time.sleep(min(60, 2 ** i + random.random()))
+        time.sleep(min(90, 3 * 2 ** i) * (0.5 + random.random()))
     raise ProviderError(last or "request failed")
 
 
@@ -110,9 +110,9 @@ class GeminiSession:
         if self.tools:
             body["tools"] = self.tools
             body["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO"}}
-        t0 = time.time()
+        t0 = time.monotonic()
         d = _post(self.URL.format(model=self.model), {"x-goog-api-key": self.key, "Content-Type": "application/json"}, body)
-        dt = time.time() - t0
+        dt = time.monotonic() - t0
         cands = d.get("candidates") or []
         if not cands:
             raise ProviderError("no candidates: " + json.dumps(d.get("promptFeedback", d))[:300])
@@ -169,9 +169,9 @@ class OpenAICompatSession:
         if self.tools:
             body["tools"] = self.tools
             body["tool_choice"] = "auto"
-        t0 = time.time()
+        t0 = time.monotonic()
         d = _post(self.url, {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}, body)
-        dt = time.time() - t0
+        dt = time.monotonic() - t0
         ch = d["choices"][0]
         m = ch["message"]
         keep = {"role": "assistant", "content": m.get("content") or ""}
@@ -217,12 +217,12 @@ class AnthropicSession:
                    "output_config": {"effort": effort}}
 
     def step(self) -> Turn:
-        t0 = time.time()
+        t0 = time.monotonic()
         kw = dict(self.kw)
         if self.tools:
             kw["tools"] = self.tools
         r = self.client.messages.create(model=self.model, system=self.system, messages=self.messages, **kw)
-        dt = time.time() - t0
+        dt = time.monotonic() - t0
         self.messages.append({"role": "assistant", "content": r.content})   # thinking blocks passed back unchanged
         text, calls = [], []
         for b in r.content:

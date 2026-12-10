@@ -1,7 +1,7 @@
 """Build a CONTRACT-schema dev fixture from the round 4 kill-check CSVs.
 
 This is only for building and debugging the eval harness before the real store
-(data/csv, store/sameplant.rl) exists. Nothing scored is ever run on it.
+(data/csv, store/rxtwin.rl) exists. Nothing scored is ever run on it.
 Label dates are not in the kill-check data, so every MADE_AT edge gets one span
 2000-01-01 to 9999-12-31, version 1, except a few synthetic version changes that
 exist only to exercise the dated-label code paths.

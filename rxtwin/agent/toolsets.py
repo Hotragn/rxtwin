@@ -1,6 +1,6 @@
 """Toolsets the agent loop can drive. Each has `arm`, `schemas()`, `call(name, args)` and `describe()`.
 
-  TypedToolset        arm E: the typed Relate tools (sameplant.tools, CONTRACT section 4)
+  TypedToolset        arm E: the typed Relate tools (rxtwin.tools, CONTRACT section 4)
   RelateMCPToolset    arm D: Relate's own MCP server (`relate serve --read-only --mcp stdio`),
                       its read_cypher and get_schema tools, with our --classify gate in front
   NoToolset           arm A: no tools at all
@@ -36,71 +36,71 @@ def rows_sha256(rows) -> str:
 
 # ---------------------------------------------------------------- arm E: typed tools
 
-TYPED_SPECS = [
-    {"name": "find_product",
-     "description": "Find products by name, generic name, labeler or NDC text. Returns up to `limit` rows {ndc, name, labeler, drug_id}. Use it to get exact NDCs; never guess an NDC.",
-     "parameters": {"type": "object", "properties": {
-         "text": {"type": "string", "description": "Words to search for, such as 'ACD-A Fenwal' or '0942-0641'."},
-         "limit": {"type": "integer", "description": "Most rows to return (default 10)."}}, "required": ["text"]}},
-    {"name": "who_makes",
-     "description": "The factories named on a product's FDA label in force on a date: rows {ndc, labeler, site_duns, site_name, registrant, from, to, version}, and status NAMED or LABEL_NAMES_NO_FACTORY.",
-     "parameters": {"type": "object", "properties": {
-         "ndc": {"type": "string", "description": "Product NDC, such as 0942-0641."},
-         "on_date": {"type": "string", "description": "ISO date, such as 2024-09-26. Default: today."}}, "required": ["ndc"]}},
-    {"name": "check_backup",
-     "description": "Compare the factories of a current product and a candidate backup on a date. Returns verdict SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE or UNKNOWN, computed by the database, with the path rows that prove it.",
-     "parameters": {"type": "object", "properties": {
-         "current_ndc": {"type": "string", "description": "NDC of the product you have now."},
-         "candidate_ndc": {"type": "string", "description": "NDC of the backup you are considering."},
-         "on_date": {"type": "string", "description": "ISO date. Default: today."}}, "required": ["current_ndc", "candidate_ndc"]}},
-    {"name": "plant_exposure",
-     "description": "Every product and labeler whose label in force on a date names this plant as a factory.",
-     "parameters": {"type": "object", "properties": {
-         "duns_or_name": {"type": "string", "description": "The plant's 9-digit DUNS, or words from its name."},
-         "on_date": {"type": "string", "description": "ISO date. Default: today."}}, "required": ["duns_or_name"]}},
-    {"name": "nearest_independent_source",
-     "description": "The closest product (same drug first, then one therapeutic-substitute step) whose label names a factory sharing neither site nor registrant with this product's factories or the event's site. Returns the path and hop count, or none found with the reason.",
-     "parameters": {"type": "object", "properties": {
-         "ndc": {"type": "string", "description": "NDC of the product that lost supply."},
-         "on_date": {"type": "string", "description": "ISO date. Default: today, or the event's date when avoid_event is given."},
-         "avoid_event": {"type": "string", "description": "Optional event id whose hit sites count as down."}}, "required": ["ndc"]}},
-    {"name": "label_history",
-     "description": "Each version of a product's label with the dates it was in force and the factories it named.",
-     "parameters": {"type": "object", "properties": {
-         "ndc": {"type": "string", "description": "Product NDC."}}, "required": ["ndc"]}},
-]
+# Tools offered to the agent. check_backup_list is left out: check_backup is the same template for one pair.
+AGENT_TOOLS = ["find_product", "who_makes", "check_backup", "check_against_event", "plant_exposure",
+               "nearest_independent_source", "label_history", "plants_you_cant_lose", "outage_impact"]
+
+_KIND = {
+    "text": ("string", "Words to search for: an NDC, a product, generic or labeler name, or a drug id."),
+    "ndc": ("string", "Product NDC as openFDA writes it, for example 0942-0641."),
+    "ndc_text": ("string", "Product NDC as openFDA writes it, for example 0942-0641."),
+    "date": ("string", "ISO date, for example 2024-09-26."),
+    "event": ("string", "Event id, for example helene-2024."),
+    "duns_or_name": ("string", "The plant's 9-digit DUNS, or part of its name."),
+    "limit": ("integer", "Most rows to return."),
+}
+
+
+def typed_specs(names=AGENT_TOOLS):
+    """Tool schemas built from rxtwin/templates.json, the single source of every typed tool."""
+    from rxtwin.tools import SPEC
+    out = []
+    for name in names:
+        t = SPEC["tools"].get(name) or SPEC["aliases"][name]
+        props, req = {}, []
+        for pname, p in t["params"].items():
+            typ, desc = _KIND[p["kind"]]
+            d = p.get("default")
+            if d not in (None, "") and p["kind"] != "limit":
+                desc += f" Default: {d}."
+            elif p["kind"] == "date" and d is None:
+                desc += " Default: the event's date if an event is given, else today."
+            props[pname] = {"type": typ, "description": desc}
+            if p.get("required"):
+                req.append(pname)
+        out.append({"name": name, "description": t["description"],
+                    "parameters": {"type": "object", "properties": props, "required": req}})
+    return out
 
 
 class TypedToolset:
     arm = "E"
 
-    def __init__(self, store: str, backend=None, specs=None):
-        """backend: an object with one function per tool name taking (store, **args) or bound to a store.
-        Default: sameplant.tools. specs: tool schemas (default TYPED_SPECS)."""
+    def __init__(self, store: str, today: str | None = None, names=AGENT_TOOLS):
+        from rxtwin.tools import Tools, template_id
         self.store = store
-        if backend is None:
-            from sameplant import tools as backend   # owned by the relate session
-        self.backend = backend
-        self.specs = specs or TYPED_SPECS
-        self.names = {s["name"] for s in self.specs}
-        opener = getattr(backend, "open_store", None) or getattr(backend, "connect", None)
-        self.handle = opener(store) if opener else store
+        self.tools = Tools(store, today=today)
+        self.specs = typed_specs(names)
+        self.names = set(names)
+        self._tid = template_id
 
     def schemas(self):
         return self.specs
 
     def describe(self):
-        return {"kind": "typed", "tools": sorted(self.names), "backend": getattr(self.backend, "__name__", str(self.backend))}
+        return {"kind": "typed", "tools": sorted(self.names), "templates": "rxtwin/templates.json"}
 
     def call(self, name, args):
         if name not in self.names:
             return {"tool": name, "args": args, "error": f"unknown tool {name}", "rows": []}
-        fn = getattr(self.backend, name)
         args = {k: v for k, v in (args or {}).items() if v not in (None, "")}
-        res = fn(self.handle, **args)
-        if isinstance(res, dict) and "rows_sha256" not in res and "rows" in res:
-            res["rows_sha256"] = rows_sha256(res["rows"])
-        return res
+        try:
+            return self.tools.run(name, args)
+        except Exception as e:      # bad input comes back to the model as an error, like any tool
+            return {"tool": name, "args": args, "error": f"{type(e).__name__}: {e}", "rows": []}
+
+    def close(self):
+        self.tools.close()
 
 
 # ---------------------------------------------------------------- arm D: Relate's own MCP server

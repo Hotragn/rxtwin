@@ -83,16 +83,15 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
         "tool_errors": 0,
         **(meta or {}),
     }
-    t0 = time.time()
+    t0 = time.monotonic()
     try:
         sess = open_session(spec, system, question, tools)
     except ProviderError as e:
         tape["outcome"], tape["error"] = "error", str(e)
         return tape
     nudged = False
-    budget_note_sent = False
     for turn_no in range(max_turns):
-        if time.time() - t0 > wall_limit_s:
+        if time.monotonic() - t0 > wall_limit_s:
             tape["outcome"] = "capped_time"
             break
         try:
@@ -127,12 +126,12 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
                 results.append((call, content))
                 continue
             tape["tool_calls"] += 1
-            ts = time.time()
+            ts = time.monotonic()
             try:
                 res = toolset.call(call.name, call.args)
             except Exception as e:      # a tool bug must not kill the run; it is recorded as an error
                 res = {"tool": call.name, "error": f"{type(e).__name__}: {e}", "rows": []}
-            ms = round((time.time() - ts) * 1000, 1)
+            ms = round((time.monotonic() - ts) * 1000, 1)
             if res.get("error"):
                 tape["tool_errors"] += 1
             shown = json.dumps(res, sort_keys=True, default=str)
@@ -147,10 +146,8 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
             tape["final"] = submitted
             tape["outcome"] = "answered"
             break
-        if tape["tool_calls"] >= tool_budget and not budget_note_sent:
-            budget_note_sent = True
     else:
         tape["outcome"] = "capped_budget" if tape["tool_calls"] >= tool_budget else "capped_turns"
-    tape["wall_s"] = round(time.time() - t0, 2)
+    tape["wall_s"] = round(time.monotonic() - t0, 2)
     tape["cost_usd"] = cost_usd(spec.model, tape["usage"])
     return tape
