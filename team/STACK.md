@@ -31,3 +31,11 @@ Each choice names the reason. Sessions add their own sections and reasons. The C
 - LiteLLM, if it keeps the loop simple, for one tool-calling loop across Gemini, Groq, Anthropic, OpenAI, Ollama and vLLM endpoints. "Any model works" is a requirement, and LiteLLM covers it with one adapter.
 - No LangGraph or LangChain: the loop is one agent with a tool budget, and a graph framework would add parts without making answers better. No vLLM: there is no GPU on this box.
 - The judge demo needs no key: recorded real runs replayed with live hash checks, plus typed tools run live in the browser.
+
+## web (ui session)
+- Plain HTML, CSS and native ES modules. No framework, no bundler, no build step. The page is about ten small modules, a stylesheet and some JSON. A framework would add a build and a runtime for no gain, and judges can read the source as served. It runs from `python -m http.server` in web/ and from GitHub Pages unchanged.
+- The engine lives in a module worker built by the relate session (web/wasm/rxtwin.js, CONTRACT section 8). The page talks to it through one adapter, web/js/engine.js. If the module is missing, the page says "Sample data" in a banner on every screen and no badge claims a hash match.
+- The page recomputes `rows_sha256` itself (web/js/canon.js) with SubtleCrypto, plus a plain-JS SHA-256 for plain-http LAN addresses where SubtleCrypto is missing.
+- Native `<dialog>`, `<details>`, radio groups and form controls instead of custom widgets, so keyboard and screen reader behaviour comes from the browser.
+- Type: Public Sans and IBM Plex Mono, self-hosted woff2 under the SIL Open Font License. Identity in web/IDENTITY.md.
+- Tests: headless Chrome through puppeteer-core with axe-core for accessibility, screenshots at 1440 and 390 px in docs/img/.

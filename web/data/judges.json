@@ -1,0 +1,45 @@
+{
+  "_about": "One row per judging criterion. 'number' is filled on the page from a live check or from results.json; until then the row says where the number will come from. Commands are the Makefile targets in team/CONTRACT.md section 7.",
+  "criteria": [
+    {
+      "name": "Relate and connected context",
+      "weight": 30,
+      "what": "The verdict is a path in one Relate graph: labeler, product, the factory the label names, the FDA registrant. Fixed Cypher templates return it, with dated label edges. nearest_independent_source is a shortest path with relationship predicates (Relate 1.6.0). The same templates run in this tab on Relate compiled to WebAssembly.",
+      "click": { "label": "The case and its path", "href": "index.html#case" },
+      "number_from": "hero",
+      "command": "make demo"
+    },
+    {
+      "name": "Functionality and completeness",
+      "weight": 25,
+      "what": "Each tool call in the recorded agent run runs again in your browser, and its rows are hashed and compared with the recording. The typed tools also work by hand on any product.",
+      "click": { "label": "The agent run, re-checked", "href": "index.html#run" },
+      "number_from": "tape",
+      "command": "make replay"
+    },
+    {
+      "name": "Usefulness",
+      "weight": 20,
+      "what": "For a hospital pharmacy buyer: audit a backup list before a plant goes down, see the plants you can't lose, take a plant offline and see what breaks. Checked against an outside record: Fresenius Kabi Canada's Oct 18, 2024 letter names the North Cove plant.",
+      "click": { "label": "Buyer tools", "href": "index.html#buyer" },
+      "number_from": null,
+      "command": "make verify"
+    },
+    {
+      "name": "Documentation and reproducibility",
+      "weight": 15,
+      "what": "Every number on this page maps to its query and its test in docs/numbers.md. A fresh clone rebuilds the store and reruns the checks.",
+      "click": { "label": "Results", "href": "index.html#results" },
+      "number_from": "results",
+      "command": "make numbers && make test"
+    },
+    {
+      "name": "Creativity",
+      "weight": 10,
+      "what": "The answer was in the small print. The factory line on a label, read as a graph edge and dated by label version, catches a backup that a company name hides.",
+      "click": { "label": "The label, circled", "href": "index.html#case" },
+      "number_from": null,
+      "command": "python -m rxtwin history 0942-0641"
+    }
+  ]
+}
