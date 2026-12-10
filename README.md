@@ -56,6 +56,7 @@ Then `make verify` checks the same path live against openFDA and DailyMed.
   - `query --classify`: an agent's own Cypher runs only if Relate classifies it as a read. Our tests feed it CREATE, MERGE, FOREACH, LOAD CSV, a writing CALL subquery and DROP; all are refused.
   - WASM transactions: the page takes a plant offline inside `begin()`, shows what breaks, then calls `rollback()`.
   - Relate's MCP server (`relate serve --read-only --mcp stdio`) is the free-form Cypher tool our agent uses.
+- **One thing we found in 1.6.0:** inside a shortest-path pattern, a node predicate that holds a subquery with its own `WHERE` (for example `NOT EXISTS { MATCH (q)-[:MADE_AT]->(s) WHERE s.duns IN $avoid }`) is applied after `ALL SHORTEST` has picked its paths, not during the search as the docs' path selector table says. The search then returns nothing instead of the next nearest product. Our templates work out the blocked products first and test them with a plain list check (`NOT q.id IN blocked`), which Relate does apply during the search. `tests/test_relate_engine_shortest.py` pins both behaviours, and `docs/upstream/` has a 25-line repro and a draft issue.
 
 <!-- TODO: link docs/relate.md with the PROFILE and timings. -->
 
