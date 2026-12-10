@@ -14,3 +14,9 @@ Rules:
 - Relate is pinned at 1.6.0 (`relate --version`). Python: use the venv at /workspace/relate/product/.venv (create it with `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` if missing; add your packages to requirements.txt).
 - Keep team/out/<your role>.md current: what you did, what works (with the command that proves it), what failed, open questions, requests. Update it at least every 2 hours and when you finish. The CTO reads these files.
 - When your brief's work is done and verified, write DONE at the top of your OUT file and stop.
+
+## Verification rule (from Hotragn, Thu 03:40 ET)
+Get every detail right. Before you write DONE or claim a result in your OUT file:
+- Run the command that proves it, on the real artifact, and paste the command and its key output line under the claim.
+- Check every fact and number against its source. If you could not check it, say "not checked" next to it.
+- The CTO reruns your proving commands before accepting anything, and QA reruns them from a fresh clone. A claim that does not reproduce goes back to you.
