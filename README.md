@@ -6,7 +6,7 @@
 
 Built on Relate 1.6.0 (pinned). The store is one file: `store/rxtwin.rl`.
 
-Credit where it is due, first: ProPublica's Rx Inspector already matched generic drugs to their factories with FDA establishment identifiers and DUNS numbers ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different brands is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+Credit where it is due, first: ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing facility, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different brands is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
 ## The decision it helps
 
@@ -25,9 +25,9 @@ The verdict comes from fixed Cypher, never from the model. Each answer carries t
 
 ## The case: Hurricane Helene and North Cove
 
-On September 26, 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. In Baxter's own words: "Opened in 1972, North Cove is Baxter's largest manufacturing facility".
+In late September 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. The storm made landfall late on September 26. In Baxter's own words: "Opened in 1972, North Cove is Baxter's largest manufacturing facility".
 
-Fenwal sells ACD-A, an anticoagulant used in blood collection (NDC 0942-0641). Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. On the event date, the printed label on Fenwal's 1000 mL bag (label version 6, in force from February 2022 to November 2025) read "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA". That names the company, not the plant. The plant was only in the label's structured data: DUNS 059140764. FDA's registration list puts that DUNS at 65 Pitts Station Rd, Marion, North Carolina, the address of the plant Baxter calls North Cove.
+Fenwal sells ACD-A (NDC 0942-0641), an anticoagulant solution for apheresis machines. Its label says "FOR USE WITH CYTAPHERESIS DEVICE ONLY". Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. On the event date, the printed label on Fenwal's 1000 mL bag (label version 6, in force from February 2022 to November 2025) read "Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA". That names the company, not the plant. The plant was only in the label's structured data: DUNS 059140764. FDA's registration list puts that DUNS at 65 Pitts Station Rd, Marion, North Carolina, the address of the plant Baxter calls North Cove.
 
 On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A "is manufactured at the Baxter North Cove facility located in Marion, NC", and that supply would stop on October 21. The US label's product code, 4B7891X, matches the Canadian code C4B7891X after its first letter. That corroborates the link. It does not prove they are the same item.
 
