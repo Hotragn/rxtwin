@@ -1,14 +1,23 @@
 # STATUS
 
-Updated Thu Dec 10, 02:40 ET by the CTO session.
+Updated Thu Dec 10, 06:50 ET by the CTO session.
 
 ## Needs Hotragn
 - Nothing blocking yet. For your information: the eval uses your GEMINI_API_KEY and GROQ_API_KEY from this box (no Anthropic key here). Spend is logged in eval/spend.csv, with a stop and ask point at about $40.
-- Working name is "Same Plant" (tagline "Different company. Same plant."). Tell me if you want another name.
 - The demo video waits for your go, and will show only the real product and real results.
 
+## Name: RxTwin
+- Product name **RxTwin** (code, CLI and packages: `rxtwin`; repo github.com/Hotragn/rxtwin, private). Tagline: "Different company. Same plant."
+- Why: it says what the product finds. Two prescription products sold under different companies' names can be twins made in one plant. Six letters, easy to say, not a common word.
+- Clash check, run Thu 06:30 ET: 0 GitHub repositories named rxtwin, free on npm and PyPI, 0 mentions in the 330 gallery entries, and a web search for "RxTwin" found no product or company. Runner-up "Dunsight" was also free but reads like "gunsight". Known small risk: developers may think of ReactiveX (RxJS). The tagline settles it.
+- Palette and type: the ui session writes web/IDENTITY.md by Thu 10:00 ET. Recorded here once reviewed.
+
+## Decision: the Fenwal opening stays, with its history on screen
+- Research found (sources in docs/sources.md): Fenwal was Baxter's blood business until Feb 28 2007 (Baxter FY2007 annual report, Note 3), and Fresenius Kabi has owned it since Dec 14 2012. So "different company" is true on the event date, but the link is not a secret.
+- The opening says it plainly: the brand on the box changed twice, and the label's factory line still names Baxter North Cove. We sell the check an agent can run at the moment of choice, not a hidden discovery. Rocky Mount stays the second case, pending research's check of its other labelers' history.
+
 ## Done
-- Private remote github.com/Hotragn/same-plant (origin, master). The CTO pushes with team/bin/safe_push.sh, which checks the repo is still private, refuses tracked .env and context/ files, and scans history for the real key values on this box and for key-shaped strings.
+- Private remote github.com/Hotragn/rxtwin (origin, master). The CTO pushes with team/bin/safe_push.sh, which checks the repo is still private, refuses tracked .env and context/ files, and scans history for the real key values on this box and for key-shaped strings.
 - Relate 1.6.0 installed from the official installer (signature checked).
 - G0 checks on 1.6.0 pass: `import --graph-type` keeps `duns:string` leading zeros and refuses mistyped values and duplicate keys (untyped columns still drop zeros); `query --classify` gives r, w, s and runs nothing; a read-only CALL subquery classifies as r; date predicates inside `ANY SHORTEST` filter during the search; `serve --read-only --mcp stdio` works (tools: read_cypher, get_schema). relate-db 1.6.0 (Python) and @relate/relate-wasm 1.6.0 install.
 - Team set up: team/README.md, team/CONTRACT.md, team/STACK.md, briefs in team/briefs/.
