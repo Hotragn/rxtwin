@@ -1,31 +1,77 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 02:45 ET. In progress.
+Updated Thu Dec 10 2026, 08:10 ET. Items 1 to 4 of the brief done. Red team (item 5) starts 14:00 ET.
 
-## READ FIRST (changes the opening)
+## READ FIRST: three things that change the opening or the claims
 
-**A judge could fairly say "Fenwal is ex-Baxter".** Fenwal is a different company today, but it was Baxter's own blood business until 2007, and the supplier's letter says Baxter makes the product for it.
-
-- Baxter FY2007 annual report (10-K exhibit 13), Note 3: "On February 28, 2007, the company divested substantially all of the assets and liabilities of its TT business to an affiliate of TPG Capital, L.P. (TPG), which established the new company as Fenwal Inc. (Fenwal), for $540 million." And: "Under transition agreements, the company is providing manufacturing and support services to Fenwal for a period of time after divestiture." https://www.sec.gov/Archives/edgar/data/0000010456/000095013708002771/c22852exv13.htm
-- Fresenius, Dec 14 2012: "Fresenius Kabi has successfully closed the acquisition of Fenwal Holdings, Inc." https://www.fresenius.com/sites/default/files/2021-11/Kabi_Fenwal_Closing_eng.pdf
+### 1. A judge could fairly say "Fenwal is ex-Baxter"
+Fenwal is a different company today, but it was Baxter's own blood business until 2007, and the supplier's own letter says Baxter makes this bag.
+- Baxter FY2007 10-K, exhibit 13, Note 3: "On February 28, 2007, the company divested substantially all of the assets and liabilities of its TT business to an affiliate of TPG Capital, L.P. (TPG), which established the new company as Fenwal Inc. (Fenwal), for $540 million." Also: "Under transition agreements, the company is providing manufacturing and support services to Fenwal for a period of time after divestiture".
+- Fresenius, Dec 14 2012: "Fresenius Kabi has successfully closed the acquisition of Fenwal Holdings, Inc."
 - Fresenius Kabi Canada, Oct 18 2024: "Baxter International is a supplier to Fresenius Kabi for this product, which is manufactured at the Baxter North Cove facility located in Marion, NC."
+- The label itself prints it. Current Fenwal label (v7, Nov 2025): "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc." The version in force on Sep 26 2024 (v6) prints "Manufactured by: Baxter Healthcare Corporation Deerfield, IL" and names the Marion plant only in its structured data (DUNS 059140764).
 
-What this means for the opening (my recommendation, the CTO decides):
-- "Different company" is true on the date of the event: Fenwal has been owned by Fresenius Kabi since Dec 2012, and was not part of Baxter after Feb 2007.
-- It is not a hidden surprise. Fenwal is Baxter's former blood unit, and Fresenius Kabi told its own customers that Baxter makes this bag. A judge who knows the history can say "of course Fenwal's ACD-A comes from Baxter".
-- Keep the Fenwal case only with one plain line of history on screen and in the README: "Fenwal was Baxter's blood business until 2007. Fresenius Kabi has owned it since 2012. Its ACD-A label still names Baxter's North Cove plant." Sell it as: the brand on the box changed twice, the factory line did not, and the label is where an agent can read that. Do not sell it as a secret.
-- Or open on Rocky Mount. I am checking the other Rocky Mount labelers (ICU Medical, Rayner, Omeros) for the same kind of past tie now. Results below when done.
+Proving command: `python3 -I research/recheck.py baxter_10k_2007 fresenius_0720 fresenius_1214 fk_1018 fenwal_ab19_v7 fenwal_ab19_v6 fenwal_2280_v6 decrs`
+Key output: every line PASS, `RESULT: 0 failed checks`, including `PASS fenwal_ab19_v6: manufacture DUNS ['059140764']` and `PASS decrs: DUNS 059140764 -> ('1025114', 'Baxter Healthcare Corporation', '65 Pitts Station Rd, Marion, North Carolina (NC) 28752, United States (USA)', '005083209')`.
 
-## Live re-checks of the opening case (all opened Thu Dec 10 2026, 02:15 to 02:40 ET)
+My recommendation (CTO decides):
+- "Different company" is true on the event date: Fresenius Kabi has owned Fenwal since Dec 2012. But it is not a secret. Do not stage it as one, and drop the "it was in the footnote" beat as a surprise: the box literally says "Manufactured by: Baxter".
+- Keep the Fenwal case with one plain line of history on screen and in the README: "Fenwal was Baxter's blood business until 2007. Fresenius Kabi has owned it since 2012. Its ACD-A label still names Baxter's Marion plant." What the case shows: the brand on the bag changed owners twice, the factory did not, and the label is where an agent can read that.
+- The circled-label image: use the current v7 image if the circle must show "Marion, NC". The v6 image (the one in force on Sep 26 2024) says "Deerfield, IL", which is Baxter's headquarters, not the plant. If the page claims "the label in force on the event date", it must show v6 and say the Marion link comes from the DUNS in the label's structured data plus FDA's registration list.
+- Rocky Mount has the same pattern. ICU Medical's infusion business is former Hospira (Pfizer), and ICU's FY2018 10-K says "Our IV Solutions are manufactured at our manufacturing facility in Austin, Texas and by a third party manufacturer Pfizer in Rocky Mount, North Carolina." The cleanest "different company, same plant" pair on Rocky Mount is Omidria: Rayner's label (82604-600) names Hospira Rocky Mount 093132819 and Patheon 079415560 as manufacturers. Rayner bought Omidria from Omeros in Dec 2021 and has no ownership tie to Pfizer. Whether Omidria was short after the 2023 tornado: not checked. Do not claim it.
+  Proving command: `python3 -I research/recheck.py icu_10k_2018 rayner_omidria omeros_omidria omeros_1223` (0 failed checks).
 
-Files saved under research/dl/ (gitignored scratch), SHA-256 in docs/sources.md.
+### 2. #216 First Call changed its page since our plans were written
+Its live Devpost page now reports a pre-registered flat-files arm: "a separate pre-registered run gave the model the public files and no graph. Its median run named 75 of Asheboro's 77 systems". Its agent doc says that arm gets "four file tools over seven of the public files". It also ran Qwen3.5 4B in the browser on its graph tools: "With the graph it made the right call 9 of 9 times".
+- Our claim must be worded as: "a baseline agent that can run code (pandas and DuckDB) over the same tables". Do not say "the first baseline arm" or "no entry compares against files".
+- A small local model on typed tools (Tier 1) is not new either. Credit #216 if we show it.
+Proving command: `python3 -I research/recheck.py dp_216 dp_216_agentdoc` (0 failed checks).
 
-1. Fresenius Kabi Canada ACD-A letter, Oct 18 2024. HOLDS, quoted exactly in docs/sources.md. The letter does not say "Fenwal".
-2. Baxter allocation letter, Oct 1 2024. HOLDS. 7 pages. No ACD-A, no "anticoagulant", no "citrate", no 0942 code anywhere in it.
-3. Pfizer Rocky Mount letter, Jan 17 2024 (hosted by FDA). HOLDS. 14 distinct product NDCs, all labeler 00409 (Hospira).
+### 3. Which ACD-A backups exist (matters for nearest_independent_source on the opening)
+From DailyMed labels today: Terumo BCT 14537-820 (own plant 233649834), Citra Labs 23731-6051 (own plant 962863838), Haemonetics 53157-796 (own plant 078598396, label from 2015, not in the openFDA NDC file), Arteriocyte 43203-852 (made at Terumo BCT's plant 233649834, a second "different company, same plant" pair with no ownership tie). Fenwal's other ACD product, 0942-9001 (ACD blood-pack units), names Fenwal International 091164590.
+Proving command: `python3 -I research/recheck.py terumo_acda citra_acda haemonetics_acda arteriocyte_acda fenwal_acd_bloodpack` (0 failed checks).
+Request to kg below.
 
-## Work left
-- Helene and North Cove from Baxter's own statements and the FDA's.
-- Rocky Mount labelers' history.
-- Live DailyMed check of the Fenwal 0942-0641 label factory line.
-- Credits, papers, related_work.md, sources.md, red team from 14:00 ET.
+## Done
+
+### Item 1. Live re-checks of the opening case (all hold)
+- Fresenius Kabi Canada letter, Oct 18 2024: quotes exact, PDF hash unchanged. It does not contain the word "Fenwal". A follow-up letter, Oct 31 2024, says supply interruption continues "in the coming months" and gives Canadian DIN 00788139. Health Canada lists DIN 00788139 under "FRESENIUS KABI AG", status Marketed.
+- The US Fenwal label carries "CODE 4B7891X"; the Canadian product code is C4B7891X. That corroborates the link. It does not prove the same item: keep "corroborates", never "confirms".
+- Baxter allocation letter, Oct 1 2024: 7 pages, none of "ACD", "anticoagulant", "citrate", "Fenwal", "0942".
+- Pfizer letter, Jan 17 2024: 14 distinct product NDCs, all labeler 00409.
+- What Helene did, in Baxter's and FDA's words: Baxter, Sep 29 2024: "The heavy rain and storm surge triggered a levee breach, which led to water permeating the site." North Cove is "Baxter's largest manufacturing facility". Baxter, May 13 2025: North Cove "returned to pre-hurricane production levels, less than five months after the storm." FDA, Oct 11 2024: compounding guidance "to help fill the gaps from the impact of Hurricane Helene on Baxter International's North Cove facility", and Dextrose 70%, Lactated Ringers and Peritoneal Dialysis Solution added to shortages. FDA, Oct 18 2024: temporary importation of "23 different IV and PD fluids from five Baxter facilities around the world."
+- FDA's "Baxter's manufacturing recovery" page now returns HTTP 404. Do not link it.
+
+Proving command for all of item 1: `python3 -I research/recheck.py fk_1018 fk_1031 baxter_alloc pfizer_rm_letter pfizer_rm_0731 baxter_0929 baxter_summary fda_1011 fda_1018 fenwal_ab19_v7 fenwal_ab19_v6 fenwal_2280_v6 decrs`
+Key output: `RESULT: 0 failed checks`; `PASS pfizer_rm_letter: 14 distinct product NDCs, all labeler 00409: 1141 1775 2344 3294 3299 4092 4910 5555 5820 6625 7295 7391 9104 9157`; `PASS baxter_alloc: word absent: 0942`.
+Health Canada (not in the script): `curl -s 'https://health-products.canada.ca/api/drug/drugproduct/?din=00788139&lang=en&type=json'` returns `"company_name":"FRESENIUS KABI AG"`.
+
+### Item 2. Credits, quoted from live pages
+In docs/sources.md section 5: ProPublica Rx Inspector (Dec 18 2025, five named authors, generic drugs only), Galdin 2023 ("Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, Nov 14 2023, no DOI), VeriGraph (Neo4j blog, Jul 10 2026), #131, #97, #216, #288, N36, N40.
+Proving command: `python3 -I research/recheck.py propublica galdin_2023 verigraph dp_097 dp_131 dp_216 dp_216_agentdoc dp_288 dp_n36 dp_n40` (0 failed checks).
+- Galdin's Mar 2024 NBER version: not checked (server refused connections from this box). Cite the Nov 2023 version.
+- ProPublica covers generic drugs only. Fenwal's ACD-A is an NDA product. Whether Rx Inspector lists it: not checked.
+
+### Item 3. Papers, docs/related_work.md
+Nine papers resolved and their abstracts read: tau-bench 2406.12045, Miller 2411.00640, McNemar 10.1007/BF02295996, ALCE 2305.14627, Hatton et al. 10.1177/10600280211069540, plus added: Socal et al. 2023 10.1377/hlthaff.2022.01120, CodeAct 2402.01030, Text2Cypher 2412.10064, StructGPT 2305.09645. Left out: Chain-of-Verification and pass@k (resolve, not needed), NEJM 2018 saline piece and JAMA 2024 Socal letter (resolve, but I could not read their text).
+Proving command: `bash research/check_papers.sh`
+Key output: nine PASS lines, `RESULT: all papers resolve`. (The arXiv API was throttling this box at 08:00 ET, so the script fell back to DataCite for the arXiv ids. At 06:50 ET the arXiv API itself returned all five original ids with matching titles.)
+
+Worth reading for the ml session: CodeAct reports code actions beat JSON or text tool calls by "up to 20% higher success rate" across 17 models. The pandas arm is a strong baseline and may tie or win. Say so before the result, not after.
+
+### Item 4. docs/sources.md
+Every outside URL with open date, what it supports, exact quotes and SHA-256. 35 sources, 119 checks, all re-runnable by `python3 -I research/recheck.py` (needs network, curl, pdftotext). HTML pages change bytes on every fetch (FDA, Devpost), so for HTML the quotes are the check and a hash change is only a note.
+
+## Not done yet
+- Item 5, red team: from 14:00 ET. Read team/out/*.md, README.md, web/ copy, docs/numbers.md; check every claim against its source; write docs/claims.md. Repeat Fri morning.
+- Check the kg store's rows for 0942-0641 and the ACD-A products once data/csv is committed.
+
+## Requests
+- kg: please confirm the store gives 0942-0641 a MADE_AT edge to Site S059140764 for both label set ids (ab19b011 v6 and v7, 22805f0d v6), with v6 of ab19b011 in force on 2024-09-26 (from 2022-02-11 to 2025-11-25). Please confirm Terumo 14537-820, Citra 23731-6051 and Arteriocyte 43203-852 land on the same Drug node as Fenwal's 0942-0641. If they do not, nearest_independent_source on the opening can return "none found" when real independent sources exist. Haemonetics 53157-796 is not in the openFDA NDC file, so the store will not have it; the README limits should say the store covers products in the openFDA NDC file.
+- ui and CTO: the opening wording, per "READ FIRST" item 1. Phrases to avoid: "hidden", "secret", "nobody knew", "it was in the footnote".
+- ml: the baseline claim wording, per item 2.
+
+## Notes
+- My first establishment parser read the parent registrant as a factory (nested SPL elements). I fixed it in research/spl_estab.py. I checked ingest/estab.py: it reads performance as a direct child of each assignedEntity, which is correct.
+- Company letters are linked, never committed (research/dl/ is gitignored). Letter signers are not named anywhere.
+- Renamed my own references to RxTwin (`grep -rn -i sameplant docs/sources.md docs/related_work.md research/ team/out/research.md` returns nothing).

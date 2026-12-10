@@ -51,7 +51,8 @@ SOURCES = [
     ("baxter_alloc", "https://sponsors.aha.org/rs/710-ZLL-651/images/Allocation%20Letter_HH_10.1.2024%20FINAL.pdf?version=0",
      "pdf", "e8d02963eb9f6f3185ef4af431db6ef4b4bbf27bb2ddd972b46b2edca807a6ba", [
          "October 01, 2024",
-         "Product Allocations – Hurricane Impact on Baxter's North Cove, NC Facility",
+         "Product Allocations",
+         "Hurricane Impact on Baxter's North Cove, NC Facility",
          "we are implementing allocations on the product codes listed in this letter, effective immediately.",
          "Additional information on Peritoneal Dialysis products will be following shortly",
      ], ["ACD", "anticoagulant", "citrate", "Fenwal", "0942"]),
@@ -212,7 +213,7 @@ FAILS = []
 
 def norm(s):
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    s = s.replace(" ", " ").replace("–", "–")
+    s = s.replace(" ", " ")
     s = re.sub(r"\s+", " ", s)
     # Tag stripping leaves "Inc . ," and "Products ,": drop spaces before punctuation.
     s = re.sub(r" +([.,;:])", r"\1", s)
@@ -222,7 +223,7 @@ def norm(s):
 def fetch(url):
     # curl, not urllib: some hosts (Devpost) refuse Python's TLS client with 403.
     ua = UA_SEC if "sec.gov" in url else UA_BROWSER
-    r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "90", "--retry", "2", "-A", ua, url],
+    r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "90", "--retry", "3", "--retry-all-errors", "-A", ua, url],
                        capture_output=True, check=False)
     if r.returncode != 0:
         raise RuntimeError(f"curl exit {r.returncode}: {r.stderr.decode(errors='replace').strip()}")

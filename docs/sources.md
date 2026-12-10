@@ -63,7 +63,7 @@ Two label set ids carry this NDC. Both name the same factory.
 - SHA-256: e8d02963eb9f6f3185ef4af431db6ef4b4bbf27bb2ddd972b46b2edca807a6ba (7 pages)
 - Supports: Baxter's own allocation list after Helene does not include ACD-A.
 - Quotes:
-  - Title: "Product Allocations – Hurricane Impact on Baxter's North Cove, NC Facility"
+  - Title, in two parts around a dash: "Product Allocations" and "Hurricane Impact on Baxter's North Cove, NC Facility"
   - "we are implementing allocations on the product codes listed in this letter, effective immediately."
   - Categories: BREVIBLOC Premixed Injection, Cardioplegic Solution, Clinimix, Intravia Empty Bags, Irrigation Bag Solutions, Mini-Bag Plus, Sterile Water and Dextrose for Injection, Viaflex IV Solutions (large and small volume), Viaflo IV Solutions.
   - "Additional information on Peritoneal Dialysis products will be following shortly"
@@ -162,4 +162,58 @@ These are what labels say today and on their effective dates. Whether each was o
 
 ## 5. Prior work we credit
 
-Filled in below as each is opened and checked.
+Proving command for every quote in this section: `python3 -I research/recheck.py propublica galdin_2023 verigraph dp_097 dp_131 dp_216 dp_216_agentdoc dp_288 dp_n36 dp_n40` (last run Dec 10 2026: 0 failed checks). Opened Dec 10 2026.
+
+### 5.1 ProPublica, Rx Inspector methodology
+- "How We Created a Tool That Tells You Where Your Generic Drugs Were Made", by Brandon Roberts, Nick McMillan, Ruth Talbot, Kevin Uhrmacher and Ken Schwencke, ProPublica, December 18, 2025.
+- URL: https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology
+- What they did, in their words:
+  - The FDA registration list "has two numeric identifiers: the FDA Establishment Identifier and a Dun & Bradstreet, or DUNS, number."
+  - "For repackaged or relabeled drugs, we traced back to the original label using the source NDC code."
+  - "In total, we were able to match more than 39,250 products to a manufacturing facility."
+  - Scope: "Thus, Rx Inspector does not include brand-name or over-the-counter drugs, at least for now."
+- How we relate: ProPublica joined labels to factories for the public, for generic drugs. We use the same kind of join, put it behind an agent's tool at the moment a buyer picks a backup, and keep each label version's dates. We do not claim the join as new.
+- Note for the write-up: Fenwal's ACD-A is an NDA product (openFDA marketing_category "NDA"), so it falls outside Rx Inspector's generic-only scope. Whether Rx Inspector lists it: not checked. Do not say it does or does not.
+
+### 5.2 Galdin 2023, working paper
+- Anaïs Galdin, "Resilience of Global Supply Chains and Generic Drug Shortages", Job Market Paper, Princeton University, November 14, 2023. No DOI: Crossref search for the title returns no record (checked Dec 10 2026). Cite as a working paper.
+- URL opened: https://events.bse.eu/live/files/4821-a-galdinpdf (134 pages, SHA-256 3488869b0bf8a99af131305b55103a375c9dda6a15a1cabb2f69ee3b97c8ff2b)
+- A later version dated Mar 20 2024 is reported at https://conference.nber.org/conf_papers/f211203/f211203.pdf. Not checked: that server refused connections from this machine. Cite the Nov 2023 version.
+- What she did, in her words: "Using detailed U.S. customs records from a proprietary source (Descartes Datamyne), I use text analysis techniques to identify injectable drug names in detailed descriptions of U.S. import shipments." Headline: "Compared to their U.S.-made counterparts, drugs offshored to South-East Asia are 56% more likely to face shortages, which last 130 days longer on average."
+- How we relate: Galdin maps sterile injectables to plants through import records and asks what drives shortages. We read the factory the public label names and ask one narrower question at decision time: does this backup share a plant with the one that went down?
+
+### 5.3 VeriGraph (past Neo4j hackathon winner)
+- Neo4j blog, "Graph used right & built fast: Neo4j at HackwithBay 3.0", Jeremy Adams, July 10, 2026: https://neo4j.com/blog/developer/graph-used-right-built-fast-neo4j-at-hackwithbay-3-0/
+- Quotes: "the model literally cannot write a verdict the numbers don't support." and "Only deterministic Python (curator.py, graph.py) ever writes to Neo4j; the agent reads via natural-language-to-Cypher but never writes."
+- What we take: our verdicts come from fixed Cypher, never from the model.
+
+### 5.4 Gallery entries (Relate hackathon, Devpost)
+
+| Entry | URL | What it did (quoted from its live page) | Why we credit it |
+|---|---|---|---|
+| #131 Same Batch | https://devpost.com/software/same-batch | Lets you "pick two products and see whether they trace back to the same recall"; "A Cypher ANY SHORTEST query can explain how" two products trace to one recall. | The same-upstream-source path pattern on FDA data. |
+| #97 No Substitute | https://devpost.com/software/no-substitute | "No Substitute shows in one look that every pack of its equivalence group was on the list that day"; "109 blackouts in 76 equivalence groups"; "It never suggests a switch and never says what a pharmacy holds." | The pharmacy user and the substitute question. Contrast line: "#97 asks whether a substitute exists; we ask which plant it shares." |
+| #216 First Call | https://devpost.com/software/first-call | "57 of 57 against 3 of 57." "Web search is an easy opponent, so a separate pre-registered run gave the model the public files and no graph. Its median run named 75 of Asheboro's 77 systems, and 39 of 78 from Greensboro's T.Z. Osborne outfall." "A recursive SQL query could return these rows too." Its agent doc says the flat arm gets "four file tools over seven of the public files" (https://raw.githubusercontent.com/esbuilds/first-call/main/docs/agent.md). | Hash replay, the flat-files arm, the "SQL could do it" line, a small open model on graph tools. |
+| #288 UNLOCK | https://devpost.com/software/relate-1l4i37 | "incident reports resolved 21/22 vs 9/22 for plain text search (0 vs 13 confidently wrong)"; "Two AI agents, one memory."; "The running application uses no AI for its results". | The "confidently wrong" measure. |
+| N36 Red Thread | https://devpost.com/software/red-thread-f5a8km | "text 86 of 108, the graph 106 of 108"; "No grader model, no answer key written by hand." | Prior published graph-vs-text agent numbers. |
+| N40 Vestigium | https://devpost.com/software/vestigium-972ef1 | "Rule-backed agent 100% vs 56% for an agent reading documents alone"; "A graph alone does not make an agent reliable (54% with the agent's own Cypher, at 39× the tokens). A graph with deterministic checks does (100%)." | Prior published number for free-form Cypher vs fixed rules. |
+
+Wording rule for N40: its 54% is "the agent's own Cypher" against a 100% rule-backed agent, on its own task. Cite it as their result on their task, never as ours or as a general rate.
+
+## 6. Papers
+
+Every id below was resolved on Dec 10 2026: arXiv ids through the arXiv API (https://export.arxiv.org/api/query?id_list=...), DOIs through the Crossref API (https://api.crossref.org/works/{doi}), with abstracts read on arXiv or PubMed. Proving command: `bash research/check_papers.sh` (if the arXiv API is throttling, it checks arXiv ids through DataCite, which holds each arXiv DOI 10.48550/arXiv.ID; last run Dec 10 2026: "RESULT: all papers resolve").
+
+| Cite as | Id | Title as registered | Used for |
+|---|---|---|---|
+| Yao, Shinn, Razavi, Narasimhan 2024 | arXiv:2406.12045 | τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains | pass^k, reliability across repeated runs |
+| Miller 2024 | arXiv:2411.00640 | Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations | confidence intervals, clustered and paired comparisons |
+| McNemar 1947 | doi:10.1007/BF02295996 | Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages (Psychometrika 12(2):153-157) | paired test between two arms on the same items |
+| Gao, Yen, Yu, Chen 2023 | arXiv:2305.14627 | Enabling Large Language Models to Generate Text with Citations | citation precision and recall (ALCE) |
+| Hatton, Leighton, Englander 2022 | doi:10.1177/10600280211069540 | Countries Manufacturing Pharmaceuticals for the US Market: A 10-Year Analysis of Public Data (Ann Pharmacother 56(10):1106-1112) | public FDA data can place manufacturing; they recommend labels show the manufacturer |
+| Socal, Ahn, Greene, Anderson 2023 | doi:10.1377/hlthaff.2022.01120 | Competition And Vulnerabilities In The Global Supply Chain For US Generic Active Pharmaceutical Ingredients (Health Affairs 42(3):407-415) | hidden concentration behind many finished-drug makers |
+| Wang et al. 2024 (CodeAct) | arXiv:2402.01030 | Executable Code Actions Elicit Better LLM Agents | the case for the code-sandbox baseline being strong |
+| Ozsoy, Messallem, Besga, Minneci 2024 | arXiv:2412.10064 | Text2Cypher: Bridging Natural Language and Graph Databases | free-form Cypher generation is error-prone without tuning |
+| Jiang et al. 2023 (StructGPT) | arXiv:2305.09645 | StructGPT: A General Framework for Large Language Model to Reason over Structured Data | fixed interfaces for reading structured data |
+
+Checked and not used: Dhuliawala et al. arXiv:2309.11495 (Chain-of-Verification) and Chen et al. arXiv:2107.03374 (pass@k) resolve correctly, but nothing in the product depends on them. Mazer-Amirshahi and Fox, NEJM 2018, doi:10.1056/NEJMp1800347, resolves, but I could not read its text, so it is left out. Socal, Crane, Anderson, JAMA 2024, doi:10.1001/jama.2024.5296 resolves; PubMed lists an erratum (doi:10.1001/jama.2024.11152); not read in full, left out.
