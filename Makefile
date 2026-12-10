@@ -29,7 +29,7 @@ web:              ## the judge page at http://localhost:8000
 	cd web && python3 -m http.server 8000
 
 replay:           ## re-run every recorded agent tool call against the store and check hashes
-	$(PY) -m rxtwin.agent.replay web/tapes
+	$(PY) -m rxtwin.agent.replay web/data/tapes
 
 eval-check:       ## a 10-question check of the three agents with your own key (see .env.example)
 	$(PY) -m eval.run --check 10
