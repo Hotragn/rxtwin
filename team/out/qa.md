@@ -1,15 +1,17 @@
 # qa (testing and QA): OUT
 
-Updated Thu Dec 10, 14:00 ET. Round 1 of the brief. Store v1, page on the live WASM engine in the working tree, eval not run.
+Updated Thu Dec 10, 15:05 ET. Round 1 of the brief, items 1 and 2 rechecked after the CTO's fixes. Full table: docs/qa_report.md. Store v1, page on the live WASM engine in the working tree, eval not run.
 Note: my session lost about 3 hours (10:55 to 13:50 ET, VM pause or dropped connection). Round 1 findings were rechecked at HEAD 5061b75 before writing.
 
 ## For the owners: what breaks for a judge today (most severe first)
 
-1. **README `claude mcp add rxtwin` line fails.** Owner: CTO (README). The line in README.md:86 has no PYTHONPATH, and rxtwin is not installed in the venv (no pyproject), so the host starts it from another folder and gets `No module named rxtwin`.
+1. **FIXED at ac973a2 (rechecked on a fresh clone, 15:00 ET):** the README line as written gives `claude mcp get` → `Status: ✔ Connected`, and a real stdio client from /tmp lists 11 tools and gets rows. New small item: `make setup` leaves `rxtwin.egg-info/` untracked; add it to .gitignore (owner CTO).
+   Was: **README `claude mcp add rxtwin` line fails.** Owner: CTO (README). The line in README.md:86 has no PYTHONPATH, and rxtwin is not installed in the venv (no pyproject), so the host starts it from another folder and gets `No module named rxtwin`.
    Proof (fresh clone, scratch folder, then removed):
    `claude mcp add qa-literal -- $R/.venv/bin/python -m rxtwin serve-mcp --store $R/store/rxtwin.rl` then `claude mcp get qa-literal` → `Status: ✘ Failed to connect`.
    The same line with `-e PYTHONPATH=$R` → `Status: ✔ Connected`. relate's tested line in team/out/relate.md has it. Fix: copy relate's line into the README, or add a pyproject.toml and `pip install -e .` to `make setup` (then the README line works as written).
-2. **The page in a fresh clone cannot start its engine.** Owner: relate (export) and CTO (Makefile/commit). `web/data/graph.json` is not committed and no make target builds it, so `make web` shows "The Relate engine failed to start in this tab: could not load .../data/graph.json: HTTP 404. Reload, or try Chrome or Firefox." The advice to try another browser is wrong for a missing file (owner ui, main.js engineStrip).
+2. **Still failing at ac973a2:** `make web` now runs `make web-data` first, but on a fresh clone it stops with `TypeError: Object of type date is not JSON serializable` / `make: *** [Makefile:29: web-data] Error 1`. relate: please commit the export.py fix (still `M rxtwin/export.py` in the working tree).
+   Was: **The page in a fresh clone cannot start its engine.** Owner: relate (export) and CTO (Makefile/commit). `web/data/graph.json` is not committed and no make target builds it, so `make web` shows "The Relate engine failed to start in this tab: could not load .../data/graph.json: HTTP 404. Reload, or try Chrome or Firefox." The advice to try another browser is wrong for a missing file (owner ui, main.js engineStrip).
    And at HEAD the build step crashes on the real store: `.venv/bin/python -m rxtwin export-json /tmp/g.json` → `TypeError: Object of type date is not JSON serializable`. relate's uncommitted rxtwin/export.py fixes it (working tree: `wrote ...: 11670 nodes, 29534 relationships, 35 steps, graph_sha256 bf0710964c55...`). Needs: commit the fix, commit graph.json (6.8 MB) or build it in `make web`, and a test that exports the real store.
 3. **Engine banner prints "[object Object]" while loading.** Owner: ui. main.js:171 sets `textContent = msg`, but the worker posts `{type, stage, done, total}`. Seen for about 4.5 s on every load (headless Chrome, clean profile, 0.6 s to 5.2 s).
 4. **Path diagram: edge dates overlap the boxes and print "to null".** Owner: ui. At 1440 px the MADE_AT label "2022-02-11 to now" and the HIT label "2024-09-26 to null" run under the Product and Event boxes ("24-09-26 to n" visible). A HIT with no end shows the word null.
@@ -21,6 +23,14 @@ Note: my session lost about 3 hours (10:55 to 13:50 ET, VM pause or dropped conn
 10. **Rocky Mount section uses today's labels, and the page does not say so.** Owner: ui, kg. It lists "146 Hospira, Inc., 5 ICU Medical Inc., 1 Omeros Corporation, 1 Rayner Surgical Inc." for DUNS 093132819. Omeros sold Omidria to Rayner in Dec 2021 (research OUT), so both labels are current in openFDA, not a 2023 snapshot. Say the date the counts are for, or run it on the event date once v2 lands.
 
 Before publishing (CTO): the repo commits CLAUDE.md, HANDOFF.md, STATUS.md and team/ (briefs, OUT files). If the repo goes public, decide whether those stay.
+
+11. **The tool form runs the wrong product after you retype.** Owner: ui. Pick 0942-0641 in "Product", clear the box, type 14537-820 and run who_makes: the page runs `who_makes(ndc="0942-0641")`. bench.js keeps `state.a` from the earlier pick and typing never clears it (same for the backup box). Fix: clear `state.a`/`state.b` on input. Proof: `tests/e2e/test_page.py::test_typed_ndc_replaces_an_earlier_pick`.
+12. **Path labels glue the date range:** "2023-08-02to 2025-01-24" on spans with an end date. Owner: ui. Proof: `test_path_diagram_has_no_null_or_glued_dates`. (The "to null" from round 1 is gone: HIT now reads "since 2024-09-26".)
+13. Small copy items for ui: "1 PAIRS CHECKED" (singular); Rocky Mount hero ends "Rayner Surgical Inc.." (double period); backup-list column header "shared" is lowercase while the others are capitalised.
+14. **Store file hash changes on every build.** Owner: kg. Three `bash store/build.sh` runs on the same CSVs gave three sha256 values; rows and the export's graph_sha256 (bf071096...) stay the same. The page banner shows the store sha256 (7f5dbc12...), so a judge who runs `make store` and compares sees a mismatch. Either make the build repeatable or show graph_sha256 and say the .rl bytes vary.
+
+## The page test, one command
+`(cd tests/e2e && npm ci) && QA_SHOTS=docs/img/qa .venv/bin/python -m pytest -m slow tests/e2e -q` (about 2.5 min). It serves web/ (exporting the store into a copy if graph.json is missing), drives the whole judge path in headless Chrome with a clean profile (load, axe, all seven tool forms, backup list with good, bad, file and download, what-if, keyboard, deep links, 390 px with reduced motion), and compares every hash on the page with the Python tools on store/rxtwin.rl. Owners can run it before handing work over.
 
 ## What works (with the command that proves it)
 
@@ -34,9 +44,11 @@ Fresh clone of HEAD 5061b75 in a scratch folder, clean shell (`env -i HOME=$HOME
 - Page on the live engine (working tree web/ plus a graph.json exported from the real store, served by `python3 -m http.server`, headless Chrome 1440 and 390 px, clean profile): engine ready in 5.2 s at both widths, "11670 nodes and 29534 relationships", no horizontal overflow at 390 px. The hero runs check_against_event in the tab and its hash `d3a66e8ac4...` equals the Python CLI's. plants_you_cant_lose (157 ms) and the Rocky Mount plant_exposure (172 ms, 153 rows) run live.
 - Writing scan of README.md, docs/, web/ (html, js, data, IDENTITY.md, img/SOURCES.md): no em or en dashes except one quoted from the label ("1 –") in web/IDENTITY.md:69; banned words only in the entry name "#288 UNLOCK".
 
+- Page, by hand through the forms (tests/e2e, run 14:40 ET): every tool's page hash equals Python's; backup list handles CSV, TSV, CRLF file upload, header rows, package NDCs, unknown NDCs and bad lines, and the CSV download has the right header and rows; what-if on 059140764 says "rolled back ... hash for hash" and the hero hash is unchanged afterwards; 45 keyboard stops with visible focus, skip link first; deep links `?case=rocky-mount`, `?case=nonsense`, `#try`, `?engine=sample` load without page errors; nothing animates under reduced motion; no page-level horizontal scroll at 390 px.
+- Links: 0 missing local files in README.md, docs/, web/. 43 remote URLs, 35 return 200; the rest are explained in docs/qa_report.md row 21 (SEC blocks scripts but `python3 -I research/recheck.py baxter_10k_2007 icu_10k_2018 omeros_1223` → `RESULT: 0 failed checks`).
+- `make test` at ac973a2: `111 passed, 2 skipped in 15.36s`.
+
 ## Not done yet (next)
-- Tools by hand on the page, deep links, what-if rollback, backup-list CSV good and bad input, keyboard-only path, focus, reduced motion, contrast.
-- Links in README, docs, web.
 - Numbers: docs/numbers.md does not exist yet, so no number can be traced. I will list every number on the page and README when it does.
 - An e2e test in tests/e2e/ that repeats the page checks, so every round is one command.
 
