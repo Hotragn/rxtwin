@@ -27,3 +27,13 @@ Done means: frozen manifest committed before scoring, full results with CIs in d
 - Agent mode output (TOON, 100-row cap) may cut tokens for tool results. Measure it before adopting it.
 - For "works with any model", LiteLLM is a reasonable choice for provider coverage (Gemini, Groq, Anthropic, OpenAI, Ollama, vLLM endpoints) instead of hand-written adapters. Use it if it keeps the loop simple and the tapes exact. Do not add LangGraph, LangChain or vLLM unless they clearly make the agent better. No GPU on this box.
 - The judge demo must still run with no keys (replay plus live WASM tools).
+
+## Added Thu 14:05 ET: eval capacity, from Hotragn (overrides earlier capacity notes)
+No paid spend yet. Before any fallback to a smaller free set, evaluate these free options one by one and write the result in team/out/ml_capacity.md (the CTO copies it into STATUS.md). For each: exact limits (requests and tokens per minute and per day, context size, tool calling yes or no), which models, what share of the frozen eval it could carry, the command you ran to prove it, and whether it needs an account signup (Hotragn or Grok Bot would have to do that, so say exactly what).
+1. GitHub Models through the gh login on this box (Hotragn has the GitHub Student Developer Pack). Test with the gh token against the GitHub Models API and record the rate-limit tier you actually get.
+2. Other free API tiers: OpenRouter free models, Cerebras, Mistral, NVIDIA NIM. Note which need a signup.
+3. Self-hosting open-weight models with vLLM on Hotragn's Northeastern Discovery GPU cluster (Open OnDemand). You cannot log in from here. Write the access steps Hotragn would need (which partition and GPU, a vLLM command with an OpenAI-compatible endpoint, how the box would reach it, for example an SSH tunnel), and what model sizes fit.
+4. Small local models on this box (8 CPUs, 15 GB RAM, no GPU), for a lower-cost arm: measure tokens per second for at least one tool-calling model, and estimate wall time for the frozen set.
+Note from research: Groq's free tier also caps at 200,000 tokens a day (team/out/research.md), so it cannot carry even the small fallback. Check that yourself.
+Do not automate consumer chat web UIs (ChatGPT, Claude.ai, Gemini, Grok) for the eval. It breaks their terms, has no tool calling and cannot be reproduced.
+Hotragn asks that the harness be model-agnostic through LiteLLM so the arms can mix providers. Move the eval's model calls to LiteLLM. If a provider loses something exact in the tapes that way (for example Gemini thought signatures), keep that provider's native path and say why in docs/method.md.
