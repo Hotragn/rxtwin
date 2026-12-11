@@ -13,7 +13,7 @@ const opt = (flag, v) => (v === null || v === undefined || v === '' ? '' : ` ${f
 // result, rows_sha256 included, from the same template on store/rxtwin.rl.
 export function cliCommand(result) {
   const a = result.args ?? {};
-  const base = 'python -m rxtwin --json';
+  const base = '.venv/bin/python -m rxtwin --json';
   switch (result.tool) {
     case 'check_backup': return `${base} check ${q(a.current_ndc)} --against ${q(a.candidate_ndc)}${opt('--date', a.on_date)}`;
     case 'check_against_event': return `${base} check ${q(a.ndc)} --against-event ${q(a.event)}${opt('--date', a.on_date)}`;
@@ -100,7 +100,7 @@ export function howAnswered(result, { open = false, rowsLimit = 12 } = {}) {
   kids.push(copyBlock('MCP call', mcpCall(result), `${id}-mcp`, 'mcp-call'));
   kids.push(h('p', { class: 'how-note' },
     'From the repository root, the terminal command runs the same template on store/rxtwin.rl and prints rows_sha256. ',
-    'The MCP call goes to python -m rxtwin serve-mcp and returns the same hash.'));
+    'The MCP call goes to .venv/bin/python -m rxtwin serve-mcp (make mcp) and returns the same hash.'));
   if (rows.length) kids.push(rowsTable(rows, { caption: `Rows from ${result.tool}`, limit: rowsLimit }));
   return h('details', { class: 'how', 'data-qa': 'how', open },
     h('summary', {}, h('span', { class: 'how-title' }, 'How this was answered'),

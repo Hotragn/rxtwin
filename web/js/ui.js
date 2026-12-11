@@ -52,6 +52,8 @@ export function verdictChip(v, { big = false } = {}) {
 
 const COLUMN_TITLES = {
   shared: 'Shared plant or registrant', label: 'Label (set id, version)',
+  agent: 'Agent', correct: 'Correct', accuracy: 'Accuracy', interval: '95% interval', confidently_wrong: 'Confidently wrong', abstained: 'Abstained correctly', calls: 'Tool calls per question',
+  comparison: 'Comparison', difference: 'Difference', words: 'Pre-registered words', split: 'Graph right and sandbox wrong, then the reverse', mcnemar: 'McNemar', pattern: 'Pattern', questions: 'Questions', expected: 'What we expected before the run',
   ndc: 'NDC', name: 'Product', product: 'Product', labeler: 'Labeler', drug_id: 'Drug key', drug: 'Drug',
   site_duns: 'Plant DUNS', site_name: 'Plant', registrant: 'Registrant', from: 'Label from', to: 'Label to',
   version: 'Label version', side: 'Side', setid: 'Set id', hops: 'Hops', labelers: 'Labelers', products: 'Products',

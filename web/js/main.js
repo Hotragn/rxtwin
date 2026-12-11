@@ -7,7 +7,8 @@ import { pathFigure, toChains } from './path-diagram.js';
 import { loadTape, verifyTape, mountTape, summarize, summaryText } from './tape.js';
 import { mountBench } from './bench.js';
 import { mountCantLose, mountBackupList, mountOffline } from './buyer.js';
-import { mountResults, mountJudges } from './results.js';
+import { mountJudges } from './results.js';
+import { mountEvalResults } from './eval-results.js';
 import { has, optionalJson } from './data.js';
 import { howAnswered } from './answer.js';
 import { mountPresets, qaVerdict, qaHash, qaCall } from './presets.js';
@@ -385,7 +386,7 @@ function judgeNumbers(c, info, { heroP, historyP, pairP, verification }) {
       const row = r?.rows?.[0];
       return row && `${r.verdict}: ${row.current_labeler} and ${row.candidate_labeler}, two different labelers, on the labels in force on ${row.on_date}.`;
     }),
-    results: optionalJson('data/results.json').then((r) => r?.summary ?? 'The frozen eval run has not finished. This row fills from results.json when it does.'),
+    results: optionalJson('data/results.json').then((r) => (r?.comparisons?.length ? r.comparisons.map((c) => `${c.label}: ${c.words}.`).join(' ') : r?.summary) ?? 'The frozen eval run has not finished. This row fills from results.json when it does.'),
     history: historyP.then((r) => {
       if (!r?.rows?.length) return null;
       const duns = new Set(r.rows.map((x) => x.site_duns));
@@ -444,7 +445,7 @@ async function boot() {
     mountOffline($('#offline-ui'), { plants: [...plants].map(([duns, name]) => ({ duns, name })) });
   });
   if (caseId !== 'rocky-mount') mountRockyMount(cases);
-  mountResults($('#results-out'));
+  mountEvalResults($('#results-out'), { compact: true });
   mountJudges($('#judges-out'), { compact: true, numbers: judgeNumbers(c, info, { heroP, historyP, pairP, verification }) });
 }
 
