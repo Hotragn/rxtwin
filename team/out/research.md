@@ -1,8 +1,8 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 10:35 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 10:20 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
 
-## NEW Fri 10:35 ET
+## NEW Fri 10:20 ET
 - **Numbers back to 0 failed, 0 unregistered** (52bee7e). ui's 4308962 was right (months in full, as STYLE asks), so the entries moved, not the copy. The Devpost credits line is now byte for byte the README's ("a manufacturing plant").
 - **Ownership is a hard rule now**: ui and app cleared web/, so "ownership tie" and "no ownership" fail `make test` like a banned word.
 - **Style outside frozen files: 12 findings left**, none mine:
