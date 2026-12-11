@@ -44,29 +44,49 @@
   --serif: var(--sans);
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Type scale, ratio 1.25 from 17px body */
-  --t-xs: 0.8125rem;
-  --t-s: 0.9375rem;
-  --t-m: 1.0625rem;
-  --t-l: 1.3125rem;
-  --t-xl: 1.75rem;
-  --t-2xl: clamp(1.8rem, 1.35rem + 1.5vw, 2.4rem);
-  --t-3xl: clamp(2.4rem, 1.5rem + 3vw, 3.7rem);
+  /* Type scale (team/briefs/redesign.md). Public Sans, weights 400 and 600; 800 only for the
+     wordmark and the one display line on a page. Mono only for codes people type or read back. */
+  --t-display: clamp(2.5rem, 1.6rem + 3vw, 3.5rem);   /* 56/60 at desktop, one per page */
+  --lh-display: 1.07;
+  --t-h2: clamp(1.625rem, 1.3rem + 1vw, 2rem);        /* 32/40 */
+  --lh-h2: 1.25;
+  --t-h3: 1.25rem;                                     /* 20/28 */
+  --lh-h3: 1.4;
+  --t-body: 1.0625rem;                                 /* 17/28 */
+  --lh-body: 1.65;
+  --t-small: 0.875rem;                                 /* 14/20 */
+  --lh-small: 1.43;
+  /* Older names, kept so every page and app.css land on the same five sizes */
+  --t-xs: var(--t-small);
+  --t-s: var(--t-small);
+  --t-m: var(--t-body);
+  --t-l: var(--t-h3);
+  --t-xl: var(--t-h2);
+  --t-2xl: var(--t-h2);
+  --t-3xl: var(--t-display);
 
-  --measure: 64ch;
-  --page: 1200px;
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --radius: 3px;
+  --measure: 640px;      /* reading text */
+  --page: 1120px;        /* page content */
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
 
-  /* Spacing, on a 4 px grid */
+  /* Surfaces: the paper, and one raised surface for things you act on */
+  --surface: #ffffff;
+  --line: #e4dfd3;       /* the light rule on the raised surface and between rows */
+  --radius: 10px;        /* controls */
+  --radius-l: 12px;      /* the raised surface */
+
+  /* Spacing, an 8 px scale: 8, 16, 24, 32, 48, 64, 96, 128 (s-1 is a 4 px half step) */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
-  --s-3: 0.75rem;
+  --s-3: 1rem;
   --s-4: 1rem;
   --s-5: 1.5rem;
   --s-6: 2rem;
   --s-7: 3rem;
-  --s-8: 4.5rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 2rem + 6vw, 8rem);   /* 64 on phones, 128 on desktop */
 
   /* Motion. Each movement has a job: draw the pen mark, stamp the verdict,
      reveal a path edge by edge, scrub a date. Under reduced motion, the end state. */
@@ -75,6 +95,7 @@
   --dur-draw: 1.1s;
   --dur-stamp: 0.32s;
   --dur-reveal: 0.45s;
-  --dur-ui: 0.16s;
+  --dur-ui: 0.18s;
+  --dur-enter: 0.22s;
 }
 
