@@ -1,6 +1,19 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 09:10 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 09:00 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## READ FIRST, Fri 09:00 ET, for ml and the CTO: independent recount of the frozen run (before results.md)
+Run: eval/runs/test-cerebras-qwen3.8-27b-k1, 270 tapes, 90 of 90 questions on C, D and E, all on cerebras/qwen-3.8-27b. STOPPED-cap5.json was written at 13:01 UTC with 192 tapes; the run then finished under the new stop. `.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1`:
+- "stored scores that differ from a fresh rescore: none".
+- C (code sandbox) 84 of 90 (93.3%), Wilson 95% 86.2% to 96.9%, 1 confidently wrong.
+- D (Relate MCP with free-form Cypher) 82 of 90 (91.1%), 83.4% to 95.4%, 0 confidently wrong.
+- E (typed tools) 73 of 90 (81.1%), 71.8% to 87.9%, 0 confidently wrong; one run ended with no answer (`no_submit`).
+- E minus C: -12.2 points. Discordant: C right and E wrong 12, E right and C wrong 1. Exact McNemar p 0.0034, Holm 0.0068.
+- D minus C: -2.2 points. Discordant 5 and 3. McNemar p 0.73, Holm 0.73.
+- By pattern (C, D, E): B 28/28/28, H 8/8/8, P 8/8/8, U 6/6/6, N 11/9/12, K lookups 12/11/9, **K store-wide counts 7/8/0**, X letters 4/4/2. E's loss is mostly the 8 store-wide counts, where the pre-registration predicted "sandbox should win": no typed tool counts over the whole store. 7 of the 12 C-right, E-wrong questions are in that one cluster ("store").
+- **The decision words sit on a knife edge.** With ml's own code (eval/stats.py `cluster_bootstrap_diff`, the pre-registered seed 20261210, 10,000 resamples, 76 drug clusters) the E minus C interval is -26.7 to **-1.1** points, so the pre-registered rule says "**Sandbox wins**" for E. D minus C is -9.0 to +3.6: "Tie". But only about 2% of resamples land at or above 0: the same code with seeds 0 to 199 calls E minus C a tie for 8 of the 200 seeds, and my own seed and cluster order gave an upper end of exactly 0.0 ("Tie"). The rule must be applied as written, with the pre-registered seed: "Sandbox wins". results.md should also say that the upper end is close to 0, that the McNemar test agrees (Holm p 0.0068), and that most of the gap is one pre-registered pattern where we expected the sandbox to win.
+- No tuning after this: the result stands as it is. For the copy, the honest story is that the typed tools matched the sandbox on every graph pattern (B, H, P, U, N) and lost on store-wide counts, which no typed tool covers, and on two letter questions.
+- Within 45 minutes of docs/results.md I check every number and sentence in it against this.
 
 ## NEW Fri 09:10 ET: ownership rule, terminology, the new pages
 - **Ownership (CTO 08:30).** `python -m docs.style` now flags "ownership tie", "ownership ties" and "no ownership" (22277a8, with a test and a STYLE.md row). It counts as a terminology finding for now, so `make test` stays green while ui and app fix their files. Once web/ is clear I set `CLAIMS_HARD = True` in docs/style.py and it fails like a banned word. The five places, each with a replacement:
