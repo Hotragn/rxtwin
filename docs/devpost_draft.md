@@ -1,6 +1,6 @@
 # RxTwin: Devpost story (draft)
 
-<!-- Draft by research, Thu Dec 10. Not posted anywhere. Every fact is a checked row in docs/claims.md or an entry in docs/numbers.json; `make numbers` checks the numbers in this file. Store numbers are from store v1.1 and change with store v2. Eval numbers stay TODO until ml publishes. -->
+<!-- Draft by research, Thu Dec 10. Not posted anywhere. Every fact is a checked row in docs/claims.md or an entry in docs/numbers.json; `make numbers` checks the numbers in this file. Store numbers are from store v2 and change with store v2. Eval numbers stay TODO until ml publishes. -->
 
 **Different company. Same plant.**
 
@@ -21,7 +21,7 @@ RxTwin checks whether a backup drug comes from the same factory as the one that 
 - `NO_SHARED_SOURCE`: both labels name a factory, and they share neither a factory nor a registrant.
 - `UNKNOWN`: a label names no factory. RxTwin does not guess.
 
-Asked about Fenwal's ACD-A against Hurricane Helene, RxTwin answers `SAME_PLANT` for 2024-09-26 and shows the path from the product, through the factory edge of the label in force that day, to the plant the event hit.
+Asked about Fenwal's ACD-A against Hurricane Helene, RxTwin answers `SAME_PLANT` for 2024-09-26 and shows the path from the product, through the factory edge of the label in force that day, to the plant the event hit. Fenwal is not alone: on that date, the labels in force for 93 products from 4 labelers named North Cove as their factory.
 
 The verdict comes from fixed Cypher, never from the model. Each answer carries a hash of its rows, so anyone can run it again and compare.
 
@@ -48,13 +48,13 @@ A second case shows the same pattern without an ownership tie. Arteriocyte's ACD
 
 - The answer to the opening question is a path a judge can rerun three ways: `make demo` in Python, the MCP server from an agent, and the page in a browser tab. All three return the same row hash.
 - Every quote we rely on was fetched, hashed and checked word for word, and the checks run again with one command.
-- We measured the gaps and wrote them down: on store v1.1, 4,080 of 8,798 in-scope injectable products (46.4%) have a current label that names no manufacturing site.
+- We measured the gaps and wrote them down: on store v2, 4,080 of 8,809 in-scope injectable products (46.3%) have a current label that names no manufacturing site.
 
 ## What we learned
 
 - The label already tells you the plant, but in its structured data, not always in its print.
-- Many labels do not tell you at all. Of the 8,798 injectable products with a current label, 979 name a site that packs or labels the product but none that makes it.
-- One shared factory is enough for `SAME_PLANT`. 600 of the 4,718 products that name a factory name more than one, and a label does not say how supply splits between them.
+- Many labels do not tell you at all. Of the 8,809 injectable products with a current label, 979 name a site that packs or labels the product but none that makes it.
+- One shared factory is enough for `SAME_PLANT`. 602 of the 4,729 products that name a factory name more than one, and a label does not say how supply splits between them.
 
 ## Three agents, one question set
 

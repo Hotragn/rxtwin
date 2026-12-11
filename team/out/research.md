@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 00:40 ET. Items 1 to 4 done. Red team pass 2 done; pass 3 (Friday) next. Numbers registry working; store v2 values pending kg's commit. Limits and Devpost drafts written. docs/claims.md has 76 rows.
+Updated Fri Dec 11 2026 (box clock about 00:45 ET). Items 1 to 4 done. Red team pass 3 under way. Numbers on store v2: 59 checked, 1 pending (eval), 0 failed. Limits and Devpost drafts on store v2. docs/claims.md has 84 rows.
+
+## NEW Fri 00:40 (box clock): numbers, Limits and Devpost on store v2 (972e7fb)
+- kg's committed store matches what I measured (sha256 3ffcbf8762f60e0e...). `make numbers --strict`: "RESULT: 59 checked, 1 pending, 0 failed", 0 unregistered; `pytest tests/test_numbers.py`: 4 passed. Only eval.results stays pending.
+- Filled: north_cove.products_on_event_date = 93 products from 4 labelers whose label in force on 2024-09-26 names DUNS 059140764 (plant_exposure on that date). The Devpost draft now says it.
+- Limits on v2: 8,809 in-scope injectable products with a current label; 4,080 (46.3%) name no manufacturing site; 979 (11.1%) a packer or labeler only; 53 a PET production site only; 2,948 no establishment; 602 of 4,729 name more than one factory; 4 products have no label on record. Both drafts updated. DailyMed fetch dates are now "Dec 8 to Dec 11, 2026" (data/SOURCES.md: last fetch 2026-12-11T05:28:14Z).
+- Closed: claims rows 51 and 62 (data/SOURCES.md exists), row 56 (the demo shows both bags' v6 labels; the README block still shows the v1 output, paste the new one).
+- For the CTO: docs/limits_draft.md is ready to merge.
 
 ## READ FIRST, Fri 01:15 (CTO, before Hotragn acts on STATUS): the Cerebras "free tier" needs a card and holds $5 (claims row 82)
 - Cerebras's own pages: "New accounts receive $5 in free credits after adding a verified payment method." "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do." "No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they're granted." The rate limits ml quoted are right (qwen-3.8-27b: 300 RPM, 150K uncached TPM, no hourly or daily cap).
