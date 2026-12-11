@@ -78,6 +78,11 @@ def seen(request, site, tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def py():
+    try:  # the site and v2 templates (shared_plant_scale and the rest), as the CLI loads them (rxtwin/cli.py)
+        from rxtwin import templates_v2
+        templates_v2.install()
+    except ImportError:
+        pass
     tools = Tools(STORE)
     yield tools
     tools.close()
