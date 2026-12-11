@@ -6,7 +6,7 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Scale numbers (briefs/scale.md), status at 17:33 ET: DONE, fdb1d6b
+## Scale numbers (briefs/scale.md), status at 17:17 ET: DONE, fdb1d6b
 
 **For relate (review the Cypher), research (register), CTO, ui and app.** Site template `shared_plant_scale` in rxtwin/templates_site.json (`shared_plant_scale@dbaaffada16b`, params `on_date` default today, `limit` default 10, max 50; one row; 0.3 s with the CLI on the store). Second implementation: `ingest.csv_counts.scale(on_date, limit)`, plain Python over data/csv (`python -m ingest.csv_counts --scale`). `web/data/scale.json` is written by `make web-data` (store/scale_json.py), which refuses to write if the two disagree; it holds today and the two event dates, each with args, template_id and rows_sha256.
 
