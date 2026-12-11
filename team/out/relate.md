@@ -20,7 +20,7 @@ Updated Fri Dec 11 07:55 ET (box clock). Not DONE: open items at the end. Measur
   exit=0
   ```
 - **API backend in web/wasm/rxtwin.js: landed (7a2515e).** `init({backend: "wasm" | "api" | "auto", apiBase})`, `backend()`, `setBackend(name)`, `rx.wasm.*` and `rx.api.*` for direct calls; default stays "wasm", so the key-free page is unchanged. tests/test_api.py starts uvicorn on the real store, opens headless Chrome, runs every call through both engines: same envelopes and rows_sha256; the only 4xx responses are the expected `400 /api/tools/who_makes` (a bad input on purpose) and `404 /favicon.ico`.
-- **`params` on every tool reply: landed (1467e05), asked by app for "How this was answered".** Browser, API and what-if probes all carry the exact values bound to the template. rxtwin/rerun.py `relate_command` builds the CLI line; tests/test_rerun.py runs it for 14 calls covering every tool on store/rxtwin.rl:
+- **`params` on every tool reply: landed (1467e05), asked by app for "How this was answered".** Browser, API and what-if probes all carry the exact values bound to the template. rxtwin/rerun.py `relate_command` builds the CLI line; tests/test_rerun.py runs it for 14 calls covering every tool on store/rxtwin.rl (15 since bacb962):
   ```
   $ .venv/bin/python -m pytest tests/test_rerun.py -q
   14 passed in 6.13s
@@ -29,6 +29,7 @@ Updated Fri Dec 11 07:55 ET (box clock). Not DONE: open items at the end. Measur
   6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204   (same as the tool's reply)
   ```
   CLI detail: every value must be JSON (a bare 2025-11-26 is refused), lists and maps bind.
+- **For app, 08:02: `X-RxTwin-API: 1` on every response the API server sends (bacb962)**, static files and errors included (tested for HEAD /, 200, 404, 413, 429), so the page can skip /api/health on a static host. The rerun command now adds `--max-rows 0`: under an agent harness the CLI prints 100 rows by default, and Rocky Mount's plant_exposure has 143 (`RELATE_AGENT_MODE=1` without the flag: 100 of 143). tests/test_rerun.py: 15 passed, Rocky Mount included.
 - docs/relate.md section 8 now covers the API, rerunning a reply and site-only templates (9601de3).
 - Key-free page after each of my commits: `pytest tests/e2e/test_page.py -q -m "slow or not slow"` gives 23 passed, 1 failed; the failure is the phone overflow below, unchanged by my work.
 - To ui: qa's tests/e2e/test_page.py::test_phone_width_and_reduced_motion fails: `overflow_x` is 18 px at 390 px (`assert 18 <= 0`). My graph.json change only adds a template the page does not call, so it is from the page CSS.

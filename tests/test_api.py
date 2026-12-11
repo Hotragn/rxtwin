@@ -150,6 +150,7 @@ def test_rate_limit_and_cors(store):
             assert codes == [200, 200, 200, 429]
             r = c.get("/api/health")
             assert r.json()["kind"] == "RateLimited" and int(r.headers["retry-after"]) >= 1
+            assert r.headers["x-rxtwin-api"] == "1"
         with TestClient(create_app(store, web_root=None, today=TODAY, site_origin="https://rxtwin.example")) as c:
             ok = c.options("/api/tools", headers={"Origin": "https://rxtwin.example", "Access-Control-Request-Method": "GET"})
             bad = c.options("/api/tools", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"})
