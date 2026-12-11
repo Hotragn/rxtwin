@@ -85,3 +85,20 @@ With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, b
   - After 7 runs the check sat silent for over an hour. The cause is most likely a wait for Groq's daily token quota, but not confirmed: the output was lost in a pipe buffer.
 - In check mode a daily quota error now stops the run at once with a plain message, instead of waiting up to 3 hours.
 - No test run changes. Files: rxtwin/agent/providers.py and eval/run.py, new hashes in eval/amendments.json.
+
+## 5. Fri Dec 11, about 08:10 ET: the cap is lifted to finish the primary set
+
+- **Where things stood:** the $5.00 cap of amendment 4 stopped the primary run at 13:01:31 UTC (08:01 ET). That left 192 of 270 tapes and a list-price total of $4.75 (`eval/runs/test-cerebras-qwen3.8-27b-k1/STOPPED-cap5.json`).
+- **What Hotragn checked:** the Cerebras console at 07:59 ET showed "$10.60 remaining after 4.2M tokens and 781 calls", and he lifted the cap.
+- **The new rule:**
+  - New spend is counted from 07:59 ET (`RXTWIN_COST_SINCE_UTC=2026-12-11T12:59:00+00:00`), at list price, from eval/spend_calls.csv.
+  - The hard stop is at $8.60 of new spend (`RXTWIN_COST_CAP_USD=8.60`), which leaves at least $2.00 of the balance untouched.
+  - The same $0.30 margin for runs in flight applies.
+  - A billing or quota error still stops everything, with no retry. No card is ever charged.
+  - Calls made between 07:59 and the restart, $0.30 in all, count toward the $8.60.
+- **What happens next:** the primary run resumes in the same seeded order and finishes the remaining 78 runs. Nothing in the questions, keys, prompts, tools or scoring changes.
+- **The second model (amendment 3) waits until the primary finishes, and then:**
+  1. Confirm gpt-oss-120b's price on Cerebras's own page.
+  2. Measure cost per run on 3 dev questions on C, D and E.
+  3. Start it only if its projected cost plus what is spent fits under $8.60 with room to spare.
+- **Files:** rxtwin/agent/providers.py (the baseline time). Its new hash is in eval/amendments.json.

@@ -497,9 +497,11 @@ STOP_REASON = []
 BILLING_WORDS = ("billing", "payment", "credit", "insufficient")   # checked only for capped (Cerebras) models
 
 
-def list_cost_usd(prefix="cerebras/", path=None) -> float:
+def list_cost_usd(prefix="cerebras/", path=None, since=None) -> float:
     """List-price cost of every fresh (not cached) call to models starting with `prefix`, from the per-call
-    log. Prices from PRICES; a model without a price is counted at the highest price in PRICES for that prefix."""
+    log, counting only calls at or after `since` (ISO UTC; default RXTWIN_COST_SINCE_UTC, else all).
+    Prices from PRICES; a model without a price is counted at the highest price in PRICES for that prefix."""
+    since = since if since is not None else os.environ.get("RXTWIN_COST_SINCE_UTC", "")
     import csv
     path = path or os.environ.get("RXTWIN_CALL_LOG", "eval/spend_calls.csv")
     if not os.path.exists(path):
@@ -508,7 +510,7 @@ def list_cost_usd(prefix="cerebras/", path=None) -> float:
     tot = 0.0
     with _LOG_LOCK, open(path) as f:
         for r in csv.DictReader(f):
-            if r["model"].startswith(prefix) and r["cache_hit"] == "0":
+            if r["model"].startswith(prefix) and r["cache_hit"] == "0" and (not since or r["date_utc"] >= since):
                 pi, po = PRICES.get(r["model"], fallback)
                 tot += (int(r["prompt_tokens"] or 0) * pi + int(r["completion_tokens"] or 0) * po) / 1e6
     return tot

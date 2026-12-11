@@ -139,3 +139,16 @@ def test_cost_cap_stops_before_a_new_call(tmp_path, monkeypatch):
         s.step()
     assert P.STOP.is_set()
     P.STOP.clear(); P.STOP_REASON.clear()
+
+
+def test_cost_counts_only_calls_since_the_baseline(tmp_path):
+    import csv
+    from rxtwin.agent import providers as P
+    log = tmp_path / "calls.csv"
+    with open(log, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(P.CALL_LOG_FIELDS)
+        w.writerow(["2026-12-11T12:58:59+00:00", "r", "C", "q", "cerebras/qwen-3.8-27b", 0, 1_000_000, 0] + [""] * 9)
+        w.writerow(["2026-12-11T12:59:00+00:00", "r", "C", "q", "cerebras/qwen-3.8-27b", 0, 0, 1_000_000] + [""] * 9)
+    assert P.list_cost_usd(path=str(log), since="2026-12-11T12:59:00+00:00") == pytest.approx(1.49)
+    assert P.list_cost_usd(path=str(log), since="") == pytest.approx(0.99 + 1.49)
