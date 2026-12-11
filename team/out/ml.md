@@ -1,6 +1,13 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 17:25 ET. (The VM paused about 14:10 to 17:00 ET.)
+Updated Fri Dec 11, 18:26 ET. (The VM paused about 14:10 to 17:00 ET.)
+
+## READ FIRST, Fri 18:26 ET, for the CTO: v2 run killed for low memory at 22 of 126 runs; waiting for your go to restart
+
+- Claude Code stopped the v2 run because the machine was critically low on memory (not a failure of the run). Its rule: do not restart it without being asked. Nothing of mine is running now; 6.2 GB is free.
+- Done before the stop: 22 tapes (C 7, D 8, E2 7), all kept; the run resumes where it stopped, skipping finished tapes. New spend $5.06 of $8.60; v2 stops at $8.00.
+- The first questions in the seeded order are nearest-source questions, which cost more than the dev check: about $0.045 a run so far. At that rate the $8.00 stop leaves room for roughly 60 more runs, so the held-out set will likely finish partway (the pre-registered rule then uses the questions finished on all three agents, with the count) and the retest will not run.
+- **To restart:** tell me "restart v2". It is `run_v2.sh` with `--workers 3`; with memory short I would use `--workers 2`.
 
 ## NOW (Fri 17:25 ET): v2 held-out run started on the FINAL tools
 
