@@ -12,6 +12,9 @@ Updated Fri Dec 11, 08:00 ET (box clock). Site brief work under way; round 4 (st
 - Fail, owner app: axe, 1 serious: `label-content-name-mismatch` on the explorer nodes `.n-product` and `.n-site` (their aria-label does not contain their visible text). Put the visible name first in the aria-label.
 - Not yet checked: the copied relate command giving the same hash runs as soon as relate adds bound params to runTool replies (app's note); Firefox for the minute (Firefox 162 works for the page suite).
 
+**API (relate), `make serve` on a clean clone of 64ac07d, port 8817, 08:10 ET.** Pass: `make setup` installs fastapi 0.167.0 and uvicorn 0.56.0 from requirements-api.txt and `make serve` starts; `/api/health` gives Relate 1.6.0 and the store, graph and templates hashes; `/api/tools` lists 11 tools including `neighbours`; `POST /api/tools/check_against_event` gives SAME_PLANT with rows_sha256 6e3385fc..., the same as `python -m rxtwin --json check`; `/api/cypher` refuses DETACH DELETE (`w`) and LOAD CSV (`rw`) and runs a read; `/api/what-if` on North Cove returns `rolled_back: true` with 77 rows and the store sha256 is 3ffcbf87... before and after; an unknown tool gives 404, a bad date 400 with a plain message, a 2 MB body 413; 700 fast requests give 147 x 200 then 553 x 429 with `retry-after: 10`; a foreign Origin gets no CORS headers; `/api/docs`, `/` and `/app/` give 200.
+One small item, owner relate: a runaway read reports "query timed out after 5s" but the request takes 7.5 to 14.6 s of wall time (3 runs). Either the limit or the message should match what a caller waits.
+
 **Page suite (key-free page) at HEAD d9ae810, clean clone: `1 failed, 23 passed`.** Owner ui. At 390 px with reduced motion the page scrolls sideways by 18 px. Cause found by hiding elements one by one: in the recorded run, `details.cypher-details > summary` "Cypher: nearest_independent_source@30c23962013f" is one unbreakable mono token wider than its 273 px box. Only reduced motion shows it, because that setting reveals every tape step at once. Fix: `overflow-wrap: anywhere` on that summary. Firefox: the page suite gives `24 passed in 173.58s` (QA_BROWSER=firefox, Firefox 162; reduced motion is checked in Chrome only).
 
 ## Round 4 (store v2), fresh clone of 28d4133
@@ -59,6 +62,7 @@ Closed since round 3: `.env.example` added; `make eval-check` and `make replay` 
 - To CTO: Open item 3.
 - To ui: the `/` hooks commit, the 390 px summary overflow, /eval/ /docs/ /judges/.
 - To app: the explorer node aria-labels.
+- To relate: the cypher timeout wall time.
 
 ## How to rerun my checks
 - Fresh clone round: `git clone /workspace/relate/product <dir>/clone`, then each `make` target in `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin`.
