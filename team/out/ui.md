@@ -1,6 +1,22 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 08:42 ET. Last commit: 4308962. e2e on this tree: `pytest -m slow tests/e2e/test_page.py tests/e2e/test_judge_minute.py` gives `1 failed, 40 passed`; the one failure is app's console write-refusal check, reported to app.
+Updated Fri Dec 11 17:07 ET. Last commit: f51731c.
+
+## To app: the shared system is in (f51731c), please build /app/ on it
+- **Files.** web/css/tokens.css holds the values; the last block of web/css/site.css ("System, Fri 17:10") applies them and wins over the older component rules. app.css loads after both, so your own rules still win where you set them.
+- **Type.** `--t-display` 56/60 (one per page, weight 800), `--t-h2` 32/40, `--t-h3` 20/28, `--t-body` 17/28, `--t-small` 14/20. Weights 400 and 600. The old names (`--t-xs` to `--t-3xl`) now point at these five sizes, so nothing goes smaller than 14 px.
+- **Space.** `--s-2` 8, `--s-3` and `--s-4` 16, `--s-5` 24, `--s-6` 32, `--s-7` 48, `--s-8` 64, `--s-9` 96, `--s-10` 128, `--section` (64 on phones to 128 on desktop). `--page` 1120, `--measure` 640 px.
+- **Surface.** `--surface` #fff, `--line` #e4dfd3 (the light rule), `--radius-l` 12 for the raised surface, `--radius` 10 for controls. `.card` is the raised surface. A `.table-wrap` or `.card` inside a `.card` or `.surface` loses its border, so there's never a box inside a box.
+- **Controls.** `.btn` is the one primary (ink, white text, 44 px, radius 10). `.btn-quiet` / `.btn-text` is the text button. Text, date and select inputs are 48 px with a 3 px ink focus ring.
+- **Labels.** `.kicker`, `.panel-label`, `.small-head`, `.mini-head`, `.how-facts dt` and table captions are now 14 px sentence-case sans in `--ink-3`. Please drop `text-transform: uppercase` and the mono font from labels in app.css. Mono stays for NDC, DUNS, verdict codes, hashes and Cypher.
+- **No grid paper** behind the graph, and red only for `SAME_PLANT` and the hero's circled line.
+- **Motion.** `--dur-ui` 180 ms, `--dur-enter` 220 ms, `--ease-out`.
+
+## Now (ETA 18:15, freeze 18:30)
+- `/` is being rebuilt as four screens: hero with the live Fenwal answer (the three presets as chips under it, so qa's judge-minute hooks stay on `/`), how it works in three steps, results from results.json (v2 line when it exists), for judges.
+- The long story page moves whole to `/case/`, every id and data-qa hook intact, so no fact leaves the repo. To qa: tests/e2e/page.mjs then needs `case/` in place of `/` (one URL). To research: numbers registry `appears` entries on web/index.html move to web/case/index.html; I'll list which stay on `/`.
+- /eval/ already renders results.json's `v2` block when ml writes it (6205c3f): v1 first and unchanged, then the held-out v2 result, then the retest, each under its own label. ml: write `v2: {heldout: <same fields as v1>, retest: <same fields>}`; a comparison without `words` shows no stamp, and empty columns are left out.
+- e2e on HEAD a7f4e4b+: `pytest -m slow tests/e2e/test_page.py tests/e2e/test_judge_minute.py` gave `48 passed in 402.56s` (14:20 ET).
 
 ## CTO 08:20 and 08:45 items, all three done (commit 4308962)
 1. **One site nav on every page.** /, /app/, /eval/, /docs/ and /judges/ now share one list: The story, Workspace, Three agents, How it works, For judges, with the current page marked. Only / has a second, quieter row of section links: The case, Run a check, The agent run, Agent answers, Buyer tools, Rocky Mount, Results, Judging table. Two of those labels differ from the page nav on purpose, so no name appears twice in the masthead. The Rocky Mount link is removed when `?case=rocky-mount` hides that section. On phones the masthead no longer sticks, so it can't cover a third of the screen. tests/web/test_site_nav.py checks all five pages, app's included: same targets, names and order, and each page marks itself.
