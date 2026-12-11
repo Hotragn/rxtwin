@@ -208,3 +208,22 @@ def test_page_loads_clean_at_both_widths(seen, page):
 def test_app_console_log_is_clean(seen):
     log = seen["app_log"]
     assert log["pageErrors"] == [] and log["console"] == [], log
+
+
+# ---- Keyboard only
+
+@pytest.mark.parametrize("page", PAGES)
+def test_keyboard_reaches_the_page_with_visible_focus(seen, page):
+    k = seen["pages"][page]["1440"]["keyboard"]
+    assert k["n"] >= 3, k
+    assert not k["stuck"], k
+    assert k["no_ring"] == [], k["no_ring"]
+    assert k["offscreen"] == [], k["offscreen"]
+
+
+@pytest.mark.parametrize("where", ["/", "app/"])
+def test_a_preset_runs_with_the_keyboard_alone(seen, py, where):
+    kp = seen["keyboard_preset"][where]
+    assert kp["found"], "Tab never reached the Arteriocyte preset"
+    assert kp["result"] and kp["result"]["verdict"] == "SAME_PLANT", kp
+    check_cards([kp["result"]], py)

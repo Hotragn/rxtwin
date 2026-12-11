@@ -221,6 +221,67 @@ for (const where of ['', 'app/']) {
   await page.close();
 }
 
+// Keyboard only: Tab through the page from the top. Records each stop, whether focus is visible,
+// and whether Tab ever gets stuck (the same element twice in a row before the end).
+async function keyboardPass(page) {
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+  const stops = [];
+  let stuck = false;
+  for (let i = 0; i < 250; i++) {
+    await page.keyboard.press('Tab');
+    const s = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body || el === document.documentElement) return null;
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== 'none');
+      const label = (el.getAttribute('aria-label') || el.innerText || el.value || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 50);
+      const path = [];
+      for (let n = el; n && n !== document.body; n = n.parentElement) path.unshift(n.tagName + ([...(n.parentElement?.children ?? [])].indexOf(n)));
+      return { tag: el.tagName.toLowerCase(), type: el.type || '', qa: el.dataset?.qa || '', label, ring, onscreen: r.width > 0 && r.height > 0, key: path.join('>') };
+    });
+    if (!s) break;
+    if (stops.length && stops[stops.length - 1].key === s.key) { stuck = true; break; }
+    if (stops.length && stops[0].key === s.key) break;
+    stops.push(s);
+  }
+  return {
+    n: stops.length, stuck,
+    no_ring: stops.filter((x) => !x.ring && x.type !== 'date').map((x) => `${x.tag} ${x.label}`).slice(0, 12),
+    offscreen: stops.filter((x) => !x.onscreen).map((x) => `${x.tag} ${x.label}`).slice(0, 12),
+    presets_reached: stops.filter((x) => x.qa === 'preset').length,
+    first: stops.slice(0, 3).map((x) => x.label),
+  };
+}
+
+// Runs the Fenwal preset with the keyboard alone: focus it by Tab, press Enter, wait for a verdict.
+async function presetByKeyboard(url) {
+  const { page } = await open(url);
+  await engineSettled(page);
+  await sleep(800);
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+  const before = JSON.stringify(await readResults(page));
+  let found = false;
+  for (let i = 0; i < 120; i++) {
+    await page.keyboard.press('Tab');
+    const hit = await page.evaluate(() => document.activeElement?.dataset?.preset === 'arteriocyte-terumo');
+    if (hit) { found = true; break; }
+  }
+  let result = null;
+  if (found) {
+    await page.keyboard.press('Enter');
+    result = await waitFor(page, async () => {
+      const now = await readResults(page);
+      return JSON.stringify(now) !== before && now.some((x) => x.tool === 'check_backup' && x.hash) ? now.find((x) => x.tool === 'check_backup') : null;
+    }, 30000);
+  }
+  await page.close();
+  return { found, result };
+}
+out.keyboard_preset = {};
+for (const where of ['', 'app/']) out.keyboard_preset[where || '/'] = await presetByKeyboard(base + where);
+mark('keyboard presets');
+
 // ---- 4. Every page: status, console, axe, 390 px.
 out.pages = {};
 for (const p of ['', 'app/', 'eval/', 'docs/', 'judges/']) {
@@ -230,11 +291,12 @@ for (const p of ['', 'app/', 'eval/', 'docs/', 'judges/']) {
     const eng = await engineSettled(page);
     await sleep(2000);
     const r = { status, engine: eng.mode, overflow_x: await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) };
-    if (w === 1440 && which === 'chrome') {
+    if (w === 1440) {
       await page.addScriptTag({ content: AXE });
       r.axe = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations
         .map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, targets: v.nodes.slice(0, 4).map((x) => x.target.join(' ')) })));
     }
+    if (w === 1440) r.keyboard = await keyboardPass(page);
     await page.screenshot({ path: path.join(shotDir, `minute-${(p || 'home').replace('/', '')}-${w}-${which}.png`), fullPage: true });
     r.log = log;
     rec[w] = r;
