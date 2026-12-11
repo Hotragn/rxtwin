@@ -51,7 +51,7 @@ export function verdictChip(v, { big = false } = {}) {
 }
 
 const COLUMN_TITLES = {
-  shared: 'Shared factory or registrant',
+  shared: 'Shared factory or registrant', label: 'Label (set id, version)',
   ndc: 'NDC', name: 'Product', product: 'Product', labeler: 'Labeler', drug_id: 'Drug key', drug: 'Drug',
   site_duns: 'Factory DUNS', site_name: 'Factory', registrant: 'Registrant', from: 'Label from', to: 'Label to',
   version: 'Label version', side: 'Side', setid: 'Set id', hops: 'Hops', labelers: 'Labelers', products: 'Products',
@@ -62,7 +62,7 @@ const COLUMN_TITLES = {
   on_date: 'Labels on', status: 'Status', role: 'Role', ops: 'Operations', event: 'Event', event_name: 'Event',
   same_drug: 'Same drug', substitutes: 'Substitutes', products_no_factory: 'Products naming no factory', plant_drugs: 'Drugs at this plant',
 };
-const MONO = new Set(['ndc', 'site_duns', 'drug_id', 'setid', 'current_ndc', 'candidate_ndc', 'shared_duns', 'from', 'to', 'registrant_duns', 'candidate_site_duns', 'on_date']);
+const MONO = new Set(['ndc', 'site_duns', 'drug_id', 'setid', 'label', 'current_ndc', 'candidate_ndc', 'shared_duns', 'from', 'to', 'registrant_duns', 'candidate_site_duns', 'on_date']);
 const HIDDEN = new Set(['nodes', 'rels', 'avoid_sites', 'avoid_registrants', 'current_input', 'candidate_input']);
 
 export function rowsTable(rows, { caption, columns, limit = 50 } = {}) {

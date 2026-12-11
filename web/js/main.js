@@ -103,7 +103,9 @@ async function runReveal(c) {
   const slot = $('#reveal-live');
   try {
     const r = await runTool('who_makes', { ndc: c.hero_call.args.ndc, on_date: c.hero_call.args.on_date });
-    const rows = r.rows.filter((x) => x.site_duns);
+    const shown = c.reveal.image_setid ?? '';
+    const rows = r.rows.filter((x) => x.site_duns)
+      .sort((x, y) => Number(String(y.setid ?? '').startsWith(shown)) - Number(String(x.setid ?? '').startsWith(shown)));
     if (!rows.length) {
       slot.replaceChildren(h('p', { class: 'unknown-note' }, r.note ?? 'The label data names no factory on that date.'));
       return;
@@ -115,7 +117,7 @@ async function runReveal(c) {
         h('span', { class: 'fact-sub' }, `${cap(labelName(c, x.setid, x.version))}, from ${x.from} to ${fmtDate(x.to)}. Registered by ${x.registrant ?? 'no registrant in the data'}.`)))),
       h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
         h('code', { class: 'call small' }, `who_makes(ndc="${r.args?.ndc}", on_date="${r.args?.on_date}")`)),
-      c.reveal.image_setid && rows.some((x) => !String(x.setid ?? '').startsWith(c.reveal.image_setid)) && c.reveal.other_label_note
+      c.reveal.image_setid && !rows.some((x) => String(x.setid ?? '').startsWith(c.reveal.image_setid)) && c.reveal.other_label_note
         ? h('p', { class: 'unknown-note small' }, c.reveal.other_label_note) : '');
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
@@ -130,9 +132,10 @@ async function runChanged(c, images) {
     const rows = [...r.rows].sort((x, y) => String(x.from).localeCompare(String(y.from)))
       .map((x) => {
         const id = String(x.setid ?? '').slice(0, 8);
-        return { ...x, setid: c.bags?.[id] ? `${id} (${c.bags[id].replace(/ bag$/, '')})` : id, to: fmtDate(x.to) };
+        const bag = c.bags?.[id] ? ` (${c.bags[id].replace(/ bag$/, '')})` : '';
+        return { ...x, label: `${id} v${x.version}${bag}`, to: fmtDate(x.to) };
       });
-    const kids = [rowsTable(rows, { caption: `label_history(ndc="${r.args?.ndc}")`, columns: ['setid', 'version', 'from', 'to', 'site_duns'] }),
+    const kids = [rowsTable(rows, { caption: `label_history(ndc="${r.args?.ndc}")`, columns: ['label', 'from', 'to', 'site_duns'] }),
       c.changed.dates_note ? h('p', { class: 'small muted' }, c.changed.dates_note) : '',
       h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }))];
     const later = images.at(-1);
@@ -175,7 +178,11 @@ async function runPair(c) {
 }
 
 function heroSentence(c, r) {
-  const row = (r.rows ?? []).find((x) => x.nodes?.length) ?? (r.rows ?? [])[0];
+  // Prefer the row whose label edge is the label shown on screen, when the case names one.
+  const shown = c.reveal?.image_setid;
+  const rows = r.rows ?? [];
+  const row = (shown && rows.find((x) => x.rels?.some((e) => String(e.setid ?? '').startsWith(shown))))
+    ?? rows.find((x) => x.nodes?.length) ?? rows[0];
   if (r.tool === 'check_against_event' && row) {
     const product = row.nodes?.find((n) => n.label === 'Product');
     const site = row.nodes?.find((n) => n.label === 'Site');
