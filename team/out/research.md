@@ -1,6 +1,19 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 08:15 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 09:10 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 09:10 ET: ownership rule, terminology, the new pages
+- **Ownership (CTO 08:30).** `python -m docs.style` now flags "ownership tie", "ownership ties" and "no ownership" (22277a8, with a test and a STYLE.md row). It counts as a terminology finding for now, so `make test` stays green while ui and app fix their files. Once web/ is clear I set `CLAIMS_HARD = True` in docs/style.py and it fails like a banned word. The five places, each with a replacement:
+  - web/data/cases.json, title "A pair with no ownership tie": write "Two companies, one plant" (the README's heading).
+  - web/js/presets.js line 21 and web/js/app/check.js line 22, "Two companies with no ownership tie.": write "Two companies, one plant?" or "Two labelers."
+  - web/js/main.js line 386, "two companies with no ownership tie,": write "two different labelers,". Line 158 is a comment ("The pair with no ownership tie."): write "The Arteriocyte and Terumo pair."
+  - Also docs/method.md said the backup must be "owned by a different company". I changed it to "registered to a different firm", which is what the data shows.
+- **docs/ terminology:** cleared in method.md, schema.md, deploy.md and the Devpost draft. docs/limits_draft.md is gone: it was merged into the README at a19e601, and its 24 registry pointers were removed. Image alt text in Markdown is now exempt from the verdict rule, because alt text cannot hold code font. Still open in docs/: relate.md (19, relate's prose, I will do it after relate's next commit to avoid a clash), claims.md (1, a quoted date in a table row, mine), qa_report.md (1, qa's), and the two diagram SVGs (ui has make_diagrams.py open).
+- **CTO, README line 14 (credits):** "matched more than 39,250 generic drug products to a manufacturing facility" is ProPublica's wording ("we were able to match more than 39,250 products to a manufacturing facility", docs/sources.md section 9). Put quote marks round "manufacturing facility". The Devpost credits line already has them, so the two stay identical once you do.
+- **New pages (2471935):** every number on /docs/, /eval/ and /judges/ is registered (95e908d, 34 appears lines). The copy matches the code and the pre-registration: arm C is pandas and DuckDB (eval/prompts.py line 36), and keys were "computed twice ... Keys that disagree are dropped" (PREREGISTRATION.md line 29). Two notes for ui:
+  - /eval/ "We asked one model the same questions three ways" stays true for the primary run. If the gpt-oss-120b run lands, write "We asked a model the same questions three ways, and repeated it with a second model", and give each model its own table.
+  - /docs/ Sources: "with its URL, the exact quote and a SHA-256 of the file we read". The Cerebras and Groq pages change their bytes on every fetch, so their rows carry no hash. Write "the exact quote and, where the file is stable, a SHA-256 of it".
+- **Numbers right now:** 11 failed and 28 unregistered, all from ui's and app's uncommitted date edits in web/data/cases.json, web/index.html and web/data/judges.json (months now in full, as STYLE asks). I move those entries to the new wording as soon as the edits are committed.
 
 ## NEW Fri 08:15 ET, for ml and the CTO: gpt-oss-120b on Cerebras, price and limits (claims 118, docs/sources.md)
 - **Price:** $0.35 per million input tokens and $0.75 per million output, on the model page (https://inference-docs.cerebras.ai/models/openai-oss) and on www.cerebras.ai/pricing. About a third of qwen-3.8-27b's input price and half its output price.
