@@ -46,12 +46,16 @@ The model never decides a verdict. Each template computes it (SAME_PLANT, SAME_R
 
 - On the 42-node fixture: every ordered pair of products on four dates, and every product for each other tool (tests/test_tools_fixture.py).
 - On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the factory status and event check for all 8,844 products, the exposure of all 842 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
-- A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` turns it on in the test): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 152.6 s.
+- A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` with `-m slow`): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 152.6 s.
 
 This cross-check found two real problems, both fixed: a product checked against itself returned NO_SHARED_SOURCE (one relationship cannot bind twice in a pattern, so the a = b case now has its own branch), and the Relate filter issue in section 4.
 
+The status and event check for every product, and the nearest sample, take about 40 s each, so they are marked `slow`: `make test` skips them (pytest.ini sets `-m "not slow and not network"`), and this runs them:
+
 ```
-$ .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_real_store.py -q
+$ .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_real_store.py -q             # default set
+$ .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow                               # the slow cross-checks
+$ RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest      # every product
 ```
 
 ## 3. Dated label edges
@@ -236,7 +240,7 @@ claude mcp add --transport http rxtwin-cypher-http http://127.0.0.1:8766/ --head
 
 ## 8. The browser: Relate WASM
 
-The judge page runs the same templates in Relate WASM in a module worker (`web/wasm/worker.js`, page API `web/wasm/rxtwin.js`: `init`, `runTool`, `whatIf`, `readCypher`). WASM cannot open a .rl file, so `python -m rxtwin export-json web/data/graph.json` (`make web-data`) writes the graph as build steps: one Cypher statement per batch of up to 2,000 rows, dates as ISO strings turned back into dates by the statement. Python rebuilds the same steps in memory, and a test checks the rebuild equals the store node for node and edge for edge.
+The judge page runs the same templates in Relate WASM in a module worker (`web/wasm/worker.js`, page API `web/wasm/rxtwin.js`: `init`, `runTool`, `whatIf`, `readCypher`). WASM cannot open a .rl file, so `python -m rxtwin export-json web/data/graph.json` (`make web-data`) writes the graph as build steps: one Cypher statement per batch of up to 2,000 rows, dates as ISO strings turned back into dates by the statement. Python rebuilds the same steps in memory, and a test checks the rebuild equals the store node for node and edge for edge. Once web/data/graph.json is committed (after store v2, team/DECISIONS.md), a test checks its `graph_sha256` equals a fresh export of store/rxtwin.rl and its embedded templates equal rxtwin/templates.json, so a store or template change without `make web-data` fails the tests.
 
 On store v1.1:
 
@@ -293,8 +297,10 @@ make demo
 make verify          # live openFDA and DailyMed recheck of the Fenwal path; responses go to a temp folder unless --save
 .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_guard.py tests/test_tools_mcp.py \
   tests/test_tools_wasm.py tests/test_tools_wasm_features.py tests/test_tools_real_store.py \
-  tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_relate_engine_shortest.py -q
-RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -k nearest   # the full sweep, a few minutes
+  tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_tools_docs.py \
+  tests/test_relate_engine_shortest.py -q
+.venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow                            # slow cross-checks, about 80 s
+RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest   # every product, a few minutes
 ```
 
 The Node and Chrome tests need `npm install` in tests/wasm and a Chrome binary; they skip without them.
