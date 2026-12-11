@@ -76,3 +76,8 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - `/` goes from about 12,300 px to four screens; the long sections move to /app/ presets and /eval/, with no fact deleted from the repo.
 - Timeline: 17:30 v2 tools; 17:30 to 18:45 v2 runs; 18:30 design freeze; 18:30 to 19:15 qa's final round; 19:15 results_v2; 19:30 package for Hotragn (was 18:00), leaving 90 minutes before 21:00.
 - Cut order if late: v2 retest first, then the v2 eval (the v2 tools still ship, with tests), then /app/ secondary panels. Never the qa round or the published v1 result.
+
+## Fri 17:22 ET: final review and the video (Hotragn's go, conditional)
+- After the redesign, v2 and the fresh-clone checks: the CTO's pass against the official submission checklist and a harsh judge-panel review on every criterion, 19:15 to 19:35.
+- If it passes, the video is made 19:35 to 20:30 (brief team/briefs/video.md): real recordings of the running product, open-source TTS, HyperFrames or FFmpeg, a plain script with registered numbers only. Toolchain, script and shot list are prepared before 18:45.
+- Hand-off to Hotragn moves to 20:30 with the video. Repo, Pages and Devpost stay private and unsubmitted until he approves.
