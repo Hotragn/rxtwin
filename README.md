@@ -15,7 +15,12 @@ Relate 1.6.0, pinned. Mode: single file. The graph is one file, `store/rxtwin.rl
 
 ## The problem, at scale
 
-<!-- SCALE: kg's shared_plant_scale numbers go here once verified and registered (team/briefs/scale.md): products whose plant is shared with another labeler, plants making for two or more labelers, the busiest plants, and drugs on FDA's shortage list whose labelers share a plant. Each with its definition, its date and the command that recomputes it. -->
+On December 10, 2026, the labels in force for 4,743 injectable and irrigation products name the plant that makes them. 4,229 of those products (89.2%) are made at a plant that also makes products for another labeler. Of 414 plants named, 198 make products for two or more labelers. The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers.
+
+The same holds drug by drug. Of the 430 drugs sold by two or more labelers, 184 have two labelers whose labels name the same plant. Of the 57 drugs in the store that FDA lists as in shortage (openFDA's drug shortage file, December 9, 2026), 23 have two labelers sharing a plant. For 8 more, every label that names a plant names the same one, with no second labeler to switch to.
+
+These counts cover only labels that name a plant. Many labels name none (see [Limits](#limits)), so the true overlap is unknown, not zero. The page computes the first numbers live in your browser with Relate WebAssembly (the `shared_plant_scale` query) and shows its row hash. From the command line, `.venv/bin/python store/scale_json.py /tmp/scale.json` runs the same query on the store and checks it against a plain-Python count over `data/csv`, and `.venv/bin/python -m research.scale --on-date 2026-12-10` is a third count, written separately, that includes the per-drug numbers.
+
 
 Two real disruptions show what that means for a buyer. Both plants are in the graph, and both answers come from the labels in force on the day:
 
