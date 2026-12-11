@@ -88,6 +88,36 @@ def retest(run_dir, set_path="eval/sets/test.jsonl"):
             "n": len(e2), "by_pattern": dict(rows)}
 
 
+NAMES = {"C": "Code sandbox (pandas and DuckDB)", "D": "Relate MCP with free-form Cypher",
+         "E2": "Typed tools v2 (the nine tools plus the v2 tools)"}
+EXPECTED = {"B_backup_verdict": "graph should win or tie", "N_nearest_independent": "graph should win",
+            "P_plant_exposure": "graph should win or tie", "H_dated_label": "graph should win or tie",
+            "U_abstain": "graph should win or tie", "L_list_check": "tie", "K_lookup": "tie", "K_store_stat": "tie"}
+
+
+def page_block(rep):
+    """The `v2` block of web/data/results.json. Every v1 field of that file is left as it is."""
+    r = lambda x: None if x is None else round(x, 4)
+    arms = [{"id": a, "name": NAMES[a], "correct": x["correct"], "n": x["n"], "accuracy": r(x["accuracy"]),
+             "wilson_lo": r(x["wilson_lo"]), "wilson_hi": r(x["wilson_hi"]),
+             "confidently_wrong": rep["secondary"][a]["confidently_wrong"],
+             "abstain_correct": rep["secondary"][a]["abstain_correct"], "abstain_n": rep["secondary"][a]["abstain_n"],
+             "tool_calls_mean": r(rep["secondary"][a]["tool_calls_mean"]), "outcomes": rep["secondary"][a]["outcomes"]}
+            for a, x in rep["arms"].items()]
+    labels = {"E2-C": ("Typed tools v2 minus code sandbox", "E2"), "D-C": ("Relate MCP minus code sandbox", "D")}
+    comps = [{"label": labels[k][0], "a": labels[k][1], "b": "C", "diff": r(c["diff"]), "lo": r(c["lo"]), "hi": r(c["hi"]),
+              "words": c["words"], "graph_right_sandbox_wrong": c["mcnemar"]["b"], "sandbox_right_graph_wrong": c["mcnemar"]["c"],
+              "mcnemar_p": r(c["mcnemar"]["p"]), "mcnemar_p_holm": r(c["mcnemar"]["p_holm"]),
+              "n_questions": c["n_questions"], "n_clusters": c["n_clusters"]} for k, c in rep["comparisons"].items()]
+    pats = [{"id": p, "name": PATTERNS[p], "n": v["C"][1], **{a: v[a][0] for a in ARMS}, "expected": EXPECTED.get(p)}
+            for p, v in rep["by_pattern"].items()]
+    return {"title": "v2: new tools, judged on new questions",
+            "run": {"model": "cerebras/qwen-3.8-27b", "run_id": os.path.basename(rep["run_dir"].rstrip("/")),
+                    "n_questions": rep["questions_finished_all_arms"], "questions_in_set": rep["questions_in_set"], "k": 1},
+            "arms": arms, "comparisons": comps, "patterns": pats,
+            "links": {"preregistration": "eval/PREREGISTRATION_v2.md", "results": "docs/results_v2.md"}}
+
+
 def pts(x):
     return f"{100 * x:+.1f}"
 
@@ -97,6 +127,7 @@ def main(argv=None):
     ap.add_argument("run_dir")
     ap.add_argument("--set", default="eval/sets_v2/v2.jsonl")
     ap.add_argument("--retest", action="store_true")
+    ap.add_argument("--page", default=None, help="merge a v2 block into this results.json (v1 fields untouched)")
     a = ap.parse_args(argv)
     if a.retest:
         rep = retest(a.run_dir)
@@ -116,6 +147,17 @@ def main(argv=None):
         for p, v in rep["by_pattern"].items():
             print(f"  {PATTERNS[p]}: " + ", ".join(f"{arm} {v[arm][0]}/{v[arm][1]}" for arm in ARMS))
     json.dump(rep, open(os.path.join(a.run_dir, "report_v2.json"), "w"), indent=1, default=str)
+    if a.page:
+        page = json.load(open(a.page))
+        v2 = page.get("v2", {})
+        if a.retest:
+            v2["retest"] = {"label": rep["label"], "n": rep["n"],
+                            "patterns": [{"id": p, "name": PATTERNS.get(p, p), **x} for p, x in rep["by_pattern"].items()]}
+        else:
+            v2.update(page_block(rep))
+        page["v2"] = v2
+        json.dump(page, open(a.page, "w"), indent=1)
+        print(f"wrote the v2 block of {a.page}")
     return 0
 
 
