@@ -6,7 +6,7 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 06:55 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 06:41 ET
 
 **ETA (revised timeline, CTO 06:40).** The DevOps pieces are built and pass the image rehearsal now. What is left:
 1. relate commits `rxtwin/api.py` and `requirements-api.txt`. **Today a fresh clone of HEAD fails `make setup`**, because the Makefile (committed in ab0b75a) installs `-r requirements-api.txt` and that file is not committed. I need nothing else from relate: requirements.txt stays frozen, the image and the rehearsal install both files.
@@ -14,7 +14,7 @@ Updated Fri Dec 11 01:17 ET.
 3. Docker is not on this box, so `docker build` itself stays not checked. qa's fresh-clone round at 13:00 can run it if their box has Docker.
 4. Store v2.1 (current-version fix, per-NDC ops) waits for ml to say the eval run is over. It is not needed for the judge's minute.
 
-**Image rehearsal, 06:50 ET, `bash scripts/image-rehearsal.sh` as committed, against the working tree (relate's api.py and requirements-api.txt not yet committed).** Exit 0:
+**Image rehearsal, 06:40 ET, `bash scripts/image-rehearsal.sh` as committed, against the working tree (relate's api.py and requirements-api.txt not yet committed).** Exit 0:
 ```
 == 2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)
 Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
