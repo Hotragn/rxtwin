@@ -96,14 +96,17 @@ In the `make demo` output above, the two lines are the two bags. The 500 mL bag'
 
 - **Two companies, one plant.** Arteriocyte's ACD-A (43203-852) and Terumo BCT's own ACD-A (14537-820) are sold by two companies, and both labels name Terumo BCT's plant, DUNS 233649834. `python -m rxtwin check 14537-820 --against 43203-852` answers `SAME_PLANT`.
 
-## How it works
+## How it works, end to end
 
 ![How RxTwin is built: public sources are ingested into typed CSVs, imported into one Relate store, and queried through one set of Cypher templates from the Python CLI, the MCP server, the HTTP API and the browser](docs/img/architecture.svg)
 
 1. **Ingest.** `make data` fetches the openFDA NDC directory, every in-scope DailyMed label and its version history, FDA's drug establishment registration list and NLM RxClass, and writes typed CSVs to `data/csv/`.
 2. **Store.** `make store` runs `relate import --graph-type` on those CSVs and writes `store/rxtwin.rl` in under a second.
 3. **Query.** Every question is a Cypher template in one file, `rxtwin/templates.json`. The CLI, the MCP server and the browser all run those same templates and return the same verdict, path and row hash.
-4. **Agents.** An agent calls the typed tools over MCP, or writes its own read-only Cypher through Relate's MCP server behind a classify gate.
+4. **Check.** A second implementation in plain Python over the CSVs recomputes the tools' answers: on the final store, 1,500 random backup verdicts, 300 nearest-source searches and 200 plant exposures, with 0 disagreements (`python -m eval.dev.xcheck data/csv store/rxtwin.rl`). Every outside quote is fetched, hashed and checked word for word (`make verify`), and every number in this README is recomputed (`make numbers`).
+5. **Agents.** An agent calls the typed tools over MCP, or writes its own read-only Cypher through Relate's MCP server behind a classify gate.
+6. **Eval.** The same questions go to three agents (a code sandbox, Relate MCP with free-form Cypher, and the typed tools), frozen and hashed before the first run, and every run is kept as a tape anyone can rescore ([Results](#results)).
+7. **Page.** The browser loads Relate compiled to WebAssembly and the exported graph, and runs the same templates in the tab, with no server and no key.
 
 ### The graph
 
@@ -117,6 +120,17 @@ In the `make demo` output above, the two lines are the two bags. The 500 mL bag'
 ```
 
 Each `MADE_AT` edge is one label version naming one plant, with the dates that version was in force. That is what lets every question be asked as of a date. The full schema, with counts, is in [docs/schema.md](docs/schema.md).
+
+### Why Relate
+
+A buyer's question is a path with a date on it: product, the label version in force that day, the plant it names, the firm that registered the plant. Relate fits that shape, and four things followed from using it:
+
+- **The whole graph is one file.** `store/rxtwin.rl` is committed. A judge opens the exact graph we used with one command, and the same file runs in Python, behind the MCP server, behind the HTTP API and, compiled to WebAssembly, in a browser tab.
+- **Dates live on the edges.** Each `MADE_AT` edge is one label version with the dates it was in force, so "as of September 26, 2024" is a filter on the path, not a separate table join per question.
+- **Search, not just lookup.** "The nearest product that does not share the failed plant" is a filtered `ALL SHORTEST` search, with the date filter applied during the search.
+- **Agents can write Cypher safely.** Relate's own classify tells reads from writes before anything runs, which is what let us give an agent free-form Cypher on a shared store.
+
+What it did not do, on our own measurements: it did not make an agent more accurate than a code sandbox on the v1 questions. With free-form Cypher through Relate's MCP server the agent tied the sandbox (82 and 84 of 90), and neither graph agent gave a confidently wrong answer while the sandbox gave one. Our typed tools lost on whole-store counts, which they could not do; v2 adds those tools and is scored on new questions ([Results](#results)).
 
 ### How it uses Relate
 
