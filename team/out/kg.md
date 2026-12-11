@@ -14,7 +14,7 @@ What I checked (1,035 tracked files):
 - Empty files: docs/__init__.py, eval/__init__.py, eval/arms/__init__.py, eval/dev/__init__.py. Kept: they make the packages importable (`python -m docs.numbers`, `eval.*`).
 - Docstrings: every module and script in ingest/, scripts/, store/ and research/ has a docstring or a header comment. ingest/ is one module per job (fetch_bulk, dailymed, estab, atc, scope, build_csv, claims, sources, sources_md, csv_counts, with common, http, paths). scripts/ is DevOps (install-relate, smoke, image-rehearsal, pages-dry-run, metrics_devops), site_pages.py (ui) and video/.
 - Files nothing references by name: ingest/__main__.py (it is `python -m ingest`), research/check_v2.py, html2text.py, spend.py, spl_estab.py (research's hand-run checks, named in research.md), scripts/metrics_devops.py (named in kg.md and the metrics brief). Kept.
-- eval/runs (617 files): the recorded runs, including the pilots and v2-aborted-unfrozen-templates. Kept: the honesty rule publishes failures too, and the test runs are in the manifests.
+- eval/runs (658 files): the recorded runs, including the pilots and v2-aborted-unfrozen-templates. Kept: the honesty rule publishes failures too, and the test runs are in the manifests.
 - Drafts: docs/devpost_draft.md and docs/site_copy.md are referenced by docs/numbers.json, the site pages and tests/web. Kept.
 
 For owners (not changed by me):
