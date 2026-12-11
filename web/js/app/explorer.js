@@ -129,7 +129,7 @@ function seedKeys(result) {
 
 // ---------- Layout: lanes for the answer's paths, rings for neighbours, then a short relaxation.
 
-function layoutSeed(g, paths) {
+function layoutSeed(g, paths, vertical = false) {
   const placedRow = new Map();
   let lane = 0;
   for (const p of paths) {
@@ -137,8 +137,9 @@ function layoutSeed(g, paths) {
     p.nodes.forEach((n, i) => {
       const node = g.nodes.get(n.key);
       if (!node || node.placed) return;
-      node.x = i * (W + 118);
-      node.y = lane * (H + 70);
+      // Left to right on a wide canvas; top to bottom on a phone, where a row of boxes would not fit.
+      node.x = vertical ? lane * (W + 40) : i * (W + 118);
+      node.y = vertical ? i * (H + 64) : lane * (H + 70);
       node.placed = true; node.pinned = true; laneUsed = true;
       placedRow.set(n.key, lane);
     });
@@ -500,7 +501,7 @@ export function mountExplorer(root) {
         if (e) e.path = true;
       });
     }
-    layoutSeed(g, paths);
+    layoutSeed(g, paths, svg.getBoundingClientRect().width < 560);
     showVerdict();
     draw();
     fit();
