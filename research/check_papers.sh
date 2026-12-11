@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Resolve every paper cited in docs/sources.md section 6 and check its title.
+# Resolve every paper cited in docs/sources.md section 6 and docs/method.md, and check its title.
 # arXiv ids go through the arXiv API, DOIs through Crossref. Needs network, curl, python3.
 # Prints PASS or FAIL per paper and exits non-zero if any fails.
 set -u
@@ -56,6 +56,7 @@ doi 10.1007/BF02295996 'Note on the Sampling Error of the Difference Between Cor
 doi 10.1177/10600280211069540 'Countries Manufacturing Pharmaceuticals for the US Market: A 10-Year Analysis of Public Data'
 doi 10.1377/hlthaff.2022.01120 'Competition And Vulnerabilities In The Global Supply Chain For US Generic Active Pharmaceutical Ingredients'
 doi 10.2307/2531961 'Sample Size for Testing Differences in Proportions for the Paired-Sample Design'
+doi 10.1080/01621459.1927.10502953 'Probable Inference, the Law of Succession, and Statistical Inference'
 
 if [[ $fail -eq 0 ]]; then echo "RESULT: all papers resolve"; else echo "RESULT: some papers FAILED"; fi
 exit $fail
