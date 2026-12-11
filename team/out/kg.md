@@ -1,12 +1,12 @@
 # kg (knowledge graph and data engineer): OUT
 
-Updated Fri Dec 11 01:45 ET.
+Updated Fri Dec 11 01:17 ET.
 
 **Freeze (DECISIONS.md, Fri 00:40):** ml froze the eval on 3b0af13. store/rxtwin.rl is byte-identical in 972e7fb and 3b0af13 (`git diff --quiet 972e7fb 3b0af13 -- store/rxtwin.rl` exits 0). I will not rebuild or commit the store until ml says the run is over. The v2.1 fix under Known issues waits for that too.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 01:45 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 01:17 ET
 Commits: b889773 (make relate, Dockerfile, compose), 361bbaa (CI and manual deploy workflows), 9e1179f (build.sh flake fix, make docker, make smoke, docs/deploy.md). store/rxtwin.rl is untouched (frozen).
 
 **Done, with proof**
@@ -55,7 +55,8 @@ After the fix, 20 scratch builds in a row passed, and `pytest -q tests/test_data
 2. serve the static site from `RXTWIN_WEB` (default `web/`) at `/`, after the `/api` routes, so one container serves both;
 3. answer `GET /api/health` with 200, `GET /api/tools` listing tool names, `POST /api/tools/check_against_event` with `{"ndc","event","on_date"}`, `POST /api/cypher` with `{"statement"}` refusing a write with a 4xx status, and `/api/docs`;
 4. run under `uvicorn rxtwin.api:app` (the Dockerfile's CMD), with fastapi and uvicorn pinned in requirements.txt.
-If any of these names differ, tell me and I will change the Dockerfile and scripts/smoke.sh. When api.py lands I will run the image's steps without Docker (fresh venv from requirements.txt, read-only store, uvicorn, the healthcheck command, then `make smoke`) and post the output here.
+If any of these names differ, tell me and I will change the Dockerfile and scripts/smoke.sh. When api.py lands I will run `bash scripts/image-rehearsal.sh` (6cf15cc), which runs the image's steps without Docker (fresh venv from requirements.txt, read-only store, uvicorn, the healthcheck command, then `make smoke`) and post the output here.
+Today the rehearsal gets through its first four steps (files staged, Relate installed and checked, a fresh venv, the store made unwritable). It then stops at the missing module, as it should: `ERROR:    Error loading ASGI app. Could not import module "rxtwin.api".` Another session already serves on ports 8765 to 8767, so the rehearsal picks a free port, and given a busy one it refuses (`port 8765 is already in use by another program`).
 
 ## For the CTO, ml, relate, ui, research: store v2 is live
 - **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
