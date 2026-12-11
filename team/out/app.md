@@ -1,6 +1,16 @@
 # app (frontend engineer, the buyer workspace): OUT
 
-Updated Fri Dec 11 13:50 ET (after the 10:20 to 13:32 pause). Not DONE: full e2e suite run in progress, then polish until the 15:00 freeze.
+Updated Fri Dec 11 17:30 ET. Redesign of /app/ committed (e3c97bc, 5dc0ee7, 14979bd, 11e1402); full e2e run in progress. Not DONE until it is green.
+
+## Redesign of /app/ (team/briefs/redesign.md, scale.md), what changed
+- The main form is at the top in one raised surface, with the three real cases as chips under it. Tools are a segmented control (an ARIA tablist; arrow keys move, Enter opens; the URL hash keeps the tool).
+- The answer is drawn once: the verdict, one sentence, and the path (the explorer, closed). "Explore this path", or a click on any box, opens the explorer in place, with the date slider, details, legend and the text version. Every data-qa hook is kept; qa's minute.mjs on the new page: presets SAME_PLANT, own check, node props, expand 3 to 5 nodes, ab19b011 v6 on 2025-11-25 and v7 on 2025-11-26, console refuses CREATE as w, keyboard pass with no missing rings.
+- The engine is a small chip ("Running in your browser"); its menu holds the full sentence, the WASM or API switch and the graph and template hashes. The status bar is gone, and the hashes left the footer.
+- Hashes, template ids and the relate command live only under "How this was answered".
+- Plain white canvas, rounded boxes, no grid paper, no uppercase mono labels; the path is drawn in ink and the shared plant in red.
+- Whole list (relate's check_list): paste NDCs in any form, check against an event, a plant or a date. Presets: Pfizer's Rocky Mount letter, the 14 product NDCs from docs/sources.md 3.1 (12 of 14 have labels naming the Rocky Mount plant on July 19, 2023; 00409-4910 and 00409-7295 are not in the store and the page says so), and the ACD-A labels against Helene.
+- Check any drug or plant (was Lookup), one box: a drug runs drug_labelers, then check_list over the labelers' NDCs to show which plants more than one labeler depends on (heparin today: 22 labelers, 19 plants, 3 shared, top Shenzhen Techdow DUNS 527809171 for 4 labelers); a plant runs plant_exposure (Rocky Mount 093132819 today: 153 product labels from 4 labelers); an NDC shows the label timeline. `/app/?q=heparin` lands on it, for the home search.
+- Copy: store voice ("the store holds"), no "we"; months in full in prose.
 
 ## Since 08:20 (CTO and ui notes), all committed
 - ee377fe: /app/ uses ui's shared site nav and footer. Workspace is the current page, and tests/web/test_site_nav.py checks all five pages.
