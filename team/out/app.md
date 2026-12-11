@@ -1,6 +1,17 @@
 # app (frontend engineer, the buyer workspace): OUT
 
-Updated Fri Dec 11 17:30 ET. Redesign of /app/ committed (e3c97bc, 5dc0ee7, 14979bd, 11e1402); full e2e run in progress. Not DONE until it is green.
+Updated Fri Dec 11 18:54 ET. DONE for the design freeze. CTO 18:31 review fixes committed (be362f8), after f80813a.
+
+## CTO 18:31 review, both fixed (be362f8)
+- /app/ opens with the Fenwal answer already shown below the form: verdict, the question, one sentence and the path, drawn once. It is painted from web/data/recorded/north-cove.json (the command-line result, hash 6e3385fc...) and labelled "Recorded from the command line. Checking it live in your browser...". When Relate is up, the same preset runs live and the card is replaced with the live answer, with "How this was answered" and the qa hooks. If Relate does not start, the recorded card stays and says it was not checked live.
+- The engine chip shows progress: "Loading the graph...", then "Building the graph, N%", then "Running in your browser". Measured in headless Chrome at 1440: recorded SAME_PLANT card at 0.4 s, chip at 11% to 91% while it builds, live SAME_PLANT card and "Running in your browser" at 7.2 s, no page errors.
+- f80813a: the explorer's own "How this was answered" inside the answer card no longer carries data-qa hooks, so the copied relate command is the answer's. All three presets' commands return the page's rows hash.
+
+## Tests at 18:50
+- `pytest -m slow tests/e2e/test_judge_minute.py`: 26 passed. `pytest tests/web`: 28 passed.
+- tests/e2e/test_page.py errors on ui's `/` bench (`#bench-*` click in page.mjs), not /app/.
+- For relate: test_adversarial still fails on the engine side: v2.list-over (check_list accepts 51 NDCs), v2.list-empty, v2.summary-limit, cy.runaway. /app/ refuses over 50 and empty lists itself, so the page is fine; the tools are not.
+- ui has not vendored components yet, so the segmented control is a native ARIA tablist and disclosures are `<details>`. Both pass axe and the keyboard run.
 
 ## Redesign of /app/ (team/briefs/redesign.md, scale.md), what changed
 - The main form is at the top in one raised surface, with the three real cases as chips under it. Tools are a segmented control (an ARIA tablist; arrow keys move, Enter opens; the URL hash keeps the tool).
