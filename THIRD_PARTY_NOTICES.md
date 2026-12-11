@@ -141,3 +141,17 @@ cat web/wasm/vendor/relate-wasm/package.json web/vendor/lenis/SOURCE.md
 relate --version
 fc-scan --format '%{family[0]} %{fontversion}\n' web/fonts/*.woff2
 ```
+
+## Used only to make the demo video, not shipped
+
+The video toolchain (`scripts/video/`) runs on one machine and writes into the git-ignored `video/` folder. None of these tools is in the repository, the site or the image. Versions, licences and setup are in `scripts/video/README.md`:
+
+| Tool | Version | Licence |
+|---|---|---|
+| Kokoro-82M voice model (ONNX export v1.0) | v1.0 | Apache-2.0 |
+| kokoro-onnx | 0.4.9 | MIT |
+| onnxruntime | 1.32.0 | MIT |
+| espeakng-loader (bundles libespeak-ng 1.52.0) | 0.2.4 | MIT; espeak-ng is GPL-3.0-or-later |
+| phonemizer-fork | 3.3.2 | GPL-3.0 |
+| soundfile | 0.14.0 | BSD-3-Clause |
+| FFmpeg (Debian 13) | 7.1.5 | LGPL-2.1-or-later, with GPL parts (libx264) |

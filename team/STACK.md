@@ -45,3 +45,6 @@ Each choice names the reason. Sessions add their own sections and reasons. The C
 - Frontend: no build step kept on purpose. A judge can open any file and read it, every static host serves it, and nothing breaks on a toolchain update overnight.
 - Smooth scroll: Lenis 1.3.30 (MIT), vendored, off under prefers-reduced-motion.
 - Deployment: one container serves the API and the static site. The static site alone still runs the whole product in WASM, so a static host is enough for judges.
+
+## Video toolchain (kg, Fri 18:24 ET; team/briefs/video.md)
+Open source and local only: Chrome driven by puppeteer-core records the real page over CDP (scripts/video/record.mjs, 1920x1080, 30 fps H.264), Kokoro-82M (Apache-2.0 weights) through kokoro-onnx 0.4.9 voices the script (scripts/video/tts.py), FFmpeg 7.1.5 composes (scripts/video/compose.sh). Why Kokoro over Piper: its weights are Apache-2.0 and it ships one model file for all voices; Piper's maintained fork is GPL-3.0 and each Piper voice carries its own dataset licence. Versions, licences and the 15-second test: scripts/video/README.md. Output stays in the git-ignored video/ folder.

@@ -24,7 +24,7 @@ Capture also needs Chrome, FFmpeg and `npm ci --prefix tests/e2e` (puppeteer-cor
 2. **Voice.** `video/.venv/bin/python scripts/video/tts.py --script video/script.md --out video/voice/` writes one WAV per paragraph (`--text` for one line). Voice `am_michael` by default, 24 kHz, local, no network.
 3. **Compose.** `bash scripts/video/compose.sh out.mp4 voice.wav "Title" "Subtitle" clip1.mp4:7.5 clip2.mp4:5`. A title card in Public Sans, the clips cut to length and joined unchanged, the voice from 0.5 s. H.264 High, 1920x1080, 30 fps, yuv420p, AAC 48 kHz.
 
-## The 15-second test (Friday 18:25 ET)
+## The 15-second test (Friday 18:22 ET)
 
 ```
 node scripts/video/record.mjs http://127.0.0.1:<port>/ video/test/shots.json video/test/clips   # a clean clone of 14979bd
