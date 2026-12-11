@@ -175,7 +175,13 @@ function mountSearch(engineP) {
 
   const plant = async (duns) => {
     working('plant_exposure'); close();
-    try { await engineP; const r = await runTool('plant_exposure', { plant: duns }); show(r, `Labels in force today that name DUNS ${duns}`); } catch (e) { fail(e); }
+    try {
+      await engineP;
+      const r = await runTool('plant_exposure', { plant: duns });
+      show(r, `Labels in force today that name DUNS ${duns}`);
+      out.querySelector('.preset-result')?.append(h('p', { class: 'preset-next' },
+        h('a', { href: siteHref(`app/?q=${encodeURIComponent(duns)}`) }, 'Open this plant in the workspace'), '.'));
+    } catch (e) { fail(e); }
   };
   const product = async (ndc, name) => {
     working('who_makes'); close();
@@ -184,7 +190,7 @@ function mountSearch(engineP) {
       const r = await runTool('who_makes', { ndc });
       show(r, `${name ?? `NDC ${ndc}`}: the plants its label names today`);
       out.querySelector('.preset-result')?.append(h('p', { class: 'preset-next' },
-        h('a', { href: siteHref('app/#check') }, 'Check a backup for it in the workspace'), '.'));
+        h('a', { href: siteHref(`app/?q=${encodeURIComponent(ndc)}`) }, 'See its drug\'s labelers and shared plants in the workspace'), '.'));
     } catch (e) { fail(e); }
   };
   const suggest = async () => {
