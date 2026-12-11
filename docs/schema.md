@@ -52,3 +52,36 @@ Scope: every Rx human prescription label (SPL set id) in the openFDA NDC directo
 - Only label versions we fetched carry edges: the current version, and the version in force on each event date. Other dates may fall between fetched versions. Use the Product coverage lists to tell "no label on record" from "names no factory".
 - A label names where a product was made. It does not say how much, or whether a line was running on a given day.
 - DECRS is today's registration file. A site's registrant on an event date may have been different.
+
+## Hashes: use row hashes, not the file hash
+Two builds from the same CSVs give the same nodes, relationships and properties, but not the same `.rl` bytes: three builds gave three different file SHA-256 values on Dec 10 (Relate 1.6.0 writes the file that way). So never print or compare the SHA-256 of `store/rxtwin.rl`. Compare content instead: the export's `graph_sha256` or a tool's `rows_sha256`. `tests/test_data_store.py::test_rebuild_is_deterministic` builds the store twice and checks that every MADE_AT row is the same.
+
+## Counts (store v2, built Fri Dec 11 2026)
+From `store/import_report.json`, written by `bash store/build.sh`.
+
+| Node label | Count |
+|---|---|
+| Drug | 927 |
+| Event | 2 |
+| Labeler | 534 |
+| Product | 8,844 |
+| Registrant | 574 |
+| Site | 976 |
+| Source | 3 |
+| Total | 11,860 |
+
+| Relationship type | Count |
+|---|---|
+| ABOUT | 99 |
+| HIT | 2 |
+| IS | 8,844 |
+| LABELS | 8,845 |
+| MADE_AT | 11,519 |
+| OTHER_OP | 6,418 |
+| REGISTERED_BY | 913 |
+| SUBSTITUTE | 1,663 |
+| Total | 38,303 |
+
+Inputs (`data/csv/build_report.json`): openFDA NDC last_updated 2026-12-09, 9,518 NDC rows in scope (305 with no label, left out), 309 products on more than one label, 913 of 976 sites found in DECRS, shortage snapshot 2026-12-09.
+
+Current injectable labels that name no factory: 2,981 of 5,933 (50.2%), from `python -m ingest.claims` (claim `injectable_labels_naming_no_factory`, results in `data/csv/claims.json`).

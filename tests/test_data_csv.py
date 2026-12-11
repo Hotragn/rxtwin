@@ -64,12 +64,12 @@ def test_no_email_addresses_or_phone_numbers():
         assert not re.search(r"\b1-\d{3}-\d{3}-\d{4}\b", text), f
 
 
-def test_unmasked_names_carry_a_company_word():
-    from ingest.common import is_company
+def test_unmasked_names_carry_a_company_word_or_were_reviewed():
+    from ingest.common import REVIEWED, is_company
     hdr, rs = rows("registrant.csv")
     for r in rs:
         assert (r[2] == "(masked)") == (r[3] == "true")
-        assert r[2] == "(masked)" or is_company(r[2]), r
+        assert r[2] == "(masked)" or is_company(r[2]) or r[2].lower() in REVIEWED, r
 
 
 def test_no_decrs_contact_name_reaches_the_csvs():

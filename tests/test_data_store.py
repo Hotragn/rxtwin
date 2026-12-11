@@ -15,7 +15,7 @@ TYPE = {"labels": "LABELS", "is": "IS", "made_at": "MADE_AT", "other_op": "OTHER
 
 
 def q(cypher, store=STORE):
-    r = subprocess.run(["relate", "--database", store, "--read-only", "--mode", "jsonl", cypher],
+    r = subprocess.run(["relate", "--database", store, "--read-only", "--mode", "jsonl", "--max-rows", "0", cypher],
                        capture_output=True, text=True, check=True)
     return [json.loads(x) for x in r.stdout.splitlines() if x.strip()]
 

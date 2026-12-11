@@ -47,7 +47,7 @@ def run():
         ok = [r for r in rs if r["status"] == 200]
         first = min((r["utc"] for r in rs), default="none")
         last = max((r["utc"] for r in rs), default="none")
-        lines.append(f"| {name} | `{pat}` | {len(ok)} ok, {len(rs) - len(ok)} not found | {first} | {last} | {lic} |")
+        lines.append(f"| {name} | `{pat.replace(chr(124), chr(92) + chr(124))}` | {len(ok)} ok, {len(rs) - len(ok)} not found | {first} | {last} | {lic} |")
     lines += ["", "Notes:",
               "- Current SPL XML was seeded from the Dec 8 2026 kill-check cache (`context/killchecks/behind_the_label/"
               "data/spl`) when its versionNumber matched the newest version DailyMed lists in history.json; any other "

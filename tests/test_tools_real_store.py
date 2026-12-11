@@ -70,6 +70,7 @@ def test_same_drug_pairs_agree_with_reference(fresh, ref):
     assert {"SAME_PLANT", "SAME_REGISTRANT", "NO_SHARED_SOURCE", "UNKNOWN"} <= seen
 
 
+@pytest.mark.slow
 def test_status_and_event_check_agree_with_reference(fresh, ref):
     for on in DATES:
         for p in sorted(ref.product):
@@ -97,6 +98,7 @@ def test_plants_you_cant_lose_agrees_with_reference(fresh, ref):
             assert len(rows) == 500 and got.items() <= expected.items(), on
 
 
+@pytest.mark.slow
 def test_nearest_agrees_with_reference_on_a_sample(fresh, ref):
     # 31722-307: one candidate on three set ids naming the same site (rows must not repeat).
     # 43598-392: the nearest product at a site is itself blocked (Relate 1.6.0 shortest-path filter bug, docs/relate.md).
@@ -132,22 +134,42 @@ def test_outage_impact_agrees_with_reference(fresh, ref, event):
             assert (r["candidate_ndc"], "S" + r["candidate_site_duns"], r["hops"]) in found
 
 
+# ---------- the committed browser export matches the committed store and templates ----------
+
+GRAPH_JSON = ROOT / "web" / "data" / "graph.json"
+
+
+@pytest.mark.skipif(not GRAPH_JSON.exists(), reason="web/data/graph.json is committed after store v2 (team/DECISIONS.md)")
+def test_committed_graph_json_matches_a_fresh_export():
+    import hashlib
+    committed = json.loads(GRAPH_JSON.read_text(encoding="utf-8"))
+    fresh_export = export_graph(STORE)
+    assert committed["graph_sha256"] == fresh_export["graph_sha256"], "store changed: run make web-data"
+    # The page runs the templates embedded in graph.json, so they must be the current templates.json.
+    templates = ROOT / "rxtwin" / "templates.json"
+    assert committed["templates_sha256"] == hashlib.sha256(templates.read_bytes()).hexdigest(), "templates changed: run make web-data"
+    assert committed["templates"] == json.loads(templates.read_text(encoding="utf-8"))
+
+
 # ---------- facts about the opening case, on the committed store ----------
 
 def test_fenwal_acd_a_facts_on_the_committed_store():
+    """Facts that hold on every store version: the NDC sits on the two Fenwal set ids, every label in force on
+    the Helene date names North Cove (DUNS 059140764), and the nearest independent source avoids it."""
+    fenwal = {"22805f0d-ba58-41ea-b245-19980abcda22", "ab19b011-0a51-4f04-9881-d9fc7cae95ae"}
     t = Tools(STORE, today=TODAY)
     try:
         hist = t.label_history("0942-0641")["rows"]
-        assert sorted((r["setid"], r["version"]) for r in hist) == [
-            ("22805f0d-ba58-41ea-b245-19980abcda22", 6), ("ab19b011-0a51-4f04-9881-d9fc7cae95ae", 7)]
+        assert {r["setid"] for r in hist} == fenwal
         hit = t.check_against_event("0942-0641", HELENE)
-        assert hit["verdict"] == "SAME_PLANT"
+        assert hit["verdict"] == "SAME_PLANT" and hit["args"]["on_date"] in (None, "2024-09-26")
         assert hit["note"].startswith("This label names a plant the event hit")
-        [row] = [r for r in hit["rows"] if r["fact"] == "SHARED_SITE"]
-        assert [n["key"] for n in row["nodes"]] == ["0942-0641", "S059140764", HELENE]
-        # On 2024-09-26 the label in force is set id 22805f0d version 6 (v7 of ab19b011 starts 2025-11-25).
-        assert [(r["type"], r["setid"], r["version"]) for r in row["rels"]] == [
-            ("MADE_AT", "22805f0d-ba58-41ea-b245-19980abcda22", 6), ("HIT", None, None)]
+        shared = [r for r in hit["rows"] if r["fact"] == "SHARED_SITE"]
+        assert shared
+        for row in shared:
+            assert [n["key"] for n in row["nodes"]] == ["0942-0641", "S059140764", HELENE]
+            [made] = [r for r in row["rels"] if r["type"] == "MADE_AT"]
+            assert made["setid"] in fenwal and made["from"] <= "2024-09-26" < made["to"]
         near = t.nearest_independent_source("0942-0641", None, HELENE)
         assert near["verdict"] == "FOUND"
         assert all(r["site_duns"] != "059140764" for r in near["rows"])

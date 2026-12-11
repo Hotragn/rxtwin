@@ -27,8 +27,9 @@ add --relationships SUBSTITUTE substitute.csv
 add --relationships HIT hit.csv
 for t in event site product labeler; do add --relationships ABOUT "about_$t.csv"; done
 
+REPORT="$(dirname "$OUT")/import_report.json"  # next to the output, so a test build never touches the tracked report
 TMP="$(dirname "$OUT")/.build.$$.rl"
-relate import --graph-type --database "$TMP" "${args[@]}" > store/import_report.json
+relate import --graph-type --database "$TMP" "${args[@]}" > "$REPORT"
 mv -f "$TMP" "$OUT"
-python3 -c "import json;r=json.load(open('store/import_report.json'));print('nodes',r['nodes'],'relationships',r['relationships']);print(json.dumps(r['nodes_by_label'],sort_keys=True));print(json.dumps(r['relationships_by_type'],sort_keys=True))"
+python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print('nodes',r['nodes'],'relationships',r['relationships']);print(json.dumps(r['nodes_by_label'],sort_keys=True));print(json.dumps(r['relationships_by_type'],sort_keys=True))" "$REPORT"
 echo "wrote $OUT"

@@ -63,7 +63,7 @@ def run(store=None):
     results = {}
     for name, q in CLAIMS:
         q1 = " ".join(q.split())
-        r = subprocess.run(["relate", "--database", store, "--read-only", "--mode", "jsonl", q1],
+        r = subprocess.run(["relate", "--database", store, "--read-only", "--mode", "jsonl", "--max-rows", "0", q1],
                            capture_output=True, text=True)
         rows = [json.loads(x) for x in r.stdout.splitlines() if x.strip()]
         results[name] = rows if r.returncode == 0 else {"error": r.stdout + r.stderr}
