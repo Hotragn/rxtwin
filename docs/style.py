@@ -99,7 +99,7 @@ def strip_quotes_and_code(text: str, suffix: str) -> str:
     text = re.sub(r"https?://[^\s)\]>\"'|]+", blank, text)
     # Quotes from outside documents stay word for word.
     text = re.sub(r"“[^”\n]*”", blank, text)
-    text = re.sub(r'(?<![\w=])"[^"\n]{3,}?"', blank, text) if suffix in (".md", ".html") else text
+    text = re.sub(r'(?<![\w=])"[^"\n]{3,}?"', blank, text) if suffix in (".md", ".html", ".json") else text
     return text
 
 

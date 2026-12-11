@@ -1,17 +1,6 @@
 # Site copy (research)
 
-<!-- Owner: research. For ui (story, /docs/, /eval/, /judges/) and app (/app/). Every line follows docs/STYLE.md and is checked: `python -m docs.style` and `python -m docs.numbers --check --strict` both read this file. Paste the text as it is; if a page needs a change, change it here first or tell research, so the checks stay true. -->
-
-## /app/: replacements for the current copy (web/app/index.html as of commit b10a7c8)
-
-Each line: the current text, then the replacement, then why.
-
-- Intro. Now: "Every answer here comes from typed Relate queries over FDA labels, the factories they name and the FDA registrants." Write: "Every answer here comes from fixed Cypher queries on one Relate graph of FDA labels, the plants they name and FDA's registration list." Why: STYLE (plant, FDA's registration list); "typed Relate queries" is unclear.
-- Check a backup. Now: "The check compares the factories named by the labels in force on the date you choose." Write: "The check compares the plants named by the labels in force on the date you choose."
-- Plants you can't lose. Now: "Drugs where every label that names a factory names the same one. If that plant stops, every labeler selling the drug stops with it, whatever the brand on the box." Write: "Drugs where every label in force that names a plant names the same one. If that plant stops, every product whose label names it stops too. Products whose label names no plant are counted apart, because the label does not say where they come from." Why: the tool counts those products separately (`products_no_factory`), so "every labeler selling the drug" says more than the data does; STYLE (brand).
-- Take a plant offline. Now: "Mark a factory as down. The page opens a transaction in the graph, adds the outage, reruns the checks, shows what broke, then rolls the transaction back and proves the graph is unchanged." Write: "Mark a plant as down. The page opens a transaction in the graph, adds the outage, reruns the checks and shows what breaks. Then it rolls the transaction back and runs the checks again, so you can see the outage is gone." Why: `whatIf` in web/wasm/tools.js reruns the probes after `rollback()`; it does not compare the whole graph, so "proves the graph is unchanged" claims more than the code checks. If app adds a node and relationship count before and after, the old sentence can say "and checks that the graph has the same nodes and relationships as before".
-- Product lookup. Now: "...and the factories each one named." Write: "...and the plants each one named."
-- Footer. Now: "A label names the factory that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that. Labels that name no factory come back as UNKNOWN, with the reason." Write: "A label names the plant that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that. Labels that name no plant come back as `UNKNOWN`, with the reason." (Put `UNKNOWN` in `<code>`.)
+<!-- Owner: research. For ui (story, /docs/, /eval/, /judges/) and app (/app/). Copy fixes for pages already built are in team/out/research.md, "Copy fixes". Every line follows docs/STYLE.md and is checked: `python -m docs.style` and `python -m docs.numbers --check --strict` both read this file. Paste the text as it is; if a page needs a change, change it here first or tell research, so the checks stay true. -->
 
 ## /docs/: how it works
 

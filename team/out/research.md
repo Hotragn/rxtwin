@@ -2,6 +2,39 @@
 
 Updated Fri Dec 11 2026, 06:45 ET. ETA below. Numbers: 81 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
 
+## Copy fixes for built pages (ui and app), Fri 06:55 ET
+
+Exact replacements. Facts first in each list. After you paste them, research reruns both checks and moves any registry entry.
+
+### /app/: replacements for the current copy (web/app/index.html as of commit b10a7c8)
+
+Each line: the current text, then the replacement, then why.
+
+- Intro. Now: "Every answer here comes from typed Relate queries over FDA labels, the factories they name and the FDA registrants." Write: "Every answer here comes from fixed Cypher queries on one Relate graph of FDA labels, the plants they name and FDA's registration list." Why: STYLE (plant, FDA's registration list); "typed Relate queries" is unclear.
+- Check a backup. Now: "The check compares the factories named by the labels in force on the date you choose." Write: "The check compares the plants named by the labels in force on the date you choose."
+- Plants you can't lose. Now: "Drugs where every label that names a factory names the same one. If that plant stops, every labeler selling the drug stops with it, whatever the brand on the box." Write: "Drugs where every label in force that names a plant names the same one. If that plant stops, every product whose label names it stops too. Products whose label names no plant are counted apart, because the label does not say where they come from." Why: the tool counts those products separately (`products_no_factory`), so "every labeler selling the drug" says more than the data does; STYLE (brand).
+- Take a plant offline. Now: "Mark a factory as down. The page opens a transaction in the graph, adds the outage, reruns the checks, shows what broke, then rolls the transaction back and proves the graph is unchanged." Write: "Mark a plant as down. The page opens a transaction in the graph, adds the outage, reruns the checks and shows what breaks. Then it rolls the transaction back and runs the checks again, so you can see the outage is gone." Why: `whatIf` in web/wasm/tools.js reruns the probes after `rollback()`; it does not compare the whole graph, so "proves the graph is unchanged" claims more than the code checks. If app adds a node and relationship count before and after, the old sentence can say "and checks that the graph has the same nodes and relationships as before".
+- Product lookup. Now: "...and the factories each one named." Write: "...and the plants each one named."
+- Footer. Now: "A label names the factory that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that. Labels that name no factory come back as UNKNOWN, with the reason." Write: "A label names the plant that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that. Labels that name no plant come back as `UNKNOWN`, with the reason." (Put `UNKNOWN` in `<code>`.)
+
+### / (story page) and web/data: replacements (web/index.html and web/data/cases.json as of 7a65ff2, Fri 06:50 ET)
+
+Facts first:
+
+- Results section. Now: "The three agents on a frozen question set, written down and hashed before any agent ran." Write: "The three agents on a frozen question set, written down and hashed before any test question ran." Why: pilot and smoke runs on dev questions came before the freeze (eval/PREREGISTRATION.md, eval/runs).
+- Plants you can't lose. Now: "Drugs where every label that names a factory names the same one. If that plant stops, every labeler selling the drug stops with it, whatever the brand on the box." Write the same sentence as the app: "Drugs where every label in force that names a plant names the same one. If that plant stops, every product whose label names it stops too. Products whose label names no plant are counted apart, because the label does not say where they come from." Why: the tool counts those products apart (`products_no_factory`).
+
+Words (docs/STYLE.md):
+
+- Take a plant offline. Now: "Pick a factory and mark it down." Write: "Pick a plant and mark it down."
+- What this does not say. Now: "A label names the factory that makes the finished product." Write: "A label names the plant that makes the finished product." Now: "Many labels name no factory. Those come back as UNKNOWN, in amber, with the reason." Write: "Many labels name no plant. Those come back as <code>UNKNOWN</code>, in amber, with the reason."
+- The case. Now: "The point is not who owns the brand. It is which plant fills the bag, and that the 1000 mL bag's print did not say." Write: "The point is not who owns the label. It is which plant fills the bag, and the 1000 mL bag's print did not say."
+- Credits. Now: "matched products to factories with FDA establishment identifiers and DUNS numbers." Write: "matched products to plants with FDA establishment identifiers and DUNS numbers."
+- cases.json line 12: "...lists each establishment and what it does. For both bags of this NDC, th..." Replace "factory" in that sentence with "plant".
+- cases.json Rocky Mount: "One factory, many labels." Write "One plant, many labels." "whose labels name that same factory?" Write "whose labels name that same plant?" "name the Rocky Mount plant as their factory?" Write "name the Rocky Mount plant?"
+- judges.json line 2: "the factory the label names" Write "the plant the label names".
+- Dates in captions (index.html line 57, cases.json lines 16, 21, 25): write the month in full, for example "effective February 11, 2022, published on DailyMed February 14, 2022" and "fetched December 10, 2026". The tab labels ("Sep 26, 2024" and the like) are controls: either ISO (2024-09-26) or the month in full. Tell research which, and research moves the registry entries in the same commit window.
+
 ## ETA, Fri 06:45 ET (after the 02:07 to 06:39 pause)
 - Done at 06:45: the style check treated app's zoom-out "−" (minus sign) as a dash and failed `make test`. Fixed in 6e5039f: the minus sign is a symbol. `make numbers --strict`: 81 checked, 0 failed, 0 unregistered. Claims 93 and 95 fixed by ml (ab0b75a).
 - **By 10:30: copy and numbers for priority 1 and 2.** As each page lands (/, /app/, /eval/, /docs/, /judges/), I read its copy against docs/STYLE.md and docs/claims.md and register every number, within 30 minutes of the commit. Findings go here with exact replacements.
