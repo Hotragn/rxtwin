@@ -1,10 +1,10 @@
 # Eval results
 
-**Result.** One model (qwen-3.8-27b on Cerebras) answered 90 frozen test questions three ways, once each. The code sandbox got 84 right, Relate MCP with free-form Cypher 82, and our typed tools 73. Under the rule we wrote before the run, typed tools against the code sandbox reads **"Sandbox wins"**: the difference is -12.2 points with a 95% interval of -26.7 to -1.1. Relate MCP against the code sandbox is a **tie**: -2.2 points, -9.0 to +3.6.
+**Result.** One model (qwen-3.8-27b on Cerebras) answered 90 frozen test questions three ways, once each. The code sandbox got 84 right, Relate MCP with free-form Cypher 82, and my typed tools 73. Under the rule I wrote before the run, typed tools against the code sandbox reads **"Sandbox wins"**: the difference is -12.2 points with a 95% interval of -26.7 to -1.1. Relate MCP against the code sandbox is a **tie**: -2.2 points, -9.0 to +3.6.
 
 What that means, plainly:
 
-- The upper end of the typed tools interval is close to 0. With the pre-registered seed, 2.4% of the 10,000 bootstrap resamples land at or above 0. The same code run with seeds 0 to 199 gives a tie for 8 of the 200 seeds. We apply the rule as written, with the seed we fixed in advance, so the result is "Sandbox wins".
+- The upper end of the typed tools interval is close to 0. With the pre-registered seed, 2.4% of the 10,000 bootstrap resamples land at or above 0. The same code run with seeds 0 to 199 gives a tie for 8 of the 200 seeds. I apply the rule as written, with the seed I fixed in advance, so the result is "Sandbox wins".
 - The McNemar test agrees. The code sandbox was right and the typed tools wrong on 12 questions, the reverse on 1. Exact p is 0.0034, 0.0068 after Holm's adjustment for the two comparisons.
 - 7 of those 12 questions are store-wide counts, the one pattern where the pre-registration predicted "sandbox should win". No typed tool counts over the whole store, so the typed tools got 0 of the 8.
 - On the graph patterns the typed tools matched or beat the code sandbox: backup verdicts, label in force on a date, plant exposure, abstention, and nearest independent source (12 of 12, against 11 of 12).
@@ -80,12 +80,12 @@ The 1 question the typed tools got right and the code sandbox got wrong is test-
 
 ## What was not tested
 
-- **The reliability rule.** The round 4 plan's rule ("E beats C on pass^3 by 10 points or more ...") needs three runs per question. We ran one, so the rule was not tested, and we do not report a k = 1 version of it.
+- **The reliability rule.** The round 4 plan's rule ("E beats C on pass^3 by 10 points or more ...") needs three runs per question. I ran one, so the rule was not tested, and I do not report a k = 1 version of it.
 - **A second model** is running now (gpt-oss-120b on Cerebras, same questions, same three agents, k = 1, amendment 3). It is reported apart from this result, below, when it finishes.
 
 ## Spend
 
-All prices are Cerebras list prices from the token counts in eval/spend_calls.csv (fresh calls only: calls answered from our own response cache are never sent, so they cost nothing). qwen-3.8-27b is $0.99 per million input tokens and $1.49 per million output.
+All prices are Cerebras list prices from the token counts in eval/spend_calls.csv (fresh calls only: calls answered from the eval's own response cache are never sent, so they cost nothing). qwen-3.8-27b is $0.99 per million input tokens and $1.49 per million output.
 
 | Run | Calls | Input tokens | Output tokens | Cost at list price |
 |---|---|---|---|---|

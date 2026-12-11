@@ -72,7 +72,7 @@ The median run took 1.0 to 1.7 seconds of work per agent, leaving out time spent
 
 ## Spend
 
-At Cerebras's list price for gpt-oss-120b, $0.35 per million input tokens and $0.75 per million output (Cerebras's model page), from eval/spend_calls.csv. Calls answered from our own response cache are never sent, so they cost nothing.
+At Cerebras's list price for gpt-oss-120b, $0.35 per million input tokens and $0.75 per million output (Cerebras's model page), from eval/spend_calls.csv. Calls answered from the eval's own response cache are never sent, so they cost nothing.
 
 | Run | Calls | Input tokens | Output tokens | Cost at list price |
 |---|---|---|---|---|
