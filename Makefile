@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: relate docker smoke pages-dry-run serve setup demo test store data verify mcp web web-data eval-check replay numbers
+.PHONY: relate docker smoke pages-dry-run bench serve setup demo test store data verify mcp web web-data eval-check replay numbers
 
 relate:           ## install Relate 1.6.0 to ~/.local/bin, after checking its signature and SHA-256
 	bash scripts/install-relate.sh
@@ -47,6 +47,9 @@ numbers:          ## recompute every number in docs/numbers.md
 docker:           ## build the image and serve the site and API at http://localhost:8000 (needs Docker)
 	@command -v docker >/dev/null || { echo "make docker needs Docker. Without it: make serve"; exit 1; }
 	docker build -t rxtwin:local . && docker run --rm -p 127.0.0.1:8000:8000 rxtwin:local
+
+bench:            ## p50 and p95 per tool in Python, the relate CLI and WASM, store size and load times; into web/data/metrics.json (key relate)
+	$(PY) -m rxtwin.bench
 
 serve:            ## the site and the read-only API at http://127.0.0.1:8000 (API docs at /api/docs)
 	$(PY) -m rxtwin.api --port 8000
