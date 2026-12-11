@@ -42,7 +42,21 @@ function select(name, { focus = false, updateUrl = true } = {}) {
     $(`#panel-${t.dataset.panel}`).hidden = !on;
   }
   if (focus) tab.focus();
-  tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // The rail is sticky, so scrollIntoView on a tab can scroll the page somewhere odd. On a phone
+  // the rail is a row: scroll it sideways only.
+  const row = getComputedStyle(rail).flexDirection.startsWith('row');
+  if (row) {
+    const t = tab.getBoundingClientRect();
+    const r = rail.getBoundingClientRect();
+    if (t.left < r.left) rail.scrollLeft += t.left - r.left - 16;
+    else if (t.right > r.right) rail.scrollLeft += t.right - r.right + 16;
+  }
+  // Coming from far down a long panel, start the new one at its top, below the sticky bar,
+  // so its first controls are not hidden under the bar.
+  const panelsTop = $('.ws-panels').getBoundingClientRect().top;
+  let bar = $('.masthead')?.getBoundingClientRect().bottom ?? 0;
+  if (row) bar = Math.max(bar, rail.getBoundingClientRect().bottom);
+  if (panelsTop < bar) window.scrollBy({ top: panelsTop - bar - 16, behavior: 'instant' });
   if (updateUrl) history.replaceState(null, '', `#${tab.dataset.panel}`);
   return mount(tab.dataset.panel);
 }
