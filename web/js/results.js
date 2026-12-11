@@ -2,7 +2,6 @@
 // and the criteria table for judges.
 
 import { h } from './ui.js';
-import { summarize, summaryText } from './tape.js';
 import { optionalJson } from './data.js';
 
 async function getJson(url) {
@@ -33,22 +32,21 @@ export async function mountResults(root) {
   return r;
 }
 
-export async function mountJudges(root, { verification, compact = false } = {}) {
+// numbers: {hero, tape, pair, results, history}, each a promise of text or a node, built by
+// main.js from checks that ran in this tab. Without them (judges.html) a row points to the page.
+export async function mountJudges(root, { compact = false, numbers = {} } = {}) {
   const data = await getJson('data/judges.json');
   if (!data) return;
-  const results = await optionalJson('data/results.json');
   const numberCell = (from) => {
     const td = h('td', { class: 'num-cell' });
-    if (from === 'tape' && verification) {
-      td.textContent = 'Checking in your browser...';
-      verification.then((res) => { td.textContent = summaryText(summarize(res)); });
-    } else if (from === 'results' && results?.summary) {
-      td.textContent = results.summary;
-    } else if (from === 'hero') {
-      td.append('The live verdict at the top of ', h('a', { href: 'index.html#case' }, 'the page'), '.');
-    } else {
-      td.textContent = 'See the section linked.';
+    const p = numbers[from];
+    if (!p) {
+      td.append('Runs live on ', h('a', { href: 'index.html#case' }, 'the page'), '.');
+      return td;
     }
+    td.textContent = 'Checking in your browser...';
+    Promise.resolve(p).then((v) => td.replaceChildren(v ?? 'Not available in this build.'))
+      .catch((err) => { td.textContent = `The check failed: ${err.message}`; });
     return td;
   };
   const rows = data.criteria.map((c) => h('tr', {},

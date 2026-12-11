@@ -143,8 +143,10 @@ async function runChanged(c, images) {
       } }, `Show the ${later.tab_sub ?? later.tab} image`)));
     }
     slot.replaceChildren(...kids);
+    return r;
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+    return null;
   }
 }
 
@@ -165,8 +167,10 @@ async function runPair(c) {
       graph.chains.length ? pathFigure(graph, { label: `Path: ${says}` }) : '',
       h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
         h('code', { class: 'call small' }, `${r.tool}(${Object.entries(r.args ?? {}).map(([k, v]) => `${k}="${v}"`).join(', ')})`)));
+    return r;
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+    return null;
   }
 }
 
@@ -212,8 +216,10 @@ async function runHero(c) {
     } else {
       $('#hero-path').replaceChildren(rowsTable(r.rows, { caption: `Rows from ${r.tool}`, columns: ['labeler', 'ndc', 'product'].filter((k) => k in (r.rows[0] ?? {})) }));
     }
+    return r;
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
+    return null;
   }
 }
 
@@ -296,6 +302,28 @@ async function mountRockyMount(cases) {
   }
 }
 
+// The judges table's numbers, each from a check that ran in this tab.
+function judgeNumbers(c, info, { heroP, historyP, pairP, verification }) {
+  const hashOf = (r) => liveHashOf(r);
+  return {
+    hero: heroP.then((r) => r && h('span', {}, `${r.verdict ?? 'No verdict'} for NDC ${r.args?.ndc}${r.args?.event ? ` against ${r.args.event}` : ''}, rows_sha256 `,
+      h('code', { title: hashOf(r) }, shortHash(hashOf(r))), ', the same hash make demo prints.')),
+    tape: verification
+      ? verification.then((res) => summaryText(summarize(res)))
+      : `No recorded agent run in this build yet. ${info.tools?.length ?? 'The'} typed tools run in this tab under Try it.`,
+    pair: pairP.then((r) => {
+      const row = r?.rows?.[0];
+      return row && `${r.verdict}: ${row.current_labeler} and ${row.candidate_labeler}, two companies with no ownership tie, on the labels in force on ${row.on_date}.`;
+    }),
+    results: optionalJson('data/results.json').then((r) => r?.summary ?? 'The frozen eval run has not finished. This row fills from results.json when it does.'),
+    history: historyP.then((r) => {
+      if (!r?.rows?.length) return null;
+      const duns = new Set(r.rows.map((x) => x.site_duns));
+      return `${r.rows.length} label versions on record for NDC ${r.args?.ndc}; ${duns.size === 1 ? `every one names DUNS ${[...duns][0]}` : `they name ${duns.size} factories`}, whatever the print says.`;
+    }),
+  };
+}
+
 async function boot() {
   const cases = await getJson('data/cases.json');
   const c = cases[caseId];
@@ -312,10 +340,11 @@ async function boot() {
     return;
   }
 
-  await runHero(c);
+  const heroP = runHero(c);
+  await heroP;
   if (c.reveal) runReveal(c);
-  if (c.changed) runChanged(c, c.images ?? []);
-  if (c.pair) runPair(c);
+  const historyP = c.changed ? runChanged(c, c.images ?? []) : Promise.resolve(null);
+  const pairP = c.pair ? runPair(c) : Promise.resolve(null);
 
   // Verify the recorded run once; the hero and the player share the result.
   const realTape = c.tape && (await has(c.tape)) ? await loadTape(c.tape) : null;
@@ -339,7 +368,7 @@ async function boot() {
   });
   if (caseId !== 'rocky-mount') mountRockyMount(cases);
   mountResults($('#results-out'));
-  mountJudges($('#judges-out'), { verification, compact: true });
+  mountJudges($('#judges-out'), { compact: true, numbers: judgeNumbers(c, info, { heroP, historyP, pairP, verification }) });
 }
 
 boot();
