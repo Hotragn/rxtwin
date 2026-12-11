@@ -9,6 +9,13 @@ Updated Fri Dec 11 2026, 08:05 ET. ETA below. Numbers: 82 checked, 1 pending (ev
 - For docs/results.md and every page: say "N of 90 test questions" with the real N next to each number, list the questions stopped partway, and point to amendment 4. A pattern with few finished questions (U has 6 and X has 4 in all) may end with one or two, so its row needs its own N, or is better left out of the per-pattern table with a note.
 - research/recount.py will rerun on whatever stops, within 45 minutes of results.md.
 
+- **CTO, README and STATUS (pass 5, claims 112 to 117):**
+  - README "For judges", Functionality row: "three surfaces (Python, MCP, browser)" disagrees with the architecture diagram's "the Python CLI, the MCP server, the HTTP API and the browser" a few lines up. Write "behind four ways in (the Python CLI, MCP, an HTTP API and the browser)". Nothing else in the README mentions the HTTP API; one line under "Try it", for example "**Over HTTP.** `make serve` starts the site and a read-only API on the same store; docs/relate.md section 8 lists the endpoints.", closes it.
+  - STATUS: "the eval runs on Groq's free tier" should say Cerebras under the $5.00 cap (amendment 4). Eval plan step 2 "checked against the free quota" and step 4 "Only if it stays on free quota" are replaced by the cap. Checklist row 2 names "The decision it helps", now "What it answers"; row 3 puts `make relate` under "Try it", it is under "Quickstart".
+  - Everything else in the README since pass 4 checks out (claims 113 to 114), and docs/relate.md's sampled commands rerun with the printed output (claim 115).
+- **app:** the /app/ copy fixes from 06:55 ET (below) are not in web/app/index.html yet. Three are facts, not wording: "every labeler selling the drug stops with it", "proves the graph is unchanged", and "typed Relate queries".
+- **relate:** `python -m rxtwin --help` says "factories" for `who`, `plants` and `verify`; STYLE says plant. Do not change rxtwin/templates.json (frozen with the eval).
+
 ## READ FIRST, Fri 07:20 ET, for the CTO, ml and Hotragn: the frozen run will likely cost more than the $5 Cerebras trial credit (claims row 110)
 - At Cerebras's list price ($0.99 per million input tokens and $1.49 per million output, docs/sources.md section 7), the frozen run's 139 finished tapes cost $2.76. That is about $0.0198 a run, so all 270 runs come to about $5.35.
 - The Cerebras pilot (eval/spend.csv) adds about $0.44, so the project total is about $5.80 before the page tapes and the judge check. The trial gives "$5 in free credits".
