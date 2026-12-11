@@ -164,7 +164,10 @@ def page_json(rep, meta):
     p = rep["primary"]
     e, d = p["comparisons"]["E-C"], p["comparisons"]["D-C"]
     a = p["arms"]
-    summary = (f"On {p['n_questions']} frozen questions, one model ({meta['model']}) answered "
+    cover = (f"{p['n_questions']} of the {rep['questions_in_set']} frozen questions finished on all three arms "
+             f"before the run reached its spending cap. " if rep.get("stopped") else "")
+    lead = f"On these {p['n_questions']} questions" if cover else f"On {p['n_questions']} frozen questions"
+    summary = (cover + f"{lead}, one model ({meta['model']}) answered "
                f"{a['C']['correct']} correctly with a pandas sandbox, {a['D']['correct']} with Relate's Cypher tool and "
                f"{a['E']['correct']} with typed graph tools. Typed tools minus sandbox: {pts(e['diff'])} points "
                f"({pts(e['lo'])} to {pts(e['hi'])}), {e['words']}. Cypher minus sandbox: {pts(d['diff'])} points "
@@ -206,6 +209,8 @@ def main(argv=None):
     rep = {
         "run_id": meta["run_id"], "model": meta["model"], "store_sha256": meta["store_sha256"],
         "questions_in_set": len(qs), "questions_finished_all_arms": len(full),
+        "questions_partial": sorted(q for q in done if q not in full),
+        "stopped": json.load(open(os.path.join(a.run_dir, "STOPPED.json"))) if os.path.exists(os.path.join(a.run_dir, "STOPPED.json")) else None,
         "provider_limit_by_arm": {arm: sum(1 for s in scores if s["arm"] == arm and s["outcome"] == "provider_limit") for arm in ARMS},
         "primary": compare(scores, qs, full, "All questions finished on all three arms"),
         "sensitivity": compare(scores, qs, full - limited, "Questions with no provider_limit outcome on any arm"),
