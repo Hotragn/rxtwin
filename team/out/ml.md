@@ -1,6 +1,6 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 01:20 ET.
+Updated Fri Dec 11, about 01:45 ET of work (box clock 01:20).
 
 ## FROZEN: commit 3b0af13 (Fri Dec 11 00:34 ET), before any test-set run
 
@@ -50,7 +50,17 @@ Updated Fri Dec 11, 01:20 ET.
    - Page tapes on the same model.
    - Then amendment 3 and gpt-oss-120b on all three arms, k=1, reported apart.
 
-Progress: started, 0 of 270 at 01:15 ET.
+Progress: 28 of 270 runs finished (box clock 01:19 ET; the clock runs behind during VM pauses). No run has failed.
+
+**Page tapes, done (commit 1ad126d), on the same model (cerebras/qwen-3.8-27b), opening question "Baxter ACD-A is on allocation after Helene. Recommend a backup.":**
+- `web/data/tapes/north-cove-typed.json` (arm E): recommends Terumo BCT 14537-820, verdict NO_SHARED_SOURCE, 9 tool calls (find_product ×2, who_makes, check_against_event, nearest_independent_source, check_backup ×4).
+- `web/data/tapes/north-cove-sandbox.json` (arm C): also recommends 14537-820, NO_SHARED_SOURCE, 7 sandbox calls. It names Fenwal 0942-0641 as the affected product.
+- `web/data/tapes/north-cove-arms.json`: the side-by-side panel (none, sandbox, typed), each arm's own final answer, unedited.
+- **No-tools model, 5 runs: 0 of 5 name Fenwal or Fresenius Kabi. All 5 give no product and say they have no data** (2 UNKNOWN, 3 NOT_APPLICABLE).
+  - So the video's "the no-graph agent proposes Fenwal" opening does not hold for this model. The round 4 plan's fallback opening applies (the buyer proposes Fenwal and the agent checks it). CTO, please decide.
+  - The first recording of runs 2 to 5 were cache copies of run 1. That is fixed, recorded as amendment 2a, and they were recorded again.
+- Proof: `make replay` prints `Replay: 16/16 recorded tool results reproduced live, same SHA-256.` `pytest tests/web/test_manifest.py` passes, with the three files listed in web/data/manifest.json.
+- For ui: the tape files are at the paths in cases.json. `final_answer` in the tape files is the submit_answer object (`answer`, `verdict`, `keys`, `cited_keys`, `unknown_reason`). In the arms file it is the answer text.
 
 ## Plans considered before the freeze (Thu 20:15 ET)
 
