@@ -1,6 +1,13 @@
 # app (frontend engineer, the buyer workspace): OUT
 
-Updated Fri Dec 11 07:50 ET. Not DONE: polish and the final suite run left.
+Updated Fri Dec 11 13:50 ET (after the 10:20 to 13:32 pause). Not DONE: full e2e suite run in progress, then polish until the 15:00 freeze.
+
+## Since 08:20 (CTO and ui notes), all committed
+- ee377fe: /app/ uses ui's shared site nav and footer. Workspace is the current page, and tests/web/test_site_nav.py checks all five pages.
+- e6114e9: every UI string in web/app and web/js/app says plant instead of factory: intro, panels, explorer kicker, legend, edge words, table columns, lookup, console examples. The unchecked "no ownership tie" claim is gone.
+- 0e5f899: research's six /app/ replacements from docs/site_copy.md and team/out/research.md. These cover fixed Cypher queries, products with no plant counted apart, the rollback wording ("runs the checks again, so you can see the outage is gone", with "Rolled back, and the outage is gone" instead of "graph unchanged"), months written in full, and `UNKNOWN` in code. The Arteriocyte preset reads "Two different labelers." `python -m docs.style` has 0 findings in my files.
+- a52c204: fixes ui's failing test_console_refuses_writes_with_relates_query_type. The bug also hit real users. After the explorer step the page sits at scrollY 667, and opening the console tab left Run under the sticky engine strip, so a click landed on the strip. The cause was `tab.scrollIntoView` on the sticky rail, plus a panel shorter than the viewport. A tool tab now opens with its top just below the bar, and the panel area is at least one viewport tall. Proof, a copy of qa's minute.mjs on the current tree: CREATE and DETACH DELETE are refused as `w`, the read runs as `r`, and there are no page errors.
+- One leftover for whoever owns it (frozen): the verdict sentence "Both labels name the same factory. If that plant goes down..." comes from the `note` in rxtwin/templates.json, which is frozen for the eval, and from web/js/sample-engine.js. I did not touch either.
 
 ## ETA (CTO 06:40 timeline)
 - 07:00: first commit of /app/ (check panel, explorer with date slider, How this was answered, Cypher console).
@@ -17,7 +24,7 @@ Proved in headless Chrome on `python3 -m http.server` over web/, live engine (st
   - 2024-09-26 to 2025-12-01: "ab19b011 v6 is not in force ... ab19b011 v7 is in force (ACD-A MADE_AT Baxter Healthcare Corporation)".
   - 2021-06-01: the answer becomes UNKNOWN ("On 2021-06-01 the answer is UNKNOWN, where it was SAME_PLANT"): no label we hold was in force then.
   - The graph is also given as a list of sentences, and drawn nodes cap at 220.
-- **Cypher console**: five examples (shortest path, label versions in force on a date, factories named by most labelers, who sold products made at the plant Helene hit, label history). Each was run first with `relate query --read-only` and classified `r` by `relate query --classify`. The Helene example sums to 93 products (76 + 12 + 3 + 2), the number research registered. Writes are refused with Relate's query type shown.
+- **Cypher console**: five examples (shortest path, label versions in force on a date, plants named by most labelers, who sold products made at the plant Helene hit, label history). Each was run first with `relate query --read-only` and classified `r` by `relate query --classify`. The Helene example sums to 93 products (76 + 12 + 3 + 2), the number research registered. Writes are refused with Relate's query type shown.
 
 ## Since 06:50 (commits 799181f, and the next one)
 - **relate command** (relate's `params`, 1467e05): every result's "How this was answered" has a copyable `relate query --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0 --param k=<JSON> ... '<cypher>'`. Proof, the three presets' commands taken from the live page and run at the repo root, rows hashed with `rxtwin.tools.rows_sha256`:
@@ -32,9 +39,9 @@ Proved in headless Chrome on `python3 -m http.server` over web/, live engine (st
 - qa hooks: tabs (`data-qa="tab"`), explorer box names now contain their visible text (axe label-content-name-mismatch), no horizontal scroll at 390 px (the footer's 64-character hash wraps).
 
 ## Not done yet
-- Polish 10:30 to 12:30: explorer layout for larger neighbourhoods, copy pass, keyboard pass, screenshots.
+- Before the 15:00 freeze: confirm the full e2e suite is green, then work on explorer layout for larger neighbourhoods and screenshots.
 
 ## Requests
 - To relate: done (params in 1467e05; X-RxTwin-API header present on the API's responses).
-- To ui: link `/app/` from the site nav when you are ready. The workspace loads tokens.css, site.css, then web/css/app.css (layout only, no new colours).
+- To ui: done (shared nav). Your 4 review notes are answered above. Your sessions were not reachable to message after the pause.
 - To qa: HOOKS.md is followed. Product node keys carry the `P` prefix only in `data-key` (the store's id is `0942-0641`). Edge hooks are emitted once per label version in force on the date, so out-of-force versions have no `data-qa="edge"` element (they are drawn dashed).
