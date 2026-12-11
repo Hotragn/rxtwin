@@ -281,6 +281,49 @@ What if plant 059140764 went offline on 2024-09-26 (rolled back afterwards):
 
 In Node WASM on store v2 the what-if takes 2,620 ms, nearly all of it the `outage_impact` rerun (2,308 ms for the 93 products); see the pending speedup in section 4.
 
+### The same calls over HTTP
+
+`make serve` starts `python -m rxtwin.api`: FastAPI on uvicorn, serving the site and a read-only API on the same store at http://127.0.0.1:8000 (the Docker image runs the same entry point). The Python packages for it are in requirements-api.txt, kept apart from requirements.txt because that file is part of the frozen eval manifest.
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /api/health` | Relate version, store file SHA-256, graph, template and site-template hashes, node and edge counts |
+| `GET /api/tools` | every tool with its JSON input schema, template id and Cypher |
+| `POST /api/tools/{name}` | run one tool; the body is its arguments; the reply is the same envelope as the browser and Python |
+| `POST /api/cypher` | read-only Cypher through the guard (section 6) |
+| `POST /api/what-if` | take a plant offline on an in-memory copy, run up to 6 probes, roll back |
+| `/api/docs` | the OpenAPI page |
+
+The store is opened read-only on one thread; what-if runs on a separate in-memory copy rebuilt from the export, inside a transaction that is always rolled back. Each IP gets 600 requests a minute (30 for what-if), a body is at most 256 KB, and CORS is off unless `RXTWIN_SITE_ORIGIN` names the site's origin. An optional `?today=YYYY-MM-DD` makes the server answer for the caller's date, so the page and the server agree when their clocks are on different days.
+
+```
+$ curl -s -X POST localhost:8000/api/tools/check_against_event -H 'content-type: application/json' \
+    -d '{"ndc":"0942-0641","event":"helene-2024"}'
+verdict SAME_PLANT, rows_sha256 6e3385fc6afca97b..., params {"today": "2026-12-11", "ndc": ["0942-0641", "0942-641"],
+"event": "helene-2024", "on_date": null}, elapsed_ms 4.0
+$ curl -s -X POST localhost:8000/api/cypher -H 'content-type: application/json' -d '{"statement":"CREATE (:X) RETURN 1"}'
+{"tool": "read_cypher", ..., "refused": true, "query_type": "rw",
+ "reason": "Relate classifies this statement as 'rw', not a read ('r'). Only reads run here."}
+```
+
+(The first reply is shortened to the fields shown.) `bash scripts/smoke.sh http://127.0.0.1:8000` checks a running server and exits 0 against `make serve`.
+
+`web/wasm/rxtwin.js` can send the same calls to either engine: `init({backend: "wasm" | "api" | "auto"})`, `backend()` and `setBackend(name)`, with `rx.wasm.*` and `rx.api.*` for direct calls. "auto" picks the API when `/api/health` answers within 1.5 s. tests/test_api.py starts a real uvicorn server on store/rxtwin.rl, opens the page in headless Chrome, and runs every call through both engines: same envelopes and same rows_sha256.
+
+**Rerunning a reply.** Every tool reply, in the browser and from the API, carries `params`: the exact values bound to the template after the inputs are normalized (an NDC becomes the list of its spellings, a missing date stays null, the day is `today`). With the reply's `cypher` that is enough to rerun it with the Relate CLI, every value written as JSON:
+
+```
+relate query --database store/rxtwin.rl --read-only --json \
+  --param today='"2026-12-10"' --param ndc='["0942-0641","0942-641"]' --param event='"helene-2024"' --param on_date=null \
+  '<the cypher from the reply>'
+```
+
+tests/test_rerun.py builds that command for 14 calls covering every tool (rxtwin/rerun.py `relate_command`), runs it on the real store, and the `data` rows hash to the reply's rows_sha256 in every case. A bare date such as `--param d=2025-11-26` is refused by the CLI ("invalid parameter JSON"), so it must be quoted as a JSON string. Lists and maps bind, although `relate query --help` says "JSON scalar".
+
+### Site-only templates
+
+The explorer on /app/ needs a query the eval does not use, and rxtwin/templates.json is frozen with the eval. Site queries live in rxtwin/templates_site.json, with the same id and hash rules, merged into the tool list at load (a name clash fails). The first is `neighbours`: one node by any id (NDC in any spelling, `S`/`R` plus DUNS, labeler, drug, event or source id), its edges up to `limit` per type and direction (default 25, at most 100), each edge marked in force or not on a date, and `group_total` so the page can say "25 of 263". It looks the node up through one index seek per label joined with UNION ALL, because a dynamic label (`MATCH (n:$($label))`) scans every node. web/data/graph.json embeds the merged templates, and tests check its `site_sha256` against the file.
+
 ## 9. Agent features of the Relate CLI
 
 **Agent mode.** For an agent that runs `relate` directly, `--agent-mode` (on by default under a detected agent harness) prints TOON and caps rows:
@@ -309,7 +352,8 @@ make verify          # live openFDA and DailyMed recheck of the Fenwal path; res
 .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_guard.py tests/test_tools_mcp.py \
   tests/test_tools_wasm.py tests/test_tools_wasm_features.py tests/test_tools_real_store.py \
   tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_tools_docs.py \
-  tests/test_relate_engine_shortest.py -q
+  tests/test_relate_engine_shortest.py tests/test_tools_site.py tests/test_api.py tests/test_rerun.py -q
+make serve           # the site and the API at http://127.0.0.1:8000; then: make smoke
 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow                            # slow cross-checks, about 80 s
 RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest   # every product, a few minutes
 ```
