@@ -35,7 +35,8 @@ CSV = ROOT / "data" / "csv"
 
 # Copy the scan reads for numbers: (file, how to read it).
 SCAN = [("README.md", "md"), ("web/index.html", "html"), ("web/judges.html", "html"),
-        ("web/data/cases.json", "json"), ("web/data/judges.json", "json")]
+        ("web/data/cases.json", "json"), ("web/data/judges.json", "json"),
+        ("docs/limits_draft.md", "md"), ("docs/devpost_draft.md", "md")]
 # JSON keys whose values are not reader-facing copy.
 SKIP_KEYS = {"url", "src", "source", "href", "tape", "arms", "points", "note_x", "note_y", "x", "y",
              "w", "h", "r", "path", "d", "args", "call", "hero_call", "number_from", "weight",
@@ -56,6 +57,8 @@ def fmt(v, how: str) -> str:
         return f"{int(v):,}"
     if how == "int":
         return str(int(v))
+    if how == "pct1":
+        return f"{float(v):.1f}%"
     return str(v)
 
 
@@ -254,6 +257,8 @@ def scan(reg: dict) -> list[str]:
     ignore = [(x.get("file"), re.compile(x["pattern"])) for x in reg.get("ignore", [])]
     found = []
     for rel, how in SCAN:
+        if not (ROOT / rel).exists():
+            continue
         text = copy_text(rel, how)
         spans = []
         for t in covered.get(rel, []):

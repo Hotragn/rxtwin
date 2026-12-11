@@ -334,6 +334,10 @@
         {
           "file": "web/index.html",
           "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Fresenius Kabi Canada's letter of October 18, 2024"
         }
       ]
     },
@@ -491,6 +495,10 @@
         {
           "file": "web/data/cases.json",
           "text": "1000 mL bag"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Version 7 of the 1000 mL bag's label"
         }
       ]
     },
@@ -549,6 +557,10 @@
         {
           "file": "web/data/cases.json",
           "text": "Its effective date is Nov 25, 2025"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "it took effect on DailyMed on Nov 25, 2025"
         }
       ]
     },
@@ -587,6 +599,10 @@
         {
           "file": "web/data/cases.json",
           "text": "Its own print reads LABEL ISSUE DATE 07/2023"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "prints \"LABEL ISSUE DATE 07/2023\""
         }
       ]
     },
@@ -704,6 +720,10 @@
         {
           "file": "README.md",
           "text": "label version 6"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Version 6, in force on the Helene date"
         }
       ]
     },
@@ -940,11 +960,228 @@
       ]
     },
     {
-      "id": "labels.no_factory_share",
-      "kind": "pending",
-      "pending_on": "store v2: share of injectable labels in force that name no factory (README Limits)",
-      "what": "Share of injectable labels that name no factory",
-      "appears": []
+      "id": "limits.inj_current",
+      "value": "8,798",
+      "format": "comma",
+      "what": "In-scope injectable products with a current label on record",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "The store holds 8,798 in-scope injectable products with a current label"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "That is 11.1% of the 8,798"
+        }
+      ]
+    },
+    {
+      "id": "limits.no_factory",
+      "value": "4,080",
+      "format": "comma",
+      "what": "Of those, products whose current label names no site that manufactures the product (RxTwin answers UNKNOWN)",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "For 4,080 of them (46.4%)"
+        },
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Of those 4,080"
+        }
+      ]
+    },
+    {
+      "id": "limits.no_factory_share",
+      "value": "46.4%",
+      "format": "pct1",
+      "what": "Share of in-scope injectable products whose current label names no manufacturing site",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) WITH count(p) AS n, sum(CASE WHEN NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } THEN 1 ELSE 0 END) AS u RETURN 100.0 * u / n AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "For 4,080 of them (46.4%)"
+        }
+      ]
+    },
+    {
+      "id": "limits.pack_label_only",
+      "value": "979",
+      "format": "int",
+      "what": "Products with no manufacturing site whose current label names a site that packs, labels, relabels or repacks the product",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND ANY(x IN o.ops WHERE x IN ['pack','label','relabel','repack']) } RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "979 name a site that packs, labels, relabels or repacks the product"
+        }
+      ]
+    },
+    {
+      "id": "limits.pack_label_only_share",
+      "value": "11.1%",
+      "format": "pct1",
+      "what": "Share of in-scope injectable products that name a packer or labeler but no manufacturing site",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) WITH count(p) AS n, sum(CASE WHEN NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND ANY(x IN o.ops WHERE x IN ['pack','label','relabel','repack']) } THEN 1 ELSE 0 END) AS u RETURN 100.0 * u / n AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "That is 11.1% of the 8,798"
+        }
+      ]
+    },
+    {
+      "id": "limits.pet_only",
+      "value": "53",
+      "format": "int",
+      "what": "Products with no manufacturing site whose current label names a site with the operation 'positron emission tomography drug production'",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND 'positron emission tomography drug production' IN o.ops } RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "53 name only a site whose operation is"
+        }
+      ]
+    },
+    {
+      "id": "limits.no_establishment",
+      "value": "2,948",
+      "format": "comma",
+      "what": "Products whose current label names no establishment at all for the product",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND NOT EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') } RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "2,948 name no establishment for the product at all"
+        }
+      ]
+    },
+    {
+      "id": "limits.names_factory",
+      "value": "4,718",
+      "format": "comma",
+      "what": "Products whose current label names at least one manufacturing site",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "600 of the 4,718 products that name a factory"
+        }
+      ]
+    },
+    {
+      "id": "limits.multi_site",
+      "value": "600",
+      "format": "int",
+      "what": "Products whose current label names more than one manufacturing site",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.to = date('9999-12-31') WITH p, count(DISTINCT s) AS k WHERE k > 1 RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "600 of the 4,718 products that name a factory"
+        }
+      ]
+    },
+    {
+      "id": "limits.no_label",
+      "value": "15",
+      "format": "int",
+      "what": "Products in scope with no label on record in the store",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product) WHERE p.label_to IS NULL RETURN count(p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Another 15 products in scope have no label on record"
+        }
+      ]
+    },
+    {
+      "id": "baxter.allocation_letter",
+      "value": "October 1, 2024",
+      "what": "Date of Baxter's allocation letter after Helene",
+      "kind": "literal",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Baxter's letter of October 1, 2024"
+        }
+      ],
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "Date line: \"October 01, 2024\""
+        ],
+        "why": "the letter's date line; research/recheck.py baxter_alloc"
+      }
+    },
+    {
+      "id": "data.openfda_snapshot",
+      "value": "Dec 9, 2026",
+      "what": "Last-updated date of the openFDA NDC file the store is built from",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "data/csv/build_report.json",
+          "\"openfda_ndc_last_updated\": \"2026-12-09\""
+        ],
+        "why": "recorded by ingest in data/csv/build_report.json"
+      },
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "openFDA's NDC file (last updated Dec 9, 2026)"
+        }
+      ]
+    },
+    {
+      "id": "data.dailymed_fetch",
+      "value": "Dec 8 to Dec 10, 2026",
+      "what": "When the DailyMed labels in the store were fetched (current labels seeded from a Dec 8 cache, the rest fetched Dec 10)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "team/out/kg.md",
+          "Seeds current XML from the Dec 8 kill-check cache"
+        ],
+        "why": "kg's ingest notes (team/out/kg.md, ingest/dailymed.py)"
+      },
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "DailyMed labels (fetched Dec 8 to Dec 10, 2026)"
+        }
+      ]
+    },
+    {
+      "id": "data.decrs_fetch",
+      "value": "Dec 10, 2026",
+      "what": "When FDA's registration list (DECRS) was downloaded",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "(downloaded Dec 10 2026 02:12 ET; files inside dated Dec 9 2026)"
+        ],
+        "why": "docs/sources.md section 1.5"
+      },
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "FDA's registration list (fetched Dec 10, 2026)"
+        }
+      ]
     },
     {
       "id": "north_cove.products_on_event_date",
@@ -997,6 +1234,10 @@
     {
       "pattern": "Claude Opus 5\\.5",
       "why": "a model name"
+    },
+    {
+      "pattern": "ATC level 4",
+      "why": "the name of a level in the ATC classification, not a measured number"
     }
   ]
 }

@@ -68,6 +68,8 @@ Two label set ids carry this NDC. Both name the same factory.
 - Quotes:
   - Title, in two parts around a dash: "Product Allocations" and "Hurricane Impact on Baxter's North Cove, NC Facility"
   - "we are implementing allocations on the product codes listed in this letter, effective immediately."
+  - "In follow-up to Baxter's communications this week regarding the impact of Hurricane Helene on our North Cove, NC facility, we are implementing allocations on the product codes listed in this letter, effective immediately." The letter does not say where each listed product is made.
+  - Date line: "October 01, 2024"
   - Categories: BREVIBLOC Premixed Injection, Cardioplegic Solution, Clinimix, Intravia Empty Bags, Irrigation Bag Solutions, Mini-Bag Plus, Sterile Water and Dextrose for Injection, Viaflex IV Solutions (large and small volume), Viaflo IV Solutions.
   - "Additional information on Peritoneal Dialysis products will be following shortly"
 - Checked by text search of all 7 pages: no "ACD", "anticoagulant", "citrate", "Fenwal" or "0942" appears.

@@ -54,6 +54,7 @@ SOURCES = [
          "Product Allocations",
          "Hurricane Impact on Baxter's North Cove, NC Facility",
          "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+         "In follow-up to Baxter's communications this week regarding the impact of Hurricane Helene on our North Cove, NC facility, we are implementing allocations",
          "Additional information on Peritoneal Dialysis products will be following shortly",
      ], ["ACD", "anticoagulant", "citrate", "Fenwal", "0942"]),
     ("pfizer_rm_letter", "https://www.fda.gov/media/175558/download",
