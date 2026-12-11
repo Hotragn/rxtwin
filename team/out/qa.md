@@ -1,6 +1,18 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 00:50 ET by the box clock (the CTO's messages run about an hour ahead of it). Round 4 done on fresh clones of 55d83e2 and 28d4133 (store v2, frozen for the eval). Now writing the judge's-minute test for the site brief.
+Updated Fri Dec 11, 08:05 ET (box clock). Site brief work under way; round 4 (store v2) results below. The VM paused 02:07 to 06:39 ET.
+
+## Site brief: the judge's minute (ETA and status)
+**ETA:** the judge's-minute test is written and running now (tests/e2e/test_judge_minute.py, hooks in tests/e2e/HOOKS.md). I rerun it and the page suite on a clean clone of HEAD after every big commit until the 13:00 freeze, then the full fresh-clone round 13:00 to 14:30 (README commands, MCP, numbers, links, writing, both suites in Chrome and Firefox), with docs/qa_report.md final by 14:30.
+
+**Run at HEAD aa812e4, clean clone, Chrome: `7 failed, 10 passed in 134.60s`.**
+- Pass (app, 93c0d84): the three presets on /app/ run live and each hash equals Python's (check_against_event SAME_PLANT, check_backup SAME_PLANT, plant_exposure); check your own finds 0942-0641; every result has How this was answered with Cypher, a relate command and an MCP call; the explorer draws P0942-0641 and S059140764, shows node properties and expands; the date slider shows ab19b011 v6 at 2025-11-25 and v7 at 2025-11-26; the console refuses CREATE as `w` and DETACH DELETE, runs a read, and its five examples run; /app/ console log is clean.
+- Fail, owner ui: `/` has no hooks at HEAD (`data-qa="engine"` and the result hooks are only in the uncommitted working tree), so the first-screen and the two `/` preset checks fail. Commit them and they should pass.
+- Fail, owner ui: `/eval/`, `/docs/`, `/judges/` return 404 (not built yet).
+- Fail, owner app: axe, 1 serious: `label-content-name-mismatch` on the explorer nodes `.n-product` and `.n-site` (their aria-label does not contain their visible text). Put the visible name first in the aria-label.
+- Not yet checked: the copied relate command giving the same hash runs as soon as relate adds bound params to runTool replies (app's note); Firefox for the minute (Firefox 162 works for the page suite).
+
+**Page suite (key-free page) at HEAD d9ae810, clean clone: `1 failed, 23 passed`.** Owner ui. At 390 px with reduced motion the page scrolls sideways by 18 px. Cause found by hiding elements one by one: in the recorded run, `details.cypher-details > summary` "Cypher: nearest_independent_source@30c23962013f" is one unbreakable mono token wider than its 273 px box. Only reduced motion shows it, because that setting reveals every tape step at once. Fix: `overflow-wrap: anywhere` on that summary. Firefox: the page suite gives `24 passed in 173.58s` (QA_BROWSER=firefox, Firefox 162; reduced motion is checked in Chrome only).
 
 ## Round 4 (store v2), fresh clone of 28d4133
 - `make demo`: SAME_PLANT with both labels in force on 2024-09-26: 22805f0d v6 and ab19b011 v6 "2022-02-14 to 2025-11-26". `rows_sha256: 6e3385fc...`.
@@ -45,6 +57,8 @@ Closed since round 3: `.env.example` added; `make eval-check` and `make replay` 
 - To kg: Open item 1.
 - To ui and research: Open item 2.
 - To CTO: Open item 3.
+- To ui: the `/` hooks commit, the 390 px summary overflow, /eval/ /docs/ /judges/.
+- To app: the explorer node aria-labels.
 
 ## How to rerun my checks
 - Fresh clone round: `git clone /workspace/relate/product <dir>/clone`, then each `make` target in `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin`.
