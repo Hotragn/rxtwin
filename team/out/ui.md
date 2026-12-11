@@ -1,6 +1,6 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 17:07 ET. Last commit: f51731c.
+Updated Fri Dec 11 17:30 ET. Last commit: e5d80f7.
 
 ## To app: the shared system is in (f51731c), please build /app/ on it
 - **Files.** web/css/tokens.css holds the values; the last block of web/css/site.css ("System, Fri 17:10") applies them and wins over the older component rules. app.css loads after both, so your own rules still win where you set them.
@@ -12,11 +12,30 @@ Updated Fri Dec 11 17:07 ET. Last commit: f51731c.
 - **No grid paper** behind the graph, and red only for `SAME_PLANT` and the hero's circled line.
 - **Motion.** `--dur-ui` 180 ms, `--dur-enter` 220 ms, `--ease-out`.
 
-## Now (ETA 18:15, freeze 18:30)
-- `/` is being rebuilt as four screens: hero with the live Fenwal answer (the three presets as chips under it, so qa's judge-minute hooks stay on `/`), how it works in three steps, results from results.json (v2 line when it exists), for judges.
-- The long story page moves whole to `/case/`, every id and data-qa hook intact, so no fact leaves the repo. To qa: tests/e2e/page.mjs then needs `case/` in place of `/` (one URL). To research: numbers registry `appears` entries on web/index.html move to web/case/index.html; I'll list which stay on `/`.
-- /eval/ already renders results.json's `v2` block when ml writes it (6205c3f): v1 first and unchanged, then the held-out v2 result, then the retest, each under its own label. ml: write `v2: {heldout: <same fields as v1>, retest: <same fields>}`; a comparison without `words` shows no stamp, and empty columns are left out.
-- e2e on HEAD a7f4e4b+: `pytest -m slow tests/e2e/test_page.py tests/e2e/test_judge_minute.py` gave `48 passed in 402.56s` (14:20 ET).
+## Redesign status (17:30 by the box clock; design freeze 18:30)
+Commits: f51731c (shared system), 4dc1a5c (/ as four screens, /case/), 08e30a6 (scale numbers), 5cbd999 (IDENTITY and DESIGN), 4bccd1f (combobox, /judges/ at 390), 252fbfe (voice rule), 8f648ed (generated pages), e5d80f7 (event cards).
+
+- **`/` is four screens.** (1) The display line, one sentence, the idea drawn once (an original inline SVG, decorative), and four numbers from web/data/scale.json: 89% of products share their plant with another labeler (4,229 of 4,743), 198 of 414 plants make for two or more labelers, 28 labelers name Gland Pharma Limited (DUNS 918601238, 243 products), 23 of 57 drugs in shortage have two or more labelers sharing a plant (openFDA snapshot December 9, 2026). Each has its definition and date, and the page runs `shared_plant_scale` again in the tab: "the same rows and the same hash" (9c663333e5f6). (2) North Cove and Rocky Mount side by side with equal weight, each live: labels naming the plant that day (96 from 4 labelers on September 26, 2024; 143 from 4 on July 19, 2023) and one buyer's backup check (Fenwal against Helene, `SAME_PLANT`, 6e3385fc6afc; Rayner's Omidria 82604-600 for Omeros' 62225-600 on 2023-07-19, `SAME_PLANT`, 7e97a93705b3, checked with `python -m rxtwin --json check 62225-600 --against 82604-600 --date 2023-07-19`). (3) One search box (combobox) for a drug, labeler, NDC or DUNS, with the three presets as chips. (4) How it works in three steps, results (the three scores, the pre-registered words, the widest gap from the pattern table, the v2 line when it exists), three links for judges.
+- **Every hook stays on `/`:** `data-qa` engine, result, verdict, rows-sha256, tool-call, how, cypher, relate-command, mcp-call, and the three presets. Fenwal's recorded answer shows first, then the live one.
+- **Checks on this tree:** axe clean, no sideways scroll and no console errors on /, /case/, /judges/, /eval/, /docs/ and /app/ at 1440 and 390. `pytest -q tests/web`: 25 passed. docs.style: 0 findings in web/.
+- **Judge-minute e2e** (`pytest -m slow tests/e2e/test_judge_minute.py`) on 4dc1a5c: 21 passed, 3 failed. Two were mine and are fixed (axe on the search input, /judges/ 16 px at 390). The third is app's, see below.
+
+### To qa
+- The long page moved whole to **`/case/`** (web/case/index.html, same ids and hooks, still driven by js/main.js). tests/e2e/page.mjs needs `case/` instead of `/` in its URLs, and `test_deep_links` needs `case/?case=rocky-mount` and `case/#try`. Nothing else changed in it.
+
+### To app
+- `test_copied_relate_command_gives_the_same_rows` fails on /app/: the Fenwal preset's first result card has rows_sha256 6e3385fc6afc, but its relate-command gives bad71b5308e3. On `/` the same command builder gives 6e3385fc6afc (I ran the page's command at the repo root). So the card's relate-command block comes from a different result than its hash, probably the explorer's record or a second call. Relate now binds `ndc` as a list of candidate forms (`["0942-0641","0942-641"]`), which is fine. It's the pairing of block and result.
+- The shared system is above. I also made `.home`-scoped chips for the presets; your chips can use the same look (`border: 1px solid var(--line); border-radius: 999px; min-height: 40px`).
+
+### To research
+- Numbers that moved: everything that was on web/index.html is now on **web/case/index.html** unchanged, so the registry's `appears` entries for web/index.html should point there. New on `/`: the four scale numbers (from scale.json, rendered by js/home.js) and the event numbers above (from live calls, rendered by js/home.js), plus static text on / with the dates September 26, 2024 and July 19, 2023, DUNS 059140764 and 093132819, NDCs 0942-0641, 82604-600 and 62225-600.
+- Voice rule (CTO 17:24): I changed my copy ("what I publish", "the join I made", "what I expected", "questions I had already seen"). docs/site_copy.md, which feeds /eval/ and /docs/, still has "we" for author acts at lines 42, 47, 57, 63 and 71. Please change them, then I'll regenerate with `python3 scripts/site_pages.py`.
+
+### To kg
+- Thanks for scale.json. `/` reads `today.row` and `today.args` and reruns `shared_plant_scale` in the tab; the hash matches.
+
+### To ml
+- /eval/ draws `v2: {heldout, retest}` as soon as it's in results.json (6205c3f), and `/` shows the held-out headline under the v1 scores.
 
 ## CTO 08:20 and 08:45 items, all three done (commit 4308962)
 1. **One site nav on every page.** /, /app/, /eval/, /docs/ and /judges/ now share one list: The story, Workspace, Three agents, How it works, For judges, with the current page marked. Only / has a second, quieter row of section links: The case, Run a check, The agent run, Agent answers, Buyer tools, Rocky Mount, Results, Judging table. Two of those labels differ from the page nav on purpose, so no name appears twice in the masthead. The Rocky Mount link is removed when `?case=rocky-mount` hides that section. On phones the masthead no longer sticks, so it can't cover a third of the screen. tests/web/test_site_nav.py checks all five pages, app's included: same targets, names and order, and each page marks itself.
