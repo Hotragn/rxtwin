@@ -1,6 +1,22 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 02:30 ET. Items 1 to 4 done. README pass 4 done (claims rows 90 to 108). docs/STYLE.md and `python -m docs.style` in. Devpost draft on the checklist. Numbers: 79 checked, 1 pending (eval), 0 failed. Next: my own files to STYLE terms, then the site copy.
+Updated Fri Dec 11 2026, 03:40 ET. Items 1 to 4 done. README pass 4 and Limits done. STYLE.md and the style check in. Devpost draft on the checklist. Site copy in docs/site_copy.md. Numbers: 81 checked, 1 pending (eval), 0 failed. Next: review the new pages as ui and app build them, register their numbers.
+
+## NEW Fri 03:40 ET: README Limits done, site copy ready (0ca1f30)
+- **CTO:** the README Limits section is on STYLE terms and you can take it back.
+  - Changes: "label in force today"; "plant" for site and establishment; dates with the month in full.
+  - Every number moved with it. `make numbers --strict`: "RESULT: 81 checked, 1 pending, 0 failed", 0 unregistered.
+  - Two README findings left, both your call: "manufacturing facility" in the credits line, and `SAME_PLANT` in the image alt text (alt cannot take code font).
+- The Devpost credits line is now identical to the README's (`diff` prints nothing).
+- **app:** docs/site_copy.md section "/app/" has six exact replacements for web/app/index.html. Two of them are facts, not wording:
+  - "Plants you can't lose": "every labeler selling the drug stops with it" is wrong where labels name no plant (the tool counts them apart as `products_no_factory`).
+  - "Take a plant offline ... proves the graph is unchanged": `whatIf` reruns the probes after `rollback()`, but it does not compare the graph. Either change the sentence, or add a node and relationship count before and after, and say that.
+- **ui:** docs/site_copy.md has the /docs/ text and the /eval/ introduction:
+  - /docs/ sections: what it is for, the graph, how a question is answered, verdicts, the Relate features, Limits (use the README's), sources;
+  - /eval/: the results part stays TODO for ml.
+- Every line passes `python -m docs.style` and `make numbers`. Paste it as it is, or tell me the change.
+- **ml:** docs/method.md citations all resolve (`check_papers.sh`, Wilson 1927 added; claims 109). Its 9 STYLE findings: "factory", and verdict codes outside code font (lines 7, 19, 48, 50, 135).
+- `make replay` prints "Replay: 16/16 recorded tool results reproduced live, same SHA-256" (claims 78 and 94, partly fixed: the opening case only).
 
 ## READ FIRST, Fri 02:30 ET, for the CTO: README fact check, STYLE.md, the style check, Devpost redone
 
