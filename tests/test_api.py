@@ -21,7 +21,7 @@ from rxtwin import site_templates
 from rxtwin.api import create_app
 from rxtwin.build import build_store
 from rxtwin.guard import Guard
-from rxtwin.tools import Tools, ToolInputError
+from rxtwin.tools import Tools, ToolInputError, _plain, rows_sha256
 from rxtwin.whatif import what_if
 from test_tools_wasm import fixture_calls
 
@@ -75,7 +75,11 @@ def test_every_fixture_call_gives_the_python_envelope(client, store):
             assert r.status_code == 200, (c, r.text)
             got = r.json()
             assert got["cypher"] and got["elapsed_ms"] >= 0
-            assert {k: v for k, v in got.items() if k not in ("cypher", "elapsed_ms")} == expected, c
+            assert {k: v for k, v in got.items() if k not in ("cypher", "elapsed_ms", "params")} == expected, c
+            # The bound params, run with the returned Cypher on the store, give the same rows and hash.
+            rows = [_plain(dict(r)) for r in py.conn.execute(got["cypher"], got["params"]).fetchall()]
+            assert rows_sha256(rows) == got["rows_sha256"], c
+            assert json.loads(json.dumps(got["params"])) == got["params"]
     finally:
         py.close()
 

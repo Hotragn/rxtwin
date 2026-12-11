@@ -11,6 +11,7 @@ from rxtwin import site_templates
 from rxtwin.build import build_store
 from rxtwin.export import write_export
 from rxtwin.guard import Guard
+from rxtwin.rerun import run_with_params
 from rxtwin.tools import Tools
 from rxtwin.whatif import what_if
 
@@ -73,7 +74,7 @@ def test_every_template_gives_the_same_rows_in_wasm(built, tmp_path):
     store, graph = built
     calls = fixture_calls()
     tools = Tools(store, today=TODAY)
-    expected = [tools.run(c["tool"], c["args"]) for c in calls]
+    expected = [run_with_params(tools, c["tool"], c["args"]) for c in calls]
     tools.close()
     got = run_node(graph, calls, tmp_path)
     assert len(got) == len(expected)
@@ -82,7 +83,7 @@ def test_every_template_gives_the_same_rows_in_wasm(built, tmp_path):
         assert "error" not in g, (c, g)
         assert g["rows"] == e["rows"], c
         assert g["rows_sha256"] == e["rows_sha256"], c
-        assert g == e, c  # args, template_id, verdict, note: the whole envelope
+        assert g == e, c  # args, template_id, verdict, note, bound params: the whole envelope
         used.add(e["template_id"].split("@")[0])
     assert used == set(site_templates.merged_spec()["tools"])
 
@@ -153,7 +154,7 @@ def test_headless_chrome_module_worker_gives_the_same_rows(built, tmp_path):
     store, graph = built
     calls = fixture_calls()
     tools = Tools(store, today=TODAY)
-    expected = [tools.run(c["tool"], c["args"]) for c in calls]
+    expected = [run_with_params(tools, c["tool"], c["args"]) for c in calls]
     tools.close()
     probes = [{"tool": "outage_impact", "args": {"event": "whatif"}}]
     calls_all = calls + [{"op": "whatIf", "request": {"duns": "012345678", "on_date": "2024-09-26", "probes": probes}},

@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 from .export import export_graph, rebuild_in_memory
+from .rerun import run_with_params
 from .tools import ToolInputError, Tools, _date
 
 WHATIF_EVENT = "whatif"
@@ -43,11 +44,11 @@ def what_if_on(conn, duns: str, on_date: str | None = None, probes: list[dict] |
         if not n or n[0]["n"] == 0:
             raise ToolInputError(f"no plant with DUNS {plant} in the store")
         for probe in probes or []:
-            during.append(tools.run(probe["tool"], probe.get("args", {})))
+            during.append(run_with_params(tools, probe["tool"], probe.get("args", {})))
     finally:
         conn.rollback()
         conn.autocommit = True
-    after = [tools.run(p["tool"], p.get("args", {})) for p in probes or []]
+    after = [run_with_params(tools, p["tool"], p.get("args", {})) for p in probes or []]
     return {"event": WHATIF_EVENT, "duns": plant, "on_date": date, "during": during, "after": after, "rolled_back": True}
 
 

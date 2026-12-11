@@ -205,7 +205,11 @@ export async function runTool(spec, exec, tool, args, today) {
   const { template, bound } = resolveAlias(spec, tool, shown, params);
   const env = exec(spec.tools[template].cypher.join("\n"), bound, { readOnly: true });
   if (env.error) throw new Error(`${template}: ${env.error}`);
-  return shapeResult(spec, tool, shown, template, env.rows);
+  const result = await shapeResult(spec, tool, shown, template, env.rows);
+  // The exact parameters bound to the template, after normalizing and alias resolution, so a caller can rerun
+  // the same query: relate query --database store/rxtwin.rl --read-only --param k=<JSON of v> ... '<cypher>'.
+  result.params = bound;
+  return result;
 }
 
 function plain(value) {

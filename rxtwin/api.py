@@ -40,6 +40,7 @@ from fastapi.staticfiles import StaticFiles
 from . import site_templates
 from .export import export_graph, rebuild_in_memory
 from .guard import Guard
+from .rerun import bound_params
 from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools, _date, template_id
 from .whatif import what_if_on
 
@@ -231,8 +232,9 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
             t0 = time.perf_counter()
             tools = state["tools"] if day == today else Tools(conn=state["conn"], today=day)
             result = tools.run(name, args)
-            target = (SPEC["aliases"].get(name) or {}).get("of", name)
+            target, bound = bound_params(name, args, day)
             result["cypher"] = "\n".join(SPEC["tools"][target]["cypher"])
+            result["params"] = bound
             result["elapsed_ms"] = round((time.perf_counter() - t0) * 1000, 1)
             return result
         try:
