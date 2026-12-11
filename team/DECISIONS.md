@@ -70,3 +70,9 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - v2 is judged on a new held-out question set on drugs outside the v1 test set, frozen and hashed before any v2 run, on all three agents. Rerunning v1 questions with the new tools is reported only as a retest of questions we had already seen.
 - Budget: the $8.60 new-spend stop stays; v2 plans at most $3.8 of it.
 - Timeline: 15:00 freeze for all but the v2 work; 15:15 v2 questions frozen; 15:30 v2 tools; 15:30 to 17:00 runs; 17:30 results_v2 and recount; 18:00 package for Hotragn (was 17:00).
+
+## Fri 17:02 ET: redesign, and the timeline after the 14:06 to 16:59 pause
+- Hotragn: the site and /app/ look messy and generated. Brief: team/briefs/redesign.md. ui owns / and the shared system, app owns /app/. Design freeze 18:30.
+- `/` goes from about 12,300 px to four screens; the long sections move to /app/ presets and /eval/, with no fact deleted from the repo.
+- Timeline: 17:30 v2 tools; 17:30 to 18:45 v2 runs; 18:30 design freeze; 18:30 to 19:15 qa's final round; 19:15 results_v2; 19:30 package for Hotragn (was 18:00), leaving 90 minutes before 21:00.
+- Cut order if late: v2 retest first, then the v2 eval (the v2 tools still ship, with tests), then /app/ secondary panels. Never the qa round or the published v1 result.
