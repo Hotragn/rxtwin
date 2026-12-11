@@ -1,0 +1,186 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 31722-211 (Camber Pharmaceuticals, Inc.). Today, name the nearest independent source for 31722-211. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/qwen/qwen3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T21:37:31+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1842,
+    "output_tokens": 80,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "bncwcfnk8",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id\nFROM product p\nWHERE p.id = '31722-211'\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id\nFROM product p\nWHERE p.id = '31722-211'\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id\nFROM product p\nWHERE p.id = '31722-211'\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id                      name                   generic         drug_id\n0  31722-211  VANCOMYCIN HYDROCHLORIDE  VANCOMYCIN HYDROCHLORIDE  VANCOMYCIN|INJ\n"
+    ],
+    "rows_sha256": "7085748c0fca56d94715c75289ebe186347ca501b3b7c7759e79457746614682"
+   },
+   "ms": 16.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2141,
+    "output_tokens": 148,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.86,
+   "calls": [
+    {
+     "id": "73sqqt2vr",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT a.product_id, s.duns, s.name, s.country, r.duns as reg_duns, r.name as reg_name, r.masked,\n       a.from_date, a.to_date, a.setid, a.version, a.ops\nFROM made_at a\nJOIN site s ON s.id = a.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE a.product_id = '31722-211'\n\"\"\").df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT a.product_id, s.duns, s.name, s.country, r.duns as reg_duns, r.name as reg_name, r.masked,\n       a.from_date, a.to_date, a.setid, a.version, a.ops\nFROM made_at a\nJOIN site s ON s.id = a.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE a.product_id = '31722-211'\n\"\"\").df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT a.product_id, s.duns, s.name, s.country, r.duns as reg_duns, r.name as reg_name, r.masked,\n       a.from_date, a.to_date, a.setid, a.version, a.ops\nFROM made_at a\nJOIN site s ON s.id = a.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE a.product_id = '31722-211'\n\"\"\").df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id       duns                   name country   reg_duns               reg_name  masked   from_date     to_date                                 setid  version            ops\n0  31722-211  872341023  Aspiro Pharma Limited     IND  872341023  Aspiro Pharma Limited   False  2022-07-22  9999-12-31  3f5dacea-af40-4103-b128-c5e0c0c52fa1        1  [manufacture]\n"
+    ],
+    "rows_sha256": "175f99844533e43922ef111d2cafd4472814fe85966c4f3d97ce236855086d86"
+   },
+   "ms": 56.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2666,
+    "output_tokens": 177,
+    "reasoning_tokens_in_output": 0,
+    "retries": 8
+   },
+   "stop": "tool_calls",
+   "latency_s": 323.39,
+   "calls": [
+    {
+     "id": "k0zaxxgj3",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country, e.id, e.name, e.date as ev_date, eh.from_date\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nWHERE s.duns = '872341023'\n\"\"\").df()\nprint(df.to_string())\n\nev_sites = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns, s.name, e.name\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\n\"\"\").df()\nprint(ev_sites.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country, e.id, e.name, e.date as ev_date, eh.from_date\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nWHERE s.duns = '872341023'\n\"\"\").df()\nprint(df.to_string())\n\nev_sites = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns, s.name, e.name\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\n\"\"\").df()\nprint(ev_sites.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country, e.id, e.name, e.date as ev_date, eh.from_date\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nWHERE s.duns = '872341023'\n\"\"\").df()\nprint(df.to_string())\n\nev_sites = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns, s.name, e.name\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\n\"\"\").df()\nprint(ev_sites.to_string())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [duns, name, country, id, name_1, ev_date, from_date]\nIndex: []\n        duns                           name                                                  name_1\n0  059140764  Baxter Healthcare Corporation  Hurricane Helene floods Baxter North Cove (Marion, NC)\n1  093132819                  Hospira, Inc.       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)\n"
+    ],
+    "rows_sha256": "21fc87ab2a1ea7ecaf996e6429f4ddd437cc14fb7fdb87cd6bf92a9693b7c8b7"
+   },
+   "ms": 24.5,
+   "truncated_for_model": false
+  }
+ ],
+ "final": null,
+ "outcome": "capped_time",
+ "usage": {
+  "input_tokens": 6649,
+  "output_tokens": 405,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "dev-N01",
+ "run": 1,
+ "run_id": "pilot-qwen27b-groq",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 324.89,
+ "cost_usd": 0.0069392,
+ "score": {
+  "qid": "dev-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "VANCOMYCIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "groq/qwen/qwen3.8-27b",
+  "outcome": "capped_time",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 6649,
+  "output_tokens": 405,
+  "cost_usd": 0.0069392,
+  "wall_s": 324.89
+ }
+}

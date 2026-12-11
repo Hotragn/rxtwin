@@ -1,0 +1,162 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 482603065 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/qwen/qwen3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T21:40:24+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1808,
+    "output_tokens": 134,
+    "reasoning_tokens_in_output": 0,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 25.12,
+   "calls": [
+    {
+     "id": "6xzdx8r0h",
+     "name": "run_python",
+     "args": {
+      "code": "q = d = duckdb.sql(\"\"\"\nSELECT p.id\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '482603065'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(q)\nprint(len(q))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = d = duckdb.sql(\"\"\"\nSELECT p.id\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '482603065'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(q)\nprint(len(q))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = d = duckdb.sql(\"\"\"\nSELECT p.id\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '482603065'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(q)\nprint(len(q))"
+    },
+    "rows": [
+     "          id\n0  0517-2310\n1  0517-2325\n2  0517-2340\n3  49230-530\n4  49230-534\n5\n"
+    ],
+    "rows_sha256": "16d213ab39cfcf72cfd90ee99391c1170f381aa727ae472597b7c644fe5e97fe"
+   },
+   "ms": 20.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2225,
+    "output_tokens": 290,
+    "reasoning_tokens_in_output": 0,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.84,
+   "calls": [
+    {
+     "id": "wpkmatd6n",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products' labels in force today name the plant with DUNS 482603065 as a factory: 0517-2310, 0517-2325, 0517-2340, 49230-530, 49230-534.",
+      "cited_keys": [
+       "482603065",
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "count": 5,
+      "keys": [
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "unknown_reason": "",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products' labels in force today name the plant with DUNS 482603065 as a factory: 0517-2310, 0517-2325, 0517-2340, 49230-530, 49230-534.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "482603065",
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4033,
+  "output_tokens": 424,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-P01",
+ "run": 1,
+ "run_id": "pilot-qwen27b-groq",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 36.98,
+ "cost_usd": 0.0049223999999999995,
+ "score": {
+  "qid": "dev-P01",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S482603065",
+  "arm": "C",
+  "run": 1,
+  "model": "groq/qwen/qwen3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4033,
+  "output_tokens": 424,
+  "cost_usd": 0.0049223999999999995,
+  "wall_s": 36.98
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68083-381 (Gland Pharma Limited). Would product 16714-027 ((masked)) be an independent backup today? Give the backup verdict for current product 68083-381 and candidate 16714-027 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/openai/gpt-oss-20b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T20:42:11+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2045,
+    "output_tokens": 438,
+    "reasoning_tokens_in_output": 350,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.83,
+   "calls": [
+    {
+     "id": "fc_790b9ca0-5c4f-4f3f-876a-dec7e18f6de3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68083-381'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN p.id, s.id as site_id, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68083-381'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN p.id, s.id as site_id, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68083-381'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN p.id, s.id as site_id, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "site_id",
+     "s.duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 10.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2313,
+    "output_tokens": 211,
+    "reasoning_tokens_in_output": 119,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 17.53,
+   "calls": [
+    {
+     "id": "fc_d6dcaa92-99f9-4e48-8a72-a91eb76ad4b3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'68083-381'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'68083-381'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'68083-381'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "r.setid",
+     "r.version",
+     "site_id",
+     "s.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "68083-381",
+      "r.setid": "de634e80-328a-4473-b395-0172683a2411",
+      "r.version": 10,
+      "site_id": "S650540227",
+      "s.duns": "650540227"
+     }
+    ],
+    "rows_sha256": "cd7e8e62b399b3368c38b937b93130616ec811e3ff2fa8d61f957128250fe874"
+   },
+   "ms": 9.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2662,
+    "output_tokens": 304,
+    "reasoning_tokens_in_output": 212,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 24.36,
+   "calls": [
+    {
+     "id": "fc_1af4c666-5730-4445-8da7-841b3818c826",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'16714-027'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'16714-027'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'16714-027'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id, r.setid, r.version, s.id as site_id, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "r.setid",
+     "r.version",
+     "site_id",
+     "s.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "16714-027",
+      "r.setid": "4f98e9ed-f7b1-5346-af72-fccb0abf3f4b",
+      "r.version": 3,
+      "site_id": "S650540227",
+      "s.duns": "650540227"
+     }
+    ],
+    "rows_sha256": "b9bef3496ad0cdf43b4c57141b1de3732d2bcba03394278b45566fe441a781a8"
+   },
+   "ms": 6.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3016,
+    "output_tokens": 338,
+    "reasoning_tokens_in_output": 287,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.62,
+   "calls": [
+    {
+     "id": "fc_d7050469-3935-4531-b1b0-0f45dab8665e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "cited_keys": [
+       "650540227"
+      ],
+      "count": -1,
+      "keys": [],
+      "unknown_reason": "",
+      "verdict": "SAME_PLANT"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "650540227"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10036,
+  "output_tokens": 1291,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "dev-B01",
+ "run": 1,
+ "run_id": "smoke-litellm",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 63.37,
+ "cost_usd": null,
+ "score": {
+  "qid": "dev-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "IRINOTECAN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "groq/openai/gpt-oss-20b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10036,
+  "output_tokens": 1291,
+  "cost_usd": null,
+  "wall_s": 63.37
+ }
+}

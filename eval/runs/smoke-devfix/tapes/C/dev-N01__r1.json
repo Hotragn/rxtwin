@@ -1,0 +1,485 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 87944-001 (Resor Labs). Today, name the nearest independent source for 87944-001. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T15:53:50+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "recovered_tool_call": 1
+   },
+   "stop": "tool_calls_recovered",
+   "latency_s": 2.14,
+   "calls": [
+    {
+     "id": "recovered_2_1",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime, json, sys, math, itertools, re, collections, numpy as np\n# Load tables already available as DataFrames.\n# Let's inspect product table for the given NDC.\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id = '87944-001'\").df()\nproduct.head()\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime, json, sys, math, itertools, re, collections, numpy as np\n# Load tables already available as DataFrames.\n# Let's inspect product table for the given NDC.\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id = '87944-001'\").df()\nproduct.head()\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime, json, sys, math, itertools, re, collections, numpy as np\n# Load tables already available as DataFrames.\n# Let's inspect product table for the given NDC.\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id = '87944-001'\").df()\nproduct.head()\n"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 8.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1749,
+    "output_tokens": 25,
+    "reasoning_tokens_in_output": 12,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 13.54,
+   "calls": [
+    {
+     "id": "fc_4143a37f-bea6-4a21-b4d3-a0b4110ff444",
+     "name": "run_python",
+     "args": {
+      "code": "product"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "product"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "product"
+    },
+    "rows": [
+     "          id            name         generic                                 setid route dosage_form marketing_category  labeler_id             drug_id\n0  87944-001  Selenious acid  Selenious acid  5a55c7ab-4db0-340c-e063-6394a90a3b31                                       L124678720  SELENIOUS ACID|INJ\n"
+    ],
+    "rows_sha256": "d40f46c5558659a0a01ce8c875558312a2c831ef5430fb04b81139d370c27593"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 1917,
+    "output_tokens": 514,
+    "reasoning_tokens_in_output": 501,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 17.94,
+   "calls": [
+    {
+     "id": "fc_0fe9619f-fee7-4b7b-98d2-6dba53cb4759",
+     "name": "run_python",
+     "args": {
+      "code": "from datetime import date\ntoday = '2026-12-10'\n# Get MADE_AT entries for product 87944-001 where from_date <= today < to_date\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "from datetime import date\ntoday = '2026-12-10'\n# Get MADE_AT entries for product 87944-001 where from_date <= today < to_date\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "from datetime import date\ntoday = '2026-12-10'\n# Get MADE_AT entries for product 87944-001 where from_date <= today < to_date\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 65.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2180,
+    "output_tokens": 628,
+    "reasoning_tokens_in_output": 615,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.7,
+   "calls": [
+    {
+     "id": "fc_fd7da9d5-5da6-48bc-9af9-b95943f3d91a",
+     "name": "run_python",
+     "args": {
+      "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 13.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2359,
+    "output_tokens": 504,
+    "reasoning_tokens_in_output": 501,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.4,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 2378,
+    "output_tokens": 504,
+    "reasoning_tokens_in_output": 443,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 19.7,
+   "calls": [
+    {
+     "id": "fc_c7118532-b074-443d-b365-f89c81cf4c2d",
+     "name": "run_python",
+     "args": {
+      "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "same_drug = duckdb.sql(\"SELECT id FROM product WHERE drug_id = 'SELENIOUS ACID|INJ' AND id <> '87944-001'\").df()\nsame_drug"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 28.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 2557,
+    "output_tokens": 447,
+    "reasoning_tokens_in_output": 434,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 23.4,
+   "calls": [
+    {
+     "id": "fc_2be62a74-dc07-40ea-a7d7-7bb6519462ab",
+     "name": "run_python",
+     "args": {
+      "code": "made_all = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '87944-001'\").df()\nmade_all"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "made_all = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '87944-001'\").df()\nmade_all"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "made_all = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '87944-001'\").df()\nmade_all"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 20.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 2702,
+    "output_tokens": 480,
+    "reasoning_tokens_in_output": 467,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 23.58,
+   "calls": [
+    {
+     "id": "fc_759f8b35-e777-48e5-a1c3-368534ce919d",
+     "name": "run_python",
+     "args": {
+      "code": "today='2026-12-10'\nfactory_products = duckdb.sql(f\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nfactory_products.head()"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "today='2026-12-10'\nfactory_products = duckdb.sql(f\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nfactory_products.head()"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "today='2026-12-10'\nfactory_products = duckdb.sql(f\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nfactory_products.head()"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 52.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 2894,
+    "output_tokens": 611,
+    "reasoning_tokens_in_output": 598,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 24.77,
+   "calls": [
+    {
+     "id": "fc_d17e7638-8740-4132-8949-b902744bfc15",
+     "name": "run_python",
+     "args": {
+      "code": "subs = duckdb.sql(\"SELECT drug_id_b FROM substitute WHERE drug_id_a = 'SELENIOUS ACID|INJ'\").df()\nsubs"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "subs = duckdb.sql(\"SELECT drug_id_b FROM substitute WHERE drug_id_a = 'SELENIOUS ACID|INJ'\").df()\nsubs"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "subs = duckdb.sql(\"SELECT drug_id_b FROM substitute WHERE drug_id_a = 'SELENIOUS ACID|INJ'\").df()\nsubs"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 3047,
+    "output_tokens": 325,
+    "reasoning_tokens_in_output": 253,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 28.26,
+   "calls": [
+    {
+     "id": "fc_54c14925-a291-49de-8e17-64db6cb394c4",
+     "name": "run_python",
+     "args": {
+      "code": "today='2026-12-10'\nmade_current = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade_current"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "today='2026-12-10'\nmade_current = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade_current"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "today='2026-12-10'\nmade_current = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='87944-001' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmade_current"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 15.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 3249,
+    "output_tokens": 817,
+    "reasoning_tokens_in_output": 712,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 27.29,
+   "calls": [
+    {
+     "id": "fc_08c69a9d-0548-4a7e-8871-9228444034d3",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No independent source is available because there are no other products of the same drug or a substitute drug that have a factory listed on their current label.",
+      "cited_keys": [],
+      "count": -1,
+      "keys": [],
+      "unknown_reason": "No other product with factories found for the same drug or a substitute drug.",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No independent source is available because there are no other products of the same drug or a substitute drug that have a factory listed on their current label.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "No other product with factories found for the same drug or a substitute drug."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 25032,
+  "output_tokens": 4855,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "dev-N01",
+ "run": 1,
+ "run_id": "smoke-devfix",
+ "store_sha256": "230670a83b4a20067057eb5f96ab58a81c1990c56582ef0e11d79b899df781fd",
+ "wall_s": 183.94,
+ "cost_usd": 0.011707609999999999,
+ "score": {
+  "qid": "dev-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "SELENIOUS ACID|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 25032,
+  "output_tokens": 4855,
+  "cost_usd": 0.011707609999999999,
+  "wall_s": 183.94
+ }
+}

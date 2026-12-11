@@ -1,0 +1,355 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store have a label in force today that names two or more factories? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/qwen/qwen3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T21:43:45+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 146,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.2,
+   "calls": [
+    {
+     "id": "bdx2b6hgs",
+     "name": "run_python",
+     "args": {
+      "code": "res = duckdb.sql(\"\"\"\nWITH current_made AS (\n    SELECT product_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "res = duckdb.sql(\"\"\"\nWITH current_made AS (\n    SELECT product_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "res = duckdb.sql(\"\"\"\nWITH current_made AS (\n    SELECT product_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\").df()\nprint(res)"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_yfj0glsy/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    res = duckdb.sql(\"\"\"\n        ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_yfj0glsy/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Referenced column \"site_id\" not found in FROM clause!\nCandidate bindings: \"product_id\"\n"
+   },
+   "ms": 11.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2464,
+    "output_tokens": 70,
+    "reasoning_tokens_in_output": 0,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.83,
+   "calls": [
+    {
+     "id": "9yazp7745",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nprint(pd.read_csv('/dev/stdin', nrows=0) if False else '')\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nprint(pd.read_csv('/dev/stdin', nrows=0) if False else '')\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nprint(pd.read_csv('/dev/stdin', nrows=0) if False else '')\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df()\nprint(df)"
+    },
+    "rows": [
+     "\n  product_id     site_id   from_date     to_date                                 setid  version                                                    ops\n0  0003-2187  S338336589  2025-11-18  9999-12-31  0836c6ac-ee37-5640-2fed-a3185a0b16eb       35                                [analysis, manufacture]\n1  0004-0298  S315028860  2026-08-10  9999-12-31  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       51                                [analysis, manufacture]\n2  0008-0100  S054065909  2026-02-09  9999-12-31  cc7014b1-c775-411d-b374-8113248b4077        8         [analysis, api manufacture, manufacture, pack]\n3  0008-0423  S618054084  2022-11-23  9999-12-31  6d0f94b4-82ca-37c7-edb0-4f0702cf6c8d        7  [analysis, api manufacture, label, manufacture, pack]\n4  0008-4001  S313270016  2025-12-23  9999-12-31  f39b3e7d-39d2-4c8a-9974-4ab885241880       24                   [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "80558ea0a2a08c494329403eed350ba992cfea03318aac4b214bf96f742d0cf4"
+   },
+   "ms": 12.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3174,
+    "output_tokens": 68,
+    "reasoning_tokens_in_output": 0,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 19.53,
+   "calls": [
+    {
+     "id": "k068tmph8",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 3\").df()\nprint({c: df.dtypes[c] for c in df.columns})\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 3\").df()\nprint({c: df.dtypes[c] for c in df.columns})\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at LIMIT 3\").df()\nprint({c: df.dtypes[c] for c in df.columns})\nprint(df)"
+    },
+    "rows": [
+     "{'product_id': <StringDtype(storage='python', na_value=nan)>, 'site_id': <StringDtype(storage='python', na_value=nan)>, 'from_date': <StringDtype(storage='python', na_value=nan)>, 'to_date': <StringDtype(storage='python', na_value=nan)>, 'setid': <StringDtype(storage='python', na_value=nan)>, 'version': dtype('int64'), 'ops': dtype('O')}\n  product_id     site_id   from_date     to_date                                 setid  version                                             ops\n0  0003-2187  S338336589  2025-11-18  9999-12-31  0836c6ac-ee37-5640-2fed-a3185a0b16eb       35                         [analysis, manufacture]\n1  0004-0298  S315028860  2026-08-10  9999-12-31  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       51                         [analysis, manufacture]\n2  0008-0100  S054065909  2026-02-09  9999-12-31  cc7014b1-c775-411d-b374-8113248b4077        8  [analysis, api manufacture, manufacture, pack]\n"
+    ],
+    "rows_sha256": "17e4bceb11128bc9f8cf0f836c02d6ed89b3d63b0e5d52597f2a5ed95eda8bf4"
+   },
+   "ms": 108.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3792,
+    "output_tokens": 87,
+    "reasoning_tokens_in_output": 0,
+    "retries": 2
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.79,
+   "calls": [
+    {
+     "id": "rdn7cjp5f",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at\").df()\nprint(df.dtypes)\nprint(df[['product_id','site_id','from_date','to_date','setid','version','ops']].head(20))\nprint(df.isnull().sum())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at\").df()\nprint(df.dtypes)\nprint(df[['product_id','site_id','from_date','to_date','setid','version','ops']].head(20))\nprint(df.isnull().sum())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\ndf = duckdb.sql(\"SELECT * FROM made_at\").df()\nprint(df.dtypes)\nprint(df[['product_id','site_id','from_date','to_date','setid','version','ops']].head(20))\nprint(df.isnull().sum())"
+    },
+    "rows": [
+     "product_id       str\nsite_id          str\nfrom_date        str\nto_date          str\nsetid            str\nversion        int64\nops           object\ndtype: object\n   product_id     site_id   from_date     to_date                                 setid  version                                                    ops\n0   0003-2187  S338336589  2025-11-18  9999-12-31  0836c6ac-ee37-5640-2fed-a3185a0b16eb       35                                [analysis, manufacture]\n1   0004-0298  S315028860  2026-08-10  9999-12-31  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       51                                [analysis, manufacture]\n2   0008-0100  S054065909  2026-02-09  9999-12-31  cc7014b1-c775-411d-b374-8113248b4077        8         [analysis, api manufacture, manufacture, pack]\n3   0008-0423  S618054084  2022-11-23  9999-12-31  6d0f94b4-82ca-37c7-edb0-4f0702cf6c8d        7  [analysis, api manufacture, label, manufacture, pack]\n4   0008-4001  S313270016  2025-12-23  9999-12-31  f39b3e7d-39d2-4c8a-9974-4ab885241880       24                   [analysis, label, manufacture, pack]\n5   0008-4510  S054065909  2025-12-22  9999-12-31  32fd2bb2-1cfa-4250-feb8-d7956c794e05       19               [analysis, api manufacture, manufacture]\n6   0008-4990  S338336589  2025-11-19  9999-12-31  2ccdb48e-c14a-4eeb-348c-4920ccfd7465       50                          [analysis, manufacture, pack]\n7   0008-4990  S542812040  2025-11-19  9999-12-31  2ccdb48e-c14a-4eeb-348c-4920ccfd7465       50                   [analysis, label, manufacture, pack]\n8   0008-4994  S542812040  2025-11-19  9999-12-31  fd826e47-1b77-4ffd-bb22-fda3379903b0       15                   [analysis, label, manufacture, pack]\n9   0009-0003  S618054084  2025-12-16  9999-12-31  cd99be87-c8d9-48d6-a8e5-e081052e3f19       35  [analysis, api manufacture, label, manufacture, pack]\n10  0009-0005  S618054084  2026-10-08  9999-12-31  65eefd58-b166-4d71-ade6-45c8fdf86922       31         [analysis, api manufacture, manufacture, pack]\n11  0009-0011  S618054084  2026-10-08  9999-12-31  65eefd58-b166-4d71-ade6-45c8fdf86922       31         [analysis, api manufacture, manufacture, pack]\n12  0009-0013  S618054084  2026-10-08  9999-12-31  65eefd58-b166-4d71-ade6-45c8fdf86922       31         [analysis, api manufacture, manufacture, pack]\n13  0009-0016  S618054084  2026-10-08  9999-12-31  65eefd58-b166-4d71-ade6-45c8fdf86922       31         [analysis, api manufacture, manufacture, pack]\n14  0009-0018  S618054084  2025-12-16  9999-12-31  cd99be87-c8d9-48d6-a8e5-e081052e3f19       35  [analysis, api manufacture, label, manufacture, pack]\n15  0009-0039  S618054084  2025-12-16  9999-12-31  cd99be87-c8d9-48d6-a8e5-e081052e3f19       35  [analysis, api manufacture, label, manufacture, pack]\n16  0009-0039  S618054084  2026-06-26  9999-12-31  7271310c-7764-4812-aa30-a5e90987c7a9       12  [analysis, api manufacture, label, manufacture, pack]\n17  0009-0047  S618054084  2025-12-16  9999-12-31  cd99be87-c8d9-48d6-a8e5-e081052e3f19       35  [analysis, api manufacture, label, manufacture, pack]\n18  0009-0047  S618054084  2026-06-26  9999-12-31  7271310c-7764-4812-aa30-a5e90987c7a9       12  [analysis, api manufacture, label, manufacture, pack]\n19  0009-0082  S676190889  2026-05-13  9999-12-31  e518dfc6-7e93-4fee-a66c-51e1ab71c056       37                   [analysis, label, manufacture, pack]\nproduct_id    0\nsite_id       0\nfrom_date     0\nto_date       0\nsetid         0\nversion       0\nops           0\ndtype: int64\n"
+    ],
+    "rows_sha256": "d105eccc31bd1fe51a704cae12c1543aec21905dc0987c4872de8b8cf89e72a1"
+   },
+   "ms": 41.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 6065,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 0,
+    "retries": 4
+   },
+   "stop": "tool_calls",
+   "latency_s": 35.72,
+   "calls": [
+    {
+     "id": "2725kzmna",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df()\ndf2 = duckdb.sql(\"SELECT * FROM made_at WHERE 1=0\").df()\ndf3 = duckdb.sql(\"SELECT 'test' AS x\").df()\ndf4 = duckdb.sql(\"SELECT 1 AS n\").df()\nprint(df)\nprint(df3)\nprint(df4)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df()\ndf2 = duckdb.sql(\"SELECT * FROM made_at WHERE 1=0\").df()\ndf3 = duckdb.sql(\"SELECT 'test' AS x\").df()\ndf4 = duckdb.sql(\"SELECT 1 AS n\").df()\nprint(df)\nprint(df3)\nprint(df4)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df()\ndf2 = duckdb.sql(\"SELECT * FROM made_at WHERE 1=0\").df()\ndf3 = duckdb.sql(\"SELECT 'test' AS x\").df()\ndf4 = duckdb.sql(\"SELECT 1 AS n\").df()\nprint(df)\nprint(df3)\nprint(df4)"
+    },
+    "rows": [
+     "   count_star()\n0          6296\n      x\n0  test\n   n\n0  1\n"
+    ],
+    "rows_sha256": "dcf6d9cbe234bec6649c3ddaf4086b21841809cbc4866251104f5228ba586bf8"
+   },
+   "ms": 40.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 6389,
+    "output_tokens": 153,
+    "reasoning_tokens_in_output": 0,
+    "retries": 5
+   },
+   "stop": "tool_calls",
+   "latency_s": 103.77,
+   "calls": [
+    {
+     "id": "xnp1xhcpa",
+     "name": "run_python",
+     "args": {
+      "code": "sql = \"\"\"\nWITH current_made AS (\n    SELECT product_id, site_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = \"\"\"\nWITH current_made AS (\n    SELECT product_id, site_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = \"\"\"\nWITH current_made AS (\n    SELECT product_id, site_id\n    FROM made_at\n    WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\n),\ncnt AS (\n    SELECT product_id, COUNT(DISTINCT site_id) AS n\n    FROM current_made\n    GROUP BY product_id\n)\nSELECT COUNT(*) AS products_with_2plus\nFROM cnt\nWHERE n >= 2\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)"
+    },
+    "rows": [
+     "   products_with_2plus\n0                  601\n"
+    ],
+    "rows_sha256": "1c6dedae37dd5e8e6d1e5eca8f4004cc14f2bc3623df1fd1c44adcb4c5c81989"
+   },
+   "ms": 40.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 6786,
+    "output_tokens": 478,
+    "reasoning_tokens_in_output": 0,
+    "retries": 6
+   },
+   "stop": "tool_calls",
+   "latency_s": 212.86,
+   "calls": [
+    {
+     "id": "9a6tpmdnm",
+     "name": "run_python",
+     "args": {
+      "code": "# Sanity-check: verify date filter logic and check boundary cases\n# to_date is exclusive, from_date is inclusive\nimport pandas as pd\n\ndf = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date,\n       CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS in_force\nFROM made_at\n\"\"\").df()\n\n# Check: is to_date ever 9999-12-31? (these are always \"current\")\nprint(\"Distinct to_date values >= 2026-12-10:\")\nprint(sorted(df[df.to_date > '2026-12-10'].to_date.unique()))\n\n# Count rows in force today\nin_force = df[df.in_force == 1]\nprint(f\"\\nTotal rows in force today: {len(in_force)}\")\nprint(f\"Products in force today: {in_force.product_id.nunique()}\")\n\n# Per product distinct site count\nper = in_force.groupby('product_id').site_id.nunique()\nprint(f\"\\nProducts with >= 2 distinct factories: {(per >= 2).sum()}\")\nprint(f\"Products with exactly 1 factory: {(per == 1).sum()}\")\nprint(f\"Total products: {len(per)}\")\n\n# Check for any edge cases: from_date = 2026-12-10 (inclusive, should count)\nedge = df[(df.from_date == '2026-12-10')]\nprint(f\"\\nRows with from_date = 2026-12-10: {len(edge)}\")\n# to_date = 2026-12-10 (exclusive, should NOT count)\nedge2 = df[(df.to_date == '2026-12-10')]\nprint(f\"Rows with to_date = 2026-12-10: {len(edge2)}\")"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Sanity-check: verify date filter logic and check boundary cases\n# to_date is exclusive, from_date is inclusive\nimport pandas as pd\n\ndf = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date,\n       CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS in_force\nFROM made_at\n\"\"\").df()\n\n# Check: is to_date ever 9999-12-31? (these are always \"current\")\nprint(\"Distinct to_date values >= 2026-12-10:\")\nprint(sorted(df[df.to_date > '2026-12-10'].to_date.unique()))\n\n# Count rows in force today\nin_force = df[df.in_force == 1]\nprint(f\"\\nTotal rows in force today: {len(in_force)}\")\nprint(f\"Products in force today: {in_force.product_id.nunique()}\")\n\n# Per product distinct site count\nper = in_force.groupby('product_id').site_id.nunique()\nprint(f\"\\nProducts with >= 2 distinct factories: {(per >= 2).sum()}\")\nprint(f\"Products with exactly 1 factory: {(per == 1).sum()}\")\nprint(f\"Total products: {len(per)}\")\n\n# Check for any edge cases: from_date = 2026-12-10 (inclusive, should count)\nedge = df[(df.from_date == '2026-12-10')]\nprint(f\"\\nRows with from_date = 2026-12-10: {len(edge)}\")\n# to_date = 2026-12-10 (exclusive, should NOT count)\nedge2 = df[(df.to_date == '2026-12-10')]\nprint(f\"Rows with to_date = 2026-12-10: {len(edge2)}\")"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Sanity-check: verify date filter logic and check boundary cases\n# to_date is exclusive, from_date is inclusive\nimport pandas as pd\n\ndf = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date,\n       CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS in_force\nFROM made_at\n\"\"\").df()\n\n# Check: is to_date ever 9999-12-31? (these are always \"current\")\nprint(\"Distinct to_date values >= 2026-12-10:\")\nprint(sorted(df[df.to_date > '2026-12-10'].to_date.unique()))\n\n# Count rows in force today\nin_force = df[df.in_force == 1]\nprint(f\"\\nTotal rows in force today: {len(in_force)}\")\nprint(f\"Products in force today: {in_force.product_id.nunique()}\")\n\n# Per product distinct site count\nper = in_force.groupby('product_id').site_id.nunique()\nprint(f\"\\nProducts with >= 2 distinct factories: {(per >= 2).sum()}\")\nprint(f\"Products with exactly 1 factory: {(per == 1).sum()}\")\nprint(f\"Total products: {len(per)}\")\n\n# Check for any edge cases: from_date = 2026-12-10 (inclusive, should count)\nedge = df[(df.from_date == '2026-12-10')]\nprint(f\"\\nRows with from_date = 2026-12-10: {len(edge)}\")\n# to_date = 2026-12-10 (exclusive, should NOT count)\nedge2 = df[(df.to_date == '2026-12-10')]\nprint(f\"Rows with to_date = 2026-12-10: {len(edge2)}\")"
+    },
+    "rows": [
+     "Distinct to_date values >= 2026-12-10:\n['9999-12-31']\n\nTotal rows in force today: 5836\nProducts in force today: 4732\n\nProducts with >= 2 distinct factories: 601\nProducts with exactly 1 factory: 4131\nTotal products: 4732\n\nRows with from_date = 2026-12-10: 0\nRows with to_date = 2026-12-10: 0\n"
+    ],
+    "rows_sha256": "a853cec372d43827110d80205f49ed27fe2614165ab1773238159a4385d1432c"
+   },
+   "ms": 49.0,
+   "truncated_for_model": false
+  }
+ ],
+ "final": null,
+ "outcome": "capped_time",
+ "usage": {
+  "input_tokens": 30465,
+  "output_tokens": 1111,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "dev-KS01",
+ "run": 1,
+ "run_id": "pilot-qwen27b-groq",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 395.0,
+ "cost_usd": 0.028816,
+ "score": {
+  "qid": "dev-KS01",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "groq/qwen/qwen3.8-27b",
+  "outcome": "capped_time",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 30465,
+  "output_tokens": 1111,
+  "cost_usd": 0.028816,
+  "wall_s": 395.0
+ }
+}

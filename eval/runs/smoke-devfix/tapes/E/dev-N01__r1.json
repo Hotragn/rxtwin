@@ -1,0 +1,176 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 87944-001 (Resor Labs). Today, name the nearest independent source for 87944-001. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T15:51:20+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2176,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.64,
+   "calls": [
+    {
+     "id": "fc_feee77ae-0ef5-4ac6-93bc-2f774bac7dc6",
+     "name": "nearest_independent_source",
+     "args": {
+      "limit": 5,
+      "ndc": "87944-001"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "limit": 5,
+    "ndc": "87944-001"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "87944-001",
+     "on_date": null,
+     "avoid_event": null,
+     "limit": 5
+    },
+    "template_id": "nearest_independent_source@a493f57017e5",
+    "rows": [
+     {
+      "ndc": "87944-001",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S144868017"
+      ],
+      "avoid_registrants": [
+       "R144868017"
+      ],
+      "verdict": "NONE_FOUND",
+      "candidate_ndc": null,
+      "candidate_name": null,
+      "candidate_labeler": null,
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "hops": null,
+      "same_drug": null,
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "74e72d82860d36f0495020d63151459601aa744f58b50dceecb96ecb0d242b96",
+    "verdict": "NONE_FOUND",
+    "note": "No product of the same drug or of one therapeutic substitute names an independent factory on that date."
+   },
+   "ms": 33.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2467,
+    "output_tokens": 191,
+    "reasoning_tokens_in_output": 94,
+    "retries": 4
+   },
+   "stop": "tool_calls",
+   "latency_s": 22.87,
+   "calls": [
+    {
+     "id": "fc_ef249fd8-a90c-4ba3-94d4-4a364f6f84da",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for product 87944-001 on the current date.",
+      "cited_keys": [
+       "87944-001"
+      ],
+      "count": -1,
+      "keys": [],
+      "unknown_reason": "Nearest independent source search returned NONE_FOUND, meaning no product with a separate factory meets the criteria.",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for product 87944-001 on the current date.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "87944-001"
+  ],
+  "unknown_reason": "Nearest independent source search returned NONE_FOUND, meaning no product with a separate factory meets the criteria."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4643,
+  "output_tokens": 300,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-N01",
+ "run": 1,
+ "run_id": "smoke-devfix",
+ "store_sha256": "230670a83b4a20067057eb5f96ab58a81c1990c56582ef0e11d79b899df781fd",
+ "wall_s": 23.54,
+ "cost_usd": 0.00174519,
+ "score": {
+  "qid": "dev-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "SELENIOUS ACID|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4643,
+  "output_tokens": 300,
+  "cost_usd": 0.00174519,
+  "wall_s": 23.54
+ }
+}

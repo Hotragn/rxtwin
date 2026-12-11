@@ -49,3 +49,7 @@ Written before any test-set run on Cerebras.
 - **Reporting:** apart from the primary. The pre-registered decision words are applied to it as well, but labeled as a second-model result, never pooled with the primary.
 - **Why this model:** it is the other open-weight model Cerebras serves with tool calling, and it was the original pilot model on Groq. It tests whether the primary result depends on one model.
 - **Nothing else changes.** No question, key, prompt, tool schema or scoring rule.
+
+### 2b. Fri Dec 11: the judge check uses a fresh cache
+
+`python -m eval.run --check 10` (make eval-check) now caches into its own run folder, so a judge's run always calls the judge's own model and never reads our recorded responses. This changes no test run. File: eval/run.py, new hash in eval/amendments.json.

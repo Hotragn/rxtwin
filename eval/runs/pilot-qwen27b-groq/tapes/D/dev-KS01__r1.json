@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store have a label in force today that names two or more factories? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/qwen/qwen3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T21:42:56+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2378,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.7,
+   "calls": [
+    {
+     "id": "125xtj3hr",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[ma:MADE_AT]->(s:Site)\nWHERE ma.from <= date('2026-12-10') AND date('2026-12-10') < ma.to\nWITH p, count(DISTINCT s) AS factories\nWHERE factories >= 2\nRETURN count(p) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[ma:MADE_AT]->(s:Site)\nWHERE ma.from <= date('2026-12-10') AND date('2026-12-10') < ma.to\nWITH p, count(DISTINCT s) AS factories\nWHERE factories >= 2\nRETURN count(p) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[ma:MADE_AT]->(s:Site)\nWHERE ma.from <= date('2026-12-10') AND date('2026-12-10') < ma.to\nWITH p, count(DISTINCT s) AS factories\nWHERE factories >= 2\nRETURN count(p) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 601
+     }
+    ],
+    "rows_sha256": "2c43a8ffcdeaa951648599cd28d2b9176543bc8ea6c4cb7f07356b5e0fed4751"
+   },
+   "ms": 43.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2692,
+    "output_tokens": 121,
+    "reasoning_tokens_in_output": 0,
+    "retries": 4
+   },
+   "stop": "tool_calls",
+   "latency_s": 47.45,
+   "calls": [
+    {
+     "id": "5k0exnf3w",
+     "name": "submit_answer",
+     "args": {
+      "answer": "601 products have a label in force today (2026-12-10) that names two or more distinct factories.",
+      "cited_keys": [],
+      "count": 601,
+      "keys": [],
+      "unknown_reason": "",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "601 products have a label in force today (2026-12-10) that names two or more distinct factories.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 601,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5070,
+  "output_tokens": 226,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-KS01",
+ "run": 1,
+ "run_id": "pilot-qwen27b-groq",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 48.2,
+ "cost_usd": 0.00496,
+ "score": {
+  "qid": "dev-KS01",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "groq/qwen/qwen3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5070,
+  "output_tokens": 226,
+  "cost_usd": 0.00496,
+  "wall_s": 48.2
+ }
+}

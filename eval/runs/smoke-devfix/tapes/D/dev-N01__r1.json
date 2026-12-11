@@ -1,0 +1,286 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 87944-001 (Resor Labs). Today, name the nearest independent source for 87944-001. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T15:44:53+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2044,
+    "output_tokens": 445,
+    "reasoning_tokens_in_output": 370,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 15.38,
+   "calls": [
+    {
+     "id": "fc_4f92071e-cff1-4dda-9564-8f314a5f7824",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '87944-001'})-[:MADE_AT]->(s:Site) RETURN p.id AS ndc, s.id AS duns, s.name AS name, s.country AS country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '87944-001'})-[:MADE_AT]->(s:Site) RETURN p.id AS ndc, s.id AS duns, s.name AS name, s.country AS country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '87944-001'})-[:MADE_AT]->(s:Site) RETURN p.id AS ndc, s.id AS duns, s.name AS name, s.country AS country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "ndc": "87944-001",
+      "duns": "S144868017",
+      "name": "Apertus Pharmaceuticals, LLC",
+      "country": null
+     }
+    ],
+    "rows_sha256": "13ff1c955a40f47d5cb96069ed1ef591d1989b1f6c33ff819b328f7bb2066f8b",
+    "notifications": [
+     {
+      "code": "Neo.ClientNotification.Statement.UnknownPropertyKeyWarning",
+      "gql_status": "01N52",
+      "severity": "WARNING",
+      "category": "UNRECOGNIZED",
+      "title": "Unknown property key",
+      "description": "The property key `country` does not exist in this database.",
+      "remedy": "Check the spelling; the key exists after the first write that sets it."
+     }
+    ]
+   },
+   "ms": 10.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2395,
+    "output_tokens": 235,
+    "reasoning_tokens_in_output": 219,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.82,
+   "calls": [
+    {
+     "id": "fc_80715361-2820-48b6-a184-629e7c0069bb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'87944-001'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'87944-001'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'87944-001'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "drug_id",
+     "drug_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "drug_id": "SELENIOUS ACID|INJ",
+      "drug_name": "SELENIOUS ACID"
+     }
+    ],
+    "rows_sha256": "db33bf9bc5ac2a20db85fde06bb3d059a4bb343cdbbd5923ad78054220826673"
+   },
+   "ms": 7.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2609,
+    "output_tokens": 308,
+    "reasoning_tokens_in_output": 208,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 23.17,
+   "calls": [
+    {
+     "id": "fc_c3a9d954-6f4f-4400-8078-3181c8176ad7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'87944-001'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= coalesce(s.from, date('1900-01-01')) AND date('2026-12-10') < coalesce(s.to, date('9999-12-31')) RETURN s.id AS duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'87944-001'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= coalesce(s.from, date('1900-01-01')) AND date('2026-12-10') < coalesce(s.to, date('9999-12-31')) RETURN s.id AS duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'87944-001'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= coalesce(s.from, date('1900-01-01')) AND date('2026-12-10') < coalesce(s.to, date('9999-12-31')) RETURN s.id AS duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S144868017"
+     }
+    ],
+    "rows_sha256": "cff0cf4b33f3ff28cd06bf42cd396da95df3e44c2d6e7da69feec5cf612b9f11"
+   },
+   "ms": 39.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2909,
+    "output_tokens": 276,
+    "reasoning_tokens_in_output": 217,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 327.56,
+   "calls": [
+    {
+     "id": "fc_7b685076-2398-412d-9c76-2a1b43c38a3c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id:'S144868017'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id:'S144868017'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id:'S144868017'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R144868017",
+      "reg_name": "Apertus Pharmaceuticals, LLC"
+     }
+    ],
+    "rows_sha256": "af3bd763b3a323cc9a1a5ab1d3ee6c0c4390e27636e8e8b44832ae120f4b9b41"
+   },
+   "ms": 137.0,
+   "truncated_for_model": false
+  }
+ ],
+ "final": null,
+ "outcome": "capped_time",
+ "usage": {
+  "input_tokens": 9957,
+  "output_tokens": 1264,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "dev-N01",
+ "run": 1,
+ "run_id": "smoke-devfix",
+ "store_sha256": "230670a83b4a20067057eb5f96ab58a81c1990c56582ef0e11d79b899df781fd",
+ "wall_s": 387.13,
+ "cost_usd": 0.00418325,
+ "score": {
+  "qid": "dev-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "SELENIOUS ACID|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "capped_time",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 9957,
+  "output_tokens": 1264,
+  "cost_usd": 0.00418325,
+  "wall_s": 387.13
+ }
+}

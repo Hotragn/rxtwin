@@ -1,0 +1,500 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0597-7705 (Boehringer Ingelheim Pharmaceuticals, Inc.). Would product 50222-362 (LEO Pharma Inc.) be an independent backup on 2024-09-26? Give the backup verdict for current product 0597-7705 and candidate 50222-362 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T15:41:25+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 215,
+    "reasoning_tokens_in_output": 187,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.86,
+   "calls": [
+    {
+     "id": "fc_20034481-2556-48fe-889f-b656ca7d82b1",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 1580,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 688,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 11500,
+       "properties": {
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "setid": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 713,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 1144,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "d372048a7a32be0c6603e0c402251c56891bfef7db24f90415c89e3cdd37a70c"
+   },
+   "ms": 275.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2764,
+    "output_tokens": 349,
+    "reasoning_tokens_in_output": 255,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 22.08,
+   "calls": [
+    {
+     "id": "fc_7fc3d621-1c9e-4ee6-8883-113df3709136",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0597-7705'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) WHERE $date >= p.MADE_AT.from AND $date < p.MADE_AT.to RETURN s.id AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0597-7705'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) WHERE $date >= p.MADE_AT.from AND $date < p.MADE_AT.to RETURN s.id AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0597-7705'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) WHERE $date >= p.MADE_AT.from AND $date < p.MADE_AT.to RETURN s.id AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "error": "Error: semantic error: ParameterMissing: Expected parameter(s): from, to, date",
+    "rows": []
+   },
+   "ms": 9.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2988,
+    "output_tokens": 236,
+    "reasoning_tokens_in_output": 149,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 25.03,
+   "calls": [
+    {
+     "id": "fc_cf7863c2-a3c3-43ce-a98f-ff178c052ea1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0597-7705'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0597-7705'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0597-7705'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S340700520",
+      "name": "Boehringer Ingelheim Pharma GmbH and Co. KG"
+     }
+    ],
+    "rows_sha256": "2763508806ad8bb9c5de3ffffcc2b41d7f93712f62d10a03b5c80abdebf75c12"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3277,
+    "output_tokens": 205,
+    "reasoning_tokens_in_output": 122,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 26.0,
+   "calls": [
+    {
+     "id": "fc_85b14266-e845-4083-b3c3-6e7186e2f29e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50222-362'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50222-362'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50222-362'})-[r:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= r.from AND date('2024-09-26') < r.to RETURN s.id AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S340700520",
+      "name": "Boehringer Ingelheim Pharma GmbH and Co. KG"
+     }
+    ],
+    "rows_sha256": "2763508806ad8bb9c5de3ffffcc2b41d7f93712f62d10a03b5c80abdebf75c12"
+   },
+   "ms": 10.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3564,
+    "output_tokens": 371,
+    "reasoning_tokens_in_output": 284,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 28.27,
+   "calls": [
+    {
+     "id": "fc_7fcf8bf4-f84f-40ae-bc91-8112ab62f7f1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is SAME_PLANT.",
+      "cited_keys": [
+       "0597-7705",
+       "50222-362",
+       "S340700520"
+      ],
+      "count": -1,
+      "keys": [],
+      "unknown_reason": "",
+      "verdict": "SAME_PLANT"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0597-7705",
+   "50222-362",
+   "S340700520"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14663,
+  "output_tokens": 1376,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "dev-B01",
+ "run": 1,
+ "run_id": "smoke-devfix",
+ "store_sha256": "230670a83b4a20067057eb5f96ab58a81c1990c56582ef0e11d79b899df781fd",
+ "wall_s": 114.54,
+ "cost_usd": 0.00581575,
+ "score": {
+  "qid": "dev-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "SPESOLIMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 1,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 14663,
+  "output_tokens": 1376,
+  "cost_usd": 0.00581575,
+  "wall_s": 114.54
+ }
+}

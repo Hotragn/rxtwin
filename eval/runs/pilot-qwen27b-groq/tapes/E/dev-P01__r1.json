@@ -1,0 +1,240 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 482603065 as a factory. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "groq/qwen/qwen3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-10T21:38:44+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2967,
+    "output_tokens": 58,
+    "reasoning_tokens_in_output": 0,
+    "retries": 3
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.16,
+   "calls": [
+    {
+     "id": "vdzzkqfmv",
+     "name": "plant_exposure",
+     "args": {
+      "on_date": "2026-12-10",
+      "plant": "482603065"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "on_date": "2026-12-10",
+    "plant": "482603065"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "482603065",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2310",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2325",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2340",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "49230-530",
+      "product": "Venofer",
+      "labeler": "Fresenius Medical Care Holdings, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2025-11-17",
+      "to": "9999-12-31",
+      "setid": "f1ab1a22-2b99-4d27-8b5a-9c3bcd5e3040",
+      "version": 29,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "49230-534",
+      "product": "Venofer",
+      "labeler": "Fresenius Medical Care Holdings, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2025-11-17",
+      "to": "9999-12-31",
+      "setid": "f1ab1a22-2b99-4d27-8b5a-9c3bcd5e3040",
+      "version": 29,
+      "on_date": "2026-12-10"
+     }
+    ],
+    "rows_sha256": "b3b5f2e19fa524c77767f54d195f33c6b176768ebf78005b2131b4e3acc245d6"
+   },
+   "ms": 6.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 4085,
+    "output_tokens": 252,
+    "reasoning_tokens_in_output": 0,
+    "retries": 4
+   },
+   "stop": "tool_calls",
+   "latency_s": 52.54,
+   "calls": [
+    {
+     "id": "69n8qvfzq",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products have labels in force today that name plant DUNS 482603065 (Vifor (International) Inc.) as a factory: the three American Regent Venofer products and two Fresenius Medical Care Venofer products.",
+      "cited_keys": [
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "count": 5,
+      "keys": [
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "unknown_reason": "",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products have labels in force today that name plant DUNS 482603065 (Vifor (International) Inc.) as a factory: the three American Regent Venofer products and two Fresenius Medical Care Venofer products.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7052,
+  "output_tokens": 310,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-P01",
+ "run": 1,
+ "run_id": "pilot-qwen27b-groq",
+ "store_sha256": "e857b5c0a77735f4185d071e5e3cba7e8d723c37aa49a4c28fb49f8de3c6cada",
+ "wall_s": 72.71,
+ "cost_usd": 0.006881600000000001,
+ "score": {
+  "qid": "dev-P01",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S482603065",
+  "arm": "E",
+  "run": 1,
+  "model": "groq/qwen/qwen3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7052,
+  "output_tokens": 310,
+  "cost_usd": 0.006881600000000001,
+  "wall_s": 72.71
+ }
+}

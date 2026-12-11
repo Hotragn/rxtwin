@@ -1,0 +1,195 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 82604-600 (Rayner Surgical Inc.). Would product 62225-600 (Omeros Corporation) be an independent backup today? Give the backup verdict for current product 82604-600 and candidate 62225-600 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T05:48:17+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1894,
+    "output_tokens": 843,
+    "reasoning_tokens_in_output": 572,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.98,
+   "calls": [
+    {
+     "id": "900fad86b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nimport duckdb\n\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\n# Look up both products\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, p.labeler_id, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l USING (id)\nJOIN drug d USING (id)\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\n# fix join\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nimport duckdb\n\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\n# Look up both products\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, p.labeler_id, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l USING (id)\nJOIN drug d USING (id)\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\n# fix join\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nimport duckdb\n\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\n# Look up both products\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, p.labeler_id, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l USING (id)\nJOIN drug d USING (id)\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\n# fix join\nq = \"\"\"\nSELECT p.id AS ndc, p.name, p.generic, l.name AS labeler_name, p.drug_id, d.name AS drug_name, d.short\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id IN ('82604-600','62225-600')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "         ndc     name                      generic          labeler_name                        drug_id                  drug_name  short\n0  62225-600  Omidria  phenylephrine and ketorolac    Omeros Corporation  KETOROLAC + PHENYLEPHRINE|INJ  KETOROLAC + PHENYLEPHRINE  False\n1  82604-600  Omidria  phenylephrine and ketorolac  Rayner Surgical Inc.  KETOROLAC + PHENYLEPHRINE|INJ  KETOROLAC + PHENYLEPHRINE  False\n"
+    ],
+    "rows_sha256": "05aae94a8b5fa2a230493721eb4a8376011c9204f076715697c5992bef90f844"
+   },
+   "ms": 17.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are Omidria (KETOROLAC + PHENYLEPHRINE|INJ) \u2014 same drug. Now let me find the factories named on today's labels for each product.\n\n",
+   "usage": {
+    "input_tokens": 2671,
+    "output_tokens": 298,
+    "reasoning_tokens_in_output": 54,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "50494edd3",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.name AS site_name, s.duns, s.registrant_id,\n       r.name AS registrant_name, r.masked, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.name AS site_name, s.duns, s.registrant_id,\n       r.name AS registrant_name, r.masked, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.name AS site_name, s.duns, s.registrant_id,\n       r.name AS registrant_name, r.masked, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "  product_id     site_id                           site_name       duns registrant_id                     registrant_name  masked  version   from_date     to_date            ops\n0  62225-600  S079415560  Patheon Manufacturing Services LLC  079415560    R079415560  Patheon Manufacturing Services LLC   False       16  2026-05-11  9999-12-31  [manufacture]\n1  62225-600  S093132819                       Hospira, Inc.  093132819    R141588017                       Hospira, Inc.   False       16  2026-05-11  9999-12-31  [manufacture]\n2  82604-600  S079415560  Patheon Manufacturing Services LLC  079415560    R079415560  Patheon Manufacturing Services LLC   False        2  2023-07-10  9999-12-31  [manufacture]\n3  82604-600  S093132819                       Hospira, Inc.  093132819    R141588017                       Hospira, Inc.   False        2  2023-07-10  9999-12-31  [manufacture]\n"
+    ],
+    "rows_sha256": "86cf1e471e99c5fdb3990b459343e93140ab98736af44cb74f2e5e23d3532246"
+   },
+   "ms": 25.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nToday's labels of both products name exactly the same two manufacturing sites:\n\n- **82604-600 (Rayner/Omidria)**: Patheon Manufacturing Services LLC (DUNS 079415560, registrant Patheon R079415560) and Hospira, Inc. (DUNS 093132819, registrant Hospira R141588017)\n- **62225-600 (Omeros/Omidria)**: Same two sites \u2014 Patheon (079415560) and Hospira (093132819)\n\nApplying the verdict rules: both products' current labels name factories \u2192 not UNKNOWN. They share factories (both, in fact) \u2192 **SAME_PLANT**. Therefore 62225-600 is **not** an independent backup \u2014 it comes from the very same plants.\n\n",
+   "usage": {
+    "input_tokens": 3605,
+    "output_tokens": 943,
+    "reasoning_tokens_in_output": 471,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.9,
+   "calls": [
+    {
+     "id": "b0465ecb6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 62225-600 (Omeros Corporation) is not an independent backup for 82604-600 (Rayner Surgical Inc.) today: the current labels of both products name the same factories (Patheon Manufacturing Services LLC, DUNS 079415560, and Hospira, Inc., DUNS 093132819), so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "82604-600",
+       "62225-600",
+       "079415560",
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 62225-600 (Omeros Corporation) is not an independent backup for 82604-600 (Rayner Surgical Inc.) today: the current labels of both products name the same factories (Patheon Manufacturing Services LLC, DUNS 079415560, and Hospira, Inc., DUNS 093132819), so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "82604-600",
+   "62225-600",
+   "079415560",
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8170,
+  "output_tokens": 2084,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "dev-B01",
+ "run": 1,
+ "run_id": "pilot-cerebras-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.6,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.011193459999999999,
+ "score": {
+  "qid": "dev-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "KETOROLAC + PHENYLEPHRINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8170,
+  "output_tokens": 2084,
+  "cost_usd": 0.011193459999999999,
+  "wall_s": 4.6
+ }
+}
