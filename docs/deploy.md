@@ -53,4 +53,13 @@ This box has no Docker, so the image has not been built here. Each step it runs 
 - The store answers from a file and a folder the server user cannot write: the CLI and the Python tools both returned the Fenwal SAME_PLANT verdict.
 - The CI steps, run in order in a fresh clone (results in `team/out/kg.md`).
 
+`scripts/image-rehearsal.sh` runs the image's steps without Docker:
+1. It stages only the files the image copies.
+2. It installs Relate with the same script and a fresh virtual environment from `requirements.txt`.
+3. It makes the store unwritable and starts `uvicorn rxtwin.api:app` as the image does.
+4. It runs the image's healthcheck command, then `scripts/smoke.sh`.
+5. It checks that the store's bytes did not change.
+
+It picks a free port and refuses one that is already in use.
+
 What needs a machine with Docker: `docker build`, then `docker run` with the healthcheck, then `make smoke` against it.
