@@ -130,7 +130,7 @@ function verdictBlock(slot, r, { plant } = {}) {
   const g = toChains(r);
   // One path per card: the one through the plant that went down, so the two cards weigh the same.
   const through = plant ? g.chains.filter((c) => c.nodes.some((n) => n.key === `S${plant}`)) : [];
-  if (through.length) g.chains = through.slice(0, 1);
+  if (through.length) { g.chains = through.slice(0, 1); g.total = 1; } // every row stays in How this was answered
   const recorded = r._page?.mode === 'recorded';
   slot.replaceChildren(
     h('div', { class: 'verdict-line' }, qaVerdict(r.verdict, { big: true }), h('p', { class: 'event-says' }, sentence(r))),
