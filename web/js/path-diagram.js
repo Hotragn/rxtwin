@@ -11,7 +11,7 @@ const NS = 'http://www.w3.org/2000/svg';
 
 // Which label each relationship type starts from (CONTRACT section 2).
 const START = { LABELS: 'Labeler', IS: 'Product', MADE_AT: 'Product', OTHER_OP: 'Product', REGISTERED_BY: 'Site', HIT: 'Event', SUBSTITUTE: 'Drug', ABOUT: 'Source' };
-const KICKER = { Product: 'Product', Site: 'Factory on the label', Registrant: 'FDA registrant', Drug: 'Drug', Event: 'Event', Labeler: 'Labeler', None: 'Factory on the label' };
+const KICKER = { Product: 'Product', Site: 'Plant on the label', Registrant: 'FDA registrant', Drug: 'Drug', Event: 'Event', Labeler: 'Labeler', None: 'Plant on the label' };
 const SIDE = { current: 'Current product', candidate: 'Backup', both: 'Both', only: '' };
 
 
@@ -53,7 +53,7 @@ export function toChains(result, { max = 4 } = {}) {
     let path = r.nodes?.length ? { nodes: r.nodes, rels: r.rels ?? [] } : synthesize(r);
     let noFactory = false;
     if (!path) {
-      // UNKNOWN or LABEL_NAMES_NO_FACTORY: the side whose label names no factory has no path.
+      // UNKNOWN or LABEL_NAMES_NO_FACTORY: the side whose label names no plant has no path.
       const ndc = r.side === 'candidate' ? r.candidate_ndc : r.side === 'current' ? r.current_ndc : r.ndc;
       if (ndc && (r.fact === 'NO_FACTORY_ON_LABEL' || result.status === 'LABEL_NAMES_NO_FACTORY')) {
         path = { nodes: [{ key: ndc, label: 'Product', name: r.product ?? r.name ?? '' }], rels: [] };
@@ -66,7 +66,7 @@ export function toChains(result, { max = 4 } = {}) {
       const nodes = path.nodes.map((n) => ({ ...n, labeler: n.label === 'Product' ? labelers.get(n.key) : undefined, code: codeFor(n) }));
       const rels = path.rels.map((rel, i) => ({ type: rel.type, dir: nodes[i]?.label === START[rel.type] ? 'fwd' : 'back', spans: [] }));
       if (noFactory) {
-        nodes.push({ key: `none:${nodes[0].key}`, label: 'None', name: 'The label names no factory' });
+        nodes.push({ key: `none:${nodes[0].key}`, label: 'None', name: 'The label names no plant' });
         rels.push({ type: 'NONE', dir: 'fwd', spans: [] });
       }
       chains.set(key, { nodes, rels, side: r.side ?? 'only', verdict: r.verdict ?? result.verdict });
@@ -140,12 +140,12 @@ function spanLines(spans) {
 // ---------- Sentences for screen readers
 
 function nodeName(n) {
-  if (n.label === 'None') return 'no factory';
+  if (n.label === 'None') return 'no plant';
   const who = n.labeler ? `${n.labeler}'s ` : '';
   return `${who}${n.name || n.key}${n.code ? ` (${n.code})` : ''}`;
 }
 const VERB = {
-  MADE_AT: { fwd: 'names as its factory', back: 'is also the factory named by' },
+  MADE_AT: { fwd: 'names as making it', back: 'is also named as making' },
   REGISTERED_BY: { fwd: 'is registered with the FDA by', back: 'also registers' },
   HIT: { fwd: 'hit', back: 'was hit by' },
   IS: { fwd: 'is the drug', back: 'is also sold as' },

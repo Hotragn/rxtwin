@@ -18,14 +18,14 @@ No build step and no framework. Pages are plain HTML with ES modules, so `python
 
 ## Tokens
 
-- **Colour.** Use the role names (`--ink`, `--ink-2`, `--ink-3`, `--paper`, `--card`, `--rule`, `--red`, `--green-ink`, `--amber`), never hex values in components. Pen red (`--red`) marks the one thing that matters on a screen: the plant line, the SAME_PLANT verdict, the chosen preset. Two red things on one screen is one too many unless they are the same fact. `tests/web/test_contrast.py` checks every text pair against WCAG AA.
+- **Colour.** Use the role names (`--ink`, `--ink-2`, `--ink-3`, `--paper`, `--card`, `--rule`, `--red`, `--green-ink`, `--amber`), never hex values in components. Pen red (`--red`) marks the one thing that matters on a screen: the plant line, the `SAME_PLANT` verdict, the chosen preset. Two red things on one screen is one too many unless they are the same fact. `tests/web/test_contrast.py` checks every text pair against WCAG AA.
 - **Type.** Two families: Public Sans for reading, IBM Plex Mono for anything a machine wrote (NDCs, DUNS numbers, set ids, hashes, tool names, Cypher). The scale runs `--t-xs` to `--t-3xl`; don't set a font size outside it. Body text stops at `--measure` (64 characters).
 - **Space.** `--s-1` to `--s-8` on a 4 px grid. Sections are separated by `--s-7` or more. Inside a card, use `--s-3` to `--s-4`.
 - **Motion.** `--ease-pen` and `--dur-draw` for pen marks, `--dur-stamp` for the verdict stamp, `--dur-reveal` for a path drawn edge by edge, `--dur-ui` for hover and focus.
 
 ## Components
 
-- **Verdict stamp** (`verdictChip` in ui.js). The answer to a check. Large in a result's header, small in tables. It always carries the code (SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN) plus one plain sentence next to it saying what it means for a buyer.
+- **Verdict stamp** (`verdictChip` in ui.js). The answer to a check. Large in a result's header, small in tables. It always carries the code (`SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN`) plus one plain sentence next to it saying what it means for a buyer.
 - **Hash badge** (`hashBadge`). Says where an answer came from and whether the page's own hash of the rows agrees: "Ran live in your browser in 15 ms", or "Re-ran live in your browser: hash matches" when there is a recording to compare with. A recorded answer says it is recorded until the live one replaces it.
 - **Path diagram** (`pathFigure`). The path the graph returned, as boxes and dated edges. Shown for every check that returns one.
 - **Result card** (`resultCard` in presets.js, the bench card in bench.js). Title, hash badge, verdict, path or rows, then "How this was answered". Every card carries qa's hooks (`data-qa="result"`, `verdict`, `rows-sha256`, `tool-call`; see `tests/e2e/HOOKS.md`). Hooks never change how anything looks.

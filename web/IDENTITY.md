@@ -1,10 +1,10 @@
 # RxTwin visual identity
 
-RxTwin is about one thing: the factory line in a label's small print. The identity borrows from the objects in that story: the label stock of an IV bag, the black type printed on it, the numbered gauge down its sides, a pharmacist's red pen, the amber of a shortage notice, and the green-grey of a plant floor. It should look like a working document someone marked up, not like a software template.
+RxTwin is about one thing: the plant line in a label's small print. The identity borrows from the objects in that story: the label stock of an IV bag, the black type printed on it, the numbered gauge down its sides, a pharmacist's red pen, the amber of a shortage notice, and the green-grey of a plant floor. It should look like a working document someone marked up, not like a software template.
 
 ## Wordmark
 
-"RxTwin" set in Public Sans ExtraBold (800), tight tracking (-0.035em), with one detail: a thin pen-red line under the name that starts as one stroke under "Rx" and splits into two strokes under "Twin". One source, two products: one factory line feeding two brands. The line is an inline SVG (`web/index.html`, class `wm-line`), drawn with a non-scaling 1.6 px stroke so it stays thin at any size.
+"RxTwin" set in Public Sans ExtraBold (800), tight tracking (-0.035em), with one detail: a thin pen-red line under the name that starts as one stroke under "Rx" and splits into two strokes under "Twin". One source, two products: one plant line feeding two brands. The line is an inline SVG (`web/index.html`, class `wm-line`), drawn with a non-scaling 1.6 px stroke so it stays thin at any size.
 
 Next to it, in regular weight: "Different company. Same plant."
 
@@ -21,10 +21,10 @@ Seven colours. Each has one job. The tints and shades in `web/css/site.css` are 
 | Label Stock | `#F6F4EE` | Paper. The page background, like the white of a bag label under room light. |
 | Docket Ink | `#17191C` | Ink. Body text, strong rules, the borders of boxes and stamps, focus rings. |
 | Ledger Rule | `#C9C1AF` | Hairlines between rows and sections. Never used for text. |
-| Pen Red | `#B42318` | SAME_PLANT, and the hand-drawn circle around the factory line. Text shade `#8F1C13` on wash `#F8E4DF`. |
-| Stamp Violet | `#5B3A86` | SAME_REGISTRANT. The purple ink of lot and expiry stamps. Wash `#ECE5F3`. |
-| Floor Green | `#33594A` | NO_SHARED_SOURCE and "hash matches". Text shade `#2C5041` on wash `#E2ECE6`. |
-| Shortage Amber | `#F2B833` | UNKNOWN and sample mode. Text shade `#6E4300` on wash `#FBEBC2`, line `#B07A0C`. |
+| Pen Red | `#B42318` | `SAME_PLANT`, and the hand-drawn circle around the plant line. Text shade `#8F1C13` on wash `#F8E4DF`. |
+| Stamp Violet | `#5B3A86` | `SAME_REGISTRANT`. The purple ink of lot and expiry stamps. Wash `#ECE5F3`. |
+| Floor Green | `#33594A` | `NO_SHARED_SOURCE` and "hash matches". Text shade `#2C5041` on wash `#E2ECE6`. |
+| Shortage Amber | `#F2B833` | `UNKNOWN` and sample mode. Text shade `#6E4300` on wash `#FBEBC2`, line `#B07A0C`. |
 
 Contrast, measured with the WCAG 2 formula (`tests/web/test_contrast.py` checks every pair):
 
@@ -47,10 +47,10 @@ Colour is never the only signal. Every verdict also has its own glyph and always
 
 | Verdict | Glyph | Border |
 |---|---|---|
-| SAME_PLANT | a ring with a filled centre: one source | double, solid |
-| SAME_REGISTRANT | two filled dots joined by a bracket above | double, solid |
-| NO_SHARED_SOURCE | two separate open circles | double, solid |
-| UNKNOWN | a dashed circle with a question mark | dashed |
+| `SAME_PLANT` | a ring with a filled centre: one source | double, solid |
+| `SAME_REGISTRANT` | two filled dots joined by a bracket above | double, solid |
+| `NO_SHARED_SOURCE` | two separate open circles | double, solid |
+| `UNKNOWN` | a dashed circle with a question mark | dashed |
 
 Hash badges work the same way: a filled check for a match, a solid red disc for a mismatch, a dashed amber ring for sample mode, and the state is always written out in words.
 
@@ -67,10 +67,10 @@ Scale: ratio 1.25 from a 17 px body. 13, 15, 17, 21 and 28 px, with fluid sizes 
 
 - **The label crop with a pen circle.** The real DailyMed label image, unaltered, with an SVG overlay in the image's own pixel space. The circle is drawn as a hand would draw it: it starts upper left, drifts outward as it goes round and overshoots its start. A short underline with a flick marks the brand. Both draw in once on load; with reduced motion they appear already drawn. Code: `web/js/marks.js`.
 - **The label gauge as section numbers.** The bag label prints a numbered gauge, 1 to 9, down both sides. Each section of the page starts with the same mark in heavy type.
-- **The path diagram.** Labeler, product, factory on the label, FDA registrant, as connected boxes with orthogonal connectors and relationship names on the lines, like a draw.io diagram traced by hand: each box edge has a small seeded wobble, the same on every load. The shared factory is outlined in Pen Red; a factory hit by an event carries a red tab. On narrow screens the diagram turns vertical. Screen readers get the same path as a list of sentences. Code: `web/js/path-diagram.js`.
+- **The path diagram.** Labeler, product, plant on the label, FDA registrant, as connected boxes with orthogonal connectors and relationship names on the lines, like a draw.io diagram traced by hand: each box edge has a small seeded wobble, the same on every load. The shared plant is outlined in Pen Red; a plant hit by an event carries a red tab. On narrow screens the diagram turns vertical. Screen readers get the same path as a list of sentences. Code: `web/js/path-diagram.js`.
 - **Verdict stamps.** Uppercase monospace inside a double rule, like a rubber stamp. The large stamp in the first screen sits rotated 1.2 degrees and lands with a short press; with reduced motion it just appears.
 - **Hash badges.** A small round mark plus words: "Re-ran live in your browser in N ms: hash matches", with the first ten hex digits of the hash.
 
 ## Why
 
-Judges see many dark dashboards with neon accents and gradient hero blocks. RxTwin's subject is printed paper, so the page looks like paper. The red pen is the one loud colour, kept for the moment that matters: the factory line and the SAME_PLANT verdict.
+Judges see many dark dashboards with neon accents and gradient hero blocks. RxTwin's subject is printed paper, so the page looks like paper. The red pen is the one loud colour, kept for the moment that matters: the plant line and the `SAME_PLANT` verdict.

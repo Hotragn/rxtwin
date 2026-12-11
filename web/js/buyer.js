@@ -12,12 +12,12 @@ export async function mountCantLose(root) {
   const r = await runTool('plants_you_cant_lose', { limit: 25 });
   const top = r.rows[0];
   const lead = top
-    ? h('p', { class: 'lead-fact' }, `Top of the list: ${top.drug}. `, `${top.labelers} labeler${top.labelers === 1 ? '' : 's'} and ${top.products} product${top.products === 1 ? '' : 's'}, and every label that names a factory names ${top.site_name} (DUNS ${top.site_duns}).`)
+    ? h('p', { class: 'lead-fact' }, `Top of the list: ${top.drug}. `, `${top.labelers} labeler${top.labelers === 1 ? '' : 's'} and ${top.products} product${top.products === 1 ? '' : 's'}, and every label that names a plant names ${top.site_name} (DUNS ${top.site_duns}).`)
     : null;
   root.replaceChildren(
     h('div', { class: 'card-head bare' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
     lead ?? '',
-    rowsTable(r.rows, { caption: 'Drugs with one named factory, most labelers first', columns: ['drug', 'labelers', 'products', 'site_name', 'site_duns'], limit: 25 }),
+    rowsTable(r.rows, { caption: 'Drugs with one named plant, most labelers first', columns: ['drug', 'labelers', 'products', 'site_name', 'site_duns'], limit: 25 }),
     r.note ? h('p', { class: 'note' }, r.note) : '',
   );
   return r;
@@ -115,7 +115,7 @@ export function mountOffline(root, { plants = [] } = {}) {
   const out = h('div', { 'aria-live': 'polite' });
   root.replaceChildren(
     h('div', { class: 'offline-form' },
-      h('div', { class: 'field' }, h('label', { for: 'offline-plant' }, 'Factory DUNS'), input, dl,
+      h('div', { class: 'field' }, h('label', { for: 'offline-plant' }, 'Plant DUNS'), input, dl,
         h('span', { class: 'hint', id: 'offline-hint' }, 'Nine digits. Suggestions come from the plants you can\'t lose list.')),
       run),
     out);
@@ -142,13 +142,13 @@ export function mountOffline(root, { plants = [] } = {}) {
       const same = res.rolled_back && res.after[1]?.rows_sha256 === before.rows_sha256;
 
       out.replaceChildren(
-        h('p', {}, h('strong', {}, plantName), ` is named as the factory on ${impact.rows.length} product label${impact.rows.length === 1 ? '' : 's'} in the graph.`),
+        h('p', {}, h('strong', {}, plantName), ` is named as the plant on ${impact.rows.length} product label${impact.rows.length === 1 ? '' : 's'} in the graph.`),
         h('div', { class: 'broke' },
           h('h4', { class: 'mini-head' }, 'With the plant down'),
           h('p', {}, none.length
-            ? `${none.length} of those ${impact.rows.length} products have no independent source on any label: no product of the same drug, or of one substitute, names a factory that shares nothing with this plant.`
+            ? `${none.length} of those ${impact.rows.length} products have no independent source on any label: no product of the same drug, or of one substitute, names a plant that shares nothing with this one.`
             : `Every one of the ${impact.rows.length} products still has an independent source.`),
-          single.length ? h('p', {}, `${single.length} drug${single.length === 1 ? '' : 's'} on the plants-you-can't-lose list name only this factory: ${single.slice(0, 8).map((x) => x.drug).join(', ')}${single.length > 8 ? ', and more' : ''}.`) : '',
+          single.length ? h('p', {}, `${single.length} drug${single.length === 1 ? '' : 's'} on the plants-you-can't-lose list name only this plant: ${single.slice(0, 8).map((x) => x.drug).join(', ')}${single.length > 8 ? ', and more' : ''}.`) : '',
           rowsTable(impact.rows, { caption: 'Each product the plant makes, and where else to get it', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name'], limit: 60 })),
         h('div', { class: same ? 'restored' : 'broke' },
           h('h4', { class: 'mini-head' }, res.rolled_back ? 'Rolled back' : 'Not rolled back'),

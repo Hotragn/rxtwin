@@ -513,3 +513,14 @@ main.inner { max-width: var(--page); margin: 0 auto; padding: clamp(2rem, 1rem +
 .doc-figure { margin: var(--s-5) 0 var(--s-2); width: min(1040px, calc(100vw - 2 * var(--gutter) - clamp(0rem, 6vw, 5rem))); }
 .doc-figure img { display: block; width: 100%; height: auto; }
 .doc-figure figcaption { font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-2); }
+
+/* ---- The story page's own section links: a second, quieter row under the site nav. */
+.page-sections { border-top: 1px solid var(--rule); background: var(--paper); }
+.masthead .page-sections ul { list-style: none; margin: 0 auto; max-width: var(--page); padding: 0.35rem var(--gutter); display: flex; flex-wrap: nowrap; gap: 0.2rem 1.1rem; overflow-x: auto; scrollbar-width: none; }
+.masthead .page-sections ul::-webkit-scrollbar { display: none; }
+.page-sections li { flex: none; }
+.masthead .page-sections a { display: inline-block; color: var(--ink-2); text-decoration: none; font: 500 var(--t-xs)/1.4 var(--sans); padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.masthead .page-sections a:hover, .masthead .page-sections a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--red); }
+.masthead .page-sections a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* On a phone the masthead scrolls away with the page instead of covering a third of the screen. */
+@media (max-width: 760px) { .masthead { position: static; } .masthead .site-nav ul { gap: 0.2rem 0.9rem; } }

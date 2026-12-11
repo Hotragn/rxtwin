@@ -1,30 +1,39 @@
-"""Every inner page carries the same site nav, and every link in it points at a page that exists in web/."""
+"""Every page carries the same site nav (same items, order and names), and every link in it points at a page in web/."""
 
 import re
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[2] / "web"
 INNER = ["judges/index.html", "docs/index.html", "eval/index.html"]
+ALL = ["index.html", "app/index.html", *INNER]
 PAGES = {"": "index.html", "app/": "app/index.html", "eval/": "eval/index.html", "docs/": "docs/index.html", "judges/": "judges/index.html"}
+LABELS = ["The story", "Workspace", "Three agents", "How it works", "For judges"]
 
 
-def nav_links(html: str) -> list[str]:
+def nav(page: str) -> list[tuple[str, str]]:
+    """The site nav of a page as (target relative to web/, label) pairs."""
+    html = (WEB / page).read_text()
     m = re.search(r'<nav class="site-nav" aria-label="Site">(.*?)</nav>', html, re.S)
-    assert m, "no site nav"
-    return re.findall(r'href="\.\./([^"]*)"', m.group(1))
+    assert m, f"{page}: no site nav"
+    out = []
+    for href, label in re.findall(r'<a href="([^"]*)"[^>]*>([^<]*)</a>', m.group(1)):
+        href = href.removeprefix("../") if page != "index.html" else href.removeprefix("./")
+        out.append((href, label))
+    return out
 
 
-def test_inner_pages_share_one_nav():
-    navs = {p: nav_links((WEB / p).read_text()) for p in INNER}
-    assert len({tuple(v) for v in navs.values()}) == 1, navs
-    assert next(iter(navs.values())) == list(PAGES), navs
+def test_every_page_has_the_same_nav():
+    want = list(zip(PAGES, LABELS))
+    for page in ALL:
+        assert nav(page) == want, (page, nav(page))
 
 
-def test_each_inner_page_marks_itself_current():
-    for p in INNER:
-        html = (WEB / p).read_text()
-        here = p.removesuffix("index.html")
-        assert f'href="../{here}" aria-current="page"' in html, p
+def test_each_page_marks_itself_current():
+    for page in ALL:
+        html = (WEB / page).read_text()
+        here = page.removesuffix("index.html")
+        href = ("./" if here == "" else here) if page == "index.html" else f"../{here}"
+        assert f'href="{href}" aria-current="page"' in html, page
 
 
 def test_nav_targets_exist():

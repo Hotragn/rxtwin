@@ -6,12 +6,12 @@ import { howAnswered } from './answer.js';
 import { qaHash, qaCall } from './presets.js';
 
 const TOOLS = [
-  { id: 'check_backup', what: 'Do two products share a factory or a registrant?', needs: ['a', 'b'] },
+  { id: 'check_backup', what: 'Do two products share a plant or a registrant?', needs: ['a', 'b'] },
   { id: 'check_against_event', what: 'Does the label name the plant an event hit?', needs: ['a', 'event'] },
-  { id: 'who_makes', what: 'Which factory does the label name, and who registers it?', needs: ['a'] },
+  { id: 'who_makes', what: 'Which plant does the label name, and who registers it?', needs: ['a'] },
   { id: 'nearest_independent_source', what: 'The closest product that shares nothing with this one.', needs: ['a', 'event'] },
-  { id: 'label_history', what: 'Every label version and the factories each one named.', needs: ['a'] },
-  { id: 'plant_exposure', what: 'Every product whose label names this factory.', needs: ['plant'] },
+  { id: 'label_history', what: 'Every label version and the plants each one named.', needs: ['a'] },
+  { id: 'plant_exposure', what: 'Every product whose label names this plant.', needs: ['plant'] },
 ];
 
 function picker(label, id, onPick, { own = false } = {}) {
@@ -79,7 +79,7 @@ export function mountBench(root, { defaults = {} } = {}) {
   const A = picker('Product', 'bench-a', (row) => { state.a = row; }, { own: true });
   const B = picker('Backup to check against it', 'bench-b', (row) => { state.b = row; });
   const plant = h('div', { class: 'field' },
-    h('label', { for: 'bench-plant' }, 'Factory DUNS or name'),
+    h('label', { for: 'bench-plant' }, 'Plant DUNS or name'),
     h('input', { type: 'text', id: 'bench-plant', value: defaults.plant ?? '059140764', inputmode: 'text', 'aria-describedby': 'bench-plant-hint' }),
     h('span', { class: 'hint', id: 'bench-plant-hint' }, 'A DUNS number is nine digits, leading zeros included.'));
   const eventSel = h('div', { class: 'field' },

@@ -18,12 +18,12 @@ export function h(tag, attrs = {}, ...kids) {
 }
 
 export const VERDICTS = {
-  SAME_PLANT: { label: 'Same plant', cls: 'v-same-plant', says: 'Both labels name the same factory. If that plant goes down, so does the backup.' },
-  SAME_REGISTRANT: { label: 'Same registrant', cls: 'v-same-registrant', says: 'The factories differ, but one company registers a factory of each with the FDA.' },
-  NO_SHARED_SOURCE: { label: 'No shared source', cls: 'v-no-shared', says: 'Both labels name a factory, and the two share no factory and no registrant.' },
-  UNKNOWN: { label: 'Unknown', cls: 'v-unknown', says: 'A label in force on that date names no factory, so the check cannot say. That is not a sign of independence.' },
-  FOUND: { label: 'Found', cls: 'v-no-shared', says: 'A product of the same drug, or of one substitute, whose label names a factory that shares nothing with this one.' },
-  NONE_FOUND: { label: 'None found', cls: 'v-same-plant', says: 'No product of the same drug or of one substitute names an independent factory on that date.' },
+  SAME_PLANT: { label: 'Same plant', cls: 'v-same-plant', says: 'Both labels name the same plant. If that plant goes down, so does the backup.' },
+  SAME_REGISTRANT: { label: 'Same registrant', cls: 'v-same-registrant', says: 'The plants differ, but one company registers a plant of each with the FDA.' },
+  NO_SHARED_SOURCE: { label: 'No shared source', cls: 'v-no-shared', says: 'Both labels name a plant, and the two share no plant and no registrant.' },
+  UNKNOWN: { label: 'Unknown', cls: 'v-unknown', says: 'A label in force on that date names no plant, so the check cannot say. That is not a sign of independence.' },
+  FOUND: { label: 'Found', cls: 'v-no-shared', says: 'A product of the same drug, or of one substitute, whose label names a plant that shares nothing with this one.' },
+  NONE_FOUND: { label: 'None found', cls: 'v-same-plant', says: 'No product of the same drug or of one substitute names an independent plant on that date.' },
   NOT_FOUND: { label: 'Not found', cls: 'v-not-found', says: 'That NDC or event is not in the graph.' },
 };
 
@@ -51,16 +51,16 @@ export function verdictChip(v, { big = false } = {}) {
 }
 
 const COLUMN_TITLES = {
-  shared: 'Shared factory or registrant', label: 'Label (set id, version)',
+  shared: 'Shared plant or registrant', label: 'Label (set id, version)',
   ndc: 'NDC', name: 'Product', product: 'Product', labeler: 'Labeler', drug_id: 'Drug key', drug: 'Drug',
-  site_duns: 'Factory DUNS', site_name: 'Factory', registrant: 'Registrant', from: 'Label from', to: 'Label to',
+  site_duns: 'Plant DUNS', site_name: 'Plant', registrant: 'Registrant', from: 'Label from', to: 'Label to',
   version: 'Label version', side: 'Side', setid: 'Set id', hops: 'Hops', labelers: 'Labelers', products: 'Products',
-  current_ndc: 'Current NDC', candidate_ndc: 'Backup NDC', verdict: 'Verdict', shared_site: 'Shared factory',
+  current_ndc: 'Current NDC', candidate_ndc: 'Backup NDC', verdict: 'Verdict', shared_site: 'Shared plant',
   shared_duns: 'Shared DUNS', note: 'Note', down: 'Down in this what-if', pair: 'Pair', fact: 'Why',
   current_labeler: 'Current labeler', candidate_labeler: 'Backup labeler', candidate_name: 'Backup product',
-  candidate_site_name: 'Backup factory', candidate_site_duns: 'Backup DUNS', registrant_duns: 'Registrant DUNS',
+  candidate_site_name: 'Backup plant', candidate_site_duns: 'Backup DUNS', registrant_duns: 'Registrant DUNS',
   on_date: 'Labels on', status: 'Status', role: 'Role', ops: 'Operations', event: 'Event', event_name: 'Event',
-  same_drug: 'Same drug', substitutes: 'Substitutes', products_no_factory: 'Products naming no factory', plant_drugs: 'Drugs at this plant',
+  same_drug: 'Same drug', substitutes: 'Substitutes', products_no_factory: 'Products naming no plant', plant_drugs: 'Drugs at this plant',
 };
 const MONO = new Set(['ndc', 'site_duns', 'drug_id', 'setid', 'label', 'current_ndc', 'candidate_ndc', 'shared_duns', 'from', 'to', 'registrant_duns', 'candidate_site_duns', 'on_date']);
 const HIDDEN = new Set(['nodes', 'rels', 'avoid_sites', 'avoid_registrants', 'current_input', 'candidate_input']);
@@ -164,9 +164,9 @@ export function sourceCheckControl(row) {
 const PATH_TOOLS = new Set(['check_backup', 'check_backup_list', 'check_against_event', 'who_makes', 'nearest_independent_source']);
 
 const EVENT_SAYS = {
-  SAME_PLANT: 'The label names the factory the event hit.',
-  SAME_REGISTRANT: 'The label names a factory registered by the same company as the plant the event hit.',
-  NO_SHARED_SOURCE: 'The label names a factory that shares nothing with the plant the event hit.',
+  SAME_PLANT: 'The label names the plant the event hit.',
+  SAME_REGISTRANT: 'The label names a plant registered by the same company as the plant the event hit.',
+  NO_SHARED_SOURCE: 'The label names a plant that shares nothing with the plant the event hit.',
 };
 
 export function argsLine(name, args) {
@@ -187,7 +187,7 @@ export function resultBody(result, { showPath = true, details = true } = {}) {
     chip.dataset.verdict = result.verdict;
     body.append(h('div', { class: cls }, chip, h('span', {}, says)));
   } else if (result.status === 'LABEL_NAMES_NO_FACTORY') {
-    body.append(h('p', { class: 'unknown-note' }, result.note ?? 'No label of this product names a factory.'));
+    body.append(h('p', { class: 'unknown-note' }, result.note ?? 'No label of this product names a plant.'));
   } else if (result.note) {
     body.append(h('p', { class: 'note' }, result.note));
   }

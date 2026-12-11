@@ -109,7 +109,7 @@ async function runReveal(c) {
     const rows = r.rows.filter((x) => x.site_duns)
       .sort((x, y) => Number(String(y.setid ?? '').startsWith(shown)) - Number(String(x.setid ?? '').startsWith(shown)));
     if (!rows.length) {
-      slot.replaceChildren(h('p', { class: 'unknown-note' }, r.note ?? 'The label data names no factory on that date.'));
+      slot.replaceChildren(h('p', { class: 'unknown-note' }, r.note ?? 'The label data names no plant on that date.'));
       return;
     }
     slot.replaceChildren(
@@ -126,7 +126,7 @@ async function runReveal(c) {
   }
 }
 
-// Card B: every label version and the factory each names, read live with label_history.
+// Card B: every label version and the plant each names, read live with label_history.
 async function runChanged(c, images) {
   const slot = $('#changed-live');
   try {
@@ -155,7 +155,7 @@ async function runChanged(c, images) {
   }
 }
 
-// The pair with no ownership tie.
+// The Arteriocyte and Terumo pair.
 async function runPair(c) {
   const slot = $('#pair-out');
   try {
@@ -163,7 +163,7 @@ async function runPair(c) {
     const row = r.rows[0] ?? {};
     const site = row.nodes?.find((n) => n.label === 'Site');
     const says = r.verdict === 'SAME_PLANT' && site
-      ? `${row.current_labeler}'s label (NDC ${row.current_ndc}) and ${row.candidate_labeler}'s label (NDC ${row.candidate_ndc}) both name ${site.name}, DUNS ${site.key.slice(1)}, as their factory.`
+      ? `${row.current_labeler}'s label (NDC ${row.current_ndc}) and ${row.candidate_labeler}'s label (NDC ${row.candidate_ndc}) both name ${site.name}, DUNS ${site.key.slice(1)}, as the plant that makes them.`
       : (r.note ?? '');
     const graph = toChains(r);
     slot.replaceChildren(
@@ -192,9 +192,9 @@ function heroSentence(c, r) {
     const eventName = c.event.name.replace(/, \d{4}$/, '');
     const made = row.rels?.find((x) => x.type === 'MADE_AT' && x.setid);
     const which = made && c.bags ? ` In the graph, the edge comes from ${labelName(c, made.setid, made.version)}.` : '';
-    if (r.verdict === 'SAME_PLANT' && site) return `The label of ${who} names ${site.name}, DUNS ${site.key.slice(1)}, as its factory. That is the plant ${eventName} hit.${which}`;
-    if (r.verdict === 'UNKNOWN') return `The label of ${who} names no factory, so the graph cannot say.`;
-    return `The label of ${who} names a factory that shares nothing with the plant ${eventName} hit.`;
+    if (r.verdict === 'SAME_PLANT' && site) return `The label of ${who} names ${site.name}, DUNS ${site.key.slice(1)}, as the plant that makes it. That is the plant ${eventName} hit.${which}`;
+    if (r.verdict === 'UNKNOWN') return `The label of ${who} names no plant, so the graph cannot say.`;
+    return `The label of ${who} names a plant that shares nothing with the plant ${eventName} hit.`;
   }
   if (r.tool === 'plant_exposure') {
     const labelers = new Set(r.rows.map((x) => x.labeler));
@@ -203,7 +203,7 @@ function heroSentence(c, r) {
     const when = !d ? 'On today\'s labels, '
       : d === c.event?.date ? `On the labels in force on the day of the event, ${d}, `
         : `On the labels in force on ${d}, `;
-    return `${when}${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this factory: ${list}.`;
+    return `${when}${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this plant: ${list}.`;
   }
   return r.note ?? VERDICTS[r.verdict]?.says ?? '';
 }
@@ -299,7 +299,7 @@ function engineStrip(info, err) {
 }
 
 function navHighlight() {
-  const links = [...document.querySelectorAll('.masthead nav a[href^="#"]')];
+  const links = [...document.querySelectorAll('.page-sections a[href^="#"]')];
   const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -351,19 +351,19 @@ async function mountRockyMount(cases) {
     const today = await runTool('plant_exposure', { plant });
     const site = (onEvent ?? today).rows[0]?.site_name ?? 'the plant';
     root.replaceChildren(
-      h('p', {}, `Labels that name ${site} (DUNS ${c.event.site_duns}) as their factory, by labeler: on the labels in force on the day of the tornado, and on today's.`),
+      h('p', {}, `Labels that name ${site} (DUNS ${c.event.site_duns}) as making the product, by labeler: on the labels in force on the day of the tornado, and on the labels in force today.`),
       h('div', { class: 'rm-cols' },
         onEvent ? column(`On the day of the tornado, ${onEvent.args?.on_date}`, onEvent) : '',
         column(`Today, ${today.args?.on_date}`, today)),
       h('div', { id: 'rm-others' }));
-    // For each labeler other than the largest, one of its products: every factory its label names.
+    // For each labeler other than the largest, one of its products: every plant its label names.
     const base = onEvent ?? today;
     const others = tallyOf(base).slice(1, 5).map(([lab]) => base.rows.find((x) => x.labeler === lab));
     const found = [];
     for (const row of others) {
       const w = await runTool('who_makes', { ndc: row.ndc, on_date: base.args?.on_date });
       const sites = w.rows.filter((x) => x.site_duns);
-      if (sites.length) found.push(h('li', {}, `${row.labeler}'s ${row.product} (NDC ${row.ndc}) names ${sites.length === 1 ? 'one factory' : `${sites.length} factories`}: `,
+      if (sites.length) found.push(h('li', {}, `${row.labeler}'s ${row.product} (NDC ${row.ndc}) names ${sites.length === 1 ? 'one plant' : `${sites.length} plants`}: `,
         [...new Set(sites.map((x) => `${x.site_name} (DUNS ${x.site_duns})`))].join(' and '), '.'));
     }
     if (found.length) $('#rm-others').replaceChildren(h('p', {}, `The other labelers on ${base.args?.on_date}, read with who_makes:`), h('ul', { class: 'plain' }, found));
@@ -383,13 +383,13 @@ function judgeNumbers(c, info, { heroP, historyP, pairP, verification }) {
       : `No recorded agent run in this build yet. ${info.tools?.length ?? 'The'} typed tools run in this tab under Try it.`,
     pair: pairP.then((r) => {
       const row = r?.rows?.[0];
-      return row && `${r.verdict}: ${row.current_labeler} and ${row.candidate_labeler}, two companies with no ownership tie, on the labels in force on ${row.on_date}.`;
+      return row && `${r.verdict}: ${row.current_labeler} and ${row.candidate_labeler}, two different labelers, on the labels in force on ${row.on_date}.`;
     }),
     results: optionalJson('data/results.json').then((r) => r?.summary ?? 'The frozen eval run has not finished. This row fills from results.json when it does.'),
     history: historyP.then((r) => {
       if (!r?.rows?.length) return null;
       const duns = new Set(r.rows.map((x) => x.site_duns));
-      return `${r.rows.length} label versions on record for NDC ${r.args?.ndc}; ${duns.size === 1 ? `every one names DUNS ${[...duns][0]}` : `they name ${duns.size} factories`}, whatever the print says.`;
+      return `${r.rows.length} label versions on record for NDC ${r.args?.ndc}; ${duns.size === 1 ? `every one names DUNS ${[...duns][0]}` : `they name ${duns.size} plants`}, whatever the print says.`;
     }),
   };
 }
@@ -399,7 +399,7 @@ async function boot() {
   const c = cases[caseId];
   renderCaseText(c);
   navHighlight();
-  if (caseId === 'rocky-mount') $('#rocky-mount').hidden = true;
+  if (caseId === 'rocky-mount') { $('#rocky-mount').hidden = true; document.querySelector('.page-sections a[href="#rocky-mount"]')?.parentElement.remove(); }
   const recordedP = showRecorded(c);
   const engineP = connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
   engineP.catch(() => {});

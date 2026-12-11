@@ -22,19 +22,28 @@
       <span class="wordmark-name">RxTwin<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg></span>
       <span class="wordmark-tag">Different company. Same plant.</span>
     </a>
-    <nav aria-label="Sections">
+    <nav class="site-nav" aria-label="Site">
       <ul>
-        <li><a href="#case">The case</a></li>
-        <li><a href="#try">Run a check</a></li>
-        <li><a href="#run">The agent run</a></li>
-        <li><a href="#three">Three agents</a></li>
-        <li><a href="#buyer">Buyer tools</a></li>
-        <li><a href="#results">Results</a></li>
+        <li><a href="./" aria-current="page">The story</a></li>
         <li><a href="app/">Workspace</a></li>
+        <li><a href="eval/">Three agents</a></li>
+        <li><a href="docs/">How it works</a></li>
         <li><a href="judges/">For judges</a></li>
       </ul>
     </nav>
   </div>
+  <nav class="page-sections" aria-label="On this page">
+    <ul>
+      <li><a href="#case">The case</a></li>
+      <li><a href="#try">Run a check</a></li>
+      <li><a href="#run">The agent run</a></li>
+      <li><a href="#three">Agent answers</a></li>
+      <li><a href="#buyer">Buyer tools</a></li>
+      <li><a href="#rocky-mount">Rocky Mount</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#judges">Judging table</a></li>
+    </ul>
+  </nav>
   <p class="engine-strip" id="engine-strip" role="status" aria-live="polite" data-qa="engine" data-mode="loading">
     <span class="engine-dot" aria-hidden="true"></span>
     <span id="engine-text">Loading Relate in this tab...</span>
@@ -55,7 +64,7 @@
         <svg class="marks" id="label-marks" viewBox="0 0 455 751" aria-hidden="true" focusable="false"></svg>
       </div>
       <figcaption>
-        <span id="label-caption">The 1000 mL bag's label, version 6 of set id ab19b011: effective Feb 11, 2022, published on DailyMed Feb 14, 2022, replaced by version 7 in Nov 2025. From the DailyMed archive for that version, fetched Dec 10, 2026.</span>
+        <span id="label-caption">The 1000 mL bag's label, version 6 of set id ab19b011: effective February 11, 2022, published on DailyMed February 14, 2022, replaced by version 7 in Nov 2025. From the DailyMed archive for that version, fetched December 10, 2026.</span>
         <a id="label-source" href="https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&amp;type=zip&amp;version=6" target="_blank" rel="noopener">Open on DailyMed</a>
       </figcaption>
     </figure>
@@ -151,7 +160,7 @@
 
   <div class="sub" id="cant-lose" aria-labelledby="cant-lose-title">
     <h3 id="cant-lose-title">Plants you can't lose</h3>
-    <p>Drugs where every label that names a factory names the same one. If that plant stops, every labeler selling the drug stops with it, whatever the brand on the box.</p>
+    <p>Drugs where every label in force that names a plant names the same one. If that plant stops, every product whose label names it stops too. Products whose label names no plant are counted apart, because the label does not say where they come from.</p>
     <div id="cant-lose-out"><p class="muted">Loading...</p></div>
   </div>
 
@@ -163,7 +172,7 @@
 
   <div class="sub" id="offline" aria-labelledby="offline-title">
     <h3 id="offline-title">Take a plant offline</h3>
-    <p>Pick a factory and mark it down. The page opens a transaction in the graph, adds the outage, reruns the checks, shows what broke, and rolls the transaction back.</p>
+    <p>Mark a plant as down. The page opens a transaction in the graph, adds the outage, reruns the checks and shows what breaks. Then it rolls the transaction back and runs the checks again, so you can see the outage is gone.</p>
     <div id="offline-ui"></div>
   </div>
 </section>
@@ -206,17 +215,17 @@
     <div>
       <h2 class="small-head">What this does not say</h2>
       <ul class="plain">
-        <li>A label names the factory that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that.</li>
-        <li>Many labels name no factory. Those come back as UNKNOWN, in amber, with the reason.</li>
+        <li>A label names the plant that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that.</li>
+        <li>Labels that name no plant come back as <code>UNKNOWN</code>, in amber, with the reason.</li>
         <li>The verdicts are a join we made of FDA labels and FDA registrations. Only the letters are outside checks.</li>
       </ul>
     </div>
     <div>
       <h2 class="small-head">Credits</h2>
       <ul class="plain">
-        <li><a href="https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology">ProPublica Rx Inspector</a> matched products to factories with FDA establishment identifiers and DUNS numbers.</li>
-        <li>Galdin (2023), working paper.</li>
-        <li>#131 Same Batch, for the same-upstream-source path. #97 No Substitute asks whether a substitute exists; we ask which plant it shares.</li>
+        <li>ProPublica's Rx Inspector matched more than 39,250 generic drug products to a plant, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site (<a href="https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology">methodology</a>).</li>
+        <li>Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages.</li>
+        <li>Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares.</li>
       </ul>
     </div>
     <div>

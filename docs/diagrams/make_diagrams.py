@@ -199,7 +199,7 @@ def schema() -> str:
                                    "ndc54, label_version, label_from,", "label_to, label_setid"], kind="ONE NDC")
     node(816, 86, 196, "Drug", ["id, name, form_class,", "short, shortage_status,", "shortage_snapshot, atc4"], kind="INGREDIENTS")
     node(28, 300, 196, "Source", ["id, title, publisher, date,", "url, quote, checked"], kind="CITED RECORD")
-    node(388, 430, 264, "Site", ["id, duns, name, country"], hl=True, kind="FACTORY")
+    node(388, 430, 264, "Site", ["id, duns, name, country"], hl=True, kind="PLANT")
     node(816, 430, 196, "Registrant", ["id, duns, name, masked"], kind="FDA REGISTRANT")
     node(28, 470, 196, "Event", ["id, name, date"], kind="PLANT LOSS")
 
@@ -274,7 +274,7 @@ def fenwal_path() -> str:
     s.text(54, y + 88, f"NDC {f['product']}", size=12, weight=600, family=MONO, fill=INK2)
     # Site
     s.box(420, y - 6, 250, h + 12, fill=RED_WASH, stroke=RED, sw=2.4)
-    s.kicker(434, y + 18, "Factory on the label", fill=RED_INK)
+    s.kicker(434, y + 18, "Plant on the label", fill=RED_INK)
     s.text(434, y + 42, "Baxter Healthcare", size=16, weight=700)
     s.text(434, y + 62, "Corporation", size=16, weight=700)
     s.text(434, y + 90, f"DUNS {f['duns']}", size=12, weight=600, family=MONO, fill=INK2)
