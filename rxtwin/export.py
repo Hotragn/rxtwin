@@ -15,6 +15,7 @@ from pathlib import Path
 
 import relate
 
+from . import site_templates
 from .tools import DEFAULT_STORE, TEMPLATES_PATH
 
 BATCH = 2000
@@ -82,7 +83,8 @@ def export_graph(store: str | Path | None = None) -> dict:
     body = {"schema": SCHEMA, "relate_version": version,
             "store_sha256": hashlib.sha256(store.read_bytes()).hexdigest(),
             "templates_sha256": hashlib.sha256(TEMPLATES_PATH.read_bytes()).hexdigest(),
-            "counts": counts, "templates": json.loads(TEMPLATES_PATH.read_text(encoding="utf-8")), "steps": steps}
+            "site_sha256": site_templates.site_sha256(),
+            "counts": counts, "templates": site_templates.merged_spec(), "steps": steps}
     body["graph_sha256"] = hashlib.sha256(json.dumps(steps, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     return body
 

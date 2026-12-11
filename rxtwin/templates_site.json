@@ -1,0 +1,59 @@
+{
+ "schema": "rxtwin.templates/v1",
+ "note": "Site-only templates (the graph explorer and other page helpers). They are kept apart from templates.json because templates.json is frozen for the eval and defines the agents' tools (team/DECISIONS.md, Fri 01:20 ET). Same schema, template id and rows_sha256 rules; rxtwin/site_templates.py merges them in.",
+ "tools": {
+  "neighbours": {
+   "description": "One node and its neighbours, for the graph explorer: give a node key (an NDC, S plus a DUNS for a site, R plus a DUNS for a registrant, a labeler, drug, event or source id). Returns up to `limit` edges per relationship type and direction, edges in force on the date first, with each group's total, the edge's dates and label version, and whether it is in force on the date. Read-only.",
+   "params": {
+    "key": {
+     "kind": "text",
+     "required": true
+    },
+    "on_date": {
+     "kind": "date",
+     "default": null
+    },
+    "limit": {
+     "kind": "limit",
+     "default": 25,
+     "max": 100
+    }
+   },
+   "cypher": [
+    "CALL () {",
+    "  MATCH (a:Product) WHERE a.id = $key OR a.id IN $ndcs RETURN a AS n",
+    "  UNION ALL MATCH (a:Site {id: $key}) RETURN a AS n",
+    "  UNION ALL MATCH (a:Registrant {id: $key}) RETURN a AS n",
+    "  UNION ALL MATCH (a:Labeler {id: $key}) RETURN a AS n",
+    "  UNION ALL MATCH (a:Drug {id: $key}) RETURN a AS n",
+    "  UNION ALL MATCH (a:Event {id: toLower($key)}) RETURN a AS n",
+    "  UNION ALL MATCH (a:Source {id: toLower($key)}) RETURN a AS n",
+    "}",
+    "WITH n ORDER BY CASE WHEN n.id = $key OR n.id = toLower($key) THEN 0 ELSE 1 END, n.id",
+    "WITH collect(n) AS found",
+    "WITH found[0] AS n, CASE WHEN $on_date IS NOT NULL THEN date($on_date) ELSE date($today) END AS d",
+    "OPTIONAL MATCH (n)-[r]-(m)",
+    "WITH n, d, r, m, type(r) AS t, CASE WHEN r IS NULL THEN null WHEN startNode(r) = n THEN 'out' ELSE 'in' END AS dir,",
+    "     CASE WHEN r.from IS NULL THEN null ELSE r.from <= d AND (r.to IS NULL OR r.to > d) END AS in_force",
+    "ORDER BY t, dir, coalesce(in_force, true) DESC, r.from DESC, m.id, r.setid",
+    "WITH n, d, t, dir, collect(CASE WHEN r IS NULL THEN null ELSE {r: r, m: m, in_force: in_force} END) AS es",
+    "WITH n, d, t, dir, size(es) AS group_total, es[0..$limit] AS shown",
+    "UNWIND CASE WHEN size(shown) = 0 THEN [null] ELSE shown END AS e",
+    "WITH n, d, t, dir, group_total, e, e.r AS r, e.m AS m",
+    "RETURN CASE WHEN n IS NULL THEN 'NOT_FOUND' ELSE 'FOUND' END AS verdict, toString(d) AS on_date,",
+    "       labels(n)[0] AS label, n.id AS key, n.name AS name, properties(n) AS properties,",
+    "       t AS rel_type, dir AS direction, CASE WHEN r IS NULL THEN 0 ELSE group_total END AS group_total,",
+    "       CASE WHEN r IS NULL THEN null ELSE {from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version, ops: r.ops, basis: r.basis, atc4: r.atc4} END AS rel,",
+    "       e.in_force AS in_force,",
+    "       CASE WHEN m IS NULL THEN null ELSE {label: labels(m)[0], key: m.id, name: m.name} END AS neighbour",
+    "ORDER BY rel_type, direction, coalesce(in_force, true) DESC, rel.from DESC, neighbour.key, rel.setid"
+   ]
+  }
+ },
+ "notes_by_tool": {
+  "neighbours": {
+   "FOUND": "The node and its neighbours. Edges with dates are marked in force or not on the date.",
+   "NOT_FOUND": "No node in the store has that key."
+  }
+ }
+}

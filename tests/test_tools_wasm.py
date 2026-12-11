@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from rxtwin import site_templates
 from rxtwin.build import build_store
 from rxtwin.export import write_export
 from rxtwin.guard import Guard
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "tests" / "fixtures" / "csv"
 RUNNER = ROOT / "tests" / "wasm" / "run_tools.mjs"
 TODAY = "2026-12-10"
+site_templates.install()
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 
@@ -61,6 +63,9 @@ def fixture_calls():
         {"tool": "outage_impact", "args": {"event": "fixture-flood"}},
         {"tool": "nearest_independent_source", "args": {"ndc": " 0001-0001 ", "avoid_event": "FIXTURE-FLOOD", "limit": 2}},
     ]
+    for key in ("0001-0001", "00003-001", "S012345678", "fixture-flood", "FIXTURE-FLOOD", "no-such-node"):
+        for on in (None, "2024-01-01"):
+            calls.append({"tool": "neighbours", "args": {"key": key, "on_date": on, "limit": 2}})
     return calls
 
 
@@ -79,7 +84,7 @@ def test_every_template_gives_the_same_rows_in_wasm(built, tmp_path):
         assert g["rows_sha256"] == e["rows_sha256"], c
         assert g == e, c  # args, template_id, verdict, note: the whole envelope
         used.add(e["template_id"].split("@")[0])
-    assert used == set(json.loads((ROOT / "rxtwin" / "templates.json").read_text())["tools"])
+    assert used == set(site_templates.merged_spec()["tools"])
 
 
 @pytest.mark.parametrize("args", [

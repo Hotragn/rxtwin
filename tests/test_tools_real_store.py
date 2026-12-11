@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from rxtwin import site_templates
 from rxtwin.build import build_store
 from rxtwin.export import export_graph, rebuild_in_memory, write_export
 from rxtwin.reference import Reference
@@ -27,6 +28,7 @@ STORE = ROOT / "store" / "rxtwin.rl"
 TODAY = "2026-12-10"
 HELENE, ROCKY = "helene-2024", "rocky-mount-2023"
 DATES = ["2023-07-19", "2024-09-26", TODAY]
+site_templates.install()
 
 pytestmark = pytest.mark.skipif(not STORE.exists() or not (CSV / "product.csv").exists(),
                                 reason="needs store/rxtwin.rl and data/csv")
@@ -148,7 +150,9 @@ def test_committed_graph_json_matches_a_fresh_export():
     # The page runs the templates embedded in graph.json, so they must be the current templates.json.
     templates = ROOT / "rxtwin" / "templates.json"
     assert committed["templates_sha256"] == hashlib.sha256(templates.read_bytes()).hexdigest(), "templates changed: run make web-data"
-    assert committed["templates"] == json.loads(templates.read_text(encoding="utf-8"))
+    from rxtwin import site_templates
+    assert committed.get("site_sha256") == site_templates.site_sha256(), "site templates changed: run make web-data"
+    assert committed["templates"] == site_templates.merged_spec()
 
 
 # ---------- facts about the opening case, on the committed store ----------
@@ -204,6 +208,9 @@ def parity_calls(ref):
         {"tool": "find_product", "args": {"text": "0942-0641-03"}},
         {"tool": "check_backup", "args": {"current_ndc": "0942-0641", "candidate_ndc": "14537-820"}},
     ]
+    for key, on in (("0942-0641", "2024-09-26"), ("0942-0641", "2026-01-01"), ("S059140764", None), ("helene-2024", None),
+                    ("R005083209", None), ("CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ", None), ("nope", None)):
+        calls.append({"tool": "neighbours", "args": {"key": key, "on_date": on}})
     return calls
 
 
