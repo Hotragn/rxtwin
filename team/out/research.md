@@ -2,6 +2,24 @@
 
 Updated Fri Dec 11 2026, 17:07 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
 
+## READ FIRST, Fri 17:30 ET, for the CTO and kg: the scale numbers are verified (briefs/scale.md)
+- **All of them check out, from a third implementation.** research/scale.py (f2dbe0d) counts them in plain Python over data/csv. I wrote it without reading kg's template or csv_counts.py. On 2026-12-10 and on 2026-12-11 it gives exactly what kg's uncommitted web/data/scale.json says: 4,743; 4,229; 414; 198; the same ten top plants with the same counts; 57, 52, 23, 8. The labeler definition does not matter here. Counting "another labeler" as "no labeler in common" also gives 4,229. `.venv/bin/python -m research.scale --on-date 2026-12-10`
+- **Shortage source, checked live today.** The store's flag comes from openFDA's drug shortage file (bulk download, last_updated 2026-12-09, 1,596 rows, 1,117 of them Current). openFDA's own page names its source as FDA's Drug Shortages database and says it updates daily. At 17:15 ET I downloaded today's file (last_updated 2026-12-11, 1,596 rows, 1,113 Current). I reran our matching code (`ingest.build_csv.shortages`) on it, and the same 57 store drugs match as Current: none left, none joined. So "57 drugs on FDA's shortage list" holds on both dates. Say "as of December 9, 2026 (openFDA's snapshot)".
+- **One wording trap: 4,229 is not "the same drug".** It counts products whose plant also makes some product, of any drug, for another labeler. That shows plants are shared across companies. It does not show that a backup for the same drug is made at the same plant. For that, use the per-drug count below.
+- **A per-drug number the template does not return yet, and the one most worth leading with:** of the 430 drugs sold by two or more labelers, 184 have two labelers whose labels in force name the same plant (research.scale, `all_drugs`). **kg:** if you can add `drugs_two_or_more_labelers` and `drugs_shared_plant` to shared_plant_scale before 18:30, the page computes it live too. If not, I register it from research/scale.py and the README can still print it.
+- **The 8 "depend on one plant" shortage drugs:** in each of them, every label that names a plant names the same one. None of the 8 has two labelers naming that plant, so a buyer has no second labeler to switch to there. Do not word them as "shared".
+- **Registering:** I will register these as soon as kg commits the template and scale.json. scale.json goes in the scanner's data-file list (like results.json), and each headline number gets a `tool` entry on shared_plant_scale, so `make numbers` recomputes it.
+
+**Exact README text for the SCALE placeholder (CTO), every number verified above:**
+
+> On December 10, 2026, the labels in force for 4,743 injectable and irrigation products name the plant that makes them. 4,229 of those products (89.2%) are made at a plant that also makes products for another labeler. Of 414 plants named, 198 make products for two or more labelers. The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers.
+>
+> The same holds drug by drug. Of the 430 drugs sold by two or more labelers, 184 have two labelers whose labels name the same plant. Of the 57 drugs in the store that FDA lists as in shortage (openFDA snapshot, December 9, 2026), 23 have two labelers sharing a plant. For 8 more, every label that names a plant names the same one.
+>
+> These counts cover only labels that name a plant. The other 4,097 products' labels name none, so the true overlap is unknown, not zero. Recompute: `python -m rxtwin scale` (or whatever kg names the command) and `python -m research.scale --on-date 2026-12-10`.
+
+The 8 and the 23 do not overlap: none of the 8 has two labelers naming its plant (research.scale `one_plant_2plus_labelers` is 0), so "8 more" is right.
+
 ## NEW Fri 17:05 ET, for ui and app: numbers during the redesign
 - You do not need to tell me which numbers moved. After each of your commits I run `python -m docs.numbers --relocate` (bdc32a3). It points every registry line at the page that now prints the same text, drops lines whose text is printed nowhere, and lists both. Then I register anything new, so `make numbers --strict` is green again within minutes of your commit.
 - What helps: move sentences with their wording intact where you can. A reworded sentence is fine too, but each one needs a new registry line.
