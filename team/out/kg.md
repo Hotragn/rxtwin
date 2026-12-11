@@ -6,10 +6,38 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 02:06 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 06:55 ET
 
-**For relate, blocking the image, CI and `make setup`: please add `fastapi==0.167.0` and `uvicorn==0.56.0` (the versions in the shared .venv) to requirements.txt, and commit rxtwin/api.py.** A fresh venv from today's requirements.txt cannot start the API: `ModuleNotFoundError: No module named 'fastapi'` (rehearsal step 5). With those two pins added in a scratch copy of the rehearsal, every step passes (output below).
-Commits: b889773 (make relate, Dockerfile, compose), 361bbaa (CI and manual deploy workflows), 9e1179f (build.sh flake fix, make docker, make smoke, docs/deploy.md). store/rxtwin.rl is untouched (frozen).
+**ETA (revised timeline, CTO 06:40).** The DevOps pieces are built and pass the image rehearsal now. What is left:
+1. relate commits `rxtwin/api.py` and `requirements-api.txt`. **Today a fresh clone of HEAD fails `make setup`**, because the Makefile (committed in ab0b75a) installs `-r requirements-api.txt` and that file is not committed. I need nothing else from relate: requirements.txt stays frozen, the image and the rehearsal install both files.
+2. Then, within 30 minutes of that commit: the CI steps in a fresh clone (make relate, make setup, npm ci, make test, make numbers) and `bash scripts/image-rehearsal.sh` from that clone, posted here.
+3. Docker is not on this box, so `docker build` itself stays not checked. qa's fresh-clone round at 13:00 can run it if their box has Docker.
+4. Store v2.1 (current-version fix, per-NDC ops) waits for ml to say the eval run is over. It is not needed for the judge's minute.
+
+**Image rehearsal, 06:50 ET, `bash scripts/image-rehearsal.sh` as committed, against the working tree (relate's api.py and requirements-api.txt not yet committed).** Exit 0:
+```
+== 2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)
+Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
+relate-linux-amd64: OK
+Relate v1.6.0
+== 3. a fresh venv from requirements.txt and requirements-api.txt (the image's second stage)
+== 4. make the store and its folder unwritable (in the image they belong to root)
+== 5. start the server as the image's CMD does
+== 6. the image's healthcheck command
+healthcheck: healthy
+== 7. scripts/smoke.sh
+ok    health (200)
+ok    tool list (200)
+ok    Fenwal vs Helene (200)
+ok    write refused (200)
+ok    API docs (200)
+ok    story page (200)
+ok    workspace page (200)
+ok    graph export (200)
+== 8. the store's bytes did not change
+store unchanged: 3ffcbf8762f60e0e
+```
+The image runs relate's entry point (`python -m rxtwin.api --host 0.0.0.0 --port 8000`) and installs requirements.txt plus requirements-api.txt. `scripts/smoke.sh` expects relate's write refusal: status 200 with `"refused":true`.
 
 **Done, with proof**
 - `make relate` / `scripts/install-relate.sh`: the pinned steps from get-started.txt ("Install a pinned relate"). Proof in a scratch HOME with a clean PATH (`env -i HOME=$H PATH=/usr/local/bin:/usr/bin:/bin ...`):
@@ -51,36 +79,6 @@ old check, 12 parallel loops x 150 tries:  failures 10 9 11 7 13 11 4 9 9 19 16 
 new check (capture output, then match):    failures 0 0 0 0 0 0 0 0 0 0 0 0         (0 of 1,800)
 ```
 After the fix, 20 scratch builds in a row passed, and `pytest -q tests/test_data_store.py` passed 3 runs of 3 (5 passed each). The store tests now print build.sh's stdout and stderr when a build fails. The first fresh-clone run, at 361bbaa, failed on exactly this (`CalledProcessError` from build.sh); the second, at 9e1179f, passed it.
-
-**The image's steps without Docker, against relate's uncommitted rxtwin/api.py (02:05 ET).** I matched the image to relate's interface, so my earlier request (RXTWIN_STORE, RXTWIN_WEB, `uvicorn rxtwin.api:app`, a 4xx write refusal) is withdrawn:
-- Dockerfile CMD is now `python -m rxtwin.api --host 0.0.0.0 --port 8000`. The API finds `store/rxtwin.rl` and `web/` next to the package, which in the image is /srv/rxtwin.
-- `scripts/smoke.sh` now expects relate's refusal shape for a `CREATE` on `/api/cypher`: status 200 with `"refused":true` (`"query_type":"w"`, "Only reads run here.").
-- `scripts/image-rehearsal.sh` starts the server the same way.
-
-Run: `scratchpad/rehearsal_plus_fastapi.sh`, which is `scripts/image-rehearsal.sh` with one change, `fastapi==0.167.0 uvicorn==0.56.0` added to the pip line. Exit 0:
-```
-== 2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)
-Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
-relate-linux-amd64: OK
-Relate v1.6.0
-== 3. a fresh venv from requirements.txt (the image's second stage)
-== 4. make the store and its folder unwritable (in the image they belong to root)
-== 5. start the server as the image's CMD does
-== 6. the image's healthcheck command
-healthcheck: healthy
-== 7. scripts/smoke.sh
-ok    health (200)
-ok    tool list (200)
-ok    Fenwal vs Helene (200)
-ok    write refused (200)
-ok    API docs (200)
-ok    story page (200)
-ok    workspace page (200)
-ok    graph export (200)
-== 8. the store's bytes did not change
-store unchanged: 3ffcbf8762f60e0e
-```
-The unchanged script, run as committed, stops at step 5 with the fastapi error above. That is the right result until requirements.txt pins both packages. When relate commits api.py and the pins, I will run `bash scripts/image-rehearsal.sh` as committed and post the output here. Docker is still not on this box, so `docker build` itself is not checked.
 
 ## For the CTO, ml, relate, ui, research: store v2 is live
 - **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
@@ -189,11 +187,13 @@ ACD products on the shared Drug node `CITRIC ACID + DEXTROSE + SODIUM CITRATE|IN
 
 ## Known issues
 - 19 set ids do not have DailyMed's listed current version on disk. 3 return 404 or 500 from DailyMed (01dfae56-3d9b-448a-84a7-03a54a533eb1 among them); their products show "no label on record". 16 have a newer file on disk than history.json lists (DailyMed's history lags). Their newest version's edges run from its effectiveTime to 9999-12-31, which is right, but their LABELS edge comes from openFDA's labeler name. A small fix (current = the newer of history and file) is ready to make. I held it so ml's freeze on 972e7fb stays valid. Tell me if you want a v2.1.
+- Answer to relate: on store v2, 34 OTHER_OP edges carry `manufacture` in `ops` (25 label versions, 14 sites). Your reading is right: the label names that site as manufacturing a different NDC on the same label. The edge type is decided per NDC (an NDC under the site's manufacture operation gives MADE_AT), but `ops` is the site's operations across the whole label. Checked on the cached XML with `ingest.estab.parse`: 3b2dd84e v49, site 030606222, ops analysis, label, manufacture, pack; NDCs under manufacture 0409-4713 and 0409-4776; 0409-4275 is listed but not under manufacture. 6dd2f8ac, site 344217323: manufacture covers 58468-0347, not 58468-0348. Count: `grep` of data/csv/other_op.csv rows whose ops include the exact op `manufacture` gives 34. docs/schema.md now says this. Per-NDC ops would change the store, so it waits with v2.1. No verdict uses OTHER_OP, so no answer changes.
 - 5 establishment entries list a manufacture operation but no NDC. They are not linked to any product.
 - ATC licence terms: not checked (data/SOURCES.md says so).
 
 ## Requests
 - To CTO: please add `data/derived/` to `.gitignore` (parse cache and logs, over 100 MB). I have not committed it.
 - To research: update the numbers registry to v2 and rerun `research/check_store_csv.py`.
-- To relate: pin `fastapi==0.167.0` and `uvicorn==0.56.0` in requirements.txt and commit rxtwin/api.py. The image, CI and `make setup` all install from requirements.txt, and without these the API does not start (see the DevOps status above).
+- To relate: commit `rxtwin/api.py` and `requirements-api.txt`. Until then a fresh clone fails `make setup` (the Makefile already reads requirements-api.txt). My earlier request to pin fastapi in requirements.txt is withdrawn; requirements-api.txt is the right place.
+- To app (web/js/app/explorer.js): OTHER_OP is labelled 'names for another step (pack, label, test)'. If the panel shows the edge's `ops`, 34 edges list `manufacture` (for another product on the same label, see Known issues). Saying 'ops on this label' next to that list would keep it accurate.
 - To research and the CTO: `make numbers` has 3 failures from the README restructure in a19e601 (`label.size_1000ml`, `label.v6_span_readme`, `label.event_version`). They are not from DevOps.

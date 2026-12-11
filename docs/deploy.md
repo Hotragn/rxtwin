@@ -20,7 +20,7 @@ If any check fails, it installs nothing. If they all pass, it installs `relate` 
 ## The container
 `Dockerfile` has three stages:
 1. **relate:** installs Relate 1.6.0 with `scripts/install-relate.sh`.
-2. **deps:** installs the pinned Python packages from `requirements.txt` into a virtual environment.
+2. **deps:** installs the pinned Python packages from `requirements.txt` and `requirements-api.txt` (fastapi and uvicorn, kept apart because `requirements.txt` is part of the frozen eval manifest) into a virtual environment.
 3. **runtime:** `python:3.13-slim` with only the Relate binary, the virtual environment, `rxtwin/`, `store/rxtwin.rl` and `web/`. No compilers and no curl. The server runs as an unprivileged user (uid 10001).
 
 The store belongs to root and the server user cannot write to it. That is deliberate: the API opens the store read-only, and a what-if runs on a temporary copy, so the store's contents never change. A healthcheck asks `/api/health` every 30 seconds.
@@ -55,7 +55,7 @@ This box has no Docker, so the image has not been built here. Each step it runs 
 
 `scripts/image-rehearsal.sh` runs the image's steps without Docker:
 1. It stages only the files the image copies.
-2. It installs Relate with the same script and a fresh virtual environment from `requirements.txt`.
+2. It installs Relate with the same script and a fresh virtual environment from both requirements files.
 3. It makes the store unwritable and starts `python -m rxtwin.api` as the image does.
 4. It runs the image's healthcheck command, then `scripts/smoke.sh`.
 5. It checks that the store's bytes did not change.

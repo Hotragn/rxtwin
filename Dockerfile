@@ -12,8 +12,8 @@ RUN bash /tmp/install-relate.sh /opt/relate/bin
 # Stage 2: the pinned Python packages in their own virtual environment.
 FROM python:3.13-slim AS deps
 RUN python -m venv /opt/venv
-COPY requirements.txt /tmp/requirements.txt
-RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+COPY requirements.txt requirements-api.txt /tmp/
+RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt -r /tmp/requirements-api.txt
 
 # Stage 3: the runtime. No compilers, no curl, a non-root user, a read-only store.
 FROM python:3.13-slim

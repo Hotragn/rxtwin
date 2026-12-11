@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the Dockerfile's steps on a machine without Docker, as closely as a shell can:
 # stage only the files the image copies, install Relate with the same script, build a fresh venv from
-# requirements.txt, make the store unwritable, start the server the way the image's CMD does, run the image's
+# requirements.txt and requirements-api.txt, make the store unwritable, start the server the way the image's CMD does, run the image's
 # healthcheck command, then scripts/smoke.sh. Finally check that the store's bytes did not change.
 # Usage: bash scripts/image-rehearsal.sh [port]   (default: a free port the OS picks). Leaves nothing in the repo.
 set -euo pipefail
@@ -25,9 +25,9 @@ BEFORE="$(sha256sum "$STAGE/srv/store/rxtwin.rl" | cut -c1-64)"
 step "2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)"
 env -i HOME="$STAGE/home" PATH=/usr/local/bin:/usr/bin:/bin bash "$ROOT/scripts/install-relate.sh" "$STAGE/opt/relate/bin"
 
-step "3. a fresh venv from requirements.txt (the image's second stage)"
+step "3. a fresh venv from requirements.txt and requirements-api.txt (the image's second stage)"
 python3 -m venv "$STAGE/opt/venv"
-"$STAGE/opt/venv/bin/pip" install -q --no-cache-dir -r "$ROOT/requirements.txt"
+"$STAGE/opt/venv/bin/pip" install -q --no-cache-dir -r "$ROOT/requirements.txt" -r "$ROOT/requirements-api.txt"
 
 step "4. make the store and its folder unwritable (in the image they belong to root)"
 chmod a-w "$STAGE/srv/store/rxtwin.rl" "$STAGE/srv/store"
