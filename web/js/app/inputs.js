@@ -44,7 +44,7 @@ export async function dateNote(iso) {
   }
   const s = await labelSpan();
   if (s?.first && iso < s.first) {
-    return `The earliest label version in the store took effect on ${longDate(s.first)}. On ${longDate(iso)} no label we hold was in force, so a check comes back UNKNOWN.`;
+    return `The earliest label version in the store took effect on ${longDate(s.first)}. On ${longDate(iso)} no label in the store was in force, so a check comes back UNKNOWN.`;
   }
   return null;
 }

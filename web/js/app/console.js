@@ -29,7 +29,7 @@ export const EXAMPLES = [
   },
   {
     title: 'A product\'s label history',
-    why: 'Every label version we hold for NDC 0942-0641 and the site each one names.',
+    why: 'Every label version the store holds for NDC 0942-0641 and the site each one names.',
     q: "MATCH (p:Product {id: '0942-0641'})-[m:MADE_AT|OTHER_OP]->(s:Site)\nRETURN m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to, type(m) AS role, s.duns AS duns\nORDER BY setid, version",
   },
 ];

@@ -109,7 +109,8 @@ function setStrip(state, text, short = SHORT[state]) {
 
 async function boot() {
   const want = location.hash.slice(1);
-  const first = MOUNT[want] ? want : 'check';
+  // The home page's search lands here as /app/?q=...
+  const first = MOUNT[want] ? want : new URLSearchParams(location.search).has('q') ? 'lookup' : 'check';
   select(first, { updateUrl: false });
   try {
     const meta = await connect({
