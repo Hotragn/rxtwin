@@ -163,6 +163,68 @@
         {
           "file": "web/index.html",
           "text": "Marion, North Carolina. DUNS 059140764"
+        },
+        {
+          "file": "README.md",
+          "text": "with North Cove (DUNS 059140764)"
+        }
+      ]
+    },
+    {
+      "id": "tape.typed.calls",
+      "value": "9",
+      "what": "Tool calls in the recorded typed-tools run on the page (web/data/tapes/north-cove-typed.json, cerebras/qwen-3.8-27b)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;t=json.load(open('web/data/tapes/north-cove-typed.json'));print(t['tool_calls'], sum(1 for s in t['steps'] if isinstance(s, dict) and s.get('tool')))"
+        ],
+        "regex": "^(\\d+) \\1$"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "made 9 calls"
+        }
+      ]
+    },
+    {
+      "id": "tape.typed.answer_ndc",
+      "value": "14537-820",
+      "what": "The backup the recorded typed-tools run recommends (Terumo BCT's ACD-A)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;t=json.load(open('web/data/tapes/north-cove-typed.json'));print(*t['final_answer']['keys'])"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Terumo BCT's ACD-A, NDC 14537-820, verdict `NO_SHARED_SOURCE`"
+        }
+      ]
+    },
+    {
+      "id": "tape.typed.answer_plant",
+      "value": "233649834",
+      "what": "The one plant today's label for 14537-820 names (rerun on the store)",
+      "kind": "tool",
+      "tool": {
+        "name": "who_makes",
+        "args": {
+          "ndc": "14537-820"
+        },
+        "measure": "first:site_duns"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Terumo BCT's plant (DUNS 233649834)"
         }
       ]
     },
@@ -1764,7 +1826,7 @@
         },
         {
           "file": "README.md",
-          "text": "the other 2 are not in our data"
+          "text": "the other 2 are not in my data"
         }
       ]
     },
