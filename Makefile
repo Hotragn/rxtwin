@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: relate docker smoke serve setup demo test store data verify mcp web web-data eval-check replay numbers
+.PHONY: relate docker smoke pages-dry-run serve setup demo test store data verify mcp web web-data eval-check replay numbers
 
 relate:           ## install Relate 1.6.0 to ~/.local/bin, after checking its signature and SHA-256
 	bash scripts/install-relate.sh
@@ -49,6 +49,9 @@ docker:           ## build the image and serve the site and API at http://localh
 
 serve:            ## the site and the read-only API at http://127.0.0.1:8000 (API docs at /api/docs)
 	$(PY) -m rxtwin.api --port 8000
+
+pages-dry-run:    ## build the GitHub Pages artifact as deploy-pages.yml would, serve it, run the judge's minute on it (publishes nothing)
+	bash scripts/pages-dry-run.sh
 
 smoke:            ## check a running server (make serve or make docker in another terminal)
 	bash scripts/smoke.sh http://127.0.0.1:8000
