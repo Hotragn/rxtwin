@@ -65,3 +65,16 @@ def test_a_port_in_a_url_is_not_a_claim():
     spans = [m.span() for m in N.URL.finditer(text)]
     flagged = [m.group() for m in N.NUM.finditer(text) if not any(a <= m.start() and m.end() <= b for a, b in spans)]
     assert flagged == ["93"]
+
+
+def test_relocate_follows_text_to_its_new_page(monkeypatch):
+    from docs import numbers as N
+    pages = {"web/index.html": "nothing here now", "web/app/index.html": "It holds 11,860 nodes today"}
+    monkeypatch.setattr(N, "scan_files", lambda: [(k, "html") for k in pages])
+    monkeypatch.setattr(N, "copy_text", lambda rel, how=None: pages.get(rel, ""))
+    reg = {"numbers": [{"id": "x", "value": "11,860", "kind": "literal", "appears": [
+        {"file": "web/index.html", "text": "It holds 11,860 nodes"},
+        {"file": "web/index.html", "text": "gone for good 11,860"}]}]}
+    notes = N.relocate(reg)
+    assert reg["numbers"][0]["appears"] == [{"file": "web/app/index.html", "text": "It holds 11,860 nodes"}]
+    assert len(notes) == 2 and "dropped" in notes[1]

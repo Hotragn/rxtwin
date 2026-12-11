@@ -478,14 +478,52 @@ def render(reg: dict) -> str:
     return "\n".join(out)
 
 
+def relocate(reg: dict) -> list[str]:
+    """When copy moves between pages: for each appears line whose file no longer prints its text, find
+    the scanned files that print exactly that text and point the line there (one line per file). Lines
+    whose text is printed nowhere are dropped from the entry and reported, so a person decides whether
+    the number went away or was reworded. Values are not touched: `--check` still recomputes each one."""
+    texts = {rel: copy_text(rel, how) for rel, how in scan_files() if (ROOT / rel).exists()}
+    notes = []
+    for e in reg["numbers"]:
+        keep, seen = [], set()
+        for a in e.get("appears", []):
+            if a.get("live"):
+                keep.append(a)
+                continue
+            f, t = a["file"], norm(a["text"])
+            if f not in texts:
+                texts[f] = copy_text(f) if (ROOT / f).exists() else ""
+            if t in texts[f]:
+                if (f, a["text"]) not in seen:
+                    keep.append(a)
+                    seen.add((f, a["text"]))
+                continue
+            where = [rel for rel, x in texts.items() if t in x]
+            for rel in where:
+                if (rel, a["text"]) not in seen:
+                    keep.append({"file": rel, "text": a["text"]})
+                    seen.add((rel, a["text"]))
+            notes.append(f"{e['id']}: {a['text'][:60]!r} {f} -> {', '.join(where) if where else 'printed nowhere, dropped'}")
+        e["appears"] = keep
+    return notes
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m docs.numbers")
     p.add_argument("--check", action="store_true")
     p.add_argument("--write", action="store_true")
     p.add_argument("--scan", action="store_true")
     p.add_argument("--strict", action="store_true", help="with --check, also fail on unregistered numbers")
+    p.add_argument("--relocate", action="store_true",
+                   help="point appears lines at the page that now prints their text (after copy moves), then --write")
     a = p.parse_args(argv)
     reg = load()
+    if a.relocate:
+        for n in relocate(reg):
+            print("  MOVED " + n)
+        REGISTRY.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        a.write = True
     if a.write:
         DOC.write_text(render(reg), encoding="utf-8")
         print(f"wrote {DOC.relative_to(ROOT)}")
@@ -504,7 +542,7 @@ def main(argv=None) -> int:
             print("  " + u)
         if a.strict and un:
             rc = 1
-    if not (a.check or a.write or a.scan):
+    if not (a.check or a.write or a.scan or a.relocate):
         p.print_help()
     return rc
 
