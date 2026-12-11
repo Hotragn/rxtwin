@@ -1,4 +1,4 @@
-"""Write the text pages of the site, web/docs/index.html and web/eval/index.html, from the checked copy.
+"""Write the text pages of the site, web/docs/index.html, web/eval/index.html and web/faq/index.html, from the checked copy.
 
     python3 scripts/site_pages.py
 
@@ -108,7 +108,7 @@ def page(current: str, title: str, description: str, body: str, script: str = ""
 </script>
 </head>
 <body>
-<!-- Written by scripts/site_pages.py from docs/site_copy.md and README.md. Edit those, then rerun it. -->
+<!-- Written by scripts/site_pages.py from docs/site_copy.md, docs/faq.md and README.md. Edit those, then rerun it. -->
 <a class="skip" href="#main">Skip to the page</a>
 <header class="masthead">
   <div class="masthead-inner">
@@ -205,10 +205,61 @@ def eval_page(copy: str) -> str:
                 "\n".join(out), script)
 
 
+def repo_links(md: str) -> str:
+    """The site serves web/ only, so a link into the repository becomes its text: a path in code font."""
+    def one(m: re.Match) -> str:
+        text = m.group(1)
+        return f"`{text}`" if re.fullmatch(r"[\w./#-]+", text) else text
+    return re.sub(r"\[([^\]]+)\]\((?!https?:)[^)]+\)", one, md)
+
+
+def table(lines: list[str]) -> str:
+    """A markdown table (header, rule, rows) as the site's table component."""
+    cells = [[c.strip() for c in line.strip().strip("|").split("|")] for line in lines]
+    head, rows = cells[0], [r for r in cells[2:]]
+    th = "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+    body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{html.escape(head[0])}"><table class="rows"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def faq_page(faq: str) -> str:
+    faq = repo_links(faq)
+    title = faq.splitlines()[0].lstrip("# ").strip()
+    intro = section(faq, faq.splitlines()[0], "## ")
+    out = [f'<header class="page-head">\n  <h1 class="page-title">{html.escape(title)}</h1>\n{blocks(intro)}\n</header>']
+    toc = []
+    for part in re.split(r"^## ", faq, flags=re.M)[1:]:
+        head, _, md = part.partition("\n")
+        sid = slug(head.replace("`", ""))
+        toc.append(f'<li><a href="#{sid}">{inline(head)}</a></li>')
+        html_parts, buf, tab = [], [], []
+        for line in md.splitlines() + [""]:
+            if line.lstrip().startswith("|"):
+                if buf:
+                    html_parts.append(blocks("\n".join(buf)))
+                    buf = []
+                tab.append(line)
+            else:
+                if tab:
+                    html_parts.append(table(tab))
+                    tab = []
+                buf.append(line)
+        if buf:
+            html_parts.append(blocks("\n".join(buf)))
+        out.append(f'<section class="doc-sec" id="{sid}" aria-labelledby="{sid}-h">\n  <h2 id="{sid}-h">{inline(head)}</h2>\n' + "\n".join(html_parts) + "\n</section>")
+    out.insert(1, '<nav class="doc-toc" aria-label="On this page"><ul>' + "".join(toc) + "</ul></nav>")
+    return page("faq/", "RxTwin: questions a judge will ask",
+                "Plain answers to the questions a judge will ask about RxTwin, each with a command to run or a file to read.",
+                "\n".join(out))
+
+
 def main() -> None:
     copy = (ROOT / "docs" / "site_copy.md").read_text()
     readme = (ROOT / "README.md").read_text()
-    for rel, text in (("docs/index.html", docs_page(copy, readme)), ("eval/index.html", eval_page(copy))):
+    pages = [("docs/index.html", docs_page(copy, readme)), ("eval/index.html", eval_page(copy))]
+    if (ROOT / "docs" / "faq.md").exists():
+        pages.append(("faq/index.html", faq_page((ROOT / "docs" / "faq.md").read_text())))
+    for rel, text in pages:
         path = WEB / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxTwin: questions a judge will ask</title>
+<meta name="description" content="Plain answers to the questions a judge will ask about RxTwin, each with a command to run or a file to read.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/lenis/lenis.css">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script type="module">
+  import { smoothScroll } from '../js/smooth.js';
+  smoothScroll();
+</script>
+</head>
+<body>
+<!-- Written by scripts/site_pages.py from docs/site_copy.md, docs/faq.md and README.md. Edit those, then rerun it. -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../">
+      <span class="wordmark-name">RxTwin<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg></span>
+      <span class="wordmark-tag">Different company. Same plant.</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">Workspace</a></li>
+        <li><a href="../eval/">Three agents</a></li>
+        <li><a href="../docs/">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="inner">
+<header class="page-head">
+  <h1 class="page-title">Questions a judge will ask</h1>
+<p>Each answer ends with a command to run or a file to read. Commands run from the repo root after <code>make setup</code>. Every number here is checked by <code>make numbers</code>.</p>
+</header>
+<nav class="doc-toc" aria-label="On this page"><ul><li><a href="#why-a-graph-and-relate-and-not-sql-or-pandas">Why a graph and Relate, and not SQL or pandas?</a></li><li><a href="#which-relate-1-6-0-features-does-rxtwin-use-and-where">Which Relate 1.6.0 features does RxTwin use, and where?</a></li><li><a href="#how-fresh-is-the-data-and-how-do-i-rebuild-it">How fresh is the data, and how do I rebuild it?</a></li><li><a href="#what-do-the-verdicts-not-tell-you">What do the verdicts not tell you?</a></li><li><a href="#how-would-a-buyer-use-it-on-monday">How would a buyer use it on Monday?</a></li><li><a href="#what-happens-when-a-label-is-wrong-or-late">What happens when a label is wrong or late?</a></li><li><a href="#why-are-some-products-unknown">Why are some products <code>UNKNOWN</code>?</a></li><li><a href="#how-can-i-check-that-nothing-was-tuned-after-the-results">How can I check that nothing was tuned after the results?</a></li><li><a href="#what-did-the-agent-runs-cost-and-which-model-and-provider">What did the agent runs cost, and which model and provider?</a></li></ul></nav>
+<section class="doc-sec" id="why-a-graph-and-relate-and-not-sql-or-pandas" aria-labelledby="why-a-graph-and-relate-and-not-sql-or-pandas-h">
+  <h2 id="why-a-graph-and-relate-and-not-sql-or-pandas-h">Why a graph and Relate, and not SQL or pandas?</h2>
+<p>Because a buyer's question is a path with a date on it, and I wanted every answer to carry that path. "Is this backup made in the same plant as what I buy now?" means: for each product, find the label in force on that date, follow it to the plants it names, and follow each plant to the firm that registered it. In the graph that is <code>Product</code>, a dated <code>MADE_AT</code> edge, <code>Site</code> and <code>Registrant</code>. Each answer comes back with that path and a SHA-256 hash of its rows, so anyone can run it again and compare.</p>
+<p>On accuracy, my own eval does not show the graph beating pandas. One model answered the same 90 frozen questions three ways:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Agent"><table class="rows"><thead><tr><th scope="col">Agent</th><th scope="col">Correct</th></tr></thead><tbody><tr><td>Code sandbox (pandas and DuckDB over the same tables)</td><td>84 of 90</td></tr><tr><td>Relate's MCP server with free-form Cypher</td><td>82 of 90</td></tr><tr><td>My nine typed tools</td><td>73 of 90</td></tr></tbody></table></div>
+<p>Under the rule I wrote before the run, Relate MCP against the code sandbox is a tie, and the typed tools against the code sandbox read "Sandbox wins". Pandas won where I said in advance it would: store-wide counts. None of the typed tools counts over the whole store, so they got none of those questions, while Relate MCP got all 8 with its own Cypher. The code sandbox gave the run's one confidently wrong answer, a backup that shares a plant with the product it replaces. The two graph agents gave none.</p>
+<p>So the graph and Relate do not buy a higher score here. What they buy is one file anyone can open, edges dated by label version so every question is asked as of a day, one set of Cypher templates that runs the same in Python, over MCP, over HTTP and in the browser, and a path and a row hash on every answer.</p>
+<ul class="plain-list"><li>Read: <code>docs/results.md</code></li><li>Run: <code>.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1</code> (an independent recount of every run)</li></ul>
+</section>
+<section class="doc-sec" id="which-relate-1-6-0-features-does-rxtwin-use-and-where" aria-labelledby="which-relate-1-6-0-features-does-rxtwin-use-and-where-h">
+  <h2 id="which-relate-1-6-0-features-does-rxtwin-use-and-where-h">Which Relate 1.6.0 features does RxTwin use, and where?</h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Feature"><table class="rows"><thead><tr><th scope="col">Feature</th><th scope="col">Where in RxTwin</th><th scope="col">How to see it</th></tr></thead><tbody><tr><td>Single-file store</td><td><code>store/rxtwin.rl</code>, committed</td><td><code>relate --database store/rxtwin.rl --read-only "MATCH (n) RETURN count(n)"</code></td></tr><tr><td>Typed import, <code>relate import --graph-type</code></td><td><code>make store</code> builds the store from <code>data/csv</code></td><td><code>tests/test_data_store.py</code> (a DUNS number stays 9-digit text)</td></tr><tr><td><code>ALL SHORTEST</code> with predicates inside the pattern</td><td><code>nearest_independent_source</code> in <code>rxtwin/templates.json</code></td><td><code>docs/relate.md</code> section 4</td></tr><tr><td>Classify</td><td>The gate in <code>rxtwin/guard.py</code>, the page's Cypher console, <code>POST /api/cypher</code></td><td><code>tests/test_tools_guard.py</code></td></tr><tr><td>Statement timeouts</td><td><code>rxtwin/guard.py</code> (5 seconds by default) and <code>web/wasm/tools.js</code> in the browser</td><td><code>tests/test_tools_guard.py</code>, <code>tests/test_tools_wasm_features.py</code></td></tr><tr><td>Read-only serve with MCP</td><td><code>relate serve --database store/rxtwin.rl --read-only --mcp stdio</code></td><td><code>tests/test_tools_relate_serve.py</code></td></tr><tr><td>The skill</td><td><code>relate skill install</code>; its Cypher section is in the free-form Cypher agent's prompt (<code>eval/assets/relate_skill_SKILL.md</code>). My own skill for this store is <code>rxtwin/skill/SKILL.md</code></td><td><code>tests/test_tools_skill.py</code></td></tr><tr><td>WebAssembly with <code>begin()</code> and <code>rollback()</code></td><td><code>web/wasm/worker.js</code> and <code>whatIf</code> in <code>web/wasm/tools.js</code>: the page takes a plant offline inside a transaction and rolls it back</td><td><code>tests/test_tools_wasm_features.py</code></td></tr></tbody></table></div>
+<p><strong>The 1.6.0 issue I found.</strong> Inside a shortest-path pattern, a node predicate that holds a subquery with its own <code>WHERE</code> is applied after <code>ALL SHORTEST</code> picks its paths, not during the search. The search then returns nothing instead of the next nearest product. My templates work out the blocked products first and test them with a plain list check, which Relate applies during the search.</p>
+<ul class="plain-list"><li>Read: <code>docs/upstream/relate-shortest-subquery-predicate.md</code> (draft issue, not filed)</li><li>Run: <code>.venv/bin/python -m pytest -q tests/test_relate_engine_shortest.py</code> (pins both behaviours)</li></ul>
+</section>
+<section class="doc-sec" id="how-fresh-is-the-data-and-how-do-i-rebuild-it" aria-labelledby="how-fresh-is-the-data-and-how-do-i-rebuild-it-h">
+  <h2 id="how-fresh-is-the-data-and-how-do-i-rebuild-it-h">How fresh is the data, and how do I rebuild it?</h2>
+<p>The store is one snapshot:</p>
+<ul class="plain-list"><li>openFDA's NDC file, last updated December 9, 2026;</li><li>DailyMed labels, fetched December 8 to December 11, 2026, with each label's version history;</li><li>FDA's registration list, fetched December 10, 2026.</li></ul>
+<p>To rebuild:</p>
+<ul class="plain-list"><li><code>make store</code> rebuilds <code>store/rxtwin.rl</code> from the committed CSVs in <code>data/csv</code>.</li><li><code>make data</code> fetches every source again from scratch. It takes about an hour, because it is polite to DailyMed.</li><li><code>make verify</code> rechecks the Fenwal path live against openFDA and DailyMed.</li></ul>
+<p>A rebuilt store has a different file hash. The eval's manifest records the hash of the store it ran on, so <code>.venv/bin/python -m eval.freeze --verify</code> tells you when the store is not the one the results came from.</p>
+<ul class="plain-list"><li>Read: <code>data/SOURCES.md</code> (every source, with URL, fetch times and licence notes)</li></ul>
+</section>
+<section class="doc-sec" id="what-do-the-verdicts-not-tell-you" aria-labelledby="what-do-the-verdicts-not-tell-you-h">
+  <h2 id="what-do-the-verdicts-not-tell-you-h">What do the verdicts not tell you?</h2>
+<ul class="plain-list"><li><strong>Where the active ingredient comes from.</strong> A label names the plant for the finished product. Plants that make the ingredient appear with the operation "API manufacture", and the tools do not judge them. Two products can get <code>NO_SHARED_SOURCE</code> and still depend on one ingredient plant.</li><li><strong>How supply splits.</strong> One shared plant is enough for <code>SAME_PLANT</code>. A label does not say which plant made a given bag or vial, or how much comes from each.</li><li><strong>Whether a line is running.</strong> A label says where a product is made, not whether that line is running today.</li><li><strong>Whether a substitute is safe for a patient.</strong> <code>SUBSTITUTE</code> joins drugs in the same ATC level 4 class. It is a class, not a switch, and a pharmacist decides.</li><li><strong>Anything about ownership.</strong> The registration list says which firm registered a plant. I never checked who owns whom.</li></ul>
+<ul class="plain-list"><li>Read: README, Limits</li></ul>
+</section>
+<section class="doc-sec" id="how-would-a-buyer-use-it-on-monday" aria-labelledby="how-would-a-buyer-use-it-on-monday-h">
+  <h2 id="how-would-a-buyer-use-it-on-monday-h">How would a buyer use it on Monday?</h2>
+<p>I have not tried RxTwin with a hospital buyer. This is how the tools fit the jobs I wrote them for.</p>
+<ul class="plain-list"><li><strong>Before switching to a backup:</strong> the "Check a backup" panel on <code>/app/</code>, or <code>.venv/bin/python -m rxtwin check &lt;current NDC&gt; --against &lt;backup NDC&gt; --date &lt;YYYY-MM-DD&gt;</code>.</li><li><strong>A whole backup list:</strong> paste the pairs or load a CSV on <code>/app/</code> ("Backup list"), or <code>.venv/bin/python -m rxtwin backup-list pairs.csv</code>, where each line is <code>current,backup</code>. A product that is not in the store comes back as <code>NOT_FOUND</code> on its own row, and the other rows still answer.</li><li><strong>When a plant goes down:</strong> <code>.venv/bin/python -m rxtwin exposure &lt;plant DUNS&gt; --date &lt;YYYY-MM-DD&gt;</code> lists the products whose label names that plant, and <code>.venv/bin/python -m rxtwin whatif &lt;plant DUNS&gt; --date &lt;YYYY-MM-DD&gt;</code> shows what breaks, on a copy of the graph that is rolled back afterwards.</li><li><strong>From the buyer's own AI agent:</strong> <code>claude mcp add rxtwin -- &lt;repo&gt;/.venv/bin/python -m rxtwin serve-mcp --store &lt;repo&gt;/store/rxtwin.rl</code>.</li></ul>
+<ul class="plain-list"><li>Read: README, Try it</li></ul>
+</section>
+<section class="doc-sec" id="what-happens-when-a-label-is-wrong-or-late" aria-labelledby="what-happens-when-a-label-is-wrong-or-late-h">
+  <h2 id="what-happens-when-a-label-is-wrong-or-late-h">What happens when a label is wrong or late?</h2>
+<p>RxTwin reports what the label says, version by version. If a labeler files late, the graph is late too: each <code>MADE_AT</code> edge starts on the day DailyMed published that label version, not the day the plant changed. The Fenwal case shows the gap. Version 7 of the 1000 mL bag's label prints "LABEL ISSUE DATE 07/2023". Its effective date in the label file is November 25, 2025, and DailyMed published it on November 26, 2025, which is the date the store uses.</p>
+<p>A label's print and its structured data can also disagree. Version 6 of that label, in force on the Helene date, printed Baxter's Deerfield, Illinois address while its structured data named the Marion plant. RxTwin reads the structured data.</p>
+<p>Every answer names the set id and version behind each edge, so a buyer can open that exact label on DailyMed and check it.</p>
+<ul class="plain-list"><li>Run: <code>.venv/bin/python -m rxtwin history 0942-0641</code> (every label version and the plants each one named)</li><li>Run: <code>.venv/bin/python -m rxtwin verify 0942-0641</code> (rechecks the labeler and plants live at openFDA and DailyMed)</li></ul>
+</section>
+<section class="doc-sec" id="why-are-some-products-unknown" aria-labelledby="why-are-some-products-unknown-h">
+  <h2 id="why-are-some-products-unknown-h">Why are some products <code>UNKNOWN</code>?</h2>
+<p>Because their label does not name a plant that makes them, and RxTwin does not guess. Of the 8,809 in-scope injectable products with a label in force today, 4,080 (46.3%) are in that position:</p>
+<ul class="plain-list"><li>979 name a plant that packs, labels, relabels or repacks the product, but none that makes it;</li><li>53 name only a plant whose operation is "positron emission tomography drug production", which RxTwin does not count as making the product;</li><li>2,948 name no plant for the product at all.</li></ul>
+<p><code>UNKNOWN</code> is not a sign of independence, and the answer says so.</p>
+<ul class="plain-list"><li>Run: <code>.venv/bin/python -m rxtwin who 0002-1200</code> prints <code>Status: LABEL_NAMES_NO_FACTORY</code></li><li>Read: <code>docs/numbers.md</code> (the query behind each count)</li></ul>
+</section>
+<section class="doc-sec" id="how-can-i-check-that-nothing-was-tuned-after-the-results" aria-labelledby="how-can-i-check-that-nothing-was-tuned-after-the-results-h">
+  <h2 id="how-can-i-check-that-nothing-was-tuned-after-the-results-h">How can I check that nothing was tuned after the results?</h2>
+<ul class="plain-list"><li><strong>The freeze came first.</strong> The questions, answer keys, prompts, tools and decision rules were committed in 3b0af13 at 00:34:56 ET on December 11, 2026. The first test tape, an attempt on Groq that was stopped and not scored, was recorded 11 seconds later, and the scored run on Cerebras started at 01:14 ET.</li><li>Run: <code>git log -1 --format='%h %ci' 3b0af13</code>, then read <code>recorded_at</code> in any tape under <code>eval/runs/test-cerebras-qwen3.8-27b-k1/tapes</code>.</li><li><strong>The frozen files still match.</strong> <code>.venv/bin/python -m eval.freeze --verify</code> hashes every frozen file and prints "Manifest matches", naming the files changed by a recorded amendment.</li><li><strong>Every change is dated.</strong> <code>eval/AMENDMENTS.md</code> lists each change after the freeze, with its time and reason, written before the runs it affects.</li><li><strong>The numbers come from the tapes.</strong> All 270 runs are committed. <code>.venv/bin/python -m eval.report eval/runs/test-cerebras-qwen3.8-27b-k1</code> recomputes every number in docs/results.md, and <code>.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1</code> does it again with separate code.</li><li><strong>New tools do not touch the old result.</strong> Tools added after the result go in a separate file, <code>rxtwin/templates_v2.json</code>, and are judged on new questions frozen before their first run. The frozen <code>rxtwin/templates.json</code> does not change.</li></ul>
+</section>
+<section class="doc-sec" id="what-did-the-agent-runs-cost-and-which-model-and-provider" aria-labelledby="what-did-the-agent-runs-cost-and-which-model-and-provider-h">
+  <h2 id="what-did-the-agent-runs-cost-and-which-model-and-provider-h">What did the agent runs cost, and which model and provider?</h2>
+<p>The frozen run used <code>qwen-3.8-27b</code> on Cerebras, called through LiteLLM, once per question on each of the three agents. At Cerebras's list price ($0.99 per million input tokens, $1.49 per million output):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Run"><table class="rows"><thead><tr><th scope="col">Run</th><th scope="col">Calls</th><th scope="col">Cost at list price</th></tr></thead><tbody><tr><td>Pilot, 4 dev questions</td><td>52</td><td>$0.44</td></tr><tr><td>Frozen run, 270 runs</td><td>1,032</td><td>$5.95</td></tr><tr><td>Opening example on the page</td><td>19</td><td>$0.13</td></tr></tbody></table></div>
+<p>Runs on Groq's free tier, before the move to Cerebras, cost nothing. A second model, gpt-oss-120b on Cerebras, is reported apart in docs/results.md.</p>
+<p>Nothing else needs a model or a key. <code>make demo</code>, <code>make verify</code>, the MCP server, the API and the page all run fixed Cypher on Relate.</p>
+<ul class="plain-list"><li>Read: <code>docs/results.md</code>, section "Spend"</li><li>Run: the list-price total comes from the token counts in <code>eval/spend_calls.csv</code></li></ul>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p class="site-foot-mark">RxTwin. Different company. Same plant.</p>
+    <nav aria-label="Site, again">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">Workspace</a></li>
+        <li><a href="../eval/">Three agents</a></li>
+        <li><a href="../docs/">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+    <p class="site-foot-note">One Relate 1.6.0 graph of FDA labels, the plants they name and FDA's registration list. Type: Public Sans and IBM Plex Mono (SIL Open Font License). Smooth scrolling: Lenis (MIT).</p>
+  </div>
+</footer>
+</body>
+</html>
