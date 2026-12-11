@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Fri Dec 11, 17:25 ET by the CTO session.
+Updated Fri Dec 11, 17:20 ET by the CTO session.
 
 ## Needs Hotragn
 - **Licence, one word from you (Devpost audit, Fri 17:19 ET: "MIT or Apache-2.0 is encouraged").** The repo has no LICENSE file. Reply "MIT" or "Apache-2.0" and the name for the copyright line; kg adds the file and makes pyproject.toml match in a minute. My default if you have no preference: Apache-2.0 with "Copyright 2026 Hotragn Pettugani", since pyproject already says Apache-2.0 and it matches Relate's own licence. Nothing is added until you say.
