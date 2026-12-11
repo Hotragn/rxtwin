@@ -58,3 +58,18 @@ def test_order_seed_is_independent_of_file_order():
     ids = [f"test-B{i:02d}" for i in range(20)]
     key = lambda i: hashlib.sha256(f"seed|{i}".encode()).hexdigest()
     assert sorted(ids, key=key) == sorted(reversed(ids), key=key)
+
+
+def test_auto_pick_with_only_groq_gives_primary_model(monkeypatch):
+    from rxtwin.agent.providers import AUTO, parse_model
+    for env, _, _ in AUTO:
+        monkeypatch.delenv(env, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    spec = parse_model(None)
+    assert (spec.provider, spec.model) == ("groq", "qwen/qwen3.8-27b")
+
+
+def test_replay_with_no_tapes_exits_cleanly(capsys):
+    from rxtwin.agent.replay import main
+    assert main(["/nonexistent/tapes"]) == 0
+    assert "No tapes to replay" in capsys.readouterr().out

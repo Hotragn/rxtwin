@@ -22,7 +22,7 @@ import time
 from collections import Counter
 
 from rxtwin.agent.loop import run_agent
-from rxtwin.agent.providers import parse_model
+from rxtwin.agent.providers import ProviderError, parse_model
 from rxtwin.agent.toolsets import NoToolset, RelateMCPToolset, TypedToolset
 
 from .data import TABLE_DOC, load_tables
@@ -99,6 +99,21 @@ def log_spend(rows):
             w.writerow(r)
 
 
+def load_dotenv(path=".env"):
+    """Read KEY=VALUE lines from .env into the environment, never overriding a variable already set.
+    No values are printed or logged."""
+    if not os.path.exists(path):
+        return
+    for line in open(path):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, _, v = line.partition("=")
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and v and k not in os.environ:
+            os.environ[k] = v
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", default="test", help="dev or test (eval/sets/<set>.jsonl)")
@@ -119,7 +134,19 @@ def main(argv=None):
                          "run is a random subset; the seed is pre-registered")
     a = ap.parse_args(argv)
 
-    spec = parse_model(a.model)
+    load_dotenv()
+    need = [os.path.join(a.sets, "test.jsonl"), os.path.join(a.sets, "check_ids.json")] if a.check \
+        else [os.path.join(a.sets, f"{a.set}.jsonl")]
+    missing = [x for x in need if not os.path.exists(x)]
+    if missing:
+        print(f"No question set at {', '.join(missing)}. The frozen set is written by python -m eval.generate "
+              f"(see docs/method.md).")
+        return 2
+    try:
+        spec = parse_model(a.model)
+    except ProviderError as e:
+        print(str(e))
+        return 2
     for o in a.option:
         k, _, v = o.partition("=")
         spec.options[k] = v
@@ -245,4 +272,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

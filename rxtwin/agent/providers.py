@@ -502,23 +502,37 @@ class ModelSpec:
 DEFAULTS = {
     "anthropic": "claude-opus-5-5",
     "gemini": "gemini-3.8-flash",
-    "groq": "openai/gpt-oss-120b",
-    "litellm": "groq/openai/gpt-oss-120b",
+    "groq": "qwen/qwen3.8-27b",
+    "litellm": "groq/qwen/qwen3.8-27b",
 }
 
-# Key each LiteLLM provider prefix reads, for the "no key" message and auto-pick. LiteLLM reads them itself.
-LITELLM_KEYS = {"groq": "GROQ_API_KEY", "cerebras": "CEREBRAS_API_KEY", "openrouter": "OPENROUTER_API_KEY",
-                "nvidia_nim": "NVIDIA_NIM_API_KEY", "hosted_vllm": None, "openai": "OPENAI_API_KEY"}
+# With no --model, the first provider whose key is set, and its default model. The pre-registered primary
+# model (qwen3.8-27b) comes first, on Cerebras or Groq. Model ids are from each provider's own model list
+# (Dec 10 2026); OpenRouter's and NVIDIA's lists have no free qwen3.8-27b, so they get another model.
+AUTO = [
+    ("CEREBRAS_API_KEY", "litellm", "cerebras/qwen-3.8-27b"),
+    ("GROQ_API_KEY", "groq", "qwen/qwen3.8-27b"),
+    ("GEMINI_API_KEY", "gemini", "gemini-3.8-flash"),
+    ("OPENROUTER_API_KEY", "litellm", "openrouter/google/gemma-4-31b-it:free"),
+    ("NVIDIA_NIM_API_KEY", "litellm", "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"),
+    ("OPENAI_BASE_URL", "openai", None),            # vLLM, Ollama or llama.cpp: set OPENAI_MODEL too
+    ("ANTHROPIC_API_KEY", "anthropic", "claude-opus-5-5"),
+]
 
 
 def parse_model(s: str | None) -> ModelSpec:
-    """'gemini:gemini-3.8-flash', 'groq:openai/gpt-oss-120b', 'anthropic:claude-opus-5-5', or a bare provider name.
-    With nothing given, picks the first provider whose key is set."""
+    """'groq:qwen/qwen3.8-27b', 'litellm:cerebras/qwen-3.8-27b', 'gemini:gemini-3.8-flash',
+    'openai:<served name>' (with OPENAI_BASE_URL), 'anthropic:claude-opus-5-5', or a bare provider name.
+    With nothing given, picks the first provider in AUTO whose key is set."""
     if not s:
-        for prov, env in (("anthropic", "ANTHROPIC_API_KEY"), ("gemini", "GEMINI_API_KEY"), ("groq", "GROQ_API_KEY")):
+        for env, prov, model in AUTO:
             if os.environ.get(env):
-                return ModelSpec(prov, DEFAULTS[prov])
-        raise ProviderError("No model key found. Set ANTHROPIC_API_KEY, GEMINI_API_KEY or GROQ_API_KEY (see .env.example).")
+                model = model or os.environ.get("OPENAI_MODEL", "")
+                if not model:
+                    raise ProviderError("OPENAI_BASE_URL is set but OPENAI_MODEL is not (see .env.example).")
+                return ModelSpec(prov, model)
+        raise ProviderError("No model key found. Set one of " + ", ".join(e for e, _, _ in AUTO) +
+                            " (see .env.example), or run with no key: make demo and make replay need none.")
     prov, _, model = s.partition(":")
     if prov not in ("gemini", "groq", "openai", "anthropic", "litellm"):
         raise ProviderError(f"unknown provider {prov!r}")
@@ -540,6 +554,8 @@ def open_session(spec: ModelSpec, system: str, user: str, tools: list[dict]):
         elif spec.provider == "openai":
             model = "openai/" + model
             base = base or os.environ.get("OPENAI_BASE_URL")
+            if not os.environ.get("OPENAI_API_KEY") and not o.get("api_key"):
+                o = {**o, "api_key": "none"}          # local servers take any key
         return LiteLLMSession(model, system, user, tools, api_base=base, api_key=o.get("api_key"),
                               reasoning_effort=o.get("reasoning_effort"), temperature=o.get("temperature"),
                               max_output_tokens=o.get("max_output_tokens", 8192))

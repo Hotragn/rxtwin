@@ -69,7 +69,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     files = []
     for p in a.paths:
-        files += sorted(glob.glob(os.path.join(p, "*.json"))) if os.path.isdir(p) else [p]
+        if os.path.isdir(p):
+            files += sorted(glob.glob(os.path.join(p, "*.json")))
+        elif os.path.isfile(p):
+            files.append(p)
+    if not files:
+        print(f"No tapes to replay in {', '.join(a.paths)} yet.")
+        return 0
     get, cache = _toolsets(a.store, a.csv)
     total = match = 0
     bad = []
