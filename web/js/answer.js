@@ -1,70 +1,109 @@
-// "How this was answered": the panel under every result, on the story pages and in the app.
-// It shows the tool, the exact Cypher template, the parameters, the rows and their rows_sha256,
-// and gives the same query as a relate CLI command and as an MCP call, so a judge can rerun it
-// in a terminal and compare the hash.
+// "How this was answered": the panel under every result on the story page. It shows the tool, the
+// template, the arguments, the rows and their rows_sha256, and gives the same check as a terminal
+// command and as an MCP call, so a judge can rerun it and compare the hash.
 
 import { h, rowsTable } from './ui.js';
+import { liveHashOf } from './engine.js';
 
-// Single-quote a string for a POSIX shell: nothing inside is expanded, including $name.
-const shq = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
+// Quote for a POSIX shell only when needed; nothing inside single quotes is expanded.
+const q = (s) => (/^[A-Za-z0-9._:/@-]+$/.test(String(s)) ? String(s) : `'${String(s).replace(/'/g, `'\\''`)}'`);
+const opt = (flag, v) => (v === null || v === undefined || v === '' ? '' : ` ${flag} ${q(v)}`);
 
-// relate reads each --param value as JSON, so strings go in JSON quotes (a date or an NDC would
-// otherwise be read as something else), then the whole value is shell-quoted.
-export function relateCommand(cypher, params, { store = 'store/rxtwin.rl' } = {}) {
-  const flags = Object.entries(params ?? {})
-    .filter(([, v]) => v !== undefined)
-    .map(([k, v]) => `--param ${shq(`${k}=${JSON.stringify(v)}`)}`);
-  return ['relate query', `--database ${store}`, '--read-only', ...flags, shq(cypher)].join(' \\\n  ');
+// The same call through the repository's command line (rxtwin/cli.py). --json prints the whole
+// result, rows_sha256 included, from the same template on store/rxtwin.rl.
+export function cliCommand(result) {
+  const a = result.args ?? {};
+  const base = 'python -m rxtwin --json';
+  switch (result.tool) {
+    case 'check_backup': return `${base} check ${q(a.current_ndc)} --against ${q(a.candidate_ndc)}${opt('--date', a.on_date)}`;
+    case 'check_against_event': return `${base} check ${q(a.ndc)} --against-event ${q(a.event)}${opt('--date', a.on_date)}`;
+    case 'who_makes': return `${base} who ${q(a.ndc)}${opt('--date', a.on_date)}`;
+    case 'plant_exposure': return `${base} exposure ${q(a.plant)}${opt('--date', a.on_date)}`;
+    case 'nearest_independent_source': return `${base} nearest ${q(a.ndc)}${opt('--date', a.on_date)}${opt('--avoid-event', a.avoid_event)}${opt('--limit', a.limit)}`;
+    case 'label_history': return `${base} history ${q(a.ndc)}`;
+    case 'find_product': return `${base} find ${q(a.text)}${opt('--limit', a.limit)}`;
+    case 'plants_you_cant_lose': return `${base} plants${opt('--date', a.on_date)}${opt('--limit', a.limit)}${opt('--avoid-event', a.avoid_event)}`;
+    case 'outage_impact': return `${base} outage ${q(a.event)}${opt('--date', a.on_date)}`;
+    default: return null;
+  }
 }
 
-export function mcpCall(tool, args) {
-  return JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: tool, arguments: args ?? {} } }, null, 2);
+// The same call as an MCP tools/call request to python -m rxtwin serve-mcp (make mcp).
+export function mcpCall(result) {
+  const args = {};
+  for (const [k, v] of Object.entries(result.args ?? {})) if (v !== null && v !== undefined && v !== '') args[k] = v;
+  return JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: result.tool, arguments: args } }, null, 2);
 }
 
-function copyBlock(label, text, id) {
-  const pre = h('pre', { class: 'how-code', id, tabindex: '0' }, h('code', {}, text));
+// The template through Relate's own command line, when the engine reports the bound parameters
+// (result.params). relate reads each --param value as JSON; everything is single-quoted for the shell.
+export function relateCommand(result) {
+  if (!result.params || !result.cypher) return null;
+  const sq = (t) => `'${String(t).replace(/'/g, `'\\''`)}'`;
+  const flags = Object.keys(result.params).sort().map((k) => ` --param ${sq(`${k}=${JSON.stringify(result.params[k])}`)}`).join('');
+  return `relate query --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0${flags} ${sq(result.cypher)}`;
+}
+
+let seq = 0;
+
+function copyBlock(label, text, id, qa) {
+  const pre = h('pre', { class: 'how-code', id, tabindex: '0', 'data-qa': qa }, h('code', {}, text));
   const status = h('span', { class: 'how-copied', role: 'status', 'aria-live': 'polite' });
   const btn = h('button', {
-    type: 'button', class: 'btn-quiet btn-small', 'aria-describedby': id,
+    type: 'button', class: 'btn-quiet btn-small', 'aria-label': `Copy: ${label}`,
     onclick: async () => {
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = 'Copied.';
       } catch {
-        // Clipboard access can be refused (no secure context, or a policy); select the text instead.
+        // Clipboard access can be refused (no secure context, or a policy): select the text instead.
         getSelection().selectAllChildren(pre);
         status.textContent = 'Selected. Copy it with your keyboard.';
       }
       setTimeout(() => { status.textContent = ''; }, 2500);
     },
-  }, `Copy ${label.toLowerCase()}`);
+  }, 'Copy');
   return h('div', { class: 'how-block' }, h('div', { class: 'how-block-head' }, h('h4', { class: 'how-label' }, label), btn, status), pre);
 }
 
-let seq = 0;
+function ranOn(result) {
+  const m = result._page?.mode;
+  if (m === 'live') return `Relate 1.6.0 in this tab, compiled to WebAssembly, ${Math.round(result._page.ms)} ms`;
+  if (m === 'recorded') return 'Recorded from the Python command line, shown before the engine in this tab had loaded';
+  if (m === 'sample') return 'Sample data (?engine=sample), not the real graph';
+  return '';
+}
 
-// result: a tool result from engine.js runTool (live) or a recorded one.
-export function howAnswered(result, { open = false } = {}) {
+// result: a tool result from engine.js runTool, or a recorded one with _page.mode 'recorded'.
+export function howAnswered(result, { open = false, rowsLimit = 12 } = {}) {
   const id = `how-${++seq}`;
   const rows = result.rows ?? [];
-  const hash = result._page?.hash ?? result.rows_sha256;
-  const params = result.params ?? null; // the values the template was bound with, when the engine reports them
-  const kids = [
-    h('dl', { class: 'how-facts' },
-      h('dt', {}, 'Tool'), h('dd', {}, h('code', {}, result.tool), result.template_id ? h('span', { class: 'muted' }, ` template ${result.template_id}`) : ''),
-      h('dt', {}, 'Arguments'), h('dd', {}, h('code', {}, JSON.stringify(result.args ?? {}))),
-      h('dt', {}, 'Rows'), h('dd', {}, `${rows.length}`),
-      h('dt', {}, 'rows_sha256'), h('dd', {}, h('code', { class: 'how-hash' }, hash ?? 'not computed')),
-      result._page?.mode ? h('dt', {}, 'Ran on') : '',
-      result._page?.mode ? h('dd', {}, result._page.mode === 'live' ? `Relate in this tab (WebAssembly), ${Math.round(result._page.ms)} ms` : result._page.mode === 'recorded' ? 'A recorded answer from the Python package' : 'Sample data, not checked') : ''),
-  ];
-  if (result.cypher) kids.push(copyBlock('Cypher template', result.cypher, `${id}-cypher`));
-  if (params) kids.push(copyBlock('Terminal command', relateCommand(result.cypher, params), `${id}-cli`));
-  kids.push(copyBlock('MCP call', mcpCall(result.tool, result.args), `${id}-mcp`));
-  kids.push(h('p', { class: 'small muted' },
-    params
-      ? 'The terminal command runs the same template with the same parameters on store/rxtwin.rl. The MCP call goes to python -m rxtwin serve-mcp, which returns the same rows_sha256.'
-      : 'The MCP call goes to python -m rxtwin serve-mcp, which returns the same rows_sha256.'));
-  if (rows.length) kids.push(rowsTable(rows, { caption: `Rows from ${result.tool}`, limit: 12 }));
-  return h('details', { class: 'how', open }, h('summary', {}, 'How this was answered'), h('div', { class: 'how-body' }, ...kids));
+  const live = result._page?.mode === 'live' ? liveHashOf(result) : null;
+  const facts = h('dl', { class: 'how-facts' },
+    h('dt', {}, 'Tool'), h('dd', {}, h('code', {}, result.tool)),
+    h('dt', {}, 'Template'), h('dd', {}, h('code', {}, result.template_id ?? 'none'),
+      h('span', { class: 'how-note' }, ' (its name, then the first 12 hex digits of the SHA-256 of its Cypher in rxtwin/templates.json)')),
+    h('dt', {}, 'Arguments'), h('dd', {}, h('code', { class: 'how-args' }, JSON.stringify(result.args ?? {}))),
+    h('dt', {}, 'Rows'), h('dd', {}, String(rows.length)),
+    h('dt', {}, 'rows_sha256'), h('dd', {}, h('code', { class: 'how-hash' }, result.rows_sha256 ?? 'none'),
+      live ? h('span', { class: 'how-note' }, live === result.rows_sha256
+        ? ' The page hashed the rows again itself and got the same value.'
+        : ` The page's own hash of the rows differs: ${live}.`) : ''));
+  const where = ranOn(result);
+  if (where) facts.append(h('dt', {}, 'Ran on'), h('dd', {}, where));
+  const kids = [facts];
+  if (result.cypher) kids.push(copyBlock('Cypher template', result.cypher, `${id}-cypher`, 'cypher'));
+  const cli = cliCommand(result);
+  if (cli) kids.push(copyBlock('Terminal command', cli, `${id}-cli`, 'cli-command'));
+  const rq = relateCommand(result);
+  if (rq) kids.push(copyBlock('The same Cypher with Relate alone', rq, `${id}-relate`, 'relate-command'));
+  kids.push(copyBlock('MCP call', mcpCall(result), `${id}-mcp`, 'mcp-call'));
+  kids.push(h('p', { class: 'how-note' },
+    'From the repository root, the terminal command runs the same template on store/rxtwin.rl and prints rows_sha256. ',
+    'The MCP call goes to python -m rxtwin serve-mcp and returns the same hash.'));
+  if (rows.length) kids.push(rowsTable(rows, { caption: `Rows from ${result.tool}`, limit: rowsLimit }));
+  return h('details', { class: 'how', 'data-qa': 'how', open },
+    h('summary', {}, h('span', { class: 'how-title' }, 'How this was answered'),
+      h('span', { class: 'how-brief' }, h('code', {}, result.tool), ` · ${rows.length} row${rows.length === 1 ? '' : 's'}`)),
+    h('div', { class: 'how-body' }, ...kids));
 }

@@ -2,7 +2,7 @@
 // and the criteria table for judges.
 
 import { h } from './ui.js';
-import { optionalJson } from './data.js';
+import { optionalJson, site, siteHref } from './data.js';
 
 async function getJson(url) {
   try {
@@ -33,15 +33,15 @@ export async function mountResults(root) {
 }
 
 // numbers: {hero, tape, pair, results, history}, each a promise of text or a node, built by
-// main.js from checks that ran in this tab. Without them (judges.html) a row points to the page.
+// main.js from checks that ran in this tab. Without them (/judges/) a row points to the story page.
 export async function mountJudges(root, { compact = false, numbers = {} } = {}) {
-  const data = await getJson('data/judges.json');
+  const data = await getJson(site('data/judges.json'));
   if (!data) return;
   const numberCell = (from) => {
     const td = h('td', { class: 'num-cell' });
     const p = numbers[from];
     if (!p) {
-      td.append('Runs live on ', h('a', { href: 'index.html#case' }, 'the page'), '.');
+      td.append('Runs live on ', h('a', { href: siteHref('index.html#case') }, 'the story page'), '.');
       return td;
     }
     td.textContent = 'Checking in your browser...';
@@ -53,7 +53,7 @@ export async function mountJudges(root, { compact = false, numbers = {} } = {}) 
     h('th', { scope: 'row' }, c.name, h('span', { class: 'weight' }, `${c.weight} points`)),
     compact ? null : h('td', {}, c.what),
     numberCell(c.number_from),
-    h('td', {}, h('a', { href: c.click.href }, c.click.label)),
+    h('td', {}, h('a', { href: siteHref(c.click.href) }, c.click.label)),
     h('td', {}, h('code', {}, c.command))));
   root.replaceChildren(h('table', { class: 'criteria' },
     h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Criterion'), compact ? null : h('th', { scope: 'col' }, 'What answers it'),

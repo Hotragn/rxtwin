@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxTwin: how it works</title>
+<meta name="description" content="How RxTwin answers a backup question: the graph, the templates, the verdicts, the Relate features it uses, and its limits.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/lenis/lenis.css">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script type="module">
+  import { smoothScroll } from '../js/smooth.js';
+  smoothScroll();
+</script>
+</head>
+<body>
+<!-- Written by scripts/site_pages.py from docs/site_copy.md and README.md. Edit those, then rerun it. -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../">
+      <span class="wordmark-name">RxTwin<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg></span>
+      <span class="wordmark-tag">Different company. Same plant.</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">The app</a></li>
+        <li><a href="../eval/">Three agents</a></li>
+        <li><a href="../docs/" aria-current="page">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="inner">
+<header class="page-head">
+  <h1 class="page-title">How it works</h1>
+</header>
+<nav class="doc-toc" aria-label="On this page"><ul><li><a href="#what-rxtwin-is-for">What RxTwin is for</a></li><li><a href="#the-graph">The graph</a></li><li><a href="#how-a-question-is-answered">How a question is answered</a></li><li><a href="#verdicts">Verdicts</a></li><li><a href="#the-relate-features-it-uses">The Relate features it uses</a></li><li><a href="#the-http-api">The HTTP API</a></li><li><a href="#limits">Limits</a></li><li><a href="#sources">Sources</a></li></ul></nav>
+<section class="doc-sec" id="what-rxtwin-is-for" aria-labelledby="what-rxtwin-is-for-h">
+  <h2 id="what-rxtwin-is-for-h">What RxTwin is for</h2>
+<p>When a drug plant goes down, the buyer looks for the same drug from a different company. RxTwin checks whether that backup is made in the same plant. It reads FDA labels, the plants they name and FDA's registration list as one Relate graph, and answers with a verdict and the path behind it.</p>
+</section>
+<section class="doc-sec" id="the-graph" aria-labelledby="the-graph-h">
+  <h2 id="the-graph-h">The graph</h2>
+<p>The graph is one Relate 1.6.0 file, <code>store/rxtwin.rl</code>, built from public data: the openFDA NDC directory, every in-scope label on DailyMed with its version history, FDA's registration list and NLM RxClass. It holds 11,860 nodes and 38,303 relationships.</p>
+<ul class="plain-list"><li>A <strong>product</strong> is one NDC. Its <strong>labeler</strong> is the company on the label. Its <strong>drug</strong> is its active ingredients plus a form class.</li><li>A <strong>plant</strong> is a place a label names, by DUNS number. FDA's registration list gives each DUNS an address and a <strong>registrant</strong>, the firm that registered it.</li><li>A <code>MADE_AT</code> edge says that one version of one label names that plant as making that product. It carries the set id, the version, and the dates that version was in force. This is what lets every question be asked as of a date.</li><li>An <strong>event</strong> is a plant loss: Hurricane Helene at Baxter's North Cove plant, and the tornado at Pfizer's Hospira plant in Rocky Mount.</li><li><code>SUBSTITUTE</code> joins two single-ingredient injectable drugs in the same ATC level 4 class. It is a therapeutic class, not a switch.</li></ul>
+<p>The full schema, with every property and the counts, is in docs/schema.md.</p>
+<figure class="doc-figure"><img src="../img/diagrams/schema.svg" width="1040" height="626" decoding="async" alt="The graph model: Labeler LABELS Product, Product IS Drug, Product MADE_AT Site with the dates each label version was in force, Site REGISTERED_BY Registrant, Drug SUBSTITUTE Drug, Event HIT Site, Source ABOUT the rest."><figcaption>The graph model, drawn from docs/schema.md.</figcaption></figure>
+</section>
+<section class="doc-sec" id="how-a-question-is-answered" aria-labelledby="how-a-question-is-answered-h">
+  <h2 id="how-a-question-is-answered-h">How a question is answered</h2>
+<ul class="plain-list"><li>The buyer, or the buyer's agent, asks one of nine tools, for example <code>check_backup</code> with two products and a date.</li><li>The tool is a fixed Cypher template from <code>rxtwin/templates.json</code>. The same template runs in Python, behind the MCP server, and in this browser tab.</li><li>The template finds the label in force on that date for each product, follows each <code>MADE_AT</code> edge to its plant and each plant to its registrant, and computes the verdict.</li><li>The answer carries the verdict, the path behind it, the template id and a SHA-256 hash of the rows. Run the same call anywhere and the hash matches.</li></ul>
+<p>The model never decides a verdict. An agent can also write its own read-only Cypher through Relate's MCP server, behind a gate that asks Relate's classify what the statement would do and refuses anything but a read.</p>
+<figure class="doc-figure"><img src="../img/diagrams/architecture.svg" width="1040" height="700" decoding="async" alt="Public sources are fetched into CSV files, imported into one Relate 1.6.0 file, and one set of Cypher templates serves the Python CLI, the MCP server, the HTTP API and this browser tab."><figcaption>One store, one set of templates, four ways in.</figcaption></figure>
+</section>
+<section class="doc-sec" id="verdicts" aria-labelledby="verdicts-h">
+  <h2 id="verdicts-h">Verdicts</h2>
+<ul class="plain-list"><li><code>SAME_PLANT</code>: both labels name the same plant. If one goes down, so does the other.</li><li><code>SAME_REGISTRANT</code>: different plants, registered to the same firm.</li><li><code>NO_SHARED_SOURCE</code>: both labels name a plant, and they share neither a plant nor a registrant.</li><li><code>UNKNOWN</code>: a label names no plant. RxTwin does not guess.</li><li><code>NOT_FOUND</code>: the product or the event is not in the store.</li></ul>
+</section>
+<section class="doc-sec" id="the-relate-features-it-uses" aria-labelledby="the-relate-features-it-uses-h">
+  <h2 id="the-relate-features-it-uses-h">The Relate features it uses</h2>
+<ul class="plain-list"><li><strong>One file.</strong> The committed store is the exact graph we used. Open it with <code>relate --database store/rxtwin.rl --read-only</code>, or serve it with <code>relate serve --read-only --mcp stdio</code>.</li><li><strong>Typed import.</strong> <code>relate import --graph-type</code> keeps DUNS numbers as 9-digit text and stops the build on a mistyped value or a duplicate key.</li><li><strong>Dated edges and shortest paths.</strong> <code>nearest_independent_source</code> is an <code>ALL SHORTEST</code> search with the date filter on <code>MADE_AT</code> inside the pattern, so it is applied during the search.</li><li><strong>Classify.</strong> Relate says whether a statement reads or writes before it runs. The free-form Cypher gate and the console in the workspace use it.</li><li><strong>Relate in WebAssembly.</strong> This site runs the same templates in your tab, and takes a plant offline inside a transaction that it rolls back.</li><li><strong>One behaviour we found.</strong> In Relate 1.6.0, a node predicate that holds a subquery with its own <code>WHERE</code> is applied after <code>ALL SHORTEST</code> picks its paths, not during the search. The templates avoid it with a plain list check. The repro is in <code>docs/upstream/</code>.</li></ul>
+<p>docs/relate.md shows each feature with its command, its output and its timings.</p>
+</section>
+<section class="doc-sec" id="the-http-api" aria-labelledby="the-http-api-h">
+  <h2 id="the-http-api-h">The HTTP API</h2>
+<p>When the site is served by <code>make serve</code> or the Docker image, the same templates answer over HTTP from <code>rxtwin/api.py</code>, read-only. The OpenAPI page is at <code>/api/docs</code>.</p>
+<ul class="plain-list">
+<li><code>GET /api/health</code>: the Relate version and the hashes that tie every answer to one store.</li>
+<li><code>GET /api/tools</code>: every typed tool with its argument schema and Cypher template.</li>
+<li><code>POST /api/tools/{name}</code>: run one typed tool.</li>
+<li><code>POST /api/cypher</code>: read-only Cypher through the same guard as the console.</li>
+<li><code>POST /api/what-if</code>: take a plant offline, run probes, roll back.</li>
+</ul>
+</section>
+<section class="doc-sec" id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">Limits</h2>
+<p><strong>Many labels name no plant.</strong> The store holds 8,809 in-scope injectable products with a label in force today. For 4,080 of them (46.3%), the label names no plant that makes the product, so RxTwin answers <code>UNKNOWN</code> and gives the reason. Of those 4,080:</p>
+<ul class="plain-list"><li>979 name a plant that packs, labels, relabels or repacks the product, but none that makes it. That is 11.1% of the 8,809.</li><li>53 name only a plant whose operation is "positron emission tomography drug production". RxTwin counts only the "manufacture" operation as making the product, so these PET drugs come back <code>UNKNOWN</code> even though the label names where they are produced.</li><li>2,948 name no plant for the product at all.</li></ul>
+<p>Another 4 products in scope have no label on record in the store. RxTwin says so instead of answering.</p>
+<p><strong>One shared plant is enough for <code>SAME_PLANT</code>.</strong> 602 of the 4,729 products that name a plant name more than one. A label does not say which plant made a given bag or vial, or how supply splits between plants. So two products that share one of several plants get <code>SAME_PLANT</code>, even if most of one product's supply comes from somewhere else. The path in the answer shows which plant they share.</p>
+<p><strong>A label names the plant for the finished product.</strong> Plants that make the active ingredient appear with the operation "API manufacture". The tools do not judge them, so two products can get <code>NO_SHARED_SOURCE</code> and still depend on one ingredient plant.</p>
+<p><strong>Labels can lag the plant.</strong> The plants a label lists are what the labeler filed for that version. It changes only when the labeler publishes a new version. RxTwin dates each <code>MADE_AT</code> edge by the label versions on DailyMed, so a question about a date gets the label in force that day, not the plant's real schedule. The Fenwal case shows the gap. Version 7 of the 1000 mL bag's label prints "LABEL ISSUE DATE 07/2023". Its effective date in the label file is November 25, 2025, and DailyMed published it on November 26, 2025, which is the date the store uses. Version 6, in force on the Helene date, printed Baxter's Deerfield, Illinois address while its structured data named the Marion plant.</p>
+<p><strong>Allocation letters are allocation lists, not proof of where a product is made.</strong> Baxter's letter of October 1, 2024 put a list of product codes on allocation "In follow-up to Baxter's communications this week regarding the impact of Hurricane Helene on our North Cove, NC facility". It does not say each product on the list was made at North Cove, and RxTwin does not treat it as if it did. The outside record that names the plant for Fenwal's ACD-A is Fresenius Kabi Canada's letter of October 18, 2024.</p>
+<p><strong>A substitute is a therapeutic class, not a switch.</strong> <code>SUBSTITUTE</code> joins single-ingredient injectable drugs that share an ATC level 4 class in NLM's RxClass. Drugs in one class are not interchangeable for a given patient. When <code>nearest_independent_source</code> crosses a substitute edge, it shows a candidate for a pharmacist to review, not a replacement.</p>
+<p><strong>The eval checks the agents against our own graph.</strong> The answer keys are computed from the same tables and store the agents read, twice: once in plain Python and once in Cypher written apart from the tool templates. So the eval measures whether an agent reads the graph correctly, not whether the graph is right about the world. Four of the 90 test questions start from an outside list: two from Pfizer's January 2024 letter listing Rocky Mount products, and two from DailyMed labels (Omidria under two labelers, and the ACD-A products on the day Helene hit). Their answer key is still what the graph says. The outside list is stored with the question as a check on our data, and no agent is graded against it. On both Pfizer questions the graph names the same 12 products as the letter, of the 14 it lists; the other 2 are not in our data.</p>
+<p><strong>One snapshot.</strong> The store is built from openFDA's NDC file (last updated December 9, 2026), DailyMed labels (fetched December 8 to December 11, 2026) and FDA's registration list (fetched December 10, 2026). Questions about past dates use past label versions from DailyMed, and those versions are on record only from the date each was published.</p>
+</section>
+<section class="doc-sec" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+<p>Every outside page we quote is in docs/sources.md, with its URL, the exact quote and a SHA-256 of the file we read. <code>research/recheck.py</code> fetches each one again and checks the quotes. Every data source, with its fetch times and licence notes, is in data/SOURCES.md.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p class="site-foot-mark">RxTwin. Different company. Same plant.</p>
+    <nav aria-label="Site, again">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">The app</a></li>
+        <li><a href="../eval/">Three agents</a></li>
+        <li><a href="../docs/" aria-current="page">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+    <p class="site-foot-note">One Relate 1.6.0 graph of FDA labels, the plants they name and FDA's registration list. Type: Public Sans and IBM Plex Mono (SIL Open Font License). Smooth scrolling: Lenis (MIT).</p>
+  </div>
+</footer>
+</body>
+</html>

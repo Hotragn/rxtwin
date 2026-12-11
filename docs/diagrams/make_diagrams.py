@@ -15,6 +15,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 OUT = Path(__file__).resolve().parents[1] / "img"
+WEB_OUT = Path(__file__).resolve().parents[2] / "web" / "img" / "diagrams"
 
 # web/css/tokens.css
 PAPER, CARD, INK, INK2, INK3 = "#F6F4EE", "#FFFDF8", "#17191C", "#464B52", "#5F646B"
@@ -309,10 +310,14 @@ def fenwal_path() -> str:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    WEB_OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in (("architecture.svg", architecture), ("schema.svg", schema), ("fenwal-path.svg", fenwal_path)):
         svg = fn()
         (OUT / name).write_text(svg)
         print(f"wrote docs/img/{name}: {len(svg.encode()) / 1024:.1f} KB")
+        # The same file for the site's /docs/ page, which serves only web/.
+        (WEB_OUT / name).write_text(svg)
+        print(f"wrote web/img/diagrams/{name}")
 
 
 if __name__ == "__main__":

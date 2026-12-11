@@ -9,6 +9,8 @@ import { mountBench } from './bench.js';
 import { mountCantLose, mountBackupList, mountOffline } from './buyer.js';
 import { mountResults, mountJudges } from './results.js';
 import { has, optionalJson } from './data.js';
+import { howAnswered } from './answer.js';
+import { mountPresets, qaVerdict, qaHash, qaCall } from './presets.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -206,26 +208,59 @@ function heroSentence(c, r) {
   return r.note ?? VERDICTS[r.verdict]?.says ?? '';
 }
 
-async function runHero(c) {
+function callText(r) {
+  return `${r.tool}(${Object.entries(r.args ?? {}).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k}="${v}"`).join(', ')})`;
+}
+
+// Draws the opening answer. The recorded answer (from the Python command line) shows at once; the
+// live one replaces it when Relate has loaded in the tab, and says whether the hashes match.
+function renderHero(c, r, { recorded = null } = {}) {
+  const slot = $('#hero-result');
+  const isRecorded = r._page?.mode === 'recorded';
+  const kids = [];
+  if (r.verdict) kids.push(h('div', { class: 'hero-stamp' }, qaVerdict(r.verdict, { big: true })));
+  kids.push(h('p', { class: 'hero-says' }, heroSentence(c, r)));
+  if (r.note) kids.push(h('p', { class: r.verdict === 'UNKNOWN' ? 'unknown-note' : 'note' }, r.note));
+  kids.push(qaCall(r));
+  if (isRecorded) {
+    kids.push(h('p', { class: 'hero-hash hero-recorded', 'data-state': 'recorded' },
+      h('span', { class: 'rec-mark', 'aria-hidden': 'true' }),
+      h('span', { 'data-qa': 'rows-sha256', 'data-hash': r.rows_sha256 ?? '' }, 'Recorded answer, rows_sha256 ',
+        h('code', { class: 'rec-code', title: r.rows_sha256 }, shortHash(r.rows_sha256))),
+      h('span', { class: 'rec-wait' }, '. Relate is loading in this tab to run the same check live.')));
+  } else {
+    kids.push(h('p', { class: 'hero-hash', 'data-state': 'live' },
+      qaHash(r, recorded?.rows_sha256 ?? null), ' ',
+      h('code', { class: 'call small' }, callText(r))));
+  }
+  kids.push(howAnswered(r));
+  slot.replaceChildren(...kids);
+  const graph = toChains(r);
+  if (graph.chains.length) {
+    $('#hero-path').replaceChildren(
+      h('p', { class: 'panel-label' }, isRecorded ? 'The path, as recorded' : 'The path the graph returned'),
+      pathFigure(graph, { label: `Path: ${heroSentence(c, r)}` }),
+      isRecorded ? '' : (sourceCheckControl(r.rows.find((x) => x.setid) ?? r.rows[0]) ?? ''));
+  } else {
+    $('#hero-path').replaceChildren(rowsTable(r.rows, { caption: `Rows from ${r.tool}`, columns: ['labeler', 'ndc', 'product'].filter((k) => k in (r.rows[0] ?? {})) }));
+  }
+}
+
+async function showRecorded(c) {
+  if (!c.recorded) return null;
+  const rec = await getJson(c.recorded).catch(() => null);
+  if (!rec?.rows) return null;
+  const r = { ...rec, _page: { mode: 'recorded' } };
+  // The live answer may already be on screen if the engine was quick; never draw over it.
+  if (!$('#hero-result [data-state="live"]')) renderHero(c, r);
+  return r;
+}
+
+async function runHero(c, recordedP) {
   const slot = $('#hero-result');
   try {
     const r = await runTool(c.hero_call.tool, c.hero_call.args);
-    const kids = [];
-    if (r.verdict) kids.push(h('div', { class: 'hero-stamp' }, verdictChip(r.verdict, { big: true })));
-    kids.push(h('p', { class: 'hero-says' }, heroSentence(c, r)));
-    if (r.note) kids.push(h('p', { class: r.verdict === 'UNKNOWN' ? 'unknown-note' : 'note' }, r.note));
-    kids.push(h('p', { class: 'hero-hash' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
-      h('code', { class: 'call small' }, `${r.tool}(${Object.entries(r.args ?? {}).map(([k, v]) => `${k}="${v}"`).join(', ')})`)));
-    slot.replaceChildren(...kids);
-    const graph = toChains(r);
-    if (graph.chains.length) {
-      $('#hero-path').replaceChildren(
-        h('p', { class: 'panel-label' }, 'The path the graph returned'),
-        pathFigure(graph, { label: `Path: ${heroSentence(c, r)}` }),
-        sourceCheckControl(r.rows.find((x) => x.setid) ?? r.rows[0]) ?? '');
-    } else {
-      $('#hero-path').replaceChildren(rowsTable(r.rows, { caption: `Rows from ${r.tool}`, columns: ['labeler', 'ndc', 'product'].filter((k) => k in (r.rows[0] ?? {})) }));
-    }
+    renderHero(c, r, { recorded: await recordedP });
     return r;
   } catch (err) {
     slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed in this tab: ${err.message}`));
@@ -256,7 +291,7 @@ function engineStrip(info, err) {
       info.graph_sha256 ? h('span', { title: info.graph_sha256 }, `Graph sha256 ${shortHash(info.graph_sha256)}`) : '',
       info.graph_sha256 ? ', a hash of the graph\'s contents: make web-data prints the same number after any rebuild of the store.' : '');
   } else {
-    text.textContent = 'Sample data. The live Relate engine is not in this build yet, so the answers below come from a slice of an earlier store and are not checked.';
+    text.textContent = 'Sample data (?engine=sample), a slice of an earlier store. These answers are not the real graph and are not checked. Open the page without ?engine=sample for the live engine.';
   }
   $('#build-info').textContent = info.mode === 'live'
     ? `Engine: Relate ${info.relate_version} (WebAssembly). Templates sha256 ${shortHash(info.templates_sha256)}.`
@@ -365,17 +400,24 @@ async function boot() {
   renderCaseText(c);
   navHighlight();
   if (caseId === 'rocky-mount') $('#rocky-mount').hidden = true;
+  const recordedP = showRecorded(c);
+  const engineP = connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
+  engineP.catch(() => {});
+  mountPresets($('#presets'), $('#preset-out'), { ready: engineP });
+  recordedP.then((rec) => { if (rec && $('#engine-strip').dataset.mode === 'loading') $('#engine-strip').dataset.mode = 'recorded'; });
 
   let info;
   try {
-    info = await connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
+    info = await engineP;
     engineStrip(info);
   } catch (err) {
     engineStrip(null, err);
+    const wait = $('#hero-result .rec-wait');
+    if (wait) wait.textContent = '. Relate did not start in this tab, so this recorded answer could not be checked live.';
     return;
   }
 
-  const heroP = runHero(c);
+  const heroP = runHero(c, recordedP);
   await heroP;
   if (c.reveal) runReveal(c);
   const historyP = c.changed ? runChanged(c, c.images ?? []) : Promise.resolve(null);

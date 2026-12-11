@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RxTwin: different company, same plant</title>
-<meta name="description" content="A backup-source check for a hospital buyer's agent. One Relate graph of FDA labels, the factories they name and the FDA registrants, running in your browser.">
+<meta name="description" content="A backup-source check for a hospital buyer's agent. One Relate graph of FDA labels, the plants they name and FDA's registration list, running in your browser.">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/fenwal-acda-1000ml-label-v6.jpg" as="image" fetchpriority="high">
@@ -25,16 +25,17 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#case">The case</a></li>
+        <li><a href="#try">Run a check</a></li>
         <li><a href="#run">The agent run</a></li>
         <li><a href="#three">Three agents</a></li>
-        <li><a href="#try">Try it</a></li>
         <li><a href="#buyer">Buyer tools</a></li>
         <li><a href="#results">Results</a></li>
-        <li><a href="judges.html">For judges</a></li>
+        <li><a href="app/">The app</a></li>
+        <li><a href="judges/">For judges</a></li>
       </ul>
     </nav>
   </div>
-  <p class="engine-strip" id="engine-strip" role="status" aria-live="polite">
+  <p class="engine-strip" id="engine-strip" role="status" aria-live="polite" data-qa="engine" data-mode="loading">
     <span class="engine-dot" aria-hidden="true"></span>
     <span id="engine-text">Loading Relate in this tab...</span>
   </p>
@@ -62,6 +63,7 @@
     <div class="hero-text">
       <p class="kicker" id="case-kicker">Fenwal ACD-A, NDC 0942-0641</p>
       <h1 id="case-title">Different company. Same plant.</h1>
+      <p class="what" id="what">RxTwin checks whether a backup drug is made in the same plant as the one it would replace, for a hospital buyer, or the buyer's AI agent, picking a backup during a shortage.</p>
       <div class="lede" id="case-lede">
         <p>When Hurricane Helene flooded Baxter's North Cove plant in late September 2024, this was the label on Fenwal's 1000 mL ACD-A bag. A buyer could read that Baxter made it, but not which plant. The printed line names the company and a Deerfield, Illinois address.</p>
         <p>The 500 mL bag sold under the same NDC printed the Marion address.</p>
@@ -69,7 +71,7 @@
 
       <div class="verdict-panel" id="hero-verdict" aria-live="polite">
         <p class="panel-q"><span class="panel-label">Asked of the graph</span> <span id="case-question">Baxter's North Cove plant is down after Hurricane Helene. Is Fenwal's ACD-A, NDC 0942-0641, a safe backup?</span></p>
-        <div id="hero-result" class="hero-result"><p class="muted">Running the check in your browser...</p></div>
+        <div id="hero-result" class="hero-result" data-qa="result"><p class="muted">Running the check in your browser...</p></div>
       </div>
       <div class="hero-context" id="case-context">
         <p>On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A 1000 mL "is manufactured at the Baxter North Cove facility", and gave October 21 as the estimated stockout date. Its product code is C4B7891X; the US 1000 mL label prints CODE 4B7891X. That corroborates the link. It does not prove the two are the same product.</p>
@@ -101,9 +103,23 @@
   <div class="sources-inline" id="case-sources"></div>
 </section>
 
-<!-- 2. The recorded run -->
-<section class="sec" id="run" aria-labelledby="run-title">
+<!-- 2. Run a check -->
+<section class="sec sec-check" id="try" aria-labelledby="try-title">
   <div class="gauge" aria-hidden="true"><span>2</span></div>
+  <header class="sec-head">
+    <h2 id="try-title">Run a check</h2>
+    <p class="sec-sub">Each button runs a real check on the graph in this tab, with no key and no server. These are the same typed tools an agent calls.</p>
+  </header>
+  <div class="presets" id="presets" role="group" aria-label="Preset checks"></div>
+  <div class="preset-out" id="preset-out" aria-live="polite"></div>
+  <h3 class="mini-head" id="own-title">Or check your own</h3>
+  <p class="sec-sub">Type a drug name, a labeler or an NDC, pick a tool and run it.</p>
+  <div class="bench" id="bench"></div>
+</section>
+
+<!-- 3. The recorded run -->
+<section class="sec" id="run" aria-labelledby="run-title">
+  <div class="gauge" aria-hidden="true"><span>3</span></div>
   <header class="sec-head">
     <h2 id="run-title">The agent run, checked again in your browser</h2>
     <p class="sec-sub">The agent's words are a recording. Each tool call it made runs again now, in this tab, on Relate compiled to WebAssembly. The page hashes the rows it gets back and compares them with the hash saved in the recording.</p>
@@ -115,9 +131,9 @@
   </div>
 </section>
 
-<!-- 3. Three agents -->
+<!-- 4. Three agents -->
 <section class="sec" id="three" aria-labelledby="three-title">
-  <div class="gauge" aria-hidden="true"><span>3</span></div>
+  <div class="gauge" aria-hidden="true"><span>4</span></div>
   <header class="sec-head">
     <h2 id="three-title">The same question, three agents</h2>
     <p class="sec-sub">Same model, same question. One has no tools. One writes pandas and DuckDB code over the same tables the graph is built from. One calls the typed Relate tools.</p>
@@ -125,17 +141,7 @@
   <div class="arms" id="arms"></div>
 </section>
 
-<!-- 4. Try it -->
-<section class="sec" id="try" aria-labelledby="try-title">
-  <div class="gauge" aria-hidden="true"><span>4</span></div>
-  <header class="sec-head">
-    <h2 id="try-title">Try it on any product</h2>
-    <p class="sec-sub">These are the same typed tools the agent calls. They run here, on the graph in this tab. No key, no server.</p>
-  </header>
-  <div class="bench" id="bench"></div>
-</section>
-
-<!-- 5 to 7. Buyer tools -->
+<!-- 5. Buyer tools -->
 <section class="sec" id="buyer" aria-labelledby="buyer-title">
   <div class="gauge" aria-hidden="true"><span>5</span></div>
   <header class="sec-head">
@@ -162,7 +168,7 @@
   </div>
 </section>
 
-<!-- 8. Rocky Mount -->
+<!-- 6. Rocky Mount -->
 <section class="sec" id="rocky-mount" aria-labelledby="rm-title">
   <div class="gauge" aria-hidden="true"><span>6</span></div>
   <header class="sec-head">
@@ -173,7 +179,7 @@
   <p><a class="btn-quiet" href="?case=rocky-mount#case">Open the page on Rocky Mount</a></p>
 </section>
 
-<!-- 9. Results -->
+<!-- 7. Results -->
 <section class="sec" id="results" aria-labelledby="results-title">
   <div class="gauge" aria-hidden="true"><span>7</span></div>
   <header class="sec-head">
@@ -183,12 +189,12 @@
   <div id="results-out"></div>
 </section>
 
-<!-- 10. Judges -->
+<!-- 8. Judges -->
 <section class="sec" id="judges" aria-labelledby="judges-title">
   <div class="gauge" aria-hidden="true"><span>8</span></div>
   <header class="sec-head">
     <h2 id="judges-title">For judges</h2>
-    <p class="sec-sub">Each judging criterion, the number that answers it, where to click and the command to rerun it. The full table is on <a href="judges.html">the judges page</a>.</p>
+    <p class="sec-sub">Each judging criterion, the number that answers it, where to click and the command to rerun it. The full table is on <a href="judges/">the judges page</a>.</p>
   </header>
   <div id="judges-out"></div>
 </section>

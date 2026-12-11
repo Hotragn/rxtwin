@@ -175,14 +175,17 @@ export function argsLine(name, args) {
   return h('code', { class: 'call' }, h('span', { class: 'call-name' }, name), '(', ...parts.flatMap((p, i) => (i ? [', ', p] : [p])), ')');
 }
 
-export function resultBody(result, { showPath = true } = {}) {
+export function resultBody(result, { showPath = true, details = true } = {}) {
   const body = h('div', { class: 'result-body' });
   // The words come from the tool itself (templates.json notes) where it gives them.
   const isEvent = result.tool === 'check_against_event';
   if (result.verdict) {
     const says = (isEvent && EVENT_SAYS[result.verdict]) || result.note || VERDICTS[result.verdict]?.says || '';
     const cls = ['UNKNOWN'].includes(result.verdict) ? 'verdict-line is-unknown' : 'verdict-line';
-    body.append(h('div', { class: cls }, verdictChip(result.verdict), h('span', {}, says)));
+    const chip = verdictChip(result.verdict);
+    chip.dataset.qa = 'verdict'; // qa's judge-minute hook (tests/e2e/HOOKS.md)
+    chip.dataset.verdict = result.verdict;
+    body.append(h('div', { class: cls }, chip, h('span', {}, says)));
   } else if (result.status === 'LABEL_NAMES_NO_FACTORY') {
     body.append(h('p', { class: 'unknown-note' }, result.note ?? 'No label of this product names a factory.'));
   } else if (result.note) {
@@ -197,6 +200,7 @@ export function resultBody(result, { showPath = true } = {}) {
     const graph = toChains(result);
     if (graph.chains.length) body.append(pathFigure(graph, { label: `Path returned by ${result.tool}` }));
   }
+  if (!details) return body;
   body.append(h('details', { class: 'rows-details' },
     h('summary', {}, `${result.rows?.length ?? 0} row${result.rows?.length === 1 ? '' : 's'} returned`),
     rowsTable(result.rows, { caption: `Rows from ${result.tool}` })));

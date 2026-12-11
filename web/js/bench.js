@@ -1,7 +1,9 @@
 // "Try it": the typed tools, by hand, on any product in the graph.
 
-import { runTool, liveHashOf } from './engine.js';
-import { h, argsLine, resultBody, hashBadge, hashStateFor, sourceCheckControl } from './ui.js';
+import { runTool } from './engine.js';
+import { h, argsLine, resultBody, sourceCheckControl } from './ui.js';
+import { howAnswered } from './answer.js';
+import { qaHash, qaCall } from './presets.js';
 
 const TOOLS = [
   { id: 'check_backup', what: 'Do two products share a factory or a registrant?', needs: ['a', 'b'] },
@@ -12,8 +14,8 @@ const TOOLS = [
   { id: 'plant_exposure', what: 'Every product whose label names this factory.', needs: ['plant'] },
 ];
 
-function picker(label, id, onPick) {
-  const input = h('input', { type: 'text', enterkeyhint: 'search', id, autocomplete: 'off', spellcheck: 'false', placeholder: 'Name, NDC or company', 'aria-describedby': `${id}-hint` });
+function picker(label, id, onPick, { own = false } = {}) {
+  const input = h('input', { type: 'text', enterkeyhint: 'search', id, autocomplete: 'off', spellcheck: 'false', placeholder: 'Name, NDC or company', 'aria-describedby': `${id}-hint`, 'data-qa': own ? 'own-input' : null });
   const list = h('ul', { class: 'pick-list', id: `${id}-list`, 'aria-label': `Matches for ${label}` });
   const chosen = h('p', { class: 'chosen', 'aria-live': 'polite' });
   let t = null;
@@ -23,7 +25,7 @@ function picker(label, id, onPick) {
     if (q.length < 2) { list.replaceChildren(); return; }
     const r = await runTool('find_product', { text: q, limit: 12 });
     list.replaceChildren(...(r.rows.length ? r.rows : []).map((row) => h('li', {},
-      h('button', { type: 'button', onclick: () => { pick(row); input.focus(); } },
+      h('button', { type: 'button', 'data-qa': own ? 'own-option' : null, 'data-ndc': own ? row.ndc : null, onclick: () => { pick(row); input.focus(); } },
         h('span', { class: 'pk-ndc' }, row.ndc), row.name, h('span', { class: 'pk-lab' }, row.labeler)))));
     if (!r.rows.length) list.replaceChildren(h('li', {}, h('span', { class: 'muted small', style: 'display:block;padding:.45rem .65rem' }, 'No product matches.')));
   };
@@ -74,7 +76,7 @@ export function mountBench(root, { defaults = {} } = {}) {
       h('span', { class: 'tool-name' }, t.id),
       h('span', { class: 'tool-what' }, t.what))));
 
-  const A = picker('Product', 'bench-a', (row) => { state.a = row; });
+  const A = picker('Product', 'bench-a', (row) => { state.a = row; }, { own: true });
   const B = picker('Backup to check against it', 'bench-b', (row) => { state.b = row; });
   const plant = h('div', { class: 'field' },
     h('label', { for: 'bench-plant' }, 'Factory DUNS or name'),
@@ -90,7 +92,7 @@ export function mountBench(root, { defaults = {} } = {}) {
     h('label', { for: 'bench-date' }, 'Labels in force on'),
     h('input', { type: 'date', id: 'bench-date', 'aria-describedby': 'bench-date-hint' }),
     h('span', { class: 'hint', id: 'bench-date-hint' }, 'Leave empty for today\'s labels.'));
-  const run = h('button', { type: 'submit', class: 'btn' }, 'Run in this tab');
+  const run = h('button', { type: 'submit', class: 'btn', 'data-qa': 'own-run' }, 'Run in this tab');
 
   const form = h('form', { class: 'bench-form', 'aria-label': 'Run a typed tool' }, toolset, A.field, B.field, plant, eventSel, date, run);
   root.replaceChildren(form, out);
@@ -128,9 +130,9 @@ export function mountBench(root, { defaults = {} } = {}) {
     try {
       const r = await runTool(state.tool, args);
       const firstRow = (r.rows ?? []).find((x) => x.ndc && x.setid) ?? (r.rows ?? []).find((x) => x.ndc);
-      out.replaceChildren(h('article', { class: 'card', 'aria-label': `Result of ${state.tool}` },
-        h('header', { class: 'card-head' }, argsLine(r.tool, r.args), hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
-        h('div', { class: 'card-body' }, resultBody(r)),
+      out.replaceChildren(h('article', { class: 'card', 'data-qa': 'result', 'aria-label': `Result of ${state.tool}` },
+        h('header', { class: 'card-head' }, argsLine(r.tool, r.args), qaHash(r), qaCall(r)),
+        h('div', { class: 'card-body' }, resultBody(r, { details: false }), howAnswered(r)),
         h('footer', { class: 'card-foot' }, sourceCheckControl(firstRow) ?? h('span', {}), h('span', { class: 'small muted' }, `template ${r.template_id ?? ''}`))));
     } catch (err) {
       out.replaceChildren(h('p', { class: 'unknown-note' }, `The tool failed: ${err.message}`));

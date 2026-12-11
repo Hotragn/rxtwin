@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxTwin: three agents, one question set</title>
+<meta name="description" content="One model asked the same questions three ways, graded by a script: a code sandbox, Relate&#x27;s MCP server with free-form Cypher, and RxTwin&#x27;s typed tools.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../vendor/lenis/lenis.css">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script type="module">
+  import { smoothScroll } from '../js/smooth.js';
+  smoothScroll();
+  import { mountResults } from '../js/results.js';
+  mountResults(document.getElementById('results-out'));
+</script>
+</head>
+<body>
+<!-- Written by scripts/site_pages.py from docs/site_copy.md and README.md. Edit those, then rerun it. -->
+<a class="skip" href="#main">Skip to the page</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../">
+      <span class="wordmark-name">RxTwin<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg></span>
+      <span class="wordmark-tag">Different company. Same plant.</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">The app</a></li>
+        <li><a href="../eval/" aria-current="page">Three agents</a></li>
+        <li><a href="../docs/">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="inner">
+<header class="page-head">
+  <h1 class="page-title">Three agents, one question set</h1>
+</header>
+<section class="doc-sec" id="before-the-results" aria-labelledby="before-the-results-h">
+  <h2 id="before-the-results-h">Before the results</h2>
+<p>We asked one model the same questions three ways, and graded the answers with a script.</p>
+<ul class="plain-list"><li><strong>Code sandbox:</strong> Python with pandas and DuckDB over the same data as plain tables.</li><li><strong>Relate MCP with free-form Cypher:</strong> Relate's own MCP server, with Relate's Cypher guide, writing its own read-only queries.</li><li><strong>Typed tools:</strong> the nine RxTwin tools, each a fixed Cypher template.</li></ul>
+<p>The 90 test questions, their answer keys, the prompts, the tools and the scoring were fixed and hashed before the first test run (eval/PREREGISTRATION.md). Each key was computed twice, once in Python and once in Cypher, and kept only when both agreed. Every change after the freeze is listed with its time and reason in eval/AMENDMENTS.md.</p>
+<p>The keys come from our own graph. So the eval measures whether an agent reads the graph correctly, not whether the graph is right about the world. The README's Limits section says more.</p>
+</section>
+<section class="doc-sec" id="results" aria-labelledby="results-h">
+  <h2 id="results-h">Results</h2>
+  <div id="results-out"><p class="muted">Loading...</p></div>
+</section>
+<section class="doc-sec" id="recorded" aria-labelledby="recorded-h">
+  <h2 id="recorded-h">The recorded runs</h2>
+<p>On the story page, <a href="../#run">the agent run</a> plays back one recorded run of the opening question, and each tool call in it runs again in your tab against the hash saved in the recording. <a href="../#three">The same question, three agents</a> shows what each agent answered.</p>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p class="site-foot-mark">RxTwin. Different company. Same plant.</p>
+    <nav aria-label="Site, again">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="../app/">The app</a></li>
+        <li><a href="../eval/" aria-current="page">Three agents</a></li>
+        <li><a href="../docs/">How it works</a></li>
+        <li><a href="../judges/">For judges</a></li>
+      </ul>
+    </nav>
+    <p class="site-foot-note">One Relate 1.6.0 graph of FDA labels, the plants they name and FDA's registration list. Type: Public Sans and IBM Plex Mono (SIL Open Font License). Smooth scrolling: Lenis (MIT).</p>
+  </div>
+</footer>
+</body>
+</html>
