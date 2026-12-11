@@ -31,3 +31,7 @@
 - The page needs graph.json in the published folder, and a judge who opens web/ with any static server should get a working engine without running make first. It is 6.8 MB, which is fine for git.
 - It is committed once, from store v2, and every later store build regenerates it (make web-data). A test checks that the committed file's graph_sha256 equals a fresh export of store/rxtwin.rl, so the two cannot drift apart unnoticed. Owner: relate (test), ui (commit after v2).
 - .env.example is required (HANDOFF Tier 2, the Makefile's eval-check target and the README point to it). Owner: ml.
+
+## Fri 00:40 ET: store/rxtwin.rl is frozen for the eval
+- ml froze the question set at 3b0af13 (00:34:56 ET) on store v2 from kg's 972e7fb. eval/manifest.json records store_sha256 3ffcbf8762f6..., and the first test-set tape is from 00:35:06 ET, after the freeze.
+- A rebuild of the store gives a different file hash even from the same CSVs (qa item 14). So nobody rebuilds or commits store/rxtwin.rl until the eval run ends. Data fixes go into data/csv and wait for a store build after the run, which then gets its own note in docs/results.md.
