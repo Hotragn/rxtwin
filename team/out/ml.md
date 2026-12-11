@@ -1,6 +1,13 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 17:05 ET. (The VM paused about 14:10 to 17:00 ET.)
+Updated Fri Dec 11, 17:12 ET. (The VM paused about 14:10 to 17:00 ET.)
+
+## NOW (Fri 17:12 ET): v2 runs started
+
+- relate's tools_v2.py landed (d032e8f). `python -m research.check_v2 --set eval/sets_v2/v2.jsonl`: all checks pass; v1 `freeze --verify` unchanged.
+- **Step 2 of the v2 freeze (283ce71):** E2's tool files, prompt and 13 tool schemas (nine v1 plus check_list, store_summary, drug_labelers, lookup_product) hashed before any v2 test run. `python -m eval.freeze_v2 --verify`: "v2 manifest matches: 25 files, 42 test questions, the store and the CSVs, E2's prompt and tools."
+- E2 cost check on the same 3 v2 dev questions: $0.048 for 3 runs (about $0.016 a run), 2 of 3 correct. It used check_list and store_summary as designed.
+- **Held-out run started 17:11 ET:** run id `v2-cerebras-qwen3.8-27b-k1`, 42 questions x C, D, E2, order seed `rxtwin-v2-order-2026-12-11`, stop at $8.00 new spend or 19:00. Then the retest `v2retest-cerebras-qwen3.8-27b-k1` (E2 on the 28 v1 store-wide count, lookup and letter questions). ETA for both: about 17:45 ET without a VM pause. Results in docs/results_v2.md and the v2 block of results.json right after.
 
 ## NOW (Fri 17:05 ET): v2 frozen, gpt-oss written up, waiting for rxtwin/tools_v2.py
 
