@@ -30,15 +30,15 @@ git -C "$WORK/repo" log --oneline -1
 step "2. the workflow's export check (make web-data, then git diff --exit-code)"
 make -s -C "$WORK/repo" web-data PY="env PYTHONPATH=$WORK/repo $PY" > "$WORK/web-data.log" 2>&1 \
   || { cat "$WORK/web-data.log"; exit 1; }
-git -C "$WORK/repo" diff --exit-code --stat -- web/data/graph.json
-echo "web/data/graph.json matches the store"
+git -C "$WORK/repo" diff --exit-code --stat -- web/data/graph.json web/data/scale.json
+echo "web/data/graph.json and web/data/scale.json match the store"
 
 step "3. the artifact, packed as actions/upload-pages-artifact@v5 packs it"
 INPUT_PATH="$WORK/repo/web"
 tar --dereference --hard-dereference --directory "$INPUT_PATH" -cf "$WORK/artifact.tar" \
   --exclude=.git --exclude=.github '--exclude=.[^/]*' .
 echo "artifact.tar: $(du -h "$WORK/artifact.tar" | cut -f1), $(tar -tf "$WORK/artifact.tar" | grep -vc '/$') files"
-tar -tf "$WORK/artifact.tar" | grep -E '^\./(index\.html|app/index\.html|eval/index\.html|docs/index\.html|judges/index\.html|data/graph\.json|wasm/vendor/relate-wasm/(relate_bg\.wasm|LICENSE))$' | sort
+tar -tf "$WORK/artifact.tar" | grep -E '^\./(index\.html|app/index\.html|eval/index\.html|docs/index\.html|judges/index\.html|data/graph\.json|data/scale\.json|wasm/vendor/relate-wasm/(relate_bg\.wasm|LICENSE))$' | sort
 BIG="$(tar -tvf "$WORK/artifact.tar" | awk '$3 > 50*1024*1024 {print $6, $3}')"
 [ -z "$BIG" ] || { echo "files over 50 MB: $BIG"; exit 1; }
 # The page runs the templates embedded in data/graph.json: every tool in every rxtwin/templates*.json

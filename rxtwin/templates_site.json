@@ -48,6 +48,57 @@
     "       CASE WHEN m IS NULL THEN null ELSE {label: labels(m)[0], key: m.id, name: m.name} END AS neighbour",
     "ORDER BY rel_type, direction, coalesce(in_force, true) DESC, rel.from DESC, neighbour.key, rel.setid"
    ]
+  },
+  "shared_plant_scale": {
+   "description": "Shared plants across the whole store on one date, for the page's opening numbers. A product's plant is a MADE_AT edge in force on the date; a different company means a different labeler. Returns one row: products whose label names a plant, how many of them name a plant that a product of another labeler also names, plants named and how many make for 2 or more labelers, the top plants by labelers with their product counts, and for drugs on FDA's shortage list (openFDA snapshot) how many name a plant, how many have a plant that 2 or more of their labelers share, and how many name exactly one plant. Read-only.",
+   "params": {
+    "on_date": {
+     "kind": "date",
+     "default": "today"
+    },
+    "limit": {
+     "kind": "limit",
+     "default": 10,
+     "max": 50
+    }
+   },
+   "cypher": [
+    "WITH date($on_date) AS d",
+    "CALL (d) {",
+    "  MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "  WITH s, p, collect(DISTINCT l.id) AS pl",
+    "  WITH s, collect({p: p.id, pl: pl}) AS ps",
+    "  WITH s, ps, reduce(acc = [], x IN ps | acc + [y IN x.pl WHERE NOT y IN acc]) AS sl",
+    "  RETURN collect({duns: s.duns, name: s.name, labelers: size(sl), products: size(ps),",
+    "                  all: [x IN ps | x.p], sharing: [x IN ps WHERE any(y IN sl WHERE NOT y IN x.pl) | x.p]}) AS sites",
+    "}",
+    "CALL (sites) {",
+    "  UNWIND sites AS x UNWIND x.all AS pid RETURN count(DISTINCT pid) AS products_naming_a_plant",
+    "}",
+    "CALL (sites) {",
+    "  UNWIND sites AS x UNWIND x.sharing AS pid RETURN count(DISTINCT pid) AS products_sharing_a_plant",
+    "}",
+    "CALL (sites) {",
+    "  UNWIND sites AS x WITH x ORDER BY x.labelers DESC, x.products DESC, x.duns ASC LIMIT $limit",
+    "  RETURN collect({duns: x.duns, name: x.name, labelers: x.labelers, products: x.products}) AS top_plants",
+    "}",
+    "CALL (d) {",
+    "  MATCH (dr:Drug) WHERE dr.short = true",
+    "  OPTIONAL MATCH (dr)<-[:IS]-(p:Product)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+    "  OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+    "  WITH dr, s, count(DISTINCT l) AS nl",
+    "  WITH dr, collect(s.id) AS ss, max(CASE WHEN s IS NULL THEN 0 ELSE nl END) AS most",
+    "  RETURN count(dr) AS shortage_drugs,",
+    "         sum(CASE WHEN size(ss) >= 1 THEN 1 ELSE 0 END) AS shortage_drugs_naming_a_plant,",
+    "         sum(CASE WHEN most >= 2 THEN 1 ELSE 0 END) AS shortage_drugs_shared_plant,",
+    "         sum(CASE WHEN size(ss) = 1 THEN 1 ELSE 0 END) AS shortage_drugs_one_plant,",
+    "         toString(max(dr.shortage_snapshot)) AS shortage_snapshot",
+    "}",
+    "RETURN toString(d) AS on_date, products_naming_a_plant, products_sharing_a_plant, size(sites) AS plants_named,",
+    "       size([x IN sites WHERE x.labelers >= 2]) AS plants_two_or_more_labelers, top_plants,",
+    "       shortage_drugs, shortage_drugs_naming_a_plant, shortage_drugs_shared_plant, shortage_drugs_one_plant, shortage_snapshot"
+   ]
   }
  },
  "notes_by_tool": {

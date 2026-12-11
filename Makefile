@@ -30,6 +30,7 @@ mcp:              ## the typed tools as a read-only stdio MCP server
 
 web-data:         ## export the store as JSON for the page (the browser engine cannot open a .rl file)
 	$(PY) -m rxtwin export-json web/data/graph.json
+	$(PY) store/scale_json.py web/data/scale.json
 
 web: web-data      ## the judge page at http://localhost:8000
 	cd web && python3 -m http.server 8000

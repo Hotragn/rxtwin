@@ -78,3 +78,45 @@ def test_top_labelers_and_drugs_agree_with_the_store(both):
     drugs = q("MATCH (p:Product)-[:IS]->(d:Drug) WITH d, count(DISTINCT p) AS n "
               "RETURN d.id AS drug, n AS products ORDER BY products DESC, d.id ASC LIMIT $k", k=LIMIT)
     assert drugs == s["top_drugs"]
+
+
+# ---- shared_plant_scale (team/briefs/scale.md): the site template on the store vs ingest.csv_counts.scale
+
+@pytest.fixture(scope="module")
+def site_tools():
+    from rxtwin import site_templates
+    from rxtwin.tools import Tools
+    site_templates.install()
+    t = Tools(STORE, today="2026-12-10")
+    yield t
+    t.close()
+
+
+@pytest.mark.parametrize("d", DATES)
+def test_shared_plant_scale_template_agrees_with_csv(site_tools, d):
+    from ingest.csv_counts import scale
+    r = site_tools.run("shared_plant_scale", {"on_date": d, "limit": LIMIT})
+    assert len(r["rows"]) == 1
+    assert r["rows"][0] == scale(d, LIMIT), d
+
+
+def test_shared_plant_scale_numbers_hold_together():
+    from ingest.csv_counts import scale
+    s = scale("2026-12-10", 50)
+    assert s["products_sharing_a_plant"] <= s["products_naming_a_plant"]
+    assert s["plants_two_or_more_labelers"] <= s["plants_named"]
+    assert s["shortage_drugs_shared_plant"] <= s["shortage_drugs_naming_a_plant"] <= s["shortage_drugs"]
+    assert s["shortage_drugs_one_plant"] <= s["shortage_drugs_naming_a_plant"]
+    labelers = [p["labelers"] for p in s["top_plants"]]
+    assert labelers == sorted(labelers, reverse=True)
+
+
+def test_committed_scale_json_matches_the_store():
+    path = os.path.join(ROOT, "web", "data", "scale.json")
+    if not os.path.exists(path):
+        pytest.skip("web/data/scale.json not written yet (make web-data)")
+    from ingest.csv_counts import scale
+    doc = json.load(open(path))
+    assert doc["today"]["row"] == scale("2026-12-10", 10), "web/data/scale.json is stale: run make web-data"
+    for ev, d in {"helene-2024": "2024-09-26", "rocky-mount-2023": "2023-07-19"}.items():
+        assert doc["events"][ev]["row"] == scale(d, 10), ev
