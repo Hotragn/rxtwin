@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Thu Dec 10, 16:40 ET (VM paused twice since 14:20: about 80 and 55 minutes). Round 1 of the brief, items 1 and 2 rechecked after the CTO's fixes. Full table: docs/qa_report.md. Store v1, page on the live WASM engine in the working tree, eval not run.
+Updated Thu Dec 10, 20:10 ET. The VM paused three times since 14:20 (about 80 min, 55 min, 3 h 20 min). Round 1 of the brief, items 1 and 2 rechecked after the CTO's fixes. Full table: docs/qa_report.md. Store v1, page on the live WASM engine in the working tree, eval not run.
 Note: my session lost about 3 hours (10:55 to 13:50 ET, VM pause or dropped connection). Round 1 findings were rechecked at HEAD 5061b75 before writing.
 
 ## Round 2 so far (fresh clone of fdba7f8, store v1.1, 14:20 to 16:40 ET)
@@ -9,7 +9,16 @@ Note: my session lost about 3 hours (10:55 to 13:50 ET, VM pause or dropped conn
 - FIXED: rxtwin.egg-info is now in .gitignore (CTO 883c823).
 - `make demo` on v1.1: SAME_PLANT, 22805f0d v6 "2022-02-14 to now" (published date now, was effectiveTime 2022-02-11), rows_sha256 34e2d21f.... Still the 500 mL set id until v2.
 - `make test`: `124 passed, 3 skipped, 24 deselected in 152.68s` (the 24 deselected are tests/e2e, marked slow). It took 16 s at round 1; finding out which tests are slow (could be the VM).
-- Round 2 at the newest HEAD (numbers, replay, page) is running.
+- Round 2 at 79a21a3 and 208b6ff (fresh clones, clean shell):
+  - `make numbers`: `RESULT: 37 checked, 3 pending, 0 failed`, and `UNREGISTERED: 3 numbers in README.md and web/ copy have no entry` (1.6.0, the 25-line repro, Opus 5.5). Owner research: register or exempt them.
+  - **`make test` overwrites a tracked file.** Owner kg. tests/test_data_store.py::test_rebuild_is_deterministic runs store/build.sh, which writes `store/import_report.json` in the repo. A judge's clone is dirty after `make test`, and the committed copy records a pytest temp path (`"store":"/tmp/pytest-of-box/pytest-41/test_rebuild_is_deterministic0/.build.226031.rl"`) instead of the real build. Fix: build.sh writes the report next to the store it builds, or the test passes a report path.
+  - **`make test` is slow now: 136 s** (`128 passed, 3 skipped, 24 deselected in 136.23s`). Two tests take most of it: tests/test_tools_real_store.py `test_status_and_event_check_agree_with_reference` 42.65 s and `test_nearest_agrees_with_reference_on_a_sample` 40.55 s. Owner relate: mark them slow or sample fewer, so `make test` stays quick for a judge.
+  - **`make replay` crashes with a traceback** while there are no tapes: `FileNotFoundError: [Errno 2] No such file or directory: 'web/data/tapes'`. Owner ml: print one plain line ("no tapes yet in web/data/tapes") and exit 0 or 1, no traceback.
+  - `make web-data` leaves `web/data/graph.json` untracked in the clone. Owner CTO: gitignore it, or commit it (ui asked the same in its OUT).
+  - Store file bytes still differ on every build (two builds at 79a21a3: 08ff3f0c..., b89e20ff...; committed e857b5c0...). Item 14 stands.
+  - **README says "paste your own key into the page"** (AI use section). The page has no key input (grep of web/index.html and web/js for key inputs finds none). Owner CTO: drop the clause, or build it before claiming it.
+  - README's other new facts check out: the shortest-path repro is 25 lines (`wc -l docs/upstream/relate_shortest_subquery_predicate.py`), it reproduces (`EXISTS with WHERE []`, `plain list test [['a', 'h', 'far', 't']]`), and `tests/test_relate_engine_shortest.py` gives `2 passed`.
+  - Page on the 208b6ff clone, graph.json from `make web-data`: `3 failed, 21 passed in 171.42s`, the same three page bugs (console 404s, glued dates, retyped NDC). ui reports all three fixed at be6353c; round 3 reruns that from a fresh clone now.
 
 ## For the owners: what breaks for a judge today (most severe first)
 
