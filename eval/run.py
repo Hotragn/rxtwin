@@ -168,6 +168,8 @@ def main(argv=None):
         qs = sorted(qs, key=lambda q: hashlib.sha256(f"{a.order_seed}|{q['id']}".encode()).hexdigest())
     run_dir = os.path.join("eval", "runs", run_id)
     os.makedirs(run_dir, exist_ok=True)
+    if a.check:
+        os.environ.setdefault("RXTWIN_DAILY_WAIT", "0")
     if a.check and "RXTWIN_CACHE_DIR" not in os.environ:
         # the judge check calls the judge's own model: a fresh cache, never the recorded responses
         os.environ["RXTWIN_CACHE_DIR"] = os.path.join(run_dir, "cache")

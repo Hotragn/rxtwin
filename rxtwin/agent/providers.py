@@ -593,10 +593,18 @@ class LiteLLMSession:
                     raise ProviderError("stopped: " + last) from e
                 if name == "BadRequestError" and "tool_use_failed" in text:
                     raise ProviderError(last, body=_litellm_error_body(e)) from e
+                if name == "BadRequestError" and "Parsing failed" in text:
+                    # Groq could not parse the model's output; the step retries it as a fresh sample
+                    raise ProviderError(last, body=_litellm_error_body(e) or {"error": {"message": text[:500]}}) from e
                 if "Request too large" in text or "request_too_large" in text:
                     # one request above the provider's per-request cap (Groq free: 8,000 tokens a minute)
                     raise ProviderError("provider_limit: " + last) from e
                 wait = _daily_cap_wait_s(text)
+                if wait is not None and os.environ.get("RXTWIN_DAILY_WAIT", "1") == "0":
+                    # the judge check never sleeps for hours: say so and stop
+                    stop(f"{self.model}: the provider's daily quota is used up (it says to try again in about "
+                         f"{wait / 60:.0f} minutes)")
+                    raise ProviderError("stopped: " + "; ".join(STOP_REASON)) from e
                 if wait is not None and daily_waits < 6:
                     # a daily quota is used up: wait for it to refill instead of failing every remaining run
                     daily_waits += 1

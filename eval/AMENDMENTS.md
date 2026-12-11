@@ -77,3 +77,11 @@ With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, b
 ### 2d. Fri Dec 11: requirements.txt pins the Anthropic SDK
 
 `anthropic==2.19.0` added, because the Anthropic option imports it (research, claims row 95). The lines are now sorted. No package used by a frozen run changed version. New hash in eval/amendments.json.
+
+### 2e. Fri Dec 11: Groq parse errors are retried, and the judge check does not wait out a daily quota
+
+- `make eval-check` with only a Groq key (gpt-oss-120b, arm E) got through 7 of 10 questions.
+  - One request got Groq's 400 "Parsing failed. The model generated output that could not be parsed". It is now retried as a fresh sample, up to 3 times, like Groq's other tool-call parse errors.
+  - After 7 runs the check sat silent for over an hour. The cause is most likely a wait for Groq's daily token quota, but not confirmed: the output was lost in a pipe buffer.
+- In check mode a daily quota error now stops the run at once with a plain message, instead of waiting up to 3 hours.
+- No test run changes. Files: rxtwin/agent/providers.py and eval/run.py, new hashes in eval/amendments.json.

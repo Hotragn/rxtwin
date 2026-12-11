@@ -1,0 +1,228 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-666 (Dr.Reddy's Laboratories Inc). Would product 68083-450 (Gland Pharma Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 43598-666 and candidate 68083-450 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:59:16+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 179,
+    "reasoning_tokens_in_output": 122,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 59.86,
+   "calls": [
+    {
+     "id": "fc_0f5ccf4c-e66c-4bbc-8937-89b198ac11ac",
+     "name": "check_backup",
+     "args": {
+      "candidate_ndc": "68083-450",
+      "current_ndc": "43598-666",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "candidate_ndc": "68083-450",
+    "current_ndc": "43598-666",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "43598-666",
+     "candidate_ndc": "68083-450",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "43598-666",
+      "candidate_input": "68083-450",
+      "current_ndc": "43598-666",
+      "current_labeler": "Dr.Reddy's Laboratories Inc",
+      "candidate_ndc": "68083-450",
+      "candidate_labeler": "Gland Pharma Limited",
+      "on_date": "2023-07-19",
+      "verdict": "SAME_REGISTRANT",
+      "fact": "SHARED_REGISTRANT",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "43598-666",
+        "label": "Product",
+        "name": "Succinylcholine"
+       },
+       {
+        "key": "S858971074",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "R918601238",
+        "label": "Registrant",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "S918601238",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "68083-450",
+        "label": "Product",
+        "name": "Succinylcholine Chloride"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-12-30",
+        "setid": "f55dd1c0-c259-219a-5bca-f139e9515d07",
+        "to": "2024-09-30",
+        "type": "MADE_AT",
+        "version": 10
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": "2022-11-25",
+        "setid": "0fa91665-16c4-40aa-98e6-6a624b102b8f",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "038a3a79bd9378df5f9381dd084a8399d5a8665fc86152e6375091e6d821ce50",
+    "verdict": "SAME_REGISTRANT",
+    "note": "No shared factory, but a factory of each is registered with the FDA by the same company."
+   },
+   "ms": 459.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2820,
+    "output_tokens": 359,
+    "reasoning_tokens_in_output": 276,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 60.27,
+   "calls": [
+    {
+     "id": "fc_585578f8-b4ff-4255-92e8-d1c106019a5e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict for product 43598-666 with candidate 68083-450 on 2023-07-19 is SAME_REGISTRANT.",
+      "cited_keys": [
+       "43598-666",
+       "68083-450"
+      ],
+      "count": -1,
+      "keys": [],
+      "unknown_reason": "",
+      "verdict": "SAME_REGISTRANT"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict for product 43598-666 with candidate 68083-450 on 2023-07-19 is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "43598-666",
+   "68083-450"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5016,
+  "output_tokens": 538,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-B08",
+ "run": 1,
+ "run_id": "check-openai_gpt-oss-120b-20261211-012216",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 120.59,
+ "backoff_wait_s": 118.0,
+ "cost_usd": 0.00203726,
+ "score": {
+  "qid": "test-B08",
+  "pattern": "B_backup_verdict",
+  "cluster": "SUCCINYLCHOLINE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5016,
+  "output_tokens": 538,
+  "cost_usd": 0.00203726,
+  "wall_s": 120.59
+ }
+}

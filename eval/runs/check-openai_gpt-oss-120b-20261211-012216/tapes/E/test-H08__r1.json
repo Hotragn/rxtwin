@@ -1,0 +1,222 @@
+{
+ "tape_version": 1,
+ "question": "On 2020-05-13, which factories did the label of product 45567-0060 (Sun Pharmaceutical Industries, Inc.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:05:07+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2165,
+    "output_tokens": 88,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 60.56,
+   "calls": [
+    {
+     "id": "fc_8b6ebf45-c205-48bf-b2c8-d1e70e5bb701",
+     "name": "find_product",
+     "args": {
+      "limit": 5,
+      "text": "45567-0060"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "limit": 5,
+    "text": "45567-0060"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "45567-0060",
+     "limit": 5
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "45567-0060",
+      "name": "Kit for the Preparation of Technetium Tc99m Pyrophosphate",
+      "labeler": "Sun Pharmaceutical Industries, Inc.",
+      "drug_id": "TECHNETIUM TC 99M PYROPHOSPHATE|INJ"
+     }
+    ],
+    "rows_sha256": "924e3012605828660ec9b25983d3e4c7c50070e45d95fe1e9f911793cedfa488"
+   },
+   "ms": 147.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2351,
+    "output_tokens": 74,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.54,
+   "calls": [
+    {
+     "id": "fc_057151f2-f04a-458b-8e78-653c85724ba5",
+     "name": "who_makes",
+     "args": {
+      "ndc": "45567-0060",
+      "on_date": "2020-05-13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "45567-0060",
+    "on_date": "2020-05-13"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "45567-0060",
+     "on_date": "2020-05-13"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "45567-0060",
+      "labeler": "Sun Pharmaceutical Industries, Inc.",
+      "site_duns": "139261648",
+      "site_name": "Sun Pharmaceutical Industries, Inc.",
+      "registrant": null,
+      "registrant_duns": null,
+      "from": "2020-05-13",
+      "to": "2024-09-12",
+      "setid": "1f0cbd23-2fb3-43b7-b8af-7de246151149",
+      "version": 7,
+      "on_date": "2020-05-13",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "91f2dc9beeab982ea22bb0a202a21e2bf9761443e426c194c45cdecf53afdda6",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2645,
+    "output_tokens": 198,
+    "reasoning_tokens_in_output": 125,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 60.86,
+   "calls": [
+    {
+     "id": "fc_02962972-4beb-4b71-9684-5427bfdc3e94",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2020-05-13 names the factory with DUNS\u202f139261648.",
+      "cited_keys": [
+       "139261648"
+      ],
+      "count": -1,
+      "keys": [
+       "139261648"
+      ],
+      "unknown_reason": "",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2020-05-13 names the factory with DUNS\u202f139261648.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "139261648"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "139261648"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7161,
+  "output_tokens": 360,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H08",
+ "run": 1,
+ "run_id": "check-openai_gpt-oss-120b-20261211-012216",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 132.12,
+ "backoff_wait_s": 130.0,
+ "cost_usd": 0.00261873,
+ "score": {
+  "qid": "test-H08",
+  "pattern": "H_dated_label",
+  "cluster": "TECHNETIUM TC 99M PYROPHOSPHATE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "openai/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7161,
+  "output_tokens": 360,
+  "cost_usd": 0.00261873,
+  "wall_s": 132.12
+ }
+}
