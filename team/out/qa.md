@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 08:05 ET (box clock). Site brief work under way; round 4 (store v2) results below. The VM paused 02:07 to 06:39 ET.
+Updated Fri Dec 11, 08:00 ET (box clock). Site brief work under way; round 4 (store v2) results below. The VM paused 02:07 to 06:39 ET.
 
 ## Site brief: the judge's minute (ETA and status)
 **ETA:** the judge's-minute test is written and running now (tests/e2e/test_judge_minute.py, hooks in tests/e2e/HOOKS.md). I rerun it and the page suite on a clean clone of HEAD after every big commit until the 13:00 freeze, then the full fresh-clone round 13:00 to 14:30 (README commands, MCP, numbers, links, writing, both suites in Chrome and Firefox), with docs/qa_report.md final by 14:30.
