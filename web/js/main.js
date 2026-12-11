@@ -197,7 +197,10 @@ function heroSentence(c, r) {
   if (r.tool === 'plant_exposure') {
     const labelers = new Set(r.rows.map((x) => x.labeler));
     const list = [...labelers].join(', ').replace(/\.$/, '');
-    const when = r.args?.on_date ? `On the labels in force on ${r.args.on_date} (today), ` : 'On today\'s labels, ';
+    const d = r.args?.on_date;
+    const when = !d ? 'On today\'s labels, '
+      : d === c.event?.date ? `On the labels in force on the day of the event, ${d}, `
+        : `On the labels in force on ${d}, `;
     return `${when}${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this factory: ${list}.`;
   }
   return r.note ?? VERDICTS[r.verdict]?.says ?? '';
@@ -294,27 +297,41 @@ async function mountRockyMount(cases) {
   const c = cases['rocky-mount'];
   $('#rm-sub').textContent = c.lede.join(' ');
   const root = $('#rm-out');
-  try {
-    const r = await runTool(c.hero_call.tool, c.hero_call.args);
+  const plant = c.hero_call.args.plant;
+  const tallyOf = (r) => {
     const byLab = new Map();
     for (const row of r.rows) byLab.set(row.labeler, (byLab.get(row.labeler) ?? 0) + 1);
-    const tally = h('ul', { class: 'labeler-tally' }, ...[...byLab].sort((a, b) => b[1] - a[1]).map(([l, n]) => h('li', {}, h('b', {}, String(n)), ` ${l}`)));
+    return [...byLab].sort((x, y) => y[1] - x[1]);
+  };
+  const column = (title, r) => h('div', { class: 'rm-col' },
+    h('h3', { class: 'mini-head' }, title),
+    h('p', { class: 'small' }, `${r.rows.length} labels from ${tallyOf(r).length} labelers`),
+    h('ul', { class: 'labeler-tally' }, ...tallyOf(r).map(([l, n]) => h('li', {}, h('b', {}, String(n)), ` ${l}`))),
+    h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }), ' ',
+      h('code', { class: 'call small' }, `plant_exposure(plant="${plant}", on_date="${r.args?.on_date}")`)),
+    h('details', { class: 'rows-details' }, h('summary', {}, `All ${r.rows.length} rows`),
+      rowsTable(r.rows, { caption: `Labels in force on ${r.args?.on_date}`, columns: ['labeler', 'ndc', 'product'], limit: 200 })));
+  try {
+    const onEvent = c.event.date ? await runTool('plant_exposure', { plant, on_date: c.event.date }) : null;
+    const today = await runTool('plant_exposure', { plant });
+    const site = (onEvent ?? today).rows[0]?.site_name ?? 'the plant';
     root.replaceChildren(
-      h('p', {}, `Labels in force today${r.args?.on_date ? ` (${r.args.on_date})` : ''} that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler. These are today's labels, not the ones in force on the day of the tornado. Counts for that day wait for the next store build.`),
-      tally,
-      h('p', {}, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
-      h('div', { id: 'rm-others' }),
-      h('details', { class: 'rows-details' }, h('summary', {}, `All ${r.rows.length} rows`), rowsTable(r.rows, { caption: 'plant_exposure rows', columns: ['labeler', 'ndc', 'product'], limit: 200 })));
+      h('p', {}, `Labels that name ${site} (DUNS ${c.event.site_duns}) as their factory, by labeler: on the labels in force on the day of the tornado, and on today's.`),
+      h('div', { class: 'rm-cols' },
+        onEvent ? column(`On the day of the tornado, ${onEvent.args?.on_date}`, onEvent) : '',
+        column(`Today, ${today.args?.on_date}`, today)),
+      h('div', { id: 'rm-others' }));
     // For each labeler other than the largest, one of its products: every factory its label names.
-    const others = [...byLab].sort((a, b) => b[1] - a[1]).slice(1, 5).map(([lab]) => r.rows.find((x) => x.labeler === lab));
+    const base = onEvent ?? today;
+    const others = tallyOf(base).slice(1, 5).map(([lab]) => base.rows.find((x) => x.labeler === lab));
     const found = [];
     for (const row of others) {
-      const w = await runTool('who_makes', { ndc: row.ndc, on_date: r.args?.on_date });
+      const w = await runTool('who_makes', { ndc: row.ndc, on_date: base.args?.on_date });
       const sites = w.rows.filter((x) => x.site_duns);
       if (sites.length) found.push(h('li', {}, `${row.labeler}'s ${row.product} (NDC ${row.ndc}) names ${sites.length === 1 ? 'one factory' : `${sites.length} factories`}: `,
-        sites.map((x) => `${x.site_name} (DUNS ${x.site_duns})`).join(' and '), '.'));
+        [...new Set(sites.map((x) => `${x.site_name} (DUNS ${x.site_duns})`))].join(' and '), '.'));
     }
-    if (found.length) $('#rm-others').replaceChildren(h('p', {}, 'The other labelers, read with who_makes:'), h('ul', { class: 'plain' }, found));
+    if (found.length) $('#rm-others').replaceChildren(h('p', {}, `The other labelers on ${base.args?.on_date}, read with who_makes:`), h('ul', { class: 'plain' }, found));
   } catch (err) {
     root.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed: ${err.message}`));
   }
