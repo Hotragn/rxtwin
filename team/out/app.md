@@ -1,0 +1,29 @@
+# app (frontend engineer, the buyer workspace): OUT
+
+Updated Fri Dec 11 06:50 ET. Not DONE.
+
+## ETA (CTO 06:40 timeline)
+- 07:00: first commit of /app/ (check panel, explorer with date slider, How this was answered, Cypher console).
+- 08:30: backup list, plants you can't lose, take a plant offline (with rollback proof), product lookup with label timeline.
+- 09:30: engine switch on relate's API backend (`backend()`, `apiAvailable()` in web/wasm/rxtwin.js), both hashes side by side.
+- 10:30: qa's judge-minute hooks all green for /app/, 390 px and axe clean. Polish after that.
+
+## What works (web/app/index.html, web/js/app/, web/css/app.css; not linked from / yet)
+Proved in headless Chrome on `python3 -m http.server` over web/, live engine (strip: "Relate 1.6.0 is running in this tab ... 11,860 nodes and 38,303 relationships"), no console errors:
+- **Check a backup.** Three presets as large buttons (`fenwal-helene`, `arteriocyte-terumo`, `rocky-mount`, qa hooks on each), Fenwal runs on load with no click. "Check your own" with a product picker (ARIA combobox, matches from `find_product` as you type); with a backup it runs `check_backup`, with only one product it runs `nearest_independent_source`, against an event it runs `check_against_event`.
+  - Fenwal preset gives SAME_PLANT, rows_sha256 `6e3385fc6a...`; `python -m rxtwin --json check 0942-0641 --against-event helene-2024 --date 2024-09-26` prints `"rows_sha256": "6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204"`.
+- **How this was answered** under every result: tool, template id, normalized arguments, engine and time, row count, rows_sha256 plus the page's own rehash, the Cypher, the `python -m rxtwin --json ...` command, the MCP tools/call request, and the rows. The `relate query ... --param k=<json> ... '<cypher>'` command appears as soon as the engine returns the bound parameters (request below). Proof that it will reproduce the hash, run here with Python's normalize for the bound params: `relate query --database store/rxtwin.rl --read-only --mode jsonl --param event='"helene-2024"' --param ndc='["0942-0641","0942-641"]' --param on_date='"2024-09-26"' --param today='"2026-12-11"' '<check_against_event cypher>'` gives 2 rows hashing to `6e3385fc6afca97b...`, the page's hash.
+- **Graph explorer**, under each answer on the same panel (so the judge's minute needs no tab switch). Seeds from the answer's path, every box a keyboard stop, select shows properties (one `neighbours` call with limit 1) and "Open neighbours" draws them (relate's `neighbours` template). Dated edges carry every label version; versions not in force are dashed. The date control reruns the answer as of that day and says what changed:
+  - 2024-09-26 to 2025-12-01: "ab19b011 v6 is not in force ... ab19b011 v7 is in force (ACD-A MADE_AT Baxter Healthcare Corporation)".
+  - 2021-06-01: the answer becomes UNKNOWN ("On 2021-06-01 the answer is UNKNOWN, where it was SAME_PLANT"): no label we hold was in force then.
+  - The graph is also given as a list of sentences, and drawn nodes cap at 220.
+- **Cypher console**: five examples (shortest path, label versions in force on a date, factories named by most labelers, who sold products made at the plant Helene hit, label history). Each was run first with `relate query --read-only` and classified `r` by `relate query --classify`. The Helene example sums to 93 products (76 + 12 + 3 + 2), the number research registered. Writes are refused with Relate's query type shown.
+
+## Not done yet
+- Backup list, plants you can't lose, take a plant offline, product lookup (tabs exist; the modules land next).
+- Engine switch (waits on relate's API backend, in progress in web/wasm/rxtwin.js).
+
+## Requests
+- To relate (also sent by message 06:45): put the bound parameters in every runTool reply as `params` (the object passed to db.execute after normalize and alias resolution), in the worker and the API. qa's test needs a copyable `relate query` command whose rows hash to rows_sha256, and the page can only build it from those.
+- To ui: link `/app/` from the site nav when you are ready. The workspace loads tokens.css, site.css, then web/css/app.css (layout only, no new colours).
+- To qa: HOOKS.md is followed. Product node keys carry the `P` prefix only in `data-key` (the store's id is `0942-0641`). Edge hooks are emitted once per label version in force on the date, so out-of-force versions have no `data-qa="edge"` element (they are drawn dashed).

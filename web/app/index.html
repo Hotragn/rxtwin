@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxTwin workspace: check a backup before you buy it</title>
+<meta name="description" content="The RxTwin buyer workspace. Check a backup product, explore the graph of FDA labels, factories and registrants, audit a backup list, and take a plant offline. Runs in your browser on Relate compiled to WebAssembly.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<script type="module" src="../js/app/main.js"></script>
+</head>
+<body class="app">
+<a class="skip" href="#ws-main">Skip to the workspace</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../">
+      <span class="wordmark-name">RxTwin<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg></span>
+      <span class="wordmark-tag">Different company. Same plant.</span>
+    </a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../">The story</a></li>
+        <li><a href="./" aria-current="page">Workspace</a></li>
+        <li><a href="../judges.html">For judges</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="engine-strip" id="engine-strip" data-qa="engine" data-mode="loading" role="status" aria-live="polite">
+    <span class="engine-dot" aria-hidden="true"></span>
+    <span id="engine-text">Loading Relate in this tab...</span>
+  </p>
+</header>
+
+<main id="ws-main" class="ws">
+  <header class="ws-head">
+    <div>
+      <p class="kicker">Buyer workspace</p>
+      <h1 class="ws-title">Check a backup before you buy it</h1>
+      <p class="ws-sub">Every answer here comes from typed Relate queries over FDA labels, the factories they name and the FDA registrants. They run in this tab. No key, no server, nothing uploaded.</p>
+    </div>
+    <fieldset class="engine-switch" id="engine-switch">
+      <legend>Engine</legend>
+      <label><input type="radio" name="engine" value="wasm" checked> In this tab (WebAssembly)</label>
+      <label><input type="radio" name="engine" value="api" disabled> Server API <span class="engine-why" id="api-why">(not running)</span></label>
+    </fieldset>
+  </header>
+
+  <div class="ws-body">
+    <div class="ws-rail" role="tablist" aria-label="Workspace tools" aria-orientation="vertical" id="ws-tabs">
+      <button type="button" role="tab" id="tab-check" data-panel="check" aria-selected="true"><span class="rail-n" aria-hidden="true">1</span><span class="rail-t">Check and explore</span></button>
+      <button type="button" role="tab" id="tab-list" data-panel="list" aria-selected="false" tabindex="-1"><span class="rail-n" aria-hidden="true">2</span><span class="rail-t">Backup list</span></button>
+      <button type="button" role="tab" id="tab-plants" data-panel="plants" aria-selected="false" tabindex="-1"><span class="rail-n" aria-hidden="true">3</span><span class="rail-t">Plants you can't lose</span></button>
+      <button type="button" role="tab" id="tab-offline" data-panel="offline" aria-selected="false" tabindex="-1"><span class="rail-n" aria-hidden="true">4</span><span class="rail-t">Take a plant offline</span></button>
+      <button type="button" role="tab" id="tab-lookup" data-panel="lookup" aria-selected="false" tabindex="-1"><span class="rail-n" aria-hidden="true">5</span><span class="rail-t">Product lookup</span></button>
+      <button type="button" role="tab" id="tab-cypher" data-panel="cypher" aria-selected="false" tabindex="-1"><span class="rail-n" aria-hidden="true">6</span><span class="rail-t">Cypher console</span></button>
+    </div>
+
+    <div class="ws-panels">
+      <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" class="ws-panel">
+        <div class="panel-in">
+          <h2 class="panel-title">Check a backup</h2>
+          <p class="panel-sub">Pick the product you buy now and the backup you would switch to. The check compares the factories named by the labels in force on the date you choose. Three real cases are ready to run, or <a href="#check-form">check your own</a>.</p>
+          <div class="presets" id="presets" role="group" aria-label="Real cases"></div>
+          <div id="check-out" class="out" aria-live="polite"></div>
+          <section class="explore-sec" aria-labelledby="explore-title">
+            <h3 class="sec-mini" id="explore-title">Explore the graph behind the answer</h3>
+            <p class="panel-sub">The path behind the answer, drawn from the graph. Select a box to see its properties and open its neighbours. Move the date to see which label versions were in force, and the answer as of that day.</p>
+            <div id="explore"></div>
+          </section>
+          <div id="check-form"></div>
+        </div>
+      </section>
+      <section role="tabpanel" id="panel-list" aria-labelledby="tab-list" class="ws-panel" hidden>
+        <div class="panel-in">
+          <h2 class="panel-title">Check your backup list</h2>
+          <p class="panel-sub">Paste the products you buy and the backups you plan to switch to, one pair per line, or load a CSV file. Each pair gets a verdict and the path behind it. The list stays in this tab.</p>
+          <div id="list"></div>
+        </div>
+      </section>
+      <section role="tabpanel" id="panel-plants" aria-labelledby="tab-plants" class="ws-panel" hidden>
+        <div class="panel-in">
+          <h2 class="panel-title">Plants you can't lose</h2>
+          <p class="panel-sub">Drugs where every label that names a factory names the same one. If that plant stops, every labeler selling the drug stops with it, whatever the brand on the box.</p>
+          <div id="plants"></div>
+        </div>
+      </section>
+      <section role="tabpanel" id="panel-offline" aria-labelledby="tab-offline" class="ws-panel" hidden>
+        <div class="panel-in">
+          <h2 class="panel-title">Take a plant offline</h2>
+          <p class="panel-sub">Mark a factory as down. The page opens a transaction in the graph, adds the outage, reruns the checks, shows what broke, then rolls the transaction back and proves the graph is unchanged.</p>
+          <div id="offline"></div>
+        </div>
+      </section>
+      <section role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" class="ws-panel" hidden>
+        <div class="panel-in">
+          <h2 class="panel-title">Product lookup</h2>
+          <p class="panel-sub">Find a product by name, labeler or NDC. See every label version we hold for it, the dates each was in force, and the factories each one named.</p>
+          <div id="lookup"></div>
+        </div>
+      </section>
+      <section role="tabpanel" id="panel-cypher" aria-labelledby="tab-cypher" class="ws-panel" hidden>
+        <div class="panel-in">
+          <h2 class="panel-title">Cypher console</h2>
+          <p class="panel-sub">Write your own read-only Cypher against the same graph. Relate's classifier reads each statement first, and anything that is not a pure read is refused before it runs.</p>
+          <div id="cypher"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="colophon colophon-app">
+  <div class="colophon-inner">
+    <p class="small">A label names the factory that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that. Labels that name no factory come back as UNKNOWN, with the reason. Sources and fetch dates are in <code>data/SOURCES.md</code>.</p>
+    <p class="small" id="build-info"></p>
+  </div>
+</footer>
+</body>
+</html>
