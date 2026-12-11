@@ -194,12 +194,29 @@ for (const where of ['', 'app/']) {
   await openTab('cypher');
   const con = { present: !!(await page.$('[data-qa="cypher-input"]')) };
   if (con.present) {
+    // A run first shows a working note, then the result; Relate's classifier can take a few seconds.
+    // Wait for the result (or 30 s) instead of reading at a fixed time.
+    const waitConsole = async () => {
+      await sleep(200);
+      await page.waitForFunction(() => {
+        const o = document.querySelector('[data-qa="cypher-out"]');
+        const b = document.querySelector('[data-qa="cypher-run"]');
+        return o && !b.disabled && o.innerText.trim() !== '' && !o.querySelector('.working');
+      }, { timeout: 30000 }).catch(() => {});
+    };
     const run = async (stmt) => {
       await page.$eval('[data-qa="cypher-input"]', (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, stmt);
       await page.$eval('[data-qa="cypher-out"]', (e) => { e.removeAttribute('data-refused'); e.removeAttribute('data-query-type'); e.dataset.qaStamp = String(Date.now()); }).catch(() => {});
+      await page.waitForFunction(() => !document.querySelector('[data-qa="cypher-run"]').disabled, { timeout: 30000 }).catch(() => {});
+      // What sits at the centre of the Run button: a real click lands there (a sticky bar once covered it).
+      const at = await page.$eval('[data-qa="cypher-run"]', (e) => {
+        const r = e.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return hit === e || e.contains(hit) ? 'run button' : `${hit?.tagName.toLowerCase()} ${hit?.className ?? ''}`.trim();
+      });
       await page.click('[data-qa="cypher-run"]');
-      await sleep(2500);
-      return page.$eval('[data-qa="cypher-out"]', (e) => ({ refused: e.dataset.refused ?? null, query_type: e.dataset.queryType ?? null, text: e.innerText.trim().slice(0, 400) }));
+      await waitConsole();
+      return { ...(await page.$eval('[data-qa="cypher-out"]', (e) => ({ refused: e.dataset.refused ?? null, query_type: e.dataset.queryType ?? null, text: e.innerText.trim().slice(0, 400) }))), click_landed_on: at };
     };
     con.create = await run('CREATE (:X {qa: 1})');
     con.detach = await run('MATCH (n) DETACH DELETE n');
@@ -211,7 +228,7 @@ for (const where of ['', 'app/']) {
       await (await page.$$('[data-qa="cypher-example"]'))[i].click();
       await sleep(300);
       await page.click('[data-qa="cypher-run"]');
-      await sleep(2500);
+      await waitConsole();
       con.example_runs.push(await page.$eval('[data-qa="cypher-out"]', (e) => ({ refused: e.dataset.refused ?? null, text: e.innerText.trim().slice(0, 200) })));
     }
   }
@@ -241,7 +258,11 @@ async function keyboardPass(page) {
       return { tag: el.tagName.toLowerCase(), type: el.type || '', qa: el.dataset?.qa || '', label, ring, onscreen: r.width > 0 && r.height > 0, key: path.join('>') };
     });
     if (!s) break;
-    if (stops.length && stops[stops.length - 1].key === s.key) { stuck = true; break; }
+    // A date input takes Tab inside its own fields (month, day, year) before moving on: not a trap.
+    if (stops.length && stops[stops.length - 1].key === s.key) {
+      if (s.type === 'date' && (stops[stops.length - 1].repeats ?? 0) < 4) { stops[stops.length - 1].repeats = (stops[stops.length - 1].repeats ?? 0) + 1; continue; }
+      stuck = `${s.tag} ${s.label || s.key}`; break;
+    }
     if (stops.length && stops[0].key === s.key) break;
     stops.push(s);
   }
