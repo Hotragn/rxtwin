@@ -1,43 +1,49 @@
 # QA report
 
-What a judge would hit, checked from a fresh clone and a clean browser. Each row names the command that shows it. Status: pass, fail, open (waits on work in progress), or n/a.
+What a judge would hit, checked from a fresh clone and a clean browser. Each row names the command that shows it. Status: pass, fail, open (waits on work in progress).
 
-Round 1, Thu Dec 10 2026, 14:00 ET (rows 7 and 8 rechecked 14:10 ET at HEAD ac973a2). Repo HEAD 5061b75, store v1 (`store/rxtwin.rl` sha256 7f5dbc12...b52b5b9c), Relate v1.6.0, Python 3.13.5, Chrome on Linux. The page was tested from the working tree, because the committed page cannot start its engine (row 7).
+Round 3, Fri Dec 11 2026, 00:45 ET. Fresh clone of HEAD 400fe82 (rows 25 and 26 at b763175), store v1.1 (`store/rxtwin.rl` sha256 e857b5c0...), Relate v1.6.0, Python 3.13.5, headless Chrome on Linux with a clean profile. Store v2 is not built yet, so every event-date row is rechecked when it lands.
 
-Clean shell for every make command: `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin make <target>`, in `git clone /workspace/relate/product <scratch>/clone`.
+Every make command runs in a clean shell: `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin make <target>`, inside `git clone /workspace/relate/product <scratch>/clone`. Wall times are from this VM, which paused for hours several times during the rounds; a time hit by a pause is marked.
 
 | # | Check | Command | Result | Owner | Status |
 |---|---|---|---|---|---|
-| 1 | Setup from a fresh clone | `make setup` | 14.4 s, no errors | CTO | pass |
-| 2 | Fenwal verdict and path | `make demo` | 0.26 s. `Verdict: SAME_PLANT`, on 2024-09-26, path to DUNS 059140764 and the HIT from helene-2024, rows_sha256 d3a66e8a... Cites set id 22805f0d v6 (500 mL); DECISIONS names ab19b011 v6 (1000 mL), which only exists from store v2 | relate, kg | pass (recheck on v2) |
-| 3 | Live recheck | `make verify` | 1.4 s, `VERIFIED against live agency records`. Leaves 3 tracked files modified (tests/fixtures/live/0942-0641/*.meta.json) | relate | pass, dirties the clone |
-| 4 | Every test | `make test` | ac973a2: `111 passed, 2 skipped in 15.36s` (5061b75: 93 passed) (skips: raw DECRS absent in a clone; Chrome test needs `npm ci` in tests/wasm, then 7 of 7 pass) | all | pass |
-| 5 | Store rebuild | `make store` | 0.23 s, same counts (11,670 nodes, 29,534 relationships), same demo hash. The file's sha256 differs on every build (3 builds, 3 hashes); the export's graph_sha256 is the same (bf071096...) | kg | pass, store hash not repeatable |
-| 6 | Other make targets | `make replay`, `make numbers`, `make eval-check` | `No module named rxtwin.agent.replay`, `docs.numbers`, `eval.run`: not committed yet. The page's judges table already points at `make replay` and `make numbers` | ml, CTO | open |
-| 7 | Page from a clone | `make web`, open http://localhost:8000 | ac973a2: `make web` now runs `make web-data` first (good), but it still crashes: `TypeError: Object of type date is not JSON serializable`, `make: *** [Makefile:29: web-data] Error 1`. relate's fix in rxtwin/export.py is still uncommitted | relate | fail |
-| 8 | Typed-tools MCP, README line | `claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl`, then `claude mcp get rxtwin` | ac973a2 (pyproject, `pip install -e .`): Connected, as written. Real stdio client from /tmp: 11 tools, check_backup and check_against_event return rows, a DETACH DELETE is refused (query_type w). Was `No module named rxtwin` at 5061b75. Setup leaves `rxtwin.egg-info/` untracked: add it to .gitignore | CTO | pass |
-| 9 | Relate MCP, README line | `claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl --read-only --mcp stdio` | Connected. Real stdio client: `relate-mcp 1.6.0`, get_schema and read_cypher work, a DETACH DELETE is refused | relate | pass |
-| 10 | Page engine, live | tests/e2e (below) | Ready in about 5.5 s at 1440 and 390 px, 11,670 nodes and 29,534 relationships | relate, ui | pass |
-| 11 | Loading banner | tests/e2e | 14:18 rerun: reads "Building the graph in this tab: step 5 of 35..." and so on. Was "[object Object]" | ui | pass (fixed) |
-| 12 | Hero hash equals Python | tests/e2e | Page d3a66e8ac4... = `make demo` d3a66e8ac4dc... | relate, ui | pass |
-| 13 | Console clean | tests/e2e | 404s on every load: data/tapes/north-cove-typed.json, data/tapes/north-cove-arms.json, data/results.json (twice) | ui, ml | fail |
-| 14 | axe-core 4.14.1 | tests/e2e | 14:18 rerun: 0 violations at 1440 px. Was 1 serious (`label-content-name-mismatch` on `.wordmark`) | ui | pass (fixed) |
-| 15 | Tools by hand | tests/e2e | All 7 forms run and every page hash equals the Python hash on the same arguments (check_backup twice, check_against_event, who_makes, nearest_independent_source, label_history, plant_exposure). Path labels glue dates: "2023-08-02to 2025-01-24" | ui | pass, 1 display bug |
-| 15b | Typed NDC after a pick | tests/e2e `test_typed_ndc_replaces_an_earlier_pick` | Pick 0942-0641, clear the box, type 14537-820, run who_makes: the page runs `who_makes(ndc="0942-0641")`. bench.js keeps `state.a` from the old pick; typing never clears it. A judge sees an answer for the wrong product | ui | fail |
-| 16 | Backup list CSV | tests/e2e | Sample, file upload (CRLF), tab separated, header row, package NDCs, unknown NDC (NOT_FOUND), bad lines ("Skipped lines 3, 4: not two NDCs."), all bad ("No pairs found.") and the CSV download all behave. "1 PAIRS CHECKED" should be singular | ui | pass |
-| 17 | What-if outage | tests/e2e | North Cove (059140764): 75 labels, 23 with no independent source; "The transaction was rolled back. plants_you_cant_lose gives the same rows as before the outage, hash for hash."; the hero tool gives the same hash afterwards. Bad DUNS and an unknown DUNS give clear messages. It runs on today's labels and the page does not say which date | relate, ui | pass |
-| 18 | Deep links | tests/e2e | `?case=rocky-mount`, `?case=nonsense` (falls back), `#try`, `?engine=sample` all load without page errors. Rocky Mount hero ends "Rayner Surgical Inc.." (double period) and runs on today's date (2026-12-10) | ui | pass, 1 typo |
-| 19 | Keyboard | tests/e2e | 45 tab stops, skip link first, every form control reached, focus visible on all (date segments excepted) | ui | pass |
-| 20 | Phone width, reduced motion | tests/e2e | No horizontal page scroll at 390 px; nothing animates with prefers-reduced-motion | ui | pass |
-| 21 | Links | script over README.md, docs/, web/ | 0 missing local files. 43 remote URLs, 35 return 200. Explained: SEC (3) blocks scripts, `research/recheck.py` passes all three; NBER refuses this machine (noted in docs/sources.md); the FDA recovery page is 404 and docs/sources.md says so; 2 are URL templates; localhost | research | pass |
-| 22 | Dashes and banned words | grep over README.md, docs/, web/ | 14:18: no em or en dashes; "UNLOCK" only as entry #288's name | all | pass |
-| 23 | Numbers | docs/numbers.md | File does not exist yet. No number can be traced to a query | CTO, research | open |
-| 24 | Judges table | page and README | Page: 4 of 5 rows say "See the section linked." README table is empty (TODO) | CTO, ui | open |
-
-Latest page run (14:18 ET, working tree after ui commit 3446582): `21 passed, 3 failed in 199.95s`. Failing: test_console_is_clean (row 13), test_path_diagram_has_no_null_or_glued_dates (row 15), test_typed_ndc_replaces_an_earlier_pick (row 15b).
+| 1 | Setup | `make setup` | 30 s, no errors; installs the package in editable mode | CTO | pass |
+| 2 | Fenwal verdict and path | `make demo` | Under 1 s. `Verdict: SAME_PLANT`, on 2024-09-26, path to DUNS 059140764 and the HIT from helene-2024, `rows_sha256: 34e2d21f...`. The edge is set id 22805f0d v6 (500 mL bag), "2022-02-14 to now"; the 1000 mL ab19b011 v6 edge comes with store v2 | relate, kg | pass (recheck on v2) |
+| 3 | Live recheck | `make verify` | 2 s, `VERIFIED against live agency records`, both set ids match DailyMed. Clone stays clean (responses go to /tmp unless `--save`) | relate | pass |
+| 4 | Every test | `make test` | `142 passed, 4 skipped, 25 deselected in 112.26s`. Slowest: tests/test_tools_real_store.py `test_status_and_event_check_agree_with_reference` 42.89 s. The 25 deselected are the slow page tests (row 10) | all | pass, slow |
+| 5 | `make test` leaves the clone clean | `git status --short` after `make test` | ` M store/import_report.json`: test_data_store.py::test_rebuild_is_deterministic runs store/build.sh, which writes its report into the repo. The committed report records a pytest temp store path | kg | fail |
+| 6 | Store rebuild | `make store` | 0.23 s, same counts and rows. The file's sha256 changes on every build. The page banner now shows the graph sha256 (9bb2add9...), which is stable, so a judge sees no mismatch | kg, ui | pass |
+| 7 | Numbers | `make numbers` | `RESULT: 55 checked, 2 pending, 0 failed`; `UNREGISTERED: 0 numbers in README.md and web/ copy have no entry`. Pending: North Cove products on the event date (store v2), eval results | research | pass, 2 open |
+| 8 | Page data | `make web-data` | 2 s, `wrote web/data/graph.json: 11689 nodes, 29775 relationships, 40 steps`. Leaves `web/data/graph.json` untracked in the clone (CTO decided in README d0047d6 how it is handled; recheck) | CTO | pass |
+| 9 | Replay | `make replay` | `FileNotFoundError: [Errno 2] No such file or directory: 'web/data/tapes'` with a traceback. No tapes yet; the failure should be one plain line | ml | fail (open until tapes) |
+| 10 | The page, end to end | `(cd tests/e2e && npm ci) && .venv/bin/python -m pytest -m slow tests/e2e -q` on the clone, after `make web-data` | `24 passed in 152.77s`. Round 2 (208b6ff) had 3 failures, fixed by ui at be6353c | ui, relate | pass |
+| 11 | Engine in the tab | row 10 | Ready in 5.8 s; banner: "Relate 1.6.0 is running in this tab, compiled to WebAssembly: 11689 nodes and 29775 relationships ... Graph sha256 9bb2add9f5..." | relate, ui | pass |
+| 12 | Hero hash equals Python | row 10 | Page hash equals `make demo`'s on check_against_event(0942-0641, helene-2024, 2024-09-26). The 1000 mL v6 label image loads and shows | ui | pass |
+| 13 | Console | row 10 | No errors and no failed requests on load, after every tool, or at 390 px. Optional files are fetched only when web/data/manifest.json lists them | ui | pass |
+| 14 | axe-core 4.14.1 | row 10 | 0 violations at 1440 px | ui | pass |
+| 15 | Tools by hand | row 10 | All seven forms run, and each page hash equals the Python hash on the same arguments (check_backup twice, check_against_event, who_makes, nearest_independent_source, label_history, plant_exposure). Retyping an NDC after a pick runs the typed NDC. No "null" or glued date ranges in path labels | ui | pass |
+| 16 | Backup list | row 10 | The sample matches Python's check_backup_list hash and verdicts. CSV, TSV, CRLF file upload, header row, package NDCs, unknown NDC (NOT_FOUND), bad lines ("Skipped lines 3, 4: not two NDCs."), all bad ("No pairs found.") and the CSV download behave | ui | pass |
+| 17 | What-if outage | row 10, and timed by hand | North Cove 059140764: 75 labels, rolled back "hash for hash", hero hash unchanged afterwards. Takes 2.4 s (Rocky Mount 093132819: 4.3 s). Bad and unknown DUNS answer at once with a clear line | relate, ui | pass |
+| 18 | Deep links | row 10 | `?case=rocky-mount` (now says the counts are for today's labels), `?case=nonsense` (falls back to Fenwal), `#try` (scrolls), `?engine=sample` (sample banner): no page errors | ui | pass |
+| 19 | Keyboard | row 10 | 44 tab stops, skip link first, every control reached, focus visible on each | ui | pass |
+| 20 | Phone width, reduced motion | row 10 | No horizontal page scroll at 390 px; nothing animates with prefers-reduced-motion | ui | pass |
+| 21 | Typed-tools MCP, README line | `claude mcp add rxtwin -- <repo>/.venv/bin/python -m rxtwin serve-mcp --store <repo>/store/rxtwin.rl`; `claude mcp get rxtwin`; a real stdio client | Connected as written (ac973a2). 11 tools; check_backup returns rows; a DETACH DELETE is refused (query_type w). relate's MCP test now runs the README line as written (99f8ad3) | relate, CTO | pass |
+| 22 | Relate MCP, README line | `claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl --read-only --mcp stdio` | Connected. `relate-mcp 1.6.0`, get_schema and read_cypher work, a DETACH DELETE is refused | relate | pass |
+| 23 | README's Relate finding | `wc -l docs/upstream/relate_shortest_subquery_predicate.py`; run it; `pytest tests/test_relate_engine_shortest.py` | 25 lines, as the README says. Output: `EXISTS with WHERE []`, `plain list test [['a', 'h', 'far', 't']]`. `2 passed` | relate | pass |
+| 24 | Links | script over README.md, docs/ (with devpost_draft.md and relate.md), web/ | 0 missing local files. Remote: all 200 except SEC (blocks scripts; `python3 -I research/recheck.py baxter_10k_2007 icu_10k_2018 omeros_1223` gives `RESULT: 0 failed checks`), the NBER mirror (refuses this machine, noted in docs/sources.md), the dead FDA page (noted in docs/sources.md, not linked from README or the page), two URL templates and localhost | research | pass |
+| 25 | Own-key path | `ls .env.example`; `make eval-check` with no key | README (d0047d6) and the eval's error both say "see .env.example", but `.env.example` does not exist. `make eval-check` with no key ends in a traceback whose last line is the right message: `No model key found. Set ANTHROPIC_API_KEY, GEMINI_API_KEY or GROQ_API_KEY (see .env.example).` | ml, CTO | fail |
+| 26 | Dashes and banned words | grep over README.md, docs/ (with devpost_draft.md), web/ | No em or en dashes. Banned words only as the entry name "#288 UNLOCK" | all | pass |
+| 27 | Judges table | README and page | README's criteria table is still empty (TODO); the page's rows link sections and commands | CTO | open |
+| 28 | Results | README, page | Eval not run; the page and README say so | ml | open |
 
 ## How to rerun
 
 - Fresh clone and make targets: the commands in the table, in a clean shell as above.
-- The page, end to end: `(cd tests/e2e && npm ci) && QA_SHOTS=docs/img/qa .venv/bin/python -m pytest -m slow tests/e2e -q`. It serves web/ (exporting the store into a copy first if web/data/graph.json is missing), runs tests/e2e/page.mjs in headless Chrome with a clean profile, and compares every hash on the page with the Python tools on store/rxtwin.rl.
-- Screenshots: docs/img/qa/page-1440.png and page-390.png.
+- The page: `(cd tests/e2e && npm ci) && QA_SHOTS=docs/img/qa .venv/bin/python -m pytest -m slow tests/e2e -q` (about 2.5 min). It serves web/ (exporting the store into a copy first if web/data/graph.json is missing), runs tests/e2e/page.mjs in headless Chrome with a clean profile, and compares every hash on the page with the Python tools on store/rxtwin.rl.
+- Screenshots: docs/img/qa/page-1440.png and docs/img/qa/page-390.png.
+
+## Earlier rounds
+
+- Round 1 (Thu 14:00 ET, 5061b75): the README's `claude mcp add rxtwin` line failed (`No module named rxtwin`); the page in a clone could not start its engine (no graph.json, and export-json crashed on dates); banner showed "[object Object]"; 1 serious axe issue; console 404s; "to null" on path labels; `make verify` dirtied the clone. All fixed by round 3.
+- Round 2 (Thu 16:40 to 20:10 ET, 79a21a3 and 208b6ff): retyped NDC ran the old pick; glued date ranges; README claimed a key box on the page. All fixed by round 3.
