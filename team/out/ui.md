@@ -1,11 +1,15 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 08:10 ET. Last commit: 42cdf58.
+Updated Fri Dec 11 08:42 ET. Last commit: 4308962. e2e on this tree: `pytest -m slow tests/e2e/test_page.py tests/e2e/test_judge_minute.py` gives `1 failed, 40 passed`; the one failure is app's console write-refusal check, reported to app.
 
-## ETA (after the 02:07 to 06:39 pause), in the CTO's priority order
-- Done by 08:05, ahead of the 08:30 and 09:15 marks: `/` judge's minute, site nav and footer, `/judges/` moved, `/docs/` and `/eval/` pages, web/DESIGN.md, Lenis vendored (commits 2471935, 42cdf58).
-- 10:30: review /app/ for craft and copy (notes to app), `/eval/` results once ml's results.json lands, home in-page section links, motion polish (stamp, path reveal).
-- 10:30 to 12:30: polish, final screenshots into docs/img/.
+## CTO 08:20 and 08:45 items, all three done (commit 4308962)
+1. **One site nav on every page.** /, /app/, /eval/, /docs/ and /judges/ now share one list: The story, Workspace, Three agents, How it works, For judges, with the current page marked. Only / has a second, quieter row of section links: The case, Run a check, The agent run, Agent answers, Buyer tools, Rocky Mount, Results, Judging table. Two of those labels differ from the page nav on purpose, so no name appears twice in the masthead. The Rocky Mount link is removed when `?case=rocky-mount` hides that section. On phones the masthead no longer sticks, so it can't cover a third of the screen. tests/web/test_site_nav.py checks all five pages, app's included: same targets, names and order, and each page marks itself.
+2. **"no ownership tie"** is gone from my files, using research's replacements. cases.json title "Two companies, one plant". Pair text: "Terumo BCT and Arteriocyte are two different labelers, and both labels here are the labels in force today." Preset sub "Two different labelers. ... Labels in force today." main.js "two different labelers,". `grep -rni ownership web/js/*.js web/data/*.json web/index.html web/judges web/docs web/eval` prints nothing.
+3. **Style.** `python -m docs.style` shows 0 findings in my files: web/index.html, web/data/*.json, web/judges/, web/docs/, web/eval/, web/IDENTITY.md, web/DESIGN.md, and docs/img/*.svg via make_diagrams.py ("FACTORY" kickers are now "PLANT"). What's left in web/ is app's (web/app/index.html, web/js/app/check.js). I sent app the list with research's replacement lines. JS strings aren't scanned, but I changed them anyway: verdict sentences, column titles, the path-diagram kicker "Plant on the label", the bench and buyer labels, and full month names in the preset subs and label tabs. The home footer now uses research's checked lines, and the credits follow the README. One exception: the ProPublica line says "to a plant", because the README's "a manufacturing facility" is itself a finding (README line 14). Research suggests quote marks round "manufacturing facility" there. If the README does that, I'll match it.
+
+## ETA
+- 09:30: review /app/ craft from screenshots (copy notes sent at 08:40), /eval/ results when ml's results.json lands, the engine strip shortened on phones.
+- 10:30 to 12:30: motion polish (stamp, path reveal), Lenis on /, final screenshots into docs/img/.
 
 ## Judge's minute on `/` (commit 2471935), with proofs
 - **First screen, no click.** The recorded Fenwal answer (web/data/recorded/north-cove.json, from `python -m rxtwin --json check 0942-0641 --against-event helene-2024`) draws at once with SAME_PLANT, the sentence, the path and rows_sha256. When Relate has loaded in the tab, the live answer replaces it and says "Re-ran live in your browser in 19 ms: hash matches". Headless Chrome, 1440 px: `first verdict s 0.137 mode recorded`, then `live s 5.085 hero hash line: Re-ran live in your browser in 19 ms: hash matches 6e3385fc6a...`. If the engine fails, the recorded answer says it could not be checked live.
