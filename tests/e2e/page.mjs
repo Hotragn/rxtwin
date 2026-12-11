@@ -27,10 +27,10 @@ function findChrome() {
 }
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'rxtwin-qa-'));
-const browser = await puppeteer.launch({
-  executablePath: findChrome(), headless: true, userDataDir: profile,
-  args: ['--no-sandbox', '--no-first-run'],
-});
+// QA_BROWSER=firefox with FIREFOX=/path/to/firefox runs the same path in Firefox.
+const browser = process.env.QA_BROWSER === 'firefox'
+  ? await puppeteer.launch({ browser: 'firefox', executablePath: process.env.FIREFOX, headless: true, userDataDir: profile })
+  : await puppeteer.launch({ executablePath: findChrome(), headless: true, userDataDir: profile, args: ['--no-sandbox', '--no-first-run'] });
 const out = { base, errors: [] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const T0 = Date.now();
@@ -40,7 +40,8 @@ const mark = (name) => { out.phase_s[name] = Math.round((Date.now() - T0) / 100)
 async function openPage(url, { width = 1440, height = 900, reducedMotion = false } = {}) {
   const page = await browser.newPage();
   await page.setViewport({ width, height });
-  if (reducedMotion) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  // Reduced-motion emulation needs CDP, which Firefox does not offer; Chrome covers that check.
+  if (reducedMotion && process.env.QA_BROWSER !== 'firefox') await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const log = { console: [], pageErrors: [], http: [] };
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') log.console.push(`${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => log.pageErrors.push(e.message));
@@ -57,6 +58,12 @@ async function openPage(url, { width = 1440, height = 900, reducedMotion = false
     await sleep(200);
   }
   return { page, log, ready, banners };
+}
+
+// Focus a text box and select its contents (a triple click is not reliable in Firefox).
+async function clearIn(page, sel) {
+  await page.$eval(sel, (e) => { e.scrollIntoView({ block: 'center' }); e.focus(); e.select?.(); });
+  await page.keyboard.press('Backspace');
 }
 
 const text = (page, sel) => page.$eval(sel, (e) => e.innerText.trim()).catch(() => null);
@@ -97,9 +104,10 @@ async function waitText(page, sel, re, ms = 30000) {
   out.load_1440 = log;
 
   mark('load');
+  const clear = (sel) => clearIn(page, sel);
   // ---- 2. Each typed tool by hand, through the form.
   const pick = async (sel, q, ndc) => {
-    await page.click(sel, { clickCount: 3 });
+    await clear(sel);
     await page.type(sel, q);
     await page.waitForSelector(`${sel}-list button`, { timeout: 15000 });
     const buttons = await page.$$(`${sel}-list button`);
@@ -113,7 +121,7 @@ async function waitText(page, sel, re, ms = 30000) {
     await page.click(`input[name=tool][value=${tool}]`);
     if (a) await pick('#bench-a', a, a);
     if (b) await pick('#bench-b', b, b);
-    if (plant !== undefined) { await page.click('#bench-plant', { clickCount: 3 }); await page.type('#bench-plant', plant); }
+    if (plant !== undefined) { await clear('#bench-plant'); await page.type('#bench-plant', plant); }
     if (event !== undefined) await page.select('#bench-event', event);
     await page.$eval('#bench-date', (e, v) => { e.value = v; }, date ?? '');
     await page.$eval('.bench-out', (e) => e.replaceChildren());
@@ -137,15 +145,14 @@ async function waitText(page, sel, re, ms = 30000) {
   // Pick 0942-0641, then clear the box and type another NDC without picking from the list.
   await page.click('input[name=tool][value=who_makes]');
   await pick('#bench-a', '0942-0641', '0942-0641');
-  await page.click('#bench-a', { clickCount: 3 });
-  await page.keyboard.press('Backspace');
+  await clear('#bench-a');
   await page.type('#bench-a', '14537-820');
   await page.keyboard.press('Escape');
   out.bench.typed_not_picked = await runBench('who_makes', { date: '' });
   out.bench.event_missing = await runBench('check_against_event', { a: '0942-0641', event: '' });
   // A nonsense search shows "No product matches".
   await page.click('input[name=tool][value=who_makes]');
-  await page.click('#bench-a', { clickCount: 3 });
+  await clear('#bench-a');
   await page.type('#bench-a', 'zzqqxx');
   await sleep(1500);
   out.bench.nonsense_search = await text(page, '#bench-a-list');
@@ -188,7 +195,7 @@ async function waitText(page, sel, re, ms = 30000) {
   mark('list');
   // ---- 4. What-if outage, then the same tools again after the rollback.
   const runOffline = async (duns) => {
-    await page.click('#offline-plant', { clickCount: 3 });
+    await clear('#offline-plant');
     await page.type('#offline-plant', duns);
     await page.$eval('#offline-ui > div[aria-live]', (e) => e.replaceChildren());
     await page.click('#offline-ui .offline-form .btn');

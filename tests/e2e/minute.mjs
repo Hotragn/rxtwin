@@ -145,6 +145,8 @@ for (const where of ['', 'app/']) {
   const { page, log } = await open(base + 'app/');
   await engineSettled(page);
   await sleep(1000);
+  const checkTab = await page.$('[data-qa="tab"][data-tab="check"]');
+  if (checkTab) { await checkTab.click(); await sleep(600); }
   if (await page.$('[data-qa="preset"][data-preset="fenwal-helene"]')) {
     await page.click('[data-qa="preset"][data-preset="fenwal-helene"]');
     await waitFor(page, () => page.$('[data-qa="explorer"] [data-qa="node"]'), 30000);
@@ -183,6 +185,13 @@ for (const where of ['', 'app/']) {
   await page.screenshot({ path: path.join(shotDir, `minute-explorer-${which}.png`), fullPage: true });
   mark('explorer');
 
+  // The console lives in its own rail tab in /app/ (app, 93c0d84): open it first if tabs exist.
+  const openTab = async (name) => {
+    const tab = await page.$(`[data-qa="tab"][data-tab="${name}"]`);
+    if (tab) { await tab.click(); await sleep(600); }
+    return !!tab;
+  };
+  await openTab('cypher');
   const con = { present: !!(await page.$('[data-qa="cypher-input"]')) };
   if (con.present) {
     const run = async (stmt) => {

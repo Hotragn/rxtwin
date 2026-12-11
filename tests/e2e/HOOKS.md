@@ -40,6 +40,9 @@ Any element may carry a hook; hooks never change how anything looks.
 
 The test checks: clicking a node shows its properties; expand adds nodes; at 2025-11-25 the Fenwal path has a MADE_AT edge with `data-setid` ab19b011... and `data-version="6"`, and at 2025-11-26 the same set id shows `data-version="7"`.
 
+## App tabs (`/app/`)
+`data-qa="tab"` with `data-tab="check" | "list" | "plants" | "offline" | "lookup" | "cypher"` on each rail tab (app, 93c0d84). The test opens `check` before the explorer and `cypher` before the console.
+
 ## Cypher console (`/app/`)
 | Hook | On |
 |---|---|

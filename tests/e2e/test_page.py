@@ -4,6 +4,7 @@ Serves web/ over plain http, runs tests/e2e/page.mjs once, and checks what it sa
 the Python tools on store/rxtwin.rl: every hash on the page must equal the Python hash.
 
 Run:  (cd tests/e2e && npm ci) && .venv/bin/python -m pytest -m slow tests/e2e -q
+Firefox: QA_BROWSER=firefox FIREFOX=/path/to/firefox (same checks; reduced motion is checked in Chrome only).
 Screenshots go to $QA_SHOTS (default: a temp folder). QA uses docs/img/qa.
 If web/data/graph.json is missing, the test exports the store into a copy of web/ first,
 and test_graph_json_is_shipped fails, because a judge's clone would not have it.
@@ -228,5 +229,7 @@ def test_deep_links(seen):
 def test_phone_width_and_reduced_motion(seen):
     p = seen["phone"]
     assert p["overflow_x"] <= 0
+    if os.environ.get("QA_BROWSER") == "firefox":
+        return  # no reduced-motion emulation without CDP; the Chrome run checks it
     assert p["motion"]["n"] == 0, p["motion"]
     assert p["motion"]["scrollBehavior"] != "smooth"
