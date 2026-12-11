@@ -34,8 +34,8 @@ Contrast, measured with the WCAG 2 formula (`tests/web/test_contrast.py` checks 
 |---|---|---|
 | Docket Ink on Label Stock | 16.01 | pass |
 | Secondary ink `#464B52` on Label Stock | 7.99 | pass |
-| Tertiary ink `#5F646B` on Label Stock | 5.42 | pass |
-| Tertiary ink on panel `#EEEAE0` | 4.96 | pass |
+| Tertiary ink `#50555C` on Label Stock | 6.83 | pass |
+| Tertiary ink on panel `#EEEAE0` | 6.25 | pass |
 | Pen Red on Label Stock | 5.98 | pass |
 | Pen Red text shade on its wash | 7.32 | pass |
 | Stamp Violet on Label Stock | 7.97 | pass |
@@ -63,7 +63,7 @@ Two families, both under the SIL Open Font License, self-hosted as woff2 in `web
 - **Public Sans** (variable, 100 to 900). The typeface of the U.S. Web Design System, made for federal websites. It has the plain authority of a government form, and its heavy weights sit close to the bold grotesque printed on the Fenwal label. 800 only for the wordmark and the one display line on a page; 600 for headings and labels; 400 for reading.
 - **IBM Plex Mono** (400 and 600), only for codes a person types or reads back: NDCs, DUNS numbers, set ids, verdict codes, hashes and Cypher. Codes on a label are read character by character, so they get a monospace face. Labels are not codes, so they are sentence case in Public Sans.
 
-Five sizes (Friday redesign, `web/css/tokens.css`): display 56/60, heading 32/40, subheading 20/28, body 17/28, small 14/20. Nothing smaller than 14 px.
+Five sizes (Friday redesign, `web/css/tokens.css`): display 56/60, heading 32/40, subheading 20/28, body 18/29, small 15/22. Nothing smaller than 15 px, and small text is in a darker muted ink than before (6.83:1 on the paper).
 
 ### Why this pairing and this palette
 
