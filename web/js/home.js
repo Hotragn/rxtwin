@@ -5,7 +5,7 @@
 
 import { connect, runTool } from './engine.js';
 import { h, rowsTable, VERDICTS } from './ui.js';
-import { optionalJson, site, siteHref } from './data.js';
+import { site, siteHref } from './data.js';
 import { pathFigure, toChains } from './path-diagram.js';
 import { howAnswered } from './answer.js';
 import { mountPresets, resultCard, qaVerdict, qaHash, qaCall } from './presets.js';
@@ -38,27 +38,55 @@ function engineChip(info, err) {
 // The hash, the call and "How this was answered" for any result card: the proof, out of the way.
 const proof = (r) => [h('span', { hidden: true }, qaHash(r), qaCall(r)), howAnswered(r)];
 
-// ---- 1. The problem at scale (web/data/scale.json, written by make web-data)
-// Shape: { as_of, numbers: [{ value, label, definition }], tool?, args?, rows_sha256? }.
+// ---- 1. The problem at scale: web/data/scale.json (make web-data, kg), from the site template
+// shared_plant_scale, then the same call again in this tab with its hash compared.
+const titleCase = (t) => (t === t.toUpperCase() ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()) : t);
+const num = (n) => Number(n).toLocaleString('en-US');
+
+function scaleItems(row) {
+  const items = [];
+  if (row.products_naming_a_plant) {
+    items.push({
+      value: `${Math.round((100 * row.products_sharing_a_plant) / row.products_naming_a_plant)}%`,
+      label: 'of products share their plant with another labeler',
+      def: `${num(row.products_sharing_a_plant)} of the ${num(row.products_naming_a_plant)} products whose label in force names a plant. Another labeler's product names the same plant.`,
+    });
+  }
+  if (row.plants_named) {
+    items.push({ value: num(row.plants_two_or_more_labelers), label: 'plants make for two or more labelers', def: `Of the ${num(row.plants_named)} plants named on a label in force.` });
+  }
+  const top = row.top_plants?.[0];
+  if (top) {
+    items.push({ value: num(top.labelers), label: `labelers name one plant, ${titleCase(top.name)}`, def: `DUNS ${top.duns}, named on ${num(top.products)} products. The plant named by the most labelers.` });
+  }
+  if (row.shortage_drugs) {
+    items.push({
+      value: `${num(row.shortage_drugs_shared_plant)} of ${num(row.shortage_drugs)}`,
+      label: 'drugs in shortage have two or more labelers sharing a plant',
+      def: `Drugs on FDA's shortage list (openFDA, ${fmtDay(row.shortage_snapshot)}). ${num(row.shortage_drugs_one_plant)} of them name exactly one plant.`,
+    });
+  }
+  return items;
+}
+
 async function mountScale(engineP) {
-  const data = await optionalJson('data/scale.json');
-  const items = data?.numbers ?? data?.items ?? [];
+  const data = await fetch(site('data/scale.json'), { cache: 'no-cache' }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+  const today = data?.today;
+  const items = today?.row ? scaleItems(today.row) : [];
   if (!items.length) return;
-  const fmt = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : String(v));
   $('#scale-out').replaceChildren(...items.map((n) => h('div', { class: 'scale-item' },
-    h('dt', {}, n.label), h('dd', { class: 'scale-value' }, fmt(n.value)),
-    n.definition ? h('dd', { class: 'scale-def' }, n.definition) : '')));
+    h('dt', {}, n.label), h('dd', { class: 'scale-value' }, n.value), h('dd', { class: 'scale-def' }, n.def))));
   const note = $('#scale-note');
-  note.textContent = data.as_of ? `Labels in force on ${fmtDay(data.as_of)}, from FDA labels and FDA's registration list.` : '';
+  note.textContent = `Labels in force on ${fmtDay(today.row.on_date)}, in FDA labels and FDA's registration list. A product's plant is a plant its label names. A different company means a different labeler.`;
   $('#scale').hidden = false;
-  if (!data.tool) return;
   try {
     await engineP;
-    const r = await runTool(data.tool, data.args ?? {});
-    const same = data.rows_sha256 && r.rows_sha256 === data.rows_sha256;
-    note.append(' ', same ? 'Computed again in this tab just now: the same rows, the same hash.' : 'Computed again in this tab just now.');
-    note.after(h('div', { class: 'scale-how' }, ...proof(r)));
-  } catch { /* the template is not in this build yet: the file's numbers stand on their own */ }
+    const r = await runTool(data.tool ?? 'shared_plant_scale', today.args ?? {});
+    note.append(' ', r.rows_sha256 === today.rows_sha256
+      ? 'Computed again in this tab just now: the same rows and the same hash.'
+      : 'Computed again in this tab just now, with a different hash from the build. See How this was answered.');
+    note.after(h('div', { class: 'scale-how', 'data-qa': 'result' }, ...proof(r)));
+  } catch { /* the template is not in this engine build: the file's numbers stand */ }
 }
 
 // ---- 2. Two disruptions
