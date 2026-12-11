@@ -58,3 +58,8 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 ## Fri 06:40 ET: revised timeline after a 4.5 h VM pause
 - The VM paused from 02:07 to 06:39 ET. The 13:00 code freeze and the 15:00 package stay. Core site and app by 10:30, polish to 12:30.
 - Cut order if short: (1) the key-free judge's minute; (2) README, results, eval page; (3) buyer tools in /app; (4) API, Docker, Cypher console; (5) extra motion.
+
+## Fri 13:38 ET: timeline after the 10:20 to 13:32 pause
+- The VM paused again for about 3 hours 10 minutes. New times: code freeze 15:00; qa fresh-clone round 15:00 to 16:30 (fixes only for what it finds); package for Hotragn 17:00. That leaves 4 hours before the 21:00 deadline for Hotragn's review, the public steps he approves, the video and the Devpost submission.
+- Cut order if time runs short: new polish first, then the gpt-oss-120b write-up (report whatever finished, as the pre-registration says), never the qa round or the result.
+- The eval result is final as published in docs/results.md (c9c9101). Nobody changes tools, prompts or questions in response to it.
