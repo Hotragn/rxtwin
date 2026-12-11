@@ -6,7 +6,7 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 08:07 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 08:03 ET
 
 **For relate, the only red in a fresh clone: `make test` has 2 failures from 1467e05.** That commit added `params` to every browser reply and updated tests/test_tools_wasm.py, but not the `expected` fixture in tests/test_tools_real_store.py, so the two real-store parity tests compare a JS reply with `params` against a Python reply without it (`Left contains 1 more item: {'params': {'ndc': ['0002-0800', '0002-800'], ...}}`). They fail in the shared working tree too. The same change you made in test_tools_wasm.py fixes them. I tried it in the scratch clone only (not committed, your file):
 ```
