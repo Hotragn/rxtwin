@@ -33,7 +33,7 @@ Updated Fri Dec 11, 06:41 ET by the CTO session.
 - Look (full spec in web/IDENTITY.md, reviewed by the CTO): the identity borrows from an IV bag label and the pen a buyer uses to circle the factory line on it.
   - Wordmark: "RxTwin" in Public Sans ExtraBold with a thin pen-red line under it that forks in two under "Twin" (two products, one line back to the plant). Favicon is the same mark at 32 px. No pills, molecules, gradients, glow or emoji.
   - Palette, one job per colour: Label Stock #F6F4EE (paper), Docket Ink #17191C (text and borders), Ledger Rule #C9C1AF (hairlines), Pen Red #B42318 (SAME_PLANT and the hand-drawn circle), Stamp Violet #5B3A86 (SAME_REGISTRANT), Floor Green #33594A (NO_SHARED_SOURCE and "hash matches"), Shortage Amber #F2B833 (UNKNOWN and sample mode).
-  - Type: Public Sans for the interface, Source Serif 4 for reading text, IBM Plex Mono for codes, DUNS numbers and hashes.
+  - Type: Public Sans for interface and reading text, IBM Plex Mono for codes, DUNS numbers and hashes.
   - Every text and background pair passes WCAG AA (tests/web/test_contrast.py). Colour is never the only signal: each verdict also has its own glyph and prints its code.
 
 ## Decision: the Fenwal opening stays, with its history on screen

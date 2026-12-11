@@ -70,6 +70,8 @@ The NDC covers two bags. On the event date, the printed label on the 1000 mL bag
 
 On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A "is manufactured at the Baxter North Cove facility located in Marion, NC", with an estimated stockout date of October 21. The US label's product code, 4B7891X, matches the Canadian code C4B7891X after its first letter. That corroborates the link. It does not prove they are the same item.
 
+![The opening answer as a graph path: Fenwal ACD-A, NDC 0942-0641, to the plant at DUNS 059140764, which Hurricane Helene hit, with the SAME_PLANT verdict](docs/img/fenwal-path.svg)
+
 In the `make demo` output above, the two lines are the two bags. The 500 mL bag's label (set 22805f0d) is still in force. The 1000 mL bag's version 6 (set ab19b011) was in force on the event date and was replaced by version 7 on November 26, 2025. Both name the same plant.
 
 **Two more cases, both in the store:**
@@ -79,7 +81,7 @@ In the `make demo` output above, the two lines are the two bags. The 500 mL bag'
 
 ## How it works
 
-<!-- TODO: docs/img/architecture.svg (ui). -->
+![How RxTwin is built: public sources are ingested into typed CSVs, imported into one Relate store, and queried through one set of Cypher templates from the Python CLI, the MCP server, the HTTP API and the browser](docs/img/architecture.svg)
 
 1. **Ingest.** `make data` fetches the openFDA NDC directory, every in-scope DailyMed label and its version history, FDA's drug establishment registration list and NLM RxClass, and writes typed CSVs to `data/csv/`.
 2. **Store.** `make store` runs `relate import --graph-type` on those CSVs and writes `store/rxtwin.rl` in under a second.
@@ -88,13 +90,13 @@ In the `make demo` output above, the two lines are the two bags. The 500 mL bag'
 
 ### The graph
 
-<!-- TODO: docs/img/schema.svg (ui). -->
+![The RxTwin graph model: Labeler, Product, Drug, Site, Registrant, Event and Source nodes and the relationships between them](docs/img/schema.svg)
 
 ```
 (Labeler)-[:LABELS]->(Product)-[:IS]->(Drug)-[:SUBSTITUTE]-(Drug)
 (Product)-[:MADE_AT {from, to, setid, version}]->(Site)-[:REGISTERED_BY]->(Registrant)
 (Event)-[:HIT {from}]->(Site)
-(Source)-[:ABOUT]->(Event | Site | Product | Labeler)
+(Source)-[:ABOUT]->(Event | Site | Product)
 ```
 
 Each `MADE_AT` edge is one label version naming one plant, with the dates that version was in force. That is what lets every question be asked as of a date. The full schema, with counts, is in [docs/schema.md](docs/schema.md).
