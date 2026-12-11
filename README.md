@@ -11,7 +11,7 @@ When a drug plant goes down, a hospital buyer looks for the same drug from a dif
 
 Relate 1.6.0, pinned. The graph is one file, `store/rxtwin.rl`, committed in this repo.
 
-**Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing plant, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+**Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
 ## What it answers
 
@@ -144,6 +144,8 @@ claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl -
 
 **From the RxTwin CLI.** `python -m rxtwin --help` lists every command: `check`, `backup-list`, `who`, `exposure`, `nearest`, `history`, `find`, `plants`, `outage`, `whatif`, `verify`, `serve-mcp` and `export-json`. Add `--json` for machine-readable output.
 
+**Over HTTP.** `make serve` starts the site and a read-only API on the same store at http://127.0.0.1:8000, with the OpenAPI page at `/api/docs`. [docs/relate.md](docs/relate.md#the-same-calls-over-http) lists the endpoints.
+
 ### Running the agents with your own model key
 
 Only the agent comparison calls a model. Everything above runs with no key.
@@ -158,7 +160,7 @@ Only the agent comparison calls a model. Everything above runs with no key.
 | Criterion | What to look at | Command or click |
 |---|---|---|
 | Relate and connected context (30) | One Relate 1.6.0 store. Each `MADE_AT` edge carries the dates its label version was in force, so every question is asked as of a date. `nearest_independent_source` is a filtered `ALL SHORTEST` search. The free-form Cypher gate uses Relate's own `classify`. The page runs Relate in WebAssembly and takes a plant offline inside a transaction it rolls back. | `make demo`, then [docs/relate.md](docs/relate.md) |
-| Functionality and completeness (25) | Nine typed tools in one Cypher file behind three surfaces (Python, MCP, browser), each answer with a path and a row hash. Tests compare Python, Node and headless Chrome row for row on the real store. | `make test`, `make mcp`, `make web` |
+| Functionality and completeness (25) | Nine typed tools in one Cypher file behind four ways in (the Python CLI, MCP, an HTTP API and the browser), each answer with a path and a row hash. Tests compare Python, Node and headless Chrome row for row on the real store. | `make test`, `make mcp`, `make web` |
 | Usefulness (20) | A buyer's three jobs: check a backup list against an outage, find the plants a formulary can't lose, and see what breaks if one plant stops. | `make web`, then the page section "For the buyer: before the plant goes down" |
 | Documentation and reproducibility (15) | Every number in this README and on the page is recomputed from the store or its quoted source. Every outside quote is hashed. `make verify` rechecks the Fenwal path live against openFDA and DailyMed. | `make numbers`, `make verify`, [docs/sources.md](docs/sources.md), [docs/numbers.md](docs/numbers.md) |
 | Creativity (10) | The check runs at the moment a buyer picks a backup. It compares labels by plant, not by brand, and the page lets you take a plant offline and roll it back. | The opening case on the page |
