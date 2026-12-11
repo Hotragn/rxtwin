@@ -4,6 +4,7 @@ Updated Thu Dec 10, 20:05 ET by the CTO session.
 
 ## Needs Hotragn
 - Eval capacity (Thu 14:05 ET): no paid spend, per Hotragn. ml is surveying free options one by one (GitHub Models through gh, OpenRouter, Cerebras, Mistral, NVIDIA NIM, vLLM on the Discovery cluster as access steps, local CPU models) and writes exact limits to team/out/ml_capacity.md. Results go here when ready, with any signup Hotragn or Grok Bot would need to do. Research found Groq's free tier caps at 200,000 tokens a day, so Groq alone cannot carry even a small set.
+- The VM keeps pausing for hours (Thu 10:55 to 13:55 and 16:45 to 19:58 ET). Every session stops while it is paused, and the overnight eval will too. If you can keep this machine awake until Friday evening, that protects the eval run and the final checks.
 - The demo video waits for your go, and will show only the real product and real results.
 
 ## Name: RxTwin
