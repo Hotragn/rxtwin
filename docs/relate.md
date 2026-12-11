@@ -1,6 +1,6 @@
 # How RxTwin uses Relate 1.6.0
 
-RxTwin answers one question for a hospital buyer or their agent: if I buy this product as a backup, does it come from the same plant as what I buy now? The answer comes from one Relate graph of FDA labels, the factories they name, the companies that registered those factories, and plant events. This page lists each Relate 1.6.0 feature we use, why, and the command that shows it working. Every number here comes from a command on this page. The store measured is store v2, the one the eval is frozen on (11,860 nodes, 38,303 relationships, file SHA-256 starting `3ffcbf8762f6`). A few comparisons were measured on the earlier store v1.1 and say so.
+RxTwin answers one question for a hospital buyer or their agent: if I buy this product as a backup, does it come from the same plant as what I buy now? The answer comes from one Relate graph of FDA labels, the plants they name, the firms that registered those plants, and plant events. This page lists each Relate 1.6.0 feature we use, why, and the command that shows it working. Every number here comes from a command on this page. The store measured is store v2, the one the eval is frozen on (11,860 nodes, 38,303 relationships, file SHA-256 starting `3ffcbf8762f6`). A few comparisons were measured on the earlier store v1.1 and say so.
 
 Versions, checked on this machine:
 
@@ -41,15 +41,15 @@ real	0m0.265s
 
 ## 2. Verdicts come from Cypher, and a second implementation checks them
 
-The model never decides a verdict. Each template computes it (SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN, NOT_FOUND; FOUND or NONE_FOUND for the nearest source) and returns the path that justifies it.
+The model never decides a verdict. Each template computes it (`SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN`, `NOT_FOUND`; `FOUND` or `NONE_FOUND` for the nearest source) and returns the path that justifies it.
 
 `rxtwin/reference.py` computes the same verdicts in plain Python straight from the CSVs, with no Relate involved. The tests compare the two:
 
 - On the 42-node fixture: every ordered pair of products on four dates, and every product for each other tool (tests/test_tools_fixture.py).
-- On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the factory status and event check for all 8,844 products, the exposure of all 976 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
+- On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the plant status and event check for all 8,844 products, the exposure of all 976 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
 - A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` with `-m slow`): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 206.8 s on store v2 (the same sweep on v1.1: 26,532 calls, 0 disagreements).
 
-This cross-check found two real problems, both fixed: a product checked against itself returned NO_SHARED_SOURCE (one relationship cannot bind twice in a pattern, so the a = b case now has its own branch), and the Relate filter issue in section 4.
+This cross-check found two real problems, both fixed: a product checked against itself returned `NO_SHARED_SOURCE` (one relationship cannot bind twice in a pattern, so the a = b case now has its own branch), and the Relate filter issue in section 4.
 
 The status and event check for every product, and the nearest sample, take about 40 s each, so they are marked `slow`: `make test` skips them (pytest.ini sets `-m "not slow and not network"`), and this runs them:
 
@@ -61,7 +61,7 @@ $ RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m 
 
 ## 3. Dated label edges
 
-A label names its factories, and labels change. Each `MADE_AT` edge is one label version naming one site, with `from` and `to` dates (the current version has `to = 9999-12-31`). A tool asks for the edges in force on a day `d` with `m.from <= d AND m.to > d`. The date defaults to the event's date when an event is named, else today.
+A label names its plants, and labels change. Each `MADE_AT` edge is one label version naming one site, with `from` and `to` dates (the current version has `to = 9999-12-31`). A tool asks for the edges in force on a day `d` with `m.from <= d AND m.to > d`. The date defaults to the event's date when an event is named, else today.
 
 That is how the demo above finds the labels in force on 2024-09-26. The NDC sits on two set ids. On that date version 6 of each was in force, and both name North Cove; version 7 of ab19b011 replaced its version 6 on 2025-11-26:
 
@@ -75,7 +75,7 @@ $ .venv/bin/python -m rxtwin history 0942-0641
 
 ## 4. nearest_independent_source: a filtered shortest path
 
-The question: where else can I get this drug, from a factory that shares neither a site nor a registrant with mine, and is not a plant the event hit? We walk from the product to its drug, optionally one hop to a substitute drug (same ATC level 4 code), down to another product, and to a factory in force on the date. `ALL SHORTEST` keeps every shortest such path to each factory, so the same drug (3 hops) wins over a substitute (4 hops) for any given factory.
+The question: where else can I get this drug, from a plant that shares neither a site nor a registrant with mine, and is not a plant the event hit? We walk from the product to its drug, optionally one hop to a substitute drug (same ATC level 4 code), down to another product, and to a plant named by a label in force on the date. `ALL SHORTEST` keeps every shortest such path to each plant, so the same drug (3 hops) wins over a substitute (4 hops) for any given plant.
 
 The exact query, from rxtwin/templates.json (template id `nearest_independent_source@30c23962013f`):
 
@@ -131,7 +131,7 @@ RETURN start.id AS ndc, toString(d) AS on_date, e.id AS avoid_event, avoid_sites
        CASE WHEN f IS NULL THEN [] ELSE [r IN relationships(f.path) | {type: type(r), from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version}] END AS rels
 ```
 
-Both filters sit inside the pattern, so they apply during the search: the date test on the `MADE_AT` edge, and the blocked list on `q`. A path to a blocked product never wins, so a longer path to an allowed one comes back instead. One row comes back per candidate and factory, with the newest label in force as the evidence; without that step, a product on three set ids that name the same factory filled three rows and pushed real candidates past the row limit.
+Both filters sit inside the pattern, so they apply during the search: the date test on the `MADE_AT` edge, and the blocked list on `q`. A path to a blocked product never wins, so a longer path to an allowed one comes back instead. One row comes back per candidate and plant, with the newest label in force as the evidence; without that step, a product on three set ids that name the same plant filled three rows and pushed real candidates past the row limit.
 
 On the opening case:
 
@@ -148,7 +148,7 @@ On date: 2024-09-26. Avoided plants: S059140764. Avoided registrants: R005083209
 rows_sha256: fb4c7f183a6077caecc1f3aeafeb867d58ae312d0008e805aa792149dfbf9c22  (nearest_independent_source@30c23962013f)
 ```
 
-(Shortened here: the command prints every node of the path in full, with each candidate's labeler.) On store v2 there are six candidate products of the same drug, at three independent factories (Fenwal International, Terumo BCT, Citra Labs), all at 3 hops.
+(Shortened here: the command prints every node of the path in full, with each candidate's labeler.) On store v2 there are six candidate products of the same drug, at three independent plants (Fenwal International, Terumo BCT, Citra Labs), all at 3 hops.
 
 ### PROFILE and timings
 
@@ -190,7 +190,7 @@ About the notifications. `UnknownPropertyKeyWarning` (five of them, for `gs`, `l
 
 ### A Relate 1.6.0 issue we found and work around
 
-Relate's patterns reference says a condition inside the pattern is applied "during the search, under every selector". In 1.6.0 that holds for a plain predicate on a node, but not when the node predicate holds a subquery with its own `WHERE` (`EXISTS { ... WHERE ... }`, `COUNT { ... WHERE ... }`, or a pattern comprehension with `WHERE`). Then the shortest path is selected first and the predicate drops it afterwards, so a valid longer path is lost. Our first version wrote the "not made at an avoided plant" test as such a subquery, and the cross-check caught it on product 43598-392: the nearest product at one factory was itself blocked, and the four-hop alternatives at that factory disappeared.
+Relate's patterns reference says a condition inside the pattern is applied "during the search, under every selector". In 1.6.0 that holds for a plain predicate on a node, but not when the node predicate holds a subquery with its own `WHERE` (`EXISTS { ... WHERE ... }`, `COUNT { ... WHERE ... }`, or a pattern comprehension with `WHERE`). Then the shortest path is selected first and the predicate drops it afterwards, so a valid longer path is lost. Our first version wrote the "not made at an avoided plant" test as such a subquery, and the cross-check caught it on product 43598-392: the nearest product at one plant was itself blocked, and the four-hop alternatives at that plant disappeared.
 
 The fix is the `blocked` list computed in its own `CALL` and tested with the plain `NOT q.id IN blocked`. The same behaviour shows in Relate WASM 1.6.0. A 6-node repro is in docs/upstream/relate_shortest_subquery_predicate.py, a draft issue in docs/upstream/relate-shortest-subquery-predicate.md (not filed: filing is public and waits for Hotragn's approval), and tests/test_relate_engine_shortest.py pins the behaviour, so a Relate upgrade that fixes it shows up as a failing test.
 
