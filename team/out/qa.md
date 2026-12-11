@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 17:04 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 17:25 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
 ## Adversarial sweep (v2 brief, second stream), 17:03 ET
 Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test per case; ec6917b). Each case goes through the Python tools, the CLI, the API, the MCP server and the page's own engine in headless Chrome, and every surface must give the same answer and `rows_sha256`. Run on a clone of 57a47a9 (14:06, finished after the pause): `6 failed, 45 passed`. 4 of the 6 were my harness (the CLI's "error: " prefix), fixed. The store sha256 is the same before and after.
@@ -15,7 +15,29 @@ Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test p
 
 Pass on all five surfaces with the same hash: every NDC form (4-4, 5-3, 5-4, 5-4 with a leading zero, 10 and 11 digits, 8 digits, 4-4-2, 5-3-2, 5-4-1, 5-4-2 package NDCs, spaces); a well-formed NDC not in the store (`NOT_FOUND`); nonsense text (`NOT_FOUND`); an empty NDC ("ndc is required"); current = candidate ("Both labels name the same factory"); a list with duplicates; an unknown event; today, February 29, 2024; a bad February 29, a US-style date and "yesterday" ("date must be YYYY-MM-DD, got ..."); a label naming no plant (`LABEL_NAMES_NO_FACTORY`); a label naming 23 plants; two products of one labeler (`UNKNOWN` with the reason); a DUNS with and without its leading zero. Cypher: CREATE, MERGE, DETACH DELETE, SET, REMOVE, a write after a line comment and after a block comment are refused as `w`; LOAD CSV of /etc/passwd as `rw`; two statements stop at the parser; a write inside a comment runs as the read it is; a runaway read stops with "reads here stop after 5 s, and this one stopped after 5.6 s" (5.6 to 8.2 s across surfaces, so item 4 below is closed).
 
-Next before 18:30: the same sweep on a fresh clone of HEAD (running), the page's own input boxes with the same cases, the page with WASM blocked, slow CPU, a cold cache and under a subpath, and a clone with no Relate, the wrong Python and no network.
+**Rerun on a fresh clone of a5a60d2 (17:05), six surfaces (Python, CLI, API, MCP, the page in Chrome and in Firefox):** all six agree on all 49 cases; the store is unchanged. A1 to A5 still open as above.
+
+**The page's own form and conditions (tests/e2e/conditions.mjs, 6b39cb0, Chrome, web/ of a5a60d2):**
+- /app/ "Check your own" tidies what the engine does not: `0942-0641,`, `"0942-0641";` and `00942064102` all give `SAME_PLANT` with the Fenwal hash. `ndc 0942-0641` gives a plain note ("is not an NDC. Type an NDC such as 0942-0641..."), so the page is not silently wrong; the CLI, API and MCP are (A1, A2). Empty: "Pick the product you buy now: type a drug name, a labeler or an NDC."
+- WASM blocked: / says "The Relate engine failed to start in this tab: Failed to fetch. Reload, or try Chrome or Firefox." and still shows its first verdict; /app/ says "Relate did not start in this tab... the browser may block WebAssembly in workers." Pass. Small, ui: "try Chrome or Firefox" reads oddly when the reader is in Chrome.
+- CPU slowed 6x: first verdict 0.45 s, engine live 5.6 s. Cache off: /app/ live in 5.6 s. No console errors in any of these.
+
+**A fresh clone under bad conditions:**
+
+| # | Case | What came back | Owner | Status |
+|---|---|---|---|---|
+| C1 | `make demo` before `make setup` | `make: .venv/bin/python: No such file or directory` and `Error 127`. Say "run make setup first". | kg (Makefile) | open |
+| C2 | `python3 -m rxtwin check ...` without the venv | A traceback ending `ModuleNotFoundError: No module named 'relate'`. Catch it and say "run make setup, then use .venv/bin/python". | relate (rxtwin/__main__.py) | open |
+| C3 | `make demo` with no network (`unshare -rn`) | `Verdict: SAME_PLANT`, same `rows_sha256`. | | pass |
+| C4 | `make verify` with no network | A `requests` traceback (`NameResolutionError` for api.fda.gov). verify needs the network by design; print one line that says so. | relate (rxtwin/verify.py) | open |
+| C5 | `make setup` with Python 3.9 as python3 | pip fails on `No matching distribution found for anthropic==2.19.0` after a long list. The README says 3.10 or newer; setup should check the version first and say that. | kg (Makefile) | open |
+| C6 | No model key | `make eval-check` prints one line naming the keys and .env.example, exit 2; `make demo`, `make replay`, the page and MCP need none. | | pass |
+
+Fresh clone of a5a60d2, README commands: `make setup` 31 s; `make demo` SAME_PLANT `6e3385fc...`; `make` prints 0 warnings (1b closed); `make verify` passes; `make numbers` `131 checked, 0 pending, 0 failed`, `UNREGISTERED: 0` (item 3 closed); `make test` `242 passed, 5 skipped, 51 deselected in 219.85s`; `make replay` 16/16 same SHA-256.
+
+Next before 18:30: the minute and page suites on HEAD in both browsers (running), the subpath run (kg's make pages-dry-run), then the final round 18:30 to 19:15.
+
+Earlier plan, done above: the same sweep on a fresh clone of HEAD, the page's own input boxes with the same cases, the page with WASM blocked, slow CPU, a cold cache and under a subpath, and a clone with no Relate, the wrong Python and no network.
 
 ## Open items with owners (site sweep, 13:41 ET)
 Sweep: the judge's minute and the page suite on a fresh clone of d73be62, Chrome and Firefox, every page (/, /app/, /eval/, /docs/, /judges/) at 1440 and 390, keyboard only and axe.
