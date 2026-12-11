@@ -11,7 +11,7 @@ When a drug plant goes down, a hospital buyer looks for the same drug from a dif
 
 Relate 1.6.0, pinned. The graph is one file, `store/rxtwin.rl`, committed in this repo.
 
-**Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing facility, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different brands is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+**Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing facility, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
 ## What it answers
 
@@ -24,7 +24,7 @@ Give RxTwin two products, or a product and an event such as a hurricane, and a d
 | `NO_SHARED_SOURCE` | Both labels name a plant, and they share neither a plant nor a registrant. |
 | `UNKNOWN` | A label names no plant. RxTwin does not guess. |
 
-The verdict comes from a fixed Cypher query, never from a model. Each answer carries the path that proves it and a SHA-256 hash of its rows, so anyone can run it again and compare.
+The verdict comes from a fixed Cypher query, never from a model. Each answer carries the graph path behind it and a SHA-256 hash of its rows, so anyone can run it again and compare.
 
 ## Quickstart
 
@@ -74,7 +74,7 @@ In the `make demo` output above, the two lines are the two bags. The 500 mL bag'
 
 **Two more cases, both in the store:**
 
-- **No ownership tie.** Arteriocyte's ACD-A (43203-852) and Terumo BCT's own ACD-A (14537-820) are sold by two companies, and both labels name Terumo BCT's plant, DUNS 233649834. `python -m rxtwin check 14537-820 --against 43203-852` answers `SAME_PLANT`.
+- **Two companies, one plant.** Arteriocyte's ACD-A (43203-852) and Terumo BCT's own ACD-A (14537-820) are sold by two companies, and both labels name Terumo BCT's plant, DUNS 233649834. `python -m rxtwin check 14537-820 --against 43203-852` answers `SAME_PLANT`.
 - **One plant, many products.** A tornado hit Pfizer's plant in Rocky Mount, North Carolina, on July 19, 2023. On that date, the labels in force for 128 products from 4 labelers named that plant (DUNS 093132819): 119 from Hospira, 7 from ICU Medical, and 1 each from Omeros and Rayner. `python -m rxtwin exposure 093132819 --date 2023-07-19` lists them.
 
 ## How it works
@@ -106,7 +106,7 @@ Each `MADE_AT` edge is one label version naming one plant, with the dates that v
 | Single-file store | `store/rxtwin.rl` is committed, so a judge can open, query and serve the exact graph we used. |
 | `relate import --graph-type` | Typed columns: DUNS numbers stay 9-digit text (an untyped column turns 023648251 into 23648251), and a mistyped value or a duplicate key stops the build. |
 | `ALL SHORTEST` with predicates inside the pattern | `nearest_independent_source` walks to the closest product whose label in force on a date names a plant outside the outage. The date filter on `MADE_AT` is applied during the search. |
-| `relate query --classify` and `Connection.classify` | An agent's own Cypher runs only if Relate classifies it as a read. Our tests feed it CREATE, MERGE, FOREACH, LOAD CSV, a writing CALL subquery and DROP, and all are refused. |
+| Relate's classify (`Connection.classify` in Python, `classify` in WebAssembly, the same check as `relate query --classify`) | An agent's own Cypher runs only if Relate classifies it as a read. Our tests feed it CREATE, MERGE, FOREACH, LOAD CSV, a writing CALL subquery and DROP, and all are refused. |
 | Statement timeouts | A runaway read stops at the time limit. |
 | `relate serve --read-only --mcp stdio` | The free-form Cypher tool for agents. |
 | `@relate/relate-wasm` with `begin()` and `rollback()` | The page runs every tool in the browser, and takes a plant offline inside a transaction it rolls back. |
@@ -199,7 +199,7 @@ Another 4 products in scope have no label on record in the store. RxTwin says so
 
 ## What we used
 
-**Relate 1.6.0:** the single-file store; `relate import --graph-type`; Cypher path selectors (`ALL SHORTEST`) with predicates applied during the search; `relate query --classify` and the Python `Connection.classify`; statement timeouts; `relate serve --read-only --mcp stdio`; `relate skill install`; the Python package `relate-db`; and `@relate/relate-wasm` in the browser, including `begin()` and `rollback()`.
+**Relate 1.6.0:** the single-file store; `relate import --graph-type`; Cypher path selectors (`ALL SHORTEST`) with predicates applied during the search; Relate's classify (`Connection.classify` in Python and `classify` in WebAssembly); statement timeouts; `relate serve --read-only --mcp stdio`; `relate skill install`; the Python package `relate-db`; and `@relate/relate-wasm` in the browser, including `begin()` and `rollback()`.
 
 **Data:** openFDA (NDC directory and drug shortages), DailyMed SPL labels and their version history, FDA's drug establishment registration list, NLM RxClass (ATC classes).
 
