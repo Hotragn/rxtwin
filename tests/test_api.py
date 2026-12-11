@@ -28,7 +28,8 @@ from test_tools_wasm import fixture_calls
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "tests" / "fixtures" / "csv"
 TODAY = "2026-12-10"
-site_templates.install()
+from rxtwin import templates_v2  # noqa: E402
+templates_v2.install()
 
 
 @pytest.fixture(scope="module")
@@ -51,12 +52,12 @@ def test_health_reports_engine_and_hashes(client, store):
     assert h["status"] == "ok" and h["relate_version"] == "1.6.0" and h["read_only"] is True
     assert h["store_sha256"] == hashlib.sha256(store.read_bytes()).hexdigest()
     assert h["counts"] == {"nodes": 42, "relationships": 52}
-    assert h["site_sha256"] == site_templates.site_sha256()
+    assert h["site_sha256"] == site_templates.site_sha256() and h["v2_sha256"] == templates_v2.v2_sha256()
 
 
 def test_tool_catalog_matches_the_templates(client):
     tools = {t["name"]: t for t in client.get("/api/tools").json()["tools"]}
-    spec = site_templates.merged_spec()
+    spec = templates_v2.merged_spec()
     assert set(tools) == set(spec["tools"]) | set(spec["aliases"])
     assert tools["neighbours"]["site_only"] is True and tools["who_makes"]["site_only"] is False
     assert tools["check_backup"]["alias_of"] == "check_backup_list"

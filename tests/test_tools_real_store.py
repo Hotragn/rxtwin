@@ -29,7 +29,8 @@ STORE = ROOT / "store" / "rxtwin.rl"
 TODAY = "2026-12-10"
 HELENE, ROCKY = "helene-2024", "rocky-mount-2023"
 DATES = ["2023-07-19", "2024-09-26", TODAY]
-site_templates.install()
+from rxtwin import templates_v2  # noqa: E402
+templates_v2.install()
 
 pytestmark = pytest.mark.skipif(not STORE.exists() or not (CSV / "product.csv").exists(),
                                 reason="needs store/rxtwin.rl and data/csv")
@@ -153,7 +154,8 @@ def test_committed_graph_json_matches_a_fresh_export():
     assert committed["templates_sha256"] == hashlib.sha256(templates.read_bytes()).hexdigest(), "templates changed: run make web-data"
     from rxtwin import site_templates
     assert committed.get("site_sha256") == site_templates.site_sha256(), "site templates changed: run make web-data"
-    assert committed["templates"] == site_templates.merged_spec()
+    assert committed.get("v2_sha256") == templates_v2.v2_sha256(), "v2 templates changed: run make web-data"
+    assert committed["templates"] == templates_v2.merged_spec()
 
 
 # ---------- facts about the opening case, on the committed store ----------

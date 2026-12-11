@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "tests" / "fixtures" / "csv"
 RUNNER = ROOT / "tests" / "wasm" / "run_tools.mjs"
 TODAY = "2026-12-10"
-site_templates.install()
+from rxtwin import templates_v2  # noqa: E402
+templates_v2.install()
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 
@@ -67,6 +68,23 @@ def fixture_calls():
     for key in ("0001-0001", "00003-001", "S012345678", "fixture-flood", "FIXTURE-FLOOD", "no-such-node"):
         for on in (None, "2024-01-01"):
             calls.append({"tool": "neighbours", "args": {"key": key, "on_date": on, "limit": 2}})
+    calls += [
+        {"tool": "check_list", "args": {"ndcs": ["0001-0001", "00003-001,", "NDC 0001-0001", "nope"], "event": "fixture-flood"}},
+        {"tool": "check_list", "args": {"ndcs": "0001-0001\n0002-0002", "plant": "S12345678", "on_date": "2024-01-01"}},
+        {"tool": "check_list", "args": {"ndcs": ["0001\u20130001"]}},
+        {"tool": "drug_labelers", "args": {"drug": "acd"}},
+        {"tool": "drug_labelers", "args": {"drug": "nothing like it"}},
+        {"tool": "lookup_product", "args": {"text": "ndc: 0001-0001,"}},
+        {"tool": "lookup_product", "args": {"text": "north", "on_date": "2024-01-01", "limit": 3}},
+        {"tool": "who_makes", "args": {"ndc": "(0001-0001)."}},
+        {"tool": "check_backup", "args": {"current_ndc": "0001 0001", "candidate_ndc": "00003-001;"}},
+    ]
+    if "shared_plant_scale" in templates_v2.merged_spec()["tools"]:  # kg's site template, once it is in the file
+        calls += [{"tool": "shared_plant_scale", "args": {"on_date": "2024-01-01", "limit": 3}},
+                  {"tool": "shared_plant_scale", "args": {}}]
+    for m in ("totals", "products_in_force", "products_naming_a_plant", "products_naming_no_plant",
+              "top_plants", "top_labelers", "top_drugs", "plants_by_country"):
+        calls.append({"tool": "store_summary", "args": {"measure": m, "on_date": "2024-01-01", "limit": 5}})
     return calls
 
 
@@ -85,7 +103,7 @@ def test_every_template_gives_the_same_rows_in_wasm(built, tmp_path):
         assert g["rows_sha256"] == e["rows_sha256"], c
         assert g == e, c  # args, template_id, verdict, note, bound params: the whole envelope
         used.add(e["template_id"].split("@")[0])
-    assert used == set(site_templates.merged_spec()["tools"])
+    assert used == set(templates_v2.merged_spec()["tools"])
 
 
 @pytest.mark.parametrize("args", [

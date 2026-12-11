@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from rxtwin import site_templates
+from rxtwin import site_templates, templates_v2  # noqa: F401
 from rxtwin.rerun import relate_command, run_with_params
 from rxtwin.tools import SPEC, Tools, rows_sha256
 
@@ -36,12 +36,19 @@ CALLS = [
     ("outage_impact", {"event": "helene-2024"}),
     ("neighbours", {"key": "0942-0641", "on_date": "2025-11-26", "limit": 5}),
     ("neighbours", {"key": "helene-2024"}),
+    ("check_list", {"ndcs": ["0942-0641", "0338-0049,", "99999-9999"], "event": "helene-2024"}),
+    ("store_summary", {"measure": "top_plants", "limit": 5}),
+    ("store_summary", {"measure": "products_naming_no_plant", "on_date": "2024-09-26"}),
+    ("drug_labelers", {"drug": "heparin", "limit": 5}),
+    ("lookup_product", {"text": "0942064102"}),
 ]
+if "shared_plant_scale" in json.loads((Path(__file__).resolve().parents[1] / "rxtwin" / "templates_site.json").read_text())["tools"]:
+    CALLS.append(("shared_plant_scale", {"limit": 10}))
 
 
 @pytest.fixture(scope="module")
 def tools():
-    site_templates.install()
+    templates_v2.install()
     t = Tools(STORE, today=TODAY)
     yield t
     t.close()

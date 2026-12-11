@@ -40,6 +40,8 @@ Event = Annotated[str | None, Field(description="Event id, e.g. 'helene-2024'.")
 
 
 def build_server(store: str | Path | None = None) -> MCPServer:
+    from . import templates_v2
+    templates_v2.install()  # the v2 tools and the NDC cleaning (templates.json itself stays frozen)
     owner = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="relate")
     state: dict = {}
 
@@ -129,6 +131,28 @@ def build_server(store: str | Path | None = None) -> MCPServer:
     @tool("outage_impact")
     async def outage_impact(event: Annotated[str, Field(description="Event id, e.g. 'helene-2024'")], on_date: Date = None) -> str:
         return await run("outage_impact", {"event": event, "on_date": on_date})
+
+    @tool("check_list")
+    async def check_list(ndcs: Annotated[list[str], Field(description="Up to 50 product NDCs, in any common form.")],
+                         on_date: Date = None, event: Event = None,
+                         plant: Annotated[str | None, Field(description="A plant's 9-digit DUNS, e.g. '059140764'.")] = None) -> str:
+        return await run("check_list", {"ndcs": ndcs, "on_date": on_date, "event": event, "plant": plant})
+
+    @tool("store_summary")
+    async def store_summary(measure: Annotated[str, Field(description="totals, products_in_force, products_naming_a_plant, "
+                            "products_naming_no_plant, top_plants, top_labelers, top_drugs or plants_by_country")],
+                            on_date: Date = None, limit: int = 10) -> str:
+        return await run("store_summary", {"measure": measure, "on_date": on_date, "limit": limit})
+
+    @tool("drug_labelers")
+    async def drug_labelers(drug: Annotated[str, Field(description="A drug id such as 'HEPARIN|INJ', or part of an ingredient name")],
+                            on_date: Date = None, limit: int = 50) -> str:
+        return await run("drug_labelers", {"drug": drug, "on_date": on_date, "limit": limit})
+
+    @tool("lookup_product")
+    async def lookup_product(text: Annotated[str, Field(description="NDC, product, generic or labeler name, labeler DUNS, or drug id")],
+                             on_date: Date = None, limit: int = 10) -> str:
+        return await run("lookup_product", {"text": text, "on_date": on_date, "limit": limit})
 
     @server.tool(name="read_cypher", annotations=READ_ONLY, description=(
         "Run one read-only Cypher statement on the RxTwin graph. Refused unless Relate's classifier reports it as a read ('r'). "

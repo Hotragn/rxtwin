@@ -37,14 +37,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import site_templates
+from . import site_templates, templates_v2
 from .export import export_graph, rebuild_in_memory
 from .guard import DEFAULT_TIMEOUT_S as TIMEOUT_S, Guard
 from .rerun import bound_params
 from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools, _date, template_id
 from .whatif import what_if_on
 
-site_templates.install()
+templates_v2.install()  # site and v2 templates, and the NDC cleaning (templates.json itself stays frozen)
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_ROOT = ROOT / "web"
@@ -69,6 +69,12 @@ def param_schema(p: dict) -> dict:
              "items": {"anyOf": [{"type": "object", "properties": {"current": {"type": "string"}, "candidate": {"type": "string"}},
                                   "required": ["current", "candidate"]},
                                  {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}]}}
+    elif kind == "ndc_list":
+        s = {"anyOf": [{"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": p["max"]}, {"type": "string", "minLength": 1}]}
+    elif kind == "choice":
+        s = {"type": "string", "enum": list(p["choices"])}
+    elif kind == "duns":
+        s = {"type": ["string", "null"]}
     else:
         s = {}
     return s
@@ -82,7 +88,7 @@ def tool_catalog() -> list[dict]:
         props = {k: param_schema(p) for k, p in spec["params"].items()}
         required = sorted(k for k, p in spec["params"].items() if p.get("required"))
         out.append({"name": name, "description": spec["description"], "alias_of": spec.get("of"),
-                    "site_only": name in site_templates.SITE_TOOLS,
+                    "site_only": name in site_templates.SITE_TOOLS, "v2": name in templates_v2.V2_TOOLS,
                     "input_schema": {"type": "object", "properties": props, "required": required, "additionalProperties": False},
                     "template_id": template_id(target), "cypher": "\n".join(SPEC["tools"][target]["cypher"])})
     return out
@@ -251,7 +257,7 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
     async def health():
         return {"status": "ok", "relate_version": relate_version, "store": store.name, "store_sha256": store_sha256,
                 "graph_sha256": graph["graph_sha256"], "templates_sha256": graph["templates_sha256"],
-                "site_sha256": graph["site_sha256"], "counts": graph["counts"], "read_only": True,
+                "site_sha256": graph["site_sha256"], "v2_sha256": graph["v2_sha256"], "counts": graph["counts"], "read_only": True,
                 "tools": len(SPEC["tools"]) + len(SPEC["aliases"])}
 
     @app.get("/api/tools", tags=["tools"], summary="Every typed tool with its argument schema and Cypher template")

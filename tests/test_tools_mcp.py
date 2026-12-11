@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "tests" / "fixtures" / "csv"
 
 EXPECTED_TOOLS = {"find_product", "who_makes", "check_backup", "check_backup_list", "check_against_event", "plant_exposure",
-                  "nearest_independent_source", "label_history", "plants_you_cant_lose", "outage_impact", "read_cypher"}
+                  "nearest_independent_source", "label_history", "plants_you_cant_lose", "outage_impact", "read_cypher",
+                  "check_list", "store_summary", "drug_labelers", "lookup_product"}
 
 
 @pytest.fixture(scope="module")
@@ -51,6 +52,8 @@ def test_handshake_list_and_call(store, tmp_path):
         ("nearest_independent_source", {"ndc": "0001-0001", "avoid_event": "fixture-flood"}),
         ("read_cypher", {"statement": "MATCH (n) DETACH DELETE n"}),
         ("read_cypher", {"statement": "MATCH (p:Product) RETURN count(p) AS n"}),
+        ("check_list", {"ndcs": ["0001-0001,", "nope"], "event": "fixture-flood"}),
+        ("store_summary", {"measure": "totals"}),
         ("who_makes", {"ndc": ""}),
     ], tmp_path)
     assert init.server_info.name == "rxtwin"
@@ -61,7 +64,9 @@ def test_handshake_list_and_call(store, tmp_path):
     assert results[1]["rows"][0]["candidate_ndc"] == "0005-0005"
     assert results[2]["refused"] is True and results[2]["query_type"] == "w"
     assert results[3]["rows"] == [{"n": 13}]
-    assert "error" in results[4]
+    assert [r["status"] for r in results[4]["rows"]] == ["NAMED", "NOT_FOUND"] and results[4]["rows"][0]["ndc"] == "0001-0001"
+    assert {r["key"] for r in results[5]["rows"]} == {"Product", "Drug", "Labeler", "Site", "Registrant", "Event"}
+    assert "error" in results[6]
 
 
 def test_mcp_rows_match_the_python_tools(store, tmp_path):
@@ -90,6 +95,6 @@ def test_library_use_exits_cleanly(store, tmp_path):
             "async def m():\n    print(len(await s.list_tools()))\n"
             "anyio.run(m)\n")
     proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, cwd=tmp_path)
-    assert proc.stdout.strip() == "11"
+    assert proc.stdout.strip() == "15"
     assert "panicked" not in proc.stderr and "Traceback" not in proc.stderr, proc.stderr
     assert proc.returncode == 0

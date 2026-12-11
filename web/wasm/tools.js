@@ -50,6 +50,57 @@ export function ndcCandidates(text) {
   return out;
 }
 
+// The same cleaning as rxtwin/templates_v2.py clean_ndc: an NDC as a buyer pastes it, made plain.
+const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d]/g;
+const NDC_SHAPE = /^(?:\d{4,5}-\d{3,4}(?:-\d{1,2})?|\d{8,11})$/;
+const STRIP = " \t\r\n,;.:'\"()[]";
+
+function stripChars(s, chars) {
+  let a = 0;
+  let b = s.length;
+  while (a < b && chars.includes(s[a])) a++;
+  while (b > a && chars.includes(s[b - 1])) b--;
+  return s.slice(a, b);
+}
+
+export function cleanNdc(value) {
+  let s = String(value).replace(DASHES, "-").trim().toUpperCase();
+  s = s.replace(/^NDC\s*(?:CODE)?\s*[:#]?\s*/, "");
+  s = stripChars(s, STRIP);
+  s = s.replace(/(?<=\d)\s+(?=\d)/g, "-");
+  s = s.replace(/\s*-\s*/g, "-");
+  return s.replace(/\s+/g, "");
+}
+
+function cleanText(value) {
+  if (typeof value !== "string") return value;
+  const c = cleanNdc(value);
+  return NDC_SHAPE.test(c) ? c : value;
+}
+
+// Applied before normalize, for every tool: the product's input cleaning (templates_v2.install() in Python).
+function cleanArgs(t, args) {
+  const out = { ...args };
+  for (const [name, p] of Object.entries(t.params)) {
+    if (!(name in out)) continue;
+    const v = out[name];
+    if ((p.kind === "ndc" || p.kind === "ndc_text") && typeof v === "string") out[name] = cleanNdc(v);
+    else if (p.kind === "text") out[name] = cleanText(v);
+    else if (p.kind === "pairs" && Array.isArray(v)) {
+      out[name] = v.map((pair) => {
+        if (Array.isArray(pair) && pair.length === 2) return pair.map((x) => (typeof x === "string" ? cleanNdc(x) : x));
+        if (pair && typeof pair === "object") {
+          const o = { ...pair };
+          for (const k of ["current", "candidate"]) if (typeof o[k] === "string") o[k] = cleanNdc(o[k]);
+          return o;
+        }
+        return pair;
+      });
+    }
+  }
+  return out;
+}
+
 export function localToday() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -82,7 +133,7 @@ export function normalize(spec, tool, args, today) {
   const t = spec.tools[tool] || spec.aliases[tool];
   if (!t) throw new ToolInputError(`unknown tool "${tool}"`);
   today = today || localToday();
-  args = { ...(args || {}) };
+  args = cleanArgs(t, { ...(args || {}) });
   const unknown = Object.keys(args).filter((k) => !(k in t.params)).sort();
   if (unknown.length) throw new ToolInputError(`unknown argument(s) for ${tool}: ${unknown.join(", ")}`);
   const shown = {};
@@ -152,6 +203,39 @@ export function normalize(spec, tool, args, today) {
         });
         shown[name] = shownPairs;
         params[name] = pairs;
+        break;
+      }
+      case "choice": {
+        const text = value === null ? "" : String(value).trim().toLowerCase();
+        if (!p.choices.includes(text)) throw new ToolInputError(`${name} must be one of ${p.choices.join(", ")}; got "${value}"`);
+        shown[name] = params[name] = text;
+        break;
+      }
+      case "duns": {
+        if (isBlank(value)) {
+          shown[name] = params[name] = null;
+          break;
+        }
+        let digits = String(value).replace(/[\s-]/g, "");
+        if (/^[Ss]\d+$/.test(digits)) digits = digits.slice(1);
+        if (!/^\d{1,9}$/.test(digits)) throw new ToolInputError(`${name} must be a DUNS number (up to 9 digits), got "${value}"`);
+        shown[name] = params[name] = digits.padStart(9, "0");
+        break;
+      }
+      case "ndc_list": {
+        let items = value;
+        if (typeof items === "string") items = items.split(/[\n,;]+/);
+        if (!Array.isArray(items)) throw new ToolInputError(`${name} must be a list of NDCs`);
+        const cleaned = [];
+        for (const x of items) {
+          if (isBlank(x)) continue;
+          const c = cleanNdc(x);
+          if (c && !cleaned.includes(c)) cleaned.push(c);
+        }
+        if (!cleaned.length) throw new ToolInputError(`${name} is required: give at least one NDC`);
+        if (cleaned.length > p.max) throw new ToolInputError(`at most ${p.max} NDCs in one call, got ${cleaned.length}; split the list`);
+        shown[name] = cleaned;
+        params.items = cleaned.map((c) => ({ input: c, candidates: ndcCandidates(c) }));
         break;
       }
       default:
