@@ -357,10 +357,15 @@ def _normalize_response(r) -> dict:
                       "cached_prompt_tokens": (getattr(pdet, "cached_tokens", 0) or 0) if pdet else 0}}
 
 
-def cache_key(model, messages, kw) -> str:
-    """sha256 of (provider and model, messages, tools, parameters). Keys and base URLs are left out."""
+def cache_key(model, messages, kw, sample=1) -> str:
+    """sha256 of (provider and model, messages, tools, parameters). Keys and base URLs are left out.
+    `sample` is the run number: run 2 of a question is a new sample, not a replay of run 1, so any run
+    other than 1 is part of the key (run 1 keys stay as they were)."""
     params = {k: v for k, v in kw.items() if k not in ("api_key", "api_base", "num_retries")}
-    blob = json.dumps({"model": model, "messages": messages, "params": params}, sort_keys=True,
+    body = {"model": model, "messages": messages, "params": params}
+    if sample not in (None, 1, "1"):
+        body["sample"] = sample
+    blob = json.dumps(body, sort_keys=True,
                       separators=(",", ":"), ensure_ascii=False, default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -564,7 +569,7 @@ class LiteLLMSession:
     def step(self) -> Turn:
         t0 = time.monotonic()
         kw = self._request()
-        key = cache_key(self.model, self.messages, kw)
+        key = cache_key(self.model, self.messages, kw, sample=getattr(CALL_CONTEXT, "run", 1))
         hit = CACHE.get(key)
         if hit is not None:
             log_call(self.model, hit, {}, cache_hit=True)

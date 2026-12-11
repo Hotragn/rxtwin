@@ -81,6 +81,8 @@ def main(argv=None):
     bad = []
     for f in files:
         tape = json.load(open(f))
+        if not isinstance(tape, dict) or "steps" not in tape:
+            continue                       # not a tape (for example the page's side-by-side arms file)
         res = replay_tape(tape, get)
         checked = [r for r in res if r["ok"] is not None]
         m = sum(1 for r in checked if r["ok"])

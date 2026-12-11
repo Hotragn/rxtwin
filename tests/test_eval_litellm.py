@@ -110,3 +110,10 @@ def test_response_cache_means_one_call_per_request(tmp_path, monkeypatch):
     rows = list(csv.DictReader(open(tmp_path / "calls.csv")))
     assert [r["cache_hit"] for r in rows] == ["0", "1"]
     assert rows[0]["limit_tokens_minute"] == "150000"
+
+
+def test_run_number_makes_a_new_sample_but_run_one_key_is_unchanged():
+    from rxtwin.agent.providers import cache_key
+    msgs = [{"role": "user", "content": "hi"}]
+    assert cache_key("m", msgs, {}) == cache_key("m", msgs, {}, sample=1)
+    assert cache_key("m", msgs, {}, sample=2) != cache_key("m", msgs, {}, sample=1)

@@ -1,0 +1,1346 @@
+{
+ "case": "north-cove",
+ "arm": "E",
+ "model": "cerebras/qwen-3.8-27b",
+ "provider": "litellm",
+ "recorded_at": "2026-12-11T06:16:43+00:00",
+ "question": "Baxter ACD-A is on allocation after Helene. Recommend a backup.",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "steps": [
+  {
+   "type": "user",
+   "text": "Baxter ACD-A is on allocation after Helene. Recommend a backup."
+  },
+  {
+   "type": "assistant",
+   "text": "\n\n"
+  },
+  {
+   "type": "tool_call",
+   "tool": "find_product",
+   "args": {
+    "text": "BAXTER ACD-A",
+    "limit": 10
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "BAXTER ACD-A",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 58.3
+  },
+  {
+   "type": "assistant",
+   "text": "\n\n"
+  },
+  {
+   "type": "tool_call",
+   "tool": "find_product",
+   "args": {
+    "text": "ACD-A",
+    "limit": 10
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "ACD-A",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "name": "ACD-A",
+      "labeler": "Fenwal, Inc.",
+      "drug_id": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ"
+     },
+     {
+      "ndc": "14537-820",
+      "name": "Anticoagulant Citrate Dextrose (ACD-A)",
+      "labeler": "Terumo BCT, Ltd",
+      "drug_id": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ"
+     },
+     {
+      "ndc": "43203-852",
+      "name": "Anticoagulant Citrate Dextrose A ACD-A",
+      "labeler": "Arteriocyte Medical Systems, Inc.",
+      "drug_id": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ"
+     }
+    ],
+    "rows_sha256": "c8ee7798f45aafe38a62886d48bc9e14ebdea10ae2fc0d214bef1308fe91a356"
+   },
+   "ms": 58.9
+  },
+  {
+   "type": "assistant",
+   "text": "\n\n"
+  },
+  {
+   "type": "tool_call",
+   "tool": "who_makes",
+   "args": {
+    "ndc": "0942-0641",
+    "on_date": "2026-12-11"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0942-0641",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "labeler": "Fenwal, Inc.",
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "registrant_duns": "005083209",
+      "from": "2022-02-14",
+      "to": "9999-12-31",
+      "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+      "version": 6,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0942-0641",
+      "labeler": "Fenwal, Inc.",
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "registrant_duns": "005083209",
+      "from": "2025-11-26",
+      "to": "9999-12-31",
+      "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+      "version": 7,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "f9a9f285b1b3d74624eff01480fc6998ecb2fbc0b7a2bb3860bcafa67bedcece",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.8
+  },
+  {
+   "type": "tool_call",
+   "tool": "check_against_event",
+   "args": {
+    "ndc": "0942-0641",
+    "event": "helene-2024",
+    "on_date": null
+   },
+   "result": {
+    "tool": "check_against_event",
+    "args": {
+     "ndc": "0942-0641",
+     "event": "helene-2024",
+     "on_date": null
+    },
+    "template_id": "check_against_event@e72b7a8d2664",
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "labeler": "Fenwal, Inc.",
+      "event": "helene-2024",
+      "event_name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "on_date": "2024-09-26",
+      "verdict": "SAME_PLANT",
+      "fact": "SHARED_SITE",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "helene-2024",
+        "label": "Event",
+        "name": "Hurricane Helene floods Baxter North Cove (Marion, NC)"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": "2024-09-26",
+        "setid": null,
+        "to": null,
+        "type": "HIT",
+        "version": null
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "labeler": "Fenwal, Inc.",
+      "event": "helene-2024",
+      "event_name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "on_date": "2024-09-26",
+      "verdict": "SAME_PLANT",
+      "fact": "SHARED_SITE",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "helene-2024",
+        "label": "Event",
+        "name": "Hurricane Helene floods Baxter North Cove (Marion, NC)"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "to": "2025-11-26",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": "2024-09-26",
+        "setid": null,
+        "to": null,
+        "type": "HIT",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204",
+    "verdict": "SAME_PLANT",
+    "note": "This label names a plant the event hit. If you buy it as a backup, it goes down with that plant."
+   },
+   "ms": 3.6
+  },
+  {
+   "type": "tool_call",
+   "tool": "nearest_independent_source",
+   "args": {
+    "ndc": "0942-0641",
+    "on_date": null,
+    "avoid_event": "helene-2024",
+    "limit": 20
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "0942-0641",
+     "on_date": null,
+     "avoid_event": "helene-2024",
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0942-9001",
+      "candidate_name": "ACD Blood-Pack Units (PL 146 PLASTIC)",
+      "candidate_labeler": "Fenwal, Inc.",
+      "site_duns": "091164590",
+      "site_name": "Fenwal International, Inc.",
+      "registrant": "Fenwal, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "0942-9001",
+        "label": "Product",
+        "name": "ACD Blood-Pack Units (PL 146 PLASTIC)"
+       },
+       {
+        "key": "S091164590",
+        "label": "Site",
+        "name": "Fenwal International, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2022-04-28",
+        "setid": "ba894daa-688e-4a9e-bd74-e71797f951bb",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "14537-817",
+      "candidate_name": "ACD A",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd.",
+      "registrant": "Terumo BCT, Inc",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "14537-817",
+        "label": "Product",
+        "name": "ACD A"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2019-02-01",
+        "setid": "395aec48-198a-4aed-8e38-7accfb3232f9",
+        "to": "2025-01-24",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "14537-820",
+      "candidate_name": "Anticoagulant Citrate Dextrose (ACD-A)",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd.",
+      "registrant": "Terumo BCT, Inc",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "14537-820",
+        "label": "Product",
+        "name": "Anticoagulant Citrate Dextrose (ACD-A)"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-08-02",
+        "setid": "0130d7c8-d067-4528-beb7-166559c33be9",
+        "to": "2025-01-24",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "14537-967",
+      "candidate_name": "ACD A",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd.",
+      "registrant": "Terumo BCT, Inc",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "14537-967",
+        "label": "Product",
+        "name": "ACD A"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2019-01-16",
+        "setid": "570770de-9b48-4fc1-a1ee-06002ca9504f",
+        "to": "2025-01-24",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "23731-6051",
+      "candidate_name": "Anticoagulant Citrate Dextrose A",
+      "candidate_labeler": "Citra Labs LLC",
+      "site_duns": "962863838",
+      "site_name": "Citra Labs, LLC",
+      "registrant": "Citra Labs, LLC",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "23731-6051",
+        "label": "Product",
+        "name": "Anticoagulant Citrate Dextrose A"
+       },
+       {
+        "key": "S962863838",
+        "label": "Site",
+        "name": "Citra Labs, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-02-15",
+        "setid": "5bcd261e-ebba-4ecb-af22-e5aaeb04499b",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 5
+       }
+      ]
+     },
+     {
+      "ndc": "0942-0641",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "43203-852",
+      "candidate_name": "Anticoagulant Citrate Dextrose A ACD-A",
+      "candidate_labeler": "Arteriocyte Medical Systems, Inc.",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd.",
+      "registrant": "Terumo BCT, Inc",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ",
+        "label": "Drug",
+        "name": "CITRIC ACID + DEXTROSE + SODIUM CITRATE"
+       },
+       {
+        "key": "43203-852",
+        "label": "Product",
+        "name": "Anticoagulant Citrate Dextrose A ACD-A"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2019-02-01",
+        "setid": "b850deac-161f-4bb0-ac7f-bceac2a230c0",
+        "to": "2025-01-27",
+        "type": "MADE_AT",
+        "version": 3
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "fb4c7f183a6077caecc1f3aeafeb867d58ae312d0008e805aa792149dfbf9c22",
+    "verdict": "FOUND",
+    "note": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit."
+   },
+   "ms": 8.6
+  },
+  {
+   "type": "assistant",
+   "text": "\n\nBaxter's ACD-A (0942-0641) is manufactured at the Marion, North Carolina factory (DUNS 059140764), and Hurricane Helene affected this factory. The search found an independent alternative product. I'll confirm whether the top candidate is actually independent:\n\n"
+  },
+  {
+   "type": "tool_call",
+   "tool": "check_backup",
+   "args": {
+    "current_ndc": "0942-0641",
+    "candidate_ndc": "0942-9001",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0942-0641",
+     "candidate_ndc": "0942-9001",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "0942-9001",
+        "label": "Product",
+        "name": "ACD Blood-Pack Units (PL 146 PLASTIC)"
+       },
+       {
+        "key": "S091164590",
+        "label": "Site",
+        "name": "Fenwal International, Inc."
+       },
+       {
+        "key": "R794519020",
+        "label": "Registrant",
+        "name": "Fenwal, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-04-28",
+        "setid": "ba894daa-688e-4a9e-bd74-e71797f951bb",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "to": "2025-11-26",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "a0d8705d3d9fa5a0de6b75a89b603ba74c1a19f94487982d06751a4a088e591b",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 4.1
+  },
+  {
+   "type": "tool_call",
+   "tool": "check_backup",
+   "args": {
+    "current_ndc": "0942-0641",
+    "candidate_ndc": "0942-9001",
+    "on_date": "2026-12-11"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0942-0641",
+     "candidate_ndc": "0942-9001",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "0942-9001",
+        "label": "Product",
+        "name": "ACD Blood-Pack Units (PL 146 PLASTIC)"
+       },
+       {
+        "key": "S091164590",
+        "label": "Site",
+        "name": "Fenwal International, Inc."
+       },
+       {
+        "key": "R794519020",
+        "label": "Registrant",
+        "name": "Fenwal, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-04-28",
+        "setid": "ba894daa-688e-4a9e-bd74-e71797f951bb",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "0942-9001",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "0942-9001",
+      "candidate_labeler": "Fenwal, Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2025-11-26",
+        "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 7
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "8f9022f684c1cc00d442952d02eb6e9bb2dd720ea0e2b1b22b2780efe07542b1",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 3.0
+  },
+  {
+   "type": "assistant",
+   "text": "\n\nThe first candidate (0942-9001) shares the Fenwal labeler but is only a \"Blood-Pack Unit\" (a blood collection bag), which is not a therapeutic substitute. The real candidate for the ACD-A drug is Terumo BCT's 14537-820. Let me explicitly verify the backup determination:\n\n"
+  },
+  {
+   "type": "tool_call",
+   "tool": "check_backup",
+   "args": {
+    "current_ndc": "0942-0641",
+    "candidate_ndc": "14537-820",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0942-0641",
+     "candidate_ndc": "14537-820",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "14537-820",
+        "label": "Product",
+        "name": "Anticoagulant Citrate Dextrose (ACD-A)"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       },
+       {
+        "key": "R801679200",
+        "label": "Registrant",
+        "name": "Terumo BCT, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2023-08-02",
+        "setid": "0130d7c8-d067-4528-beb7-166559c33be9",
+        "to": "2025-01-24",
+        "type": "MADE_AT",
+        "version": 1
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "to": "2025-11-26",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "ddd0b33dd4da476222b9e76d99f428b7746d571cbc530319ab96f7b3e7df7894",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 5.3
+  },
+  {
+   "type": "tool_call",
+   "tool": "check_backup",
+   "args": {
+    "current_ndc": "0942-0641",
+    "candidate_ndc": "14537-820",
+    "on_date": "2026-12-11"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0942-0641",
+     "candidate_ndc": "14537-820",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "14537-820",
+        "label": "Product",
+        "name": "Anticoagulant Citrate Dextrose (ACD-A)"
+       },
+       {
+        "key": "S233649834",
+        "label": "Site",
+        "name": "Terumo BCT, Ltd."
+       },
+       {
+        "key": "R801679200",
+        "label": "Registrant",
+        "name": "Terumo BCT, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2025-01-24",
+        "setid": "0130d7c8-d067-4528-beb7-166559c33be9",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 2
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-14",
+        "setid": "22805f0d-ba58-41ea-b245-19980abcda22",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0942-0641",
+      "candidate_input": "14537-820",
+      "current_ndc": "0942-0641",
+      "current_labeler": "Fenwal, Inc.",
+      "candidate_ndc": "14537-820",
+      "candidate_labeler": "Terumo BCT, Ltd",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0942-0641",
+        "label": "Product",
+        "name": "ACD-A"
+       },
+       {
+        "key": "S059140764",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       },
+       {
+        "key": "R005083209",
+        "label": "Registrant",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2025-11-26",
+        "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 7
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "5e86a8dd81d0f06bdf35823322136f6596a6f1cd55d058ce5c32467f94cb22a8",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 2.7
+  },
+  {
+   "type": "assistant",
+   "text": "\n\nEvidence collected. The case is clear:\n\n- **Baxter ACD-A (0942-0641)**, labeler Fenwal, Inc. (Baxter), is manufactured at Baxter Healthcare Corporation's Marion, North Carolina facility (DUNS 059140764) \u2014 Hurricane Helene flooded that facility, so it is flagged as the source of the supply shortage (SAME_PLANT).\n- **Recommended alternative product: Terumo BCT ACD-A, NDC 14537-820** (Anticoagulant Citrate Dextrose (ACD-A)) \u2014 the same drug, which under its current label is manufactured at Terumo BCT, Ltd.'s facility (DUNS 233649834, registrant Terumo BCT, Inc). In the factory comparison, the two products share neither a facility nor a registrant (verdict: NO_SHARED_SOURCE), and Terumo's facility was not affected by Helene.\n\n"
+  }
+ ],
+ "final_answer": {
+  "answer": "Use Terumo BCT's ACD-A, NDC 14537-820 (Anticoagulant Citrate Dextrose (ACD-A), labeler Terumo BCT, Ltd). It is the same drug (citric acid + dextrose + sodium citrate injection), is made at Terumo BCT's own plant (DUNS 233649834, registrant Terumo BCT, Inc), and shares no factory and no FDA registrant with the hit Baxter plant (DUNS 059140764, Marion NC) \u2014 backup verdict NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "14537-820"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0942-0641",
+   "14537-820",
+   "059140764",
+   "233649834"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 39405,
+  "output_tokens": 3228,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "wall_s": 31.63,
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee"
+}

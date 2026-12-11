@@ -85,6 +85,7 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
     }
     for k in ("run_id", "arm", "qid"):
         setattr(CALL_CONTEXT, k, (meta or {}).get(k, ""))
+    CALL_CONTEXT.run = (meta or {}).get("run", 1)     # runs after the first are new samples, not cache replays
     t0 = time.monotonic()
     w0 = backoff_wait_s()          # provider backoff sleeps are not the agent's time
     try:

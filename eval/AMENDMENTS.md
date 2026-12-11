@@ -33,3 +33,10 @@ Written before any test-set run on Cerebras.
 - **Workers:** 3 questions run in parallel. The order is still the seeded one, so a cut-off run is still close to a random subset.
 - **Pilot first:** 4 dev questions on C, D and E on Cerebras, to check the harness and the quota, before the test set.
 - **Second model:** gpt-oss-120b on all three arms, k = 1, only after the primary finishes and only within free limits. It gets its own dated amendment before it starts and is reported apart from the primary.
+
+### 2a. Fri Dec 11, about 01:40 ET: repeat runs are new samples, not cache replays
+
+- **What happened:** the cache key did not include the run number. Recording the page's five no-tools runs of the opening question, runs 2 to 5 came back from the cache as copies of run 1 (eval/spend_calls.csv: 4 cache hits).
+- **The fix:** a run number other than 1 is now part of the cache key, so runs 2 and later are fresh samples. Run 1 keys did not change, so the frozen test run (k = 1, still going) is not affected.
+- **What happened to the copies:** they are kept in `eval/runs/page-tapes/cache-replays/` and are not used. Runs 2 to 5 were recorded again as fresh samples.
+- **Files:** rxtwin/agent/providers.py and rxtwin/agent/loop.py. Their new hashes are in eval/amendments.json.
