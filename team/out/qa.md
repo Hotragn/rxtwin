@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 18:55 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 18:54 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
 ## The 18:30 blocker (the Pages dry run's judge-minute failures on /), 18:54 ET
 - Cause: my test, not the page. The new / still shows the Fenwal `SAME_PLANT` verdict with no click (`check_against_event` 0942-0641 among its live results, next to the scale numbers) and the three presets as chips. My Python check recomputed every hash with plain `Tools`, which does not know the site template `shared_plant_scale`, so the first-screen and preset checks failed. Fixed in a3fff73 (the fixture installs the site and v2 templates the way the CLI does). /judges/ and / at 390 px were ui's table (P1), fixed in 4bccd1f.
