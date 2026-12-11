@@ -1,6 +1,12 @@
 # OUT: research
 
-Updated Thu Dec 10 2026, 16:40 ET. Items 1 to 4 of the brief done. Red team pass 2 done on OUT files, README, web copy and the judges page. docs/numbers.md and `make numbers` working (37 checked, 3 pending). docs/claims.md has 68 rows: 42 checked, 17 wording, 5 wrong, 1 unverifiable, 3 not checked.
+Updated Thu Dec 10 2026, 20:45 ET. Items 1 to 4 of the brief done. Red team pass 2 done. docs/numbers.md and `make numbers` working (56 checked, 2 pending). Limits and Devpost drafts written; both wait on store v2 and the eval for final numbers. docs/claims.md has 76 rows.
+
+## NEW at 20:45: Limits draft, Devpost draft, numbers (CTO tasks of 20:00)
+- docs/limits_draft.md: written and fixed per the CTO (no "head office"; effective date vs DailyMed published date in one sentence). Numbers on store v1.1, current labels, in-scope injectables: 8,798 products; 4,080 (46.4%) name no manufacturing site; 979 (11.1%) name a packer or labeler but no maker; 53 name only a PET drug production site; 2,948 name no establishment for the product; 600 of the 4,718 that name a factory name more than one; 15 products have no label on record. Each is a Cypher entry in docs/numbers.json, so store v2 recomputes them; I remeasure and update the text when v2 lands. Letter-backed eval items: TODO for ml (eval/letters.json does not exist yet, so the generator makes none).
+- docs/devpost_draft.md: all eight Devpost sections plus credits (the README line, word for word). Every fact is a checked claims row (new rows 72 to 76: real-store parity tests "11 passed", WASM and MCP tests "10 passed", qa's page e2e, the extracorporeal scope) or a numbers entry. Eval results and model names are TODO for ml. "What's next" is marked for the CTO: plans, not facts. Not posted anywhere.
+- `make numbers --strict`: "RESULT: 56 checked, 2 pending, 0 failed" and 0 unregistered across README.md, web/ copy and both drafts. The scan now reads docs/limits_draft.md and docs/devpost_draft.md and skips HTML comments in markdown. qa's three README items (1.6.0, the 25-line repro, Opus 5.5) were registered or exempted in 208b6ff.
+- Baxter's Oct 1 2024 letter: added the "In follow-up to ..." sentence to docs/sources.md and recheck.py (PASS). It never says where each listed product is made.
 
 ## NEW at 16:40: docs/numbers.md and `make numbers` (brief, added Thu 14:20)
 - Done and working: `docs/numbers.json` (registry), `docs/numbers.py` (`python -m docs.numbers --check | --write | --scan`, `--strict`), `docs/numbers.md` (written from the registry; `--check` fails if it is stale), `docs/__init__.py`, `tests/test_numbers.py`.

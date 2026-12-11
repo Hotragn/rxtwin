@@ -93,7 +93,8 @@ def copy_text(rel: str, how: str | None = None) -> str:
         return norm(html_text(raw))
     if how == "json":
         return norm("\n".join(json_strings(json.loads(raw))))
-    return norm(raw)
+    # Markdown: HTML comments (TODO notes for the team) are not reader-facing copy.
+    return norm(re.sub(r"(?s)<!--.*?-->", " ", raw))
 
 
 # ---------- computing values ----------
