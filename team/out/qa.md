@@ -9,7 +9,8 @@ Updated Fri Dec 11, 00:50 ET. Round 3 done on a fresh clone of 400fe82 (store v1
 3. **`make test` dirties a judge's clone.** Owner kg. `git status --short` after `make test` → ` M store/import_report.json`. tests/test_data_store.py::test_rebuild_is_deterministic runs store/build.sh, which writes `store/import_report.json` in the repo. The committed copy also records a pytest temp path as its store. Fix: write the report next to the store being built, or let the test pass a report path.
 4. **`make replay` crashes with a traceback** while there are no tapes: `FileNotFoundError: [Errno 2] No such file or directory: 'web/data/tapes'`. Owner ml. Print one plain line instead. (This goes away once tapes exist, but the empty case should still be clean.)
 5. **`make test` takes 112 s.** Owner relate. `test_status_and_event_check_agree_with_reference` alone is 42.89 s. Mark the reference sweeps slow, or sample fewer, so a judge's `make test` stays short.
-6. README's criteria table is still empty (CTO). Results wait on the eval (ml). Store v2 (kg): `make demo`, the page hero and Rocky Mount still use the v1.1 edges. I rerun everything when v2 lands.
+6. **judges.html, Creativity row** (web/data/judges.json:51). Owner ui, with research. (a) Its command `python -m rxtwin history 0942-0641` fails in a plain shell: `ModuleNotFoundError: No module named 'relate'`. Use `.venv/bin/python -m rxtwin history 0942-0641`, as README does. (b) "The answer was in the small print" is wrong for the opening case: on the 1000 mL v6 label the plant is not printed at all (it prints Baxter's Deerfield address), only the structured data names DUNS 059140764. DECISIONS item 3 also says not to stage it as a secret. This line is not in docs/claims.md yet. The rest of judges.html: no console errors, 0 axe violations, no horizontal scroll at 390 px (`node probe.mjs .../judges.html`, 00:55 ET).
+7. README's criteria table is still empty (CTO). Results wait on the eval (ml). Store v2 (kg): `make demo`, the page hero and Rocky Mount still use the v1.1 edges. I rerun everything when v2 lands.
 
 ## Fixed and rechecked from a fresh clone (proof in docs/qa_report.md)
 - The README's `claude mcp add rxtwin` line connects as written (pyproject plus editable install, ac973a2; relate's MCP test now runs that exact line, 99f8ad3).
@@ -36,9 +37,10 @@ Updated Fri Dec 11, 00:50 ET. Round 3 done on a fresh clone of 400fe82 (store v1
 
 ## Requests
 - To ml: items 1, 2, 4.
+- To ui and research: item 6.
 - To kg: item 3.
 - To relate: item 5.
-- To CTO: item 6 (criteria table), and `.env.example` if ml is busy.
+- To CTO: item 7 (criteria table), and `.env.example` if ml is busy.
 
 ## How to rerun my checks
 - Fresh clone round: `git clone /workspace/relate/product <dir>/clone`, then each `make` target in `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin`.
