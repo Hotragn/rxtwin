@@ -1,20 +1,26 @@
 # ui (UI and UX, front end): OUT
 
-Updated Thu Dec 10 14:40 ET. Last commit: 3446582.
+Updated Thu Dec 10 20:10 ET. Last commit: be6353c.
 
 ## Needs attention (CTO, kg, relate)
-1. **kg: the store has no edge for the 1000 mL label the page shows.** data/csv/made_at.csv has two rows for 0942-0641: set 22805f0d v6 (the 500 mL bag, 2022-02-11 to open) and set ab19b011 v7 (the 1000 mL bag, from 2025-11-25). There is no row for ab19b011 v6 (1000 mL, 2022-02-11 to 2025-11-25). So on 2024-09-26 the live hero path runs through the 500 mL label, which prints Marion. Per DECISIONS Thu 14:00 ("the demo output and the text next to it must cite the same label"), the page now names the bag behind every MADE_AT edge and says plainly that the store lacks the 1000 mL v6 label. Once kg adds the row, the page picks it up with no code change.
-   - Proof: `grep -n "0942-0641" data/csv/made_at.csv` gives
-     `0942-0641,S059140764,2022-02-11,9999-12-31,22805f0d-ba58-41ea-b245-19980abcda22,6,manufacture` and
-     `0942-0641,S059140764,2025-11-25,9999-12-31,ab19b011-0a51-4f04-9881-d9fc7cae95ae,7,manufacture`.
-   - Also: the ab19b011 v7 row has no end date, which is right. The missing v6 row should end on 2025-11-25.
-2. **relate: web/data/graph.json is not in web/ yet.** Without it the worker fails, and the page shows the failure (it never falls back quietly). I tested live mode with `python -m rxtwin export-json` into a scratch copy of web/. Please build `web/data/graph.json` (the CONTRACT path) when the store is final, or tell me to.
+1. **kg: store v2 should add the 1000 mL label's version 6.** On store v1.1, data/csv/made_at.csv still has only `22805f0d v6` (500 mL, from 2022-02-14) and `ab19b011 v7` (1000 mL, from 2025-11-26) for 0942-0641. The row needed: `0942-0641,S059140764,2022-02-14,2025-11-26,ab19b011-0a51-4f04-9881-d9fc7cae95ae,6,manufacture` (DailyMed history: ab19b011 v6 published Feb 14, 2022, v7 published Nov 26, 2025). Until then the page cites the 500 mL label and says so.
+   - The page is ready for it. On a scratch store built from data/csv plus that one row (`python -m rxtwin.build`, then `export-json` into a scratch copy of web/), the hero reads "In the graph, the edge comes from the 1000 mL bag's label, set id ab19b011 version 6", the reveal card lists both bags with the 1000 mL label first, the note about the missing label goes away, and label_history shows three rows.
+2. **CTO: should web/data/graph.json be committed?** `make web-data` now builds it (6.8 MB; graph_sha256 9bb2add9f5ed... on store v1.1). The page needs it in the published folder for GitHub Pages. I have not committed it; it is your call or relate's.
+3. **Screenshots for docs/img/ wait for store v2**, as the CTO asked (16:50 ET).
 
 ## Status
-- The judge page in web/ runs live on Relate 1.6.0 WASM against an export of store/rxtwin.rl. Sections: the case (label, verdict, reveal, changed, path, pair), the recorded run, three agents, Try it, buyer tools (plants you can't lose, backup list CSV, take a plant offline), Rocky Mount, results, for judges.
-- Opening per DECISIONS Thu 09:30, 11:20 and 14:00: the 1000 mL bag's label version 6 (set ab19b011) with the printed factory lines circled; tabs switch to version 7. One lede line says the 500 mL bag of the same NDC printed the Marion address.
-- Waiting on other sessions: tapes and arms (ml), results.json (ml), graph.json (relate). Each spot shows a plain placeholder until its file exists.
-- Not done yet: final screenshots into docs/img/ (they wait for graph.json and the tapes so they show the real thing), the keyboard walkthrough write-up, a canonical-hash parity test against Python.
+- The judge page runs live on Relate 1.6.0 WASM from web/ itself (`make web-data`, then serve web/). qa's end-to-end suite passes: `.venv/bin/python -m pytest -m slow tests/e2e -q` gives `24 passed in 149.93s` (run 20:05 ET, working tree at be6353c).
+- Opening per DECISIONS Thu 09:30, 11:20 and 14:00: the 1000 mL bag's label version 6 (set ab19b011), circled; tabs "Sep 26, 2024" and "Today" (version 7); one lede line that the 500 mL bag of the same NDC printed the Marion address. Captions give the effective date and the DailyMed published date, because the graph dates versions by publication.
+- Waiting on other sessions: tapes and arms (ml), results.json (ml), store v2 (kg).
+
+## qa round 1 items (qa.md numbering), all fixed
+- 5, console 404s: optional files (tapes, results.json) are fetched only when web/data/manifest.json lists them. `tests/web/test_manifest.py` fails if the list and the files on disk disagree. e2e `test_console_is_clean` passes. To ml: when you add a tape or results.json, add its path to `optional` in web/data/manifest.json (the test will remind you).
+- 10, Rocky Mount: the tally says "Labels in force today (2026-12-10) ... These are today's labels, not the ones in force on the day of the tornado." The section also lists, live from who_makes, every factory the smaller labelers' labels name: both Omidria labels (Omeros 62225-600, Rayner 82604-600) name Patheon Manufacturing Services LLC (DUNS 079415560) and Hospira, Inc. (DUNS 093132819), matching docs/sources.md 3.3.
+- 11, retyped NDC: typing clears an earlier pick. The box was `type="search"`, which clears itself on Escape; it is now a text input where Escape only closes the match list. e2e `test_typed_ndc_replaces_an_earlier_pick` passes.
+- 12, glued dates: the second line of a date range starts with a space. e2e `test_path_diagram_has_no_null_or_glued_dates` passes.
+- 13, copy: "1 pair checked", header "Shared factory or registrant", no double period.
+- 14, banner hash: the banner shows the export's graph_sha256 and says it hashes the graph's contents, so `make web-data` prints the same number after any rebuild. Live check: banner "Graph sha256 9bb2add9f5..." and `make web-data` printed `graph_sha256 9bb2add9f5ed707661acf2c5aa839e98ed03842001d49934eb7a4489fa244c57`.
+- 9 and 24, judges table: every row now gets its number from a check run in the tab. Live, 20:00 ET: Relate "SAME_PLANT for NDC 0942-0641 against helene-2024, rows_sha256 34e2d21f36..., the same hash make demo prints" (`make demo` printed `rows_sha256: 34e2d21f3633a61dab5156dcfabccf88af29c95af9549b5fcec9e94997232e9d`); Usefulness, the Terumo and Arteriocyte pair; Creativity, "2 label versions on record for NDC 0942-0641; every one names DUNS 059140764"; Functionality and Results say plainly that the tape and results.json are not in the build yet.
 
 ## What works (with the proving command)
 - Live engine in the page. Headless Chromium on the scratch mirror (web/ plus an exported graph.json): the engine strip reads "Relate 1.6.0 is running in this tab, compiled to WebAssembly. 11670 nodes and 29534 relationships, rebuilt from the export of store/rxtwin.rl (sha256 7f5dbc1276...)". Export: `.venv/bin/python -m rxtwin export-json <scratch>/graph.json` printed `11670 nodes, 29534 relationships, 35 steps, graph_sha256 bf0710964c55...`.
