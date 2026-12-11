@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 
-NAV = [("", "The story"), ("app/", "The app"), ("eval/", "Three agents"), ("docs/", "How it works"), ("judges/", "For judges")]
+NAV = [("", "The story"), ("app/", "Workspace"), ("eval/", "Three agents"), ("docs/", "How it works"), ("judges/", "For judges")]
 WORDMARK_LINE = '<svg class="wm-line" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 4.5H40C49 4.5 50 1.2 59 1.2H119M40 4.5C49 4.5 50 7.8 59 7.8H119"/></svg>'
 
 
