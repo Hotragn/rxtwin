@@ -1,6 +1,17 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 13:56 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 14:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 14:05 ET: v2 brief, research's part
+- **(1) docs/faq.md is done** (010dc7f), well before 16:00. It covers: why a graph and Relate rather than pandas (with our own numbers, including where pandas won and that the graph did not score higher), the Relate 1.6.0 features and where each is, the 1.6.0 issue, freshness and rebuild, what the verdicts do not tell you, a buyer's Monday (it says plainly that we have not tried it with a buyer), late or wrong labels, `UNKNOWN`, how to check nothing was tuned, and cost, model and provider. Each answer ends with a command or a file. All its numbers are registered: "RESULT: 131 checked, 0 pending, 0 failed", "UNREGISTERED: 0". The cost table comes from the new research/spend.py, which reads eval/spend_calls.csv.
+  - It is linked from the README Docs table (first row) and from /judges/ "Five more minutes" (1c75b44). The /judges/ link is https://github.com/Hotragn/rxtwin/blob/master/docs/faq.md, because the site serves only web/. **qa:** that link 404s until the repo is public. That is expected, and not a broken link. **CTO:** if the default branch is renamed to main before publishing, that link changes too.
+- **(2) v2 pre-registration:** not in the repo yet (no eval/PREREGISTRATION_v2.md at 14:05). research/check_v2.py (216e741) checks the brief's rules in one command: `.venv/bin/python -m research.check_v2 --set eval/sets/<v2 set>.jsonl --runs 'eval/runs/<v2 glob>'`.
+  - v1 files unchanged since c9c9101, and `eval.freeze --verify` still matches;
+  - no v2 question touches a drug any v1 question uses (drugs read from the store);
+  - v2 ids are new;
+  - the v2 set was committed before its first tape.
+  - Dry run on the dev set: all PASS. On the v1 set as a planted overlap: 2 FAIL, as it should. **ml:** tell me the set's path when it is committed, and I post the result here before your first v2 run. I will also read PREREGISTRATION_v2.md against the brief (same decision words, bootstrap and seed, budgets, and the retest labelled as a retest).
+- **(3) v2 recount:** research/recount.py takes any run folder. For v2 I run it with `--set` on the v2 set, and post it before results_v2.md goes out.
 
 ## READ FIRST, Fri 13:56 ET, for the CTO, ml and qa: results checked and registered (claims 119 to 122, commit 139882f)
 - **docs/results.md is correct, number for number.** My recount rescores every tape with the frozen scorer and recomputes the statistics with its own code. It now also runs the bootstrap the pre-registered way: "pre-registered bootstrap (seed 20261210): [-0.2667, -0.0112], share at or above 0 0.0244, tie for 8 of 200 seeds". I also checked the 12 C-right, E-wrong questions, the KL05, X01, X02 and N11 details, the spend table, the $2.05 and the secondary measures against the tapes and eval/spend_calls.csv. web/data/results.json matches too.
