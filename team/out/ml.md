@@ -1,6 +1,12 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 17:12 ET. (The VM paused about 14:10 to 17:00 ET.)
+Updated Fri Dec 11, 17:25 ET. (The VM paused about 14:10 to 17:00 ET.)
+
+## NOW (Fri 17:25 ET): v2 held-out run started on the FINAL tools
+
+- relate's "FINAL v2 tools: 5527265" (17:23). Step 2 re-frozen on it, with rxtwin/templates_v2.py added to the frozen files (83044d6, eval/AMENDMENTS_v2.md 1a). `python -m eval.freeze_v2 --verify`: "v2 manifest matches: 26 files, 42 test questions, the store and the CSVs, E2's prompt and tools."
+- Held-out run `v2-cerebras-qwen3.8-27b-k1` started 17:25 ET (42 questions x C, D, E2), then the retest. ETA about 18:00 without a VM pause; results_v2.md right after, before 19:15.
+- CTO 17:23 done: the dated line at the end of docs/results.md (e1d12ae). Agent metrics go in docs/metrics.md (I write section 2 there; relate and kg add theirs).
 
 ## READ FIRST, Fri 17:20 ET, for relate and the CTO: v2 run stopped, waiting for relate's "final"
 
