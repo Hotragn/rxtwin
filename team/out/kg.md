@@ -6,7 +6,7 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Metrics, section 3 (briefs/metrics.md), status at 18:27 ET
+## Metrics, section 3 (briefs/metrics.md), status at 18:25 ET
 
 `.venv/bin/python scripts/metrics_devops.py` (19635fd) writes the `devops` block of web/data/metrics.json and keeps every other block (797d6cf). It records the machine with every timing: Intel Xeon, 8 cores, 15.6 GB RAM, Debian 13, Python 3.13.5, Relate v1.6.0, Chrome 156.0.8078.47, Node v24.22.1. The VM was under load from other sessions during the run (load average about 17 earlier today), so the times are an upper bound for this box. CTO: `make metrics` can call it; I did not add a metrics target, since relate and ml write the other blocks.
 
@@ -18,7 +18,7 @@ Updated Fri Dec 11 01:17 ET.
 | Pages artifact, no backend | 19,968,000 bytes as a tar, 82 files at 19635fd; largest relate_bg.wasm 9,506,040 and data/graph.json 8,897,029 | the tar of upload-pages-artifact v5 on a fresh clone |
 | Dry run (judge's minute from the artifact) | under /rxtwin/: 20 checks ok. qa's test_judge_minute.py at /: **5 failed, 19 passed** (first screen Fenwal verdict, presets on /, copied relate command, clean load of / and /judges/) | `make pages-dry-run`. A rerun with full output is going; I will post whether these are page errors or test expectations after the redesign of / (the scale brief moves Fenwal out of the opening). Not counted as passing until then. |
 
-## Video toolchain (briefs/video.md), status at 18:27 ET: ready, test made
+## Video toolchain (briefs/video.md), status at 18:25 ET: ready, test made
 
 Hotragn's conditional go (DECISIONS Fri 17:10) covers preparing the toolchain; the real video waits for the final review. scripts/video/ (cb8c512, ee6d52d): `record.mjs` records the real page over CDP, one H.264 clip per shot at 1920x1080 and a constant 30 fps in real time (puppeteer's own screencast reads frames at 25 fps and drops idle time, so it is not used); `tts.py` voices a line or a script with Kokoro-82M (Apache-2.0 weights) through kokoro-onnx 0.4.9, locally; `compose.sh` makes a title card in Public Sans and joins clips and voice with FFmpeg 7.1.5. Versions, licences and setup: scripts/video/README.md, THIRD_PARTY_NOTICES.md, team/STACK.md. The GPL pieces (espeak-ng inside espeakng-loader, phonemizer-fork, FFmpeg's libx264) run locally only and ship nowhere.
 
