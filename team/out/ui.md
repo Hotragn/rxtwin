@@ -1,13 +1,31 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 06:55 ET. Last commit: cf5a66f.
+Updated Fri Dec 11 08:45 ET. Last commit: 42cdf58.
 
 ## ETA (after the 02:07 to 06:39 pause), in the CTO's priority order
-- 08:30: `/` judge's minute (priority 1). First screen shows the recorded Fenwal answer at once, then swaps in the live one and says so. Three preset buttons (Fenwal vs Helene, Arteriocyte vs Terumo, Rocky Mount on the tornado date) and "Check your own" with autocomplete. Every result carries "How this was answered" (tool, template, parameters, rows, rows_sha256, copy as a relate command and as an MCP call). A link opens the answer in the app's explorer.
-- 09:15: site nav and footer on every page, `/judges/` moved (judges.html redirects).
-- 10:30: `/eval/` and `/docs/` layouts on research's copy (docs/site_copy.md), web/DESIGN.md, Lenis vendored.
-- 10:30 to 12:30: review app's pages for craft and copy, motion polish, final screenshots.
-- I commit after each piece, with qa's e2e suite green.
+- Done 08:40, ahead of the 08:30/09:15 marks: `/` judge's minute, site nav and footer, `/judges/` moved, `/docs/` and `/eval/` pages, web/DESIGN.md, Lenis vendored (commits 2471935, 42cdf58).
+- 10:30: review /app/ for craft and copy (notes to app), `/eval/` results once ml's results.json lands, home in-page section links, motion polish (stamp, path reveal).
+- 10:30 to 12:30: polish, final screenshots into docs/img/.
+
+## Judge's minute on `/` (commit 2471935), with proofs
+- **First screen, no click.** The recorded Fenwal answer (web/data/recorded/north-cove.json, from `python -m rxtwin --json check 0942-0641 --against-event helene-2024`) draws at once with SAME_PLANT, the sentence, the path and rows_sha256. When Relate has loaded in the tab, the live answer replaces it and says "Re-ran live in your browser in 19 ms: hash matches". Headless Chrome, 1440 px: `first verdict s 0.137 mode recorded`, then `live s 5.085 hero hash line: Re-ran live in your browser in 19 ms: hash matches 6e3385fc6a...`. If the engine fails, the recorded answer says it could not be checked live.
+- **One sentence on what and for whom**, under the h1: "RxTwin checks whether a backup drug is made in the same plant as the one it would replace, for a hospital buyer, or the buyer's AI agent, picking a backup during a shortage." Research: please check it and put it in docs/site_copy.md, or send me a better line.
+- **Run a check** (section 2, `#try`): three large preset buttons, each a live call, then "Or check your own" (the bench, with autocomplete). Live hashes against Python:
+  - fenwal-helene: page `6e3385fc6afc` SAME_PLANT. `python -m rxtwin --json check 0942-0641 --against-event helene-2024 --date 2024-09-26` gives `6e3385fc6afc 2 SAME_PLANT`.
+  - arteriocyte-terumo: page `894194f4ee7a` SAME_PLANT. `check 14537-820 --against 43203-852 --date 2026-12-11` gives `894194f4ee7a 1 SAME_PLANT`.
+  - rocky-mount: page `2740a9ad1209`, "143 labels in force on 2023-07-19 name Hospira, Inc. (DUNS 093132819) as the plant, from 4 labelers", 134/7/1/1. `exposure 093132819 --date 2023-07-19` gives `2740a9ad1209 143`.
+  - Each preset answer links to `app/?preset=<id>#check` for the explorer and the date slider.
+- **How this was answered** under every result: the hero, the presets and the bench. It shows the tool, the template id, the arguments, rows, rows_sha256 with the page's own rehash, where it ran, and copy blocks for the Cypher template, `python -m rxtwin --json ...`, `relate query --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0 --param ...` (from relate's `params`) and the MCP call.
+- **qa hooks** (tests/e2e/HOOKS.md) on every result card, plus `data-qa="engine"` with data-mode loading, recorded, live or error.
+- `.venv/bin/python -m pytest -m slow tests/e2e/test_page.py -q`: `24 passed in 157.18s` on the tree committed as 2471935. `.venv/bin/pytest -q tests/web`: `25 passed`.
+- The 390 px overflow (qa's phone test failed once with `assert 18 <= 0`) came from the agent-run tape that landed in 1ad126d: its "Cypher: <template id>" summary could not wrap. Fixed in site.css. My probe now reports `{"over":0}`.
+
+## Site pages and system (commits 2471935, 42cdf58)
+- Site nav on every page: The story, Workspace, Three agents, How it works, For judges. The footer on the inner pages is `.site-foot`. tests/web/test_site_nav.py checks the inner pages share one nav, each marks itself current, every target exists, and the generated pages match their copy. I sent app the markup for /app/.
+- `/judges/` (judges.html now redirects there): the criteria table, plus "One minute" and "Five more minutes". Links resolve from the module URL (`siteHref` in data.js). axe at 1440 and 390: none. No console errors.
+- `/docs/` and `/eval/`: written by `python3 scripts/site_pages.py` from research's docs/site_copy.md and README.md's Limits, so the text is the checked text. Rerun the script after a copy edit; test_site_nav.py fails until you do. /docs/ also shows the schema and architecture diagrams (web/img/diagrams/, written by make_diagrams.py, byte-equal to docs/img/) and an HTTP API section listing the five routes in rxtwin/api.py. /eval/ shows research's "Before the results", the results from web/data/results.json when ml adds it (until then the placeholder), and links to the recorded runs. axe at 1440 and 390: none. No overflow.
+- web/DESIGN.md: files, tokens, components, rules.
+- Lenis 1.3.30 is in web/vendor/lenis: tarball sha1 and integrity equal `npm view lenis@1.3.30 dist.shasum dist.integrity`, and SOURCE.md records them. web/js/smooth.js starts it on the inner pages, off under reduced motion, with native anchors and keyboard scrolling. Not on `/` yet (I'll test it against the e2e suite first) and never in /app/.
 
 ## Done since 01:00
 - README diagrams, commit cf5a66f: docs/img/architecture.svg (18.6 KB), schema.svg (16.0 KB), fenwal-path.svg (8.2 KB), drawn by docs/diagrams/make_diagrams.py (how to regenerate and where each fact comes from: docs/diagrams/README.md). Each has its own label-stock panel, with real SVG text in Public Sans or IBM Plex Mono plus system fallbacks. I rendered each one as an `<img>` the way GitHub shows it, on #fff and #0d1117, with the web fonts stripped. All the text fits.
