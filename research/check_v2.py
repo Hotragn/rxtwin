@@ -2,7 +2,8 @@
 
     .venv/bin/python -m research.check_v2 --set eval/sets/<v2 set>.jsonl [--runs 'eval/runs/<v2 run glob>']
 
-1. v1 is untouched: the published v1 files have no change since docs/results.md was published (c9c9101),
+1. v1 is untouched: the published v1 files have no change since docs/results.md was published (c9c9101); in
+   docs/results.md itself only wording may change, so its numbers and table rows are compared instead,
    and `python -m eval.freeze --verify` still says the manifest matches.
 2. v2 questions are on new drugs: no NDC or drug key in a v2 question belongs to a drug used by any v1
    test question (drugs come from the store, Product -[:IS]-> Drug). Plants and letters shared with v1
@@ -27,6 +28,9 @@ PUBLISHED = "c9c9101"
 V1_FILES = ["docs/results.md", "eval/sets/test.jsonl", "eval/manifest.json", "eval/manifest.sha256",
             "eval/PREREGISTRATION.md", "rxtwin/templates.json", "eval/runs/test-cerebras-qwen3.8-27b-k1"]
 NDC = re.compile(r"^\d{4,5}-\d{3,4}$")
+RESULTS = "docs/results.md"
+NOTE = re.compile(r"^(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{1,2}:\d{2} ET: ")  # a dated change note
+NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?%?")
 
 
 def git(*args: str) -> str:
@@ -81,8 +85,18 @@ def main(argv=None) -> int:
         fails += not ok
         print(("PASS " if ok else "FAIL ") + what)
 
-    changed = git("diff", "--name-only", PUBLISHED, "HEAD", "--", *V1_FILES)
-    report(not changed, f"v1 files unchanged since {PUBLISHED}" + (f": changed {changed.split()}" if changed else ""))
+    # docs/results.md may change in wording only (CTO, Fri 17:23 ET: Hotragn's voice rule, with ml's dated note);
+    # its numbers, in order, and its table rows must be exactly as published. Every other v1 file must be byte for byte.
+    changed = [f for f in git("diff", "--name-only", PUBLISHED, "HEAD", "--", *V1_FILES).split() if f != RESULTS]
+    report(not changed, f"v1 files other than {RESULTS} unchanged since {PUBLISHED}" + (f": changed {changed}" if changed else ""))
+    old, new = git("show", f"{PUBLISHED}:{RESULTS}"), git("show", f"HEAD:{RESULTS}")
+    notes = [x for x in new.splitlines() if NOTE.match(x)]
+    new = "\n".join(x for x in new.splitlines() if not NOTE.match(x))
+    nums = NUMBER.findall(old) == NUMBER.findall(new)
+    rows = [x for x in old.splitlines() if x.startswith("|")] == [x for x in new.splitlines() if x.startswith("|")]
+    report(nums and rows, f"{RESULTS}: numbers {'the same' if nums else 'CHANGED'} and table rows {'the same' if rows else 'CHANGED'} as at {PUBLISHED}")
+    for x in notes:
+        print(f"NOTE dated note in {RESULTS}, left out of the comparison: {x[:160]}")
     fr = subprocess.run([sys.executable, "-m", "eval.freeze", "--verify"], cwd=ROOT, capture_output=True, text=True)
     line = [x for x in fr.stdout.splitlines() if "Manifest" in x]
     report(fr.returncode == 0 and bool(line) and "matches" in line[0], "eval.freeze --verify: " + (line[0] if line else fr.stdout[-200:]))
