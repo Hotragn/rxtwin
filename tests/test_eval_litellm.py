@@ -73,3 +73,40 @@ def test_replay_with_no_tapes_exits_cleanly(capsys):
     from rxtwin.agent.replay import main
     assert main(["/nonexistent/tapes"]) == 0
     assert "No tapes to replay" in capsys.readouterr().out
+
+
+class _Fake:
+    """A stand-in for litellm.completion's response object."""
+    def __init__(self):
+        from types import SimpleNamespace as NS
+        fn = NS(name="add", arguments='{"a": 2, "b": 3}')
+        msg = NS(content="", tool_calls=[NS(id="call_1", function=fn)])
+        self.choices = [NS(message=msg, finish_reason="tool_calls")]
+        self.usage = NS(prompt_tokens=100, completion_tokens=10, completion_tokens_details=None, prompt_tokens_details=None)
+        self.model = "fake"
+        self._hidden_params = {"additional_headers": {"llm_provider-x-ratelimit-limit-tokens-minute": "150000",
+                                                      "llm_provider-x-ratelimit-limit-requests-minute": "450"}}
+
+
+def test_response_cache_means_one_call_per_request(tmp_path, monkeypatch):
+    import csv
+    monkeypatch.setenv("RXTWIN_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("RXTWIN_CALL_LOG", str(tmp_path / "calls.csv"))
+    tool = {"name": "add", "description": "Add.", "parameters": {"type": "object", "properties": {}}}
+    calls = []
+
+    def fake_completion(**kw):
+        calls.append(kw)
+        return _Fake()
+
+    turns = []
+    for _ in range(2):
+        s = LiteLLMSession("cerebras/qwen-3.8-27b", "sys", "What is 2 + 3?", [tool])
+        monkeypatch.setattr(s.litellm, "completion", fake_completion)
+        turns.append(s.step())
+    assert len(calls) == 1
+    assert turns[1].tool_calls[0].args == {"a": 2, "b": 3}
+    assert turns[1].usage.get("cache_hit") == 1 and not turns[0].usage.get("cache_hit")
+    rows = list(csv.DictReader(open(tmp_path / "calls.csv")))
+    assert [r["cache_hit"] for r in rows] == ["0", "1"]
+    assert rows[0]["limit_tokens_minute"] == "150000"

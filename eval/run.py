@@ -22,7 +22,7 @@ import time
 from collections import Counter
 
 from rxtwin.agent.loop import run_agent
-from rxtwin.agent.providers import ProviderError, parse_model
+from rxtwin.agent.providers import ProviderError, cost_usd, parse_model
 from rxtwin.agent.toolsets import NoToolset, RelateMCPToolset, TypedToolset
 
 from .data import TABLE_DOC, load_tables
@@ -211,7 +211,7 @@ def main(argv=None):
                 ts.reset()
             tape = run_agent(q["question"], ts, spec, factory.system(arm), tool_budget=BUDGET[arm],
                              max_turns=(2 if arm == "A" else None),
-                             meta={"qid": q["id"], "run": k, "run_id": run_id, "store_sha256": store_sha})
+                             meta={"qid": q["id"], "run": k, "run_id": run_id, "arm": arm, "store_sha256": store_sha})
             tape["arm"] = arm
             p = tape_path(run_dir, arm, q["id"], k)
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -221,10 +221,13 @@ def main(argv=None):
                 with open(p, "w") as f:
                     json.dump(tape, f, indent=1, default=str)
             with lock:
+                fresh = [st["usage"] for st in tape["steps"] if st["type"] == "model" and not st["usage"].get("cache_hit")]
+                fin = sum(u.get("input_tokens", 0) for u in fresh)
+                fout = sum(u.get("output_tokens", 0) + u.get("thinking_tokens", 0) for u in fresh)
                 spend[(arm, "runs")] += 1
-                spend[(arm, "in")] += tape["usage"].get("input_tokens", 0)
-                spend[(arm, "out")] += tape["usage"].get("output_tokens", 0) + tape["usage"].get("thinking_tokens", 0)
-                spend[(arm, "usd")] += tape.get("cost_usd") or 0
+                spend[(arm, "in")] += fin          # cached responses cost nothing and are left out
+                spend[(arm, "out")] += fout
+                spend[(arm, "usd")] += cost_usd(spec.model, {"input_tokens": fin, "output_tokens": fout}) or 0
                 done[(arm, tape["outcome"])] += 1
                 n = sum(done.values())
                 print(f"[{n}/{total}] {arm} {q['id']} r{k} {tape['outcome']} correct={sc['correct']} calls={tape['tool_calls']} "

@@ -12,6 +12,7 @@ or OPENAI_API_KEY with OPENAI_BASE_URL. Nothing here writes a key anywhere.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -55,6 +56,7 @@ PRICES = {
     "openai/gpt-oss-120b": (0.33, 0.71),
     "openai/gpt-oss-20b": (0.17, 0.36),
     "qwen/qwen3.8-27b": (0.80, 4.00),
+    "cerebras/qwen-3.8-27b": (0.99, 1.49),   # Cerebras price as research quoted it (claims row 82)
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
@@ -335,6 +337,153 @@ def _daily_cap_wait_s(text: str):
     return min(3 * 3600.0, h * 3600 + mi * 60 + se + 5)
 
 
+# ---------------------------------------------------------------- response cache, pacing, per-call log
+
+def _normalize_response(r) -> dict:
+    """The parts of a chat completion the loop uses, as plain JSON (what the cache stores)."""
+    ch = r.choices[0]
+    m = ch.message
+    tcs = [{"id": tc.id, "type": "function",
+            "function": {"name": tc.function.name, "arguments": tc.function.arguments or "{}"}}
+           for tc in (m.tool_calls or [])]
+    u = r.usage
+    det = getattr(u, "completion_tokens_details", None)
+    pdet = getattr(u, "prompt_tokens_details", None)
+    return {"content": m.content or "", "tool_calls": tcs, "finish_reason": ch.finish_reason or "",
+            "model": getattr(r, "model", None),
+            "usage": {"prompt_tokens": getattr(u, "prompt_tokens", 0) or 0,
+                      "completion_tokens": getattr(u, "completion_tokens", 0) or 0,
+                      "reasoning_tokens": (getattr(det, "reasoning_tokens", 0) or 0) if det else 0,
+                      "cached_prompt_tokens": (getattr(pdet, "cached_tokens", 0) or 0) if pdet else 0}}
+
+
+def cache_key(model, messages, kw) -> str:
+    """sha256 of (provider and model, messages, tools, parameters). Keys and base URLs are left out."""
+    params = {k: v for k, v in kw.items() if k not in ("api_key", "api_base", "num_retries")}
+    blob = json.dumps({"model": model, "messages": messages, "params": params}, sort_keys=True,
+                      separators=(",", ":"), ensure_ascii=False, default=str)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+class _Cache:
+    """One JSON file per model response under RXTWIN_CACHE_DIR (default eval/cache). A resumed or repeated
+    run reads a response from here instead of calling the model again. RXTWIN_CACHE=0 turns it off."""
+
+    def _dir(self):
+        return os.environ.get("RXTWIN_CACHE_DIR", "eval/cache")
+
+    def _on(self):
+        return os.environ.get("RXTWIN_CACHE", "1") != "0"
+
+    def get(self, key):
+        if not self._on():
+            return None
+        p = os.path.join(self._dir(), key[:2], key + ".json")
+        if os.path.exists(p):
+            with open(p) as f:
+                return json.load(f)
+        return None
+
+    def put(self, key, value):
+        if not self._on():
+            return
+        d = os.path.join(self._dir(), key[:2])
+        os.makedirs(d, exist_ok=True)
+        tmp = os.path.join(d, f".{key}.{os.getpid()}.{_threading.get_ident()}.tmp")
+        with open(tmp, "w") as f:
+            json.dump(value, f, sort_keys=True)
+        os.replace(tmp, os.path.join(d, key + ".json"))
+
+
+CACHE = _Cache()
+
+
+class _Pacer:
+    """Keeps each model under its per-minute limits, read from the provider's own response headers, and
+    spreads requests within the minute (some providers enforce the limit per second). Waits count as
+    provider backoff, so they do not count against the agent's wall limit."""
+
+    def __init__(self):
+        self.lock = _threading.Lock()
+        self.events = {}            # model -> list of (time, tokens)
+        self.limits = {}            # model -> (requests per minute, tokens per minute)
+
+    def wait(self, model, messages, tools):
+        est = len(json.dumps(messages, default=str)) // 3 + (len(json.dumps(tools)) // 3 if tools else 0)
+        while True:
+            with self.lock:
+                rpm, tpm = self.limits.get(model, (None, None))
+                now = time.monotonic()
+                ev = [e for e in self.events.get(model, []) if now - e[0] < 60]
+                self.events[model] = ev
+                toks = sum(e[1] for e in ev)
+                last10 = sum(e[1] for e in ev if now - e[0] < 10)
+                ok = True
+                if rpm and len(ev) + 1 > 0.8 * rpm:
+                    ok = False
+                if tpm and (toks + est > 0.8 * tpm or last10 + est > 0.8 * tpm / 6 + est * (last10 == 0)):
+                    ok = False
+                if ok:
+                    self.events[model].append((now, est))     # replaced by the real count in record()
+                    return
+            _backoff(1.0)
+
+    def record(self, model, usage, headers):
+        def num(name):
+            v = headers.get("llm_provider-" + name, headers.get(name))
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                return None
+        rpm, tpm = num("x-ratelimit-limit-requests-minute"), num("x-ratelimit-limit-tokens-minute")
+        if rpm is None:
+            rpm = num("x-ratelimit-limit-requests") if "groq" in model else None
+        if tpm is None and "groq" in model:
+            tpm = num("x-ratelimit-limit-tokens")
+        with self.lock:
+            if rpm or tpm:
+                self.limits[model] = (rpm, tpm)
+            ev = self.events.get(model, [])
+            if ev:
+                t, _ = ev[-1]
+                ev[-1] = (t, usage.get("prompt_tokens", 0) + usage.get("completion_tokens", 0))
+
+
+PACER = _Pacer()
+CALL_CONTEXT = _threading.local()      # run_id, arm, qid for the per-call log; set by the agent loop
+_LOG_LOCK = _threading.Lock()
+CALL_LOG_FIELDS = ["date_utc", "run_id", "arm", "qid", "model", "cache_hit", "prompt_tokens", "completion_tokens",
+                   "reasoning_tokens", "cached_prompt_tokens", "latency_s", "limit_requests_minute",
+                   "limit_tokens_minute", "remaining_tokens_minute", "remaining_tokens_day",
+                   "remaining_requests_day", "note"]
+
+
+def log_call(model, norm, headers, cache_hit, note=""):
+    """One row per model call in RXTWIN_CALL_LOG (default eval/spend_calls.csv): tokens and the provider's
+    rate-limit headers. Never writes a key."""
+    import csv
+    import datetime as _dt
+    path = os.environ.get("RXTWIN_CALL_LOG", "eval/spend_calls.csv")
+    if not path or path == "0":
+        return
+    u = norm.get("usage") or {}
+    h = lambda n: headers.get("llm_provider-" + n, headers.get(n, ""))
+    row = [_dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+           getattr(CALL_CONTEXT, "run_id", ""), getattr(CALL_CONTEXT, "arm", ""), getattr(CALL_CONTEXT, "qid", ""),
+           model, int(bool(cache_hit)), u.get("prompt_tokens", 0), u.get("completion_tokens", 0),
+           u.get("reasoning_tokens", 0), u.get("cached_prompt_tokens", 0), norm.get("latency_s", ""),
+           h("x-ratelimit-limit-requests-minute"), h("x-ratelimit-limit-tokens-minute"),
+           h("x-ratelimit-remaining-tokens-minute"), h("x-ratelimit-remaining-tokens-day"),
+           h("x-ratelimit-remaining-requests-day"), note]
+    with _LOG_LOCK:
+        new = not os.path.exists(path)
+        with open(path, "a", newline="") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(CALL_LOG_FIELDS)
+            w.writerow(row)
+
+
 class LiteLLMSession:
     """One session for Groq, Cerebras, OpenRouter, NVIDIA NIM, a local llama.cpp server or a vLLM endpoint,
     all through litellm.completion. The model string is LiteLLM's own, for example
@@ -361,17 +510,27 @@ class LiteLLMSession:
             self.kw["temperature"] = temperature
         self.tries = tries
 
-    def _call(self):
+    def _request(self):
         kw = dict(self.kw)
         if self.tools:
             kw["tools"] = self.tools
             kw["tool_choice"] = "auto"
+        return kw
+
+    def _call(self, kw):
         last = None
         i = 0
         daily_waits = 0
         while i < self.tries:
+            PACER.wait(self.model, self.messages, self.tools)
             try:
-                return self.litellm.completion(model=self.model, messages=self.messages, **kw), i
+                t0 = time.monotonic()
+                r = self.litellm.completion(model=self.model, messages=self.messages, **kw)
+                headers = (getattr(r, "_hidden_params", {}) or {}).get("additional_headers") or {}
+                norm = _normalize_response(r)
+                norm["latency_s"] = round(time.monotonic() - t0, 3)
+                PACER.record(self.model, norm["usage"], headers)
+                return norm, headers, i
             except Exception as e:                      # noqa: BLE001 - sorted by class name below
                 name = type(e).__name__
                 text = str(e)
@@ -404,23 +563,34 @@ class LiteLLMSession:
 
     def step(self) -> Turn:
         t0 = time.monotonic()
+        kw = self._request()
+        key = cache_key(self.model, self.messages, kw)
+        hit = CACHE.get(key)
+        if hit is not None:
+            log_call(self.model, hit, {}, cache_hit=True)
+            if hit.get("recovered"):
+                rc = hit["recovered"]
+                return self._recovered(ToolCall("", rc["name"], rc["args"]), time.monotonic() - t0, cached=True)
+            return self._turn(hit, 0, time.monotonic() - t0, cached=True)
         for attempt in range(3):
             try:
-                r, retries = self._call()
+                norm, headers, retries = self._call(kw)
                 break
             except ProviderError as e:
                 rec = _recover_tool_call(e.body)
                 if rec is not None:
+                    CACHE.put(key, {"recovered": {"name": rec.name, "args": rec.args}, "usage": {}})
+                    log_call(self.model, {"usage": {}}, {}, cache_hit=False, note="recovered tool call")
                     return self._recovered(rec, time.monotonic() - t0)
                 if e.body is None or attempt == 2:
                     raise
-        dt = time.monotonic() - t0
-        ch = r.choices[0]
-        m = ch.message
-        tcs = [{"id": tc.id, "type": "function",
-                "function": {"name": tc.function.name, "arguments": tc.function.arguments or "{}"}}
-               for tc in (m.tool_calls or [])]
-        keep = {"role": "assistant", "content": m.content or ""}
+        CACHE.put(key, norm)
+        log_call(self.model, norm, headers, cache_hit=False)
+        return self._turn(norm, retries, time.monotonic() - t0)
+
+    def _turn(self, norm, retries, dt, cached=False):
+        tcs = norm["tool_calls"]
+        keep = {"role": "assistant", "content": norm["content"]}
         if tcs:
             keep["tool_calls"] = tcs
         self.messages.append(keep)
@@ -432,13 +602,19 @@ class LiteLLMSession:
             except json.JSONDecodeError:
                 args = {"_unparsed": raw}
             calls.append(ToolCall(tc["id"], tc["function"]["name"], args if isinstance(args, dict) else {"_value": args}))
-        u = r.usage
-        det = getattr(u, "completion_tokens_details", None)
-        usage = {"input_tokens": getattr(u, "prompt_tokens", 0) or 0, "output_tokens": getattr(u, "completion_tokens", 0) or 0,
-                 "reasoning_tokens_in_output": (getattr(det, "reasoning_tokens", 0) or 0) if det else 0, "retries": retries}
-        return Turn(m.content or "", calls, usage, ch.finish_reason or "", dt)
+        u = norm["usage"]
+        usage = {"input_tokens": u.get("prompt_tokens", 0), "output_tokens": u.get("completion_tokens", 0),
+                 "reasoning_tokens_in_output": u.get("reasoning_tokens", 0), "retries": retries}
+        if cached:
+            usage["cache_hit"] = 1     # tokens are the original call's; no new call was made
+        return Turn(norm["content"], calls, usage, norm["finish_reason"], dt)
 
-    _recovered = OpenAICompatSession._recovered
+    def _recovered(self, call, dt, cached=False):
+        t = OpenAICompatSession._recovered(self, call, dt)
+        if cached:
+            t.usage["cache_hit"] = 1
+        return t
+
     add_tool_results = OpenAICompatSession.add_tool_results
     add_user = OpenAICompatSession.add_user
 
@@ -543,7 +719,7 @@ def open_session(spec: ModelSpec, system: str, user: str, tools: list[dict]):
     o = spec.options
     if spec.provider == "gemini":
         return GeminiSession(spec.model, system, user, tools, thinking_level=o.get("thinking_level"),
-                             max_output_tokens=o.get("max_output_tokens", 8192))
+                             max_output_tokens=int(o.get("max_output_tokens", 8192)))
     if spec.provider in ("groq", "litellm", "openai"):
         # 'groq:openai/gpt-oss-120b' is kept as a short form of 'litellm:groq/openai/gpt-oss-120b'.
         # 'openai:<model>' with OPENAI_BASE_URL is any OpenAI-compatible server (vLLM, llama.cpp).
@@ -558,7 +734,7 @@ def open_session(spec: ModelSpec, system: str, user: str, tools: list[dict]):
                 o = {**o, "api_key": "none"}          # local servers take any key
         return LiteLLMSession(model, system, user, tools, api_base=base, api_key=o.get("api_key"),
                               reasoning_effort=o.get("reasoning_effort"), temperature=o.get("temperature"),
-                              max_output_tokens=o.get("max_output_tokens", 8192))
+                              max_output_tokens=int(o.get("max_output_tokens", 8192)))
     if spec.provider == "anthropic":
         return AnthropicSession(spec.model, system, user, tools, effort=o.get("effort", "medium"))
     raise ProviderError(spec.provider)

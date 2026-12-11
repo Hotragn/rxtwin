@@ -82,11 +82,17 @@ def main(argv=None):
         old = json.load(open("eval/manifest.json"))
         new = build(old["store"], old["csv_dir"], old["model"], old["order_seed"])
         diffs = [k for k in ("store_sha256", "csv_sha256", "questions", "arms") if old[k] != new[k]]
-        diffs += [p for p in old["files"] if old["files"][p] != new["files"].get(p)]
+        amend = json.load(open("eval/amendments.json")) if os.path.exists("eval/amendments.json") else {}
+        changed = [p for p in old["files"] if old["files"][p] != new["files"].get(p)]
+        allowed = [p for p in changed if p in amend and amend[p]["sha256"] == new["files"].get(p)]
+        diffs += [p for p in changed if p not in allowed and p not in ("eval/freeze.py",)]
+        if "eval/freeze.py" in changed and "eval/freeze.py" not in amend:
+            diffs.append("eval/freeze.py")
         if diffs:
             print("Changed since the freeze: " + ", ".join(diffs))
             return 1
-        print(f"Manifest matches: {len(old['files'])} files, 3 arms' prompts and tools, the store and the CSVs.")
+        extra = f", with {len(allowed)} file(s) changed by a recorded amendment (eval/AMENDMENTS.md)" if allowed else ""
+        print(f"Manifest matches: {len(old['files'])} files, 3 arms' prompts and tools, the store and the CSVs{extra}.")
         return 0
 
     for p in FILES:

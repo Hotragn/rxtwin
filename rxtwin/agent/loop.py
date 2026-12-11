@@ -10,7 +10,7 @@ import hashlib
 import json
 import time
 
-from .providers import ModelSpec, ProviderError, backoff_wait_s, cost_usd, open_session
+from .providers import CALL_CONTEXT, ModelSpec, ProviderError, backoff_wait_s, cost_usd, open_session
 
 VERDICTS = ["SAME_PLANT", "SAME_REGISTRANT", "NO_SHARED_SOURCE", "UNKNOWN", "NOT_APPLICABLE"]
 
@@ -83,6 +83,8 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
         "tool_errors": 0,
         **(meta or {}),
     }
+    for k in ("run_id", "arm", "qid"):
+        setattr(CALL_CONTEXT, k, (meta or {}).get(k, ""))
     t0 = time.monotonic()
     w0 = backoff_wait_s()          # provider backoff sleeps are not the agent's time
     try:
