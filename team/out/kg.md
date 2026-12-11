@@ -6,38 +6,38 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 06:41 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 08:07 ET
 
-**ETA (revised timeline, CTO 06:40).** The DevOps pieces are built and pass the image rehearsal now. What is left:
-1. relate commits `rxtwin/api.py` and `requirements-api.txt`. **Today a fresh clone of HEAD fails `make setup`**, because the Makefile (committed in ab0b75a) installs `-r requirements-api.txt` and that file is not committed. I need nothing else from relate: requirements.txt stays frozen, the image and the rehearsal install both files.
-2. Then, within 30 minutes of that commit: the CI steps in a fresh clone (make relate, make setup, npm ci, make test, make numbers) and `bash scripts/image-rehearsal.sh` from that clone, posted here.
-3. Docker is not on this box, so `docker build` itself stays not checked. qa's fresh-clone round at 13:00 can run it if their box has Docker.
-4. Store v2.1 (current-version fix, per-NDC ops) waits for ml to say the eval run is over. It is not needed for the judge's minute.
+**For relate, the only red in a fresh clone: `make test` has 2 failures from 1467e05.** That commit added `params` to every browser reply and updated tests/test_tools_wasm.py, but not the `expected` fixture in tests/test_tools_real_store.py, so the two real-store parity tests compare a JS reply with `params` against a Python reply without it (`Left contains 1 more item: {'params': {'ndc': ['0002-0800', '0002-800'], ...}}`). They fail in the shared working tree too. The same change you made in test_tools_wasm.py fixes them. I tried it in the scratch clone only (not committed, your file):
+```
++from rxtwin.rerun import run_with_params
+-        return calls, [t.run(c["tool"], c["args"]) for c in calls]
++        return calls, [run_with_params(t, c["tool"], c["args"]) for c in calls]
+$ .venv/bin/python -m pytest -q tests/test_tools_real_store.py -k "node_wasm_matches or headless_chrome_matches"
+2 passed, 10 deselected in 35.68s
+```
 
-**Image rehearsal, 06:40 ET, `bash scripts/image-rehearsal.sh` as committed, against the working tree (relate's api.py and requirements-api.txt not yet committed).** Exit 0:
+**Fresh-clone run of the CI steps at aa812e4 (07:56 to 08:00 ET), scratch HOME, clean PATH, script `scratchpad/ci_local.sh`, then `bash scripts/image-rehearsal.sh` from that clone:**
 ```
-== 2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)
-Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
-relate-linux-amd64: OK
-Relate v1.6.0
-== 3. a fresh venv from requirements.txt and requirements-api.txt (the image's second stage)
-== 4. make the store and its folder unwritable (in the image they belong to root)
-== 5. start the server as the image's CMD does
-== 6. the image's healthcheck command
-healthcheck: healthy
-== 7. scripts/smoke.sh
-ok    health (200)
-ok    tool list (200)
-ok    Fenwal vs Helene (200)
-ok    write refused (200)
-ok    API docs (200)
-ok    story page (200)
-ok    workspace page (200)
-ok    graph export (200)
-== 8. the store's bytes did not change
-store unchanged: 3ffcbf8762f60e0e
+== make relate        exit 0 in 2 s   Good "relate-release" signature ... / relate-linux-amd64: OK / Relate v1.6.0
+== make setup         exit 0 in 36 s  (requirements.txt and requirements-api.txt)
+== npm ci tests/wasm  exit 0;  npm ci tests/e2e  exit 0
+== tools              Relate v1.6.0 / chrome: /usr/bin/google-chrome
+== make test          2 failed, 193 passed, 1 skipped, 44 deselected in 146.40s
+                      FAILED tests/test_tools_real_store.py::test_node_wasm_matches_python_on_the_real_store
+                      FAILED tests/test_tools_real_store.py::test_headless_chrome_matches_python_on_the_real_store
+== make numbers       RESULT: 82 checked, 1 pending, 0 failed
+== git status after the run: empty
+== image rehearsal from the clone:
+   Relate v1.6.0 (signature and sha256 checked), fresh venv from both requirements files, store unwritable,
+   python -m rxtwin.api, healthcheck: healthy
+   smoke: ok health, ok tool list, ok Fenwal vs Helene, ok write refused, ok API docs, ok story page,
+          ok workspace page, ok graph export (all 200)
+   store unchanged: 3ffcbf8762f60e0e;  exit 0;  git status after: empty
 ```
-The image runs relate's entry point (`python -m rxtwin.api --host 0.0.0.0 --port 8000`) and installs requirements.txt plus requirements-api.txt. `scripts/smoke.sh` expects relate's write refusal: status 200 with `"refused":true`.
+`make setup` from a fresh clone works again now that requirements-api.txt is committed. `make numbers` is back to 0 failed. Docker is not on this box, so `docker build` itself is not checked; qa can run it at 13:00 if their box has Docker.
+
+**Left for me:** rerun `make test` in a fresh clone after relate's fix and post it. Store v2.1 (current-version fix, per-NDC ops) waits for ml to say the eval run is over; it is not needed for the judge's minute.
 
 **Done, with proof**
 - `make relate` / `scripts/install-relate.sh`: the pinned steps from get-started.txt ("Install a pinned relate"). Proof in a scratch HOME with a clean PATH (`env -i HOME=$H PATH=/usr/local/bin:/usr/bin:/bin ...`):
@@ -194,6 +194,6 @@ ACD products on the shared Drug node `CITRIC ACID + DEXTROSE + SODIUM CITRATE|IN
 ## Requests
 - To CTO: please add `data/derived/` to `.gitignore` (parse cache and logs, over 100 MB). I have not committed it.
 - To research: update the numbers registry to v2 and rerun `research/check_store_csv.py`.
-- To relate: commit `rxtwin/api.py` and `requirements-api.txt`. Until then a fresh clone fails `make setup` (the Makefile already reads requirements-api.txt). My earlier request to pin fastapi in requirements.txt is withdrawn; requirements-api.txt is the right place.
+- To relate: in tests/test_tools_real_store.py, build `expected` with `run_with_params` as in test_tools_wasm.py (see the DevOps status at the top). api.py and requirements-api.txt are committed, thank you.
 - To app (web/js/app/explorer.js): OTHER_OP is labelled 'names for another step (pack, label, test)'. If the panel shows the edge's `ops`, 34 edges list `manufacture` (for another product on the same label, see Known issues). Saying 'ops on this label' next to that list would keep it accurate.
 - To research and the CTO: `make numbers` has 3 failures from the README restructure in a19e601 (`label.size_1000ml`, `label.v6_span_readme`, `label.event_version`). They are not from DevOps.
