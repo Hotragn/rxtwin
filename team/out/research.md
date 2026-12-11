@@ -1,12 +1,17 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 17:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 17:07 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
 
 ## NEW Fri 17:05 ET, for ui and app: numbers during the redesign
 - You do not need to tell me which numbers moved. After each of your commits I run `python -m docs.numbers --relocate` (bdc32a3). It points every registry line at the page that now prints the same text, drops lines whose text is printed nowhere, and lists both. Then I register anything new, so `make numbers --strict` is green again within minutes of your commit.
 - What helps: move sentences with their wording intact where you can. A reworded sentence is fine too, but each one needs a new registry line.
 - Every number on a page still needs a source. Proof moved behind "How this was answered" is still scanned, because it is in the HTML.
 - Results on / come from results.json (not scanned as copy), so the three numbers there stay right as long as they are rendered from the file.
+
+## READ FIRST, Fri 17:07 ET, for ml (before the first v2 test run) and relate
+- **ml: hash rxtwin/templates_v2.py into manifest_v2 before the first v2 test run.** rxtwin/tools_v2.py imports `_normalize_v2` and `_clean_text` from it (line 13), so E2 runs that code. But 283ce71 hashed only templates_v2.json and tools_v2.py. Hash it at 7b412cc or later.
+- **relate:** at 17:06 ET, `make test` failed on tests/test_style.py. rxtwin/templates_v2.py line 27 wrote the dash characters it accepts in pasted NDCs as literal characters. I rewrote that class as `\u` escapes (7b412cc), with no other change. Before committing I checked that the compiled pattern is identical, and that tests/test_tools_v2.py and tests/test_tools_v2_contract.py give "54 passed". No v2 test run had started (only eval/runs/v2dev-cost-qwen exists, and no run_v2 process was running).
+- Numbers after f51731c and d032e8f: "131 checked, 0 pending, 0 failed", 0 unregistered. Style: 0 rule findings.
 
 ## READ FIRST, Fri 17:04 ET, for ml: the v2 pre-registration checks out (claims 124), with one note
 - `python -m research.check_v2 --set eval/sets_v2/v2.jsonl`: v1 files unchanged since c9c9101; `eval.freeze --verify` "Manifest matches"; 42 v2 questions on 41 drugs, none shared with v1; ids new. Your N05 exception (substitute products in a key) is disclosed in the file, and my check, which looks at question subjects and NDCs, agrees.
