@@ -18,6 +18,16 @@ const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const [base, shotDir, which = 'chrome'] = process.argv.slice(2);
 fs.mkdirSync(shotDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A real click by selector that tries again when the page redraws the element between finding and
+// clicking it ("Node is detached from document"): the explorer redraws after each answer.
+async function click(page, sel, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await page.click(sel); } catch (err) {
+      if (i >= tries || !/detached|not clickable|no node found/i.test(String(err.message))) throw err;
+      await sleep(400);
+    }
+  }
+}
 const T0 = Date.now();
 const out = { base, browser: which, phase_s: {}, errors: [] };
 const mark = (n) => { out.phase_s[n] = Math.round((Date.now() - T0) / 100) / 10; };
@@ -112,7 +122,7 @@ for (const where of ['', 'app/']) {
   const runs = {};
   for (const id of ids) {
     const before = JSON.stringify(await readResults(page));
-    await page.click(`[data-qa="preset"][data-preset="${id}"]`);
+    await click(page, `[data-qa="preset"][data-preset="${id}"]`);
     await waitFor(page, async () => {
       const now = await readResults(page);
       return JSON.stringify(now) !== before && now.some((x) => x.hash) ? true : null;
@@ -123,13 +133,13 @@ for (const where of ['', 'app/']) {
   // Check your own: type, pick the Fenwal option, run.
   let own = null;
   if (await page.$('[data-qa="own-input"]')) {
-    await page.click('[data-qa="own-input"]');
+    await click(page, '[data-qa="own-input"]');
     await page.type('[data-qa="own-input"]', 'fenwal');
     const opt = await waitFor(page, () => page.$('[data-qa="own-option"][data-ndc="0942-0641"]'), 15000);
     if (opt) {
       const before = JSON.stringify(await readResults(page));
       await opt.click();
-      if (await page.$('[data-qa="own-run"]')) await page.click('[data-qa="own-run"]');
+      if (await page.$('[data-qa="own-run"]')) await click(page, '[data-qa="own-run"]');
       await waitFor(page, async () => (JSON.stringify(await readResults(page)) !== before ? true : null), 20000);
       await sleep(500);
       own = await readResults(page);
@@ -148,7 +158,7 @@ for (const where of ['', 'app/']) {
   const checkTab = await page.$('[data-qa="tab"][data-tab="check"]');
   if (checkTab) { await checkTab.click(); await sleep(600); }
   if (await page.$('[data-qa="preset"][data-preset="fenwal-helene"]')) {
-    await page.click('[data-qa="preset"][data-preset="fenwal-helene"]');
+    await click(page, '[data-qa="preset"][data-preset="fenwal-helene"]');
     await waitFor(page, () => page.$('[data-qa="explorer"] [data-qa="node"]'), 30000);
   }
   const nodes = () => page.$$eval('[data-qa="explorer"] [data-qa="node"]', (els) => els.map((e) => ({ key: e.dataset.key, label: e.dataset.label })));
@@ -158,10 +168,10 @@ for (const where of ['', 'app/']) {
   if (ex.nodes_before.length) {
     const key = (ex.nodes_before.find((n) => n.key === 'P0942-0641') ?? ex.nodes_before[0]).key;
     ex.clicked = key;
-    await page.click(`[data-qa="explorer"] [data-qa="node"][data-key="${key}"]`);
+    await click(page, `[data-qa="explorer"] [data-qa="node"][data-key="${key}"]`);
     ex.props = await waitFor(page, async () => (await page.$eval('[data-qa="node-props"]', (e) => e.innerText.trim())) || null, 10000);
     if (await page.$('[data-qa="expand"]')) {
-      await page.click('[data-qa="expand"]');
+      await click(page, '[data-qa="expand"]');
       await waitFor(page, async () => ((await nodes()).length > ex.nodes_before.length ? true : null), 15000);
     }
     ex.nodes_after = await nodes();
