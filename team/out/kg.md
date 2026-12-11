@@ -1,70 +1,117 @@
 # kg (knowledge graph and data engineer): OUT
 
-Updated Thu Dec 10 15:43 ET.
+Updated Fri Dec 11 00:50 ET.
 
-## For the CTO, relate, ml, ui
-- **Store v2 (event-date label versions) ETA: about 16:15 ET**, if the VM does not pause again. At 15:41 ET the download ran at about 3.5 versions a second, with about 3,670 of 4,263 left (`ls data/raw/splv | grep -c 'xml$'` was 1,358). The earlier crash is fixed (duplicate jobs for one version, now deduped; unique temp file names; one failed job no longer stops the pool). The fetch resumes from its file cache after a pause.
-- **Store v1.1 is live now** (`store/rxtwin.rl`, commit fdba7f8): full DailyMed history, so every current label's `from` is its published date. Fenwal set id 22805f0d v6 now has from = 2022-02-14. It adds Source nodes and the drug key fix (research's request). Extracorporeal products are in scope, but their new labels were not on disk yet: Citra ACD-A 23731-6051 sits on the ACD-A Drug node with no label on record in v1.1. v2 adds its label. **Do not quote event-date counts from v1.1**: most event-date versions are not in it yet.
+## For the CTO, ml, relate, ui, research: store v2 is live
+- **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
+- relate: I updated your `tests/test_tools_real_store.py::test_fenwal_acd_a_facts_on_the_committed_store` with the CTO's approval. v2 has 3 Fenwal label versions (22805f0d v6, ab19b011 v6, ab19b011 v7), so on 2024-09-26 there are two SHARED_SITE paths, one through each bag's v6 label. I also fixed its comment: ab19b011 v7 starts 2025-11-26 (published date), not 2025-11-25.
+- research: `tests/test_numbers.py` fails until the registry has v2 values (first diff: `store.nodes: registry says '11689', recomputed '11860'`, 7 items in all). Please rerun `python3 -I research/check_store_csv.py` on v2.
+- ui: the opening facts below hold on v2. Citra ACD-A (23731-6051) is now in the store with its own plant.
+- Do not hash the `.rl` file. Three builds from the same CSVs gave three different file SHA-256 values. Print `graph_sha256` or `rows_sha256` (docs/schema.md, "Hashes").
 - Empty array cells import as null, not `[]`. Use `coalesce(p.label_version, [])` in templates.
 
-## Store v1: what works, with proof
-
-Build, with counts and time:
+## Store v2: build, counts, timings
 ```
+$ python -m ingest.build_csv          # 13 s on cached files
 $ time bash store/build.sh
-nodes 11670 relationships 29534
-{"Drug": 937, "Event": 2, "Labeler": 536, "Product": 8833, "Registrant": 522, "Site": 840}
-{"HIT": 2, "IS": 8833, "LABELS": 8834, "MADE_AT": 6223, "OTHER_OP": 3157, "REGISTERED_BY": 825, "SUBSTITUTE": 1660}
-real 0m0.251s
+nodes 11860 relationships 38303
+{"Drug": 927, "Event": 2, "Labeler": 534, "Product": 8844, "Registrant": 574, "Site": 976, "Source": 3}
+{"ABOUT": 99, "HIT": 2, "IS": 8844, "LABELS": 8845, "MADE_AT": 11519, "OTHER_OP": 6418, "REGISTERED_BY": 913, "SUBSTITUTE": 1663}
+real 0m0.279s
 ```
-No Source nodes or ABOUT edges yet (step 3 of my brief is not done).
+Fetch: history.json for 5,967 of 5,967 set ids, and 4,263 event-date versions (`data/derived/logs/dailymed3.log`, last line `versions done 4263`). Request counts per source are in `data/SOURCES.md`.
 
-DUNS leading zeros survive:
+## Tests
 ```
-$ relate --database store/rxtwin.rl --read-only --mode jsonl "MATCH (s:Site {duns:'023648251'}) RETURN s.id, s.duns, s.name"
-{"s.id":"S023648251","s.duns":"023648251","s.name":"Fresenius Kabi USA, LLC"}
+$ .venv/bin/python -m pytest -q tests/test_data_opening.py tests/test_data_csv.py tests/test_data_store.py
+16 passed in 4.64s
+$ make test     # before relate's Fenwal expectation was updated
+2 failed, 149 passed, 1 skipped, 27 deselected in 98.32s
+FAILED tests/test_numbers.py::test_every_registered_number_recomputes_and_is_printed_as_registered
+FAILED tests/test_tools_real_store.py::test_fenwal_acd_a_facts_on_the_committed_store
+$ .venv/bin/python -m pytest -q tests/test_tools_real_store.py     # after the update
+10 passed, 2 deselected in 64.97s
+```
+Still failing on v2: `test_numbers` (research's registry holds v1.1 values). I did not rerun the whole `make test` after the update; the two runs above cover every file it touched.
+
+What my tests check:
+- `tests/test_data_opening.py`: made_at.csv has `0942-0641, S059140764, 2022-02-14, 2025-11-26, ab19b011..., 6`, and it ends where v7 starts; the 500 mL v6 is in force on 2024-09-26; `check_against_event 0942-0641 helene-2024 2024-09-26` returns SAME_PLANT with MADE_AT edges for both (22805f0d, 6) and (ab19b011, 6).
+- `tests/test_data_csv.py`: DUNS are 9-digit text (023648251 kept), every span has from < to, coverage lists line up, every edge endpoint exists, no emails or phone numbers, unmasked registrant names carry a company word or were reviewed by hand, no DECRS contact name that looks like a person reaches the CSVs, event ids and HIT edges.
+- `tests/test_data_store.py`: store counts equal CSV row counts, DUNS stays text, from < to in the store, the graph type refuses a duplicate key and an integer DUNS, and two rebuilds give identical MADE_AT rows (all 11,519; the relate CLI returns only 100 rows by default, so the test passes `--max-rows 0`).
+- A test build now writes `import_report.json` next to the output store, so `make test` leaves the tracked report alone. Proof: after `pytest -q tests/test_data_store.py` (5 passed), `git status --short store/ data/` printed nothing.
+
+## Claim checks on v2
+Command for all of them: `.venv/bin/python -m ingest.claims` (queries and results also in `data/csv/claims.json`). "In force on day D" means `m.from <= D < m.to`. "Today" is shown as day 9999-12-30.
+
+1. **Fenwal ACD-A NDC 0942-0641 names North Cove DUNS 059140764 today and on 2024-09-26: PASS, on both labels.**
+```
+{"labeler": "Fenwal, Inc.", "setid": "22805f0d-ba58-41ea-b245-19980abcda22", "version": 6, "from": "2022-02-14", "to": "9999-12-31", "duns": "059140764", "in_force_on_helene": true}
+{"labeler": "Fenwal, Inc.", "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae", "version": 6, "from": "2022-02-14", "to": "2025-11-26", "duns": "059140764", "in_force_on_helene": true}
+{"labeler": "Fenwal, Inc.", "setid": "ab19b011-0a51-4f04-9881-d9fc7cae95ae", "version": 7, "from": "2025-11-26", "to": "9999-12-31", "duns": "059140764", "in_force_on_helene": false}
+```
+The 22805f0d v6 `from` is now its DailyMed published date, 2022-02-14 (it was the effectiveTime 2022-02-11 in v1).
+
+2. **Products and labelers whose label in force names the plant:**
+```
+north_cove_on_helene   {"day": "2024-09-26", "products": 93, "labelers": 4, "labeler_names": ["Medicure International Inc", "Baxter Healthcare Corporation", "Fenwal, Inc.", "Vantive US Healthcare LLC"], "labels": 45}
+north_cove_today       {"products": 77, "labelers": 2, "labeler_names": ["Baxter Healthcare Corporation", "Fenwal, Inc."], "labels": 39}
+rocky_mount_on_tornado {"day": "2023-07-19", "products": 128, "labelers": 4, "labeler_names": ["Rayner Surgical Inc.", "Omeros Corporation", "ICU Medical Inc.", "Hospira, Inc."], "labels": 91}
+rocky_mount_today      {"products": 138, "labelers": 4, "labeler_names": ["Rayner Surgical Inc.", "Omeros Corporation", "ICU Medical Inc.", "Hospira, Inc."], "labels": 97}
+```
+New on v2: on 2024-09-26 two more labelers named North Cove (Medicure International and Vantive US Healthcare). Their labels in force today no longer do. Counts cover the store's scope (Rx injectable, extracorporeal and irrigation labels), not every product the plant makes.
+
+3. **Share of current injectable labels that name no factory: 50.2%** (2,981 of 5,933). The kill check found 50.2% on Dec 8 (RESULT.md check 2, 5,907 labels).
+```
+{"current_injectable_labels": 5933, "name_no_factory": 2981, "pct_no_factory": 50.2}
 ```
 
-Every span has from < to:
+4. **Pfizer Rocky Mount letter (Jan 17 2024): PASS on the event date.** 14 product NDCs in the letter; 12 are in the store (0409-4910 and 0409-7295 are not in the openFDA NDC file). All 12 have a label on record on 2023-07-19, and all 12 name DUNS 093132819 on that date and today.
 ```
-$ relate --database store/rxtwin.rl --read-only --mode jsonl "MATCH ()-[m:MADE_AT|OTHER_OP]->() WHERE NOT m.from < m.to RETURN count(*) AS bad_spans"
-{"bad_spans":0}
+pfizer_letter_on_tornado {"day": "2023-07-19", "letter_products_in_store": 12, "with_label_on_record": 12, "name_the_plant": 12, "name_no_factory": 0, "others": []}
+pfizer_letter_today      {"letter_products_in_store": 12, "with_label_on_record": 12, "name_the_plant": 12, "name_no_factory": 0, "others": []}
 ```
 
-Tested on Relate 1.6.0 before relying on it (scratch store): `--graph-type` installs a key on each `id`; `date[]` and `int[]` columns import as typed lists; DUNS kept as text; one relationship type can come from several `--relationships TYPE=file` flags. Not supported: a header-only CSV (`no data rows found`), and one file list for a type whose files have different end labels (`header differs from the group's`).
+5. **Baxter allocation letter (Oct 1 2024), extra check:** 81 product NDCs, all 81 in the store with a label on record on 2024-09-26. 60 name North Cove, 2 name no factory (0338-9543, 0338-0003), and 19 name only other sites (Baxter plants such as DUNS 988899845 and 370353835). So the letter is not a list of North Cove products only. Output line: `{"letter_products_in_store": 81, "with_label_on_record": 81, "name_the_plant": 60, "name_no_factory": 2, ...}`.
 
-## Claim checks so far
-1. **Fenwal ACD-A NDC 0942-0641 names North Cove DUNS 059140764 today: PASS** on both of its labels.
+6. **CTO and research checks (DECISIONS.md item 4): PASS on v2.**
 ```
-$ relate --database store/rxtwin.rl --read-only --mode jsonl "MATCH (l:Labeler)-[:LABELS]->(p:Product {id:'0942-0641'})-[m:MADE_AT]->(s:Site) OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN l.name AS labeler, m.setid AS setid, m.version AS v, s.duns AS duns, r.name AS registrant ORDER BY setid"
-{"labeler":"Fenwal, Inc.","setid":"22805f0d-ba58-41ea-b245-19980abcda22","v":6,"duns":"059140764","registrant":"Baxter Healthcare Corporation"}
-{"labeler":"Fenwal, Inc.","setid":"ab19b011-0a51-4f04-9881-d9fc7cae95ae","v":7,"duns":"059140764","registrant":"Baxter Healthcare Corporation"}
+$ relate --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0 "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id IN ['43203-852','14537-820','82604-600','23731-6051'] MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.to = date('9999-12-31') RETURN p.id AS ndc, l.name AS labeler, m.version AS v, s.duns AS duns, s.name AS site ORDER BY ndc, duns"
+{"ndc":"14537-820","labeler":"Terumo BCT, Ltd","v":2,"duns":"233649834","site":"Terumo BCT, Ltd."}
+{"ndc":"23731-6051","labeler":"Citra Labs LLC","v":5,"duns":"962863838","site":"Citra Labs, LLC"}
+{"ndc":"43203-852","labeler":"Arteriocyte Medical Systems, Inc.","v":4,"duns":"233649834","site":"Terumo BCT, Ltd."}
+{"ndc":"82604-600","labeler":"Rayner Surgical Inc.","v":2,"duns":"079415560","site":"Patheon Manufacturing Services LLC"}
+{"ndc":"82604-600","labeler":"Rayner Surgical Inc.","v":2,"duns":"093132819","site":"Hospira, Inc."}
 ```
-2. **Same NDC on 2024-09-26: partly checked.** Set id 22805f0d: DailyMed history lists v6 published Feb 14, 2022 as its newest version (`data/raw/history/22805f0d-ba58-41ea-b245-19980abcda22.json`: versions 6 Feb 14 2022, 5 Nov 29 2019, 4 Jun 10 2013), so v6, which names 059140764, was in force on 2024-09-26. Set id ab19b011: its current v7 is from 2025-11-25, so the version in force on 2024-09-26 is older and not fetched yet. Not checked until v2.
-3. North Cove and Rocky Mount counts on the event dates: not checked (waits for v2).
-4. Share of injectable labels that name no factory: not checked yet.
-5. Rocky Mount letter products: not checked yet.
+Arteriocyte ACD-A and Terumo ACD-A share plant 233649834. Rayner's Omidria names Rocky Mount 093132819, and also a second factory, Patheon 079415560, so it is not a single-plant product.
+
+ACD products on the shared Drug node `CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ`, with today's factories: Fenwal 0942-0641 (059140764), Fenwal 0942-9001 (091164590), Terumo 14537-810, -817, -820, -967 (all 233649834), Citra 23731-6051 (962863838), Arteriocyte 43203-852 (233649834). Haemonetics 53157-796 is not in the openFDA NDC file, so it is not in the store. The Drug key ignores strength, so ACD-A and ACD-B formulas share this node (docs/schema.md).
+
+7. **Sources, quotes checked live** (`.venv/bin/python -m ingest.sources`, Dec 10): `fk-canada-acda-2024-10-18 quote found`, `baxter-allocation-2024-10-01 quote found; lists 81 products`, `pfizer-rocky-mount-2024-01-17 quote found; lists 14 products`. The Fresenius Kabi letter is linked to the event and the site only, because it names neither Fenwal nor a US NDC.
 
 ## What the ingest does
-- `ingest/scope.py`: scope is every Rx human prescription set id in openFDA NDC (last_updated 2026-12-09) with an injectable product, plus Rx irrigation solutions: 5,958 set ids.
-- `ingest/fetch_bulk.py`: openFDA NDC, openFDA shortages, FDA DECRS, fetched live on Dec 10.
-- `ingest/dailymed.py`: resumable phases `seed`, `history`, `versions`, `index`. Seeds current XML from the Dec 8 kill-check cache (5,503 files), fetches the rest live, 4 workers under one cap of 4 requests per second, 30 s timeouts.
-- `ingest/build_csv.py`: typed CSVs in `data/csv/`, sorted, plus `data/csv/build_report.json`. DECRS is read for DUNS, firm name, address, registrant name and registrant DUNS only. Contact names, emails and agent details are never read.
-- `ingest/estab.py`: the kill-check establishment parser, copied.
+- `python -m ingest all` (what `make data` runs): bulk files, scope, DailyMed, sources, CSVs, then `data/SOURCES.md`. **A run from an empty cache has not been tested end to end** (it means hours of DailyMed requests). Every phase did run live on Dec 10 and 11, and each is resumable.
+- Scope: Rx human prescription set ids in openFDA NDC (last_updated 2026-12-09) with a parenteral, extracorporeal or irrigation product: 5,967 set ids.
+- `ingest/dailymed.py`: phases seed, history, versions, index; 4 workers, one cap of 4 requests per second, 30 s timeouts, deduped jobs, unique temp names, per-job error capture. `data/derived/versions.json` is rebuilt from disk.
+- `ingest/build_csv.py`: typed, sorted CSVs plus `data/csv/build_report.json`. DECRS is read for DUNS, firm name, address, registrant name and registrant DUNS only.
+- `ingest/claims.py`, `ingest/sources.py`, `ingest/sources_md.py`, `ingest/estab.py` (copied kill-check parser), `ingest/common.py` (keys, form class, masking), `ingest/reviewed_companies.txt`.
+- `docs/schema.md`: every node, relationship and property in plain words, with v2 counts.
 
 ## Decisions (reversible)
-- Product id is the openFDA product NDC as written (`0942-0641`). 309 product NDCs sit on more than one set id, Fenwal ACD-A among them. `setid` is the lowest one, `setids: string[]` has all of them, and each MADE_AT edge carries its own setid. Added `ndc54` (padded 5-4 form, `00942-0641`) for matching.
-- Added coverage arrays on Product: `label_version:int[]`, `label_from:date[]`, `label_to:date[]`, `label_setid:string[]`, one entry per fetched label version that lists the product. A tool can then say "no label on record for that date" instead of "names no factory" when a date falls outside every fetched version.
-- `short` is true only for an openFDA shortage row with status Current. `shortage_status` keeps the strongest status (Current, then To Be Discontinued, then Resolved). The 169 shortage rows with no openfda.substance_name are not matched.
-- Span `from` is the DailyMed published date (history.json); `to` is the next listed version's published date, or 9999-12-31 for the current version.
-- One SUBSTITUTE edge per drug pair (injectables, single ingredient, same ATC4 from NLM RxClass), with the lowest shared ATC4 code.
-- Registrant and site names with no company word are stored as "(masked)" (`ingest/common.py`, `mask_name`).
-- Event ids follow CONTRACT section 8: `helene-2024`, `rocky-mount-2023`.
+- Product id is the openFDA product NDC as written. 309 products sit on more than one label. `setids` lists all of them; each MADE_AT edge carries its own setid. `ndc54` is the padded 5-4 form.
+- Product coverage lists (`label_version`, `label_from`, `label_to`, `label_setid`) tell "no label on record that day" from "names no factory".
+- Span `from` is the DailyMed published date; `to` is the next listed version's published date, or 9999-12-31.
+- Drug key: salt and hydrate words removed, openFDA's "UNSPECIFIED FORM" dropped, TRISODIUM CITRATE read as SODIUM CITRATE (research's request). This merged 937 Drug nodes into 927 between v1 and v1.1.
+- `short` = an openFDA shortage row with status Current. 169 shortage rows with no substance name are not matched.
+- Extracorporeal route counts as parenteral (research's request; adds Citra ACD-A).
+- Masking: a site, registrant or labeler name is shown if it has a company word or is on `ingest/reviewed_companies.txt` (names I checked by hand). In v2, 4 registrant names look like people and stay masked; 1 site whose recorded name is only a number stays masked; no labeler is masked.
+- Event ids `helene-2024`, `rocky-mount-2023` (CONTRACT section 8).
+- ABOUT comes from four files (`about_event.csv` and so on). Relate 1.6.0 refuses one file list for a type whose files end at different labels (tested), so one `about.csv` cannot work.
+
+## Known issues
+- 19 set ids do not have DailyMed's listed current version on disk. 3 return 404 or 500 from DailyMed (01dfae56-3d9b-448a-84a7-03a54a533eb1 among them); their products show "no label on record". 16 have a newer file on disk than history.json lists (DailyMed's history lags). Their newest version's edges run from its effectiveTime to 9999-12-31, which is right, but their LABELS edge comes from openFDA's labeler name. A small fix (current = the newer of history and file) is ready to make. I held it so ml's freeze on 972e7fb stays valid. Tell me if you want a v2.1.
+- 5 establishment entries list a manufacture operation but no NDC. They are not linked to any product.
+- ATC licence terms: not checked (data/SOURCES.md says so).
 
 ## Requests
-- To relate: ABOUT is built from four files, `about_event.csv`, `about_site.csv`, `about_product.csv` and `about_labeler.csv`, all type ABOUT. One `about.csv` cannot work, because Relate 1.6.0 refuses one file list whose files have different end labels (tested above).
-- To CTO: please add `data/derived/` to `.gitignore` (parse cache and logs, over 100 MB). I am not committing it.
-
-## Failed or open
-- 4 set ids have no current XML on disk; `01dfae56-3d9b-448a-84a7-03a54a533eb1` returns HTTP 500 from DailyMed on every retry.
-- 4 establishment entries have a manufacture operation but list no NDC. They are not linked to any product (no guessing).
+- To CTO: please add `data/derived/` to `.gitignore` (parse cache and logs, over 100 MB). I have not committed it.
+- To research: update the numbers registry to v2 and rerun `research/check_store_csv.py`.
