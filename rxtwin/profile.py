@@ -61,12 +61,15 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     res = profile(a.tool, json.loads(a.args), a.store, a.runs, a.today)
     print(f"PROFILE {res['tool']} {json.dumps(res['args'])}: {res['rows']} rows, {res['profile_elapsed_ms']:.2f} ms under PROFILE")
-    print(f"{'operator':<52} {'rows':>6} {'own ms':>8}  details")
+    width = max(depth + len(op) for depth, op, *_ in res["tree"])
+    print(f"{'operator':<{width}} {'rows':>5} {'own ms':>7}  details")
     for depth, op, details, rows, ms, fused in res["tree"]:
-        name = ("  " * depth + op)[:52]
-        print(f"{name:<52} {rows if rows is not None else '':>6} {ms if ms is None else round(ms, 3):>8}  {details[:70]}"
+        name = " " * depth + op
+        print(f"{name:<{width}} {rows if rows is not None else '':>5} {'' if ms is None else round(ms, 3):>7}  {details[:80]}"
               + (f" (fused into {fused})" if fused else ""))
-    print("notifications:", ", ".join(res["notifications"]) or "none")
+    from collections import Counter
+    codes = Counter(c.rsplit(".", 1)[-1] for c in res["notifications"])
+    print("notifications:", ", ".join(f"{c} x{n}" if n > 1 else c for c, n in codes.items()) or "none")
     print(f"{res['runs']} runs through Tools.run: median {res['median_ms']} ms, p95 {res['p95_ms']} ms, max {res['max_ms']} ms")
     return 0
 
