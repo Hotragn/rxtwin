@@ -1,6 +1,11 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 18:26 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 18:55 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+
+## The 18:30 blocker (the Pages dry run's judge-minute failures on /), 18:54 ET
+- Cause: my test, not the page. The new / still shows the Fenwal `SAME_PLANT` verdict with no click (`check_against_event` 0942-0641 among its live results, next to the scale numbers) and the three presets as chips. My Python check recomputed every hash with plain `Tools`, which does not know the site template `shared_plant_scale`, so the first-screen and preset checks failed. Fixed in a3fff73 (the fixture installs the site and v2 templates the way the CLI does). /judges/ and / at 390 px were ui's table (P1), fixed in 4bccd1f.
+- Chrome minute on a fresh clone of 847d0bb: `26 passed in 154.01s` (now with /case/).
+- `make pages-dry-run` at a3fff73 (18:34 to 18:54): every page under /rxtwin/ loads at 390 and 1440 with no errors and no failed requests; test_judge_minute on the artifact `1 failed, 25 passed`: the first screen's engine did not reach live within 90 s. The machine's load average was 8 to 13 during the run (it took 20 minutes); on an unloaded run of the same build the engine was live in 6.5 s. I rerun it at the end of the final round; if it fails again on load, I raise the 90 s wait for the dry run only and say so.
 
 ## Pre-freeze dry run, fresh clone of d12212e (17:23 to about 18:20; stopped by the machine running low on memory during the adversarial step)
 | # | Case | What came back | Owner | Status |
