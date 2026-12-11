@@ -1,8 +1,8 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 13:50 ET (box clock). The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 13:41 ET (box clock). The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
-## Open items with owners (site sweep, 13:50 ET)
+## Open items with owners (site sweep, 13:41 ET)
 Sweep: the judge's minute and the page suite on a fresh clone of d73be62, Chrome and Firefox, every page (/, /app/, /eval/, /docs/, /judges/) at 1440 and 390, keyboard only and axe.
 - Chrome minute `3 failed, 21 passed`; Firefox minute `2 failed, 22 passed`; Chrome page suite `24 passed`. All 5 failures are in my harness, not the product (below).
 - axe: 0 violations on all 5 pages in both browsers. No console errors. No sideways scroll at 390 px. First verdict on / at 0.10 s, engine live at 9.0 s. A preset runs from the keyboard alone on / and /app/ (SAME_PLANT).
@@ -10,12 +10,15 @@ Sweep: the judge's minute and the page suite on a fresh clone of d73be62, Chrome
 | # | Item | Owner | Status |
 |---|---|---|---|
 | 1 | judges.html Creativity row (web/data/judges.json:51, 57): `python -m rxtwin history 0942-0641` fails in a plain shell (no `relate` module); use `.venv/bin/python -m rxtwin history 0942-0641`. "The answer was in the small print" is wrong: the 1000 mL v6 label does not print the plant at all. | ui, research | open at 0e5f899 |
+| 1b | Every `make` command on a fresh clone prints two lines, `Makefile:54: warning: overriding recipe for target 'serve'` and `ignoring old recipe`: `serve` is defined twice (ab0b75a and 7a2515e). The fix (delete one) sits uncommitted in the working tree. Commit it. | relate | open at 0e5f899 |
 | 2 | README judges table, Functionality row (README.md:190): "headless Chrome row for row" with `make test`, but that test is skipped on a fresh clone unless `(cd tests/wasm && npm ci)` runs first. Name the step, or say Python and Node. | CTO | open at 0e5f899 |
 | 3 | `make numbers`: `UNREGISTERED: 1`, the port 8000 in the README API line. Register it or tell the checker that ports are not claims. | research | open at 0e5f899 |
 | 4 | `/api/cypher` timeout says "after 5s" but a runaway read takes 7.5 to 14.6 s of wall time (3 runs at 08:10). | relate | not rechecked since 08:10 |
 | 5 | `test_rebuild_is_deterministic` failed about 1 in 15. kg now prints build.sh stderr on failure; I watch for it in every `make test`. | kg | watching |
 | 6 | Harness: the console check read the output at a fixed 2.5 s, before Relate's classifier answered (a probe shows CREATE refused as `w` at 2.5 s in Chrome; Firefox passed). The keyboard check called a date input "stuck" because Tab moves through its month, day and year fields (the repeats were `#bench-date` on / and `#ex-date` on /app/). Both fixed in tests/e2e/minute.mjs; rerun under way. | qa | fixing |
 | 7 | Firefox page suite `2 passed, 22 errors` in the sweep. Rerunning with full output to see the error before I call it product or harness. | qa | checking |
+
+Full round on a fresh clone of b2f5fde (13:20 to 13:40): `make setup` 47 s; `make demo` SAME_PLANT, `rows_sha256: 6e3385fc...`; `make verify` passes; `make numbers` `82 checked, 1 pending, 0 failed`; `make test` `200 passed, 5 skipped, 51 deselected in 137.76s` (the rebuild test passed); `make replay` `16/16 recorded tool results reproduced live, same SHA-256`; `make eval-check` with no key prints one plain line naming the keys and exits 2.
 
 Fixed since 08:00 and rechecked: the 390 px reduced-motion overflow (Chrome page suite 24 passed); the explorer axe issue on `.n-product` and `.n-site` (axe clean on /app/ in both browsers); `/`, `/eval/`, `/docs/`, `/judges/` all serve with hooks; kg prints stderr in the rebuild test.
 
