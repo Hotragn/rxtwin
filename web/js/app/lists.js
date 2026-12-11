@@ -3,7 +3,7 @@
 
 import { h, rowsTable, verdictChip, VERDICTS } from '../ui.js';
 import { runTool, whatIf } from '../engine.js';
-import { tidy, sameProduct, badDate, dateNote, explain } from './inputs.js';
+import { tidy, sameProduct, badDate, dateNote, explain, longDate } from './inputs.js';
 import { howAnswered } from './answered.js';
 import { qaHash, qaCall } from './check.js';
 import { app } from './state.js';
@@ -257,4 +257,135 @@ export function mountOffline(root) {
   }
   run.addEventListener('click', go);
   return { prefill(d, on) { plant.value = d; if (on) date.input.value = on; go(); } };
+}
+
+// ---------- Check a whole letter or list (check_list)
+
+// Real lists, from docs/sources.md: the 14 product NDCs in Pfizer's Rocky Mount letter (Jan 17 2024,
+// hosted by FDA), and the ACD-A labels in the store (section 4).
+const LISTS = [
+  { id: 'rocky-letter', title: "Pfizer's Rocky Mount letter, 14 NDCs", against: 'event', event: 'rocky-mount-2023',
+    source: 'https://www.fda.gov/media/175558/download',
+    ndcs: ['00409-1141', '00409-1775', '00409-2344', '00409-3294', '00409-3299', '00409-4092', '00409-4910', '00409-5555', '00409-5820', '00409-6625', '00409-7295', '00409-7391', '00409-9104', '00409-9157'] },
+  { id: 'acd-a', title: 'ACD-A labels against Hurricane Helene', against: 'event', event: 'helene-2024',
+    ndcs: ['0942-0641', '0942-9001', '14537-820', '43203-852', '23731-6051'] },
+];
+
+export function readNdcs(text) {
+  const ndcs = []; const skipped = [];
+  for (const raw of String(text ?? '').split(/[\n,;\t|]+|\s{2,}/)) {
+    const c = tidy(raw);
+    if (!c || /^ndc$/i.test(c)) continue;
+    if (!NDCISH.test(c.replace(/\s+/g, ''))) { skipped.push(`"${c}" is not an NDC`); continue; }
+    const v = c.replace(/\s+/g, '');
+    const twin = ndcs.find((x) => sameProduct(x, v));
+    if (twin) { skipped.push(`${v} repeats ${twin}`); continue; }
+    ndcs.push(v);
+  }
+  return { ndcs, skipped };
+}
+
+export function mountWholeList(root) {
+  const ta = h('textarea', { id: 'wl-ndcs', spellcheck: 'false', rows: 6, 'aria-describedby': 'wl-hint', 'data-qa': 'list-input' });
+  const mode = h('fieldset', { class: 'seg' }, h('legend', { class: 'sr-only' }, 'Check against'),
+    h('label', {}, h('input', { type: 'radio', name: 'wl-mode', value: 'event', checked: true }), ' Event'),
+    h('label', {}, h('input', { type: 'radio', name: 'wl-mode', value: 'plant' }), ' Plant'),
+    h('label', {}, h('input', { type: 'radio', name: 'wl-mode', value: 'date' }), ' Date only'));
+  const eventSel = h('select', { id: 'wl-event' }, h('option', { value: 'rocky-mount-2023' }, 'Rocky Mount tornado, 2023-07-19'), h('option', { value: 'helene-2024' }, 'Hurricane Helene, 2024-09-26'));
+  const eventField = h('div', { class: 'field' }, h('label', { for: 'wl-event' }, 'Event'), eventSel, h('span', { class: 'hint' }, 'Checked on the event\'s date.'));
+  const plant = h('input', { type: 'text', id: 'wl-plant', inputmode: 'numeric', autocomplete: 'off', placeholder: '093132819' });
+  const plantField = h('div', { class: 'field', hidden: true }, h('label', { for: 'wl-plant' }, 'Plant DUNS'), plant, h('span', { class: 'hint' }, 'Nine digits.'));
+  const date = dateField('wl-date', 'Labels in force on', 'Empty means today, or the event\'s date.');
+  const run = h('button', { type: 'button', class: 'btn', 'data-qa': 'list-run' }, 'Check the list');
+  const out = h('div', { class: 'out', 'aria-live': 'polite' });
+  const chips = LISTS.map((l) => {
+    const b = h('button', { type: 'button', class: 'preset', 'aria-pressed': 'false', 'data-qa': 'list-preset', 'data-preset': l.id }, l.title);
+    b.addEventListener('click', () => {
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === b));
+      ta.value = l.ndcs.join('\n');
+      mode.querySelector(`input[value="${l.against}"]`).checked = true;
+      if (l.event) eventSel.value = l.event;
+      date.input.value = '';
+      sync(); go(l);
+    });
+    return b;
+  });
+  const modeVal = () => mode.querySelector('input:checked').value;
+  function sync() { eventField.hidden = modeVal() !== 'event'; plantField.hidden = modeVal() !== 'plant'; }
+  mode.addEventListener('change', sync);
+
+  root.replaceChildren(
+    h('div', { class: 'surface check-surface' },
+      h('div', { class: 'wl-form' },
+        h('div', { class: 'field' }, h('label', { for: 'wl-ndcs' }, 'NDCs, one per line or separated by commas'), ta,
+          h('span', { class: 'hint', id: 'wl-hint' }, 'Any common form: 0409-1141, 00409-1141-01, 0409114101. Up to 50 in one check.')),
+        h('div', { class: 'wl-side' }, mode, eventField, plantField, date.el, run)),
+      h('div', { class: 'presets', role: 'group', 'aria-label': 'Real lists' }, h('span', { class: 'presets-label', 'aria-hidden': 'true' }, 'Try'), ...chips)),
+    out);
+
+  async function go(preset = null) {
+    const { ndcs, skipped } = readNdcs(ta.value);
+    const badD = badDate(date.input);
+    if (badD) { out.replaceChildren(note(badD)); return; }
+    if (!ndcs.length) { out.replaceChildren(note(`Paste at least one NDC, for example 0409-1141.${skipped.length ? ` Skipped ${skipped.join('; ')}.` : ''}`)); return; }
+    if (ndcs.length > 50) { out.replaceChildren(note(`That is ${ndcs.length} NDCs. One check takes up to 50; split the list and run it in parts.`)); return; }
+    const args = { ndcs, on_date: date.input.value || null };
+    if (modeVal() === 'event') args.event = eventSel.value;
+    if (modeVal() === 'plant') {
+      const d = tidy(plant.value).replace(/[\s-]/g, '');
+      if (!/^\d{1,9}$/.test(d)) { out.replaceChildren(note('Type the plant\'s DUNS number, up to nine digits, for example 093132819.')); plant.focus(); return; }
+      args.plant = d.padStart(9, '0');
+    }
+    run.disabled = true;
+    out.replaceChildren(h('p', { class: 'working' }, `Checking ${plural(ndcs.length, 'product')}...`));
+    try {
+      const r = await runTool('check_list', args);
+      const against = r.args.event || r.args.plant;
+      const counts = {};
+      for (const x of r.rows) { const k = against ? x.exposure : x.status; counts[k] = (counts[k] ?? 0) + 1; }
+      const exposed = r.rows.filter((x) => ['SAME_PLANT', 'SAME_REGISTRANT'].includes(x.exposure)).length;
+      const onDate = longDate(r.rows[0]?.on_date ?? r.args.on_date);
+      const lead = against
+        ? `${plural(exposed, 'product')} of ${r.rows.length} ${exposed === 1 ? 'has a label' : 'have labels'} in force on ${onDate} that ${exposed === 1 ? 'names' : 'name'} ${r.args.event ? 'the plant the event hit' : `the plant with DUNS ${r.args.plant}`}, or a plant with the same registrant.`
+        : `${r.rows.length} products checked against the labels in force on ${onDate}.`;
+      const table = h('table', { class: 'rows' },
+        h('caption', {}, 'One row for each product'),
+        h('thead', {}, h('tr', {}, ...['#', 'NDC', 'Product', 'Labeler', against ? 'Depends on it?' : 'Label', 'Plants its label names', ''].map((c) => h('th', { scope: 'col' }, c)))),
+        h('tbody', {}, ...r.rows.map((x) => {
+          const draw = x.plants?.length ? h('button', { type: 'button', class: 'btn-quiet copy' }, 'Draw it') : '';
+          if (draw) draw.addEventListener('click', () => app.openExplorer({
+            tool: 'who_makes', args: { ndc: x.ndc, on_date: x.on_date },
+            rows: x.plants.map((p) => ({ ndc: x.ndc, product: x.name, labeler: x.labeler, site_duns: p.duns, site_name: p.name, registrant: p.registrant })),
+          }));
+          return h('tr', {},
+            h('td', {}, String(x.line)),
+            h('td', { class: 'mono' }, x.ndc ?? x.input),
+            h('td', {}, x.name ?? ''),
+            h('td', {}, x.labeler ?? ''),
+            h('td', {}, against ? verdictChip(x.exposure) : (x.status === 'NAMED' ? 'In force' : x.status === 'NOT_FOUND' ? 'Not in the store' : x.status === 'NO_LABEL_IN_FORCE' ? 'No label in force' : 'Names no plant')),
+            h('td', {}, (x.plants ?? []).map((p) => `${p.name} (${p.duns})`).join('; ') || (x.status === 'NAMED' ? '' : '')),
+            h('td', {}, draw));
+        })));
+      const missing = r.rows.filter((x) => x.status === 'NOT_FOUND').map((x) => x.input);
+      const dl = h('button', { type: 'button', class: 'btn-secondary' }, 'Download as CSV');
+      dl.addEventListener('click', () => {
+        const cols = ['line', 'input', 'ndc', 'name', 'labeler', 'labeler_duns', 'on_date', 'status', 'exposure', 'plants'];
+        download('list-check.csv', [cols.join(','), ...r.rows.map((x) => cols.map((c) => csvCell(c === 'plants' ? (x.plants ?? []).map((p) => `${p.name} ${p.duns}`).join('; ') : x[c])).join(','))].join('\n'));
+      });
+      out.replaceChildren(resultCard(r,
+        preset?.source ? h('p', { class: 'note' }, 'The NDCs are the 14 product codes in ', h('a', { href: preset.source }, 'Pfizer\'s letter of January 17, 2024'), ', as listed in docs/sources.md.') : '',
+        h('p', { class: 'lead-fact' }, lead),
+        h('div', { class: 'tally' }, ...Object.keys(counts).map((v) => h('span', {}, h('b', {}, String(counts[v])), against ? verdictChip(v) : v.toLowerCase().replace(/_/g, ' ')))),
+        skipped.length ? note(`Skipped ${skipped.join('; ')}.`) : '',
+        missing.length ? note(`Not in the store: ${missing.join(', ')}. The store holds injectable products only; check those numbers.`) : '',
+        h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'One row for each product' }, table),
+        h('div', { class: 'row-actions' }, dl)));
+    } catch (err) {
+      out.replaceChildren(note(explain(err)));
+    } finally {
+      run.disabled = false;
+    }
+  }
+  run.addEventListener('click', () => { for (const c of chips) c.setAttribute('aria-pressed', 'false'); go(); });
+  app.ready.then(() => chips[0].click());
 }
