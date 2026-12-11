@@ -5,7 +5,7 @@ Updated Fri Dec 11 2026, 07:05 ET. ETA below. Numbers: 82 checked, 1 pending (ev
 ## READ FIRST, Fri 07:20 ET, for the CTO, ml and Hotragn: the frozen run will likely cost more than the $5 Cerebras trial credit (claims row 110)
 - At Cerebras's list price ($0.99 per million input tokens and $1.49 per million output, docs/sources.md section 7), the frozen run's 139 finished tapes cost $2.76. That is about $0.0198 a run, so all 270 runs come to about $5.35.
 - The Cerebras pilot (eval/spend.csv) adds about $0.44, so the project total is about $5.80 before the page tapes and the judge check. The trial gives "$5 in free credits".
-- So, unless cached tokens are billed lower (not checked), one of two things happens near run 250:
+- Cached tokens are not cheaper. Cerebras's prompt caching page says input tokens "whether served from the cache or processed fresh, are billed at the standard input token rate" (`recheck.py cerebras_caching` PASS). So one of two things happens near run 250:
   - the run stops when the credit runs out, and the wrapper retries against an empty balance;
   - or the card on the account is charged.
 - Hotragn, please look at the Cerebras console (billing and credit) now and decide.

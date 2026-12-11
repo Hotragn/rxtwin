@@ -155,6 +155,10 @@ SOURCES = [
          "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.",
          "No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they're granted.",
      ], []),
+    ("cerebras_caching", "https://inference-docs.cerebras.ai/capabilities/prompt-caching",
+     "html", "", [
+         "There is no additional fee for using prompt caching. Input tokens, whether served from the cache or processed fresh, are billed at the standard input token rate for the respective model.",
+     ], []),
     ("cerebras_qwen", "https://inference-docs.cerebras.ai/models/qwen-3.8-27b",
      "raw", "", ["pricing:{inputPrice:`$0.99 / M tokens`,outputPrice:`$1.49 / M tokens`}"], []),
     # Google keeps the price table as page source inside a script, so this one is read raw
