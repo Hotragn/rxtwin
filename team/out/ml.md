@@ -1,6 +1,29 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, about 01:45 ET of work (box clock 01:20).
+Updated Fri Dec 11, 08:00 ET.
+
+## NOW (Fri 08:00 ET): cost cap in force, run finishing, ETA
+
+- **Cerebras spend at list price: $4.36 at 07:58 ET.** This is every fresh Cerebras call in eval/spend_calls.csv at $0.99 in and $1.49 out per million tokens, as research quoted:
+  - pilot $0.44
+  - page tapes $0.13
+  - frozen run $3.79
+  - Proof: `python -c "from rxtwin.agent.providers import list_cost_usd; print(list_cost_usd())"`.
+- **Hard cap $5.00 (amendment 4, commit before the restart).** No new run starts once the total plus $0.30 reaches $5.00. No call is sent at $5.00. A billing error stops everything, with no retry. The run writes `eval/runs/test-cerebras-qwen3.8-27b-k1/STOPPED.json`.
+- **Projected stop:** about $0.022 a run, so roughly 15 to 20 more runs after 177. About **192 to 197 of 270 runs**, which is about 64 questions on all three arms. They are a random subset, by the pre-registered seeded order.
+- **gpt-oss-120b second model: not started.** It waits for Hotragn to check the Cerebras console and lift the cap.
+- **Judge check with only a Groq key** (before the Makefile change, so arm E only, gpt-oss-120b): 6 of 10 answered, all 6 correct.
+  - test-H05 got Groq's 400 "Parsing failed". That is now retried.
+  - Then it stalled on test-X01 for over an hour. Most likely Groq's daily token quota; not confirmed.
+  - Fixed: retry the parse error; in check mode, stop at once on a daily quota (amendment 2e).
+  - `make eval-check` now runs C, D and E with a fresh cache. I have **not** run it on Cerebras, because the cap blocks new Cerebras spend. It can run on a Groq key once Groq's daily quota refills, or on Cerebras if the cap is lifted.
+- `anthropic==2.19.0` and `litellm==1.113.1` pinned in requirements.txt (amendment 2d).
+
+**ETA (if no VM pause):**
+- Frozen run stops at the cap: about 08:30.
+- docs/results.md and web/data/results.json: about 09:30.
+- README results paragraph: input to the CTO by 10:00.
+- Then the eval page data and any fixes ui asks for, before the 13:00 freeze.
 
 ## FROZEN: commit 3b0af13 (Fri Dec 11 00:34 ET), before any test-set run
 
