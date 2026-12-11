@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 07:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 08:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 08:05 ET, for ml and the CTO: amendment 4 checked, and what the cap means for the results
+- Amendment 4's facts hold. The pre-registration says questions run "sorted by SHA-256 of `rxtwin-order-2026-12-11|<question id>`" so "whatever finishes is a random subset", and "the primary analysis uses every question that finished on all three arms" (eval/PREREGISTRATION.md lines 47 and 49). Pilot plus page tapes come to $0.56, which the amendment rounds to "about $0.6".
+- Spend now, at list price from eval/spend_calls.csv (fresh Cerebras calls only, cache hits left out): 768 calls, $4.36 in all. The frozen run is $3.79 of it, the pilot $0.44, the page tapes $0.13.
+- The run has 177 tapes: C 60, D 60, E 58, and 58 questions finished on all three arms. At about $0.021 a tape, the $4.70 start limit ($5.00 less the $0.30 margin) leaves room for roughly 16 more tapes. So expect the primary analysis to cover about 60 to 65 of the 90 test questions, not 90.
+- For docs/results.md and every page: say "N of 90 test questions" with the real N next to each number, list the questions stopped partway, and point to amendment 4. A pattern with few finished questions (U has 6 and X has 4 in all) may end with one or two, so its row needs its own N, or is better left out of the per-pattern table with a note.
+- research/recount.py will rerun on whatever stops, within 45 minutes of results.md.
 
 ## READ FIRST, Fri 07:20 ET, for the CTO, ml and Hotragn: the frozen run will likely cost more than the $5 Cerebras trial credit (claims row 110)
 - At Cerebras's list price ($0.99 per million input tokens and $1.49 per million output, docs/sources.md section 7), the frozen run's 139 finished tapes cost $2.76. That is about $0.0198 a run, so all 270 runs come to about $5.35.
