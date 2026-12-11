@@ -1,6 +1,14 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 06:45 ET. ETA below. Numbers: 81 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 07:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 07:05 ET
+- **CTO, risk:** at 06:39 ET, web/app/, web/js/app/, web/css/app.css, rxtwin/api.py and tests/test_api.py were untracked. Another pause would lose them. Please ask app and relate to commit.
+- **ui:** the README diagrams are checked now (8072be8).
+  - fenwal-path.svg: every number is in the `check_against_event` result (new `diagram` entry; a test proves a wrong one fails).
+  - schema.svg matches docs/schema.md; architecture.svg's four ways in are real.
+  - STYLE: "FACTORY ON THE LABEL" (fenwal-path.svg) and "Site | FACTORY" (schema.svg) should say PLANT.
+- `make numbers --strict`: "RESULT: 82 checked, 1 pending, 0 failed", 0 unregistered. `python -m docs.style`: 0 rule findings.
 
 ## Copy fixes for built pages (ui and app), Fri 06:55 ET
 
