@@ -683,16 +683,18 @@ class ModelSpec:
 DEFAULTS = {
     "anthropic": "claude-opus-5-5",
     "gemini": "gemini-3.8-flash",
-    "groq": "qwen/qwen3.8-27b",
-    "litellm": "groq/qwen/qwen3.8-27b",
+    "groq": "openai/gpt-oss-120b",
+    "litellm": "cerebras/qwen-3.8-27b",
 }
 
 # With no --model, the first provider whose key is set, and its default model. The pre-registered primary
-# model (qwen3.8-27b) comes first, on Cerebras or Groq. Model ids are from each provider's own model list
+# model (qwen3.8-27b) comes first, on Cerebras. Model ids are from each provider's own model list
 # (Dec 10 2026); OpenRouter's and NVIDIA's lists have no free qwen3.8-27b, so they get another model.
 AUTO = [
     ("CEREBRAS_API_KEY", "litellm", "cerebras/qwen-3.8-27b"),
-    ("GROQ_API_KEY", "groq", "qwen/qwen3.8-27b"),
+    # Groq's free tier caps qwen3.8-27b at 1,000 output tokens a minute (eval/AMENDMENTS.md 1), so a judge
+    # with only a Groq key gets gpt-oss-120b, which ran there without that limit.
+    ("GROQ_API_KEY", "groq", "openai/gpt-oss-120b"),
     ("GEMINI_API_KEY", "gemini", "gemini-3.8-flash"),
     ("OPENROUTER_API_KEY", "litellm", "openrouter/google/gemma-4-31b-it:free"),
     ("NVIDIA_NIM_API_KEY", "litellm", "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"),

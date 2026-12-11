@@ -66,7 +66,7 @@ def test_auto_pick_with_only_groq_gives_primary_model(monkeypatch):
         monkeypatch.delenv(env, raising=False)
     monkeypatch.setenv("GROQ_API_KEY", "x")
     spec = parse_model(None)
-    assert (spec.provider, spec.model) == ("groq", "qwen/qwen3.8-27b")
+    assert (spec.provider, spec.model) == ("groq", "openai/gpt-oss-120b")
 
 
 def test_replay_with_no_tapes_exits_cleanly(capsys):

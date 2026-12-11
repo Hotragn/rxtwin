@@ -53,3 +53,7 @@ Written before any test-set run on Cerebras.
 ### 2b. Fri Dec 11: the judge check uses a fresh cache
 
 `python -m eval.run --check 10` (make eval-check) now caches into its own run folder, so a judge's run always calls the judge's own model and never reads our recorded responses. This changes no test run. File: eval/run.py, new hash in eval/amendments.json.
+
+### 2c. Fri Dec 11: the default model for a judge with only a Groq key
+
+With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, because of the Groq limit in amendment 1. This only affects runs started without `--model`, such as `make eval-check`. The frozen runs name their model explicitly. File: rxtwin/agent/providers.py, new hash in eval/amendments.json.

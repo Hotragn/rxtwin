@@ -2,13 +2,13 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: relate docker smoke setup demo test store data verify mcp web web-data eval-check replay numbers
+.PHONY: relate docker smoke serve setup demo test store data verify mcp web web-data eval-check replay numbers
 
 relate:           ## install Relate 1.6.0 to ~/.local/bin, after checking its signature and SHA-256
 	bash scripts/install-relate.sh
 
 setup:            ## create the venv and install pinned Python packages
-	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && .venv/bin/pip install -q --no-deps -e .
+	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt -r requirements-api.txt && .venv/bin/pip install -q --no-deps -e .
 
 demo:             ## the Fenwal case from the committed store: verdict and path
 	$(PY) -m rxtwin check 0942-0641 --against-event helene-2024
@@ -37,8 +37,8 @@ web: web-data      ## the judge page at http://localhost:8000
 replay:           ## re-run every recorded agent tool call against the store and check hashes
 	$(PY) -m rxtwin.agent.replay web/data/tapes
 
-eval-check:       ## a 10-question check of the three agents with your own key (see .env.example)
-	$(PY) -m eval.run --check 10
+eval-check:       ## the three agents (C, D, E) on 10 frozen questions with your own key and a fresh cache (see .env.example)
+	$(PY) -m eval.run --check 10 --arms C,D,E
 
 numbers:          ## recompute every number in docs/numbers.md
 	$(PY) -m docs.numbers --check
@@ -46,6 +46,9 @@ numbers:          ## recompute every number in docs/numbers.md
 docker:           ## build the image and serve the site and API at http://localhost:8000 (needs Docker)
 	@command -v docker >/dev/null || { echo "make docker needs Docker. Without it: make serve"; exit 1; }
 	docker build -t rxtwin:local . && docker run --rm -p 127.0.0.1:8000:8000 rxtwin:local
+
+serve:            ## the site and the read-only API at http://127.0.0.1:8000 (API docs at /api/docs)
+	$(PY) -m rxtwin.api --port 8000
 
 smoke:            ## check a running server (make serve or make docker in another terminal)
 	bash scripts/smoke.sh http://127.0.0.1:8000
