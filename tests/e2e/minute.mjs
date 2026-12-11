@@ -315,7 +315,7 @@ mark('keyboard presets');
 
 // ---- 4. Every page: status, console, axe, 390 px.
 out.pages = {};
-for (const p of ['', 'app/', 'eval/', 'docs/', 'judges/']) {
+for (const p of ['', 'case/', 'app/', 'eval/', 'docs/', 'judges/']) {
   const rec = {};
   for (const w of [1440, 390]) {
     const { page, log, status } = await open(base + p, { width: w, height: w === 390 ? 844 : 900 });

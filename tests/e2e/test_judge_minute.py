@@ -27,7 +27,7 @@ STORE = ROOT / "store" / "rxtwin.rl"
 HERE = Path(__file__).resolve().parent
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 BROWSERS = [b for b in os.environ.get("QA_BROWSERS", "chrome").split(",") if b]
-PAGES = ["/", "app/", "eval/", "docs/", "judges/"]
+PAGES = ["/", "case/", "app/", "eval/", "docs/", "judges/"]
 PRESETS = {
     "fenwal-helene": {"verdict": "SAME_PLANT"},
     "arteriocyte-terumo": {"verdict": "SAME_PLANT"},
