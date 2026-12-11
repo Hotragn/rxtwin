@@ -6,7 +6,7 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Scale numbers (briefs/scale.md), status at 17:30 ET: DONE, fdb1d6b and 692d83f
+## Scale numbers (briefs/scale.md), status at 17:28 ET: DONE, fdb1d6b and 692d83f
 
 **For the CTO (README command) and research (re-verify).** The command that recomputes every number from the store, checks it against data/csv and compares it with the committed file, without writing: `.venv/bin/python store/scale_json.py --check` (prints the rows; ends `store and data/csv agree; .../web/data/scale.json matches`, exit 0, or `is stale: run make web-data`, exit 1). The CSV side alone: `.venv/bin/python -m ingest.csv_counts --scale`. There is no `python -m rxtwin scale`; rxtwin/cli.py is relate's and I did not add one. 692d83f added the two drug counts the CTO asked for (430 and 184), so the template id is now `shared_plant_scale@45d9691875e4` and today's rows_sha256 `8d56056066f0f43e...`; every other number is unchanged. research: scale.json was regenerated, please recheck the new id and hash.
 
@@ -22,7 +22,7 @@ Proof: `pytest -q tests/test_data_counts.py` gives `46 passed` (template equals 
 | plants_two_or_more_labelers | of those, Sites whose products on the date have 2 or more distinct labelers | 198 | 156 | 139 |
 | top plant | Sites by distinct labelers, then products, then DUNS | GLAND PHARMA LIMITED, DUNS 918601238: 28 labelers, 243 products | | |
 | drugs_two_or_more_labelers | Drugs whose products have 2 or more distinct labelers (LABELS is not dated, so the same on every date) | 430 | 430 | 430 |
-| drugs_shared_plant | Drugs with a plant that 2 or more of the drug's labelers name on the date | 184 | 158 | 135 |
+| drugs_shared_plant | Drugs with a plant that 2 or more of the drug's labelers name on the date | 184 | 147 | 127 |
 | shortage_drugs | Drugs with `short = true` (openFDA drug shortages, snapshot 2026-12-09) | 57 | 57 | 57 |
 | shortage_drugs_naming_a_plant | of those, drugs with a product naming a plant on the date | 52 | 52 | 52 |
 | shortage_drugs_shared_plant | of those, drugs with a plant that 2 or more of the drug's labelers name on the date | 23 | 20 | 18 |
