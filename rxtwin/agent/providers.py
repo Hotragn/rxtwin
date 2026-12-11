@@ -489,6 +489,43 @@ def log_call(model, norm, headers, cache_hit, note=""):
             w.writerow(row)
 
 
+
+# ---------------------------------------------------------------- spend cap and billing stop
+
+STOP = _threading.Event()        # set on a cost cap or a billing error: the runner starts no new run
+STOP_REASON = []
+BILLING_WORDS = ("billing", "payment", "credit", "insufficient")   # checked only for capped (Cerebras) models
+
+
+def list_cost_usd(prefix="cerebras/", path=None) -> float:
+    """List-price cost of every fresh (not cached) call to models starting with `prefix`, from the per-call
+    log. Prices from PRICES; a model without a price is counted at the highest price in PRICES for that prefix."""
+    import csv
+    path = path or os.environ.get("RXTWIN_CALL_LOG", "eval/spend_calls.csv")
+    if not os.path.exists(path):
+        return 0.0
+    fallback = max((v for k, v in PRICES.items() if k.startswith(prefix)), default=(0.0, 0.0))
+    tot = 0.0
+    with _LOG_LOCK, open(path) as f:
+        for r in csv.DictReader(f):
+            if r["model"].startswith(prefix) and r["cache_hit"] == "0":
+                pi, po = PRICES.get(r["model"], fallback)
+                tot += (int(r["prompt_tokens"] or 0) * pi + int(r["completion_tokens"] or 0) * po) / 1e6
+    return tot
+
+
+def cost_cap():
+    """(prefix, cap in USD) from RXTWIN_COST_CAP_USD, applied to Cerebras models; None when unset."""
+    v = os.environ.get("RXTWIN_COST_CAP_USD")
+    return ("cerebras/", float(v)) if v else None
+
+
+def stop(reason):
+    if not STOP.is_set():
+        STOP_REASON.append(reason)
+        STOP.set()
+        print(f"[stop] {reason}", flush=True)
+
 class LiteLLMSession:
     """One session for Groq, Cerebras, OpenRouter, NVIDIA NIM, a local llama.cpp server or a vLLM endpoint,
     all through litellm.completion. The model string is LiteLLM's own, for example
@@ -527,6 +564,14 @@ class LiteLLMSession:
         i = 0
         daily_waits = 0
         while i < self.tries:
+            cap = cost_cap()
+            if STOP.is_set():
+                raise ProviderError("stopped: " + "; ".join(STOP_REASON))
+            if cap and self.model.startswith(cap[0]):
+                spent = list_cost_usd(cap[0])
+                if spent >= cap[1]:
+                    stop(f"cost cap: list-price total {spent:.2f} USD reached the cap of {cap[1]:.2f} USD")
+                    raise ProviderError("stopped: " + "; ".join(STOP_REASON))
             PACER.wait(self.model, self.messages, self.tools)
             try:
                 t0 = time.monotonic()
@@ -540,6 +585,12 @@ class LiteLLMSession:
                 name = type(e).__name__
                 text = str(e)
                 last = f"{name}: {text[:500]}"
+                low = text.lower()
+                capped = cost_cap() and self.model.startswith(cost_cap()[0])
+                if name == "PaymentRequiredError" or (capped and any(w in low for w in BILLING_WORDS)):
+                    # a billing or quota error: stop the whole run, never retry against it
+                    stop(f"billing or quota error from {self.model}: {text[:200]}")
+                    raise ProviderError("stopped: " + last) from e
                 if name == "BadRequestError" and "tool_use_failed" in text:
                     raise ProviderError(last, body=_litellm_error_body(e)) from e
                 if "Request too large" in text or "request_too_large" in text:

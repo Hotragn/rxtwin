@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import glob
 import datetime as dt
 import hashlib
 import json
@@ -22,7 +23,7 @@ import time
 from collections import Counter
 
 from rxtwin.agent.loop import run_agent
-from rxtwin.agent.providers import ProviderError, cost_usd, parse_model
+from rxtwin.agent.providers import STOP, STOP_REASON, ProviderError, cost_cap, cost_usd, list_cost_usd, parse_model, stop
 from rxtwin.agent.toolsets import NoToolset, RelateMCPToolset, TypedToolset
 
 from .data import TABLE_DOC, load_tables
@@ -203,6 +204,16 @@ def main(argv=None):
     def worker():
         sets = {}
         while True:
+            if STOP.is_set():
+                break
+            cap = cost_cap()
+            if cap and spec.label.split(":", 1)[-1].startswith(cap[0]):
+                spent = list_cost_usd(cap[0])
+                margin = float(os.environ.get("RXTWIN_COST_MARGIN", "0.30"))
+                if spent + margin >= cap[1]:
+                    stop(f"cost cap: list-price total {spent:.2f} USD plus a {margin:.2f} USD margin for runs in "
+                         f"flight reaches the cap of {cap[1]:.2f} USD; no new runs")
+                    break
             try:
                 arm, q, k = jobs.get_nowait()
             except queue.Empty:
@@ -244,6 +255,13 @@ def main(argv=None):
         t.start()
     for t in threads:
         t.join()
+    if STOP.is_set():
+        n_done = len(glob.glob(os.path.join(run_dir, "tapes", "*", "*.json")))
+        info = {"stopped_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "reason": "; ".join(STOP_REASON), "tapes_on_disk": n_done,
+                "list_cost_usd": round(list_cost_usd(), 4)}
+        json.dump(info, open(os.path.join(run_dir, "STOPPED.json"), "w"), indent=1)
+        print(f"STOPPED at {info['stopped_utc']}: {info['reason']}. {n_done} tapes on disk.", flush=True)
 
     # score everything on disk for this run
     qmap = {q["id"]: q for q in qs}

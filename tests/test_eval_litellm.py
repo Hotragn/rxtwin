@@ -117,3 +117,25 @@ def test_run_number_makes_a_new_sample_but_run_one_key_is_unchanged():
     msgs = [{"role": "user", "content": "hi"}]
     assert cache_key("m", msgs, {}) == cache_key("m", msgs, {}, sample=1)
     assert cache_key("m", msgs, {}, sample=2) != cache_key("m", msgs, {}, sample=1)
+
+
+def test_cost_cap_stops_before_a_new_call(tmp_path, monkeypatch):
+    import csv
+    from rxtwin.agent import providers as P
+    log = tmp_path / "calls.csv"
+    with open(log, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(P.CALL_LOG_FIELDS)
+        w.writerow(["t", "r", "C", "q", "cerebras/qwen-3.8-27b", 0, 4_000_000, 1_000_000] + [""] * 9)
+        w.writerow(["t", "r", "C", "q", "cerebras/qwen-3.8-27b", 1, 9_000_000, 0] + [""] * 9)   # cached: free
+    monkeypatch.setenv("RXTWIN_CALL_LOG", str(log))
+    monkeypatch.setenv("RXTWIN_CACHE", "0")
+    assert P.list_cost_usd() == pytest.approx(4 * 0.99 + 1.49)
+    monkeypatch.setenv("RXTWIN_COST_CAP_USD", "5.00")
+    P.STOP.clear(); P.STOP_REASON.clear()
+    s = LiteLLMSession("cerebras/qwen-3.8-27b", "sys", "hi", [])
+    monkeypatch.setattr(s.litellm, "completion", lambda **kw: (_ for _ in ()).throw(AssertionError("called")))
+    with pytest.raises(P.ProviderError, match="cost cap"):
+        s.step()
+    assert P.STOP.is_set()
+    P.STOP.clear(); P.STOP_REASON.clear()

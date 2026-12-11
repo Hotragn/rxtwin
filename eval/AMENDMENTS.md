@@ -57,3 +57,19 @@ Written before any test-set run on Cerebras.
 ### 2c. Fri Dec 11: the default model for a judge with only a Groq key
 
 With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, because of the Groq limit in amendment 1. This only affects runs started without `--model`, such as `make eval-check`. The frozen runs name their model explicitly. File: rxtwin/agent/providers.py, new hash in eval/amendments.json.
+
+## 4. Fri Dec 11, about 08:05 ET: a hard spending cap on Cerebras
+
+- **Why:** research (claims row 110) projected the frozen run at about $5.35 at list price. About $0.6 had already gone on the pilot, the page tapes and checks. Cerebras's trial credit may be $5, and Hotragn allowed careful use of credits but never a card charge.
+- **What we measured at the stop:**
+  - eval/spend_calls.csv gave a list-price total of $4.18 for all fresh Cerebras calls. Prices are $0.99 in and $1.49 out per million tokens, as research quoted.
+  - The run (`test-cerebras-qwen3.8-27b-k1`) had 167 of 270 tapes when it was stopped to add the cap.
+- **The rule, now in code:**
+  - With `RXTWIN_COST_CAP_USD=5.00`, no new run starts once the total plus a $0.30 margin for runs in flight reaches $5.00.
+  - No model call is sent once the total reaches $5.00.
+  - A billing or payment error from a capped provider stops everything, with no retry.
+  - The run then writes `STOPPED.json` with the time, the reason and the tape count, and the wrapper does not restart it.
+  - Cached responses cost nothing and are not counted.
+- **What it means for the analysis:** none of the rules change. Questions run in the pre-registered seeded order, so the questions that finished are a random subset. The primary analysis already uses every question finished on all three arms, and the report gives that count. A question stopped partway (one or two arms) is left out of the paired comparisons and listed.
+- **Second model:** amendment 3's gpt-oss-120b run does not start under the cap. It starts only if Hotragn lifts the cap after checking the Cerebras console.
+- **Files:** rxtwin/agent/providers.py and eval/run.py. Their new hashes are in eval/amendments.json.
