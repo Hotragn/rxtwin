@@ -39,3 +39,9 @@ Each choice names the reason. Sessions add their own sections and reasons. The C
 - Native `<dialog>`, `<details>`, radio groups and form controls instead of custom widgets, so keyboard and screen reader behaviour comes from the browser.
 - Type: Public Sans and IBM Plex Mono, self-hosted woff2 under the SIL Open Font License. Identity in web/IDENTITY.md.
 - Tests: headless Chrome through puppeteer-core with axe-core for accessibility, screenshots at 1440 and 390 px in docs/img/.
+
+## Site and app (Fri 01:15 ET)
+- HTTP API: FastAPI 0.167.0 on uvicorn 0.56.0 (latest on PyPI, Dec 11). Its OpenAPI page documents the API with no extra work, and request validation comes from the same JSON schemas the MCP tools use.
+- Frontend: no build step kept on purpose. A judge can open any file and read it, every static host serves it, and nothing breaks on a toolchain update overnight.
+- Smooth scroll: Lenis 1.3.30 (MIT), vendored, off under prefers-reduced-motion.
+- Deployment: one container serves the API and the static site. The static site alone still runs the whole product in WASM, so a static host is enough for judges.
