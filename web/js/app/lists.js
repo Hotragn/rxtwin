@@ -196,7 +196,9 @@ export function mountOffline(root) {
                 ? h('strong', {}, `${plural(none.length, 'product')} ${none.length === 1 ? 'has' : 'have'} no independent source: no product of the same drug, or of one substitute, names a factory that shares nothing with this plant.`)
                 : 'Every one of them still has an independent source.'),
             down.length ? h('p', {}, `${plural(down.length, 'drug')} on the plants-you-can't-lose list name${down.length === 1 ? 's' : ''} only this factory: ${down.slice(0, 10).map((x) => x.drug).join(', ')}${down.length > 10 ? ', and more' : ''}.`) : '',
-            rowsTable(impact.rows, { caption: 'Each product the plant makes, and the nearest independent source', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 80 })),
+            rowsTable(impact.rows, { caption: 'Each product the plant makes, and the nearest independent source', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 15 }),
+            impact.rows.length > 15 ? h('details', { class: 'rows-details' }, h('summary', {}, `All ${impact.rows.length} products`),
+              rowsTable(impact.rows, { caption: 'All products', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 500 })) : ''),
           h('div', { class: restored ? 'restored' : 'broke' },
             h('h4', { class: 'mini-head' }, restored ? 'Rolled back, graph unchanged' : 'The rollback check failed'),
             h('p', {}, restored

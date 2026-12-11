@@ -37,7 +37,7 @@ export function timeline(rows, events = []) {
   start.setUTCMonth(0, 1);
   const x0 = start.getTime() - 120 * DAY;
   const x1 = t(today) + 60 * DAY;
-  const W = 900; const left = 220; const right = 20; const rowH = 26; const laneGap = 18; const top = 34;
+  const W = 900; const left = 236; const right = 20; const rowH = 26; const laneGap = 18; const top = 34;
   const X = (ms) => left + ((ms - x0) / (x1 - x0)) * (W - left - right);
   let height = top;
   for (const sites of lanes.values()) height += sites.size * rowH + laneGap;
@@ -61,7 +61,7 @@ export function timeline(rows, events = []) {
   for (const [setid, sites] of lanes) {
     svg.append(svgEl('text', { x: 0, y: y + 11, class: 'tl-lane' }, `Label ${String(setid).slice(0, 8)}`));
     for (const s of sites.values()) {
-      svg.append(svgEl('text', { x: 0, y: y + 23, class: 'tl-site' }, `${s.role === 'factory' ? 'Factory' : 'Other step'}: ${String(s.site).slice(0, 26)}`));
+      svg.append(svgEl('text', { x: 0, y: y + 23, class: 'tl-site' }, `${s.role === 'factory' ? '' : 'Other step: '}${String(s.site).slice(0, s.role === 'factory' ? 34 : 22)}`));
       for (const b of s.bars) {
         const a = X(t(b.from)); const z = X(Math.min(t(isOpen(b.to) ? today : b.to), x1));
         const g = svgEl('g', { class: `tl-bar ${s.role === 'factory' ? 'is-factory' : 'is-other'}${isOpen(b.to) ? ' is-current' : ''}` });
@@ -75,7 +75,7 @@ export function timeline(rows, events = []) {
     y += laneGap;
   }
   return h('figure', { class: 'tl' }, h('div', { class: 'tl-scroll', tabindex: '0', role: 'region', 'aria-label': 'Label timeline, scrolls sideways on narrow screens' }, svg),
-    h('figcaption', { class: 'small muted' }, 'Each bar is one label version, from the day it took effect to the day the next one did. Dark bars name a factory (a manufacture step); light bars name a site for another step, such as packing or testing. Red lines are events in the graph.'));
+    h('figcaption', { class: 'small muted' }, 'Each bar is one label version, from the day it took effect to the day the next one did, under the site it named. Dark bars name a factory (a manufacture step), green when the version is still in force; light bars name a site for another step, such as packing or testing. Red lines are events in the graph.'));
 }
 
 export function mountLookup(root) {

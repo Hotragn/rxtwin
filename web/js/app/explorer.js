@@ -64,7 +64,7 @@ function wobblyRect(x, y, w, hh, seed, amt = 0.9) {
 }
 function clip(text, max) {
   const s = String(text ?? '');
-  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+  return s.length > max ? s.slice(0, max - 1) : s; // the ellipsis is drawn apart, hidden from the accessible name
 }
 
 // ---------- The graph model
@@ -309,14 +309,17 @@ export function mountExplorer(root) {
       const gn = svgEl('g', {
         class: `ex-node n-${n.label.toLowerCase()}${n.key === selected ? ' is-selected' : ''}${shared.has(n.key) ? ' is-shared' : ''}${n.expanded ? ' is-open' : ''}`,
         transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`, tabindex: '0', role: 'button',
-        'aria-label': `${KICKER[n.label] ?? n.label}: ${n.name}${codeOf(n) ? `, ${codeOf(n)}` : ''}. ${g.degree(n.key)} line${g.degree(n.key) === 1 ? '' : 's'} in view${n.expanded ? ', neighbours open' : ''}.`,
+        // The accessible name holds the visible text in the same order (axe label-content-name-mismatch).
+        'aria-label': `${(KICKER[n.label] ?? n.label).toUpperCase()}${n.expanded ? ' open' : ''} ${n.name}${codeOf(n) ? ` ${codeOf(n)}` : ''}`,
         'aria-pressed': String(n.key === selected), 'data-node': n.key, 'data-qa': 'node', 'data-key': qaKey(n), 'data-label': n.label,
       });
       if (n.key === selected) gn.append(svgEl('rect', { x: -5, y: -5, width: W + 10, height: H + 10, rx: 3, class: 'ex-sel' }));
       gn.append(svgEl('path', { d: wobblyRect(0, 0, W, H, n.key), class: 'ex-box' }));
       gn.append(svgEl('text', { x: 9, y: 15, class: 'ex-kicker' }, (KICKER[n.label] ?? n.label).toUpperCase()));
       if (n.expanded) gn.append(svgEl('text', { x: W - 9, y: 15, class: 'ex-open', 'text-anchor': 'end' }, 'open'));
-      gn.append(svgEl('text', { x: 9, y: 33, class: 'ex-name' }, clip(n.name, 22)));
+      const nameText = svgEl('text', { x: 9, y: 33, class: 'ex-name' }, clip(n.name, 22));
+      if (String(n.name).length > 22) nameText.append(svgEl('tspan', { 'aria-hidden': 'true' }, '…'));
+      gn.append(nameText);
       const code = codeOf(n);
       if (code) gn.append(svgEl('text', { x: 9, y: 50, class: 'ex-code' }, code));
       nodeLayer.append(gn);
