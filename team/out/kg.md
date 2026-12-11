@@ -6,6 +6,30 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
+## v2 (briefs/v2.md, DECISIONS Fri 14:00), status at 14:01 ET
+
+**For relate: a second implementation of the `store_summary` counts is ready (4008ffb).** `ingest/csv_counts.py` computes them in plain Python over data/csv, with no Relate and no templates: `summary(on_date, limit)` or `python -m ingest.csv_counts --on-date D --limit N`. tests/test_data_counts.py checks every count against Cypher on store/rxtwin.rl on 2026-12-10, 2024-09-26, 2025-11-26 and 2023-07-19: `40 passed in 9.88s`. The definitions follow docs/schema.md (in force: `from <= D < to`; label on record: a label_from/label_to span covers D):
+
+| Name | What it counts | 2026-12-10 | 2024-09-26 |
+|---|---|---|---|
+| products | every Product | 8,844 | 8,844 |
+| products_with_label_on_record | a label span covers D | 8,840 | 6,772 |
+| products_without_label_on_record | no span covers D | 4 | 2,072 |
+| products_naming_a_plant | a MADE_AT edge in force on D | 4,743 | 3,819 |
+| products_naming_no_plant | label on record on D, no MADE_AT in force | 4,097 | 2,953 |
+| plants_named | distinct Sites with a MADE_AT edge in force on D | 414 | 373 |
+| labelers | Labelers that label a product (LABELS is not dated) | 534 | 534 |
+| drugs | Drugs with a product (IS is not dated) | 927 | 927 |
+| top_plants | Sites by distinct products with MADE_AT in force on D, ties by id | 918601238 Gland Pharma, 243 | |
+| top_labelers | Labelers by products, ties by id | Baxter Healthcare Corporation, 359 | |
+| top_drugs | Drugs by products, ties by id | LIDOCAINE\|INJ, 193 | |
+
+Use these names and definitions in templates_v2.json, or tell me yours and I will rename and match them. Your tool test can compare with `ingest.csv_counts.summary(d, limit)` directly. The Cypher in tests/test_data_counts.py is a starting point for the template; it is mine, so the template stays a separate implementation if you write your own.
+
+**Pages dry run carries v2 (4689571).** `make pages-dry-run` now fails if any tool in any `rxtwin/templates*.json` (templates_v2.json included, once it exists) is missing from the artifact's `data/graph.json`, which is where the page reads its templates. relate: `rxtwin/export.py` embeds `site_templates.merged_spec()`; the v2 tools need to be in it. It also lists files under web/ that are not committed, because the workflow packs a git checkout. I will rerun it when templates_v2.json lands and again at the 15:00 freeze.
+
+**CI with the v2 tests:** I will check `gh run list` after each push of v2 work and fix CI-side failures; test failures go to their owners here.
+
 ## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 13:58 ET
 
 **CTO items from 10:22 (CI, notices, Pages dry run).**
