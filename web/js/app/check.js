@@ -19,14 +19,14 @@ export const PRESETS = [
   {
     id: 'arteriocyte-terumo',
     title: 'Terumo BCT and Arteriocyte ACD-A',
-    sub: 'Two companies with no ownership tie. Does Arteriocyte\'s 43203-852 back up Terumo\'s 14537-820? Today\'s labels.',
+    sub: 'Two companies, one plant? Does Arteriocyte\'s 43203-852 back up Terumo\'s 14537-820? Today\'s labels.',
     tool: 'check_backup',
     args: { current_ndc: '14537-820', candidate_ndc: '43203-852' },
   },
   {
     id: 'rocky-mount',
     title: 'Pfizer Rocky Mount on the tornado date',
-    sub: 'Every product whose label named Hospira\'s Rocky Mount plant (DUNS 093132819) as a factory on Jul 19, 2023.',
+    sub: 'Every product whose label named Hospira\'s Rocky Mount plant (DUNS 093132819) as making it on Jul 19, 2023.',
     tool: 'plant_exposure',
     args: { plant: '093132819', on_date: '2023-07-19' },
   },
@@ -34,9 +34,9 @@ export const PRESETS = [
 
 export const EVENT_SAYS = {
   SAME_PLANT: 'The label names the plant the event hit. Buy it as a backup and it goes down with that plant.',
-  SAME_REGISTRANT: 'The label names a different factory, but the same company registers it and the plant the event hit.',
-  NO_SHARED_SOURCE: 'The label names a factory that shares neither plant nor registrant with the plant the event hit.',
-  UNKNOWN: 'No label of this product in force on that date names a factory, so the check cannot say. That is not a sign of independence.',
+  SAME_REGISTRANT: 'The label names a different plant, but the same company registers it and the plant the event hit.',
+  NO_SHARED_SOURCE: 'The label names a plant that shares neither plant nor registrant with the plant the event hit.',
+  UNKNOWN: 'No label of this product in force on that date names a plant, so the check cannot say. That is not a sign of independence.',
 };
 
 // The hooks qa's judge-minute test reads (tests/e2e/HOOKS.md). They never change how anything looks.
@@ -71,8 +71,8 @@ function exposureBlock(result) {
   const site = result.rows[0];
   return h('div', { class: 'ws-exposure' },
     h('p', { class: 'lead-fact' }, result.rows.length
-      ? `${result.rows.length} label${result.rows.length === 1 ? '' : 's'} in force on ${result.args.on_date} name ${site.site_name} (DUNS ${site.site_duns}) as a factory, from ${tally.length} labeler${tally.length === 1 ? '' : 's'}.`
-      : `No label in force on ${result.args.on_date} names that plant as a factory.`),
+      ? `${result.rows.length} label${result.rows.length === 1 ? '' : 's'} in force on ${result.args.on_date} name ${site.site_name} (DUNS ${site.site_duns}) as making the product, from ${tally.length} labeler${tally.length === 1 ? '' : 's'}.`
+      : `No label in force on ${result.args.on_date} names that plant as making the product.`),
     tally.length ? h('ul', { class: 'labeler-tally' }, ...tally.map(([lab, n]) => h('li', {}, h('b', {}, String(n)), ` ${lab}`))) : '',
     rowsTable(result.rows, { caption: 'Products whose label names the plant', columns: ['ndc', 'product', 'labeler', 'drug_id', 'from', 'to', 'version'], limit: 40 }));
 }
@@ -98,7 +98,7 @@ function nearestBlock(result) {
   return h('div', {},
     h('p', { class: 'lead-fact' }, rows.length
       ? `The nearest independent source: ${rows[0].candidate_name} from ${rows[0].candidate_labeler} (NDC ${rows[0].candidate_ndc}), made at ${rows[0].site_name} (DUNS ${rows[0].site_duns}), ${rows[0].hops} hop${rows[0].hops === 1 ? '' : 's'} away${rows[0].same_drug ? ', the same drug' : ', a substitute'}.`
-      : 'No product of the same drug, or of one substitute, names a factory that shares nothing with this one on that date.'),
+      : 'No product of the same drug, or of one substitute, names a plant that shares nothing with this one on that date.'),
     rows.length ? rowsTable(rows, { caption: 'Independent sources, nearest first', columns: ['candidate_ndc', 'candidate_name', 'candidate_labeler', 'site_name', 'site_duns', 'hops', 'same_drug'], limit: 12 }) : '');
 }
 

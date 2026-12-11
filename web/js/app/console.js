@@ -9,18 +9,18 @@ import { howAnswered } from './answered.js';
 export const EXAMPLES = [
   {
     title: 'Shortest path between two brands',
-    why: 'Arteriocyte\'s ACD-A and Terumo\'s ACD-A, joined through the factory both labels name.',
+    why: 'Arteriocyte\'s ACD-A and Terumo\'s ACD-A, joined through the plant both labels name.',
     q: "MATCH p = SHORTEST 1 (a:Product {id: '43203-852'})-[:MADE_AT|IS|LABELS]-+(b:Product {id: '14537-820'})\nRETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS path, length(p) AS hops",
   },
   {
     title: 'Label versions in force on a date',
-    why: 'The factories Fenwal\'s ACD-A labels name on Nov 26, 2025, the day the 1000 mL bag\'s version 7 took effect.',
-    q: "MATCH (p:Product {id: '0942-0641'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2025-11-26') AND m.to > date('2025-11-26')\nRETURN m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to, s.name AS factory",
+    why: 'The plants Fenwal\'s ACD-A labels name on Nov 26, 2025, the day the 1000 mL bag\'s version 7 took effect.',
+    q: "MATCH (p:Product {id: '0942-0641'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2025-11-26') AND m.to > date('2025-11-26')\nRETURN m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to, s.name AS plant",
   },
   {
-    title: 'Factories named by the most labelers',
+    title: 'Plants named by the most labelers',
     why: 'Counted over today\'s labels: how many companies sell something whose label names each plant.',
-    q: 'MATCH (l:Labeler)-[:LABELS]->(:Product)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date() AND m.to > date()\nWITH s, count(DISTINCT l) AS labelers\nRETURN s.name AS factory, s.duns AS duns, labelers\nORDER BY labelers DESC, duns LIMIT 10',
+    q: 'MATCH (l:Labeler)-[:LABELS]->(:Product)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date() AND m.to > date()\nWITH s, count(DISTINCT l) AS labelers\nRETURN s.name AS plant, s.duns AS duns, labelers\nORDER BY labelers DESC, duns LIMIT 10',
   },
   {
     title: 'Who sold products made at the plant Helene hit',

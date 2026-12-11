@@ -1,5 +1,5 @@
 // Panel 5: product lookup. Find a product, then see every label version we hold for it on a timeline:
-// which factory each version named, and the dates it was in force. Events in the graph are marked.
+// which plant each version named, and the dates it was in force. Events in the graph are marked.
 
 import { h, rowsTable } from '../ui.js';
 import { runTool } from '../engine.js';
@@ -75,7 +75,7 @@ export function timeline(rows, events = []) {
     y += laneGap;
   }
   return h('figure', { class: 'tl' }, h('div', { class: 'tl-scroll', tabindex: '0', role: 'region', 'aria-label': 'Label timeline, scrolls sideways on narrow screens' }, svg),
-    h('figcaption', { class: 'small muted' }, 'Each bar is one label version, from the day it took effect to the day the next one did, under the site it named. Dark bars name a factory (a manufacture step), green when the version is still in force; light bars name a site for another step, such as packing or testing. Red lines are events in the graph.'));
+    h('figcaption', { class: 'small muted' }, 'Each bar is one label version, from the day it took effect to the day the next one did, under the site it named. Dark bars name the plant that makes it (a manufacture step), green when the version is still in force; light bars name a site for another step, such as packing or testing. Red lines are events in the graph.'));
 }
 
 export function mountLookup(root) {
@@ -108,13 +108,13 @@ export function mountLookup(root) {
         h('article', { class: 'ws-result', 'data-qa': 'result' },
           h('div', { class: 'ws-result-head' }, h('h3', { class: 'ws-result-title' }, `${first.product ?? first.name ?? ''} ${hist.args.ndc}`.trim(), first.labeler ? ` from ${first.labeler}` : ''), qaHash(hist), qaCall(hist)),
           h('p', { class: 'lead-fact' }, `${versions} label version${versions === 1 ? '' : 's'} on record. Today: `,
-            who.status === 'NAMED' ? `${[...new Set(who.rows.map((r) => `${r.site_name} (DUNS ${r.site_duns})`))].join('; ')}.` : (who.note ?? 'no label in force today names a factory.')),
+            who.status === 'NAMED' ? `${[...new Set(who.rows.map((r) => `${r.site_name} (DUNS ${r.site_duns})`))].join('; ')}.` : (who.note ?? 'no label in force today names a plant.')),
           timeline(hist.rows, events),
           h('div', { class: 'row-actions' }, draw),
           rowsTable(hist.rows, { caption: 'Every label version and the sites it named', columns: ['setid', 'version', 'from', 'to', 'role', 'site_name', 'site_duns', 'ops'], limit: 100 }),
           howAnswered(hist)),
         h('article', { class: 'ws-result', 'data-qa': 'result' },
-          h('div', { class: 'ws-result-head' }, h('h3', { class: 'ws-result-title' }, 'Factories named today, with their registrants'), qaHash(who), qaCall(who)),
+          h('div', { class: 'ws-result-head' }, h('h3', { class: 'ws-result-title' }, 'Plants named today, with their registrants'), qaHash(who), qaCall(who)),
           rowsTable(who.rows, { caption: 'who_makes', columns: ['site_name', 'site_duns', 'registrant', 'setid', 'version', 'from', 'to'] }),
           howAnswered(who)));
     } catch (err) {

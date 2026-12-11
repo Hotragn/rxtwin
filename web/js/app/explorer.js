@@ -19,11 +19,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const W = 156;
 const H = 70;
 const MAX_NODES = 220;
-const KICKER = { Product: 'Product', Site: 'Factory', Registrant: 'FDA registrant', Labeler: 'Labeler', Drug: 'Drug', Event: 'Event', Source: 'Outside record' };
+const KICKER = { Product: 'Product', Site: 'Plant', Registrant: 'FDA registrant', Labeler: 'Labeler', Drug: 'Drug', Event: 'Event', Source: 'Outside record' };
 const START = { LABELS: 'Labeler', IS: 'Product', MADE_AT: 'Product', OTHER_OP: 'Product', REGISTERED_BY: 'Site', HIT: 'Event', SUBSTITUTE: 'Drug', ABOUT: 'Source' };
 const DATED_TOOLS = new Set(['check_backup', 'check_against_event', 'who_makes', 'plant_exposure', 'nearest_independent_source', 'check_backup_list', 'plants_you_cant_lose', 'outage_impact']);
 const REL_SAYS = {
-  LABELS: ['sells', 'is sold by'], IS: ['is the drug', 'is sold as'], MADE_AT: ['names as its factory', 'is the factory named by'],
+  LABELS: ['sells', 'is sold by'], IS: ['is the drug', 'is sold as'], MADE_AT: ['names as the plant that makes it', 'is named as the plant by'],
   OTHER_OP: ['names for another step (pack, label, test)', 'does another step for'], REGISTERED_BY: ['is registered with the FDA by', 'registers'],
   HIT: ['hit', 'was hit by'], SUBSTITUTE: ['has as a substitute', 'is a substitute for'], ABOUT: ['is about', 'is the subject of'],
 };
@@ -103,7 +103,7 @@ class Graph {
   degree(key) { let n = 0; for (const e of this.edges.values()) if (e.src === key || e.dst === key) n++; return n; }
 }
 
-// Paths from a tool result: rows with nodes/rels, or rows that name a product and its factory.
+// Paths from a tool result: rows with nodes/rels, or rows that name a product and its plant.
 function pathsOf(result) {
   const out = [];
   const rows = (result?.rows ?? []).slice(0, 40);
@@ -252,7 +252,7 @@ export function mountExplorer(root) {
     h('li', {}, h('span', { class: 'lg lg-path' }), 'On the answer\'s path'),
     h('li', {}, h('span', { class: 'lg lg-edge' }), 'Other edge'),
     h('li', {}, h('span', { class: 'lg lg-off' }), 'Label version not in force on the date'),
-    h('li', {}, h('span', { class: 'lg lg-shared' }), 'Shared factory'));
+    h('li', {}, h('span', { class: 'lg lg-shared' }), 'Shared plant'));
   const details = h('aside', { class: 'ex-details', 'aria-label': 'Selected node', 'aria-live': 'polite' }, h('p', { class: 'muted' }, 'Select a box to see its properties and open its neighbours.'));
   const asText = h('ol', { class: 'ex-text' });
   const status = h('p', { class: 'small muted ex-status', 'aria-live': 'polite' });
@@ -505,7 +505,7 @@ export function mountExplorer(root) {
     showVerdict();
     draw();
     fit();
-    // An answer with no path (UNKNOWN, or a tool that returns no factory) still opens its products.
+    // An answer with no path (UNKNOWN, or a tool that returns no plant) still opens its products.
     if (!g.nodes.size) {
       for (const k of seedKeys(result)) { g.addNode({ key: k, label: /^S\d{9}$/.test(k) ? 'Site' : /^\d{4,5}-\d{3,4}$/.test(k) ? 'Product' : 'Event', name: k }); }
       layoutSeed(g, []);

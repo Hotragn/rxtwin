@@ -71,7 +71,7 @@ export function mountBackupList(root) {
       const risky = (counts.SAME_PLANT ?? 0) + (counts.SAME_REGISTRANT ?? 0);
       const table = h('table', { class: 'rows' },
         h('caption', {}, `${plural(summary.length, 'pair')} checked`),
-        h('thead', {}, h('tr', {}, ...['#', 'Current', 'Backup', 'Verdict', 'Shared factory or registrant', ''].map((c) => h('th', { scope: 'col' }, c)))),
+        h('thead', {}, h('tr', {}, ...['#', 'Current', 'Backup', 'Verdict', 'Shared plant or registrant', ''].map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', {}, ...summary.map((s) => {
           const draw = h('button', { type: 'button', class: 'btn-quiet copy' }, 'Draw it');
           draw.addEventListener('click', () => app.openExplorer({
@@ -93,8 +93,8 @@ export function mountBackupList(root) {
       });
       out.replaceChildren(resultCard(r,
         h('p', { class: 'lead-fact' }, risky
-          ? `${plural(risky, 'backup')} of ${summary.length} would go down with the product it backs up: the two labels share a factory or a registrant.`
-          : `None of the ${summary.length} backups shares a factory or a registrant with the product it backs up.`),
+          ? `${plural(risky, 'backup')} of ${summary.length} would go down with the product it backs up: the two labels share a plant or a registrant.`
+          : `None of the ${summary.length} backups shares a plant or a registrant with the product it backs up.`),
         h('div', { class: 'tally' }, ...Object.keys(VERDICTS).filter((v) => counts[v]).map((v) => h('span', {}, h('b', {}, String(counts[v])), verdictChip(v)))),
         bad.length ? h('p', { class: 'note' }, `Skipped line${bad.length === 1 ? '' : 's'} ${bad.join(', ')}: not two NDCs.`) : '',
         h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Verdict for each pair' }, table),
@@ -121,8 +121,8 @@ export async function mountPlants(root) {
       const r = await runTool('plants_you_cant_lose', { on_date: date.input.value || null, limit: 50 });
       const top = r.rows[0];
       const table = h('table', { class: 'rows' },
-        h('caption', {}, 'Drugs with one named factory, most labelers first'),
-        h('thead', {}, h('tr', {}, ...['Drug', 'Labelers', 'Products', 'The one factory', 'Drugs it is the only factory for', ''].map((c) => h('th', { scope: 'col' }, c)))),
+        h('caption', {}, 'Drugs with one named plant, most labelers first'),
+        h('thead', {}, h('tr', {}, ...['Drug', 'Labelers', 'Products', 'The one plant', 'Drugs it is the only plant for', ''].map((c) => h('th', { scope: 'col' }, c)))),
         h('tbody', {}, ...r.rows.map((x) => {
           const off = h('button', { type: 'button', class: 'btn-quiet copy' }, 'Take it offline');
           off.addEventListener('click', async () => {
@@ -138,7 +138,7 @@ export async function mountPlants(root) {
             h('td', {}, off));
         })));
       out.replaceChildren(resultCard(r,
-        top ? h('p', { class: 'lead-fact' }, `Top of the list on ${r.args.on_date}: ${top.drug}. ${plural(top.labelers, 'labeler')} and ${plural(top.products, 'product')}, and every label that names a factory names ${top.site_name} (DUNS ${top.site_duns}).`) : h('p', {}, 'No drug on that date has a single named factory.'),
+        top ? h('p', { class: 'lead-fact' }, `Top of the list on ${r.args.on_date}: ${top.drug}. ${plural(top.labelers, 'labeler')} and ${plural(top.products, 'product')}, and every label that names a plant names ${top.site_name} (DUNS ${top.site_duns}).`) : h('p', {}, 'No drug on that date has a single named plant.'),
         h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Plants you can\'t lose' }, table)));
     } catch (err) {
       out.replaceChildren(h('p', { class: 'unknown-note' }, `The list did not run: ${err.message}`));
@@ -160,7 +160,7 @@ export function mountOffline(root) {
   const out = h('div', { class: 'out', 'aria-live': 'polite' });
   root.replaceChildren(
     h('div', { class: 'inline-form' },
-      h('div', { class: 'field' }, h('label', { for: 'off-duns' }, 'Factory DUNS'), plant,
+      h('div', { class: 'field' }, h('label', { for: 'off-duns' }, 'Plant DUNS'), plant,
         h('span', { class: 'hint', id: 'off-hint' }, 'Nine digits. 059140764 is Baxter\'s North Cove plant; 093132819 is Hospira\'s Rocky Mount plant.')),
       date.el, run),
     out);
@@ -191,11 +191,11 @@ export function mountOffline(root) {
             h('span', { class: 'small muted' }, `Transaction run and rolled back in ${Math.round(ms)} ms`)),
           h('div', { class: 'broke' },
             h('h4', { class: 'mini-head' }, 'While the plant is down'),
-            h('p', {}, `${plural(impact.rows.length, 'product label')} in force name${impact.rows.length === 1 ? 's' : ''} this plant as a factory. `,
+            h('p', {}, `${plural(impact.rows.length, 'product label')} in force name${impact.rows.length === 1 ? 's' : ''} this plant as making the product. `,
               none.length
-                ? h('strong', {}, `${plural(none.length, 'product')} ${none.length === 1 ? 'has' : 'have'} no independent source: no product of the same drug, or of one substitute, names a factory that shares nothing with this plant.`)
+                ? h('strong', {}, `${plural(none.length, 'product')} ${none.length === 1 ? 'has' : 'have'} no independent source: no product of the same drug, or of one substitute, names a plant that shares nothing with this plant.`)
                 : 'Every one of them still has an independent source.'),
-            down.length ? h('p', {}, `${plural(down.length, 'drug')} on the plants-you-can't-lose list name${down.length === 1 ? 's' : ''} only this factory: ${down.slice(0, 10).map((x) => x.drug).join(', ')}${down.length > 10 ? ', and more' : ''}.`) : '',
+            down.length ? h('p', {}, `${plural(down.length, 'drug')} on the plants-you-can't-lose list name${down.length === 1 ? 's' : ''} only this plant: ${down.slice(0, 10).map((x) => x.drug).join(', ')}${down.length > 10 ? ', and more' : ''}.`) : '',
             rowsTable(impact.rows, { caption: 'Each product the plant makes, and the nearest independent source', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 15 }),
             impact.rows.length > 15 ? h('details', { class: 'rows-details' }, h('summary', {}, `All ${impact.rows.length} products`),
               rowsTable(impact.rows, { caption: 'All products', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 500 })) : ''),
