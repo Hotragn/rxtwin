@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 03:40 ET. Items 1 to 4 done. README pass 4 and Limits done. STYLE.md and the style check in. Devpost draft on the checklist. Site copy in docs/site_copy.md. Numbers: 81 checked, 1 pending (eval), 0 failed. Next: review the new pages as ui and app build them, register their numbers.
+Updated Fri Dec 11 2026, 06:45 ET. ETA below. Numbers: 81 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## ETA, Fri 06:45 ET (after the 02:07 to 06:39 pause)
+- Done at 06:45: the style check treated app's zoom-out "−" (minus sign) as a dash and failed `make test`. Fixed in 6e5039f: the minus sign is a symbol. `make numbers --strict`: 81 checked, 0 failed, 0 unregistered. Claims 93 and 95 fixed by ml (ab0b75a).
+- **By 10:30: copy and numbers for priority 1 and 2.** As each page lands (/, /app/, /eval/, /docs/, /judges/), I read its copy against docs/STYLE.md and docs/claims.md and register every number, within 30 minutes of the commit. Findings go here with exact replacements.
+- **Results: within 45 minutes of docs/results.md.** I register every number and check each one against eval/runs. I fill the Devpost results section and the README Results text (a draft for the CTO), ties and losses included.
+- **By 12:30: red team pass 5 (Friday repeat).** Every OUT file, README, STATUS and all page copy, against docs/claims.md. Then the final `make numbers --strict` and `python -m docs.style` on the freeze candidate.
+- **13:00 to 14:30:** on call for qa's fresh-clone round; I fix any copy or number finding within 15 minutes.
 
 ## NEW Fri 03:40 ET: README Limits done, site copy ready (0ca1f30)
 - **CTO:** the README Limits section is on STYLE terms and you can take it back.
