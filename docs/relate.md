@@ -20,7 +20,7 @@ The browser engine reports the same version: `CALL dbms.components()` returns `R
 
 The graph lives in one file, `store/rxtwin.rl`, built by `relate import --graph-type` from the CSVs in data/csv (kg owns the build; `make store`). Every question is a Cypher template in one file, `rxtwin/templates.json`. The same template text runs:
 
-- from Python on the .rl file (relate-db), behind the CLI `python -m rxtwin` and our MCP server;
+- from Python on the .rl file (relate-db), behind the CLI `python -m rxtwin` and the RxTwin MCP server;
 - in the browser, in Relate WASM, on a graph rebuilt from a JSON export (section 8).
 
 The tools: `find_product`, `who_makes`, `check_backup_list` (and its one-pair alias `check_backup`), `check_against_event`, `plant_exposure`, `label_history`, `nearest_independent_source`, `outage_impact`, `plants_you_cant_lose`.
@@ -188,7 +188,7 @@ Timings change from run to run (on store v1.1 the same call had a 3.6 ms median,
 
 About the notifications. `UnknownPropertyKeyWarning` (five of them, for `gs`, `lq`, `path`, `q` and `s`) appears under `EXPLAIN` and `PROFILE` only; a plain run returns no notifications. These are keys of the map `f`, read as `f.q`, `f.s` and so on, not store properties: the planner cannot tell a map key from a property at plan time. They change nothing in the result. `EstimationMiss` says the planner's row estimate was ten times or more above the actual rows on one operator; it is a planner note, not an error.
 
-### A Relate 1.6.0 issue we found and work around
+### A Relate 1.6.0 issue I found and work around
 
 Relate's patterns reference says a condition inside the pattern is applied "during the search, under every selector". In 1.6.0 that holds for a plain predicate on a node, but not when the node predicate holds a subquery with its own `WHERE` (`EXISTS { ... WHERE ... }`, `COUNT { ... WHERE ... }`, or a pattern comprehension with `WHERE`). Then the shortest path is selected first and the predicate drops it afterwards, so a valid longer path is lost. Our first version wrote the "not made at an avoided plant" test as such a subquery, and the cross-check caught it on product 43598-392: the nearest product at one plant was itself blocked, and the four-hop alternatives at that plant disappeared.
 
@@ -337,11 +337,11 @@ rowCap:
   {"kept":100,"total":8844}
 ```
 
-Our own CLI does not imitate it: an agent should call the typed tools (MCP, or `python -m rxtwin ... --json`), whose results are already small and carry their own limits (`limit`, at most 500 pairs per call).
+The RxTwin CLI does not imitate it: an agent should call the typed tools (MCP, or `python -m rxtwin ... --json`), whose results are already small and carry their own limits (`limit`, at most 500 pairs per call).
 
-**relate skill.** `relate skill install --agent claude-code` copies Relate's general skill bundle into `~/.claude/skills/relate`. Installed into a scratch `HOME` (so the real one is untouched), the 1.6.0 binary wrote `SKILL.md`, 18 reference files and a marker file. It is about Relate in general. For this store we ship a project skill, `rxtwin/skill/SKILL.md`: which tool answers which question, the graph's shape, the date rule, and six read-only Cypher examples. tests/test_tools_skill.py runs every example through the guard on the store (each must classify `r` and return rows) and checks every tool it names exists. To use it in Claude Code, copy it to `.claude/skills/rxtwin-store/SKILL.md`. We have not measured whether either skill improves an agent's answers; that needs an eval run (not checked).
+**relate skill.** `relate skill install --agent claude-code` copies Relate's general skill bundle into `~/.claude/skills/relate`. Installed into a scratch `HOME` (so the real one is untouched), the 1.6.0 binary wrote `SKILL.md`, 18 reference files and a marker file. It is about Relate in general. For this store I ship a project skill, `rxtwin/skill/SKILL.md`: which tool answers which question, the graph's shape, the date rule, and six read-only Cypher examples. tests/test_tools_skill.py runs every example through the guard on the store (each must classify `r` and return rows) and checks every tool it names exists. To use it in Claude Code, copy it to `.claude/skills/rxtwin-store/SKILL.md`. We have not measured whether either skill improves an agent's answers; that needs an eval run (not checked).
 
-**relate run and extensions.** `relate run <name>` runs an installed command-kind extension that emits rows for the host to import into a store. That is an ingest path. Our ingest is a Python pipeline that writes CSVs for `relate import --graph-type`, and every RxTwin read opens the store read-only, so we did not build an extension. (Decision from the 1.6.0 help text; we did not build one to test.)
+**relate run and extensions.** `relate run <name>` runs an installed command-kind extension that emits rows for the host to import into a store. That is an ingest path. My ingest is a Python pipeline that writes CSVs for `relate import --graph-type`, and every RxTwin read opens the store read-only, so I did not build an extension. (Decision from the 1.6.0 help text; we did not build one to test.)
 
 ## 10. Reproduce
 

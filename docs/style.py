@@ -70,6 +70,14 @@ TERMS = [
     (r"\bsetids?\b", "set id"),
     (r"\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? \d{1,2}, \d{4}\b", "the month in full (September 26, 2024)"),
 ]
+# Hotragn builds RxTwin alone: his own author sentences say "I" ("I built", "I ran the eval"); "we" is for
+# explanations shared with the reader ("when we ask as of September 2024, we see"). A hint only, never a failure:
+# the checker cannot tell the two "we"s apart. `python -m docs.style --hints` lists them.
+VOICE_HINT = re.compile(r"\b(?:[Ww]e|[Oo]ur team)(?: also| then| first| never| did not| didn't| have| had)? "
+                        r"(?:built|build|chose|choose|wrote|write|ran|run|picked|made|designed|decided|tested|"
+                        r"measured|fetched|checked|froze|freeze|pre-registered|registered|found|used|added|"
+                        r"dropped|kept|changed|fixed|compared|counted|recorded|spent|paid|set|stopped|"
+                        r"started|read|opened|asked|tried|planned|could not|cannot|did not)\b")
 # Verdict codes outside code font, in Markdown only (the page styles its stamps itself).
 VERDICT = re.compile(r"(?<![`\w])(SAME_PLANT|SAME_REGISTRANT|NO_SHARED_SOURCE|NOT_FOUND|NONE_FOUND)(?![`\w])")
 PROSE = (".md", ".html", ".json", ".svg")
@@ -129,6 +137,7 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
         text = text.replace(name, " " * len(name))
     prose = p.suffix in PROSE and rel not in RULE_FILES
     out = []
+    hints = []
     for n, line in enumerate(text.split("\n"), 1):
         show = line.strip()[:120]
         for ch, name in DASHES.items():
@@ -151,11 +160,17 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
                     continue  # the schema diagram shows property names, which are code
                 for m in re.finditer(pat, line):
                     out.append((rel, n, f'TERM "{m.group(0)}", write {want}', show))
+            for m in VOICE_HINT.finditer(line):
+                hints.append((rel, n, f'HINT voice "{m.group(0)}": "I" if it is Hotragn\'s own act', show))
             if p.suffix == ".md":
                 # Image alt text cannot hold code font, so verdicts there are left alone.
                 for m in VERDICT.finditer(re.sub(r"!\[[^\]]*\]", lambda x: " " * len(x.group(0)), line)):
                     out.append((rel, n, f"TERM {m.group(1)} outside code font", show))
+    HINTS.extend(hints)
     return out
+
+
+HINTS: list = []
 
 
 def findings() -> tuple[list, list]:
@@ -170,8 +185,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--strict", action="store_true", help="also fail on terminology (TERM) findings")
+    ap.add_argument("--hints", action="store_true", help="list voice hints (never a failure): 'we' where it may mean 'I'")
     a = ap.parse_args(argv)
+    HINTS.clear()
     live, frozen = findings()
+    if a.hints:
+        for rel, n, what, line in HINTS:
+            print(f"{rel}:{n}: {what}: {line}")
+        print(f"HINTS: {len(HINTS)} voice hints (not failures)")
+        return 0
     hard = [f for f in live if not f[2].startswith("TERM")]
     if a.summary:
         from collections import Counter

@@ -4,22 +4,22 @@ Each answer ends with a command to run or a file to read. Commands run from the 
 
 ## Why a graph and Relate, and not SQL or pandas?
 
-Because a buyer's question is a path with a date on it, and we wanted every answer to carry that path. "Is this backup made in the same plant as what I buy now?" means: for each product, find the label in force on that date, follow it to the plants it names, and follow each plant to the firm that registered it. In the graph that is `Product`, a dated `MADE_AT` edge, `Site` and `Registrant`. Each answer comes back with that path and a SHA-256 hash of its rows, so anyone can run it again and compare.
+Because a buyer's question is a path with a date on it, and I wanted every answer to carry that path. "Is this backup made in the same plant as what I buy now?" means: for each product, find the label in force on that date, follow it to the plants it names, and follow each plant to the firm that registered it. In the graph that is `Product`, a dated `MADE_AT` edge, `Site` and `Registrant`. Each answer comes back with that path and a SHA-256 hash of its rows, so anyone can run it again and compare.
 
-On accuracy, our own eval does not show the graph beating pandas. One model answered the same 90 frozen questions three ways:
+On accuracy, my own eval does not show the graph beating pandas. One model answered the same 90 frozen questions three ways:
 
 | Agent | Correct |
 |---|---|
 | Code sandbox (pandas and DuckDB over the same tables) | 84 of 90 |
 | Relate's MCP server with free-form Cypher | 82 of 90 |
-| Our nine typed tools | 73 of 90 |
+| My nine typed tools | 73 of 90 |
 
-Under the rule we wrote before the run, Relate MCP against the code sandbox is a tie, and the typed tools against the code sandbox read "Sandbox wins". Pandas won where we said in advance it would: store-wide counts. None of the typed tools counts over the whole store, so they got none of those questions, while Relate MCP got all 8 with its own Cypher. The code sandbox gave the run's one confidently wrong answer, a backup that shares a plant with the product it replaces. The two graph agents gave none.
+Under the rule I wrote before the run, Relate MCP against the code sandbox is a tie, and the typed tools against the code sandbox read "Sandbox wins". Pandas won where I said in advance it would: store-wide counts. None of the typed tools counts over the whole store, so they got none of those questions, while Relate MCP got all 8 with its own Cypher. The code sandbox gave the run's one confidently wrong answer, a backup that shares a plant with the product it replaces. The two graph agents gave none.
 
 So the graph and Relate do not buy a higher score here. What they buy is one file anyone can open, edges dated by label version so every question is asked as of a day, one set of Cypher templates that runs the same in Python, over MCP, over HTTP and in the browser, and a path and a row hash on every answer.
 
 - Read: [docs/results.md](results.md)
-- Run: `.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1` (our independent recount of every run)
+- Run: `.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1` (an independent recount of every run)
 
 ## Which Relate 1.6.0 features does RxTwin use, and where?
 
@@ -31,10 +31,10 @@ So the graph and Relate do not buy a higher score here. What they buy is one fil
 | Classify | The gate in `rxtwin/guard.py`, the page's Cypher console, `POST /api/cypher` | `tests/test_tools_guard.py` |
 | Statement timeouts | `rxtwin/guard.py` (5 seconds by default) and `web/wasm/tools.js` in the browser | `tests/test_tools_guard.py`, `tests/test_tools_wasm_features.py` |
 | Read-only serve with MCP | `relate serve --database store/rxtwin.rl --read-only --mcp stdio` | `tests/test_tools_relate_serve.py` |
-| The skill | `relate skill install`; its Cypher section is in the free-form Cypher agent's prompt (`eval/assets/relate_skill_SKILL.md`). Our own skill for this store is `rxtwin/skill/SKILL.md` | `tests/test_tools_skill.py` |
+| The skill | `relate skill install`; its Cypher section is in the free-form Cypher agent's prompt (`eval/assets/relate_skill_SKILL.md`). My own skill for this store is `rxtwin/skill/SKILL.md` | `tests/test_tools_skill.py` |
 | WebAssembly with `begin()` and `rollback()` | `web/wasm/worker.js` and `whatIf` in `web/wasm/tools.js`: the page takes a plant offline inside a transaction and rolls it back | `tests/test_tools_wasm_features.py` |
 
-**The 1.6.0 issue we found.** Inside a shortest-path pattern, a node predicate that holds a subquery with its own `WHERE` is applied after `ALL SHORTEST` picks its paths, not during the search. The search then returns nothing instead of the next nearest product. Our templates work out the blocked products first and test them with a plain list check, which Relate applies during the search.
+**The 1.6.0 issue I found.** Inside a shortest-path pattern, a node predicate that holds a subquery with its own `WHERE` is applied after `ALL SHORTEST` picks its paths, not during the search. The search then returns nothing instead of the next nearest product. My templates work out the blocked products first and test them with a plain list check, which Relate applies during the search.
 
 - Read: [docs/upstream/relate-shortest-subquery-predicate.md](upstream/relate-shortest-subquery-predicate.md) (draft issue, not filed)
 - Run: `.venv/bin/python -m pytest -q tests/test_relate_engine_shortest.py` (pins both behaviours)
@@ -63,13 +63,13 @@ A rebuilt store has a different file hash. The eval's manifest records the hash 
 - **How supply splits.** One shared plant is enough for `SAME_PLANT`. A label does not say which plant made a given bag or vial, or how much comes from each.
 - **Whether a line is running.** A label says where a product is made, not whether that line is running today.
 - **Whether a substitute is safe for a patient.** `SUBSTITUTE` joins drugs in the same ATC level 4 class. It is a class, not a switch, and a pharmacist decides.
-- **Anything about ownership.** The registration list says which firm registered a plant. We never checked who owns whom.
+- **Anything about ownership.** The registration list says which firm registered a plant. I never checked who owns whom.
 
 - Read: [README, Limits](../README.md#limits)
 
 ## How would a buyer use it on Monday?
 
-We have not tried RxTwin with a hospital buyer. This is how the tools fit the jobs we wrote them for.
+I have not tried RxTwin with a hospital buyer. This is how the tools fit the jobs I wrote them for.
 
 - **Before switching to a backup:** the "Check a backup" panel on `/app/`, or `.venv/bin/python -m rxtwin check <current NDC> --against <backup NDC> --date <YYYY-MM-DD>`.
 - **A whole backup list:** paste the pairs or load a CSV on `/app/` ("Backup list"), or `.venv/bin/python -m rxtwin backup-list pairs.csv`, where each line is `current,backup`. A product that is not in the store comes back as `NOT_FOUND` on its own row, and the other rows still answer.

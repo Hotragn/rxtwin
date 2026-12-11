@@ -46,6 +46,7 @@ Places and companies: Baxter's North Cove plant in Marion, North Carolina. Pfize
 ## Voice
 
 - Short sentences. Say who did what: "RxTwin answers `UNKNOWN`", not "an `UNKNOWN` is returned".
+- **I and we.** Hotragn builds RxTwin alone, so his own acts say "I": "I built RxTwin", "I chose Relate", "I ran the eval", "the rule I wrote before the run". "We" is only for an explanation the reader follows along with: "when we ask as of September 26, 2024, we see two labels". Quotes keep their own words, and Devpost's fixed section names ("How we built it") stay as Devpost writes them. When the actor is the product, name it: "RxTwin answers", "the tools return". `python -m docs.style --hints` lists each "we" with an author verb ("we built", "we ran") to look at. It is a hint, never a failure, because the checker cannot tell the two kinds of "we" apart.
 - State results the same way whether they help us or not: ties, losses and failures in the same plain voice as wins.
 - No praise of our own work and no promises. Describe what it does and show it.
 - Headings in sentence case. No exclamation marks. No rhetorical questions in headings.

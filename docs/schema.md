@@ -13,7 +13,7 @@ The plant that makes a product always means a `MADE_AT` edge: the label lists th
 **Product** `{id, name, generic, setid, setids, route, dosage_form, marketing_category, ndc54, label_version, label_from, label_to, label_setid}`. One product NDC as openFDA writes it, for example `0942-0641`.
 - `ndc54` is the same NDC padded to 5 and 4 digits (`00942-0641`), for matching NDCs written other ways.
 - `setids` lists every label the product appears on. A few hundred product NDCs sit on more than one label (Fenwal ACD-A is on two). `setid` is the lowest of them. Read the set id from each `MADE_AT` edge, not from here.
-- `label_version`, `label_from`, `label_to`, `label_setid` are parallel lists, one entry per label version we fetched that lists this product. They answer "was there a label on record for this product on day D?" Without them, a day that no fetched version covers would look like "the label names no factory". Empty lists import as null, so read them with `coalesce(p.label_from, [])`.
+- `label_version`, `label_from`, `label_to`, `label_setid` are parallel lists, one entry per label version fetched that lists this product. They answer "was there a label on record for this product on day D?" Without them, a day that no fetched version covers would look like "the label names no factory". Empty lists import as null, so read them with `coalesce(p.label_from, [])`.
 
 **Drug** `{id, name, form_class, short, shortage_status, shortage_snapshot, atc4}`. An ingredient key plus a form class, for example `CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ`.
 - The key is the sorted set of active ingredient names with salt and hydrate words removed (`ingest/common.py`, `norm_ing`). Strength is not part of the key, so ACD-A and ACD-B, which differ only in strength, are one Drug.
@@ -27,7 +27,7 @@ The plant that makes a product always means a `MADE_AT` edge: the label lists th
 
 **Event** `{id, name, date}`. A plant loss: `helene-2024` (Hurricane Helene at Baxter North Cove, 2024-09-26) and `rocky-mount-2023` (the tornado at Pfizer's Hospira plant in Rocky Mount, 2023-07-19).
 
-**Source** `{id, title, publisher, date, url, quote, checked}`. An outside record we cite. `quote` is checked word for word against the live document on the `checked` date by `python -m ingest.sources`. The file itself is not stored.
+**Source** `{id, title, publisher, date, url, quote, checked}`. An outside record RxTwin cites. `quote` is checked word for word against the live document on the `checked` date by `python -m ingest.sources`. The file itself is not stored.
 
 ## Relationships
 
@@ -49,7 +49,7 @@ The plant that makes a product always means a `MADE_AT` edge: the label lists th
 
 ## What the graph cannot say
 - About half of the injectable labels in force today name no plant (see the counts below). For those, the answer is `UNKNOWN`.
-- Only label versions we fetched carry edges: the current version, and the version in force on each event date. Other dates may fall between fetched versions. Use the Product coverage lists to tell "no label on record" from "names no plant".
+- Only label versions I fetched carry edges: the current version, and the version in force on each event date. Other dates may fall between fetched versions. Use the Product coverage lists to tell "no label on record" from "names no plant".
 - A label names where a product was made. It does not say how much, or whether a line was running on a given day.
 - DECRS is today's registration file. A site's registrant on an event date may have been different.
 

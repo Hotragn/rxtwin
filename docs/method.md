@@ -1,12 +1,12 @@
 # How the agent eval works
 
-This page explains how we tested whether a buying agent does better with a graph than with plain code over the same data. Every rule here was written down and hashed before the test questions were run. The results are in docs/results.md.
+This page explains how I tested whether a buying agent does better with a graph than with plain code over the same data. Every rule here was written down and hashed before the test questions were run. The results are in docs/results.md.
 
 ## The question
 
 A hospital buyer asks an agent for a backup drug source. The agent has to find out whether the backup is made in a different plant, registered to a different firm, from the product it replaces. That fact sits in FDA labels: each label names its plants by DUNS number, and FDA's registration list ties each plant to a registrant.
 
-We gave one model the same data three ways and asked it the same questions:
+I gave one model the same data three ways and asked it the same questions:
 
 | Arm | What the agent gets | Tool calls allowed |
 |---|---|---|
@@ -23,7 +23,7 @@ All three arms share:
 
 A fourth setup, no tools at all, is used only for the page's opening example. It is not part of the scored comparison.
 
-**Arm D's guide.** D's prompt carries the Cypher section of Relate's own skill file (the file `relate skill install` writes). That is how Relate teaches agents its Cypher, so we treat it as the fair version of the arm. We did not also run a plain D without it: the free capacity could not pay for a fourth arm.
+**Arm D's guide.** D's prompt carries the Cypher section of Relate's own skill file (the file `relate skill install` writes). That is how Relate teaches agents its Cypher, so I treat it as the fair version of the arm. I did not also run a plain D without it: the free capacity could not pay for a fourth arm.
 
 **Arm D's gate.** Before any statement reaches Relate's MCP server, Relate's classifier (`Connection.classify`) has to call it read-only. Anything else is refused, and the refusal goes back to the model. The store is also opened read-only.
 
@@ -59,7 +59,7 @@ A question whose two keys disagree is dropped. On the final store, a separate cr
 - Omidria, sold from Omeros to Rayner
 - the ACD-A labels in DailyMed
 
-Their answer key is still what our graph says. The document's list is stored with the question as an outside check on the data, and no agent is graded against it.
+Their answer key is still what the graph says. The document's list is stored with the question as an outside check on the data, and no agent is graded against it.
 
 **Size.** 85 questions give 80% power to detect a 15-point gap when a quarter of the question pairs disagree. 90 leaves room for questions that do not finish.
 
@@ -76,8 +76,8 @@ Their answer key is still what our graph says. The document's list is stored wit
 That was commit 3b0af13, before any test question was run. `python -m eval.freeze --verify` recomputes everything and compares.
 
 **Amendments.** Changes after the freeze are listed with time and reason in eval/AMENDMENTS.md. `--verify` accepts a changed file only if eval/amendments.json lists its new hash. There are three:
-1. The first test run on Groq hit Groq's free limit of 1,000 output tokens a minute for this model. We stopped and kept that tape, and it is not in any analysis.
-2. The run moved to Cerebras, which the pre-registration allowed. We added a response cache, pacing and a per-call log, and pre-registered a sensitivity analysis.
+1. The first test run on Groq hit Groq's free limit of 1,000 output tokens a minute for this model. I stopped and kept that tape, and it is not in any analysis.
+2. The run moved to Cerebras, which the pre-registration allowed. I added a response cache, pacing and a per-call log, and pre-registered a sensitivity analysis.
 3. (2a) Repeat runs had been read back from the cache. They are now new samples.
 
 None of them changed a question, a key, a prompt, a tool schema or the scoring.
@@ -92,7 +92,7 @@ None of them changed a question, a key, a prompt, a tool schema or the scoring.
 
 **Second model.** gpt-oss-120b on all three arms runs only after the primary finishes and only within free limits. It is reported apart.
 
-**Settings.** One run per question (k = 1). The round 4 plan's reliability rule compares pass^3, the share of questions an arm gets right in all of three runs (Yao et al. 2024, arXiv:2406.12045). With one run it cannot be tested, and we say so in the results.
+**Settings.** One run per question (k = 1). The round 4 plan's reliability rule compares pass^3, the share of questions an arm gets right in all of three runs (Yao et al. 2024, arXiv:2406.12045). With one run it cannot be tested, and the results say so.
 
 ## The harness
 
@@ -169,5 +169,5 @@ The analysis is eval/stats.py and eval/report.py.
 
 ## What this does not show
 
-- **Our graph against the world.** The keys come from our own data, so the eval measures whether an agent reads that data correctly, not whether the data is right. The letter items are a small outside check on the data, not on the agents.
+- **My graph against the world.** The keys come from my own data, so the eval measures whether an agent reads that data correctly, not whether the data is right. The letter items are a small outside check on the data, not on the agents.
 - **Other models and larger runs.** One open-weight model, one run per question. Other models, and more runs per question, may differ.

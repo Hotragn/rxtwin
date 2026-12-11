@@ -38,9 +38,9 @@ The page runs the same tools in the browser on Relate compiled to WebAssembly, w
 
 ## Try it
 
-<!-- TODO before posting: the hosted page link, after Hotragn approves publishing. -->
+<!-- TODO Hotragn: paste the hosted page link here once you approve publishing it (GitHub Pages is not enabled yet). Until then this line has no link. -->
 
-**Demo:** [page link]. It opens with no login, no key and no payment, and runs Relate 1.6.0 in your browser tab.
+**Demo:** TODO (Hotragn: hosted page link). It opens with no login, no key and no payment, and runs Relate 1.6.0 in your browser tab.
 
 **Screenshots:** `docs/img/first-screen-1440.png` (the first screen: the Fenwal label in force on September 26, 2024, its plant line circled, and the `SAME_PLANT` verdict), `docs/img/first-screen-390.png` (the same on a phone), `docs/img/fenwal-path.svg` (the path), `docs/img/schema.svg` (the graph).
 
@@ -58,12 +58,12 @@ make web        # the page at http://localhost:8000
 - **Data.** The openFDA NDC file sets the scope: prescription injectables, extracorporeal solutions such as ACD-A, and irrigation solutions. The plants each DailyMed label lists give the plant for each product, and DailyMed's version history dates it. FDA's registration list gives each DUNS an address and a registered firm.
 - **The graph.** One Relate 1.6.0 store in one file, `store/rxtwin.rl`: `Labeler`, `Product`, `Drug`, `Site`, `Registrant`, `Event` and `Source` nodes. Each `MADE_AT` edge carries the set id, the label version and the dates that version was in force, so a question can be asked as of any date.
 - **The tools.** Every query lives in one file, `rxtwin/templates.json`, and the Python tools, the MCP server and the browser all run those templates. `nearest_independent_source` is an `ALL SHORTEST` path search with the dated `MADE_AT` predicate inside the pattern, so it walks to the nearest product whose label in force names a plant outside the outage.
-- **Agent access.** The typed tools are an MCP server (`python -m rxtwin serve-mcp`). Relate's own MCP server (`relate serve --read-only --mcp stdio`) gives an agent free-form Cypher. Our gate classifies every statement with Relate's `classify` and runs only reads.
-- **Checking ourselves.** Every outside fact is in `docs/sources.md` with its URL, the exact quote and a SHA-256 of the file, and `research/recheck.py` fetches each source again and checks the quotes. `make numbers` recomputes every number we print from the store, the data files or its quoted source, and fails if a page no longer matches.
+- **Agent access.** The typed tools are an MCP server (`python -m rxtwin serve-mcp`). Relate's own MCP server (`relate serve --read-only --mcp stdio`) gives an agent free-form Cypher. My gate classifies every statement with Relate's `classify` and runs only reads.
+- **Checking my own work.** Every outside fact is in `docs/sources.md` with its URL, the exact quote and a SHA-256 of the file, and `research/recheck.py` fetches each source again and checks the quotes. `make numbers` recomputes every number I print from the store, the data files or its quoted source, and fails if a page no longer matches.
 
-### Relate 1.6.0 capabilities we use
+### Relate 1.6.0 capabilities I use
 
-- The single-file store, committed, so a judge opens, queries and serves the exact graph we used.
+- The single-file store, committed, so a judge opens, queries and serves the exact graph I used.
 - `relate import --graph-type`: typed columns keep DUNS numbers as 9-digit text and stop the build on a duplicate key.
 - `ALL SHORTEST` with predicates inside the pattern, applied during the search.
 - Relate's classify (`Connection.classify` in Python, `classify` in WebAssembly, the same check as `relate query --classify`) as the read-only gate, with statement timeouts.
@@ -81,7 +81,7 @@ Everything above runs with no key. Only the comparison of three agents calls a m
 
 ## Three agents, one question set
 
-We asked one model, `qwen-3.8-27b` on Cerebras, the same 90 test questions three ways: a code sandbox (pandas and DuckDB over the same tables), Relate's MCP server with free-form Cypher, and our nine typed tools. The questions, answer keys, prompts, tools and decision rules were frozen and hashed before the first test run. Each question ran once on each agent, and all 270 runs finished.
+I asked one model, `qwen-3.8-27b` on Cerebras, the same 90 test questions three ways: a code sandbox (pandas and DuckDB over the same tables), Relate's MCP server with free-form Cypher, and my nine typed tools. The questions, answer keys, prompts, tools and decision rules were frozen and hashed before the first test run. Each question ran once on each agent, and all 270 runs finished.
 
 | Agent | Correct | 95% interval | Confidently wrong |
 |---|---|---|---|
@@ -89,7 +89,7 @@ We asked one model, `qwen-3.8-27b` on Cerebras, the same 90 test questions three
 | Relate MCP with free-form Cypher | 82 of 90 (91.1%) | 83.4% to 95.4% | 0 |
 | Typed tools | 73 of 90 (81.1%) | 71.8% to 87.9% | 0 |
 
-Under the rule we wrote before the run, Relate MCP against the code sandbox is a tie (-2.2 points, interval -9.0 to +3.6). The typed tools against the code sandbox read "Sandbox wins" (-12.2 points, interval -26.7 to -1.1). That upper end is close to 0, and 8 of 200 other bootstrap seeds would have called it a tie, but the rule fixed the seed in advance.
+Under the rule I wrote before the run, Relate MCP against the code sandbox is a tie (-2.2 points, interval -9.0 to +3.6). The typed tools against the code sandbox read "Sandbox wins" (-12.2 points, interval -26.7 to -1.1). That upper end is close to 0, and 8 of 200 other bootstrap seeds would have called it a tie, but the rule fixed the seed in advance.
 
 Most of the gap is the 8 store-wide count questions, the one pattern the pre-registration said the sandbox should win. No typed tool counts over the whole store, so the typed tools got none of them. Two letter questions were lost to the 10-call tool budget. On the 62 questions about backup verdicts, the nearest independent source, plant exposure, the label in force on a date and abstention, the typed tools got all 62 and the code sandbox 61. That split is a description, not a test we planned. We changed no tool, prompt or question after seeing the answers. The full write-up, with every miss explained, is docs/results.md.
 
@@ -104,12 +104,12 @@ Most of the gap is the 8 store-wide count questions, the one pattern the pre-reg
 <!-- Devpost's field for this section is "Accomplishments that we're proud of". Keep the text to facts. -->
 
 - The opening answer is a path a judge can rerun three ways: `make demo` in Python, the MCP server from an agent, and the page in a browser tab. All three return the same row hash.
-- Every quote we rely on was fetched, hashed and checked word for word, and one command runs the checks again.
+- Every quote I rely on was fetched, hashed and checked word for word, and one command runs the checks again.
 - The gaps are measured and written down: on store v2, 4,080 of 8,809 in-scope injectable products (46.3%) have a label in force today that names no plant that makes the product.
 
 ## What we learned
 
-- A code sandbox is hard to beat on questions about a whole table. Our typed tools answer one product, drug or plant at a time, and an agent with only those tools could not count across the store.
+- A code sandbox is hard to beat on questions about a whole table. My typed tools answer one product, drug or plant at a time, and an agent with only those tools could not count across the store.
 - The label already tells you the plant, but in its structured data, not always in its print.
 - Many labels do not tell you at all. Of the 8,809 injectable products with a label in force today, 979 name a plant that packs or labels the product but none that makes it.
 - One shared plant is enough for `SAME_PLANT`. 602 of the 4,729 products that name a plant name more than one, and a label does not say how supply splits between them.
@@ -131,8 +131,8 @@ The running product needs no model and no key: the demo, the MCP server and the 
 
 ## Credits
 
-ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing plant, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing plant, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not my discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
 ## Built with
 
-Relate 1.6.0 (CLI, `relate-db` for Python, `@relate/relate-wasm` in the browser), Cypher, Model Context Protocol (the `mcp` Python SDK), Python, pandas and DuckDB (the code-sandbox agent in the eval), LiteLLM (model calls in the eval), lxml, requests, pytest, plain HTML, CSS and JavaScript modules, Public Sans and IBM Plex Mono, puppeteer-core and axe-core (page tests), openFDA, DailyMed, FDA's drug establishment registration list, NLM RxClass, Claude Code. <!-- TODO ml: the eval's model and provider. CTO: add FastAPI, uvicorn and Lenis when they land. -->
+Relate 1.6.0 (CLI, `relate-db` for Python, `@relate/relate-wasm` in the browser), Cypher, Model Context Protocol (the `mcp` Python SDK), Python, pandas and DuckDB (the code-sandbox agent in the eval), LiteLLM (model calls in the eval), lxml, requests, pytest, plain HTML, CSS and JavaScript modules, Public Sans and IBM Plex Mono, puppeteer-core and axe-core (page tests), openFDA, DailyMed, FDA's drug establishment registration list, NLM RxClass, FastAPI and uvicorn (the HTTP API, `requirements-api.txt`), Lenis 1.3.30 (smooth scrolling on the story pages, MIT, vendored in `web/vendor/lenis`), Cerebras (`qwen-3.8-27b`, the eval's primary model, and `gpt-oss-120b`, the second model), Claude Code.
