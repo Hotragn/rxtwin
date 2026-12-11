@@ -254,6 +254,7 @@ The eval's agents ran on `qwen-3.8-27b` on Cerebras through LiteLLM, the pre-reg
 
 | Document | What it covers |
 |---|---|
+| [docs/faq.md](docs/faq.md) | Questions a judge will ask, each answered with a command to run or a file to read |
 | [docs/relate.md](docs/relate.md) | Each Relate feature we use, with its command, output and timings |
 | [docs/schema.md](docs/schema.md) | The graph model, every property and the counts |
 | [eval/PREREGISTRATION.md](eval/PREREGISTRATION.md) | The eval plan, written before any test run |
