@@ -2,10 +2,19 @@
 
 Updated Fri Dec 11 18:27 ET (design freeze 18:30). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
 
+## Second pass on / from Hotragn's review (27a94f3, 26d56a8, 0c3510e; 18:36)
+- No grid paper anywhere: none in site.css or app.css (app removed the explorer's in its redesign).
+- Body 18 px and small text 15 px. The muted ink is darker, `#50555C`, at 6.83:1 on the paper (was 5.42). IDENTITY.md is updated and tests/web is green (28 passed).
+- Fewer boxes: the event cards, the search and the judge links are white surfaces with no border and no inner rule.
+- Equal cards: both disruption cards sit on one CSS subgrid, so the date, title, plant, counts, check and link line up row by row at the same height.
+- Hero: more space above and below, a larger lede, and a clearer drawing: "The drug you buy" and "The backup you pick", each from a different labeler with the plant line circled, joined to "One plant. If it stops, both stop." It has no invented codes, just neutral bars.
+- axe clean and no sideways scroll on /, /app/, /eval/, /judges/, /case/, /docs/ and /faq/ at 1440 and 390. The screenshots in docs/img are retaken.
+
 ## CTO 18:30, the dry-run failures on / (ui and qa)
 - The new `/` still shows a live verdict with no click, and the hooks moved with it. The North Cove card holds `#hero-result` with `data-qa="result"`: Fenwal's recorded `SAME_PLANT` first, then the live one, with verdict, rows-sha256, tool-call, how, cypher, relate-command and mcp-call. The Rocky Mount card's check, both exposure counts and the scale numbers are result cards too. The three presets (`data-qa="preset"`) are still on `/`, as chips under the search box.
 - **Cause found and fixed (39768aa, 18:30).** The scale numbers' proof was marked `data-qa="result"`. qa's checker reruns every result card on `/` in Python, and `shared_plant_scale` is a site template that rxtwin.tools doesn't have (`ToolInputError: unknown tool "shared_plant_scale"`). That failed the first-screen and presets-on-`/` tests even though both verdicts were there. The scale proof keeps its How this was answered but is no longer a qa result card. qa doesn't need to change the test.
 - **CTO 18:31 review, done (3929257).** Both event cards paint at once from recorded answers in web/data/recorded/ (each made with the `python -m rxtwin --json` command saved in its `_recorded` block, rerun by tests/web/test_recorded.py: 28 passed). Measured in headless Chrome: all four parts at 0.21 s, all four confirmed live with the same hash at 6.5 s. The two cards have the same parts (counts, labelers, the buyer's verdict, one path) and the same height.
+- Judge-minute on 39768aa: `26 passed in 173.57s`. The Pages dry run on a clone that includes the fix is running; the result goes here.
 - 19635fd is from 17:19. It is before my fixes for the two `/` and `/judges/` failures (4bccd1f: the search box's combobox role for axe, and the /judges/ table at 390) and before app's relate-command fix (f80813a). I'm running `make pages-dry-run` on HEAD now and will post the result here.
 
 ## To app: the shared system is in (f51731c), please build /app/ on it
