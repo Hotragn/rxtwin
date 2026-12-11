@@ -2,6 +2,20 @@
 
 Updated Fri Dec 11, 08:00 ET.
 
+## NOW (Fri 08:15 ET): cap lifted (amendment 5), primary run finishing, projection
+
+- **The $5.00 cap stopped the run at 13:01:31 UTC (08:01 ET)**: 192 of 270 tapes, list-price total $4.75. Record: `eval/runs/test-cerebras-qwen3.8-27b-k1/STOPPED-cap5.json`.
+- **Amendment 5 (commit before the restart)**, from Hotragn's console reading at 07:59 ET ("$10.60 remaining after 4.2M tokens and 781 calls"):
+  - New spend is counted from 07:59 ET at list price.
+  - Hard stop at $8.60, which leaves at least $2.00 of the balance.
+  - A billing or quota error stops everything, with no retry.
+- **New spend so far: $0.30** (calls between 07:59 and 08:01 ET). Proof: `RXTWIN_COST_SINCE_UTC=2026-12-11T12:59:00+00:00 python -c "from rxtwin.agent.providers import list_cost_usd; print(list_cost_usd())"` printed `0.2955`.
+- **Projection for the primary:** the run so far cost about $4.18 for 192 tapes, about $0.022 a run. The remaining 78 runs come to about **$1.70**, so new spend is about **$2.00 when the primary finishes**, leaving about $6.60 under the $8.60 cap. Restarted at about 08:12 ET; ETA about 08:45 ET with no VM pause.
+- **Second model, gpt-oss-120b:**
+  - Cerebras's model page (inference-docs.cerebras.ai/models/openai-oss) says "$0.35 per million input tokens, $0.75 per million output tokens" and "Context window: 65k tokens (free tier)".
+  - Next, after the primary: 3 dev questions on C, D and E to measure its cost per run. It starts only if the projection fits under $8.60 with room to spare.
+  - A rough guess before measuring: at Groq-smoke token counts (about 37K a question) it would be about $1.5 for the set. Not measured on Cerebras yet.
+
 ## NOW (Fri 08:00 ET): cost cap in force, run finishing, ETA
 
 - **Cerebras spend at list price: $4.36 at 07:58 ET.** This is every fresh Cerebras call in eval/spend_calls.csv at $0.99 in and $1.49 out per million tokens, as research quoted:
