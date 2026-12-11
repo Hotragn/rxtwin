@@ -85,7 +85,7 @@ async function mountScale(engineP) {
     note.append(' ', r.rows_sha256 === today.rows_sha256
       ? 'Computed again in this tab just now: the same rows and the same hash.'
       : 'Computed again in this tab just now, with a different hash from the build. See How this was answered.');
-    note.after(h('div', { class: 'scale-how', 'data-qa': 'result' }, ...proof(r)));
+    note.after(h('div', { class: 'scale-how' }, howAnswered(r))); // not a qa result card: a site template, not one of the Python tools
   } catch { /* the template is not in this engine build: the file's numbers stand */ }
 }
 
