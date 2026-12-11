@@ -1,0 +1,332 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7049 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:11+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2025,
+    "output_tokens": 288,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "369e563a3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT s.duns",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT s.duns",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 9.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2282,
+    "output_tokens": 101,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "66af524fa",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.duns",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.duns",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "s.duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2503,
+    "output_tokens": 84,
+    "reasoning_tokens_in_output": 21,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "7b71e7aaf",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "p.generic",
+     "p.setid",
+     "p.route",
+     "p.dosage_form"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.name": "Esmolol Hydrochloride",
+      "p.generic": "Esmolol Hydrochloride",
+      "p.setid": "6bb9921c-a0f9-309f-e053-2a91aa0a1e5e",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION"
+     }
+    ],
+    "rows_sha256": "8eee5a9feca0c0372d60e43f245c66105ba323c525091474ef69911b8b9cb62f"
+   },
+   "ms": 6.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2808,
+    "output_tokens": 100,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "8edf31c56",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s:Site) RETURN r.from, r.to, s.duns, s.name",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s:Site) RETURN r.from, r.to, s.duns, s.name",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s:Site) RETURN r.from, r.to, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "r.from": "2023-05-31",
+      "r.to": "9999-12-31",
+      "s.duns": "601458529",
+      "s.name": "Medical Purchasing Solutions, LLC"
+     }
+    ],
+    "rows_sha256": "02bee4d97c87f54174e0290840b71a27bf8553a528ecf80ab49bbb5193a87f8b"
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"The current label for product 71872-7049 does not name any factories (no MADE_AT relationships).\"\n}",
+   "usage": {
+    "input_tokens": 3078,
+    "output_tokens": 145,
+    "reasoning_tokens_in_output": 69,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.33,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3139,
+    "output_tokens": 208,
+    "reasoning_tokens_in_output": 138,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "34b4869f4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 71872-7049 does not name any factories.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 71872-7049 does not name any factories.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15835,
+  "output_tokens": 926,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-U05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 3.05,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00623675,
+ "score": {
+  "qid": "test-U05",
+  "pattern": "U_abstain",
+  "cluster": "ESMOLOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 15835,
+  "output_tokens": 926,
+  "cost_usd": 0.00623675,
+  "wall_s": 3.05
+ }
+}

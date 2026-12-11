@@ -1,0 +1,555 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 51004-5801 (Novocol Pharmaceutical of Canada, Inc.). Would product 66312-580 (Dentsply Pharmaceutical) be an independent backup today? Give the backup verdict for current product 51004-5801 and candidate 66312-580 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:59:54+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 504,
+    "reasoning_tokens_in_output": 447,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "a243acebd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-5801'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-5801'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-5801'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "l.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2255,
+    "output_tokens": 117,
+    "reasoning_tokens_in_output": 67,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "da4a4583e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id CONTAINS '51004-5801' RETURN p.id LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id CONTAINS '51004-5801' RETURN p.id LIMIT 5"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id CONTAINS '51004-5801' RETURN p.id LIMIT 5",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "51004-5801"
+     }
+    ],
+    "rows_sha256": "66e3b12e2ccbe8a1a6bdbe3a219206adc90d74edbbbe871544ef30af9d37a19f"
+   },
+   "ms": 32.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2448,
+    "output_tokens": 132,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.22,
+   "calls": [
+    {
+     "id": "5357c5a64",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN p.id, l.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "l.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2648,
+    "output_tokens": 118,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.2,
+   "calls": [
+    {
+     "id": "47b2690ea",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '66312-580' RETURN p.id LIMIT 10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '66312-580' RETURN p.id LIMIT 10"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '66312-580' RETURN p.id LIMIT 10",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "66312-580"
+     }
+    ],
+    "rows_sha256": "c3518a15d66b552095071f05b4b42867d79a0621751a2f468d32152f416ccaef"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2835,
+    "output_tokens": 261,
+    "reasoning_tokens_in_output": 164,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "e7aeb0fcd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-5801'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(s.from) AND date('2026-12-10') < date(s.to) RETURN s.id, s.duns, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-5801'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(s.from) AND date('2026-12-10') < date(s.to) RETURN s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-5801'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(s.from) AND date('2026-12-10') < date(s.to) RETURN s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3110,
+    "output_tokens": 229,
+    "reasoning_tokens_in_output": 112,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "f0595852a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-5801'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-5801'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-5801'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "duns",
+     "site_name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S201719960",
+      "duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "from": "2026-03-30",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "b13cd086a73913aedff65b6fca8d4918b1c10e42cce63c4812e68120174369a3"
+   },
+   "ms": 8.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3481,
+    "output_tokens": 170,
+    "reasoning_tokens_in_output": 18,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.3,
+   "calls": [
+    {
+     "id": "a47a27db3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '66312-580'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '66312-580'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '66312-580'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= date(r.from) AND date('2026-12-10') < date(r.to) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "duns",
+     "site_name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S201719960",
+      "duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "from": "2024-03-04",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "1ec253af0ddab3e3fe39666508ec1122624f7cd167e08314ab559cf6a629fca9"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3847,
+    "output_tokens": 128,
+    "reasoning_tokens_in_output": 69,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "ec92b1c7c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4037,
+    "output_tokens": 78,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.85,
+   "calls": [
+    {
+     "id": "45b94d336",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.id, l.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.id, l.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '66312-580'})-[:LABELS]->(l:Labeler) RETURN l.id, l.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 4237,
+    "output_tokens": 214,
+    "reasoning_tokens_in_output": 143,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "aa12063c8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 30951,
+  "output_tokens": 1951,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "test-B06",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.8,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.012296099999999999,
+ "score": {
+  "qid": "test-B06",
+  "pattern": "B_backup_verdict",
+  "cluster": "EPINEPHRINE + PRILOCAINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 30951,
+  "output_tokens": 1951,
+  "cost_usd": 0.012296099999999999,
+  "wall_s": 20.8
+ }
+}

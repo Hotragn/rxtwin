@@ -1,0 +1,967 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 70710-1644 (Zydus Pharmaceuticals USA Inc.). On 2024-09-26, name the nearest independent source for 70710-1644, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:54+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1559,
+    "output_tokens": 471,
+    "reasoning_tokens_in_output": 410,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "f0c1681e8",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '70710-1644'\").df()\nprod"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '70710-1644'\").df()\nprod"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '70710-1644'\").df()\nprod"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 9.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1737,
+    "output_tokens": 73,
+    "reasoning_tokens_in_output": 14,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.25,
+   "calls": [
+    {
+     "id": "b7fe90844",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='70710-1644'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='70710-1644'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='70710-1644'\").df()\nprint(df)"
+    },
+    "rows": [
+     "           id                     name                  generic                                 setid          route          dosage_form marketing_category  labeler_id        drug_id\n0  70710-1644  Verapamil Hydrochloride  Verapamil Hydrochloride  c87c7f7e-cdf5-42c7-a831-a7515d2d51d6  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L156861945  VERAPAMIL|INJ\n"
+    ],
+    "rows_sha256": "58bdf24bf2b1298be7a02bb152e25a944b94bb98f5f8f3986cba5e4273392373"
+   },
+   "ms": 8.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2003,
+    "output_tokens": 116,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.22,
+   "calls": [
+    {
+     "id": "2935582e6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# find event id by name\nevent = duckdb.sql(\"SELECT * FROM event WHERE name='helene-2024'\").df()\nprint(event)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# find event id by name\nevent = duckdb.sql(\"SELECT * FROM event WHERE name='helene-2024'\").df()\nprint(event)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# find event id by name\nevent = duckdb.sql(\"SELECT * FROM event WHERE name='helene-2024'\").df()\nprint(event)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, name, date]\nIndex: []\n"
+    ],
+    "rows_sha256": "4a066dd88d72b7b57a55fac76506477dd51c92cfdde7709d6f320bf0bafc13f3"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 120,
+    "reasoning_tokens_in_output": 59,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.34,
+   "calls": [
+    {
+     "id": "82f26df2a",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nevents = duckdb.sql(\"SELECT * FROM event WHERE date='2024-09-26'\").df()\nprint(events)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nevents = duckdb.sql(\"SELECT * FROM event WHERE date='2024-09-26'\").df()\nprint(events)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nevents = duckdb.sql(\"SELECT * FROM event WHERE date='2024-09-26'\").df()\nprint(events)"
+    },
+    "rows": [
+     "            id                                                    name        date\n0  helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n"
+    ],
+    "rows_sha256": "c0fbaf55313aa8a72263c0204f73accaf22b84390d4e999f02c843824690f2eb"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2400,
+    "output_tokens": 81,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "9404d7bd1",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nevent_hits = duckdb.sql(\"SELECT * FROM event_hit WHERE event_id='helene-2024'\").df()\nprint(event_hits)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nevent_hits = duckdb.sql(\"SELECT * FROM event_hit WHERE event_id='helene-2024'\").df()\nprint(event_hits)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nevent_hits = duckdb.sql(\"SELECT * FROM event_hit WHERE event_id='helene-2024'\").df()\nprint(event_hits)"
+    },
+    "rows": [
+     "      event_id     site_id   from_date\n0  helene-2024  S059140764  2024-09-26\n"
+    ],
+    "rows_sha256": "750621ac46303840d38eca3df43f442a1bb652a1cd29c65d9998519c88e3303f"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 2599,
+    "output_tokens": 220,
+    "reasoning_tokens_in_output": 133,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "8bd12f43d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndate='2024-09-26'\n# factories for product\nfact = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='70710-1644' AND from_date <= '{date}' AND to_date > '{date}'\").df()\nprint(fact)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndate='2024-09-26'\n# factories for product\nfact = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='70710-1644' AND from_date <= '{date}' AND to_date > '{date}'\").df()\nprint(fact)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndate='2024-09-26'\n# factories for product\nfact = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='70710-1644' AND from_date <= '{date}' AND to_date > '{date}'\").df()\nprint(fact)"
+    },
+    "rows": [
+     "   product_id     site_id   from_date     to_date                                 setid  version                      ops\n0  70710-1644  S873671928  2023-11-13  2024-12-09  c87c7f7e-cdf5-42c7-a831-a7515d2d51d6        3  [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "e8240f8a8d7a0f8fe17901376ea54443b6067cca7bb3c0f3a5b033438e04e256"
+   },
+   "ms": 9.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 2918,
+    "output_tokens": 388,
+    "reasoning_tokens_in_output": 327,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "42d473df8",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('S873671928','S059140764')\").df()\nprint(sites)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('S873671928','S059140764')\").df()\nprint(sites)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('S873671928','S059140764')\").df()\nprint(sites)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, duns, name, country, registrant_id]\nIndex: []\n"
+    ],
+    "rows_sha256": "43ddccb1dd37e47cd75200106d467dda1d9d2ff5a78e71eebca330a295acd03b"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3119,
+    "output_tokens": 92,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "2d945a133",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql('SELECT COUNT(*) FROM site').df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql('SELECT COUNT(*) FROM site').df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql('SELECT COUNT(*) FROM site').df())"
+    },
+    "rows": [
+     "   count_star()\n0           976\n"
+    ],
+    "rows_sha256": "7dbedf0faddc4becf2990d7e10fb7e0d5f4edc1882f2a4d74b1671969f380503"
+   },
+   "ms": 6.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 3270,
+    "output_tokens": 97,
+    "reasoning_tokens_in_output": 43,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "dd2fede70",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='873671928'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='873671928'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='873671928'\").df())"
+    },
+    "rows": [
+     "           id       duns                        name country registrant_id\n0  S873671928  873671928  Zydus Lifesciences Limited     IND    R873671928\n"
+    ],
+    "rows_sha256": "d3f5c3bf0c74da7adc1fb5fb3530c7d7572d193e3d694f4667a71a2af28bb7fe"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 3465,
+    "output_tokens": 186,
+    "reasoning_tokens_in_output": 128,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "7efa65b7d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='059140764'\").df()\nprint(site)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='059140764'\").df()\nprint(site)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='059140764'\").df()\nprint(site)"
+    },
+    "rows": [
+     "           id       duns                           name country registrant_id\n0  S059140764  059140764  Baxter Healthcare Corporation     USA    R005083209\n"
+    ],
+    "rows_sha256": "bd99beaf1703eee2dff9d5eade3ccf6568757fd3028faf3379943ed546ee278b"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 3655,
+    "output_tokens": 377,
+    "reasoning_tokens_in_output": 276,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.46,
+   "calls": [
+    {
+     "id": "676f48feb",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# get registrants for the excluded sites\nregs = duckdb.sql(\"SELECT site.duns, site.registrant_id, registrant.name FROM site JOIN registrant ON site.registrant_id=registrant.duns WHERE site.duns IN ('873671928','059140764')\").df()\nprint(regs)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 10,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# get registrants for the excluded sites\nregs = duckdb.sql(\"SELECT site.duns, site.registrant_id, registrant.name FROM site JOIN registrant ON site.registrant_id=registrant.duns WHERE site.duns IN ('873671928','059140764')\").df()\nprint(regs)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# get registrants for the excluded sites\nregs = duckdb.sql(\"SELECT site.duns, site.registrant_id, registrant.name FROM site JOIN registrant ON site.registrant_id=registrant.duns WHERE site.duns IN ('873671928','059140764')\").df()\nprint(regs)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [duns, registrant_id, name]\nIndex: []\n"
+    ],
+    "rows_sha256": "3bc8426964d21928b3a35037c5a9bf20653e9487bf927118f1d33afe29c3d89e"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "",
+   "usage": {
+    "input_tokens": 3922,
+    "output_tokens": 205,
+    "reasoning_tokens_in_output": 149,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.33,
+   "calls": [
+    {
+     "id": "643e092ea",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nregs = duckdb.sql(\"SELECT * FROM registrant LIMIT 5\").df()\nprint(regs)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 11,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nregs = duckdb.sql(\"SELECT * FROM registrant LIMIT 5\").df()\nprint(regs)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nregs = duckdb.sql(\"SELECT * FROM registrant LIMIT 5\").df()\nprint(regs)"
+    },
+    "rows": [
+     "           id       duns                                  name  masked\n0  R001213487  001213487    Avantor Performance Materials, LLC   False\n1  R001213784  001213784                    Siegfried USA, LLC   False\n2  R001910777  001910777          The Johns Hopkins University   False\n3  R002033710  002033710                 American Regent, Inc.   False\n4  R002147023  002147023  Novartis Pharmaceuticals Corporation   False\n"
+    ],
+    "rows_sha256": "8264f6e34b0d37b3c98358d5b0d85afa55e0de4ce17922f903ff75c2c70df561"
+   },
+   "ms": 6.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 12,
+   "text": "",
+   "usage": {
+    "input_tokens": 4191,
+    "output_tokens": 430,
+    "reasoning_tokens_in_output": 370,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.48,
+   "calls": [
+    {
+     "id": "88d5ee2ec",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 12,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, duns, name, masked]\nIndex: []\n"
+    ],
+    "rows_sha256": "8f54712516a24825b313327573ac48f987a802c5b8b0e533a4685efe7aa4cc76"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 13,
+   "text": "",
+   "usage": {
+    "input_tokens": 4374,
+    "output_tokens": 147,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.32,
+   "calls": [
+    {
+     "id": "7bdb999e6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 13,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nreg = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R873671928'\").df()\nprint(reg)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, duns, name, masked]\nIndex: []\n"
+    ],
+    "rows_sha256": "8f54712516a24825b313327573ac48f987a802c5b8b0e533a4685efe7aa4cc76"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 14,
+   "text": "",
+   "usage": {
+    "input_tokens": 4557,
+    "output_tokens": 669,
+    "reasoning_tokens_in_output": 402,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "5c18bdcf6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ntarget = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df()\nprint('target drug_id', target)\ndrug_id = target.iloc[0,0]\n# Get other products same drug, excluding target\nother_prods = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()\nprint('other products count', len(other_prods))\nprint(other_prods.head())\n# For each, find factories on date\ncandidates = []\nfor pid in other_prods['id']:\n    factories = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()\n    if not factories.empty:\n        candidates.append((pid, factories['site_id'].tolist()))\nprint('candidates', len(candidates))\n# Show first few\nprint(candidates[:10])"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 14,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ntarget = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df()\nprint('target drug_id', target)\ndrug_id = target.iloc[0,0]\n# Get other products same drug, excluding target\nother_prods = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()\nprint('other products count', len(other_prods))\nprint(other_prods.head())\n# For each, find factories on date\ncandidates = []\nfor pid in other_prods['id']:\n    factories = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()\n    if not factories.empty:\n        candidates.append((pid, factories['site_id'].tolist()))\nprint('candidates', len(candidates))\n# Show first few\nprint(candidates[:10])"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ntarget = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df()\nprint('target drug_id', target)\ndrug_id = target.iloc[0,0]\n# Get other products same drug, excluding target\nother_prods = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()\nprint('other products count', len(other_prods))\nprint(other_prods.head())\n# For each, find factories on date\ncandidates = []\nfor pid in other_prods['id']:\n    factories = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()\n    if not factories.empty:\n        candidates.append((pid, factories['site_id'].tolist()))\nprint('candidates', len(candidates))\n# Show first few\nprint(candidates[:10])"
+    },
+    "rows": [
+     "target drug_id          drug_id\n0  VERAPAMIL|INJ\nother products count 49\n          id\n0  0404-9966\n1  0404-9968\n2  0409-1144\n3  0409-4011\n4  23155-911\ncandidates 20\n[('0409-1144', ['S093132819', 'S093132819', 'S860037912']), ('0409-4011', ['S093132819']), ('42571-313', ['S677600482']), ('51754-0203', ['S831274399']), ('51754-0204', ['S831274399']), ('55150-342', ['S650498244']), ('55150-343', ['S650498244']), ('65145-113', ['S650744670']), ('65145-114', ['S650744670']), ('68083-447', ['S858971074'])]\n"
+    ],
+    "rows_sha256": "b814fc8c3301dbbe2bc0329dc87c405c2e05ca76cfd2ea65768f88533ddcd6cf"
+   },
+   "ms": 152.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 15,
+   "text": "",
+   "usage": {
+    "input_tokens": 5350,
+    "output_tokens": 254,
+    "reasoning_tokens_in_output": 158,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "74503972c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nexcluded_sites = ['S873671928','S059140764']\nregs = duckdb.sql(f\"SELECT duns, registrant_id FROM site WHERE duns IN ({', '.join([f\"'{s}'\" for s in excluded_sites])})\").df()\nprint(regs)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 15,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nexcluded_sites = ['S873671928','S059140764']\nregs = duckdb.sql(f\"SELECT duns, registrant_id FROM site WHERE duns IN ({', '.join([f\"'{s}'\" for s in excluded_sites])})\").df()\nprint(regs)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nexcluded_sites = ['S873671928','S059140764']\nregs = duckdb.sql(f\"SELECT duns, registrant_id FROM site WHERE duns IN ({', '.join([f\"'{s}'\" for s in excluded_sites])})\").df()\nprint(regs)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [duns, registrant_id]\nIndex: []\n"
+    ],
+    "rows_sha256": "0117513308e024e5ac2e6ef33d18a55cbbca2c3c86a2af17499df815766b4d50"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 16,
+   "text": "",
+   "usage": {
+    "input_tokens": 5606,
+    "output_tokens": 196,
+    "reasoning_tokens_in_output": 113,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "d3ca72f3e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('873671928','059140764')\").df()\nprint(sites)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 16,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('873671928','059140764')\").df()\nprint(sites)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns IN ('873671928','059140764')\").df()\nprint(sites)"
+    },
+    "rows": [
+     "           id       duns                           name country registrant_id\n0  S059140764  059140764  Baxter Healthcare Corporation     USA    R005083209\n1  S873671928  873671928     Zydus Lifesciences Limited     IND    R873671928\n"
+    ],
+    "rows_sha256": "fd1e391eb91207e9ce07908449e78549212f8607f54798ef7608a86e14510bcb"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 17,
+   "text": "",
+   "usage": {
+    "input_tokens": 5837,
+    "output_tokens": 189,
+    "reasoning_tokens_in_output": 133,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.34,
+   "calls": [
+    {
+     "id": "a788e7924",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='R005083209'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 17,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='R005083209'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='R005083209'\").df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, duns, name, masked]\nIndex: []\n"
+    ],
+    "rows_sha256": "8f54712516a24825b313327573ac48f987a802c5b8b0e533a4685efe7aa4cc76"
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 18,
+   "text": "",
+   "usage": {
+    "input_tokens": 6012,
+    "output_tokens": 1476,
+    "reasoning_tokens_in_output": 484,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.8,
+   "calls": [
+    {
+     "id": "eb2f2d428",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ndrug_id = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df().iloc[0,0]\n# Get excluded sites\nexcluded_sites = ['S873671928','S059140764']\n# Get excluded registrants ids from site table\ndef get_registrar(site_duns):\n    df = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{site_duns}'\").df()\n    return df.iloc[0,0] if not df.empty else None\nexcluded_regs = [get_registrar(s) for s in excluded_sites]\nprint('excluded_regs', excluded_regs)\n# get other products same drug\nothers = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()['id'].tolist()\n# For each, find factories and registrants\nvalid_candidates = []\nfor pid in others:\n    facs = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()['site_id'].tolist()\n    if not facs:\n        continue\n    # check if any fac in excluded_sites\n    if any(f in excluded_sites for f in facs):\n        continue\n    # get registrants of these facs\n    regs = []\n    for f in facs:\n        reg = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{f}'\").df()\n        if not reg.empty:\n            regs.append(reg.iloc[0,0])\n    # if any registrant matches excluded_regs, exclude\n    if any(r in excluded_regs for r in regs):\n        continue\n    # ok candidate\n    valid_candidates.append(pid)\nprint('valid candidates count', len(valid_candidates))\nprint(valid_candidates[:20])"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 18,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ndrug_id = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df().iloc[0,0]\n# Get excluded sites\nexcluded_sites = ['S873671928','S059140764']\n# Get excluded registrants ids from site table\ndef get_registrar(site_duns):\n    df = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{site_duns}'\").df()\n    return df.iloc[0,0] if not df.empty else None\nexcluded_regs = [get_registrar(s) for s in excluded_sites]\nprint('excluded_regs', excluded_regs)\n# get other products same drug\nothers = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()['id'].tolist()\n# For each, find factories and registrants\nvalid_candidates = []\nfor pid in others:\n    facs = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()['site_id'].tolist()\n    if not facs:\n        continue\n    # check if any fac in excluded_sites\n    if any(f in excluded_sites for f in facs):\n        continue\n    # get registrants of these facs\n    regs = []\n    for f in facs:\n        reg = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{f}'\").df()\n        if not reg.empty:\n            regs.append(reg.iloc[0,0])\n    # if any registrant matches excluded_regs, exclude\n    if any(r in excluded_regs for r in regs):\n        continue\n    # ok candidate\n    valid_candidates.append(pid)\nprint('valid candidates count', len(valid_candidates))\nprint(valid_candidates[:20])"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndate='2024-09-26'\n# Get drug id for target\ndrug_id = duckdb.sql(\"SELECT drug_id FROM product WHERE id='70710-1644'\").df().iloc[0,0]\n# Get excluded sites\nexcluded_sites = ['S873671928','S059140764']\n# Get excluded registrants ids from site table\ndef get_registrar(site_duns):\n    df = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{site_duns}'\").df()\n    return df.iloc[0,0] if not df.empty else None\nexcluded_regs = [get_registrar(s) for s in excluded_sites]\nprint('excluded_regs', excluded_regs)\n# get other products same drug\nothers = duckdb.sql(f\"SELECT id FROM product WHERE drug_id='{drug_id}' AND id!='70710-1644'\").df()['id'].tolist()\n# For each, find factories and registrants\nvalid_candidates = []\nfor pid in others:\n    facs = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='{pid}' AND from_date <= '{date}' AND to_date > '{date}'\").df()['site_id'].tolist()\n    if not facs:\n        continue\n    # check if any fac in excluded_sites\n    if any(f in excluded_sites for f in facs):\n        continue\n    # get registrants of these facs\n    regs = []\n    for f in facs:\n        reg = duckdb.sql(f\"SELECT registrant_id FROM site WHERE duns='{f}'\").df()\n        if not reg.empty:\n            regs.append(reg.iloc[0,0])\n    # if any registrant matches excluded_regs, exclude\n    if any(r in excluded_regs for r in regs):\n        continue\n    # ok candidate\n    valid_candidates.append(pid)\nprint('valid candidates count', len(valid_candidates))\nprint(valid_candidates[:20])"
+    },
+    "rows": [
+     "excluded_regs [None, None]\nvalid candidates count 16\n['0409-1144', '0409-4011', '42571-313', '51754-0203', '51754-0204', '55150-342', '55150-343', '65145-113', '65145-114', '68083-447', '68083-448', '70069-271', '70069-272', '70069-273', '70756-605', '70756-606']\n"
+    ],
+    "rows_sha256": "e1c4ce757b1c9d42bb99008c4145505e05483ad0c4ff503c3ffe28dbd6c232d3"
+   },
+   "ms": 179.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 19,
+   "text": "",
+   "usage": {
+    "input_tokens": 7105,
+    "output_tokens": 321,
+    "reasoning_tokens_in_output": 262,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "788aa956d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT duns, registrant_id FROM site WHERE duns='873671928'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 19,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT duns, registrant_id FROM site WHERE duns='873671928'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT duns, registrant_id FROM site WHERE duns='873671928'\").df())"
+    },
+    "rows": [
+     "        duns registrant_id\n0  873671928    R873671928\n"
+    ],
+    "rows_sha256": "e1ad4e1426323681120a51498ce95aacc9105306cbecb4d564ef80a0c51637bf"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 20,
+   "text": "",
+   "usage": {
+    "input_tokens": 7282,
+    "output_tokens": 250,
+    "reasoning_tokens_in_output": 196,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.33,
+   "calls": [
+    {
+     "id": "e9226d4d2",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='873671928'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 20,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='873671928'\").df())"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 21,
+   "text": "{\n  \"answer\": \"The nearest independent source is product 0409-1144.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"0409-1144\"],\n  \"count\": -1,\n  \"cited_keys\": [\"0409-1144\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 7358,
+    "output_tokens": 72,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 7.29,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 22,
+   "text": "{\n  \"answer\": \"The nearest independent source is product 0409-1144.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"0409-1144\"],\n  \"count\": -1,\n  \"cited_keys\": [\"0409-1144\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 7319,
+    "output_tokens": 106,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.36,
+   "calls": []
+  }
+ ],
+ "final": {
+  "answer": "{\n  \"answer\": \"The nearest independent source is product 0409-1144.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"0409-1144\"],\n  \"count\": -1,\n  \"cited_keys\": [\"0409-1144\"],\n  \"unknown_reason\": \"\"\n}",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "no_submit",
+ "usage": {
+  "input_tokens": 97838,
+  "output_tokens": 6536,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 20,
+ "tool_errors": 0,
+ "qid": "test-N05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 38.98,
+ "backoff_wait_s": 30.0,
+ "cost_usd": 0.039145299999999994,
+ "score": {
+  "qid": "test-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "VERAPAMIL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "no_submit",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 20,
+  "tool_errors": 0,
+  "input_tokens": 97838,
+  "output_tokens": 6536,
+  "cost_usd": 0.039145299999999994,
+  "wall_s": 38.98
+ }
+}

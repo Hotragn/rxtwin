@@ -1,0 +1,223 @@
+{
+ "tape_version": 1,
+ "question": "US products labeled ACD Formula A (anticoagulant citrate dextrose solution A), found by a DailyMed search. Of these products, 0942-0641, 0942-9001, 14537-820, 43203-852, 23731-6051, which had a label in force on 2024-09-26 that named the plant with DUNS 059140764 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:53:53+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1554,
+    "output_tokens": 605,
+    "reasoning_tokens_in_output": 256,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "988158e10",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# ensure tables are loaded\nprint('tables', [t for t in duckdb.execute('SHOW TABLES').fetchall()])\n# Find site id for DUNS 059140764\nsite = duckdb.sql(\"SELECT id FROM site WHERE id = '059140764'\").df()\nprint('site rows', site)\n# Join made_at for given product ids\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version\nFROM made_at ma\nWHERE ma.product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND ma.site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows', res)\n# Also filter by date 2024-09-26\ndate = '2024-09-26'\nres2 = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('valid on date', res2)\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# ensure tables are loaded\nprint('tables', [t for t in duckdb.execute('SHOW TABLES').fetchall()])\n# Find site id for DUNS 059140764\nsite = duckdb.sql(\"SELECT id FROM site WHERE id = '059140764'\").df()\nprint('site rows', site)\n# Join made_at for given product ids\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version\nFROM made_at ma\nWHERE ma.product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND ma.site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows', res)\n# Also filter by date 2024-09-26\ndate = '2024-09-26'\nres2 = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('valid on date', res2)\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# ensure tables are loaded\nprint('tables', [t for t in duckdb.execute('SHOW TABLES').fetchall()])\n# Find site id for DUNS 059140764\nsite = duckdb.sql(\"SELECT id FROM site WHERE id = '059140764'\").df()\nprint('site rows', site)\n# Join made_at for given product ids\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version\nFROM made_at ma\nWHERE ma.product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND ma.site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows', res)\n# Also filter by date 2024-09-26\ndate = '2024-09-26'\nres2 = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('valid on date', res2)\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 26\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 26)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 26\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 26)\n"
+   },
+   "ms": 1.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2535,
+    "output_tokens": 309,
+    "reasoning_tokens_in_output": 10,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "947df6319",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# List of product IDs\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Check made_at entries for site 059140764\nquery = f\"\"\"\nSELECT product_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows for site 059140764')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nquery2 = f\"\"\"\nSELECT product_id\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\"\nres2 = duckdb.sql(query2).df()\nprint('valid on date')\nprint(res2)\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# List of product IDs\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Check made_at entries for site 059140764\nquery = f\"\"\"\nSELECT product_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows for site 059140764')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nquery2 = f\"\"\"\nSELECT product_id\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\"\nres2 = duckdb.sql(query2).df()\nprint('valid on date')\nprint(res2)\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# List of product IDs\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Check made_at entries for site 059140764\nquery = f\"\"\"\nSELECT product_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\"\nres = duckdb.sql(query).df()\nprint('made_at rows for site 059140764')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nquery2 = f\"\"\"\nSELECT product_id\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\"\nres2 = duckdb.sql(query2).df()\nprint('valid on date')\nprint(res2)\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 26\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 26)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 26\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 26)\n"
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3402,
+    "output_tokens": 305,
+    "reasoning_tokens_in_output": 27,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "5072185dd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Query made_at entries for the site\nres = duckdb.sql(f\"\"\"\nSELECT product_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\").df()\nprint('All made_at rows for site:')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nres_date = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('Rows valid on 2024-09-26:')\nprint(res_date)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Query made_at entries for the site\nres = duckdb.sql(f\"\"\"\nSELECT product_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\").df()\nprint('All made_at rows for site:')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nres_date = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('Rows valid on 2024-09-26:')\nprint(res_date)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nproduct_ids = ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n# Query made_at entries for the site\nres = duckdb.sql(f\"\"\"\nSELECT product_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n\"\"\").df()\nprint('All made_at rows for site:')\nprint(res)\n# Filter by date 2024-09-26\ndate = '2024-09-26'\nres_date = duckdb.sql(f\"\"\"\nSELECT product_id FROM made_at\nWHERE product_id IN ({', '.join([f\"'{pid}'\" for pid in product_ids])})\n  AND site_id = '059140764'\n  AND from_date <= '{date}' AND '{date}' < to_date\n\"\"\").df()\nprint('Rows valid on 2024-09-26:')\nprint(res_date)\n"
+    },
+    "rows": [
+     "All made_at rows for site:\nEmpty DataFrame\nColumns: [product_id, from_date, to_date, version]\nIndex: []\nRows valid on 2024-09-26:\nEmpty DataFrame\nColumns: [product_id]\nIndex: []\n"
+    ],
+    "rows_sha256": "d6631f6a7cd8861f6c44128ca46c13e9f8ee1f448e0236878ad73876eba40dae"
+   },
+   "ms": 29.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 4063,
+    "output_tokens": 244,
+    "reasoning_tokens_in_output": 163,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "3f0e35847",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None of the listed products had a label in force on 2024-09-26 that named the plant with DUNS 059140764 as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None of the listed products had a label in force on 2024-09-26 that named the plant with DUNS 059140764 as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11554,
+  "output_tokens": 1463,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 2,
+ "qid": "test-X04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.7,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00514115,
+ "score": {
+  "qid": "test-X04",
+  "pattern": "X_letter",
+  "cluster": "letter:acd-a-labels-helene",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 3,
+  "tool_errors": 2,
+  "input_tokens": 11554,
+  "output_tokens": 1463,
+  "cost_usd": 0.00514115,
+  "wall_s": 1.7
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0187-5600 (Bausch Health US LLC). Would product 24208-560 (Bausch & Lomb Incorporated) be an independent backup on 2024-09-26? Give the backup verdict for current product 0187-5600 and candidate 24208-560 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:21+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1531,
+    "output_tokens": 354,
+    "reasoning_tokens_in_output": 264,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "e7363586b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, os\n# Let's list product IDs to see if they exist\ndf = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('0187-5600','24208-560') ORDER BY id\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, os\n# Let's list product IDs to see if they exist\ndf = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('0187-5600','24208-560') ORDER BY id\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, os\n# Let's list product IDs to see if they exist\ndf = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('0187-5600','24208-560') ORDER BY id\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id      name  labeler_id\n0  0187-5600  Visudyne  L831922468\n1  24208-560  Visudyne  L196603781\n"
+    ],
+    "rows_sha256": "43aed894dbfb190a985959fa349866dd173476b4661f9f707eed98c090d563c6"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1805,
+    "output_tokens": 608,
+    "reasoning_tokens_in_output": 469,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "3ab611f3c",
+     "name": "run_python",
+     "args": {
+      "code": "# get factories for each product on date 2024-09-26\ndate = '2024-09-26'\nquery = f\"\"\"\nSELECT product_id, site_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\n  AND from_date <= '{date}' AND to_date > '{date}'\nORDER BY product_id, site_id\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# get factories for each product on date 2024-09-26\ndate = '2024-09-26'\nquery = f\"\"\"\nSELECT product_id, site_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\n  AND from_date <= '{date}' AND to_date > '{date}'\nORDER BY product_id, site_id\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# get factories for each product on date 2024-09-26\ndate = '2024-09-26'\nquery = f\"\"\"\nSELECT product_id, site_id, from_date, to_date, version\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\n  AND from_date <= '{date}' AND to_date > '{date}'\nORDER BY product_id, site_id\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date  version\n0  0187-5600  S808402890  2022-05-06  2025-08-25       13\n1  0187-5600  S832394733  2022-05-06  2025-08-25       13\n2  24208-560  S832394733  2023-06-05  9999-12-31        5\n"
+    ],
+    "rows_sha256": "ef4f5bb33ea76f984b69e1dfcb050998b1440927e7a426a40b0b7e7bf6f9c210"
+   },
+   "ms": 7.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2255,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 239,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "5d984032e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "0187-5600",
+       "24208-560"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "S832394733"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "0187-5600",
+   "24208-560"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "S832394733"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5591,
+  "output_tokens": 1265,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B01",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.22,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0029056,
+ "score": {
+  "qid": "test-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "VERTEPORFIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5591,
+  "output_tokens": 1265,
+  "cost_usd": 0.0029056,
+  "wall_s": 1.22
+ }
+}

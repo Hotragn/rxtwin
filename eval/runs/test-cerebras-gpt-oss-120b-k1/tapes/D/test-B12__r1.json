@@ -1,0 +1,454 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68462-622 (GLENMARK PHARMACEUTICALS INC., USA). Would product 68083-461 (Gland Pharma Limited) be an independent backup on 2024-09-26? Give the backup verdict for current product 68462-622 and candidate 68083-461 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:55:09+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 280,
+    "reasoning_tokens_in_output": 204,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "365fc7af2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT]->(s:Site) RETURN s.id as duns, s.name as name, s.country as country, s.duns as duns2, s"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT]->(s:Site) RETURN s.id as duns, s.name as name, s.country as country, s.duns as duns2, s"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT]->(s:Site) RETURN s.id as duns, s.name as name, s.country as country, s.duns as duns2, s",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country",
+     "duns2",
+     "s"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "S918601238",
+      "name": "GLAND PHARMA LIMITED",
+      "country": "IND",
+      "duns2": "918601238",
+      "s": {
+       "kind": "node",
+       "id": 11186,
+       "labels": [
+        "Site"
+       ],
+       "properties": {
+        "country": "IND",
+        "duns": "918601238",
+        "id": "S918601238",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      }
+     },
+     {
+      "duns": "S858971074",
+      "name": "GLAND PHARMA LIMITED",
+      "country": "IND",
+      "duns2": "858971074",
+      "s": {
+       "kind": "node",
+       "id": 11151,
+       "labels": [
+        "Site"
+       ],
+       "properties": {
+        "country": "IND",
+        "duns": "858971074",
+        "id": "S858971074",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      }
+     }
+    ],
+    "rows_sha256": "018204ea8def3b665dfe692022b8641a5e41dd54de60e34d7c8aa6a6e31176d9"
+   },
+   "ms": 12.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2513,
+    "output_tokens": 146,
+    "reasoning_tokens_in_output": 73,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "a56951a44",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT r]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT r]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68462-622'})-[:MADE_AT r]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidRelationshipPattern: parse error: expected RightBracket, got \"r\" (Identifier)\n  MATCH (p:Product {id: '68462-622'})-[:MADE_AT r]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id\n                                                ^",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2745,
+    "output_tokens": 87,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.44,
+   "calls": [
+    {
+     "id": "fd865c976",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68462-622'})-[r:MADE_AT]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68462-622'})-[r:MADE_AT]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68462-622'})-[r:MADE_AT]->(s:Site) RETURN r.from as from, r.to as to, s.id as s_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "from",
+     "to",
+     "s_id"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "from": "2026-03-09",
+      "to": "9999-12-31",
+      "s_id": "S918601238"
+     },
+     {
+      "from": "2023-11-09",
+      "to": "2025-12-19",
+      "s_id": "S858971074"
+     }
+    ],
+    "rows_sha256": "7d810a22f8fd87ae6093345c2ce65d1504fe45f1dec50f4356a9249fa3ca9d11"
+   },
+   "ms": 7.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3031,
+    "output_tokens": 168,
+    "reasoning_tokens_in_output": 95,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "4728910ce",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68083-461'})-[r:MADE_AT]->(s:Site) RETURN s.id as s_id, r.from as from, r.to as to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68083-461'})-[r:MADE_AT]->(s:Site) RETURN s.id as s_id, r.from as from, r.to as to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68083-461'})-[r:MADE_AT]->(s:Site) RETURN s.id as s_id, r.from as from, r.to as to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s_id",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s_id": "S918601238",
+      "from": "2023-10-24",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "e0baf2758b7596634fa45eac8e41f74398f21faf1c936e063410d2ec40d82b45"
+   },
+   "ms": 7.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3284,
+    "output_tokens": 530,
+    "reasoning_tokens_in_output": 468,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "bb04ee567",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S858971074'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S858971074'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S858971074'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R918601238",
+      "reg_name": "GLAND PHARMA LIMITED"
+     }
+    ],
+    "rows_sha256": "7eaada4a361f184376ba825e3f803f96bc0cb299fb9d39b365617b830a2f9ae7"
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3514,
+    "output_tokens": 349,
+    "reasoning_tokens_in_output": 281,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.47,
+   "calls": [
+    {
+     "id": "44713c473",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S918601238'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S918601238'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S918601238'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R918601238",
+      "reg_name": "GLAND PHARMA LIMITED"
+     }
+    ],
+    "rows_sha256": "7eaada4a361f184376ba825e3f803f96bc0cb299fb9d39b365617b830a2f9ae7"
+   },
+   "ms": 8.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3744,
+    "output_tokens": 611,
+    "reasoning_tokens_in_output": 521,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.63,
+   "calls": [
+    {
+     "id": "84e0bbea3",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict for product 68462-622 with candidate 68083-461 on 2024-09-26 is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S858971074",
+       "S918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict for product 68462-622 with candidate 68083-461 on 2024-09-26 is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S858971074",
+   "S918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 20901,
+  "output_tokens": 2171,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 1,
+ "qid": "test-B12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.16,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.008943599999999998,
+ "score": {
+  "qid": "test-B12",
+  "pattern": "B_backup_verdict",
+  "cluster": "FOSPHENYTOIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 6,
+  "tool_errors": 1,
+  "input_tokens": 20901,
+  "output_tokens": 2171,
+  "cost_usd": 0.008943599999999998,
+  "wall_s": 7.16
+ }
+}

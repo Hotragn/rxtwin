@@ -1,0 +1,264 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7049 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1490,
+    "output_tokens": 467,
+    "reasoning_tokens_in_output": 327,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "9e03c02fb",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# query for factories for product 71872-7049 today\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= $today AND ma.to_date > $today\n\"\"\"\nres = duckdb.sql(q, {'today': today}).df()\nprint(res)\nres"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# query for factories for product 71872-7049 today\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= $today AND ma.to_date > $today\n\"\"\"\nres = duckdb.sql(q, {'today': today}).df()\nprint(res)\nres"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# query for factories for product 71872-7049 today\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= $today AND ma.to_date > $today\n\"\"\"\nres = duckdb.sql(q, {'today': today}).df()\nprint(res)\nres"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import pandas as pd, duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 11, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 2.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2042,
+    "output_tokens": 145,
+    "reasoning_tokens_in_output": 25,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "b9d81d811",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.duns AS duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [duns]\nIndex: []\n"
+    ],
+    "rows_sha256": "3610479cb4b7d8081e20a00e7208efa9e92548040baa14330ca64c3e9a4a64f6"
+   },
+   "ms": 32.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2356,
+    "output_tokens": 139,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.3,
+   "calls": [
+    {
+     "id": "88d67d9c9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT ma.from_date, ma.to_date, ma.version, s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT ma.from_date, ma.to_date, ma.version, s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT ma.from_date, ma.to_date, ma.version, s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '71872-7049'\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\nres"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [from_date, to_date, version, duns]\nIndex: []\n"
+    ],
+    "rows_sha256": "877593519e0d3a1061065f9e772279ec4f2ed32813f0463705a5d0be7fb04a99"
+   },
+   "ms": 8.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2629,
+    "output_tokens": 90,
+    "reasoning_tokens_in_output": 31,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "cbee4b782",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='71872-7049' LIMIT 5\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='71872-7049' LIMIT 5\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='71872-7049' LIMIT 5\").df())"
+    },
+    "rows": [
+     "           id                   name                generic                                 setid          route          dosage_form marketing_category  labeler_id      drug_id\n0  71872-7049  Esmolol Hydrochloride  Esmolol Hydrochloride  6bb9921c-a0f9-309f-e053-2a91aa0a1e5e  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L601458529  ESMOLOL|INJ\n"
+    ],
+    "rows_sha256": "6f4681c820d3a6fe8898bd253fc6cbfcc6dbd618f81d5d82079c3e4b50deb0a3"
+   },
+   "ms": 15.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2897,
+    "output_tokens": 206,
+    "reasoning_tokens_in_output": 121,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "0ba04ad4a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 71872-7049 does not name any factories.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "No factories (MADE_AT records) found for this product on the current date"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 71872-7049 does not name any factories.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "No factories (MADE_AT records) found for this product on the current date"
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11414,
+  "output_tokens": 1047,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-U05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.94,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.0047801499999999995,
+ "score": {
+  "qid": "test-U05",
+  "pattern": "U_abstain",
+  "cluster": "ESMOLOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 11414,
+  "output_tokens": 1047,
+  "cost_usd": 0.0047801499999999995,
+  "wall_s": 5.94
+ }
+}

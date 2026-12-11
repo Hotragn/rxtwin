@@ -1,0 +1,185 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-03-08, which factories did the label of product 65219-472 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:05+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2167,
+    "output_tokens": 69,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.33,
+   "calls": [
+    {
+     "id": "a30da94b2",
+     "name": "who_makes",
+     "args": {
+      "ndc": "65219-472",
+      "on_date": "2023-03-08"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "65219-472",
+    "on_date": "2023-03-08"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "65219-472",
+     "on_date": "2023-03-08"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "65219-472",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "078401205",
+      "site_name": "Fresenius Medical Care North America",
+      "registrant": "Fresenius Medical Care Renal Therapies Group, LLC",
+      "registrant_duns": "079732391",
+      "from": "2023-03-08",
+      "to": "2024-01-12",
+      "setid": "037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+      "version": 1,
+      "on_date": "2023-03-08",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "def8f6c4ded7206e4680b6fa72fc201036813a6d9caac2e36882bc26849b9436",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"On 2023-03-08, the label for product 65219-472 named one factory.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"078401205\"],\n  \"count\": -1,\n  \"cited_keys\": [\"078401205\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2492,
+    "output_tokens": 144,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.3,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2578,
+    "output_tokens": 182,
+    "reasoning_tokens_in_output": 104,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "0418224d6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-03-08, the label for product 65219-472 named one factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "078401205"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "078401205"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-03-08, the label for product 65219-472 named one factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "078401205"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "078401205"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7237,
+  "output_tokens": 395,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.01,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.0028292,
+ "score": {
+  "qid": "test-H04",
+  "pattern": "H_dated_label",
+  "cluster": "SODIUM CHLORIDE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7237,
+  "output_tokens": 395,
+  "cost_usd": 0.0028292,
+  "wall_s": 5.01
+ }
+}

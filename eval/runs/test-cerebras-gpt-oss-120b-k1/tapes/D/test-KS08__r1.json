@@ -1,0 +1,164 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store have a label in force today that names two or more factories? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:51+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2009,
+    "output_tokens": 751,
+    "reasoning_tokens_in_output": 648,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.65,
+   "calls": [
+    {
+     "id": "4ff507c23",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nWITH p, collect(DISTINCT s.id) AS sites\nWHERE size(sites) >= 2\nRETURN count(DISTINCT p) AS productCount"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nWITH p, collect(DISTINCT s.id) AS sites\nWHERE size(sites) >= 2\nRETURN count(DISTINCT p) AS productCount"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nWITH p, collect(DISTINCT s.id) AS sites\nWHERE size(sites) >= 2\nRETURN count(DISTINCT p) AS productCount",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "productCount"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "productCount": 603
+     }
+    ],
+    "rows_sha256": "76dea8b04f0a4a8af3966e5afe4794da5260673ba4b997e0202901d65a65496e"
+   },
+   "ms": 45.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 603,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2302,
+    "output_tokens": 47,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.18,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2358,
+    "output_tokens": 149,
+    "reasoning_tokens_in_output": 102,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "1489178e7",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 603,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 603,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6669,
+  "output_tokens": 947,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KS08",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.17,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0030443999999999996,
+ "score": {
+  "qid": "test-KS08",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6669,
+  "output_tokens": 947,
+  "cost_usd": 0.0030443999999999996,
+  "wall_s": 2.17
+ }
+}

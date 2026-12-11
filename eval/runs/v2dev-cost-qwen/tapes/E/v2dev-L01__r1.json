@@ -1,0 +1,243 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 82511-004, 16729-295, 82511-005, 61703-600, 69339-367, 61703-262, 82511-006, 83831-142, 0703-4246, 54288-167, 60505-6282, 82511-003, 68083-190, 68083-193. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 854377573 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:24+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3199,
+    "output_tokens": 467,
+    "reasoning_tokens_in_output": 408,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.08,
+   "calls": [
+    {
+     "id": "eac574558",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "854377573",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "854377573",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "854377573",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "854377573",
+      "site_name": "Teyro Labs Private Limited",
+      "registrant": "Teyro Labs Private Limited",
+      "ndc": "60505-6282",
+      "product": "CARBOPLATIN",
+      "labeler": "Apotex Corp.",
+      "drug_id": "CARBOPLATIN|INJ",
+      "from": "2024-01-08",
+      "to": "9999-12-31",
+      "setid": "1c275825-0275-4c73-b650-e4c1519f13b8",
+      "version": 2,
+      "on_date": "2024-09-26"
+     },
+     {
+      "site_duns": "854377573",
+      "site_name": "Teyro Labs Private Limited",
+      "registrant": "Teyro Labs Private Limited",
+      "ndc": "82511-003",
+      "product": "CARBOPLATIN",
+      "labeler": "Teyro Labs Private Limited",
+      "drug_id": "CARBOPLATIN|INJ",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "setid": "f64a0cbe-7fe3-407e-8933-21c30e1a1ebc",
+      "version": 5,
+      "on_date": "2024-09-26"
+     },
+     {
+      "site_duns": "854377573",
+      "site_name": "Teyro Labs Private Limited",
+      "registrant": "Teyro Labs Private Limited",
+      "ndc": "82511-004",
+      "product": "CARBOPLATIN",
+      "labeler": "Teyro Labs Private Limited",
+      "drug_id": "CARBOPLATIN|INJ",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "setid": "f64a0cbe-7fe3-407e-8933-21c30e1a1ebc",
+      "version": 5,
+      "on_date": "2024-09-26"
+     },
+     {
+      "site_duns": "854377573",
+      "site_name": "Teyro Labs Private Limited",
+      "registrant": "Teyro Labs Private Limited",
+      "ndc": "82511-005",
+      "product": "CARBOPLATIN",
+      "labeler": "Teyro Labs Private Limited",
+      "drug_id": "CARBOPLATIN|INJ",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "setid": "f64a0cbe-7fe3-407e-8933-21c30e1a1ebc",
+      "version": 5,
+      "on_date": "2024-09-26"
+     },
+     {
+      "site_duns": "854377573",
+      "site_name": "Teyro Labs Private Limited",
+      "registrant": "Teyro Labs Private Limited",
+      "ndc": "82511-006",
+      "product": "CARBOPLATIN",
+      "labeler": "Teyro Labs Private Limited",
+      "drug_id": "CARBOPLATIN|INJ",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "setid": "f64a0cbe-7fe3-407e-8933-21c30e1a1ebc",
+      "version": 5,
+      "on_date": "2024-09-26"
+     }
+    ],
+    "rows_sha256": "58d956946c13e110c55f081fbf9b698b5360e3f120f1f97f6603360cd9608183"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe plant exposure lookup for DUNS 854377573 (Teyro Labs Private Limited) on 2024-09-26 shows exactly five products whose in-force label named it as a factory: 60505-6282 and 82511-003, 82511-004, 82511-005, 82511-006. All five are on the buyer's list; the other nine are not.\n\n",
+   "usage": {
+    "input_tokens": 4319,
+    "output_tokens": 1160,
+    "reasoning_tokens_in_output": 701,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.96,
+   "calls": [
+    {
+     "id": "329824c32",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products on the buyer's list had a label in force on 2024-09-26 that named the plant with DUNS 854377573 (Teyro Labs Private Limited) as a factory: 82511-003, 82511-004, 82511-005, 82511-006 (Teyro Labs carboplatin) and 60505-6282 (Apotex carboplatin).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282",
+       "854377573"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products on the buyer's list had a label in force on 2024-09-26 that named the plant with DUNS 854377573 (Teyro Labs Private Limited) as a factory: 82511-003, 82511-004, 82511-005, 82511-006 (Teyro Labs carboplatin) and 60505-6282 (Apotex carboplatin).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282",
+   "854377573"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7518,
+  "output_tokens": 1627,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2dev-L01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 19.04,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.009867049999999999,
+ "score": {
+  "qid": "v2dev-L01",
+  "pattern": "L_list_check",
+  "cluster": "site:S854377573",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7518,
+  "output_tokens": 1627,
+  "cost_usd": 0.009867049999999999,
+  "wall_s": 19.04
+ }
+}

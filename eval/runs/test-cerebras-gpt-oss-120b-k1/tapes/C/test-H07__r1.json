@@ -1,0 +1,201 @@
+{
+ "tape_version": 1,
+ "question": "On 2022-12-14, which factories did the label of product 0941-0415 (Vantive US Healthcare LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:55:51+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1499,
+    "output_tokens": 322,
+    "reasoning_tokens_in_output": 193,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "c1503c7ea",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# Query made_at for product 0941-0415 and date 2022-12-14\nresult = duckdb.sql(\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\n\"\"\").df()\nprint(result)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# Query made_at for product 0941-0415 and date 2022-12-14\nresult = duckdb.sql(\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\n\"\"\").df()\nprint(result)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# Query made_at for product 0941-0415 and date 2022-12-14\nresult = duckdb.sql(\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\n\"\"\").df()\nprint(result)\n"
+    },
+    "rows": [
+     "      site_id   from_date     to_date                                                               ops\n0  S059140764  2022-12-14  2023-08-23  [analysis, api manufacture, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "df6a13668d589e76ed2094563aa77d54d42cf80df9c06cfeb9688e430ee04cff"
+   },
+   "ms": 20.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1862,
+    "output_tokens": 119,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "220b49315",
+     "name": "run_python",
+     "args": {
+      "code": "result = duckdb.sql(\"\"\"\nSELECT s.id, s.duns, s.name\nFROM site s\nWHERE s.id = 'S059140764'\n\"\"\").df()\nprint(result)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "result = duckdb.sql(\"\"\"\nSELECT s.id, s.duns, s.name\nFROM site s\nWHERE s.id = 'S059140764'\n\"\"\").df()\nprint(result)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "result = duckdb.sql(\"\"\"\nSELECT s.id, s.duns, s.name\nFROM site s\nWHERE s.id = 'S059140764'\n\"\"\").df()\nprint(result)\n"
+    },
+    "rows": [
+     "           id       duns                           name\n0  S059140764  059140764  Baxter Healthcare Corporation\n"
+    ],
+    "rows_sha256": "c253c83254f88644e03aafca1bb097db602c63c36e23f5a3cff02026c9f5bc20"
+   },
+   "ms": 15.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"The label in force on 2022-12-14 names one factory with DUNS 059140764.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"059140764\"],\n  \"count\": -1,\n  \"cited_keys\": [\"059140764\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2077,
+    "output_tokens": 133,
+    "reasoning_tokens_in_output": 48,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.24,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2159,
+    "output_tokens": 111,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "5be89a786",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2022-12-14 names one factory with DUNS 059140764.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "059140764"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "059140764"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2022-12-14 names one factory with DUNS 059140764.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "059140764"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "059140764"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7597,
+  "output_tokens": 685,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.17,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0031726999999999997,
+ "score": {
+  "qid": "test-H07",
+  "pattern": "H_dated_label",
+  "cluster": "CALCIUM CHLORIDE + DEXTROSE + MAGNESIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7597,
+  "output_tokens": 685,
+  "cost_usd": 0.0031726999999999997,
+  "wall_s": 1.17
+ }
+}

@@ -1,0 +1,565 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65282-1510 (Spectra Medical Deviecs, LLC). Today, name the nearest independent source for 65282-1510. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:01+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1516,
+    "output_tokens": 354,
+    "reasoning_tokens_in_output": 286,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "d61e2fc5a",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# inspect product 65282-1510\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(product)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# inspect product 65282-1510\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(product)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# inspect product 65282-1510\nproduct = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(product)\n"
+    },
+    "rows": [
+     "           id             name          generic                                 setid                                       route          dosage_form marketing_category  labeler_id  \\\n0  65282-1510  Sodium Chloride  Sodium Chloride  7e316d21-d6ad-4976-bd90-268fd7e51361  [INTRAMUSCULAR, INTRAVENOUS, SUBCUTANEOUS]  INJECTION, SOLUTION               ANDA  L118301171   \n\n               drug_id  \n0  SODIUM CHLORIDE|INJ  \n"
+    ],
+    "rows_sha256": "b2ece3271c38884ffdbbb37c3518e48cae88dda8addbf261b16bc28305b7a025"
+   },
+   "ms": 27.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1827,
+    "output_tokens": 183,
+    "reasoning_tokens_in_output": 112,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "9de8ae444",
+     "name": "run_python",
+     "args": {
+      "code": "# factories for product 65282-1510 today\nmade = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df()\nprint(made)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# factories for product 65282-1510 today\nmade = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df()\nprint(made)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# factories for product 65282-1510 today\nmade = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df()\nprint(made)\n"
+    },
+    "rows": [
+     "   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  65282-1510  S631099384  2022-12-19  2024-01-15  7e316d21-d6ad-4976-bd90-268fd7e51361        9  [manufacture]\n1  65282-1510  S631099384  2024-01-15  2025-11-27  7e316d21-d6ad-4976-bd90-268fd7e51361       16  [manufacture]\n2  65282-1510  S631099384  2025-11-27  9999-12-31  7e316d21-d6ad-4976-bd90-268fd7e51361       17  [manufacture]\n"
+    ],
+    "rows_sha256": "f9e857c6eed29f6709f9a9b3b3493ae17815f5d09a04d0e9415d645a69aeca1c"
+   },
+   "ms": 12.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2219,
+    "output_tokens": 364,
+    "reasoning_tokens_in_output": 279,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.6,
+   "calls": [
+    {
+     "id": "463c6940d",
+     "name": "run_python",
+     "args": {
+      "code": "other = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()\nprint(other.head())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "other = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()\nprint(other.head())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "other = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()\nprint(other.head())\n"
+    },
+    "rows": [
+     "          id\n0  0019-1188\n1  0264-1800\n2  0264-5802\n3  0264-5804\n4  0264-7800\n"
+    ],
+    "rows_sha256": "e1d35c7380ae4269c4679be065d6f019d3120d323dcab5a12e151bc4f21eaa8d"
+   },
+   "ms": 16.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2458,
+    "output_tokens": 360,
+    "reasoning_tokens_in_output": 305,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "bd638df08",
+     "name": "run_python",
+     "args": {
+      "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S631099384'\").df()\nprint(site)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S631099384'\").df()\nprint(site)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S631099384'\").df()\nprint(site)\n"
+    },
+    "rows": [
+     "           id       duns             name country registrant_id\n0  S631099384  631099384  Huons Co., Ltd.     KOR    R631099384\n"
+    ],
+    "rows_sha256": "9fd65303c180cb82b6daa784af45da5340873c2d56f1cddfb4f5c4cec1c1077d"
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2651,
+    "output_tokens": 216,
+    "reasoning_tokens_in_output": 156,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.52,
+   "calls": [
+    {
+     "id": "9c526464e",
+     "name": "run_python",
+     "args": {
+      "code": "registrant = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R631099384'\").df()\nprint(registrant)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "registrant = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R631099384'\").df()\nprint(registrant)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "registrant = duckdb.sql(\"SELECT * FROM registrant WHERE duns='R631099384'\").df()\nprint(registrant)\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [id, duns, name, masked]\nIndex: []\n"
+    ],
+    "rows_sha256": "8f54712516a24825b313327573ac48f987a802c5b8b0e533a4685efe7aa4cc76"
+   },
+   "ms": 8.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 2834,
+    "output_tokens": 380,
+    "reasoning_tokens_in_output": 186,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "e1c26c009",
+     "name": "run_python",
+     "args": {
+      "code": "other_ids = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()['id'].tolist()\nprint('other count', len(other_ids))\n# For each, get current factories (where from <= today < to)\nimport datetime\ntoday = '2026-12-10'\nquery = \"SELECT product_id, site_id FROM made_at WHERE from_date <= '{}' AND to_date > '{}'\".format(today, today)\ncurrent = duckdb.sql(query).df()\n# filter to those other ids\ncurr_other = current[current['product_id'].isin(other_ids)]\nprint(curr_other.head())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "other_ids = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()['id'].tolist()\nprint('other count', len(other_ids))\n# For each, get current factories (where from <= today < to)\nimport datetime\ntoday = '2026-12-10'\nquery = \"SELECT product_id, site_id FROM made_at WHERE from_date <= '{}' AND to_date > '{}'\".format(today, today)\ncurrent = duckdb.sql(query).df()\n# filter to those other ids\ncurr_other = current[current['product_id'].isin(other_ids)]\nprint(curr_other.head())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "other_ids = duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id!='65282-1510'\").df()['id'].tolist()\nprint('other count', len(other_ids))\n# For each, get current factories (where from <= today < to)\nimport datetime\ntoday = '2026-12-10'\nquery = \"SELECT product_id, site_id FROM made_at WHERE from_date <= '{}' AND to_date > '{}'\".format(today, today)\ncurrent = duckdb.sql(query).df()\n# filter to those other ids\ncurr_other = current[current['product_id'].isin(other_ids)]\nprint(curr_other.head())\n"
+    },
+    "rows": [
+     "other count 114\n    product_id     site_id\n62   0019-1188  S109024984\n338  0264-7800  S037425308\n339  0264-7805  S037425308\n340  0264-7806  S037425308\n397  0338-0043  S059140764\n"
+    ],
+    "rows_sha256": "c52f4a7d4e54a15aba60b200b212905cdbe46a15b752dfbf0f508dfe50346f71"
+   },
+   "ms": 39.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3325,
+    "output_tokens": 535,
+    "reasoning_tokens_in_output": 296,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "71a5d3ceb",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# compute numeric value ignoring dash\nothers = duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10' AND product_id!='65282-1510'\").df()\nothers = others['product_id'].tolist()\n# filter only those of same drug\nothers = [pid for pid in others if duckdb.sql(f\"SELECT 1 FROM product WHERE id='{pid}' AND drug_id='SODIUM CHLORIDE|INJ'\").df().shape[0]==1]\nbase = int('652821510'.replace('-', ''))\nbest = None\nbestdiff = None\nfor pid in others:\n    val = int(pid.replace('-', ''))\n    diff = abs(val - base)\n    if bestdiff is None or diff < bestdiff:\n        bestdiff = diff\n        best = pid\nprint('best', best, bestdiff)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# compute numeric value ignoring dash\nothers = duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10' AND product_id!='65282-1510'\").df()\nothers = others['product_id'].tolist()\n# filter only those of same drug\nothers = [pid for pid in others if duckdb.sql(f\"SELECT 1 FROM product WHERE id='{pid}' AND drug_id='SODIUM CHLORIDE|INJ'\").df().shape[0]==1]\nbase = int('652821510'.replace('-', ''))\nbest = None\nbestdiff = None\nfor pid in others:\n    val = int(pid.replace('-', ''))\n    diff = abs(val - base)\n    if bestdiff is None or diff < bestdiff:\n        bestdiff = diff\n        best = pid\nprint('best', best, bestdiff)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# compute numeric value ignoring dash\nothers = duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10' AND product_id!='65282-1510'\").df()\nothers = others['product_id'].tolist()\n# filter only those of same drug\nothers = [pid for pid in others if duckdb.sql(f\"SELECT 1 FROM product WHERE id='{pid}' AND drug_id='SODIUM CHLORIDE|INJ'\").df().shape[0]==1]\nbase = int('652821510'.replace('-', ''))\nbest = None\nbestdiff = None\nfor pid in others:\n    val = int(pid.replace('-', ''))\n    diff = abs(val - base)\n    if bestdiff is None or diff < bestdiff:\n        bestdiff = diff\n        best = pid\nprint('best', best, bestdiff)\n"
+    },
+    "rows": [
+     "best 65282-1505 5\n"
+    ],
+    "rows_sha256": "7f42dec675ab59523ffb847bfc6bef4507a6d8d35355a3e1a39d97cd24ec2bed"
+   },
+   "ms": 12718.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3868,
+    "output_tokens": 137,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.67,
+   "calls": [
+    {
+     "id": "dd508bfda",
+     "name": "run_python",
+     "args": {
+      "code": "events = duckdb.sql(\"SELECT * FROM event_hit WHERE site_id='S631099384'\").df()\nprint(events)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "events = duckdb.sql(\"SELECT * FROM event_hit WHERE site_id='S631099384'\").df()\nprint(events)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "events = duckdb.sql(\"SELECT * FROM event_hit WHERE site_id='S631099384'\").df()\nprint(events)\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [event_id, site_id, from_date]\nIndex: []\n"
+    ],
+    "rows_sha256": "9449e58c51949fb7cecee678fa59f92d792f686fcbe6528ded1f50f26def9287"
+   },
+   "ms": 17.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 357,
+    "reasoning_tokens_in_output": 262,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "a3351088d",
+     "name": "run_python",
+     "args": {
+      "code": "# check factories of candidate 65282-1505\ncand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1505' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# check factories of candidate 65282-1505\ncand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1505' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# check factories of candidate 65282-1505\ncand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1505' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)\n"
+    },
+    "rows": [
+     "   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  65282-1505  S631099384  2025-11-27  9999-12-31  7e316d21-d6ad-4976-bd90-268fd7e51361       17  [manufacture]\n"
+    ],
+    "rows_sha256": "bad02d716058748952892be44bc649a7dd30ceadda20c1ae01a13cecb70c88a6"
+   },
+   "ms": 13.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 4351,
+    "output_tokens": 511,
+    "reasoning_tokens_in_output": 221,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.44,
+   "calls": [
+    {
+     "id": "f89e3f1b9",
+     "name": "run_python",
+     "args": {
+      "code": "# get all current factories for sodium chloride drug\ncurrent_factories = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join product for drug\ndrugs = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = current_factories.merge(drugs, left_on='product_id', right_on='id')\n# filter drug SODIUM CHLORIDE|INJ and exclude our product\nfiltered = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\nprint('count', filtered.shape[0])\n# exclude those where site_id == S631099384\nfiltered2 = filtered[filtered['site_id']!='S631099384']\nprint('after exclude site count', filtered2.shape[0])\n# get unique product ids\nunique_products = filtered2['product_id'].unique()\nprint('unique products', len(unique_products))\nprint(unique_products[:20])\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# get all current factories for sodium chloride drug\ncurrent_factories = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join product for drug\ndrugs = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = current_factories.merge(drugs, left_on='product_id', right_on='id')\n# filter drug SODIUM CHLORIDE|INJ and exclude our product\nfiltered = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\nprint('count', filtered.shape[0])\n# exclude those where site_id == S631099384\nfiltered2 = filtered[filtered['site_id']!='S631099384']\nprint('after exclude site count', filtered2.shape[0])\n# get unique product ids\nunique_products = filtered2['product_id'].unique()\nprint('unique products', len(unique_products))\nprint(unique_products[:20])\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# get all current factories for sodium chloride drug\ncurrent_factories = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join product for drug\ndrugs = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = current_factories.merge(drugs, left_on='product_id', right_on='id')\n# filter drug SODIUM CHLORIDE|INJ and exclude our product\nfiltered = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\nprint('count', filtered.shape[0])\n# exclude those where site_id == S631099384\nfiltered2 = filtered[filtered['site_id']!='S631099384']\nprint('after exclude site count', filtered2.shape[0])\n# get unique product ids\nunique_products = filtered2['product_id'].unique()\nprint('unique products', len(unique_products))\nprint(unique_products[:20])\n"
+    },
+    "rows": [
+     "count 108\nafter exclude site count 107\nunique products 70\n<StringArray>\n['0019-1188', '0264-7800', '0264-7805', '0264-7806', '0338-0043', '0338-0049', '0338-0050', '0338-0054', '0338-0056', '0338-0182', '0338-0186', '0338-0192', '0338-0196', '0338-0553', '0338-9543',\n '0338-9657', '0338-9659', '0338-9661', '0338-9663', '0338-9804']\nLength: 20, dtype: str\n"
+    ],
+    "rows_sha256": "d0bc41c9e070d0dde841942a0374f032ffcc3dee847d239faae7a862bdd94d83"
+   },
+   "ms": 16.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 5120,
+    "output_tokens": 822,
+    "reasoning_tokens_in_output": 477,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.74,
+   "calls": [
+    {
+     "id": "db2992371",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# get current factories for all products of same drug\ncurr = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join to product to filter drug\nprod = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = curr.merge(prod, left_on='product_id', right_on='id')\n# filter to same drug and exclude our product\nsame = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\n# group by product, collect sites\nsites_by_prod = same.groupby('product_id')['site_id'].apply(list).reset_index()\n# keep those where none of the sites equals our site S631099384\nindep = sites_by_prod[~sites_by_prod['site_id'].apply(lambda lst: 'S631099384' in lst)]\nprint('indep count', indep.shape[0])\n# compute numeric difference\nbase = int('652821510'.replace('-', ''))\nindep['num'] = indep['product_id'].apply(lambda x: int(x.replace('-', '')))\nindep['diff'] = (indep['num'] - base).abs()\nbest = indep.sort_values('diff').head(1)\nprint(best)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 10,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# get current factories for all products of same drug\ncurr = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join to product to filter drug\nprod = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = curr.merge(prod, left_on='product_id', right_on='id')\n# filter to same drug and exclude our product\nsame = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\n# group by product, collect sites\nsites_by_prod = same.groupby('product_id')['site_id'].apply(list).reset_index()\n# keep those where none of the sites equals our site S631099384\nindep = sites_by_prod[~sites_by_prod['site_id'].apply(lambda lst: 'S631099384' in lst)]\nprint('indep count', indep.shape[0])\n# compute numeric difference\nbase = int('652821510'.replace('-', ''))\nindep['num'] = indep['product_id'].apply(lambda x: int(x.replace('-', '')))\nindep['diff'] = (indep['num'] - base).abs()\nbest = indep.sort_values('diff').head(1)\nprint(best)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# get current factories for all products of same drug\ncurr = duckdb.sql(\"SELECT product_id, site_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\n# join to product to filter drug\nprod = duckdb.sql(\"SELECT id, drug_id FROM product\").df()\nmerged = curr.merge(prod, left_on='product_id', right_on='id')\n# filter to same drug and exclude our product\nsame = merged[(merged['drug_id']=='SODIUM CHLORIDE|INJ') & (merged['product_id']!='65282-1510')]\n# group by product, collect sites\nsites_by_prod = same.groupby('product_id')['site_id'].apply(list).reset_index()\n# keep those where none of the sites equals our site S631099384\nindep = sites_by_prod[~sites_by_prod['site_id'].apply(lambda lst: 'S631099384' in lst)]\nprint('indep count', indep.shape[0])\n# compute numeric difference\nbase = int('652821510'.replace('-', ''))\nindep['num'] = indep['product_id'].apply(lambda x: int(x.replace('-', '')))\nindep['diff'] = (indep['num'] - base).abs()\nbest = indep.sort_values('diff').head(1)\nprint(best)\n"
+    },
+    "rows": [
+     "indep count 70\n   product_id       site_id       num       diff\n70  81826-001  [S463720681]  81826001  570995509\n"
+    ],
+    "rows_sha256": "4604002ebfb223e4e0d5d777b317375bdc67da7ae9e5bcc77af32490535e1320"
+   },
+   "ms": 25.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "",
+   "usage": {
+    "input_tokens": 5893,
+    "output_tokens": 296,
+    "reasoning_tokens_in_output": 223,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.46,
+   "calls": [
+    {
+     "id": "b1d8ac6ee",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source is product 81826-001.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "81826-001"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "81826-001"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source is product 81826-001.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "81826-001"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "81826-001"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 40105,
+  "output_tokens": 4515,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 11,
+ "tool_errors": 0,
+ "qid": "test-N06",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 34.01,
+ "backoff_wait_s": 15.0,
+ "cost_usd": 0.017423,
+ "score": {
+  "qid": "test-N06",
+  "pattern": "N_nearest_independent",
+  "cluster": "SODIUM CHLORIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "input_tokens": 40105,
+  "output_tokens": 4515,
+  "cost_usd": 0.017423,
+  "wall_s": 34.01
+ }
+}

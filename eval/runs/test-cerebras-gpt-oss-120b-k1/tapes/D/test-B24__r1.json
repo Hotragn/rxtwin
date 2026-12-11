@@ -1,0 +1,280 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-620 (Fresenius Kabi USA, LLC). Would product 50090-6707 (A-S Medication Solutions) be an independent backup today? Give the backup verdict for current product 65219-620 and candidate 50090-6707 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:30:04+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2054,
+    "output_tokens": 290,
+    "reasoning_tokens_in_output": 193,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "f86e3a344",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-620'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN p.id, s.id, s.duns, s.name, s.country",
+      "parameters": {
+       "from": "1970-01-01",
+       "to": "9999-12-31"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-620'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN p.id, s.id, s.duns, s.name, s.country",
+    "parameters": {
+     "from": "1970-01-01",
+     "to": "9999-12-31"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-620'})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN p.id, s.id, s.duns, s.name, s.country",
+     "parameters": {
+      "from": "1970-01-01",
+      "to": "9999-12-31"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 23.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2350,
+    "output_tokens": 153,
+    "reasoning_tokens_in_output": 53,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "dca64e735",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-620'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, r.from, r.to, s.duns, s.name, s.country",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-620'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, r.from, r.to, s.duns, s.name, s.country",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-620'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, r.from, r.to, s.duns, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "r.from",
+     "r.to",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "65219-620",
+      "r.from": "2026-01-14",
+      "r.to": "9999-12-31",
+      "s.duns": "300206604",
+      "s.name": "Fresenius Kabi Austria",
+      "s.country": "AUT"
+     }
+    ],
+    "rows_sha256": "0b9c55b3c093833e55a9eab803c467aed931ff8af2aed7b4a63f66ca5fcd6e41"
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2714,
+    "output_tokens": 144,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "bc05c538b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50090-6707'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, s.duns, s.name, s.country, r.from, r.to",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50090-6707'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, s.duns, s.name, s.country, r.from, r.to",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50090-6707'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id, s.duns, s.name, s.country, r.from, r.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 235,
+    "reasoning_tokens_in_output": 168,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.41,
+   "calls": [
+    {
+     "id": "54c3471c1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The candidate product has no FDA\u2011labelled factory, so the backup status is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "300206604"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The candidate product has no FDA\u2011labelled factory, so the backup status is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "300206604"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10135,
+  "output_tokens": 822,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B24",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.42,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00416375,
+ "score": {
+  "qid": "test-B24",
+  "pattern": "B_backup_verdict",
+  "cluster": "ADALIMUMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10135,
+  "output_tokens": 822,
+  "cost_usd": 0.00416375,
+  "wall_s": 9.42
+ }
+}

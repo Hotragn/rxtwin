@@ -1,0 +1,274 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug FUROSEMIDE|INJ? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:57+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2007,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 83,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "50f4e8c8a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'FUROSEMIDE|INJ'}) RETURN distinct l.id as labeler_id, l.name as labeler_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'FUROSEMIDE|INJ'}) RETURN distinct l.id as labeler_id, l.name as labeler_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'FUROSEMIDE|INJ'}) RETURN distinct l.id as labeler_id, l.name as labeler_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler_id",
+     "labeler_name"
+    ],
+    "row_count": 28,
+    "rows": [
+     {
+      "labeler_id": "L883394285",
+      "labeler_name": "ProPharma Distribution"
+     },
+     {
+      "labeler_id": "L119060628",
+      "labeler_name": "Avenacy, Inc."
+     },
+     {
+      "labeler_id": "L117445813",
+      "labeler_name": "Phlow Corporation"
+     },
+     {
+      "labeler_id": "L117146655",
+      "labeler_name": "SQ Innovation, Inc."
+     },
+     {
+      "labeler_id": "L725656438",
+      "labeler_name": "Maiva Pharma Private Limited"
+     },
+     {
+      "labeler_id": "L116839699",
+      "labeler_name": "Devatis Inc."
+     },
+     {
+      "labeler_id": "L830546433",
+      "labeler_name": "NorthStar RxLLC"
+     },
+     {
+      "labeler_id": "L081373942",
+      "labeler_name": "Civica, Inc."
+     },
+     {
+      "labeler_id": "L601458529",
+      "labeler_name": "Medical Purchasing Solutions, LLC"
+     },
+     {
+      "labeler_id": "L079386513",
+      "labeler_name": "scPharmaceuticals Inc., a wholly owned subsidiary of MannKind Corporation"
+     },
+     {
+      "labeler_id": "L080548348",
+      "labeler_name": "Meitheal Pharmaceuticals Inc."
+     },
+     {
+      "labeler_id": "L080268943",
+      "labeler_name": "Lifestar Pharma LLC"
+     },
+     {
+      "labeler_id": "L829572556",
+      "labeler_name": "REMEDYREPACK INC."
+     },
+     {
+      "labeler_id": "L827748190",
+      "labeler_name": "Amneal Pharmaceuticals LLC"
+     },
+     {
+      "labeler_id": "L918601238",
+      "labeler_name": "Gland Pharma Limited"
+     },
+     {
+      "labeler_id": "L608775388",
+      "labeler_name": "Fresenius Kabi USA, LLC"
+     },
+     {
+      "labeler_id": "L118546603",
+      "labeler_name": "Cardinal Health 107, LLC"
+     },
+     {
+      "labeler_id": "L968961354",
+      "labeler_name": "Eugia US LLC"
+     },
+     {
+      "labeler_id": "L045657305",
+      "labeler_name": "HF Acquisition Co LLC, DBA HealthFirst"
+     },
+     {
+      "labeler_id": "L862174955",
+      "labeler_name": "Micro Labs Limited"
+     },
+     {
+      "labeler_id": "L005083209",
+      "labeler_name": "Baxter Healthcare Corporation"
+     },
+     {
+      "labeler_id": "L826774775",
+      "labeler_name": "Camber Pharmaceuticals, Inc."
+     },
+     {
+      "labeler_id": "L080579617",
+      "labeler_name": "Sagent Pharmaceuticals"
+     },
+     {
+      "labeler_id": "L780779901",
+      "labeler_name": "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc."
+     },
+     {
+      "labeler_id": "L604222237",
+      "labeler_name": "Accord Healthcare, Inc."
+     },
+     {
+      "labeler_id": "L141588017",
+      "labeler_name": "Hospira, Inc."
+     },
+     {
+      "labeler_id": "L012430880",
+      "labeler_name": "Henry Schein, Inc."
+     },
+     {
+      "labeler_id": "L001230762",
+      "labeler_name": "Hikma Pharmaceuticals USA Inc."
+     }
+    ],
+    "rows_sha256": "93545eb4d4787809b45fd48ca41d4da0cdd3eeaac3f097d7d2aa4b9b56c7eb33"
+   },
+   "ms": 9.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"There are 28 distinct labelers selling products of the drug FUROSEMIDE|INJ.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 28,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2914,
+    "output_tokens": 112,
+    "reasoning_tokens_in_output": 39,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 4.52,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2990,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 33,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "533a149e0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There are 28 distinct labelers selling products of the drug FUROSEMIDE|INJ.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 28,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There are 28 distinct labelers selling products of the drug FUROSEMIDE|INJ.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 28,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7911,
+  "output_tokens": 375,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.04,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0030501,
+ "score": {
+  "qid": "test-KL05",
+  "pattern": "K_lookup",
+  "cluster": "FUROSEMIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7911,
+  "output_tokens": 375,
+  "cost_usd": 0.0030501,
+  "wall_s": 5.04
+ }
+}

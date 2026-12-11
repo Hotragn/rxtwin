@@ -1,0 +1,264 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7122 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:15+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1490,
+    "output_tokens": 290,
+    "reasoning_tokens_in_output": 136,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "8c7a1ecba",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.sql(\"SHOW TABLES\").df())\n# query made_at for product_id='71872-7122' and date condition\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\n\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.sql(\"SHOW TABLES\").df())\n# query made_at for product_id='71872-7122' and date condition\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\n\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.sql(\"SHOW TABLES\").df())\n# query made_at for product_id='71872-7122' and date condition\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\"\nres = duckdb.sql(q).df()\nprint(res)\n\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 14\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 14)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 14\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 14)\n"
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2079,
+    "output_tokens": 119,
+    "reasoning_tokens_in_output": 12,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.21,
+   "calls": [
+    {
+     "id": "0b75d7953",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id = '71872-7122'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint(res)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [site_id, from_date, to_date, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "dd23c02e2b52dd462f0980f671c1d5b837336a44297e3093736f294342db5238"
+   },
+   "ms": 14.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2360,
+    "output_tokens": 224,
+    "reasoning_tokens_in_output": 171,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "8d1c4edb8",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71872-7122'\").df()\nprint(prod)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71872-7122'\").df()\nprint(prod)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71872-7122'\").df()\nprint(prod)"
+    },
+    "rows": [
+     "           id                           name                        generic                                 setid          route          dosage_form marketing_category  labeler_id  \\\n0  71872-7122  Dexmedetomidine Hydrochloride  DEXMEDETOMIDINE HYDROCHLORIDE  6937235f-ea25-4950-e053-2991aa0a9b74  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L601458529   \n\n               drug_id  \n0  DEXMEDETOMIDINE|INJ  \n"
+    ],
+    "rows_sha256": "7cee828ce28e9c941fb5b49e3754c53341c4840dd3db2ea8cbdc96dca864b63d"
+   },
+   "ms": 9.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2648,
+    "output_tokens": 187,
+    "reasoning_tokens_in_output": 112,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "cea101c45",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nall = duckfs = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122' ORDER BY from_date\").df()\nprint(all)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nall = duckfs = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122' ORDER BY from_date\").df()\nprint(all)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nall = duckfs = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122' ORDER BY from_date\").df()\nprint(all)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "fb0b223953ba6a612d296ba70bcef829c10675ab980d8cac301fc1a92011e0b8"
+   },
+   "ms": 13.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2858,
+    "output_tokens": 260,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "437da9302",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label currently names no factories.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label currently names no factories.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11435,
+  "output_tokens": 1080,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-U04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.61,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00481225,
+ "score": {
+  "qid": "test-U04",
+  "pattern": "U_abstain",
+  "cluster": "DEXMEDETOMIDINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 11435,
+  "output_tokens": 1080,
+  "cost_usd": 0.00481225,
+  "wall_s": 2.61
+ }
+}

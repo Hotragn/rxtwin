@@ -1,0 +1,201 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 71655-103? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:19+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1478,
+    "output_tokens": 95,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.21,
+   "calls": [
+    {
+     "id": "c51a25970",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# Query product table for id\nres = duckdb.sql(\"SELECT * FROM product WHERE id = '71655-103'\").df()\nprint(res.head())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# Query product table for id\nres = duckdb.sql(\"SELECT * FROM product WHERE id = '71655-103'\").df()\nprint(res.head())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# Query product table for id\nres = duckdb.sql(\"SELECT * FROM product WHERE id = '71655-103'\").df()\nprint(res.head())\n"
+    },
+    "rows": [
+     "          id         name      generic                                 setid          route dosage_form marketing_category  labeler_id          drug_id\n0  71655-103  Raxibacumab  raxibacumab  f6927e91-bb46-47b3-ab66-f9d8a9d7b12a  [INTRAVENOUS]   INJECTION                BLA  L026489018  RAXIBACUMAB|INJ\n"
+    ],
+    "rows_sha256": "966cef21af95dee7e47b6b53cd560eddb80e9ed399124c3558da1fd3326aeec7"
+   },
+   "ms": 25.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1770,
+    "output_tokens": 91,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "23c4a3803",
+     "name": "run_python",
+     "args": {
+      "code": "lbl = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '71655-103')\").df()\nprint(lbl)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "lbl = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '71655-103')\").df()\nprint(lbl)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "lbl = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '71655-103')\").df()\nprint(lbl)\n"
+    },
+    "rows": [
+     "           id                                        name       duns\n0  L026489018  Emergent BioDefense Operations Lansing LLC  026489018\n"
+    ],
+    "rows_sha256": "7386c00c78ff53e9d6b6f93486e5f69feea00de56053ca0d8d3ecf4223fa0609"
+   },
+   "ms": 9.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"Emergent BioDefense Operations Lansing LLC\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"71655-103\"],\n  \"count\": -1,\n  \"cited_keys\": [\"L026489018\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 1980,
+    "output_tokens": 65,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.25,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2048,
+    "output_tokens": 201,
+    "reasoning_tokens_in_output": 137,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.26,
+   "calls": [
+    {
+     "id": "ceeddce79",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Emergent BioDefense Operations Lansing LLC",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "026489018"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "026489018"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Emergent BioDefense Operations Lansing LLC",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "026489018"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "026489018"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7276,
+  "output_tokens": 452,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.99,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0028856,
+ "score": {
+  "qid": "test-KL04",
+  "pattern": "K_lookup",
+  "cluster": "RAXIBACUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7276,
+  "output_tokens": 452,
+  "cost_usd": 0.0028856,
+  "wall_s": 1.99
+ }
+}

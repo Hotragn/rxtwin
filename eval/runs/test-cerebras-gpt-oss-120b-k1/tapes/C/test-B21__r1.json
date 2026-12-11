@@ -1,0 +1,180 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-7517 (Hospira, Inc.). Would product 63323-824 (Fresenius Kabi USA, LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-7517 and candidate 63323-824 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:57:59+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1533,
+    "output_tokens": 804,
+    "reasoning_tokens_in_output": 368,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "fd646e554",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# ensure tables loaded already\n# Query product info\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\n# get date\ndate='2023-07-19'\n# get factories for each product via made_at\nfactory_df = duckdb.sql(f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date\nFROM made_at ma\nWHERE ma.product_id IN ('0409-7517','63323-824')\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\").df()\nprint('factory rows', factory_df)\n# Join to site to get DUNS\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\n# Now check if any factories exist for each product\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\n# Get registrant details\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# ensure tables loaded already\n# Query product info\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\n# get date\ndate='2023-07-19'\n# get factories for each product via made_at\nfactory_df = duckdb.sql(f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date\nFROM made_at ma\nWHERE ma.product_id IN ('0409-7517','63323-824')\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\").df()\nprint('factory rows', factory_df)\n# Join to site to get DUNS\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\n# Now check if any factories exist for each product\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\n# Get registrant details\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# ensure tables loaded already\n# Query product info\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\n# get date\ndate='2023-07-19'\n# get factories for each product via made_at\nfactory_df = duckdb.sql(f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date\nFROM made_at ma\nWHERE ma.product_id IN ('0409-7517','63323-824')\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\").df()\nprint('factory rows', factory_df)\n# Join to site to get DUNS\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\n# Now check if any factories exist for each product\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\n# Get registrant details\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 28\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 28)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 28\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 28)\n"
+   },
+   "ms": 2.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2686,
+    "output_tokens": 388,
+    "reasoning_tokens_in_output": 10,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "f17dea7eb",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\ndate='2023-07-19'\nfactory_df = duckdb.sql(f\"SELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date FROM made_at ma WHERE ma.product_id IN ('0409-7517','63323-824') AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\").df()\nprint('factory rows', factory_df)\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\ndate='2023-07-19'\nfactory_df = duckdb.sql(f\"SELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date FROM made_at ma WHERE ma.product_id IN ('0409-7517','63323-824') AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\").df()\nprint('factory rows', factory_df)\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\nproduct_ids = ['0409-7517', '63323-824']\nprod_df = duckdb.sql(\"SELECT id, labeler_id, drug_id FROM product WHERE id IN ('0409-7517','63323-824')\").df()\nprint('product info', prod_df)\ndate='2023-07-19'\nfactory_df = duckdb.sql(f\"SELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date FROM made_at ma WHERE ma.product_id IN ('0409-7517','63323-824') AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\").df()\nprint('factory rows', factory_df)\nsite_df = duckdb.sql(\"SELECT id, duns, registrant_id FROM site\").df()\nfactory_sites = factory_df.merge(site_df, left_on='site_id', right_on='id', suffixes=('','_site'))\nprint('factory sites', factory_sites[['product_id','site_id','duns','registrant_id']])\ncounts = factory_sites.groupby('product_id').size().reset_index(name='cnt')\nprint('counts per product', counts)\nregistrant_df = duckdb.sql(\"SELECT id, duns as reg_duns, name as reg_name FROM registrant\").df()\nfactory_sites = factory_sites.merge(registrant_df, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('with registrant', factory_sites[['product_id','duns','reg_duns','reg_name']])\n"
+    },
+    "rows": [
+     "product info           id  labeler_id       drug_id\n0  0409-7517  L141588017  DEXTROSE|INJ\n1  63323-824  L608775388  DEXTROSE|INJ\nfactory rows   product_id     site_id   from_date     to_date\n0  0409-7517  S093132819  2023-04-28  2024-04-15\n1  63323-824  S506719546  2022-02-24  2026-03-18\nfactory sites   product_id     site_id       duns registrant_id\n0  0409-7517  S093132819  093132819    R141588017\n1  63323-824  S506719546  506719546    R506719546\ncounts per product   product_id  cnt\n0  0409-7517    1\n1  63323-824    1\nwith registrant   product_id       duns   reg_duns                         reg_name\n0  0409-7517  093132819  141588017                    Hospira, Inc.\n1  63323-824  506719546  506719546  Fresenius Kabi Deutschland GmbH\n"
+    ],
+    "rows_sha256": "6eef49c0587c0fb0f78bc3f8871a4f5e24bff4531cee07598ac7076f4e00ec58"
+   },
+   "ms": 23.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3778,
+    "output_tokens": 296,
+    "reasoning_tokens_in_output": 249,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "5ab8a1526",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7997,
+  "output_tokens": 1488,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-B21",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.47,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0039149499999999995,
+ "score": {
+  "qid": "test-B21",
+  "pattern": "B_backup_verdict",
+  "cluster": "DEXTROSE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 7997,
+  "output_tokens": 1488,
+  "cost_usd": 0.0039149499999999995,
+  "wall_s": 1.47
+ }
+}

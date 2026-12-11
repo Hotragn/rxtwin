@@ -1,0 +1,364 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-0152 (Hospira, Inc.). Would product 80830-2465 (Amneal Pharmaceuticals Private Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-0152 and candidate 80830-2465 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:53+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2067,
+    "output_tokens": 494,
+    "reasoning_tokens_in_output": 369,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "e7aaa7684",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0152'})-[:MADE_AT]->(s:Site) WHERE p.id IS NOT NULL AND s.id IS NOT NULL AND EXISTS((p)-[r:MADE_AT]->(s)) AND r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0152'})-[:MADE_AT]->(s:Site) WHERE p.id IS NOT NULL AND s.id IS NOT NULL AND EXISTS((p)-[r:MADE_AT]->(s)) AND r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0152'})-[:MADE_AT]->(s:Site) WHERE p.id IS NOT NULL AND s.id IS NOT NULL AND EXISTS((p)-[r:MADE_AT]->(s)) AND r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'r' not defined",
+    "rows": []
+   },
+   "ms": 0.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2359,
+    "output_tokens": 140,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "8cbf01a0c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0152'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0152'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0152'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S681561866",
+      "name": "Infomed Fluids SRL",
+      "from": "2022-12-01",
+      "to": "2023-12-21"
+     }
+    ],
+    "rows_sha256": "ed765dc9c7dcfd730da4886d2d9a8cb960c464fda524bc3d9df2a25179f08faf"
+   },
+   "ms": 11.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2690,
+    "output_tokens": 324,
+    "reasoning_tokens_in_output": 225,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "1eb049b25",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '80830-2465'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '80830-2465'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '80830-2465'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2023-07-19') AND r.to > date('2023-07-19') RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S675474666",
+      "name": "Amneal Pharmaceuticals Private Limited",
+      "from": "2023-06-19",
+      "to": "2024-01-22"
+     }
+    ],
+    "rows_sha256": "c606cb6ddba007f3684a8b67c32fd8d21f16bfe54c307ce792b112997561e05a"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3019,
+    "output_tokens": 207,
+    "reasoning_tokens_in_output": 145,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "a16ba4a7c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S681561866'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S681561866'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S681561866'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R681561866",
+      "reg_name": "INFOMED FLUIDS SRL"
+     }
+    ],
+    "rows_sha256": "1d3b7968d67b799b209678a4f1cf802ebeb1204aa082fcda4196284f0a5b72f8"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3253,
+    "output_tokens": 84,
+    "reasoning_tokens_in_output": 10,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.23,
+   "calls": [
+    {
+     "id": "aa92108c1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S675474666'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S675474666'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S675474666'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id, r.name AS reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R123797875",
+      "reg_name": "Amneal Pharmaceuticals of New York, LLC"
+     }
+    ],
+    "rows_sha256": "6be98f1d8a67d66e6c4afdb2bec58cecddfe32edf2854638150ca70a3bfa7c6d"
+   },
+   "ms": 62.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3488,
+    "output_tokens": 369,
+    "reasoning_tokens_in_output": 307,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "fa71e1d7e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S681561866",
+       "S675474666"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S681561866",
+   "S675474666"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16876,
+  "output_tokens": 1618,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 1,
+ "qid": "test-B18",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.4,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.0071201,
+ "score": {
+  "qid": "test-B18",
+  "pattern": "B_backup_verdict",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 5,
+  "tool_errors": 1,
+  "input_tokens": 16876,
+  "output_tokens": 1618,
+  "cost_usd": 0.0071201,
+  "wall_s": 7.4
+ }
+}

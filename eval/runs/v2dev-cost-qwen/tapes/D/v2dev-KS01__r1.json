@@ -1,0 +1,1054 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store had a label in force on 2023-07-19 that named no factory? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:33+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 1298,
+    "reasoning_tokens_in_output": 1269,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.02,
+   "calls": [
+    {
+     "id": "ecb20ec16",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 259.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3391,
+    "output_tokens": 1853,
+    "reasoning_tokens_in_output": 1585,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.37,
+   "calls": [
+    {
+     "id": "8d30b3d21",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->() WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nWITH p, collect(m) AS factory_links\nOPTIONAL MATCH (p)-[o:OTHER_OP]->() WHERE o.from <= date('2023-07-19') AND o.to > date('2023-07-19')\nWITH p, factory_links, collect(o) AS other_links\nWHERE size(filter(x IN factory_links WHERE x IS NULL)) = size(factory_links) OR size(other_links) > 0\nWITH p,\n     NOT (size(factory_links) = 1 AND factory_links[0] IS NULL) AS has_factory,\n     size(other_links) AS n_other\nRETURN\n  count(*) AS products_with_label_in_force,\n  count(DISTINCT CASE WHEN has_factory THEN p.id END) AS with_factory,\n  count(DISTINCT CASE WHEN NOT has_factory THEN p.id END) AS no_factory"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->() WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nWITH p, collect(m) AS factory_links\nOPTIONAL MATCH (p)-[o:OTHER_OP]->() WHERE o.from <= date('2023-07-19') AND o.to > date('2023-07-19')\nWITH p, factory_links, collect(o) AS other_links\nWHERE size(filter(x IN factory_links WHERE x IS NULL)) = size(factory_links) OR size(other_links) > 0\nWITH p,\n     NOT (size(factory_links) = 1 AND factory_links[0] IS NULL) AS has_factory,\n     size(other_links) AS n_other\nRETURN\n  count(*) AS products_with_label_in_force,\n  count(DISTINCT CASE WHEN has_factory THEN p.id END) AS with_factory,\n  count(DISTINCT CASE WHEN NOT has_factory THEN p.id END) AS no_factory"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nOPTIONAL MATCH (p)-[m:MADE_AT]->() WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nWITH p, collect(m) AS factory_links\nOPTIONAL MATCH (p)-[o:OTHER_OP]->() WHERE o.from <= date('2023-07-19') AND o.to > date('2023-07-19')\nWITH p, factory_links, collect(o) AS other_links\nWHERE size(filter(x IN factory_links WHERE x IS NULL)) = size(factory_links) OR size(other_links) > 0\nWITH p,\n     NOT (size(factory_links) = 1 AND factory_links[0] IS NULL) AS has_factory,\n     size(other_links) AS n_other\nRETURN\n  count(*) AS products_with_label_in_force,\n  count(DISTINCT CASE WHEN has_factory THEN p.id END) AS with_factory,\n  count(DISTINCT CASE WHEN NOT has_factory THEN p.id END) AS no_factory",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected RightParen, got \"WHERE\" (WHERE)\n  WHERE size(filter(x IN factory_links WHERE x IS NULL)) = size(factory_links) OR size(other_links) > 0\n                                       ^",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 647,
+    "reasoning_tokens_in_output": 573,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.06,
+   "calls": [
+    {
+     "id": "626a11e9e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nRETURN p.id AS id, p.label_from AS label_from, p.label_to AS label_to, p.label_version AS label_version, p.label_setid AS label_setid LIMIT 10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nRETURN p.id AS id, p.label_from AS label_from, p.label_to AS label_to, p.label_version AS label_version, p.label_setid AS label_setid LIMIT 10"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nRETURN p.id AS id, p.label_from AS label_from, p.label_to AS label_to, p.label_version AS label_version, p.label_setid AS label_setid LIMIT 10",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "id",
+     "label_from",
+     "label_to",
+     "label_version",
+     "label_setid"
+    ],
+    "row_count": 10,
+    "rows": [
+     {
+      "id": "0002-0800",
+      "label_from": [
+       "2026-08-10"
+      ],
+      "label_to": [
+       "9999-12-31"
+      ],
+      "label_version": [
+       87
+      ],
+      "label_setid": [
+       "c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f"
+      ]
+     },
+     {
+      "id": "0002-1200",
+      "label_from": [
+       "2022-12-29",
+       "2023-11-14",
+       "2026-02-06"
+      ],
+      "label_to": [
+       "2023-07-21",
+       "2024-11-15",
+       "9999-12-31"
+      ],
+      "label_version": [
+       17,
+       20,
+       25
+      ],
+      "label_setid": [
+       "bb5a5043-0f51-11df-8a39-0800200c9a66",
+       "bb5a5043-0f51-11df-8a39-0800200c9a66",
+       "bb5a5043-0f51-11df-8a39-0800200c9a66"
+      ]
+     },
+     {
+      "id": "0002-1220",
+      "label_from": [
+       "2022-07-18",
+       "2024-02-20",
+       "2026-01-14"
+      ],
+      "label_to": [
+       "2023-10-18",
+       "2024-12-23",
+       "9999-12-31"
+      ],
+      "label_version": [
+       5,
+       8,
+       10
+      ],
+      "label_setid": [
+       "b483abad-5230-462a-adfb-1a65160f01d0",
+       "b483abad-5230-462a-adfb-1a65160f01d0",
+       "b483abad-5230-462a-adfb-1a65160f01d0"
+      ]
+     },
+     {
+      "id": "0002-1436",
+      "label_from": [
+       "2021-12-14",
+       "2026-06-18"
+      ],
+      "label_to": [
+       "2025-04-03",
+       "9999-12-31"
+      ],
+      "label_version": [
+       10,
+       17
+      ],
+      "label_setid": [
+       "33a147be-233a-40e8-a55e-e40936e28db0",
+       "33a147be-233a-40e8-a55e-e40936e28db0"
+      ]
+     },
+     {
+      "id": "0002-1442",
+      "label_from": [
+       "2026-08-11"
+      ],
+      "label_to": [
+       "9999-12-31"
+      ],
+      "label_version": [
+       19
+      ],
+      "label_setid": [
+       "472cbe04-263e-433d-9a0f-58c1b50b715a"
+      ]
+     },
+     {
+      "id": "0002-1445",
+      "label_from": [
+       "2022-11-17",
+       "2024-08-29",
+       "2026-06-23"
+      ],
+      "label_to": [
+       "2024-02-12",
+       "2024-12-20",
+       "9999-12-31"
+      ],
+      "label_version": [
+       32,
+       38,
+       40
+      ],
+      "label_setid": [
+       "ac96658a-d7dc-4c7c-8928-2adcdf4318b2",
+       "ac96658a-d7dc-4c7c-8928-2adcdf4318b2",
+       "ac96658a-d7dc-4c7c-8928-2adcdf4318b2"
+      ]
+     },
+     {
+      "id": "0002-2377",
+      "label_from": [
+       "2021-12-14",
+       "2026-06-18"
+      ],
+      "label_to": [
+       "2025-04-03",
+       "9999-12-31"
+      ],
+      "label_version": [
+       10,
+       17
+      ],
+      "label_setid": [
+       "33a147be-233a-40e8-a55e-e40936e28db0",
+       "33a147be-233a-40e8-a55e-e40936e28db0"
+      ]
+     },
+     {
+      "id": "0002-3115",
+      "label_from": [
+       "2021-12-14",
+       "2026-06-18"
+      ],
+      "label_to": [
+       "2025-04-03",
+       "9999-12-31"
+      ],
+      "label_version": [
+       10,
+       17
+      ],
+      "label_setid": [
+       "33a147be-233a-40e8-a55e-e40936e28db0",
+       "33a147be-233a-40e8-a55e-e40936e28db0"
+      ]
+     },
+     {
+      "id": "0002-3116",
+      "label_from": [
+       "2026-08-11"
+      ],
+      "label_to": [
+       "9999-12-31"
+      ],
+      "label_version": [
+       19
+      ],
+      "label_setid": [
+       "472cbe04-263e-433d-9a0f-58c1b50b715a"
+      ]
+     },
+     {
+      "id": "0002-5137",
+      "label_from": [
+       "2026-10-01"
+      ],
+      "label_to": [
+       "9999-12-31"
+      ],
+      "label_version": [
+       2
+      ],
+      "label_setid": [
+       "6e02229e-262c-4e25-9240-9e9de4eb7c1d"
+      ]
+     }
+    ],
+    "rows_sha256": "aff0f8858f604849e86ebc8d8f7c7db9f8dadc3c6361fa1ace060d7d39bb16c7"
+   },
+   "ms": 6.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5748,
+    "output_tokens": 969,
+    "reasoning_tokens_in_output": 891,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.57,
+   "calls": [
+    {
+     "id": "2172a042e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nRETURN count(*) AS total,\n       count(p.label_from) AS have_label_from,\n       count(DISTINCT head(p.label_from)) AS sample_first,\n       size(label_from FROM NONE) AS none"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nRETURN count(*) AS total,\n       count(p.label_from) AS have_label_from,\n       count(DISTINCT head(p.label_from)) AS sample_first,\n       size(label_from FROM NONE) AS none"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nRETURN count(*) AS total,\n       count(p.label_from) AS have_label_from,\n       count(DISTINCT head(p.label_from)) AS sample_first,\n       size(label_from FROM NONE) AS none",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected RightParen, got \"FROM\" (FROM)\n         size(label_from FROM NONE) AS none\n                         ^",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5960,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.41,
+   "calls": [
+    {
+     "id": "c2f8da31d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH [i IN range(0, size(p.label_from) - 1) | {i: i, from: date(p.label_from[i]), to: date(p.label_to[i])}] AS spans\nRETURN count(*) AS total,\n       sum(size([s IN spans WHERE s.from <= date('2023-07-19') AND s.to > date('2023-07-19')])) AS spans_matching"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH [i IN range(0, size(p.label_from) - 1) | {i: i, from: date(p.label_from[i]), to: date(p.label_to[i])}] AS spans\nRETURN count(*) AS total,\n       sum(size([s IN spans WHERE s.from <= date('2023-07-19') AND s.to > date('2023-07-19')])) AS spans_matching"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH [i IN range(0, size(p.label_from) - 1) | {i: i, from: date(p.label_from[i]), to: date(p.label_to[i])}] AS spans\nRETURN count(*) AS total,\n       sum(size([s IN spans WHERE s.from <= date('2023-07-19') AND s.to > date('2023-07-19')])) AS spans_matching",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "total",
+     "spans_matching"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "total": 8840,
+      "spans_matching": 6205
+     }
+    ],
+    "rows_sha256": "8f8d158c4dc539000bbc7ba2cc8b5aa4314d5b377612ddeb0236a820de6bc8af"
+   },
+   "ms": 63.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6368,
+    "output_tokens": 1910,
+    "reasoning_tokens_in_output": 1558,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.4,
+   "calls": [
+    {
+     "id": "448bef6c5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH p\nWHERE size([i IN range(0, size(p.label_from) - 1) WHERE date(p.label_from[i]) <= date('2023-07-19') AND date(p.label_to[i]) > date('2023-07-19') | i]) > 0\nOPTIONAL MATCH (p)-[m:MADE_AT]->(:Site)\nWHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nRETURN count(DISTINCT p.id) AS active_products,\n       count(DISTINCT CASE WHEN m IS NULL THEN p.id END) AS no_factory,\n       count(DISTINCT CASE WHEN m IS NOT NULL THEN p.id END) AS with_factory"
+     }
+    },
+    {
+     "id": "0f6090362",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nRETURN p.id AS id, p.name AS name"
+     }
+    },
+    {
+     "id": "0677df9ec",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(:Site)\nRETURN count(m) AS total_links,\n       count(m.from) AS have_from,\n       count(m.to) AS have_to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH p\nWHERE size([i IN range(0, size(p.label_from) - 1) WHERE date(p.label_from[i]) <= date('2023-07-19') AND date(p.label_to[i]) > date('2023-07-19') | i]) > 0\nOPTIONAL MATCH (p)-[m:MADE_AT]->(:Site)\nWHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nRETURN count(DISTINCT p.id) AS active_products,\n       count(DISTINCT CASE WHEN m IS NULL THEN p.id END) AS no_factory,\n       count(DISTINCT CASE WHEN m IS NOT NULL THEN p.id END) AS with_factory"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.label_from IS NOT NULL AND p.label_to IS NOT NULL\nWITH p\nWHERE size([i IN range(0, size(p.label_from) - 1) WHERE date(p.label_from[i]) <= date('2023-07-19') AND date(p.label_to[i]) > date('2023-07-19') | i]) > 0\nOPTIONAL MATCH (p)-[m:MADE_AT]->(:Site)\nWHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19')\nRETURN count(DISTINCT p.id) AS active_products,\n       count(DISTINCT CASE WHEN m IS NULL THEN p.id END) AS no_factory,\n       count(DISTINCT CASE WHEN m IS NOT NULL THEN p.id END) AS with_factory",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "active_products",
+     "no_factory",
+     "with_factory"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "active_products": 5917,
+      "no_factory": 2592,
+      "with_factory": 3325
+     }
+    ],
+    "rows_sha256": "1a052afc83564d62d3f2589b0a81c90191443e6b2b3784d04e3395350d7245f1"
+   },
+   "ms": 201.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nRETURN p.id AS id, p.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nRETURN p.id AS id, p.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "id",
+     "name"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "id": "31722-994",
+      "name": "neostigmine methylsulfate"
+     },
+     {
+      "id": "31722-995",
+      "name": "neostigmine methylsulfate"
+     },
+     {
+      "id": "51662-1641",
+      "name": "ROCURONIUM BROMIDE"
+     },
+     {
+      "id": "72485-107",
+      "name": "TRANEXAMIC ACID"
+     }
+    ],
+    "rows_sha256": "9d266ff4fb5125914d190876866b003651c5883b71801ea18817b428d289e7b1"
+   },
+   "ms": 20.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(:Site)\nRETURN count(m) AS total_links,\n       count(m.from) AS have_from,\n       count(m.to) AS have_to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(:Site)\nRETURN count(m) AS total_links,\n       count(m.from) AS have_from,\n       count(m.to) AS have_to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "total_links",
+     "have_from",
+     "have_to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "total_links": 11519,
+      "have_from": 11519,
+      "have_to": 11519
+     }
+    ],
+    "rows_sha256": "9cfd6641996fd0717e82a10257efed392996af3e3e2082c0e8c0c6dc82abb8c6"
+   },
+   "ms": 24.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7543,
+    "output_tokens": 323,
+    "reasoning_tokens_in_output": 227,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 102.55,
+   "calls": [
+    {
+     "id": "10b301cb4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nOPTIONAL MATCH (p)-[m:MADE_AT]->()\nOPTIONAL MATCH (p)-[o:OTHER_OP]->()\nRETURN p.id AS id, count(m) AS made_at, count(o) AS other_op"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nOPTIONAL MATCH (p)-[m:MADE_AT]->()\nOPTIONAL MATCH (p)-[o:OTHER_OP]->()\nRETURN p.id AS id, count(m) AS made_at, count(o) AS other_op"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.label_from IS NULL OR p.label_to IS NULL\nOPTIONAL MATCH (p)-[m:MADE_AT]->()\nOPTIONAL MATCH (p)-[o:OTHER_OP]->()\nRETURN p.id AS id, count(m) AS made_at, count(o) AS other_op",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "id",
+     "made_at",
+     "other_op"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "id": "31722-994",
+      "made_at": 0,
+      "other_op": 0
+     },
+     {
+      "id": "31722-995",
+      "made_at": 0,
+      "other_op": 0
+     },
+     {
+      "id": "51662-1641",
+      "made_at": 0,
+      "other_op": 0
+     },
+     {
+      "id": "72485-107",
+      "made_at": 0,
+      "other_op": 0
+     }
+    ],
+    "rows_sha256": "ceead6f83ae379b52b115a194fa8d5365974ceea73f00880e4341763024c3ace"
+   },
+   "ms": 12.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nCross-check complete: the counts are reconciling (3,325 + 2,592 = 5,917 products active as of 2023-07-19). To confirm consistency, let me run one final spot check on the sample product.\n\n",
+   "usage": {
+    "input_tokens": 7951,
+    "output_tokens": 426,
+    "reasoning_tokens_in_output": 291,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "351a9a631",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0002-1200'})-[m:MADE_AT]->(s:Site)\nRETURN p.id, m.from, m.to, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0002-1200'})-[m:MADE_AT]->(s:Site)\nRETURN p.id, m.from, m.to, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0002-1200'})-[m:MADE_AT]->(s:Site)\nRETURN p.id, m.from, m.to, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "m.from",
+     "m.to",
+     "s.duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\nThe evidence is consistent:\n\n- **5,917 products** had a label in force on 2023-07-19 (at least one version window with `from <= 2023-07-19 < to`).\n- Of those, **3,325** had at least one `MADE_AT` factory link in force on that date, and **2,592** had **no factory** named by the in-force label.\n- The 4 products lacking label date metadata have no label links at all, so no label of theirs was in force on that date (spot check: 0002-1200, whose 2022-12-29\u21922023-07-21 window covered 2023-07-19, indeed has zero MADE_AT links and is counted among the 2,592).\n\n",
+   "usage": {
+    "input_tokens": 8270,
+    "output_tokens": 572,
+    "reasoning_tokens_in_output": 208,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.67,
+   "calls": [
+    {
+     "id": "2454d6ebf",
+     "name": "submit_answer",
+     "args": {
+      "answer": "2,592 products had a label in force on 2023-07-19 that named no factory (out of 5,917 products whose label was in force that day; 3,325 named at least one factory).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 2592,
+      "cited_keys": [
+       "0002-1200"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "2,592 products had a label in force on 2023-07-19 that named no factory (out of 5,917 products whose label was in force that day; 3,325 named at least one factory).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 2592,
+  "cited_keys": [
+   "0002-1200"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 51662,
+  "output_tokens": 8165,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 2,
+ "qid": "v2dev-KS01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 157.18,
+ "backoff_wait_s": 58.0,
+ "cost_usd": 0.06331123,
+ "score": {
+  "qid": "v2dev-KS01",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 10,
+  "tool_errors": 2,
+  "input_tokens": 51662,
+  "output_tokens": 8165,
+  "cost_usd": 0.06331123,
+  "wall_s": 157.18
+ }
+}

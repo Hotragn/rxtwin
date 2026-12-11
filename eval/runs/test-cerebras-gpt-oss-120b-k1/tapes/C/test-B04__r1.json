@@ -1,0 +1,194 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 51004-0005 (Novocol Pharmaceutical of Canada, Inc.). Would product 66312-441 (Dentsply Pharmaceutical) be an independent backup today? Give the backup verdict for current product 51004-0005 and candidate 66312-441 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:23+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1518,
+    "output_tokens": 747,
+    "reasoning_tokens_in_output": 458,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "f463c2fd4",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# query product info\nprod_ids = ['51004-0005', '66312-441']\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:', products)\n# get MADE_AT entries overlapping today\ntoday = '2026-12-10'\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:', made)\n# join site\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge\nmerged = made.merge(sites, left_on='site_id', right_on='duns', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('Merged:', merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# query product info\nprod_ids = ['51004-0005', '66312-441']\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:', products)\n# get MADE_AT entries overlapping today\ntoday = '2026-12-10'\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:', made)\n# join site\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge\nmerged = made.merge(sites, left_on='site_id', right_on='duns', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('Merged:', merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# query product info\nprod_ids = ['51004-0005', '66312-441']\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:', products)\n# get MADE_AT entries overlapping today\ntoday = '2026-12-10'\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:', made)\n# join site\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge\nmerged = made.merge(sites, left_on='site_id', right_on='duns', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', suffixes=('','_reg'))\nprint('Merged:', merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 17\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 17)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 17\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 17)\n"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2377,
+    "output_tokens": 356,
+    "reasoning_tokens_in_output": 14,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "e1fe31818",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\ntoday = '2026-12-10'\n# fetch product info\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:')\nprint(products)\n# fetch MADE_AT rows overlapping today\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:')\nprint(made)\n# fetch site and registrant tables\ndef get_site(duns):\n    row = duckdb.sql(f\"SELECT * FROM site WHERE duns = '{duns}'\").df()\n    return row\n\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge to see info\nmerged = made.merge(sites, left_on='site_id', right_on='duns', how='left', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', how='left', suffixes=('','_reg'))\nprint('Merged info:')\nprint(merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\ntoday = '2026-12-10'\n# fetch product info\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:')\nprint(products)\n# fetch MADE_AT rows overlapping today\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:')\nprint(made)\n# fetch site and registrant tables\ndef get_site(duns):\n    row = duckdb.sql(f\"SELECT * FROM site WHERE duns = '{duns}'\").df()\n    return row\n\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge to see info\nmerged = made.merge(sites, left_on='site_id', right_on='duns', how='left', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', how='left', suffixes=('','_reg'))\nprint('Merged info:')\nprint(merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\ntoday = '2026-12-10'\n# fetch product info\nproducts = duckdb.sql(\"SELECT * FROM product WHERE id IN ('51004-0005','66312-441')\").df()\nprint('Products:')\nprint(products)\n# fetch MADE_AT rows overlapping today\nmade = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id IN ('51004-0005','66312-441') AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made AT rows:')\nprint(made)\n# fetch site and registrant tables\ndef get_site(duns):\n    row = duckdb.sql(f\"SELECT * FROM site WHERE duns = '{duns}'\").df()\n    return row\n\nsites = duckdb.sql(\"SELECT * FROM site\").df()\nregs = duckdb.sql(\"SELECT * FROM registrant\").df()\n# merge to see info\nmerged = made.merge(sites, left_on='site_id', right_on='duns', how='left', suffixes=('','_site'))\nmerged = merged.merge(regs, left_on='registrant_id', right_on='id', how='left', suffixes=('','_reg'))\nprint('Merged info:')\nprint(merged[['product_id','site_id','name','registrant_id','name_reg','masked']])\n"
+    },
+    "rows": [
+     "Products:\n           id         name                    generic                                 setid         route          dosage_form marketing_category  labeler_id          drug_id\n0  51004-0005  Mepivacaine  Mepivacaine Hydrochloride  f58cb2c7-22a6-4341-8f9a-85c5628af797  [SUBMUCOSAL]  INJECTION, SOLUTION               ANDA  L201719960  MEPIVACAINE|INJ\n1   66312-441    Polocaine  Mepivacaine Hydrochloride  25074a6a-7f67-4ad8-86e0-2afe23ec5d04  [SUBMUCOSAL]  INJECTION, SOLUTION               ANDA  L102221942  MEPIVACAINE|INJ\nMade AT rows:\n   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  51004-0005  S201719960  2026-03-30  9999-12-31  f58cb2c7-22a6-4341-8f9a-85c5628af797        1  [manufacture]\n1   66312-441  S201719960  2024-02-23  9999-12-31  25074a6a-7f67-4ad8-86e0-2afe23ec5d04        9  [manufacture]\nMerged info:\n   product_id     site_id name registrant_id name_reg masked\n0  51004-0005  S201719960  NaN           NaN      NaN    NaN\n1   66312-441  S201719960  NaN           NaN      NaN    NaN\n"
+    ],
+    "rows_sha256": "0fd06da7119a7c5a482ef7dd23942261671d110fb9b694117728cdc791d279bc"
+   },
+   "ms": 143.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3509,
+    "output_tokens": 356,
+    "reasoning_tokens_in_output": 263,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "d9e805729",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The two products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "51004-0005",
+       "66312-441"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "51004-0005",
+       "66312-441",
+       "S201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The two products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "51004-0005",
+   "66312-441"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "51004-0005",
+   "66312-441",
+   "S201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7404,
+  "output_tokens": 1459,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-B04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.57,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0036856499999999995,
+ "score": {
+  "qid": "test-B04",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEPIVACAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 7404,
+  "output_tokens": 1459,
+  "cost_usd": 0.0036856499999999995,
+  "wall_s": 1.57
+ }
+}

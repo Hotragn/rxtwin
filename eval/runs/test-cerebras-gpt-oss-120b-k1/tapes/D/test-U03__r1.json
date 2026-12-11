@@ -1,0 +1,351 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 72266-119 (FOSUN PHARMA USA INC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:11+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2027,
+    "output_tokens": 245,
+    "reasoning_tokens_in_output": 150,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "8f123a2fd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.duns AS duns, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.duns AS duns, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.duns AS duns, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2307,
+    "output_tokens": 55,
+    "reasoning_tokens_in_output": 8,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.19,
+   "calls": [
+    {
+     "id": "564234e21",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '72266-119'}) RETURN p"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '72266-119'}) RETURN p"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '72266-119'}) RETURN p",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p": {
+       "kind": "node",
+       "id": 8116,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SOLUTION",
+        "generic": "ketorolac tromethamine",
+        "id": "72266-119",
+        "label_from": [
+         "2023-06-23",
+         "2024-05-13",
+         "2026-06-15"
+        ],
+        "label_setid": [
+         "1aae6a4d-0909-4672-aa26-e3f2d8c4d413",
+         "1aae6a4d-0909-4672-aa26-e3f2d8c4d413",
+         "1aae6a4d-0909-4672-aa26-e3f2d8c4d413"
+        ],
+        "label_to": [
+         "2024-05-13",
+         "2025-03-06",
+         "9999-12-31"
+        ],
+        "label_version": [
+         14,
+         15,
+         17
+        ],
+        "marketing_category": "ANDA",
+        "name": "ketorolac tromethamine",
+        "ndc54": "72266-0119",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "1aae6a4d-0909-4672-aa26-e3f2d8c4d413",
+        "setids": [
+         "1aae6a4d-0909-4672-aa26-e3f2d8c4d413"
+        ]
+       }
+      }
+     }
+    ],
+    "rows_sha256": "877134a78000b99ce3262bd6de669f81b5b5adc04cd5ced2b6ad141cbeae328d"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2778,
+    "output_tokens": 137,
+    "reasoning_tokens_in_output": 62,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "dc2c33008",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "918601238",
+      "from": "2023-06-23",
+      "to": "2024-05-13"
+     }
+    ],
+    "rows_sha256": "846f7456274831451b15c15e7335c78653d55ac40d9fb64163382ff96db58161"
+   },
+   "ms": 7.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3029,
+    "output_tokens": 411,
+    "reasoning_tokens_in_output": 324,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.94,
+   "calls": [
+    {
+     "id": "b5afd3f3d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '72266-119'})- [r:MADE_AT]-> (s:Site) RETURN s.duns AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "918601238",
+      "from": "2023-06-23",
+      "to": "2024-05-13",
+      "setid": "1aae6a4d-0909-4672-aa26-e3f2d8c4d413",
+      "version": 14
+     }
+    ],
+    "rows_sha256": "eb8baa2aa6a761e3f50043acacc7912ecc21d2b1f47df8bfaca20bfc8b387db6"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3351,
+    "output_tokens": 314,
+    "reasoning_tokens_in_output": 222,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.35,
+   "calls": [
+    {
+     "id": "4d956ae14",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today for product 72266\u2011119 does not list any factories (no MADE_AT relationships).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "No MAKED_AT relationships for the product's current label (date 2026\u201112\u201110)"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today for product 72266\u2011119 does not list any factories (no MADE_AT relationships).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "No MAKED_AT relationships for the product's current label (date 2026\u201112\u201110)"
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13492,
+  "output_tokens": 1162,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-U03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.04,
+ "backoff_wait_s": 2.0,
+ "cost_usd": 0.0055937,
+ "score": {
+  "qid": "test-U03",
+  "pattern": "U_abstain",
+  "cluster": "KETOROLAC|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 13492,
+  "output_tokens": 1162,
+  "cost_usd": 0.0055937,
+  "wall_s": 4.04
+ }
+}

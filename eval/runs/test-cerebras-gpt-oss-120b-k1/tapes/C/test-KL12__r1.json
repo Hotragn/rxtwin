@@ -1,0 +1,145 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:12+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1479,
+    "output_tokens": 413,
+    "reasoning_tokens_in_output": 272,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "215e40d25",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# query product\nproduct_id='83270-177'\n# get MADE_AT for product\ntoday='2026-12-10'\ndf=duckdb.sql(f\"\"\"\nSELECT ma.site_id, s.duns, s.name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# query product\nproduct_id='83270-177'\n# get MADE_AT for product\ntoday='2026-12-10'\ndf=duckdb.sql(f\"\"\"\nSELECT ma.site_id, s.duns, s.name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# query product\nproduct_id='83270-177'\n# get MADE_AT for product\ntoday='2026-12-10'\ndf=duckdb.sql(f\"\"\"\nSELECT ma.site_id, s.duns, s.name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(df)\n"
+    },
+    "rows": [
+     "      site_id       duns                                name\n0  S676199117  676199117  Onesource Specialty Pharma Limited\n"
+    ],
+    "rows_sha256": "9e05e682abd08e841b0fce35a2949e1748999ef590f5e7cda745b9341c9aec1d"
+   },
+   "ms": 9.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1846,
+    "output_tokens": 112,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "e93df792e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 83270-177 lists one factory with DUNS 676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "676199117"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 83270-177 lists one factory with DUNS 676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "676199117"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 3325,
+  "output_tokens": 525,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.71,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0015575,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 3325,
+  "output_tokens": 525,
+  "cost_usd": 0.0015575,
+  "wall_s": 0.71
+ }
+}

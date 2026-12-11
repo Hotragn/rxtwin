@@ -1,0 +1,183 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71347-210 (The Atlanta Dental Supply Company DBA Advanced Dental Products). Would product 0362-0898 (Septodont Inc.) be an independent backup today? Give the backup verdict for current product 71347-210 and candidate 0362-0898 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:03+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1519,
+    "output_tokens": 287,
+    "reasoning_tokens_in_output": 185,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.3,
+   "calls": [
+    {
+     "id": "3d015708e",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, re\n# Let's inspect product table for needed products\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71347-210'\").df()\nprint(prod.head())\nprod2 = duckdb.sql(\"SELECT * FROM product WHERE id='0362-0898'\").df()\nprint(prod2.head())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, re\n# Let's inspect product table for needed products\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71347-210'\").df()\nprint(prod.head())\nprod2 = duckdb.sql(\"SELECT * FROM product WHERE id='0362-0898'\").df()\nprint(prod2.head())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, re\n# Let's inspect product table for needed products\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='71347-210'\").df()\nprint(prod.head())\nprod2 = duckdb.sql(\"SELECT * FROM product WHERE id='0362-0898'\").df()\nprint(prod2.head())"
+    },
+    "rows": [
+     "          id       name                                             generic                                 setid         route          dosage_form marketing_category  labeler_id  \\\n0  71347-210  Lidocaine  Lidocaine Hydrochloride and Epinephrine Bitartrate  55030c51-250b-4fc2-ba3c-ac38dab7cc8e  [SUBMUCOSAL]  INJECTION, SOLUTION               ANDA  L033505389   \n\n                       drug_id  \n0  EPINEPHRINE + LIDOCAINE|INJ  \n          id       name                                  generic                                 setid         route          dosage_form marketing_category  labeler_id                      drug_id\n0  0362-0898  Lidocaine  Lidocaine Hydrochloride and Epinephrine  864e511b-cc50-4ed9-b122-8e1a93457332  [SUBMUCOSAL]  INJECTION, SOLUTION               ANDA  L627058738  EPINEPHRINE + LIDOCAINE|INJ\n"
+    ],
+    "rows_sha256": "40a1093732de4227b4df2bb0a3cfbefd32488bc2a8e0301993f9a7fdb22c7980"
+   },
+   "ms": 27.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2007,
+    "output_tokens": 446,
+    "reasoning_tokens_in_output": 299,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "6ae466b82",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday='2026-12-10'\ndfA=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='71347-210' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('A made_at rows:', dfA)\ndfB=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='0362-0898' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('B made_at rows:', dfB)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday='2026-12-10'\ndfA=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='71347-210' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('A made_at rows:', dfA)\ndfB=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='0362-0898' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('B made_at rows:', dfB)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday='2026-12-10'\ndfA=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='71347-210' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('A made_at rows:', dfA)\ndfB=duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='0362-0898' AND from_date <= '{today}' AND '{today}' < to_date\").df()\nprint('B made_at rows:', dfB)\n"
+    },
+    "rows": [
+     "A made_at rows:   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  71347-210  S201719960  2026-08-11  9999-12-31  55030c51-250b-4fc2-ba3c-ac38dab7cc8e        4  [manufacture]\nB made_at rows:   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  0362-0898  S201719960  2026-08-13  9999-12-31  864e511b-cc50-4ed9-b122-8e1a93457332        5  [manufacture]\n"
+    ],
+    "rows_sha256": "13c1ed8c1eaea87b16198d9882eba33c358c911ea7524ca7aeafe0d3c931b97c"
+   },
+   "ms": 40.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2519,
+    "output_tokens": 231,
+    "reasoning_tokens_in_output": 173,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "10362002a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6045,
+  "output_tokens": 964,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B02",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.04,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00283875,
+ "score": {
+  "qid": "test-B02",
+  "pattern": "B_backup_verdict",
+  "cluster": "EPINEPHRINE + LIDOCAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6045,
+  "output_tokens": 964,
+  "cost_usd": 0.00283875,
+  "wall_s": 2.04
+ }
+}

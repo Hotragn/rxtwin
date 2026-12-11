@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 62064-122? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:55:14+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1478,
+    "output_tokens": 266,
+    "reasoning_tokens_in_output": 204,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.33,
+   "calls": [
+    {
+     "id": "8ffea5588",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# query product\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '62064-122'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# query product\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '62064-122'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# query product\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '62064-122'\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id      name     generic                                 setid          route          dosage_form marketing_category  labeler_id         drug_id\n0  62064-122  TROGARZO  ibalizumab  c548ad82-9d1f-4d16-95b6-4e6106badf43  [INTRAVENOUS]  INJECTION, SOLUTION                BLA  L252017520  IBALIZUMAB|INJ\n"
+    ],
+    "rows_sha256": "4f245ce10062725165e3b4be5adc6905b25b1108b26d476fb426511e63f8c11d"
+   },
+   "ms": 12.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1754,
+    "output_tokens": 67,
+    "reasoning_tokens_in_output": 6,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.2,
+   "calls": [
+    {
+     "id": "901aa72ca",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '62064-122')\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '62064-122')\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM labeler WHERE id = (SELECT labeler_id FROM product WHERE id = '62064-122')\").df()\nprint(df)"
+    },
+    "rows": [
+     "           id                    name       duns\n0  L252017520  Theratechnologies Inc.  252017520\n"
+    ],
+    "rows_sha256": "d09b2e9aae683c1d892dfff99a6560849e850c9815a1cccdd6e93331159e30ba"
+   },
+   "ms": 38.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 1957,
+    "output_tokens": 178,
+    "reasoning_tokens_in_output": 89,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "2259a54df",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Theratechnologies Inc. is the labeler of product 62064-122, and its DUNS number is 252017520.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "252017520"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "252017520"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Theratechnologies Inc. is the labeler of product 62064-122, and its DUNS number is 252017520.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "252017520"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "252017520"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5189,
+  "output_tokens": 511,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL13",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.89,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0021994,
+ "score": {
+  "qid": "test-KL13",
+  "pattern": "K_lookup",
+  "cluster": "IBALIZUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5189,
+  "output_tokens": 511,
+  "cost_usd": 0.0021994,
+  "wall_s": 1.89
+ }
+}

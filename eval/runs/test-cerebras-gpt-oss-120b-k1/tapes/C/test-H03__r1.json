@@ -1,0 +1,201 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-07-31, which factories did the label of product 63323-564 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:58+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1500,
+    "output_tokens": 272,
+    "reasoning_tokens_in_output": 125,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "cfd9f2e36",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# query\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres[['duns']].values.tolist()"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# query\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres[['duns']].values.tolist()"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# query\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres[['duns']].values.tolist()"
+    },
+    "rows": [
+     "      site_id       duns                  name country\n0  S918601238  918601238  GLAND PHARMA LIMITED     IND\n1  S918601238  918601238  GLAND PHARMA LIMITED     IND\n"
+    ],
+    "rows_sha256": "3bf5a0924832148063712fb4dd092ee8c0e1477f33f365df7ef39192ed1a76ae"
+   },
+   "ms": 12.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1899,
+    "output_tokens": 178,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "b01cd2150",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT DISTINCT s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint(duckdb.sql(query).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT DISTINCT s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint(duckdb.sql(query).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nproduct_id='63323-564'\ndate='2024-07-31'\nquery = f\"\"\"\nSELECT DISTINCT s.duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '{product_id}'\n  AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint(duckdb.sql(query).df())"
+    },
+    "rows": [
+     "        duns\n0  918601238\n"
+    ],
+    "rows_sha256": "88755241b08b64ef3f0c2e57f612436688191608c42e351ebec051b62c39570c"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"The label in force on 2024-07-31 names a single factory with DUNS 918601238.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"918601238\"],\n  \"count\": -1,\n  \"cited_keys\": [\"918601238\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 127,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.27,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2279,
+    "output_tokens": 160,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "8f88b8725",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2024-07-31 names a single factory with DUNS 918601238.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2024-07-31 names a single factory with DUNS 918601238.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7874,
+  "output_tokens": 737,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.24,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00330865,
+ "score": {
+  "qid": "test-H03",
+  "pattern": "H_dated_label",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7874,
+  "output_tokens": 737,
+  "cost_usd": 0.00330865,
+  "wall_s": 2.24
+ }
+}

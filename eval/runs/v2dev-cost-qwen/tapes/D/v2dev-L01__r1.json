@@ -1,0 +1,224 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 82511-004, 16729-295, 82511-005, 61703-600, 69339-367, 61703-262, 82511-006, 83831-142, 0703-4246, 54288-167, 60505-6282, 82511-003, 68083-190, 68083-193. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 854377573 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:23+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2611,
+    "output_tokens": 709,
+    "reasoning_tokens_in_output": 587,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "aca31a536",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '854377573'})\nWHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to\nRETURN p.id AS ndc, p.name AS name, m.from AS from, m.to AS to, m.version AS version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '854377573'})\nWHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to\nRETURN p.id AS ndc, p.name AS name, m.from AS from, m.to AS to, m.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '854377573'})\nWHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to\nRETURN p.id AS ndc, p.name AS name, m.from AS from, m.to AS to, m.version AS version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "name",
+     "from",
+     "to",
+     "version"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "ndc": "82511-006",
+      "name": "CARBOPLATIN",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "version": 5
+     },
+     {
+      "ndc": "82511-005",
+      "name": "CARBOPLATIN",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "version": 5
+     },
+     {
+      "ndc": "82511-004",
+      "name": "CARBOPLATIN",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "version": 5
+     },
+     {
+      "ndc": "82511-003",
+      "name": "CARBOPLATIN",
+      "from": "2023-08-25",
+      "to": "2025-01-10",
+      "version": 5
+     },
+     {
+      "ndc": "60505-6282",
+      "name": "CARBOPLATIN",
+      "from": "2024-01-08",
+      "to": "9999-12-31",
+      "version": 2
+     }
+    ],
+    "rows_sha256": "59dc26cc22d412ec3c6c643cb5b4011e9383fde3aed3959e2feaf9849d941fac",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 6.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nAll five products found on that date are in the buyer's list. The 82511 products (Carboplatin) had a label in force from 2023-08-25 to 2025-01-10, and 60505-6282 from 2024-01-08 to the current label \u2014 both periods covering 2024-09-26, each naming site DUNS 854377573 as a factory (MADE_AT). No other products on the list named that plant as a factory on that date.\n\n",
+   "usage": {
+    "input_tokens": 3373,
+    "output_tokens": 1053,
+    "reasoning_tokens_in_output": 599,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.77,
+   "calls": [
+    {
+     "id": "a772ad42b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products had a label in force on 2024-09-26 naming the plant with DUNS 854377573 as a factory: 82511-003, 82511-004, 82511-005, 82511-006, and 60505-6282 (all Carboplatin).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282",
+       "854377573"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products had a label in force on 2024-09-26 naming the plant with DUNS 854377573 as a factory: 82511-003, 82511-004, 82511-005, 82511-006, and 60505-6282 (all Carboplatin).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282",
+   "854377573"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5984,
+  "output_tokens": 1762,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2dev-L01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.44,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.008549540000000001,
+ "score": {
+  "qid": "v2dev-L01",
+  "pattern": "L_list_check",
+  "cluster": "site:S854377573",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5984,
+  "output_tokens": 1762,
+  "cost_usd": 0.008549540000000001,
+  "wall_s": 9.44
+ }
+}

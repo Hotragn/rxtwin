@@ -1,0 +1,183 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:14+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2146,
+    "output_tokens": 68,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "f271bad45",
+     "name": "who_makes",
+     "args": {
+      "ndc": "83270-177"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "83270-177"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "83270-177",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "83270-177",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "site_duns": "676199117",
+      "site_name": "Onesource Specialty Pharma Limited",
+      "registrant": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "registrant_duns": "867530307",
+      "from": "2026-07-23",
+      "to": "9999-12-31",
+      "setid": "05946833-9d66-4832-a0d8-b91b1ff01b8b",
+      "version": 1,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "2aaeb2de4175e87633510b841aa7195f6f2f9b7dcdc58c00844fadc3a846f443",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The current label for product 83270-177 names one factory with DUNS 676199117.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"676199117\"],\n  \"count\": -1,\n  \"cited_keys\": [\"676199117\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2458,
+    "output_tokens": 130,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.35,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2544,
+    "output_tokens": 116,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "fa3fd9743",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 83270-177 names one factory with DUNS 676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "676199117"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 83270-177 names one factory with DUNS 676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "676199117"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7148,
+  "output_tokens": 314,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.94,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0027373,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7148,
+  "output_tokens": 314,
+  "cost_usd": 0.0027373,
+  "wall_s": 0.94
+ }
+}

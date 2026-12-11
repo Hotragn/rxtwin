@@ -1,0 +1,1140 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-0501 (Hospira, Inc.). Today, name the nearest independent source for 0409-0501. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:28:57+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2047,
+    "output_tokens": 434,
+    "reasoning_tokens_in_output": 408,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "ad232c816",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 507.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2971,
+    "output_tokens": 599,
+    "reasoning_tokens_in_output": 518,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "968c0759e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.duns AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.duns AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.duns AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "860037912",
+      "name": "Pfizer Healthcare India Private Limited"
+     }
+    ],
+    "rows_sha256": "e5da2b0571e60364adc4cc73d7c63c769743375caa4600bb438b8c76eae37871"
+   },
+   "ms": 5.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3224,
+    "output_tokens": 316,
+    "reasoning_tokens_in_output": 261,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "c1aa85139",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0501'})-[:IS]->(d:Drug) RETURN d.id AS drug_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0501'})-[:IS]->(d:Drug) RETURN d.id AS drug_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0501'})-[:IS]->(d:Drug) RETURN d.id AS drug_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "drug_id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "drug_id": "PROPOFOL|INJ"
+     }
+    ],
+    "rows_sha256": "8a9b5a42fc2e717bbd7aa20db729cec2336a37dcfad7e9ac7f9c8258c6ca7c98"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3432,
+    "output_tokens": 344,
+    "reasoning_tokens_in_output": 259,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.49,
+   "calls": [
+    {
+     "id": "8910da4d6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS reg_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R141588017"
+     }
+    ],
+    "rows_sha256": "8a78e0843b7fca49566942536060cdff17cc9edbfb18839bc32924e82816e658"
+   },
+   "ms": 9.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3677,
+    "output_tokens": 522,
+    "reasoning_tokens_in_output": 410,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.68,
+   "calls": [
+    {
+     "id": "9237f3c2d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nRETURN DISTINCT p.id AS ndc, collect(s.duns) AS factories"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nRETURN DISTINCT p.id AS ndc, collect(s.duns) AS factories"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nRETURN DISTINCT p.id AS ndc, collect(s.duns) AS factories",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "factories"
+    ],
+    "row_count": 17,
+    "rows": [
+     {
+      "ndc": "83854-018",
+      "factories": [
+       "644169402"
+      ]
+     },
+     {
+      "ndc": "80830-2365",
+      "factories": [
+       "675474666"
+      ]
+     },
+     {
+      "ndc": "80830-2364",
+      "factories": [
+       "675474666"
+      ]
+     },
+     {
+      "ndc": "80830-1188",
+      "factories": [
+       "675474666"
+      ]
+     },
+     {
+      "ndc": "71288-731",
+      "factories": [
+       "421297554"
+      ]
+     },
+     {
+      "ndc": "71288-730",
+      "factories": [
+       "421297554"
+      ]
+     },
+     {
+      "ndc": "71288-729",
+      "factories": [
+       "421297554"
+      ]
+     },
+     {
+      "ndc": "65219-800",
+      "factories": [
+       "559785113"
+      ]
+     },
+     {
+      "ndc": "63323-269",
+      "factories": [
+       "559785113",
+       "559785113",
+       "559785113",
+       "559785113",
+       "338725627",
+       "338725627",
+       "300206604",
+       "300206604",
+       "300206604",
+       "300206604"
+      ]
+     },
+     {
+      "ndc": "43598-549",
+      "factories": [
+       "338725627"
+      ]
+     },
+     {
+      "ndc": "43598-548",
+      "factories": [
+       "338725627"
+      ]
+     },
+     {
+      "ndc": "43598-265",
+      "factories": [
+       "338725627"
+      ]
+     },
+     {
+      "ndc": "36000-058",
+      "factories": [
+       "918603338"
+      ]
+     },
+     {
+      "ndc": "0409-6010",
+      "factories": [
+       "860037912"
+      ]
+     },
+     {
+      "ndc": "0409-4699",
+      "factories": [
+       "860037912"
+      ]
+     },
+     {
+      "ndc": "0409-1511",
+      "factories": [
+       "860037912"
+      ]
+     },
+     {
+      "ndc": "0409-0010",
+      "factories": [
+       "860037912"
+      ]
+     }
+    ],
+    "rows_sha256": "966bd25a71ef480595b240379d52f172f3530e2cf1069a523c9fd6a7ae8cf5dc"
+   },
+   "ms": 7.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 4348,
+    "output_tokens": 402,
+    "reasoning_tokens_in_output": 230,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "d76d9b695",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nMATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWHERE r.id <> 'R141588017'\nWITH p.id AS ndc, collect(DISTINCT s.duns) AS factories, collect(DISTINCT r.id) AS regs\nRETURN ndc, factories, regs LIMIT 100"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nMATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWHERE r.id <> 'R141588017'\nWITH p.id AS ndc, collect(DISTINCT s.duns) AS factories, collect(DISTINCT r.id) AS regs\nRETURN ndc, factories, regs LIMIT 100"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nMATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWHERE r.id <> 'R141588017'\nWITH p.id AS ndc, collect(DISTINCT s.duns) AS factories, collect(DISTINCT r.id) AS regs\nRETURN ndc, factories, regs LIMIT 100",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "factories",
+     "regs"
+    ],
+    "row_count": 13,
+    "rows": [
+     {
+      "ndc": "83854-018",
+      "factories": [
+       "644169402"
+      ],
+      "regs": [
+       "R644169402"
+      ]
+     },
+     {
+      "ndc": "80830-2365",
+      "factories": [
+       "675474666"
+      ],
+      "regs": [
+       "R123797875"
+      ]
+     },
+     {
+      "ndc": "80830-2364",
+      "factories": [
+       "675474666"
+      ],
+      "regs": [
+       "R123797875"
+      ]
+     },
+     {
+      "ndc": "80830-1188",
+      "factories": [
+       "675474666"
+      ],
+      "regs": [
+       "R123797875"
+      ]
+     },
+     {
+      "ndc": "71288-731",
+      "factories": [
+       "421297554"
+      ],
+      "regs": [
+       "R420792624"
+      ]
+     },
+     {
+      "ndc": "71288-730",
+      "factories": [
+       "421297554"
+      ],
+      "regs": [
+       "R420792624"
+      ]
+     },
+     {
+      "ndc": "71288-729",
+      "factories": [
+       "421297554"
+      ],
+      "regs": [
+       "R420792624"
+      ]
+     },
+     {
+      "ndc": "65219-800",
+      "factories": [
+       "559785113"
+      ],
+      "regs": [
+       "R559785113"
+      ]
+     },
+     {
+      "ndc": "63323-269",
+      "factories": [
+       "559785113",
+       "338725627",
+       "300206604"
+      ],
+      "regs": [
+       "R559785113",
+       "R338725627",
+       "R300206604"
+      ]
+     },
+     {
+      "ndc": "43598-549",
+      "factories": [
+       "338725627"
+      ],
+      "regs": [
+       "R338725627"
+      ]
+     },
+     {
+      "ndc": "43598-548",
+      "factories": [
+       "338725627"
+      ],
+      "regs": [
+       "R338725627"
+      ]
+     },
+     {
+      "ndc": "43598-265",
+      "factories": [
+       "338725627"
+      ],
+      "regs": [
+       "R338725627"
+      ]
+     },
+     {
+      "ndc": "36000-058",
+      "factories": [
+       "918603338"
+      ],
+      "regs": [
+       "R005083209"
+      ]
+     }
+    ],
+    "rows_sha256": "d427056210ceb045e3425a43542f856494f2ba9bb38d35ac469d12997b35f712"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 5164,
+    "output_tokens": 349,
+    "reasoning_tokens_in_output": 275,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "218fbc394",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.country AS country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.country AS country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-0501'})-[:MADE_AT {to: date('9999-12-31')}]->(s:Site) RETURN s.country AS country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "country": "IND"
+     }
+    ],
+    "rows_sha256": "3da300c1e765044befa16b57e550dd89af95a30a3294f37f481ff3a67098a2ba"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 5385,
+    "output_tokens": 554,
+    "reasoning_tokens_in_output": 427,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.48,
+   "calls": [
+    {
+     "id": "cb72e9a69",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nRETURN DISTINCT p.id AS ndc, s.duns AS duns, s.country AS country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nRETURN DISTINCT p.id AS ndc, s.duns AS duns, s.country AS country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PROPOFOL|INJ'})\nWHERE p.id <> '0409-0501'\nMATCH (p)-[:MADE_AT {to: date('9999-12-31')}]->(s:Site)\nWHERE s.duns <> '860037912'\nRETURN DISTINCT p.id AS ndc, s.duns AS duns, s.country AS country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "duns",
+     "country"
+    ],
+    "row_count": 15,
+    "rows": [
+     {
+      "ndc": "83854-018",
+      "duns": "644169402",
+      "country": "IND"
+     },
+     {
+      "ndc": "80830-2365",
+      "duns": "675474666",
+      "country": "IND"
+     },
+     {
+      "ndc": "80830-2364",
+      "duns": "675474666",
+      "country": "IND"
+     },
+     {
+      "ndc": "80830-1188",
+      "duns": "675474666",
+      "country": "IND"
+     },
+     {
+      "ndc": "71288-731",
+      "duns": "421297554",
+      "country": "CHN"
+     },
+     {
+      "ndc": "71288-730",
+      "duns": "421297554",
+      "country": "CHN"
+     },
+     {
+      "ndc": "71288-729",
+      "duns": "421297554",
+      "country": "CHN"
+     },
+     {
+      "ndc": "65219-800",
+      "duns": "559785113",
+      "country": "SWE"
+     },
+     {
+      "ndc": "63323-269",
+      "duns": "559785113",
+      "country": "SWE"
+     },
+     {
+      "ndc": "63323-269",
+      "duns": "338725627",
+      "country": "ITA"
+     },
+     {
+      "ndc": "63323-269",
+      "duns": "300206604",
+      "country": "AUT"
+     },
+     {
+      "ndc": "43598-549",
+      "duns": "338725627",
+      "country": "ITA"
+     },
+     {
+      "ndc": "43598-548",
+      "duns": "338725627",
+      "country": "ITA"
+     },
+     {
+      "ndc": "43598-265",
+      "duns": "338725627",
+      "country": "ITA"
+     },
+     {
+      "ndc": "36000-058",
+      "duns": "918603338",
+      "country": "IND"
+     }
+    ],
+    "rows_sha256": "5b287f7fb4e1422597be0a7b3ccf09ef58612dacbdd9ca3757bf65a4355c8283"
+   },
+   "ms": 7.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 6098,
+    "output_tokens": 502,
+    "reasoning_tokens_in_output": 424,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "5c8c8af1d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.duns IN ['644169402','675474666','918603338'] RETURN s.duns AS duns, r.id AS reg_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.duns IN ['644169402','675474666','918603338'] RETURN s.duns AS duns, r.id AS reg_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.duns IN ['644169402','675474666','918603338'] RETURN s.duns AS duns, r.id AS reg_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "reg_id"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "duns": "918603338",
+      "reg_id": "R005083209"
+     },
+     {
+      "duns": "675474666",
+      "reg_id": "R123797875"
+     },
+     {
+      "duns": "644169402",
+      "reg_id": "R644169402"
+     }
+    ],
+    "rows_sha256": "bb6a1eb2b58e0f0943a9c54990418b9ee0a7e5f18d89b216beaba35b9006da77"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 6388,
+    "output_tokens": 590,
+    "reasoning_tokens_in_output": 520,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "2f7b64a33",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source is product 83854-018.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "83854-018"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "83854-018"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source is product 83854-018.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "83854-018"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "83854-018"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 42734,
+  "output_tokens": 4612,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "dev-N01",
+ "run": 1,
+ "run_id": "pilot-cerebras-gpt-oss",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.54,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.018415900000000002,
+ "score": {
+  "qid": "dev-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "PROPOFOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 42734,
+  "output_tokens": 4612,
+  "cost_usd": 0.018415900000000002,
+  "wall_s": 12.54
+ }
+}

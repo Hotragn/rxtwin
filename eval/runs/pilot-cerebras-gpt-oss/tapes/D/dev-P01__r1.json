@@ -1,0 +1,212 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 482603065 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:29:06+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2017,
+    "output_tokens": 314,
+    "reasoning_tokens_in_output": 230,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "0e1351091",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482603065'}) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT p.id AS ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482603065'}) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT p.id AS ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482603065'}) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN DISTINCT p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "ndc": "49230-534"
+     },
+     {
+      "ndc": "49230-530"
+     },
+     {
+      "ndc": "0517-2340"
+     },
+     {
+      "ndc": "0517-2325"
+     },
+     {
+      "ndc": "0517-2310"
+     }
+    ],
+    "rows_sha256": "419e8afe2158810c30277bd54b18c28055d7cdf5e21d468455203a1419440361",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 7.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"49230-534\", \"49230-530\", \"0517-2340\", \"0517-2325\", \"0517-2310\"],\n  \"count\": -1,\n  \"cited_keys\": [\"49230-534\", \"49230-530\", \"0517-2340\", \"0517-2325\", \"0517-2310\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2418,
+    "output_tokens": 111,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.26,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2538,
+    "output_tokens": 174,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "c7b63e660",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "49230-534",
+       "49230-530",
+       "0517-2340",
+       "0517-2325",
+       "0517-2310"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "49230-534",
+       "49230-530",
+       "0517-2340",
+       "0517-2325",
+       "0517-2310"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "49230-534",
+   "49230-530",
+   "0517-2340",
+   "0517-2325",
+   "0517-2310"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "49230-534",
+   "49230-530",
+   "0517-2340",
+   "0517-2325",
+   "0517-2310"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6973,
+  "output_tokens": 599,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-P01",
+ "run": 1,
+ "run_id": "pilot-cerebras-gpt-oss",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.05,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0028897999999999997,
+ "score": {
+  "qid": "dev-P01",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S482603065",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6973,
+  "output_tokens": 599,
+  "cost_usd": 0.0028897999999999997,
+  "wall_s": 1.05
+ }
+}

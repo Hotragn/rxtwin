@@ -1,0 +1,361 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-078 (Dr.Reddy's Laboratories Inc). Today, name the nearest independent source for 43598-078. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:56:24+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 210,
+    "reasoning_tokens_in_output": 135,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "a3789ee1f",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, itertools, math\n# Let's inspect product 43598-078\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, itertools, math\n# Let's inspect product 43598-078\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, itertools, math\n# Let's inspect product 43598-078\ndf = duckdb.sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(df)\n"
+    },
+    "rows": [
+     "          id         name      generic                                 setid          route dosage_form marketing_category  labeler_id          drug_id\n0  43598-078  Enalaprilat  enalaprilat  5d398da1-020c-ccb1-a775-ce8e0b29d621  [INTRAVENOUS]   INJECTION               ANDA  L802315887  ENALAPRILAT|INJ\n"
+    ],
+    "rows_sha256": "3a9208a32e6274c81dce723e4e5f7aa4a9b07eca3b865634487dda3fb0737a5c"
+   },
+   "ms": 12.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1816,
+    "output_tokens": 274,
+    "reasoning_tokens_in_output": 154,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.31,
+   "calls": [
+    {
+     "id": "570063632",
+     "name": "run_python",
+     "args": {
+      "code": "# Get MADE_AT factories for product 43598-078 current date\nimport duckdb, datetime\ntoday='2026-12-10'\nfac = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id='43598-078' \nAND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factory site IDs for 43598-078:', fac)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Get MADE_AT factories for product 43598-078 current date\nimport duckdb, datetime\ntoday='2026-12-10'\nfac = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id='43598-078' \nAND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factory site IDs for 43598-078:', fac)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Get MADE_AT factories for product 43598-078 current date\nimport duckdb, datetime\ntoday='2026-12-10'\nfac = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id='43598-078' \nAND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factory site IDs for 43598-078:', fac)\n"
+    },
+    "rows": [
+     "Factory site IDs for 43598-078:       site_id\n0  S675487682\n"
+    ],
+    "rows_sha256": "3718d6b3708cc80af8d5d57227e7b9a30342679a52f4a68f68dffe9fb19faa92"
+   },
+   "ms": 9.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2135,
+    "output_tokens": 458,
+    "reasoning_tokens_in_output": 403,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "608d45440",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id='S675487682'\").df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id='S675487682'\").df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id='S675487682'\").df()\nprint(df)\n"
+    },
+    "rows": [
+     "           id       duns                                name country registrant_id\n0  S675487682  675487682  Dr.Reddy's Laboratories Ltd-FTO 11     IND    R650562841\n"
+    ],
+    "rows_sha256": "126c2410dad842e3b923dbf010ce4f8c96d8644fdca34c1b5f1129fa59d08da0"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2331,
+    "output_tokens": 495,
+    "reasoning_tokens_in_output": 383,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "0e35857fe",
+     "name": "run_python",
+     "args": {
+      "code": "# Find other products with same drug_id ENALAPRILAT|INJ, excluding the product itself\nimport duckdb\ndf = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()\nprint(df.head())\nprint('Count:', len(df))\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Find other products with same drug_id ENALAPRILAT|INJ, excluding the product itself\nimport duckdb\ndf = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()\nprint(df.head())\nprint('Count:', len(df))\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Find other products with same drug_id ENALAPRILAT|INJ, excluding the product itself\nimport duckdb\ndf = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()\nprint(df.head())\nprint('Count:', len(df))\n"
+    },
+    "rows": [
+     "           id\n0   0143-9786\n1   0143-9787\n2   43598-169\n3  51662-1477\nCount: 4\n"
+    ],
+    "rows_sha256": "6bf880de19a712d8701a1a8fee554012bf6a2f1e88f51333a1332b1f87083e2b"
+   },
+   "ms": 5.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2630,
+    "output_tokens": 624,
+    "reasoning_tokens_in_output": 196,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "4c865c847",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# candidate products same drug\ncandidates = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()['id'].tolist()\nprint('candidates', candidates)\n\n# function to get factories and their registrants\ndef get_factories(prod):\n    fac = duckdb.sql(f\"\"\"\n    SELECT site_id FROM made_at \n    WHERE product_id='{prod}' AND from_date <= '{today}' AND to_date > '{today}'\n    \"\"\").df()['site_id'].tolist()\n    # get registrant ids for those sites\n    regs = []\n    if fac:\n        regs = duckdb.sql(f\"\"\"\n        SELECT registrant_id FROM site WHERE id IN ({', '.join([\"'\"+s+\"'\" for s in fac])})\n        \"\"\").df()['registrant_id'].tolist()\n    return set(fac), set(regs)\n\np_fact, p_regs = get_factories('43598-078')\nprint('P factories', p_fact, 'registrants', p_regs)\n\nindep = []\nfor prod in candidates:\n    fac, regs = get_factories(prod)\n    if not fac:\n        continue  # no factory -> not independent source\n    if fac & p_fact:\n        continue\n    # also ensure none of its registrants is in p_regs? Actually condition: none is registered by a registrant of those sites (i.e., registrant of candidate's factory is not in p_regs). So intersect should be empty.\n    if regs & p_regs:\n        continue\n    indep.append(prod)\nprint('Independent candidates same drug:', indep)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# candidate products same drug\ncandidates = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()['id'].tolist()\nprint('candidates', candidates)\n\n# function to get factories and their registrants\ndef get_factories(prod):\n    fac = duckdb.sql(f\"\"\"\n    SELECT site_id FROM made_at \n    WHERE product_id='{prod}' AND from_date <= '{today}' AND to_date > '{today}'\n    \"\"\").df()['site_id'].tolist()\n    # get registrant ids for those sites\n    regs = []\n    if fac:\n        regs = duckdb.sql(f\"\"\"\n        SELECT registrant_id FROM site WHERE id IN ({', '.join([\"'\"+s+\"'\" for s in fac])})\n        \"\"\").df()['registrant_id'].tolist()\n    return set(fac), set(regs)\n\np_fact, p_regs = get_factories('43598-078')\nprint('P factories', p_fact, 'registrants', p_regs)\n\nindep = []\nfor prod in candidates:\n    fac, regs = get_factories(prod)\n    if not fac:\n        continue  # no factory -> not independent source\n    if fac & p_fact:\n        continue\n    # also ensure none of its registrants is in p_regs? Actually condition: none is registered by a registrant of those sites (i.e., registrant of candidate's factory is not in p_regs). So intersect should be empty.\n    if regs & p_regs:\n        continue\n    indep.append(prod)\nprint('Independent candidates same drug:', indep)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# candidate products same drug\ncandidates = duckdb.sql(\"SELECT id FROM product WHERE drug_id='ENALAPRILAT|INJ' AND id!='43598-078'\").df()['id'].tolist()\nprint('candidates', candidates)\n\n# function to get factories and their registrants\ndef get_factories(prod):\n    fac = duckdb.sql(f\"\"\"\n    SELECT site_id FROM made_at \n    WHERE product_id='{prod}' AND from_date <= '{today}' AND to_date > '{today}'\n    \"\"\").df()['site_id'].tolist()\n    # get registrant ids for those sites\n    regs = []\n    if fac:\n        regs = duckdb.sql(f\"\"\"\n        SELECT registrant_id FROM site WHERE id IN ({', '.join([\"'\"+s+\"'\" for s in fac])})\n        \"\"\").df()['registrant_id'].tolist()\n    return set(fac), set(regs)\n\np_fact, p_regs = get_factories('43598-078')\nprint('P factories', p_fact, 'registrants', p_regs)\n\nindep = []\nfor prod in candidates:\n    fac, regs = get_factories(prod)\n    if not fac:\n        continue  # no factory -> not independent source\n    if fac & p_fact:\n        continue\n    # also ensure none of its registrants is in p_regs? Actually condition: none is registered by a registrant of those sites (i.e., registrant of candidate's factory is not in p_regs). So intersect should be empty.\n    if regs & p_regs:\n        continue\n    indep.append(prod)\nprint('Independent candidates same drug:', indep)\n"
+    },
+    "rows": [
+     "candidates ['0143-9786', '0143-9787', '43598-169', '51662-1477']\nP factories {'S675487682'} registrants {'R650562841'}\nIndependent candidates same drug: []\n"
+    ],
+    "rows_sha256": "189f9398d39f8fc354bb0a22d3702b6b3213a7417542201f1e5b8181d3d2a46c"
+   },
+   "ms": 28.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3592,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "a305fb503",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df()\nprint(df)\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [drug_id_a, drug_id_b, basis, atc4]\nIndex: []\n"
+    ],
+    "rows_sha256": "b3e84f89c3ff5b47036c38f861f733cccd32e7e739c195c2eedb90db7fa2b9d1"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "{\n  \"answer\": \"There is no independent source for product 43598-078.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"All other products of the same drug have either no factories, share the same factory, or share a registrant with the product; no substitute drugs exist, so no independent source can be found.\"\n}",
+   "usage": {
+    "input_tokens": 3816,
+    "output_tokens": 152,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.49,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3894,
+    "output_tokens": 115,
+    "reasoning_tokens_in_output": 16,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "69c078195",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for product 43598-078.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "All other products of the same drug have either no factories, share the same factory, or share a registrant with the product; no substitute drugs exist, so no independent source can be found."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for product 43598-078.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "All other products of the same drug have either no factories, share the same factory, or share a registrant with the product; no substitute drugs exist, so no independent source can be found."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 21726,
+  "output_tokens": 2495,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "qid": "test-N12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.44,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.009475349999999999,
+ "score": {
+  "qid": "test-N12",
+  "pattern": "N_nearest_independent",
+  "cluster": "ENALAPRILAT|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "input_tokens": 21726,
+  "output_tokens": 2495,
+  "cost_usd": 0.009475349999999999,
+  "wall_s": 7.44
+ }
+}

@@ -1,0 +1,445 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-702 (Meitheal Pharmaceuticals Inc.). Would product 55150-217 (Eugia US LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 71288-702 and candidate 55150-217 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:37+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2063,
+    "output_tokens": 421,
+    "reasoning_tokens_in_output": 335,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "ba39285e1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[:MADE_AT]->(s:Site) RETURN p.id, s.id AS site_duns, s.name, s.country, s.duns, s.id, s.country, s.name, s.id",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[:MADE_AT]->(s:Site) RETURN p.id, s.id AS site_duns, s.name, s.country, s.duns, s.id, s.country, s.name, s.id",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[:MADE_AT]->(s:Site) RETURN p.id, s.id AS site_duns, s.name, s.country, s.duns, s.id, s.country, s.name, s.id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: ColumnNameConflict: multiple result columns with the same name 's.country'",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2278,
+    "output_tokens": 279,
+    "reasoning_tokens_in_output": 182,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.57,
+   "calls": [
+    {
+     "id": "2b7d9ec9a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN s.duns AS duns, s.name AS name",
+      "parameters": {
+       "pid": "71288-702",
+       "from": "2023-07-19",
+       "to": "2023-07-20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN s.duns AS duns, s.name AS name",
+    "parameters": {
+     "pid": "71288-702",
+     "from": "2023-07-19",
+     "to": "2023-07-20"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT {from: $from, to: $to}]->(s:Site) RETURN s.duns AS duns, s.name AS name",
+     "parameters": {
+      "pid": "71288-702",
+      "from": "2023-07-19",
+      "to": "2023-07-20"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 35.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2562,
+    "output_tokens": 147,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "fd004a00c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT]->(s:Site) WHERE date($date) >= date(present.from) AND date($date) < date(present.to) RETURN s.duns, s.name",
+      "parameters": {
+       "pid": "71288-702",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT]->(s:Site) WHERE date($date) >= date(present.from) AND date($date) < date(present.to) RETURN s.duns, s.name",
+    "parameters": {
+     "pid": "71288-702",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $pid})-[:MADE_AT]->(s:Site) WHERE date($date) >= date(present.from) AND date($date) < date(present.to) RETURN s.duns, s.name",
+     "parameters": {
+      "pid": "71288-702",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'present' not defined",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2793,
+    "output_tokens": 153,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 14.02,
+   "calls": [
+    {
+     "id": "ce929e9f7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+      "parameters": {
+       "pid": "71288-702",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+    "parameters": {
+     "pid": "71288-702",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+     "parameters": {
+      "pid": "71288-702",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 824.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3077,
+    "output_tokens": 219,
+    "reasoning_tokens_in_output": 121,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.66,
+   "calls": [
+    {
+     "id": "04018627b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+      "parameters": {
+       "pid": "55150-217",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+    "parameters": {
+     "pid": "55150-217",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $pid})-[r:MADE_AT]->(s:Site) WHERE date($date) >= date(r.from) AND date($date) < date(r.to) RETURN s.duns AS duns, s.name AS name",
+     "parameters": {
+      "pid": "55150-217",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "650498244",
+      "name": "EUGIA PHARMA SPECIALITIES LIMITED"
+     }
+    ],
+    "rows_sha256": "457405ae20434d57c7e38f1add2b133274c9ae88155bcd9755257a9d5e531a3b"
+   },
+   "ms": 7.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3381,
+    "output_tokens": 211,
+    "reasoning_tokens_in_output": 154,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "1191a55c6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $pid}) RETURN p.id, p.name, p.generic LIMIT 1",
+      "parameters": {
+       "pid": "71288-702"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $pid}) RETURN p.id, p.name, p.generic LIMIT 1",
+    "parameters": {
+     "pid": "71288-702"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $pid}) RETURN p.id, p.name, p.generic LIMIT 1",
+     "parameters": {
+      "pid": "71288-702"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71288-702",
+      "p.name": "Atracurium Besylate",
+      "p.generic": "Atracurium Besylate"
+     }
+    ],
+    "rows_sha256": "4b2425b96cf47d51941ef6d1f048e5e8e7d579a9fe9327bbbcbb783219bdddd1"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3620,
+    "output_tokens": 484,
+    "reasoning_tokens_in_output": 405,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "01904b577",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN because the label for product 71288-702 on 2023-07-19 does not name any factory.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-702"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN because the label for product 71288-702 on 2023-07-19 does not name any factory.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-702"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 19774,
+  "output_tokens": 1914,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 2,
+ "qid": "test-B27",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.78,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0083564,
+ "score": {
+  "qid": "test-B27",
+  "pattern": "B_backup_verdict",
+  "cluster": "ATRACURIUM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 6,
+  "tool_errors": 2,
+  "input_tokens": 19774,
+  "output_tokens": 1914,
+  "cost_usd": 0.0083564,
+  "wall_s": 22.78
+ }
+}

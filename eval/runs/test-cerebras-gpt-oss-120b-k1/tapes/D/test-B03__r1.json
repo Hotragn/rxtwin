@@ -1,0 +1,278 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70771-1685 (Zydus Lifesciences Limited). Would product 70710-1839 (Zydus Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 70771-1685 and candidate 70710-1839 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:51+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2057,
+    "output_tokens": 370,
+    "reasoning_tokens_in_output": 257,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "e22d49804",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) WHERE date('2026-12-10') >= sA.from AND date('2026-12-10') < sA.to RETURN sA.id AS duns, sA.name AS site_name, sA.country AS country, sA.from AS from, sA.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) WHERE date('2026-12-10') >= sA.from AND date('2026-12-10') < sA.to RETURN sA.id AS duns, sA.name AS site_name, sA.country AS country, sA.from AS from, sA.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) WHERE date('2026-12-10') >= sA.from AND date('2026-12-10') < sA.to RETURN sA.id AS duns, sA.name AS site_name, sA.country AS country, sA.from AS from, sA.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site_name",
+     "country",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2380,
+    "output_tokens": 135,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.31,
+   "calls": [
+    {
+     "id": "13ad21fb0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) RETURN sA.id AS duns, sA.name AS site_name, sA.from AS from, sA.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) RETURN sA.id AS duns, sA.name AS site_name, sA.from AS from, sA.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (pA:Product {id: '70771-1685'})-[:MADE_AT]->(sA:Site) RETURN sA.id AS duns, sA.name AS site_name, sA.from AS from, sA.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site_name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S650348852",
+      "site_name": "Zydus Lifesciences Limited",
+      "from": null,
+      "to": null
+     }
+    ],
+    "rows_sha256": "de91d3eec92ff799ae1355ab2a33efffc8a752198568da49933eb47f190683b9"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2657,
+    "output_tokens": 163,
+    "reasoning_tokens_in_output": 78,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "10d9c8ab2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (pB:Product {id: '70710-1839'})-[:MADE_AT]->(sB:Site) RETURN sB.id AS duns, sB.name AS site_name, sB.from AS from, sB.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (pB:Product {id: '70710-1839'})-[:MADE_AT]->(sB:Site) RETURN sB.id AS duns, sB.name AS site_name, sB.from AS from, sB.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (pB:Product {id: '70710-1839'})-[:MADE_AT]->(sB:Site) RETURN sB.id AS duns, sB.name AS site_name, sB.from AS from, sB.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site_name",
+     "from",
+     "to"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "duns": "S650348852",
+      "site_name": "Zydus Lifesciences Limited",
+      "from": null,
+      "to": null
+     },
+     {
+      "duns": "S650348852",
+      "site_name": "Zydus Lifesciences Limited",
+      "from": null,
+      "to": null
+     },
+     {
+      "duns": "S650348852",
+      "site_name": "Zydus Lifesciences Limited",
+      "from": null,
+      "to": null
+     }
+    ],
+    "rows_sha256": "6ffcebb05e8adfee2f2c8b0b26de5d1aa94e1c16f86d2a401e73114da208154e"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3008,
+    "output_tokens": 413,
+    "reasoning_tokens_in_output": 355,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "90a6645a4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S650348852"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S650348852"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10102,
+  "output_tokens": 1081,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.56,
+ "backoff_wait_s": 3.0,
+ "cost_usd": 0.00434645,
+ "score": {
+  "qid": "test-B03",
+  "pattern": "B_backup_verdict",
+  "cluster": "NELARABINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10102,
+  "output_tokens": 1081,
+  "cost_usd": 0.00434645,
+  "wall_s": 4.56
+ }
+}

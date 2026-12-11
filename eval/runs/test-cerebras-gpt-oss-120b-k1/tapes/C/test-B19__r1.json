@@ -1,0 +1,271 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-805 (Meitheal Pharmaceuticals Inc.). Would product 70069-221 (Somerset Therapeutics, LLC) be an independent backup today? Give the backup verdict for current product 71288-805 and candidate 70069-221 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:34+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1516,
+    "output_tokens": 486,
+    "reasoning_tokens_in_output": 276,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "5551c006b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime, json, sys, os\n# Let's query factories for both products today.\n today = '2026-12-10'\n # get product ids present\n prod_ids = ['71288-805', '70069-221']\n # get made_at entries where from <= today < to\n made = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows count', len(made))\n# Filter for each product\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime, json, sys, os\n# Let's query factories for both products today.\n today = '2026-12-10'\n # get product ids present\n prod_ids = ['71288-805', '70069-221']\n # get made_at entries where from <= today < to\n made = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows count', len(made))\n# Filter for each product\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime, json, sys, os\n# Let's query factories for both products today.\n today = '2026-12-10'\n # get product ids present\n prod_ids = ['71288-805', '70069-221']\n # get made_at entries where from <= today < to\n made = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows count', len(made))\n# Filter for each product\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 17\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 17)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 3\n    today = '2026-12-10'\nIndentationError: unexpected indent\n"
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2209,
+    "output_tokens": 184,
+    "reasoning_tokens_in_output": 15,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "572fd2d02",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\n# Get MADE_AT entries in force today\nmade = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\n# Get MADE_AT entries in force today\nmade = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\n# Get MADE_AT entries in force today\nmade = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, ops\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('made rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 15\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 15)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 15\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 15)\n"
+   },
+   "ms": 2.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2814,
+    "output_tokens": 176,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "ddbc98784",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\nmade = duckdb.sql(f\"SELECT product_id, site_id, ops FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('total rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\nmade = duckdb.sql(f\"SELECT product_id, site_id, ops FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('total rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\ntoday = '2026-12-10'\nprod_ids = ['71288-805', '70069-221']\nmade = duckdb.sql(f\"SELECT product_id, site_id, ops FROM made_at WHERE from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('total rows', len(made))\nfor pid in prod_ids:\n    rows = made[made['product_id']==pid]\n    print(pid, rows[['site_id','ops']].to_dict('records'))\n"
+    },
+    "rows": [
+     "total rows 5849\n71288-805 [{'site_id': 'S421297554', 'ops': array(['manufacture'], dtype=object)}]\n70069-221 [{'site_id': 'S677236695', 'ops': array(['analysis', 'label', 'manufacture', 'pack'], dtype=object)}]\n"
+    ],
+    "rows_sha256": "b18688c1c4fc3a423832312f4d8490ba474c55d22eb7521b7d50112951290f0e"
+   },
+   "ms": 22.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3228,
+    "output_tokens": 190,
+    "reasoning_tokens_in_output": 100,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 14.54,
+   "calls": [
+    {
+     "id": "cec516d05",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\nsite_ids = ['S421297554','S677236695']\nregs = duckdb.sql(f\"SELECT id, registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint(regs)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\nsite_ids = ['S421297554','S677236695']\nregs = duckdb.sql(f\"SELECT id, registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint(regs)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\nsite_ids = ['S421297554','S677236695']\nregs = duckdb.sql(f\"SELECT id, registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint(regs)\n"
+    },
+    "rows": [
+     "           id registrant_id\n0  S421297554    R420792624\n1  S677236695    R677236695\n"
+    ],
+    "rows_sha256": "aeb2a090aa4f7229aeba235db9db82f68c8703c5b1ad5d28f05e45579ea1ad37"
+   },
+   "ms": 6.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3495,
+    "output_tokens": 372,
+    "reasoning_tokens_in_output": 311,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "ccd3d69d2",
+     "name": "submit_answer",
+     "args": {
+      "answer": "NO_SHARED_SOURCE",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S421297554",
+       "S677236695"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "NO_SHARED_SOURCE",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S421297554",
+   "S677236695"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13262,
+  "output_tokens": 1408,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 2,
+ "qid": "test-B19",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 15.99,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0056977,
+ "score": {
+  "qid": "test-B19",
+  "pattern": "B_backup_verdict",
+  "cluster": "ISOSULFAN BLUE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 4,
+  "tool_errors": 2,
+  "input_tokens": 13262,
+  "output_tokens": 1408,
+  "cost_usd": 0.0056977,
+  "wall_s": 15.99
+ }
+}

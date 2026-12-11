@@ -1,0 +1,190 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 87668-0100 (Orphan Therapies LLC). Would product 87233-0100 (Fondazione Telethon ETS) be an independent backup today? Give the backup verdict for current product 87668-0100 and candidate 87233-0100 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:34:02+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1519,
+    "output_tokens": 530,
+    "reasoning_tokens_in_output": 157,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.62,
+   "calls": [
+    {
+     "id": "a878bdb86",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# Let's query factories for product 87668-0100 and 87233-0100\ntoday='2026-12-10'\n# Get made_at rows in force today\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(factories.head())\n\n# Filter for the two products\nfa = factories[factories['product_id']=='87668-0100']\nfb = factories[factories['product_id']=='87233-0100']\nprint('Factories A:', fa)\nprint('Factories B:', fb)\n\n# Get site details\ndef get_site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    site_ids = df['site_id'].unique().tolist()\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f'\\'{s}\\'' for s in site_ids])})\").df()\n    # join registrant\n    registrants = duckdb.sql(\"SELECT * FROM registrant\").df()\n    merged = sites.merge(registrants, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(get_site_info(fa))\nprint('Site info B:')\nprint(get_site_info(fb))\n\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# Let's query factories for product 87668-0100 and 87233-0100\ntoday='2026-12-10'\n# Get made_at rows in force today\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(factories.head())\n\n# Filter for the two products\nfa = factories[factories['product_id']=='87668-0100']\nfb = factories[factories['product_id']=='87233-0100']\nprint('Factories A:', fa)\nprint('Factories B:', fb)\n\n# Get site details\ndef get_site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    site_ids = df['site_id'].unique().tolist()\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f'\\'{s}\\'' for s in site_ids])})\").df()\n    # join registrant\n    registrants = duckdb.sql(\"SELECT * FROM registrant\").df()\n    merged = sites.merge(registrants, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(get_site_info(fa))\nprint('Site info B:')\nprint(get_site_info(fb))\n\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# Let's query factories for product 87668-0100 and 87233-0100\ntoday='2026-12-10'\n# Get made_at rows in force today\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(factories.head())\n\n# Filter for the two products\nfa = factories[factories['product_id']=='87668-0100']\nfb = factories[factories['product_id']=='87233-0100']\nprint('Factories A:', fa)\nprint('Factories B:', fb)\n\n# Get site details\ndef get_site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    site_ids = df['site_id'].unique().tolist()\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f'\\'{s}\\'' for s in site_ids])})\").df()\n    # join registrant\n    registrants = duckdb.sql(\"SELECT * FROM registrant\").df()\n    merged = sites.merge(registrants, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(get_site_info(fa))\nprint('Site info B:')\nprint(get_site_info(fb))\n\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 32\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 32)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 32\n    \"}\n    ^\nSyntaxError: unterminated string literal (detected at line 32)\n"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2546,
+    "output_tokens": 397,
+    "reasoning_tokens_in_output": 23,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "e77137fd5",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# Get current made_at rows\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Total current made_at rows:', len(factories))\n# Filter for products\nfa = factories.query(\"product_id == '87668-0100'\")\nfb = factories.query(\"product_id == '87233-0100'\")\nprint('Factories for 87668-0100:', fa)\nprint('Factories for 87233-0100:', fb)\n# Retrieve site info\ndef site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    ids = df['site_id'].unique().tolist()\n    # build list for SQL\n    ids_sql = ', '.join([f\"'{i}'\" for i in ids])\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({ids_sql})\").df()\n    # join registrant\n    regs = duckdb.sql('SELECT * FROM registrant').df()\n    merged = sites.merge(regs, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(site_info(fa))\nprint('Site info B:')\nprint(site_info(fb))\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# Get current made_at rows\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Total current made_at rows:', len(factories))\n# Filter for products\nfa = factories.query(\"product_id == '87668-0100'\")\nfb = factories.query(\"product_id == '87233-0100'\")\nprint('Factories for 87668-0100:', fa)\nprint('Factories for 87233-0100:', fb)\n# Retrieve site info\ndef site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    ids = df['site_id'].unique().tolist()\n    # build list for SQL\n    ids_sql = ', '.join([f\"'{i}'\" for i in ids])\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({ids_sql})\").df()\n    # join registrant\n    regs = duckdb.sql('SELECT * FROM registrant').df()\n    merged = sites.merge(regs, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(site_info(fa))\nprint('Site info B:')\nprint(site_info(fb))\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\ntoday='2026-12-10'\n# Get current made_at rows\nfactories = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, version, setid, from_date, to_date\nFROM made_at\nWHERE from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Total current made_at rows:', len(factories))\n# Filter for products\nfa = factories.query(\"product_id == '87668-0100'\")\nfb = factories.query(\"product_id == '87233-0100'\")\nprint('Factories for 87668-0100:', fa)\nprint('Factories for 87233-0100:', fb)\n# Retrieve site info\ndef site_info(df):\n    if df.empty:\n        return pd.DataFrame()\n    ids = df['site_id'].unique().tolist()\n    # build list for SQL\n    ids_sql = ', '.join([f\"'{i}'\" for i in ids])\n    sites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({ids_sql})\").df()\n    # join registrant\n    regs = duckdb.sql('SELECT * FROM registrant').df()\n    merged = sites.merge(regs, left_on='registrant_id', right_on='id', suffixes=('_site','_reg'))\n    return merged\nprint('Site info A:')\nprint(site_info(fa))\nprint('Site info B:')\nprint(site_info(fb))\n"
+    },
+    "rows": [
+     "Total current made_at rows: 5849\nFactories for 87668-0100:       product_id     site_id  version                                 setid   from_date     to_date\n5844  87668-0100  S428486752        3  106880df-7a30-4a0f-9e16-9f20fcc7d138  2026-07-24  9999-12-31\nFactories for 87233-0100:       product_id     site_id  version                                 setid   from_date     to_date\n5835  87233-0100  S428486752        4  45929c87-685d-b21c-e063-6394a90a3818  2026-07-24  9999-12-31\nSite info A:\n      id_site  duns_site             name_site country registrant_id      id_reg   duns_reg           name_reg  masked\n0  S428486752  428486752  AGC Biologics S.p.A.     ITA    R428486752  R428486752  428486752  AGC Biologics SPA   False\nSite info B:\n      id_site  duns_site             name_site country registrant_id      id_reg   duns_reg           name_reg  masked\n0  S428486752  428486752  AGC Biologics S.p.A.     ITA    R428486752  R428486752  428486752  AGC Biologics SPA   False\n"
+    ],
+    "rows_sha256": "962921920b01fd2bd4de36645ffe0e8df007e16bda0c62e5862b5fb84b59390d"
+   },
+   "ms": 62.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3680,
+    "output_tokens": 261,
+    "reasoning_tokens_in_output": 191,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "64aa4d2d1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "87668-0100",
+       "87233-0100"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "S428486752"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "87668-0100",
+   "87233-0100"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "S428486752"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7745,
+  "output_tokens": 1188,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-B05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.66,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.00360175,
+ "score": {
+  "qid": "test-B05",
+  "pattern": "B_backup_verdict",
+  "cluster": "ETUVETIDIGENE AUTOTEMCEL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 7745,
+  "output_tokens": 1188,
+  "cost_usd": 0.00360175,
+  "wall_s": 7.66
+ }
+}

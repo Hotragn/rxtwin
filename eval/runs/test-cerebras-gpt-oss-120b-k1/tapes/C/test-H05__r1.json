@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-05-26, which factories did the label of product 0338-9541 (Baxter Healthcare Corporation) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:15+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1498,
+    "output_tokens": 215,
+    "reasoning_tokens_in_output": 134,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "f7c0b5c23",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, re, ast\nprint('Rows for product')\ndf = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0338-9541'\").df()\nprint(df.head())\nprint(df.shape)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, re, ast\nprint('Rows for product')\ndf = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0338-9541'\").df()\nprint(df.head())\nprint(df.shape)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, re, ast\nprint('Rows for product')\ndf = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0338-9541'\").df()\nprint(df.head())\nprint(df.shape)"
+    },
+    "rows": [
+     "Rows for product\n  product_id     site_id   from_date     to_date                                 setid  version                                              ops\n0  0338-9541  S059140764  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n1  0338-9541  S059140764  2024-07-31  2024-10-04  9d762edb-12ac-429d-b1f0-7af5d3b909d4       11  [analysis, label, manufacture, pack, sterilize]\n2  0338-9541  S189326168  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n3  0338-9541  S189326168  2024-07-31  2024-10-04  9d762edb-12ac-429d-b1f0-7af5d3b909d4       11  [analysis, label, manufacture, pack, sterilize]\n4  0338-9541  S189326168  2026-03-12  9999-12-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       16  [analysis, label, manufacture, pack, sterilize]\n(5, 7)\n"
+    ],
+    "rows_sha256": "1d007a20cd99085c04ffe83c21848239598e4d639a63d09f377978ef8d5f2c4e"
+   },
+   "ms": 15.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2113,
+    "output_tokens": 204,
+    "reasoning_tokens_in_output": 149,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "fac7f1819",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id IN ('S059140764','S189326168')\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id IN ('S059140764','S189326168')\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id IN ('S059140764','S189326168')\").df()\nprint(df)"
+    },
+    "rows": [
+     "           id       duns                           name country registrant_id\n0  S059140764  059140764  Baxter Healthcare Corporation     USA    R005083209\n1  S189326168  189326168  Baxter Healthcare Corporation     USA    R005083209\n"
+    ],
+    "rows_sha256": "3dc11e83c9026c6cad721962f398b8b369dcb0ccfd4644a1788aa335174e1dd2"
+   },
+   "ms": 12.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2335,
+    "output_tokens": 394,
+    "reasoning_tokens_in_output": 296,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "138fd67c6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2023\u201105\u201126 names two factories: Baxter\u2019s sites with DUNS numbers 059140764 and 189326168.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "059140764",
+       "189326168"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "059140764",
+       "189326168"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2023\u201105\u201126 names two factories: Baxter\u2019s sites with DUNS numbers 059140764 and 189326168.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "059140764",
+   "189326168"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "059140764",
+   "189326168"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5946,
+  "output_tokens": 813,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.03,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00269085,
+ "score": {
+  "qid": "test-H05",
+  "pattern": "H_dated_label",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5946,
+  "output_tokens": 813,
+  "cost_usd": 0.00269085,
+  "wall_s": 1.03
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:13+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2014,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 88,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.23,
+   "calls": [
+    {
+     "id": "d53b7653b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT]->(s:Site) WHERE $today >= s.from AND $today < s.to RETURN s.id AS duns",
+      "parameters": {
+       "today": "2026-12-10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT]->(s:Site) WHERE $today >= s.from AND $today < s.to RETURN s.id AS duns",
+    "parameters": {
+     "today": "2026-12-10"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT]->(s:Site) WHERE $today >= s.from AND $today < s.to RETURN s.id AS duns",
+     "parameters": {
+      "today": "2026-12-10"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2255,
+    "output_tokens": 126,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "98c74572a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83270-177'})-[r:MADE_AT]->(s:Site) WHERE date($today) >= r.from AND date($today) < r.to RETURN s.id AS duns",
+      "parameters": {
+       "today": "2026-12-10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83270-177'})-[r:MADE_AT]->(s:Site) WHERE date($today) >= r.from AND date($today) < r.to RETURN s.id AS duns",
+    "parameters": {
+     "today": "2026-12-10"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83270-177'})-[r:MADE_AT]->(s:Site) WHERE date($today) >= r.from AND date($today) < r.to RETURN s.id AS duns",
+     "parameters": {
+      "today": "2026-12-10"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S676199117"
+     }
+    ],
+    "rows_sha256": "0533946874c7faa1cbb74784c6e19f65c9a6635cc44cd17d2be30090d8d9893f"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2514,
+    "output_tokens": 239,
+    "reasoning_tokens_in_output": 159,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "d8ad2f955",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 83270-177 lists one factory with DUNS S676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "S676199117"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "S676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 83270-177 lists one factory with DUNS S676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "S676199117"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "S676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6783,
+  "output_tokens": 532,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.89,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0027730499999999996,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6783,
+  "output_tokens": 532,
+  "cost_usd": 0.0027730499999999996,
+  "wall_s": 0.89
+ }
+}

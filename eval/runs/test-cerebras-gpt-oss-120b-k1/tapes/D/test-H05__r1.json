@@ -1,0 +1,165 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-05-26, which factories did the label of product 0338-9541 (Baxter Healthcare Corporation) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:14+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2033,
+    "output_tokens": 338,
+    "reasoning_tokens_in_output": 254,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "0a76304d8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0338-9541'})-[r:MADE_AT]->(s:Site) WHERE date('2023-05-26') >= r.from AND date('2023-05-26') < r.to RETURN s.id AS duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0338-9541'})-[r:MADE_AT]->(s:Site) WHERE date('2023-05-26') >= r.from AND date('2023-05-26') < r.to RETURN s.id AS duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0338-9541'})-[r:MADE_AT]->(s:Site) WHERE date('2023-05-26') >= r.from AND date('2023-05-26') < r.to RETURN s.id AS duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "S189326168"
+     },
+     {
+      "duns": "S059140764"
+     }
+    ],
+    "rows_sha256": "9362480bd64a2817a6c6834d06a2f3aa9cdfdfc61eac7e5d7c862b475b9e3a5d"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2308,
+    "output_tokens": 190,
+    "reasoning_tokens_in_output": 85,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.3,
+   "calls": [
+    {
+     "id": "5049383a3",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The factories listed on the label for product 0338-9541 on 2023-05-26 have DUNS numbers S189326168 and S059140764.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "S189326168",
+       "S059140764"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "S189326168",
+       "S059140764"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The factories listed on the label for product 0338-9541 on 2023-05-26 have DUNS numbers S189326168 and S059140764.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "S189326168",
+   "S059140764"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "S189326168",
+   "S059140764"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4341,
+  "output_tokens": 528,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.68,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00191535,
+ "score": {
+  "qid": "test-H05",
+  "pattern": "H_dated_label",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4341,
+  "output_tokens": 528,
+  "cost_usd": 0.00191535,
+  "wall_s": 1.68
+ }
+}

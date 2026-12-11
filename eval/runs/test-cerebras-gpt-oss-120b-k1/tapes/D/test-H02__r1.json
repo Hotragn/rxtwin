@@ -1,0 +1,319 @@
+{
+ "tape_version": 1,
+ "question": "On 2022-11-21, which factories did the label of product 70121-1631 (Amneal Pharmaceuticals LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:41+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2032,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 75,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "ba2968c4d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1631'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name, s.country, s.from, s.to",
+      "parameters": {
+       "date": "2022-11-21"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1631'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name, s.country, s.from, s.to",
+    "parameters": {
+     "date": "2022-11-21"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1631'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name, s.country, s.from, s.to",
+     "parameters": {
+      "date": "2022-11-21"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "s.name",
+     "s.country",
+     "s.from",
+     "s.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2315,
+    "output_tokens": 136,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "5a83efd00",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id AS duns, s.name, s.country, r.from, r.to",
+      "parameters": {
+       "date": "2022-11-21"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id AS duns, s.name, s.country, r.from, r.to",
+    "parameters": {
+     "date": "2022-11-21"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id AS duns, s.name, s.country, r.from, r.to",
+     "parameters": {
+      "date": "2022-11-21"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "s.name",
+     "s.country",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2600,
+    "output_tokens": 127,
+    "reasoning_tokens_in_output": 58,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.31,
+   "calls": [
+    {
+     "id": "7c60d5356",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1631'})-[:LABELS]->(l:Labeler) RETURN p.id, p.name, l.name, l.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1631'})-[:LABELS]->(l:Labeler) RETURN p.id, p.name, l.name, l.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1631'})-[:LABELS]->(l:Labeler) RETURN p.id, p.name, l.name, l.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.name",
+     "l.id"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2822,
+    "output_tokens": 122,
+    "reasoning_tokens_in_output": 62,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "0e10d55e6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70121-1631'}) RETURN l.id, l.name, l.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70121-1631'}) RETURN l.id, l.name, l.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70121-1631'}) RETURN l.id, l.name, l.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L827748190",
+      "l.name": "Amneal Pharmaceuticals LLC",
+      "l.duns": "827748190"
+     }
+    ],
+    "rows_sha256": "bb5380cfa2f2d2b8214eb18239a8861e9738681cb011b2b1d2217b89a9e87e75"
+   },
+   "ms": 2.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3065,
+    "output_tokens": 338,
+    "reasoning_tokens_in_output": 266,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.42,
+   "calls": [
+    {
+     "id": "f72db61ea",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2022-11-21 lists no factories for product 70121-1631.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2022-11-21 lists no factories for product 70121-1631.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12834,
+  "output_tokens": 890,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-H02",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.7,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0051594,
+ "score": {
+  "qid": "test-H02",
+  "pattern": "H_dated_label",
+  "cluster": "THIOTEPA|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 12834,
+  "output_tokens": 890,
+  "cost_usd": 0.0051594,
+  "wall_s": 8.7
+ }
+}

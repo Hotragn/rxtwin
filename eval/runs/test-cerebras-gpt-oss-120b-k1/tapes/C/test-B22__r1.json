@@ -1,0 +1,183 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63323-128 (Fresenius Kabi USA, LLC). Would product 0143-9245 (Hikma Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 63323-128 and candidate 0143-9245 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:56:12+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1521,
+    "output_tokens": 583,
+    "reasoning_tokens_in_output": 369,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "79cde3367",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# Get current date\ntoday = '2026-12-10'\n# Get factories for product A\nfactA = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '63323-128' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories A:', factA)\n# Factories for product B\nfactB = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '0143-9245' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories B:', factB)\n# Count rows\nprint('Count A', len(factA), 'Count B', len(factB))\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# Get current date\ntoday = '2026-12-10'\n# Get factories for product A\nfactA = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '63323-128' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories A:', factA)\n# Factories for product B\nfactB = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '0143-9245' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories B:', factB)\n# Count rows\nprint('Count A', len(factA), 'Count B', len(factB))\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# Get current date\ntoday = '2026-12-10'\n# Get factories for product A\nfactA = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '63323-128' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories A:', factA)\n# Factories for product B\nfactB = duckdb.sql(f\"\"\"\nSELECT DISTINCT site_id FROM made_at \nWHERE product_id = '0143-9245' \n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('Factories B:', factB)\n# Count rows\nprint('Count A', len(factA), 'Count B', len(factB))\n"
+    },
+    "rows": [
+     "Factories A:       site_id\n0  S023648251\nFactories B: Empty DataFrame\nColumns: [site_id]\nIndex: []\nCount A 1 Count B 0\n"
+    ],
+    "rows_sha256": "5e506cd10b4198c8c6e2ea3b8d0de0ad508b1862e828ba7d092b70e7002603cf"
+   },
+   "ms": 20.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 124,
+    "reasoning_tokens_in_output": 80,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "ee80a6515",
+     "name": "run_python",
+     "args": {
+      "code": "duckdb.sql(\"SELECT * FROM site WHERE id = 'S023648251' \").df()"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "duckdb.sql(\"SELECT * FROM site WHERE id = 'S023648251' \").df()"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "duckdb.sql(\"SELECT * FROM site WHERE id = 'S023648251' \").df()"
+    },
+    "rows": [
+     "           id       duns                     name country registrant_id\n0  S023648251  023648251  Fresenius Kabi USA, LLC     USA    R608775388\n"
+    ],
+    "rows_sha256": "3b1a315098ccbf58b82ccd1d6c9b835379fc46a7205f75a8d0fb63a6c808d751"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2237,
+    "output_tokens": 375,
+    "reasoning_tokens_in_output": 300,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "e0eef1a91",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN because product 0143-9245 has no factories listed on its current label.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0143-9245"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN because product 0143-9245 has no factories listed on its current label.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0143-9245"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5811,
+  "output_tokens": 1082,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B22",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.17,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00284535,
+ "score": {
+  "qid": "test-B22",
+  "pattern": "B_backup_verdict",
+  "cluster": "DACARBAZINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5811,
+  "output_tokens": 1082,
+  "cost_usd": 0.00284535,
+  "wall_s": 1.17
+ }
+}

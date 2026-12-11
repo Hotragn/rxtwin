@@ -1,0 +1,199 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-07-31, which factories did the label of product 63323-564 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:00+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2167,
+    "output_tokens": 71,
+    "reasoning_tokens_in_output": 31,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "36ee7825d",
+     "name": "who_makes",
+     "args": {
+      "ndc": "63323-564",
+      "on_date": "2024-07-31"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "63323-564",
+    "on_date": "2024-07-31"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "63323-564",
+     "on_date": "2024-07-31"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "63323-564",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "registrant_duns": "918601238",
+      "from": "2024-07-31",
+      "to": "2025-06-12",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 8,
+      "on_date": "2024-07-31",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "63323-564",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "registrant_duns": "918601238",
+      "from": "2023-06-23",
+      "to": "2026-04-17",
+      "setid": "c3be543e-8aff-4311-bf77-e7a5a814ca6f",
+      "version": 2,
+      "on_date": "2024-07-31",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "325c50489d1414d2634be4727c2b9654edd804b301d1a5fc6b7eebd9596028a5",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The label for product 63323-564 on 2024-07-31 names the factory GLAND PHARMA LIMITED with DUNS 918601238.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"918601238\"],\n  \"count\": -1,\n  \"cited_keys\": [\"918601238\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2634,
+    "output_tokens": 90,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.31,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2733,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 18,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "4100af55e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label for product 63323-564 on 2024-07-31 names the factory GLAND PHARMA LIMITED with DUNS 918601238.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label for product 63323-564 on 2024-07-31 names the factory GLAND PHARMA LIMITED with DUNS 918601238.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7534,
+  "output_tokens": 270,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.01,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0028393999999999997,
+ "score": {
+  "qid": "test-H03",
+  "pattern": "H_dated_label",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7534,
+  "output_tokens": 270,
+  "cost_usd": 0.0028393999999999997,
+  "wall_s": 2.01
+ }
+}

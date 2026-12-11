@@ -1,0 +1,225 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63323-128 (Fresenius Kabi USA, LLC). Would product 0143-9245 (Hikma Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 63323-128 and candidate 0143-9245 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:56:22+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2188,
+    "output_tokens": 124,
+    "reasoning_tokens_in_output": 85,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "7a381d030",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "63323-128",
+      "candidate_ndc": "0143-9245"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "63323-128",
+    "candidate_ndc": "0143-9245"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "63323-128",
+     "candidate_ndc": "0143-9245",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "63323-128",
+      "candidate_input": "0143-9245",
+      "current_ndc": "63323-128",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "0143-9245",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "candidate",
+      "nodes": [],
+      "rels": []
+     },
+     {
+      "pair": 0,
+      "current_input": "63323-128",
+      "candidate_input": "0143-9245",
+      "current_ndc": "63323-128",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "0143-9245",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "63323-128",
+        "label": "Product",
+        "name": "Dacarbazine"
+       },
+       {
+        "key": "S023648251",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-10-31",
+        "setid": "b6b97e41-5f15-498c-abfb-d8443ea4d216",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "74269a99baf3cef0f63bf11c2252c5e5fb17f67bface0626275ff755792da57c",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The backup check verdict for product 63323-128 (Fresenius Kabi USA, LLC) and candidate product 0143-9245 (Hikma Pharmaceuticals USA Inc.) today is UNKNOWN.\",\n  \"verdict\": \"UNKNOWN\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2794,
+    "output_tokens": 86,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.31,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2889,
+    "output_tokens": 141,
+    "reasoning_tokens_in_output": 54,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "c5ea58fc8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup check verdict for product 63323-128 (Fresenius Kabi USA, LLC) and candidate product 0143-9245 (Hikma Pharmaceuticals USA Inc.) today is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup check verdict for product 63323-128 (Fresenius Kabi USA, LLC) and candidate product 0143-9245 (Hikma Pharmaceuticals USA Inc.) today is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7871,
+  "output_tokens": 351,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-B22",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.0,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0030181,
+ "score": {
+  "qid": "test-B22",
+  "pattern": "B_backup_verdict",
+  "cluster": "DACARBAZINE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 7871,
+  "output_tokens": 351,
+  "cost_usd": 0.0030181,
+  "wall_s": 2.0
+ }
+}

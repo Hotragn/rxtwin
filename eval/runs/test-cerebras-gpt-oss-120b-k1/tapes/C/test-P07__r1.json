@@ -1,0 +1,204 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 463720681 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:28+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1482,
+    "output_tokens": 256,
+    "reasoning_tokens_in_output": 124,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.41,
+   "calls": [
+    {
+     "id": "419af1791",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# ensure tables loaded\n# query\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= $today AND $today < ma.to_date\n\"\"\"\ndf = duckdb.sql(q, {'today': today}).df()\nprint(df)\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# ensure tables loaded\n# query\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= $today AND $today < ma.to_date\n\"\"\"\ndf = duckdb.sql(q, {'today': today}).df()\nprint(df)\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# ensure tables loaded\n# query\ntoday = '2026-12-10'\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= $today AND $today < ma.to_date\n\"\"\"\ndf = duckdb.sql(q, {'today': today}).df()\nprint(df)\n\"\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import pandas as pd, duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 1.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2022,
+    "output_tokens": 177,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "89da2cc2c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= '2026-12-10' AND '2026-12-10' < ma.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= '2026-12-10' AND '2026-12-10' < ma.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT DISTINCT ma.product_id AS ndc\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '463720681'\n  AND ma.from_date <= '2026-12-10' AND '2026-12-10' < ma.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\n\"\""
+    },
+    "rows": [
+     "         ndc\n0  70512-841\n1  79672-613\n2  76297-006\n3  76297-001\n4  81826-001\n"
+    ],
+    "rows_sha256": "0425aa51ae958ca36d94095233b6d12c6648bec0fea8c42826b9722d89caa9e9"
+   },
+   "ms": 96.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2348,
+    "output_tokens": 195,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "ab6edd4e3",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The NDCs are 70512-841, 79672-613, 76297-006, 76297-001, and 81826-001.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "70512-841",
+       "79672-613",
+       "76297-006",
+       "76297-001",
+       "81826-001"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70512-841",
+       "79672-613",
+       "76297-006",
+       "76297-001",
+       "81826-001"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The NDCs are 70512-841, 79672-613, 76297-006, 76297-001, and 81826-001.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "70512-841",
+   "79672-613",
+   "76297-006",
+   "76297-001",
+   "81826-001"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70512-841",
+   "79672-613",
+   "76297-006",
+   "76297-001",
+   "81826-001"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5852,
+  "output_tokens": 628,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-P07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.21,
+ "backoff_wait_s": 3.0,
+ "cost_usd": 0.0025191999999999997,
+ "score": {
+  "qid": "test-P07",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S463720681",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 5852,
+  "output_tokens": 628,
+  "cost_usd": 0.0025191999999999997,
+  "wall_s": 4.21
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug VALPROATE|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:59+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1471,
+    "output_tokens": 199,
+    "reasoning_tokens_in_output": 103,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.31,
+   "calls": [
+    {
+     "id": "714ccf27a",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# query distinct labeler ids for drug VALPROATE|INJ\nqry = \"\"\"\nSELECT COUNT(DISTINCT labeler_id) AS cnt\nFROM product\nWHERE drug_id = 'VALPROATE|INJ'\n\"\"\"\nprint(duckdb.sql(qry).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# query distinct labeler ids for drug VALPROATE|INJ\nqry = \"\"\"\nSELECT COUNT(DISTINCT labeler_id) AS cnt\nFROM product\nWHERE drug_id = 'VALPROATE|INJ'\n\"\"\"\nprint(duckdb.sql(qry).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# query distinct labeler ids for drug VALPROATE|INJ\nqry = \"\"\"\nSELECT COUNT(DISTINCT labeler_id) AS cnt\nFROM product\nWHERE drug_id = 'VALPROATE|INJ'\n\"\"\"\nprint(duckdb.sql(qry).df())\n"
+    },
+    "rows": [
+     "   cnt\n0    3\n"
+    ],
+    "rows_sha256": "33e6541d3b6ef026197c4932cea13be863a4fd68a7e0b7ac4d0499daa5771dd9"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 3,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 1727,
+    "output_tokens": 47,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.2,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 1783,
+    "output_tokens": 117,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "41046d057",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 3,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 3,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4981,
+  "output_tokens": 363,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL11",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.78,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0020155999999999998,
+ "score": {
+  "qid": "test-KL11",
+  "pattern": "K_lookup",
+  "cluster": "VALPROATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4981,
+  "output_tokens": 363,
+  "cost_usd": 0.0020155999999999998,
+  "wall_s": 1.78
+ }
+}

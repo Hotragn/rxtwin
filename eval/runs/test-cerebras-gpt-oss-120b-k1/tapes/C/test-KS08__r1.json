@@ -1,0 +1,151 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store have a label in force today that names two or more factories? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:51+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1474,
+    "output_tokens": 297,
+    "reasoning_tokens_in_output": 164,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "383c61aea",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# Query\nsql = \"\"\"\nSELECT product_id, COUNT(DISTINCT site_id) AS factory_cnt\nFROM made_at\nWHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\nGROUP BY product_id\nHAVING COUNT(DISTINCT site_id) >= 2\n\"\"\"\nres = duckdb.sql(sql).df()\nprint(res)\nprint('Number of products:', len(res))\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# Query\nsql = \"\"\"\nSELECT product_id, COUNT(DISTINCT site_id) AS factory_cnt\nFROM made_at\nWHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\nGROUP BY product_id\nHAVING COUNT(DISTINCT site_id) >= 2\n\"\"\"\nres = duckdb.sql(sql).df()\nprint(res)\nprint('Number of products:', len(res))\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# Query\nsql = \"\"\"\nSELECT product_id, COUNT(DISTINCT site_id) AS factory_cnt\nFROM made_at\nWHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\nGROUP BY product_id\nHAVING COUNT(DISTINCT site_id) >= 2\n\"\"\"\nres = duckdb.sql(sql).df()\nprint(res)\nprint('Number of products:', len(res))\n\"\""
+    },
+    "rows": [
+     "     product_id  factory_cnt\n0     0338-0409            2\n1     0409-1174            2\n2     0409-1596            2\n3     0409-2723            2\n4     0409-3977            2\n..          ...          ...\n598   72579-125            2\n599   50242-145            2\n600   55150-127            2\n601   65219-238            2\n602  70121-1631            2\n\n[603 rows x 2 columns]\nNumber of products: 603\n"
+    ],
+    "rows_sha256": "6d5e1b36df990f5ef1147fd70c26450e3c2e0707aeb0862a2bde11b7195fe7d9"
+   },
+   "ms": 15.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 603,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 1947,
+    "output_tokens": 47,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.28,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2003,
+    "output_tokens": 130,
+    "reasoning_tokens_in_output": 83,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "c679e4350",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 603,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 603,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5424,
+  "output_tokens": 474,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KS08",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.98,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0022538999999999997,
+ "score": {
+  "qid": "test-KS08",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5424,
+  "output_tokens": 474,
+  "cost_usd": 0.0022538999999999997,
+  "wall_s": 0.98
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 51004-0005 (Novocol Pharmaceutical of Canada, Inc.). Would product 66312-441 (Dentsply Pharmaceutical) be an independent backup today? Give the backup verdict for current product 51004-0005 and candidate 66312-441 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:25+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 470,
+    "reasoning_tokens_in_output": 382,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "7b04a006e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= p.from AND date('2026-12-10') < p.to RETURN s.id AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= p.from AND date('2026-12-10') < p.to RETURN s.id AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= p.from AND date('2026-12-10') < p.to RETURN s.id AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 88.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2316,
+    "output_tokens": 199,
+    "reasoning_tokens_in_output": 111,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "84a6c4aef",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id AS duns, s.name, fromDate, toDate",
+      "parameters": {},
+      "limit": 0
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id AS duns, s.name, fromDate, toDate",
+    "parameters": {},
+    "limit": 0
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-0005'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id AS duns, s.name, fromDate, toDate",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'fromDate' not defined",
+    "rows": []
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2527,
+    "output_tokens": 194,
+    "reasoning_tokens_in_output": 95,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.22,
+   "calls": [
+    {
+     "id": "4d3e5eb92",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '51004-0005'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '51004-0005'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '51004-0005'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S201719960",
+      "name": "Novocol Pharmaceuticals of Canada, Inc",
+      "from": "2026-03-30",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "70dcb6dc918f76c0920d00182b6cfe6787b51b0013a3ae6878b212cc7be668fd"
+   },
+   "ms": 7.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2859,
+    "output_tokens": 115,
+    "reasoning_tokens_in_output": 11,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.22,
+   "calls": [
+    {
+     "id": "7bbb34e54",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '66312-441'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '66312-441'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '66312-441'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN s.id AS duns, s.name AS name, r.from AS from, r.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S201719960",
+      "name": "Novocol Pharmaceuticals of Canada, Inc",
+      "from": "2024-02-23",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "9aae728c7c896c28d473c31ca1fcfb70cfec4b59f7f0df38227521872d0e4744"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3189,
+    "output_tokens": 379,
+    "reasoning_tokens_in_output": 297,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "71790878b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The two products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "51004-0005",
+       "66312-441",
+       "S201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The two products share the same manufacturing site, so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "51004-0005",
+   "66312-441",
+   "S201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12944,
+  "output_tokens": 1357,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-B04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.69,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00554815,
+ "score": {
+  "qid": "test-B04",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEPIVACAINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 1,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 12944,
+  "output_tokens": 1357,
+  "cost_usd": 0.00554815,
+  "wall_s": 1.69
+ }
+}

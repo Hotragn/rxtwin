@@ -1,0 +1,627 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-7517 (Hospira, Inc.). Would product 63323-824 (Fresenius Kabi USA, LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-7517 and candidate 63323-824 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:01+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2068,
+    "output_tokens": 371,
+    "reasoning_tokens_in_output": 275,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "8aa85dcd6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $date >= p.from AND $date < p.to RETURN s.id as duns, s.name as name, s.country as country",
+      "parameters": {
+       "ndc": "0409-7517",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $date >= p.from AND $date < p.to RETURN s.id as duns, s.name as name, s.country as country",
+    "parameters": {
+     "ndc": "0409-7517",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $date >= p.from AND $date < p.to RETURN s.id as duns, s.name as name, s.country as country",
+     "parameters": {
+      "ndc": "0409-7517",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 12.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2351,
+    "output_tokens": 137,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "0719156ed",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+      "parameters": {
+       "ndc": "0409-7517",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+    "parameters": {
+     "ndc": "0409-7517",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+     "parameters": {
+      "ndc": "0409-7517",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2636,
+    "output_tokens": 112,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "143aaa000",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+      "parameters": {
+       "ndc": "0409-7517"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+    "parameters": {
+     "ndc": "0409-7517"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+     "parameters": {
+      "ndc": "0409-7517"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "r.from": "2026-07-15",
+      "r.to": "9999-12-31",
+      "duns": "S093132819",
+      "name": "Hospira, Inc.",
+      "country": "USA"
+     },
+     {
+      "r.from": "2024-07-25",
+      "r.to": "2024-11-05",
+      "duns": "S093132819",
+      "name": "Hospira, Inc.",
+      "country": "USA"
+     },
+     {
+      "r.from": "2023-04-28",
+      "r.to": "2024-04-15",
+      "duns": "S093132819",
+      "name": "Hospira, Inc.",
+      "country": "USA"
+     }
+    ],
+    "rows_sha256": "f8a0776f0e4aabb46eed328410e3c67af99d478052fa0a73d51b9a4fa2328331"
+   },
+   "ms": 9.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3042,
+    "output_tokens": 237,
+    "reasoning_tokens_in_output": 141,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "cdde2e259",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+      "parameters": {
+       "ndc": "63323-824",
+       "date": "2023-07-19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+    "parameters": {
+     "ndc": "63323-824",
+     "date": "2023-07-19"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE $date >= r.from AND $date < r.to RETURN s.id as duns, s.name as name, s.country as country",
+     "parameters": {
+      "ndc": "63323-824",
+      "date": "2023-07-19"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3325,
+    "output_tokens": 117,
+    "reasoning_tokens_in_output": 18,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "fdf64b96a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+      "parameters": {
+       "ndc": "63323-824"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+    "parameters": {
+     "ndc": "63323-824"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id as duns, s.name as name, s.country as country",
+     "parameters": {
+      "ndc": "63323-824"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "r.from": "2026-03-18",
+      "r.to": "9999-12-31",
+      "duns": "S964475045",
+      "name": "Fresenius Kabi, USA LLC",
+      "country": "USA"
+     },
+     {
+      "r.from": "2026-03-18",
+      "r.to": "9999-12-31",
+      "duns": "S506719546",
+      "name": "Fresenius Kabi Deutschland GmbH",
+      "country": "DEU"
+     },
+     {
+      "r.from": "2022-02-24",
+      "r.to": "2026-03-18",
+      "duns": "S506719546",
+      "name": "Fresenius Kabi Deutschland GmbH",
+      "country": "DEU"
+     }
+    ],
+    "rows_sha256": "289f579b02028a2d408a68116566214dd28dcd277b047eef1c9c6fbb789c188e"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 358,
+    "reasoning_tokens_in_output": 288,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.37,
+   "calls": [
+    {
+     "id": "0ce388e54",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+      "parameters": {
+       "duns": "S093132819"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+    "parameters": {
+     "duns": "S093132819"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+     "parameters": {
+      "duns": "S093132819"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R141588017",
+      "reg_name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "ad5f12008cfdadfd9e03f6f1c78dba2ef0f628de5d01dbdc7db4bd0fff1f4265"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3987,
+    "output_tokens": 70,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.19,
+   "calls": [
+    {
+     "id": "48714f329",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+      "parameters": {
+       "duns": "S964475045"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+    "parameters": {
+     "duns": "S964475045"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+     "parameters": {
+      "duns": "S964475045"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R608775388",
+      "reg_name": "Fresenius Kabi USA, LLC"
+     }
+    ],
+    "rows_sha256": "a2f9d336583453e22e43b0e461b91ec18c2a5e23b3b832851ce94a2c2dd8b907"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 4239,
+    "output_tokens": 479,
+    "reasoning_tokens_in_output": 403,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "e937af189",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+      "parameters": {
+       "duns": "S506719546"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+    "parameters": {
+     "duns": "S506719546"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id as reg_id, r.name as reg_name",
+     "parameters": {
+      "duns": "S506719546"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reg_id": "R506719546",
+      "reg_name": "Fresenius Kabi Deutschland GmbH"
+     }
+    ],
+    "rows_sha256": "1a0495d1f43817dded78710473a985d1431957dcc600b259175e45f45fe10c98"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4483,
+    "output_tokens": 734,
+    "reasoning_tokens_in_output": 666,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "ea53e379a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0409-7517",
+       "63323-824",
+       "S093132819",
+       "S506719546"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0409-7517",
+   "63323-824",
+   "S093132819",
+   "S506719546"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 29870,
+  "output_tokens": 2615,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 8,
+ "tool_errors": 0,
+ "qid": "test-B21",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.63,
+ "backoff_wait_s": 3.0,
+ "cost_usd": 0.01241575,
+ "score": {
+  "qid": "test-B21",
+  "pattern": "B_backup_verdict",
+  "cluster": "DEXTROSE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 2,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "input_tokens": 29870,
+  "output_tokens": 2615,
+  "cost_usd": 0.01241575,
+  "wall_s": 6.63
+ }
+}

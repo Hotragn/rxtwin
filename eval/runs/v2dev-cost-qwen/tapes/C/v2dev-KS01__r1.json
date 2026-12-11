@@ -1,0 +1,263 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store had a label in force on 2023-07-19 that named no factory? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:33+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 1734,
+    "reasoning_tokens_in_output": 1638,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.28,
+   "calls": [
+    {
+     "id": "573d1c31d",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\nfor t in ['labeler','product','drug','site','registrant','made_at','other_op','substitute','event','event_hit']:\n    df = globals().get(t, None)\n    print(t)\n    print(getattr(pd, t).shape if False else None)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\nfor t in ['labeler','product','drug','site','registrant','made_at','other_op','substitute','event','event_hit']:\n    df = globals().get(t, None)\n    print(t)\n    print(getattr(pd, t).shape if False else None)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\nfor t in ['labeler','product','drug','site','registrant','made_at','other_op','substitute','event','event_hit']:\n    df = globals().get(t, None)\n    print(t)\n    print(getattr(pd, t).shape if False else None)"
+    },
+    "rows": [
+     "labeler\nNone\nproduct\nNone\ndrug\nNone\nsite\nNone\nregistrant\nNone\nmade_at\nNone\nother_op\nNone\nsubstitute\nNone\nevent\nNone\nevent_hit\nNone\n"
+    ],
+    "rows_sha256": "1486c3f6b05b337ee8e5a72449203b5859aa61804a61793c6cee55d83f03edef"
+   },
+   "ms": 0.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2162,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 18,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "0473ecc88",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\nnames = [n for n in dir() if not n.startswith('_')]\nprint([n for n in names if isinstance(globals().get(n), pd.DataFrame)])\ntbls = duckdb.sql(\"show tables\").df()\nprint(tbls)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\nnames = [n for n in dir() if not n.startswith('_')]\nprint([n for n in names if isinstance(globals().get(n), pd.DataFrame)])\ntbls = duckdb.sql(\"show tables\").df()\nprint(tbls)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\nnames = [n for n in dir() if not n.startswith('_')]\nprint([n for n in names if isinstance(globals().get(n), pd.DataFrame)])\ntbls = duckdb.sql(\"show tables\").df()\nprint(tbls)"
+    },
+    "rows": [
+     "['df', 'drug', 'event', 'event_hit', 'labeler', 'made_at', 'other_op', 'product', 'registrant', 'site', 'substitute']\n         name\n0        drug\n1       event\n2   event_hit\n3     labeler\n4     made_at\n5    other_op\n6     product\n7  registrant\n8        site\n9  substitute\n"
+    ],
+    "rows_sha256": "ff071975e9ae329cb89de09c93ea2680db7a84b659694ff18c9b75ec8ddefb51"
+   },
+   "ms": 14.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2500,
+    "output_tokens": 471,
+    "reasoning_tokens_in_output": 351,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.74,
+   "calls": [
+    {
+     "id": "afcf8ffea",
+     "name": "run_python",
+     "args": {
+      "code": "print(product.shape)\nprint(product.head())\nprint(made_at.shape)\nprint(made_at.head())\nprint(made_at['to_date'].unique()[:10])\nprint(made_at['from_date'].min(), made_at['to_date'].max())\nprint('nulls from_date:', made_at['from_date'].isna().sum(), 'nulls to_date:', made_at['to_date'].isna().sum())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(product.shape)\nprint(product.head())\nprint(made_at.shape)\nprint(made_at.head())\nprint(made_at['to_date'].unique()[:10])\nprint(made_at['from_date'].min(), made_at['to_date'].max())\nprint('nulls from_date:', made_at['from_date'].isna().sum(), 'nulls to_date:', made_at['to_date'].isna().sum())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(product.shape)\nprint(product.head())\nprint(made_at.shape)\nprint(made_at.head())\nprint(made_at['to_date'].unique()[:10])\nprint(made_at['from_date'].min(), made_at['to_date'].max())\nprint('nulls from_date:', made_at['from_date'].isna().sum(), 'nulls to_date:', made_at['to_date'].isna().sum())"
+    },
+    "rows": [
+     "(8844, 9)\n          id             name            generic                                 setid           route          dosage_form marketing_category  labeler_id                drug_id\n0  0002-0800  Sterile Diluent            diluent  c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325              WATER|INJ\n1  0002-1200           Amyvid   Florbetapir F 18  bb5a5043-0f51-11df-8a39-0800200c9a66   [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L006421325   FLORBETAPIR F 18|INJ\n2  0002-1220           TAUVID  Flortaucipir F-18  b483abad-5230-462a-adfb-1a65160f01d0   [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L006421325  FLORTAUCIPIR F 18|INJ\n3  0002-1436         EMGALITY  galcanezumab-gnlm  33a147be-233a-40e8-a55e-e40936e28db0  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325       GALCANEZUMAB|INJ\n4  0002-1442            Omvoh   mirikizumab-mrkz  472cbe04-263e-433d-9a0f-58c1b50b715a  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325        MIRIKIZUMAB|INJ\n(11519, 7)\n  product_id     site_id   from_date     to_date                                 setid  version                                       ops\n0  0003-2187  S338336589  2025-11-18  9999-12-31  0836c6ac-ee37-5640-2fed-a3185a0b16eb       35                   [analysis, manufacture]\n1  0004-0298  S315028860  2023-03-14  2024-02-27  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       44                   [analysis, manufacture]\n2  0004-0298  S315028860  2024-02-27  2024-11-27  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       45                   [analysis, manufacture]\n3  0004-0298  S315028860  2026-08-10  9999-12-31  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       51                   [analysis, manufacture]\n4  0008-0100  S054065909  2020-09-22  2024-03-18  cc7014b1-c775-411d-b374-8113248b4077        4  [analysis, api manufacture, manufacture]\n<StringArray>\n['9999-12-31', '2024-02-27', '2024-11-27', '2024-03-18', '2025-08-21', '2024-08-23', '2023-07-20', '2025-02-28', '2025-04-07', '2025-01-27']\nLength: 10, dtype: str\n2016-08-12 9999-12-31\nnulls from_date: 0 nulls to_date: 0\n"
+    ],
+    "rows_sha256": "f0ce8aaac6de8af9892cac4856b1e92938654817f17feab249c47927d7249413"
+   },
+   "ms": 5.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3991,
+    "output_tokens": 1077,
+    "reasoning_tokens_in_output": 853,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.0,
+   "calls": [
+    {
+     "id": "3b8bb98a0",
+     "name": "run_python",
+     "args": {
+      "code": "D = '2023-07-19'\nfac = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nlabeled = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM (\n  SELECT product_id, from_date, to_date FROM made_at\n  UNION ALL\n  SELECT product_id, from_date, to_date FROM other_op\n) WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nprint('total products:', product['id'].nunique())\nprint('products named >=1 factory on D:', fac['product_id'].nunique())\nprint('products with any label on D:', labeled['product_id'].nunique())\nprint('products with label on D but NO factory:', len(set(labeled['product_id']) - set(fac['product_id'])))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "D = '2023-07-19'\nfac = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nlabeled = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM (\n  SELECT product_id, from_date, to_date FROM made_at\n  UNION ALL\n  SELECT product_id, from_date, to_date FROM other_op\n) WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nprint('total products:', product['id'].nunique())\nprint('products named >=1 factory on D:', fac['product_id'].nunique())\nprint('products with any label on D:', labeled['product_id'].nunique())\nprint('products with label on D but NO factory:', len(set(labeled['product_id']) - set(fac['product_id'])))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "D = '2023-07-19'\nfac = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nlabeled = duckdb.sql(f\"\"\"\nSELECT DISTINCT product_id FROM (\n  SELECT product_id, from_date, to_date FROM made_at\n  UNION ALL\n  SELECT product_id, from_date, to_date FROM other_op\n) WHERE from_date <= '{D}' AND '{D}' < to_date\n\"\"\").df()\nprint('total products:', product['id'].nunique())\nprint('products named >=1 factory on D:', fac['product_id'].nunique())\nprint('products with any label on D:', labeled['product_id'].nunique())\nprint('products with label on D but NO factory:', len(set(labeled['product_id']) - set(fac['product_id'])))"
+    },
+    "rows": [
+     "total products: 8844\nproducts named >=1 factory on D: 3325\nproducts with any label on D: 4058\nproducts with label on D but NO factory: 733\n"
+    ],
+    "rows_sha256": "90004622d01343efc117001e2dd8e1553bf1ab52a968a9672c14c2f9476ea316"
+   },
+   "ms": 22.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nI've verified the data: on July 19, 2023, 4,058 products had valid labels (with at least one MADE_AT or OTHER_OP link being effective), of which 3,325 listed one or more manufacturing sites, and 733 didn't list any.\n\n",
+   "usage": {
+    "input_tokens": 4574,
+    "output_tokens": 407,
+    "reasoning_tokens_in_output": 205,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.75,
+   "calls": [
+    {
+     "id": "54b7761f5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "733 products had a label in force on 2023-07-19 that named no factory (out of 4058 products with labels in force on that date).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 733,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "733 products had a label in force on 2023-07-19 that named no factory (out of 4058 products with labels in force on that date).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 733,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15072,
+  "output_tokens": 3794,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "v2dev-KS01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.23,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.02057434,
+ "score": {
+  "qid": "v2dev-KS01",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 15072,
+  "output_tokens": 3794,
+  "cost_usd": 0.02057434,
+  "wall_s": 22.23
+ }
+}

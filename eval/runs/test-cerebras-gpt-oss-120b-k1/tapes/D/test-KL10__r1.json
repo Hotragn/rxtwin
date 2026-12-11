@@ -1,0 +1,174 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 0517-6560? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:04+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2014,
+    "output_tokens": 249,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "737c181c1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS name, l.duns AS duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS name, l.duns AS duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS name, l.duns AS duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "name",
+     "duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "name": "American Regent, Inc.",
+      "duns": "002033710"
+     }
+    ],
+    "rows_sha256": "72decb93c1572454da86d3c1ae85795b42f884cd2f1ac896c75332d949397fbf"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"American Regent, Inc.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"002033710\"],\n  \"count\": -1,\n  \"cited_keys\": [\"002033710\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2238,
+    "output_tokens": 60,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.19,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2307,
+    "output_tokens": 122,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "3cb2c5dac",
+     "name": "submit_answer",
+     "args": {
+      "answer": "American Regent, Inc.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "002033710"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "002033710"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "American Regent, Inc.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "002033710"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "002033710"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6559,
+  "output_tokens": 431,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL10",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.9,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0026188999999999995,
+ "score": {
+  "qid": "test-KL10",
+  "pattern": "K_lookup",
+  "cluster": "SELENIUM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6559,
+  "output_tokens": 431,
+  "cost_usd": 0.0026188999999999995,
+  "wall_s": 0.9
+ }
+}

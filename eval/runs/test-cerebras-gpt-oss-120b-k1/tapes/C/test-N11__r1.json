@@ -1,0 +1,347 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 11994-011 (Lantheus Medical Imaging, Inc.). Today, name the nearest independent source for 11994-011. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:59:33+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1513,
+    "output_tokens": 334,
+    "reasoning_tokens_in_output": 270,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "e35b3221b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='11994-011'\").df()\nprint(prod)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='11994-011'\").df()\nprint(prod)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# get product info\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='11994-011'\").df()\nprint(prod)"
+    },
+    "rows": [
+     "          id      name     generic                                 setid          route            dosage_form marketing_category  labeler_id         drug_id\n0  11994-011  Definity  perflutren  8ab9c79c-1b5c-4e86-899c-cc74686f070a  [INTRAVENOUS]  INJECTION, SUSPENSION                NDA  L176786812  PERFLUTREN|INJ\n"
+    ],
+    "rows_sha256": "48af76187289971ec646060a56dd5fcaa0f49063ad4de5e11a60cc72b0170883"
+   },
+   "ms": 11.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1791,
+    "output_tokens": 637,
+    "reasoning_tokens_in_output": 445,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "e13cb895b",
+     "name": "run_python",
+     "args": {
+      "code": "# get factories for product 11994-011\nfrom datetime import datetime\ntoday='2026-12-10'\n# get made_at links\nfac = duckdb.sql(f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, ma.ops, s.duns as site_duns, s.name as site_name, s.country, s.registrant_id, r.duns as registrant_duns, r.name as registrant_name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '11994-011'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(fac)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# get factories for product 11994-011\nfrom datetime import datetime\ntoday='2026-12-10'\n# get made_at links\nfac = duckdb.sql(f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, ma.ops, s.duns as site_duns, s.name as site_name, s.country, s.registrant_id, r.duns as registrant_duns, r.name as registrant_name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '11994-011'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(fac)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# get factories for product 11994-011\nfrom datetime import datetime\ntoday='2026-12-10'\n# get made_at links\nfac = duckdb.sql(f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, ma.ops, s.duns as site_duns, s.name as site_name, s.country, s.registrant_id, r.duns as registrant_duns, r.name as registrant_name\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '11994-011'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\").df()\nprint(fac)"
+    },
+    "rows": [
+     "      site_id   from_date     to_date                                   ops  site_duns                       site_name country registrant_id registrant_duns                 registrant_name\n0  S069263643  2024-03-18  9999-12-31                         [manufacture]  069263643         Jubilant HollisterStier     USA    R069263643       069263643     Jubilant HollisterStier LLC\n1  S176786812  2024-03-18  9999-12-31  [analysis, label, manufacture, pack]  176786812  Lantheus Medical Imaging, Inc.     USA    R176786812       176786812  Lantheus Medical Imaging, Inc.\n"
+    ],
+    "rows_sha256": "a431d76bfc7d9ef9c7c8b6ea2fc8a6cee666982d9c76fefd20b3248344a7b716"
+   },
+   "ms": 12.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2394,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 157,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "0af3d9fd0",
+     "name": "run_python",
+     "args": {
+      "code": "same_drug = duckdb.sql(\"SELECT * FROM product WHERE drug_id='PERFLUTREN|INJ' AND id!='11994-011'\").df()\nprint(same_drug[['id','name']])"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "same_drug = duckdb.sql(\"SELECT * FROM product WHERE drug_id='PERFLUTREN|INJ' AND id!='11994-011'\").df()\nprint(same_drug[['id','name']])"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "same_drug = duckdb.sql(\"SELECT * FROM product WHERE drug_id='PERFLUTREN|INJ' AND id!='11994-011'\").df()\nprint(same_drug[['id','name']])"
+    },
+    "rows": [
+     "          id         name\n0  11994-017  DEFINITY RT\n"
+    ],
+    "rows_sha256": "56aadeeb47cd558b37dcb446900a152a8154fcd4be5dcc26752a414a68dafcb7"
+   },
+   "ms": 7.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2602,
+    "output_tokens": 276,
+    "reasoning_tokens_in_output": 195,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "75231f411",
+     "name": "run_python",
+     "args": {
+      "code": "cand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='11994-017' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "cand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='11994-017' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "cand = duckdb.sql(\"SELECT * FROM made_at WHERE product_id='11994-017' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint(cand)"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                                   ops\n0  11994-017  S176786812  2024-03-18  9999-12-31  7b9de6ab-a3ac-40c9-8103-139dc7a464a2        9  [analysis, label, manufacture, pack]\n1  11994-017  S557810567  2024-03-18  9999-12-31  7b9de6ab-a3ac-40c9-8103-139dc7a464a2        9               [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "0210b4ff617776a33226028acaa396636213b425f8c01ec9650943a235734d8c"
+   },
+   "ms": 8.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2954,
+    "output_tokens": 335,
+    "reasoning_tokens_in_output": 268,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "4ebdd7506",
+     "name": "run_python",
+     "args": {
+      "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S557810567' \").df()\nprint(site)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S557810567' \").df()\nprint(site)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "site = duckdb.sql(\"SELECT * FROM site WHERE id='S557810567' \").df()\nprint(site)"
+    },
+    "rows": [
+     "           id       duns                         name country registrant_id\n0  S557810567  557810567  Samsung Biologics Co., Ltd.     KOR    R557810567\n"
+    ],
+    "rows_sha256": "5d0d61c754398f91986a752f87196175e24792ee0f22bddc1905646e719f2007"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3145,
+    "output_tokens": 345,
+    "reasoning_tokens_in_output": 284,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.31,
+   "calls": [
+    {
+     "id": "18e345dfe",
+     "name": "run_python",
+     "args": {
+      "code": "subs = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='PERFLUTREN|INJ' \").df()\nprint(subs)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "subs = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='PERFLUTREN|INJ' \").df()\nprint(subs)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "subs = duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='PERFLUTREN|INJ' \").df()\nprint(subs)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [drug_id_a, drug_id_b, basis, atc4]\nIndex: []\n"
+    ],
+    "rows_sha256": "b3e84f89c3ff5b47036c38f861f733cccd32e7e739c195c2eedb90db7fa2b9d1"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3341,
+    "output_tokens": 509,
+    "reasoning_tokens_in_output": 416,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.48,
+   "calls": [
+    {
+     "id": "4048a7fb6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source product for 11994-011.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "All other products of the same drug share a factory with 11994-011, and there are no substitute drugs to consider; thus no independent source exists."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source product for 11994-011.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "All other products of the same drug share a factory with 11994-011, and there are no substitute drugs to consider; thus no independent source exists."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 17740,
+  "output_tokens": 2663,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "qid": "test-N11",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.8,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.00820625,
+ "score": {
+  "qid": "test-N11",
+  "pattern": "N_nearest_independent",
+  "cluster": "PERFLUTREN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "input_tokens": 17740,
+  "output_tokens": 2663,
+  "cost_usd": 0.00820625,
+  "wall_s": 7.8
+ }
+}

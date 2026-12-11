@@ -1,0 +1,145 @@
+{
+ "tape_version": 1,
+ "question": "On 2020-05-13, which factories did the label of product 45567-0060 (Sun Pharmaceutical Industries, Inc.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:30:15+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1498,
+    "output_tokens": 312,
+    "reasoning_tokens_in_output": 177,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "42ba73101",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# Query\nquery = \"\"\"\nSELECT ma.version, ma.setid, ma.ops, s.duns AS site_duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '45567-0060'\n  AND ma.from_date <= '2020-05-13' AND ma.to_date > '2020-05-13'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# Query\nquery = \"\"\"\nSELECT ma.version, ma.setid, ma.ops, s.duns AS site_duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '45567-0060'\n  AND ma.from_date <= '2020-05-13' AND ma.to_date > '2020-05-13'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# Query\nquery = \"\"\"\nSELECT ma.version, ma.setid, ma.ops, s.duns AS site_duns\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '45567-0060'\n  AND ma.from_date <= '2020-05-13' AND ma.to_date > '2020-05-13'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\nres"
+    },
+    "rows": [
+     "   version                                 setid                            ops  site_duns\n0        7  1f0cbd23-2fb3-43b7-b8af-7de246151149  [analysis, manufacture, pack]  139261648\n"
+    ],
+    "rows_sha256": "9ad3ca0bbff2757766bca5f04e250deae851d92db9b0f779005389f83b70b72d"
+   },
+   "ms": 37.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1878,
+    "output_tokens": 134,
+    "reasoning_tokens_in_output": 54,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "3170e04c8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2020-05-13 names the factory with DUNS 139261648.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "139261648"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "139261648"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2020-05-13 names the factory with DUNS 139261648.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "139261648"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "139261648"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 3376,
+  "output_tokens": 446,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H08",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.84,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0015160999999999998,
+ "score": {
+  "qid": "test-H08",
+  "pattern": "H_dated_label",
+  "cluster": "TECHNETIUM TC 99M PYROPHOSPHATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 3376,
+  "output_tokens": 446,
+  "cost_usd": 0.0015160999999999998,
+  "wall_s": 0.84
+ }
+}

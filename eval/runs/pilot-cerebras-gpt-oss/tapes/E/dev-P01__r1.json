@@ -1,0 +1,253 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 482603065 as a factory. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:29:07+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2149,
+    "output_tokens": 112,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "ad238e4ee",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "482603065"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "482603065"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "482603065",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2310",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2325",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "0517-2340",
+      "product": "Venofer",
+      "labeler": "American Regent, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2026-11-26",
+      "to": "9999-12-31",
+      "setid": "626dc9e5-c6b4-4f9c-9bf4-774fd3ae619a",
+      "version": 46,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "49230-530",
+      "product": "Venofer",
+      "labeler": "Fresenius Medical Care Holdings, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2025-11-17",
+      "to": "9999-12-31",
+      "setid": "f1ab1a22-2b99-4d27-8b5a-9c3bcd5e3040",
+      "version": 29,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "482603065",
+      "site_name": "Vifor (International) Inc.",
+      "registrant": "Vifor (International) AG",
+      "ndc": "49230-534",
+      "product": "Venofer",
+      "labeler": "Fresenius Medical Care Holdings, Inc.",
+      "drug_id": "IRON SUCROSE|INJ",
+      "from": "2025-11-17",
+      "to": "9999-12-31",
+      "setid": "f1ab1a22-2b99-4d27-8b5a-9c3bcd5e3040",
+      "version": 29,
+      "on_date": "2026-12-11"
+     }
+    ],
+    "rows_sha256": "801d2f72076d7fc0c565a72b282cf1a3ca77061b0c254db7aa123cc34df19c55"
+   },
+   "ms": 5.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The following products have the plant with DUNS 482603065 named as a factory on their current label.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\n    \"0517-2310\",\n    \"0517-2325\",\n    \"0517-2340\",\n    \"49230-530\",\n    \"49230-534\"\n  ],\n  \"count\": -1,\n  \"cited_keys\": [\n    \"0517-2310\",\n    \"0517-2325\",\n    \"0517-2340\",\n    \"49230-530\",\n    \"49230-534\"\n  ],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 3051,
+    "output_tokens": 150,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.26,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3210,
+    "output_tokens": 155,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "f33fd2946",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The following products have the plant with DUNS 482603065 named as a factory on their current label.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0517-2310",
+       "0517-2325",
+       "0517-2340",
+       "49230-530",
+       "49230-534"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The following products have the plant with DUNS 482603065 named as a factory on their current label.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0517-2310",
+   "0517-2325",
+   "0517-2340",
+   "49230-530",
+   "49230-534"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8410,
+  "output_tokens": 417,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-P01",
+ "run": 1,
+ "run_id": "pilot-cerebras-gpt-oss",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.87,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00325625,
+ "score": {
+  "qid": "dev-P01",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S482603065",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 8410,
+  "output_tokens": 417,
+  "cost_usd": 0.00325625,
+  "wall_s": 0.87
+ }
+}

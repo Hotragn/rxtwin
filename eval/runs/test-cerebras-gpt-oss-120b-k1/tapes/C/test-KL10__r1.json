@@ -1,0 +1,229 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 0517-6560? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:02+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1479,
+    "output_tokens": 179,
+    "reasoning_tokens_in_output": 119,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "87bf236e5",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# query product\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '0517-6560'\").df()\nprod"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# query product\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '0517-6560'\").df()\nprod"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# query product\nprod = duckdb.sql(\"SELECT * FROM product WHERE id = '0517-6560'\").df()\nprod"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6"
+   },
+   "ms": 10.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1655,
+    "output_tokens": 89,
+    "reasoning_tokens_in_output": 6,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.31,
+   "calls": [
+    {
+     "id": "fc3ce45e1",
+     "name": "run_python",
+     "args": {
+      "code": "labeler_id = prod['labeler_id'].iloc[0]\nprint('labeler_id', labeler_id)\nlabeler = duckdb.sql(f\"SELECT * FROM labeler WHERE id = '{labeler_id}'\").df()\nlabeler"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "labeler_id = prod['labeler_id'].iloc[0]\nprint('labeler_id', labeler_id)\nlabeler = duckdb.sql(f\"SELECT * FROM labeler WHERE id = '{labeler_id}'\").df()\nlabeler"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "labeler_id = prod['labeler_id'].iloc[0]\nprint('labeler_id', labeler_id)\nlabeler = duckdb.sql(f\"SELECT * FROM labeler WHERE id = '{labeler_id}'\").df()\nlabeler"
+    },
+    "rows": [
+     "labeler_id L002033710\n"
+    ],
+    "rows_sha256": "333c690b7bdf2bb7cc2840a5822bfc04350f059a5be9319dc8164ed17af30a8e"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 1872,
+    "output_tokens": 48,
+    "reasoning_tokens_in_output": 21,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "e0c49419c",
+     "name": "run_python",
+     "args": {
+      "code": "labeler.head()"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "labeler.head()"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "labeler.head()"
+    },
+    "rows": [
+     "           id                   name       duns\n0  L002033710  American Regent, Inc.  002033710\n"
+    ],
+    "rows_sha256": "28499b9418357244a6f0593b9febc1810a978cc362c35b41d16bde7e7c8c92b9"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2009,
+    "output_tokens": 244,
+    "reasoning_tokens_in_output": 167,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "d463020ca",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler is American Regent, Inc. with DUNS 002033710.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "002033710"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "002033710"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler is American Regent, Inc. with DUNS 002033710.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "002033710"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "002033710"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7015,
+  "output_tokens": 560,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-KL10",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.23,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00287525,
+ "score": {
+  "qid": "test-KL10",
+  "pattern": "K_lookup",
+  "cluster": "SELENIUM|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 7015,
+  "output_tokens": 560,
+  "cost_usd": 0.00287525,
+  "wall_s": 2.23
+ }
+}

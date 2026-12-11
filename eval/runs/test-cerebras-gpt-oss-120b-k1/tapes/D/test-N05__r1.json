@@ -1,0 +1,899 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 70710-1644 (Zydus Pharmaceuticals USA Inc.). On 2024-09-26, name the nearest independent source for 70710-1644, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:55+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2094,
+    "output_tokens": 639,
+    "reasoning_tokens_in_output": 551,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "96bd2abf0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70710-1644'})-[:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= s.from AND date('2024-09-26') < s.to RETURN s.id AS duns, s.name AS name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70710-1644'})-[:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= s.from AND date('2024-09-26') < s.to RETURN s.id AS duns, s.name AS name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70710-1644'})-[:MADE_AT]->(s:Site) WHERE date('2024-09-26') >= s.from AND date('2024-09-26') < s.to RETURN s.id AS duns, s.name AS name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2357,
+    "output_tokens": 86,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.21,
+   "calls": [
+    {
+     "id": "af65f5d88",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'70710-1644'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'70710-1644'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'70710-1644'}) RETURN p.name, p.generic, p.setid, p.route, p.dosage_form",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "p.generic",
+     "p.setid",
+     "p.route",
+     "p.dosage_form"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.name": "Verapamil Hydrochloride",
+      "p.generic": "Verapamil Hydrochloride",
+      "p.setid": "c87c7f7e-cdf5-42c7-a831-a7515d2d51d6",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION"
+     }
+    ],
+    "rows_sha256": "d0979dbdb04f0940e2fcaa3085664825b0596e9b9e8665d9dccb765f13c1a74d"
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2657,
+    "output_tokens": 114,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.24,
+   "calls": [
+    {
+     "id": "ef1fd4744",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'70710-1644'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'70710-1644'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'70710-1644'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "s.id": "S873671928",
+      "s.name": "Zydus Lifesciences Limited"
+     },
+     {
+      "s.id": "S873671928",
+      "s.name": "Zydus Lifesciences Limited"
+     },
+     {
+      "s.id": "S873671928",
+      "s.name": "Zydus Lifesciences Limited"
+     }
+    ],
+    "rows_sha256": "561a67e05d1682273c256acf8b37e001e453fba39038603f217014a11219c2a6"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2920,
+    "output_tokens": 87,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.21,
+   "calls": [
+    {
+     "id": "d7c182a36",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event {name:'helene-2024'})-[:HIT]->(s:Site) RETURN s.id, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event {name:'helene-2024'})-[:HIT]->(s:Site) RETURN s.id, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event {name:'helene-2024'})-[:HIT]->(s:Site) RETURN s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Event without a range index on (:Event {name})",
+      "remedy": "CREATE INDEX relate_Event__name FOR (n:Event) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3217,
+    "output_tokens": 73,
+    "reasoning_tokens_in_output": 30,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "7a7c922a5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event) RETURN e.name, e.date"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event) RETURN e.name, e.date"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event) RETURN e.name, e.date",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.name",
+     "e.date"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26"
+     },
+     {
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19"
+     }
+    ],
+    "rows_sha256": "6cd3f908ff64be18a751a8c3eb1511be8b0125b2b596d33f1e692b82676965c6"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3441,
+    "output_tokens": 139,
+    "reasoning_tokens_in_output": 86,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "0e240a4c9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'Helene' RETURN e.name, e.date"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'Helene' RETURN e.name, e.date"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'Helene' RETURN e.name, e.date",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.name",
+     "e.date"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26"
+     }
+    ],
+    "rows_sha256": "e7cf4d861d203964003c77f03d5b49b1b35a92ecdec7ec4701255c07dd7963c8"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3653,
+    "output_tokens": 97,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "0df2671e2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[:HIT]->(s:Site) RETURN e.name, s.id, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[:HIT]->(s:Site) RETURN e.name, s.id, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[:HIT]->(s:Site) RETURN e.name, s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.name",
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "s.id": "S059140764",
+      "s.name": "Baxter Healthcare Corporation"
+     },
+     {
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "s.id": "S093132819",
+      "s.name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "80d09ac6f818864ff19c742fa141112d046cc4f99b05abd35ccc56e2bad51983"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3913,
+    "output_tokens": 474,
+    "reasoning_tokens_in_output": 392,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "40b8501e0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN ['S873671928','S059140764'] RETURN s.id AS duns, r.id AS registrant_id, r.name AS registrant_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN ['S873671928','S059140764'] RETURN s.id AS duns, r.id AS registrant_id, r.name AS registrant_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN ['S873671928','S059140764'] RETURN s.id AS duns, r.id AS registrant_id, r.name AS registrant_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "registrant_id",
+     "registrant_name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "S059140764",
+      "registrant_id": "R005083209",
+      "registrant_name": "Baxter Healthcare Corporation"
+     },
+     {
+      "duns": "S873671928",
+      "registrant_id": "R873671928",
+      "registrant_name": "Zydus Lifesciences Limited"
+     }
+    ],
+    "rows_sha256": "136de7b6b8478cbd96edf6b5f006d016cbcad056082b6dac0bc69f71ec4b3c79"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4224,
+    "output_tokens": 261,
+    "reasoning_tokens_in_output": 207,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.32,
+   "calls": [
+    {
+     "id": "1240584f0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'70710-1644'})-[:IS]->(d:Drug) RETURN d.id, d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'70710-1644'})-[:IS]->(d:Drug) RETURN d.id, d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'70710-1644'})-[:IS]->(d:Drug) RETURN d.id, d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "d.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.id": "VERAPAMIL|INJ",
+      "d.name": "VERAPAMIL"
+     }
+    ],
+    "rows_sha256": "f8ee57a7b81d7d72569c0c366bb3e62f2fa2d878a3e9d66d3edcf3e450c7d126"
+   },
+   "ms": 6.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 4445,
+    "output_tokens": 404,
+    "reasoning_tokens_in_output": 274,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "8fb9d22b0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nRETURN p.id AS ndc, s.id AS duns, s.name AS site_name, ma.from, ma.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nRETURN p.id AS ndc, s.id AS duns, s.name AS site_name, ma.from, ma.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nRETURN p.id AS ndc, s.id AS duns, s.name AS site_name, ma.from, ma.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "duns",
+     "site_name",
+     "ma.from",
+     "ma.to"
+    ],
+    "row_count": 22,
+    "rows": [
+     {
+      "ndc": "70771-1602",
+      "duns": "S873671928",
+      "site_name": "Zydus Lifesciences Limited",
+      "ma.from": "2022-11-08",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "70771-1601",
+      "duns": "S873671928",
+      "site_name": "Zydus Lifesciences Limited",
+      "ma.from": "2022-11-08",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "70756-606",
+      "duns": "S916512493",
+      "site_name": "Mankind Pharma Limited",
+      "ma.from": "2023-02-08",
+      "ma.to": "2026-07-13"
+     },
+     {
+      "ndc": "70756-605",
+      "duns": "S916512493",
+      "site_name": "Mankind Pharma Limited",
+      "ma.from": "2023-02-08",
+      "ma.to": "2026-07-13"
+     },
+     {
+      "ndc": "70710-1937",
+      "duns": "S873671928",
+      "site_name": "Zydus Lifesciences Limited",
+      "ma.from": "2023-10-23",
+      "ma.to": "2024-12-09"
+     },
+     {
+      "ndc": "70710-1643",
+      "duns": "S873671928",
+      "site_name": "Zydus Lifesciences Limited",
+      "ma.from": "2023-11-13",
+      "ma.to": "2024-12-09"
+     },
+     {
+      "ndc": "70069-273",
+      "duns": "S677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "ma.from": "2023-03-17",
+      "ma.to": "2026-07-06"
+     },
+     {
+      "ndc": "70069-272",
+      "duns": "S677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "ma.from": "2023-03-17",
+      "ma.to": "2026-07-06"
+     },
+     {
+      "ndc": "70069-271",
+      "duns": "S677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "ma.from": "2023-03-17",
+      "ma.to": "2026-07-06"
+     },
+     {
+      "ndc": "68083-448",
+      "duns": "S858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ma.from": "2020-10-20",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "68083-447",
+      "duns": "S858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ma.from": "2020-10-20",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "65145-114",
+      "duns": "S650744670",
+      "site_name": "Caplin Steriles Limited",
+      "ma.from": "2020-05-01",
+      "ma.to": "2024-10-04"
+     },
+     {
+      "ndc": "65145-113",
+      "duns": "S650744670",
+      "site_name": "Caplin Steriles Limited",
+      "ma.from": "2020-05-01",
+      "ma.to": "2024-10-04"
+     },
+     {
+      "ndc": "55150-343",
+      "duns": "S650498244",
+      "site_name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "ma.from": "2023-07-25",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "55150-342",
+      "duns": "S650498244",
+      "site_name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "ma.from": "2023-07-25",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "51754-0204",
+      "duns": "S831274399",
+      "site_name": "Exela Pharma Sciences, LLC",
+      "ma.from": "2017-02-01",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "51754-0203",
+      "duns": "S831274399",
+      "site_name": "Exela Pharma Sciences, LLC",
+      "ma.from": "2021-09-16",
+      "ma.to": "9999-12-31"
+     },
+     {
+      "ndc": "42571-313",
+      "duns": "S677600482",
+      "site_name": "Micro Labs Limited",
+      "ma.from": "2019-04-24",
+      "ma.to": "2026-08-20"
+     },
+     {
+      "ndc": "0409-4011",
+      "duns": "S093132819",
+      "site_name": "Hospira, Inc.",
+      "ma.from": "2022-05-25",
+      "ma.to": "2024-11-11"
+     },
+     {
+      "ndc": "0409-1144",
+      "duns": "S860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "ma.from": "2024-07-31",
+      "ma.to": "2024-10-24"
+     },
+     {
+      "ndc": "0409-1144",
+      "duns": "S093132819",
+      "site_name": "Hospira, Inc.",
+      "ma.from": "2024-07-31",
+      "ma.to": "2024-10-24"
+     },
+     {
+      "ndc": "0409-1144",
+      "duns": "S093132819",
+      "site_name": "Hospira, Inc.",
+      "ma.from": "2022-05-25",
+      "ma.to": "2024-11-11"
+     }
+    ],
+    "rows_sha256": "fdc9c5473f3a1d589632fb3c7b3c3e9149002fe9e5928ecc0eaedbb52261e3b6"
+   },
+   "ms": 6.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 6045,
+    "output_tokens": 465,
+    "reasoning_tokens_in_output": 290,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.43,
+   "calls": [
+    {
+     "id": "083ee66d7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'VERAPAMIL|INJ'}), (p)-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nWITH p.id AS ndc, s.id AS duns, s.name AS site_name, ma.from AS from, ma.to AS to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN ndc, duns, site_name, r.id AS registrant_id, r.name AS registrant_name\nORDER BY ndc LIMIT 100"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 10,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'VERAPAMIL|INJ'}), (p)-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nWITH p.id AS ndc, s.id AS duns, s.name AS site_name, ma.from AS from, ma.to AS to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN ndc, duns, site_name, r.id AS registrant_id, r.name AS registrant_name\nORDER BY ndc LIMIT 100"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "",
+   "usage": {
+    "input_tokens": 6244,
+    "output_tokens": 713,
+    "reasoning_tokens_in_output": 658,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "389096527",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id:'S916512493'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id, r.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 11,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id:'S916512493'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id, r.name"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 12,
+   "text": "",
+   "usage": {
+    "input_tokens": 6329,
+    "output_tokens": 296,
+    "reasoning_tokens_in_output": 193,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "e30f6f928",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'70710-1644'})-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nRETURN s.id AS duns, s.name AS site_name, ma.from, ma.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 12,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'70710-1644'})-[ma:MADE_AT]->(s:Site)\nWHERE date('2024-09-26') >= ma.from AND date('2024-09-26') < ma.to\nRETURN s.id AS duns, s.name AS site_name, ma.from, ma.to"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 13,
+   "text": "",
+   "usage": {
+    "input_tokens": 6456,
+    "output_tokens": 372,
+    "reasoning_tokens_in_output": 309,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.48,
+   "calls": [
+    {
+     "id": "6c512d7af",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id:'S916512493'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS registrant_id, r.name AS registrant_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 13,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id:'S916512493'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS registrant_id, r.name AS registrant_name"
+   },
+   "refused": "budget"
+  }
+ ],
+ "final": null,
+ "outcome": "capped_budget",
+ "usage": {
+  "input_tokens": 57995,
+  "output_tokens": 4220,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-N05",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 19.19,
+ "backoff_wait_s": 14.0,
+ "cost_usd": 0.02346325,
+ "score": {
+  "qid": "test-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "VERAPAMIL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "capped_budget",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 57995,
+  "output_tokens": 4220,
+  "cost_usd": 0.02346325,
+  "wall_s": 19.19
+ }
+}

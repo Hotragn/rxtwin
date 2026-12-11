@@ -1,0 +1,225 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63539-252 (U.S. Pharmaceuticals). Would product 0069-2522 (Pfizer Laboratories Div Pfizer Inc) be an independent backup on 2024-09-26? Give the backup verdict for current product 63539-252 and candidate 0069-2522 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:51+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1531,
+    "output_tokens": 254,
+    "reasoning_tokens_in_output": 168,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.33,
+   "calls": [
+    {
+     "id": "0735bd31a",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, os\n# list product IDs for the two NDCs\nres = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('63539-252','0069-2522')\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, os\n# list product IDs for the two NDCs\nres = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('63539-252','0069-2522')\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, os\n# list product IDs for the two NDCs\nres = duckdb.sql(\"SELECT id, name, labeler_id FROM product WHERE id IN ('63539-252','0069-2522')\").df()\nprint(res)"
+    },
+    "rows": [
+     "          id      name  labeler_id\n0  0069-2522  Elrexfio  L134489525\n1  63539-252  Elrexfio  L829076905\n"
+    ],
+    "rows_sha256": "f9e355b5441b3cc9968dae8df1c642e6a5f489952663dfeedfdefa46f67e5995"
+   },
+   "ms": 8.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1806,
+    "output_tokens": 183,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "503d40c5d",
+     "name": "run_python",
+     "args": {
+      "code": "# query MADE_AT for product 63539-252 covering 2024-09-26\nquery = \"\"\"\nSELECT * FROM made_at WHERE product_id='63539-252' \n  AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(query).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# query MADE_AT for product 63539-252 covering 2024-09-26\nquery = \"\"\"\nSELECT * FROM made_at WHERE product_id='63539-252' \n  AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(query).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# query MADE_AT for product 63539-252 covering 2024-09-26\nquery = \"\"\"\nSELECT * FROM made_at WHERE product_id='63539-252' \n  AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(query).df())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                                   ops\n0  63539-252  S618054084  2023-08-17  2025-07-28  aa044060-5b4b-4692-bf0f-9a50e140b10e        1  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "32f35539f2f37dbe05fb3eeafdd35d33e1e97a63980ecdf6223fceafbb58368e"
+   },
+   "ms": 8.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2155,
+    "output_tokens": 148,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "c1c97ba97",
+     "name": "run_python",
+     "args": {
+      "code": "# query MADE_AT for product 0069-2522 on date\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0069-2522' AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# query MADE_AT for product 0069-2522 on date\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0069-2522' AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# query MADE_AT for product 0069-2522 on date\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0069-2522' AND from_date <= '2024-09-26' AND to_date > '2024-09-26'\").df())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                                   ops\n0  0069-2522  S618054084  2023-08-17  2025-07-16  f6fea598-ff58-4a20-b5e8-8a51f37d8beb        1  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "c66da47bd123b2f020ad5a1e241419a0fa57ad23925f086a1271ce9563c7d4a4"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2470,
+    "output_tokens": 283,
+    "reasoning_tokens_in_output": 199,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "3e7cf2117",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict for product 63539-252 with candidate 0069-2522 on 2024-09-26 is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S618054084"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict for product 63539-252 with candidate 0069-2522 on 2024-09-26 is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S618054084"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7962,
+  "output_tokens": 868,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.37,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0034376999999999997,
+ "score": {
+  "qid": "test-B07",
+  "pattern": "B_backup_verdict",
+  "cluster": "ELRANATAMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 7962,
+  "output_tokens": 868,
+  "cost_usd": 0.0034376999999999997,
+  "wall_s": 2.37
+ }
+}

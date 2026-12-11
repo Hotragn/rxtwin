@@ -1,0 +1,258 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-7517 (Hospira, Inc.). Would product 63323-824 (Fresenius Kabi USA, LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-7517 and candidate 63323-824 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:07+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 255,
+    "reasoning_tokens_in_output": 206,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "e9829f155",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "0409-7517",
+      "candidate_ndc": "63323-824",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "0409-7517",
+    "candidate_ndc": "63323-824",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0409-7517",
+     "candidate_ndc": "63323-824",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0409-7517",
+      "candidate_input": "63323-824",
+      "current_ndc": "0409-7517",
+      "current_labeler": "Hospira, Inc.",
+      "candidate_ndc": "63323-824",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2023-07-19",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "63323-824",
+        "label": "Product",
+        "name": "Dextrose"
+       },
+       {
+        "key": "S506719546",
+        "label": "Site",
+        "name": "Fresenius Kabi Deutschland GmbH"
+       },
+       {
+        "key": "R506719546",
+        "label": "Registrant",
+        "name": "Fresenius Kabi Deutschland GmbH"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-02-24",
+        "setid": "3b8f2692-4371-4f1a-95af-b41842131fdd",
+        "to": "2026-03-18",
+        "type": "MADE_AT",
+        "version": 4
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0409-7517",
+      "candidate_input": "63323-824",
+      "current_ndc": "0409-7517",
+      "current_labeler": "Hospira, Inc.",
+      "candidate_ndc": "63323-824",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2023-07-19",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0409-7517",
+        "label": "Product",
+        "name": "Dextrose"
+       },
+       {
+        "key": "S093132819",
+        "label": "Site",
+        "name": "Hospira, Inc."
+       },
+       {
+        "key": "R141588017",
+        "label": "Registrant",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2023-04-28",
+        "setid": "4ed365da-4e62-4329-c1b9-c197ab4fb6e1",
+        "to": "2024-04-15",
+        "type": "MADE_AT",
+        "version": 24
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "4a4787fb602511ddd26fb4c8eddccd1a27ce02989e6dc3f1895ab23344e8ca98",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The backup check for product 0409-7517 (Hospira, Inc.) and candidate 63323-824 (Fresenius Kabi USA, LLC) on 2023-07-19 results in NO_SHARED_SOURCE.\",\n  \"verdict\": \"NO_SHARED_SOURCE\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2975,
+    "output_tokens": 94,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.26,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3078,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 72,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "897dd4753",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup check for product 0409-7517 (Hospira, Inc.) and candidate 63323-824 (Fresenius Kabi USA, LLC) on 2023-07-19 results in NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup check for product 0409-7517 (Hospira, Inc.) and candidate 63323-824 (Fresenius Kabi USA, LLC) on 2023-07-19 results in NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8253,
+  "output_tokens": 516,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-B21",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.06,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00327555,
+ "score": {
+  "qid": "test-B21",
+  "pattern": "B_backup_verdict",
+  "cluster": "DEXTROSE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 8253,
+  "output_tokens": 516,
+  "cost_usd": 0.00327555,
+  "wall_s": 1.06
+ }
+}

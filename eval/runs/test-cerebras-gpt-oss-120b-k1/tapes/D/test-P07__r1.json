@@ -1,0 +1,175 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 463720681 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:32+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2017,
+    "output_tokens": 331,
+    "reasoning_tokens_in_output": 245,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "ff136c555",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nRETURN p.id AS ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nRETURN p.id AS ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to\nRETURN p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "ndc": "81826-001"
+     },
+     {
+      "ndc": "79672-613"
+     },
+     {
+      "ndc": "76297-006"
+     },
+     {
+      "ndc": "76297-001"
+     },
+     {
+      "ndc": "70512-841"
+     }
+    ],
+    "rows_sha256": "e4528f69a52276492393f1eca5013518f098be7ce85e241c7516af34306d5b07",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 44.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The products whose current label lists the plant with DUNS\u202f463720681 as a factory are:\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"81826-001\", \"79672-613\", \"76297-006\", \"76297-001\", \"70512-841\"],\n  \"count\": -1,\n  \"cited_keys\": [\"81826-001\", \"79672-613\", \"76297-006\", \"76297-001\", \"70512-841\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2421,
+    "output_tokens": 176,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.27,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "The answer has already been submitted.",
+   "usage": {
+    "input_tokens": 2556,
+    "output_tokens": 110,
+    "reasoning_tokens_in_output": 93,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.24,
+   "calls": []
+  }
+ ],
+ "final": {
+  "answer": "The answer has already been submitted.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "no_submit",
+ "usage": {
+  "input_tokens": 6994,
+  "output_tokens": 617,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.92,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0029106499999999994,
+ "score": {
+  "qid": "test-P07",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S463720681",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "no_submit",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6994,
+  "output_tokens": 617,
+  "cost_usd": 0.0029106499999999994,
+  "wall_s": 0.92
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 82511-004, 16729-295, 82511-005, 61703-600, 69339-367, 61703-262, 82511-006, 83831-142, 0703-4246, 54288-167, 60505-6282, 82511-003, 68083-190, 68083-193. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 854377573 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:23+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2027,
+    "output_tokens": 300,
+    "reasoning_tokens_in_output": 140,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "324647c11",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='854377573'\").df()\nprint(site)\nlinks = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='854377573')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(links)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='854377573'\").df()\nprint(site)\nlinks = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='854377573')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(links)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns='854377573'\").df()\nprint(site)\nlinks = duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='854377573')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(links)"
+    },
+    "rows": [
+     "           id       duns                        name country registrant_id\n0  S854377573  854377573  Teyro Labs Private Limited     IND    R854377573\n   product_id     site_id   from_date     to_date                                 setid  version                            ops\n0  60505-6282  S854377573  2024-01-08  9999-12-31  1c275825-0275-4c73-b650-e4c1519f13b8        2  [analysis, manufacture, pack]\n1   82511-003  S854377573  2023-08-25  2025-01-10  f64a0cbe-7fe3-407e-8933-21c30e1a1ebc        5  [analysis, manufacture, pack]\n2   82511-004  S854377573  2023-08-25  2025-01-10  f64a0cbe-7fe3-407e-8933-21c30e1a1ebc        5  [analysis, manufacture, pack]\n3   82511-005  S854377573  2023-08-25  2025-01-10  f64a0cbe-7fe3-407e-8933-21c30e1a1ebc        5  [analysis, manufacture, pack]\n4   82511-006  S854377573  2023-08-25  2025-01-10  f64a0cbe-7fe3-407e-8933-21c30e1a1ebc        5  [analysis, manufacture, pack]\n"
+    ],
+    "rows_sha256": "d6482344432ce259483887fc17947f351473b68a24abdabec3278fdb8c4e8ac7"
+   },
+   "ms": 18.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2968,
+    "output_tokens": 860,
+    "reasoning_tokens_in_output": 468,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.66,
+   "calls": [
+    {
+     "id": "db32ce58c",
+     "name": "run_python",
+     "args": {
+      "code": "ndcs = ['82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193']\nhit = ['60505-6282','82511-003','82511-004','82511-005','82511-006']\nprod = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193')\").df()\nprint(prod)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "ndcs = ['82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193']\nhit = ['60505-6282','82511-003','82511-004','82511-005','82511-006']\nprod = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193')\").df()\nprint(prod)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "ndcs = ['82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193']\nhit = ['60505-6282','82511-003','82511-004','82511-005','82511-006']\nprod = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('82511-004','16729-295','82511-005','61703-600','69339-367','61703-262','82511-006','83831-142','0703-4246','54288-167','60505-6282','82511-003','68083-190','68083-193')\").df()\nprint(prod)"
+    },
+    "rows": [
+     "            id         name\n0    0703-4246  Carboplatin\n1    16729-295  Carboplatin\n2    54288-167  CARBOPLATIN\n3   60505-6282  CARBOPLATIN\n4    61703-262  Carboplatin\n5    61703-600  Carboplatin\n6    68083-190  CARBOPLATIN\n7    68083-193  CARBOPLATIN\n8    69339-367  CARBOPLATIN\n9    82511-003  CARBOPLATIN\n10   82511-004  CARBOPLATIN\n11   82511-005  CARBOPLATIN\n12   82511-006  CARBOPLATIN\n13   83831-142       KYXATA\n"
+    ],
+    "rows_sha256": "8aa8c3a18542d0206d610a17973d7cefa302a6f13f35b924538789e2187a1b4d"
+   },
+   "ms": 9.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4100,
+    "output_tokens": 535,
+    "reasoning_tokens_in_output": 212,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.74,
+   "calls": [
+    {
+     "id": "978e032fd",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2024-09-26, five of the listed products had a label in force naming the plant with DUNS 854377573 (Teyro Labs Private Limited) as a factory (manufacture operation): 82511-003, 82511-004, 82511-005, 82511-006, and 60505-6282.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "82511-003",
+       "82511-004",
+       "82511-005",
+       "82511-006",
+       "60505-6282",
+       "854377573"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2024-09-26, five of the listed products had a label in force naming the plant with DUNS 854377573 (Teyro Labs Private Limited) as a factory (manufacture operation): 82511-003, 82511-004, 82511-005, 82511-006, and 60505-6282.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "82511-003",
+   "82511-004",
+   "82511-005",
+   "82511-006",
+   "60505-6282",
+   "854377573"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9095,
+  "output_tokens": 1695,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2dev-L01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.92,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.0115296,
+ "score": {
+  "qid": "v2dev-L01",
+  "pattern": "L_list_check",
+  "cluster": "site:S854377573",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9095,
+  "output_tokens": 1695,
+  "cost_usd": 0.0115296,
+  "wall_s": 9.92
+ }
+}

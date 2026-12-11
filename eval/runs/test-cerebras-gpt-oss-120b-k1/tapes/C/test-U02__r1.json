@@ -1,0 +1,319 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0264-7750 (B. Braun Medical Inc.) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:35+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1490,
+    "output_tokens": 362,
+    "reasoning_tokens_in_output": 208,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "9c849b354",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# Ensure tables are in DuckDB\n# Query made_at for product 0264-7750 active today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '0264-7750'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# Ensure tables are in DuckDB\n# Query made_at for product 0264-7750 active today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '0264-7750'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# Ensure tables are in DuckDB\n# Query made_at for product 0264-7750 active today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '0264-7750'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\"\""
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [site_id, name, country]\nIndex: []\n"
+    ],
+    "rows_sha256": "2db4812fc8979fd1d566acdb367df79b46edfc41b87bbc9e182d59319b50cb37"
+   },
+   "ms": 11.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1870,
+    "output_tokens": 123,
+    "reasoning_tokens_in_output": 64,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "20d42a984",
+     "name": "run_python",
+     "args": {
+      "code": "query = \"SELECT * FROM made_at WHERE product_id = '0264-7750'\"\nprint(duckdb.sql(query).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "query = \"SELECT * FROM made_at WHERE product_id = '0264-7750'\"\nprint(duckdb.sql(query).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "query = \"SELECT * FROM made_at WHERE product_id = '0264-7750'\"\nprint(duckdb.sql(query).df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "fb0b223953ba6a612d296ba70bcef829c10675ab980d8cac301fc1a92011e0b8"
+   },
+   "ms": 10.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2060,
+    "output_tokens": 144,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "4bff2b000",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"SELECT * FROM product WHERE id = '0264-7750'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"SELECT * FROM product WHERE id = '0264-7750'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"SELECT * FROM product WHERE id = '0264-7750'\").df())"
+    },
+    "rows": [
+     "          id              name                                                                    generic                                 setid          route          dosage_form  \\\n0  0264-7750  Lactated Ringers  Sodium Chloride, Sodium Lactate, Potassium Chloride, and Calcium Chloride  d3d29c8f-c326-4097-814a-7f4e08c67068  [INTRAVENOUS]  INJECTION, SOLUTION   \n\n  marketing_category  labeler_id                                                                       drug_id  \n0                NDA  L002397347  CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ  \n"
+    ],
+    "rows_sha256": "86b2c6ba0f19bf0b21a12953283e97e58a582d81bb16b312353f7dcebb27c5be"
+   },
+   "ms": 12.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2359,
+    "output_tokens": 166,
+    "reasoning_tokens_in_output": 114,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "ec1fdec03",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"SELECT * FROM labeler WHERE id = 'L002397347'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"SELECT * FROM labeler WHERE id = 'L002397347'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"SELECT * FROM labeler WHERE id = 'L002397347'\").df())"
+    },
+    "rows": [
+     "           id                   name       duns\n0  L002397347  B. Braun Medical Inc.  002397347\n"
+    ],
+    "rows_sha256": "2a457dbd1a187f51828abf330102638492b6b12afedb92d772e7c72f01f36fa9"
+   },
+   "ms": 9.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 2533,
+    "output_tokens": 224,
+    "reasoning_tokens_in_output": 156,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "ee51773f3",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '0264-7750'\").df()\nprint('count', len(df))\nprint(df.head())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '0264-7750'\").df()\nprint('count', len(df))\nprint(df.head())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '0264-7750'\").df()\nprint('count', len(df))\nprint(df.head())"
+    },
+    "rows": [
+     "count 0\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "8eb74fa1991410bafae8b8d01b94399ea2e0fb42f3d4aa91e0cb6167f1aadc0f"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "{\n  \"answer\": \"The label in force today for product 0264-7750 does not list any factories (no MADE_AT entries).\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"No MADE_AT rows for product 0264-7750 covering today's date, so no factories are listed.\"\n}",
+   "usage": {
+    "input_tokens": 2752,
+    "output_tokens": 217,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 31.26,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 2831,
+    "output_tokens": 190,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "723592373",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today for product 0264-7750 does not list any factories (no MADE_AT entries).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today for product 0264-7750 does not list any factories (no MADE_AT entries).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15895,
+  "output_tokens": 1426,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-U02",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 33.32,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00663275,
+ "score": {
+  "qid": "test-U02",
+  "pattern": "U_abstain",
+  "cluster": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 15895,
+  "output_tokens": 1426,
+  "cost_usd": 0.00663275,
+  "wall_s": 33.32
+ }
+}

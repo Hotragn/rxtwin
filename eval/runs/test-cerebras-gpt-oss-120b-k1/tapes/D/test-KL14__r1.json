@@ -1,0 +1,1093 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug NITROPRUSSIDE|INJ? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:47+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2009,
+    "output_tokens": 165,
+    "reasoning_tokens_in_output": 93,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "97787062f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE|INJ'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE|INJ'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE|INJ'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler_id"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Drug without a range index on (:Drug {name})",
+      "remedy": "CREATE INDEX relate_Drug__name FOR (n:Drug) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 6.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2338,
+    "output_tokens": 58,
+    "reasoning_tokens_in_output": 14,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "1ecaf180d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) RETURN DISTINCT d.name LIMIT 20"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) RETURN DISTINCT d.name LIMIT 20"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) RETURN DISTINCT d.name LIMIT 20",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.name"
+    ],
+    "row_count": 20,
+    "rows": [
+     {
+      "d.name": "1 2 DIPALMITOYL SN GLYCERO 3 PHOSPHO + DISTEAROYLPHOSPHATIDYLCHOLINE DL + SULFUR HEXAFLUORIDE"
+     },
+     {
+      "d.name": "68GA DOTATATE"
+     },
+     {
+      "d.name": "ABALOPARATIDE"
+     },
+     {
+      "d.name": "ABATACEPT"
+     },
+     {
+      "d.name": "ACETAMINOPHEN + IBUPROFEN"
+     },
+     {
+      "d.name": "ACETAMINOPHEN"
+     },
+     {
+      "d.name": "ACETAZOLAMIDE"
+     },
+     {
+      "d.name": "ACETIC ACID"
+     },
+     {
+      "d.name": "ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + TAURINE + THREONINE + TRYPTOPHAN + TYROSINE + VALINE"
+     },
+     {
+      "d.name": "ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + THREONINE + TRYPTOPHAN + VALINE"
+     },
+     {
+      "d.name": "ACETYLCYSTEINE"
+     },
+     {
+      "d.name": "ACYCLOVIR"
+     },
+     {
+      "d.name": "ADALIMUMAB AACF"
+     },
+     {
+      "d.name": "ADALIMUMAB RYVK"
+     },
+     {
+      "d.name": "ADALIMUMAB"
+     },
+     {
+      "d.name": "ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CHLORIDE + SODIUM CITRATE"
+     },
+     {
+      "d.name": "ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CITRATE"
+     },
+     {
+      "d.name": "ADENINE + DEXTROSE"
+     },
+     {
+      "d.name": "ADENINE + DIBASIC + INOSINE + MONOBASIC + PYRUVATE"
+     },
+     {
+      "d.name": "ADENOSINE"
+     }
+    ],
+    "rows_sha256": "8add06478a092f9e5ab6a68a42965dfff15aeda1617a5693fe3317ed7c86ac9a"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2996,
+    "output_tokens": 116,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.31,
+   "calls": [
+    {
+     "id": "0c5745981",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.name": "NITROPRUSSIDE"
+     }
+    ],
+    "rows_sha256": "6a2c13f2d3d616d2339cba1624c2c82746c0677fdc5ab7c251fb7e28d9fedba3"
+   },
+   "ms": 9.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3190,
+    "output_tokens": 104,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.22,
+   "calls": [
+    {
+     "id": "b19a2e354",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) WHERE d.name = 'NITROPRUSSIDE|INJ' RETURN d"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) WHERE d.name = 'NITROPRUSSIDE|INJ' RETURN d"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) WHERE d.name = 'NITROPRUSSIDE|INJ' RETURN d",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Drug without a range index on (:Drug {name})",
+      "remedy": "CREATE INDEX relate_Drug__name FOR (n:Drug) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3469,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "a0168f4e4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug)-[:IS]-(p:Product) WHERE d.name = 'NITROPRUSSIDE' RETURN DISTINCT p.id AS ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug)-[:IS]-(p:Product) WHERE d.name = 'NITROPRUSSIDE' RETURN DISTINCT p.id AS ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug)-[:IS]-(p:Product) WHERE d.name = 'NITROPRUSSIDE' RETURN DISTINCT p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 21,
+    "rows": [
+     {
+      "ndc": "75907-290"
+     },
+     {
+      "ndc": "72485-105"
+     },
+     {
+      "ndc": "71839-120"
+     },
+     {
+      "ndc": "70436-207"
+     },
+     {
+      "ndc": "70436-206"
+     },
+     {
+      "ndc": "70436-205"
+     },
+     {
+      "ndc": "70436-028"
+     },
+     {
+      "ndc": "70121-1189"
+     },
+     {
+      "ndc": "70069-261"
+     },
+     {
+      "ndc": "67457-999"
+     },
+     {
+      "ndc": "67457-839"
+     },
+     {
+      "ndc": "65145-101"
+     },
+     {
+      "ndc": "55150-320"
+     },
+     {
+      "ndc": "51754-1029"
+     },
+     {
+      "ndc": "51754-1006"
+     },
+     {
+      "ndc": "43598-587"
+     },
+     {
+      "ndc": "42571-265"
+     },
+     {
+      "ndc": "14335-134"
+     },
+     {
+      "ndc": "14335-133"
+     },
+     {
+      "ndc": "14335-132"
+     },
+     {
+      "ndc": "14335-131"
+     }
+    ],
+    "rows_sha256": "cfb0b8108a05f3ef9d47c55574f5243ae276e9d4227b19cda44a97c01db297ed",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Drug without a range index on (:Drug {name})",
+      "remedy": "CREATE INDEX relate_Drug__name FOR (n:Drug) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3981,
+    "output_tokens": 184,
+    "reasoning_tokens_in_output": 129,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "d9343383e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN DISTINCT d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN DISTINCT d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN DISTINCT d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.name": "NITROPRUSSIDE"
+     }
+    ],
+    "rows_sha256": "6a2c13f2d3d616d2339cba1624c2c82746c0677fdc5ab7c251fb7e28d9fedba3"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 4177,
+    "output_tokens": 87,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.37,
+   "calls": [
+    {
+     "id": "0ba9cbbc6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) WHERE d.name ENDS WITH '|INJ' RETURN d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) WHERE d.name ENDS WITH '|INJ' RETURN d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) WHERE d.name ENDS WITH '|INJ' RETURN d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 4349,
+    "output_tokens": 56,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.26,
+   "calls": [
+    {
+     "id": "c4fe1305f",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 319.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 5273,
+    "output_tokens": 252,
+    "reasoning_tokens_in_output": 198,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.48,
+   "calls": [
+    {
+     "id": "16ec71c0f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug) WHERE d.name CONTAINS 'NITROPRUSSIDE' RETURN d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.name": "NITROPRUSSIDE"
+     }
+    ],
+    "rows_sha256": "6a2c13f2d3d616d2339cba1624c2c82746c0677fdc5ab7c251fb7e28d9fedba3"
+   },
+   "ms": 10.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 5467,
+    "output_tokens": 244,
+    "reasoning_tokens_in_output": 175,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.43,
+   "calls": [
+    {
+     "id": "95b60d7cb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {name: 'NITROPRUSSIDE'})<-[:IS]-(p:Product)<-[:LABELS]-(l:Labeler) RETURN DISTINCT l.id AS labeler_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler_id"
+    ],
+    "row_count": 12,
+    "rows": [
+     {
+      "labeler_id": "L802315887"
+     },
+     {
+      "labeler_id": "L098405973"
+     },
+     {
+      "labeler_id": "L081499296"
+     },
+     {
+      "labeler_id": "L039452765"
+     },
+     {
+      "labeler_id": "L827748190"
+     },
+     {
+      "labeler_id": "L079947873"
+     },
+     {
+      "labeler_id": "L790384502"
+     },
+     {
+      "labeler_id": "L650744670"
+     },
+     {
+      "labeler_id": "L968961354"
+     },
+     {
+      "labeler_id": "L831274399"
+     },
+     {
+      "labeler_id": "L862174955"
+     },
+     {
+      "labeler_id": "L654561638"
+     }
+    ],
+    "rows_sha256": "704789e4df0abaa6d1a99f354d58a29485cc342d5cdf8842780bf32a7b6b8918",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Drug without a range index on (:Drug {name})",
+      "remedy": "CREATE INDEX relate_Drug__name FOR (n:Drug) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 12,\n  \"cited_keys\": [\"L802315887\",\"L098405973\",\"L081499296\",\"L039452765\",\"L827748190\",\"L079947873\",\"L790384502\",\"L650744670\",\"L968961354\",\"L831274399\",\"L862174955\",\"L654561638\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 5918,
+    "output_tokens": 133,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 2.34,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "",
+   "usage": {
+    "input_tokens": 5980,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 51,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "fe6d5d514",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 12,
+      "cited_keys": [
+       "L802315887",
+       "L098405973",
+       "L081499296",
+       "L039452765",
+       "L827748190",
+       "L079947873",
+       "L790384502",
+       "L650744670",
+       "L968961354",
+       "L831274399",
+       "L862174955",
+       "L654561638"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 12,
+  "cited_keys": [
+   "L802315887",
+   "L098405973",
+   "L081499296",
+   "L039452765",
+   "L827748190",
+   "L079947873",
+   "L790384502",
+   "L650744670",
+   "L968961354",
+   "L831274399",
+   "L862174955",
+   "L654561638"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 49147,
+  "output_tokens": 1666,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-KL14",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 17.78,
+ "backoff_wait_s": 13.0,
+ "cost_usd": 0.01845095,
+ "score": {
+  "qid": "test-KL14",
+  "pattern": "K_lookup",
+  "cluster": "NITROPRUSSIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 12,
+  "cited_valid": 12,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 49147,
+  "output_tokens": 1666,
+  "cost_usd": 0.01845095,
+  "wall_s": 17.78
+ }
+}

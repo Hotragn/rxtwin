@@ -1,0 +1,269 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70436-089 (Slate Run Pharmaceuticals, LLC). Would product 63323-315 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 70436-089 and candidate 63323-315 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:34+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1518,
+    "output_tokens": 468,
+    "reasoning_tokens_in_output": 321,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "4c348ae61",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# Query factories for product 70436-089 and 63323-315 on today 2026-12-10\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089', '63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf = duckdb.sql(query, {'today': today}).df()\nprint(df)\n\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# Query factories for product 70436-089 and 63323-315 on today 2026-12-10\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089', '63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf = duckdb.sql(query, {'today': today}).df()\nprint(df)\n\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# Query factories for product 70436-089 and 63323-315 on today 2026-12-10\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089', '63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf = duckdb.sql(query, {'today': today}).df()\nprint(df)\n\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 12)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 12)\n"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2095,
+    "output_tokens": 130,
+    "reasoning_tokens_in_output": 10,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.35,
+   "calls": [
+    {
+     "id": "5e1287acf",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday='2026-12-10'\nsql=\"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf=duckdb.sql(sql,{'today':today}).df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday='2026-12-10'\nsql=\"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf=duckdb.sql(sql,{'today':today}).df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday='2026-12-10'\nsql=\"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= $today AND $today < to_date\n\"\"\"\ndf=duckdb.sql(sql,{'today':today}).df()\nprint(df)\n"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 9, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2593,
+    "output_tokens": 165,
+    "reasoning_tokens_in_output": 51,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.44,
+   "calls": [
+    {
+     "id": "162f5b6da",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date\nFROM made_at\nWHERE product_id IN ('70436-089','63323-315')\n  AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date\n0  63323-315  S023648251  2026-02-12  9999-12-31\n1  63323-315  S023648251  2026-02-12  9999-12-31\n2  63323-315  S840771732  2026-02-12  9999-12-31\n3  63323-315  S840771732  2026-02-12  9999-12-31\n"
+    ],
+    "rows_sha256": "a8732ba5580ec71a47d5cf9990a1ef44877ad55d062f5dbf293e24ee50aba974"
+   },
+   "ms": 38.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2991,
+    "output_tokens": 133,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "b3360d2f5",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id FROM made_at WHERE product_id='70436-089' AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id FROM made_at WHERE product_id='70436-089' AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, site_id FROM made_at WHERE product_id='70436-089' AND from_date <= '2026-12-10' AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(query).df())\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id]\nIndex: []\n"
+    ],
+    "rows_sha256": "4c7f7280d2aa9c096fe4d5ffe4c896ff2d6ab742ddb2de1c64da8c8c59d9db7b"
+   },
+   "ms": 8.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3253,
+    "output_tokens": 155,
+    "reasoning_tokens_in_output": 80,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "28b7ac6ff",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN because product 70436-089 has no factory listed on its current label.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "70436-089"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN because product 70436-089 has no factory listed on its current label.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "70436-089"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12450,
+  "output_tokens": 1051,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 2,
+ "qid": "test-B23",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.93,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.00514575,
+ "score": {
+  "qid": "test-B23",
+  "pattern": "B_backup_verdict",
+  "cluster": "GANCICLOVIR|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 2,
+  "input_tokens": 12450,
+  "output_tokens": 1051,
+  "cost_usd": 0.00514575,
+  "wall_s": 7.93
+ }
+}

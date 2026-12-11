@@ -1,0 +1,184 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-620 (Fresenius Kabi USA, LLC). Would product 50090-6707 (A-S Medication Solutions) be an independent backup today? Give the backup verdict for current product 65219-620 and candidate 50090-6707 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:30:04+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1519,
+    "output_tokens": 701,
+    "reasoning_tokens_in_output": 523,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "34e80ef1b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, datetime\n# get factories for product 65219-620\nprod_a='65219-620'\nprod_b='50090-6707'\n# fetch product ids? product.id is NDC string\n# query MADE_AT for current date 2026-12-10\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN (?, ?) \n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.query(query, [prod_a, prod_b]).df()\nprint(df)\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, datetime\n# get factories for product 65219-620\nprod_a='65219-620'\nprod_b='50090-6707'\n# fetch product ids? product.id is NDC string\n# query MADE_AT for current date 2026-12-10\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN (?, ?) \n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.query(query, [prod_a, prod_b]).df()\nprint(df)\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, datetime\n# get factories for product 65219-620\nprod_a='65219-620'\nprod_b='50090-6707'\n# fetch product ids? product.id is NDC string\n# query MADE_AT for current date 2026-12-10\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN (?, ?) \n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.query(query, [prod_a, prod_b]).df()\nprint(df)\n\"\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import pandas as pd, duckdb, json, sys, datetime\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 1.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2155,
+    "output_tokens": 150,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "cf9e545ab",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nprod_a='65219-620'\nprod_b='50090-6707'\nsql = f\"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN ('{prod_a}','{prod_b}')\n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nprod_a='65219-620'\nprod_b='50090-6707'\nsql = f\"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN ('{prod_a}','{prod_b}')\n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nprod_a='65219-620'\nprod_b='50090-6707'\nsql = f\"\"\"\nSELECT product_id, site_id, from_date, to_date FROM made_at \nWHERE product_id IN ('{prod_a}','{prod_b}')\n  AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())\n"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date\n0  65219-620  S300206604  2026-01-14  9999-12-31\n"
+    ],
+    "rows_sha256": "629ea0303bca03df14a823eeb27c06dcfdae5d4982d276de376e18a1fa71095b"
+   },
+   "ms": 22.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2510,
+    "output_tokens": 265,
+    "reasoning_tokens_in_output": 215,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "4762e40f4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S300206604"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S300206604"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6184,
+  "output_tokens": 1116,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-B24",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.16,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0030013999999999996,
+ "score": {
+  "qid": "test-B24",
+  "pattern": "B_backup_verdict",
+  "cluster": "ADALIMUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 6184,
+  "output_tokens": 1116,
+  "cost_usd": 0.0030013999999999996,
+  "wall_s": 1.16
+ }
+}

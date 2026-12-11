@@ -1,0 +1,218 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug RETIFANLIMAB|INJ? Put the number in count.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:29:44+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2141,
+    "output_tokens": 115,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.22,
+   "calls": [
+    {
+     "id": "5d7f875a9",
+     "name": "find_product",
+     "args": {
+      "text": "RETIFANLIMAB|INJ",
+      "limit": 100
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "RETIFANLIMAB|INJ",
+    "limit": 100
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "RETIFANLIMAB|INJ",
+     "limit": 50
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "50881-006",
+      "name": "ZYNYZ",
+      "labeler": "Incyte Corporation",
+      "drug_id": "RETIFANLIMAB|INJ"
+     }
+    ],
+    "rows_sha256": "b5d7551d04ef99b01ac65f015266f9efc6fb219723ff88ed488c3ee965a522f4"
+   },
+   "ms": 75.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2330,
+    "output_tokens": 141,
+    "reasoning_tokens_in_output": 96,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.34,
+   "calls": [
+    {
+     "id": "ee1b4e97c",
+     "name": "find_product",
+     "args": {
+      "text": "RETIFANLIMAB",
+      "limit": 200
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "RETIFANLIMAB",
+    "limit": 200
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "RETIFANLIMAB",
+     "limit": 50
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "50881-006",
+      "name": "ZYNYZ",
+      "labeler": "Incyte Corporation",
+      "drug_id": "RETIFANLIMAB|INJ"
+     }
+    ],
+    "rows_sha256": "b5d7551d04ef99b01ac65f015266f9efc6fb219723ff88ed488c3ee965a522f4"
+   },
+   "ms": 64.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"There is 1 distinct labeler selling products of drug RETIFANLIMAB|INJ.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2513,
+    "output_tokens": 204,
+    "reasoning_tokens_in_output": 130,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.63,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2584,
+    "output_tokens": 148,
+    "reasoning_tokens_in_output": 80,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "ba14b35b9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is 1 distinct labeler selling products of drug RETIFANLIMAB|INJ.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is 1 distinct labeler selling products of drug RETIFANLIMAB|INJ.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9568,
+  "output_tokens": 608,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL02",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.58,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0038047999999999997,
+ "score": {
+  "qid": "test-KL02",
+  "pattern": "K_lookup",
+  "cluster": "RETIFANLIMAB|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9568,
+  "output_tokens": 608,
+  "cost_usd": 0.0038047999999999997,
+  "wall_s": 8.58
+ }
+}

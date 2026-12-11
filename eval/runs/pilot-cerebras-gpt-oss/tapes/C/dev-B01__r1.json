@@ -1,0 +1,137 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 82604-600 (Rayner Surgical Inc.). Would product 62225-600 (Omeros Corporation) be an independent backup today? Give the backup verdict for current product 82604-600 and candidate 62225-600 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:28:51+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1513,
+    "output_tokens": 414,
+    "reasoning_tokens_in_output": 222,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.73,
+   "calls": [
+    {
+     "id": "bcddb3c2d",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n\ntoday = '2026-12-10'\n# Query factories for product 82604-600\nfact_A = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='82604-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('A factories rows:', len(fact_A))\nprint(fact_A.head())\n# Query factories for product 62225-600\nfact_B = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='62225-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('B factories rows:', len(fact_B))\nprint(fact_B.head())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n\ntoday = '2026-12-10'\n# Query factories for product 82604-600\nfact_A = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='82604-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('A factories rows:', len(fact_A))\nprint(fact_A.head())\n# Query factories for product 62225-600\nfact_B = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='62225-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('B factories rows:', len(fact_B))\nprint(fact_B.head())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n\ntoday = '2026-12-10'\n# Query factories for product 82604-600\nfact_A = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='82604-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('A factories rows:', len(fact_A))\nprint(fact_A.head())\n# Query factories for product 62225-600\nfact_B = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id='62225-600' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('B factories rows:', len(fact_B))\nprint(fact_B.head())\n"
+    },
+    "rows": [
+     "A factories rows: 2\n  product_id     site_id   from_date     to_date                                 setid  version            ops\n0  82604-600  S079415560  2023-07-10  9999-12-31  f25d7a42-da2a-7310-e053-2995a90a590f        2  [manufacture]\n1  82604-600  S093132819  2023-07-10  9999-12-31  f25d7a42-da2a-7310-e053-2995a90a590f        2  [manufacture]\nB factories rows: 2\n  product_id     site_id   from_date     to_date                                 setid  version            ops\n0  62225-600  S079415560  2026-05-11  9999-12-31  21470688-4e81-4ea5-ac38-f72e10552e7e       16  [manufacture]\n1  62225-600  S093132819  2026-05-11  9999-12-31  21470688-4e81-4ea5-ac38-f72e10552e7e       16  [manufacture]\n"
+    ],
+    "rows_sha256": "49754503632ec842cbeb8cc5769613c196122a82373a10b5a2c3912c0dd48aeb"
+   },
+   "ms": 37.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2243,
+    "output_tokens": 239,
+    "reasoning_tokens_in_output": 186,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "cb8a62fc0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 3756,
+  "output_tokens": 653,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "dev-B01",
+ "run": 1,
+ "run_id": "pilot-cerebras-gpt-oss",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.96,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00180435,
+ "score": {
+  "qid": "dev-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "KETOROLAC + PHENYLEPHRINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 3756,
+  "output_tokens": 653,
+  "cost_usd": 0.00180435,
+  "wall_s": 4.96
+ }
+}

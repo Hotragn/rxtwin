@@ -1,0 +1,151 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct registrants have at least one site that a label in force today names as a factory? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:26+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1476,
+    "output_tokens": 450,
+    "reasoning_tokens_in_output": 323,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "9d521d884",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# query\nresult = duckdb.sql(\"\"\"\nSELECT COUNT(DISTINCT r.id) AS cnt\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nJOIN registrant r ON s.registrant_id = r.id\nWHERE ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\").df()\nprint(result)\nresult.iloc[0,0]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# query\nresult = duckdb.sql(\"\"\"\nSELECT COUNT(DISTINCT r.id) AS cnt\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nJOIN registrant r ON s.registrant_id = r.id\nWHERE ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\").df()\nprint(result)\nresult.iloc[0,0]"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# query\nresult = duckdb.sql(\"\"\"\nSELECT COUNT(DISTINCT r.id) AS cnt\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nJOIN registrant r ON s.registrant_id = r.id\nWHERE ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\").df()\nprint(result)\nresult.iloc[0,0]"
+    },
+    "rows": [
+     "   cnt\n0  284\n"
+    ],
+    "rows_sha256": "ffb1044e30fe658cdc2befa8db296883c042a250f09a70195f1259581d68299f"
+   },
+   "ms": 20.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 284,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 1791,
+    "output_tokens": 47,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.43,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 1847,
+    "output_tokens": 133,
+    "reasoning_tokens_in_output": 86,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "1ad3db7ba",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 284,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 284,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5114,
+  "output_tokens": 630,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KS07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.2,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0022623999999999995,
+ "score": {
+  "qid": "test-KS07",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5114,
+  "output_tokens": 630,
+  "cost_usd": 0.0022623999999999995,
+  "wall_s": 1.2
+ }
+}

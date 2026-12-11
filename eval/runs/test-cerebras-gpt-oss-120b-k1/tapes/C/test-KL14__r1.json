@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug NITROPRUSSIDE|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:43+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1474,
+    "output_tokens": 208,
+    "reasoning_tokens_in_output": 115,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "f75e56901",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, os\n# show some drug rows where name contains NITROPRUSSIDE\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE name LIKE '%NITROPRUSSIDE%' OR id LIKE '%NITROPRUSSIDE%' LIMIT 10\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, os\n# show some drug rows where name contains NITROPRUSSIDE\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE name LIKE '%NITROPRUSSIDE%' OR id LIKE '%NITROPRUSSIDE%' LIMIT 10\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, os\n# show some drug rows where name contains NITROPRUSSIDE\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE name LIKE '%NITROPRUSSIDE%' OR id LIKE '%NITROPRUSSIDE%' LIMIT 10\").df())"
+    },
+    "rows": [
+     "                  id           name\n0  NITROPRUSSIDE|INJ  NITROPRUSSIDE\n"
+    ],
+    "rows_sha256": "61bc68b5d566bc59045827a34eef428892b481f8d03099084f375bf0c5d33bb4"
+   },
+   "ms": 7.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1736,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 86,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "2822f5b20",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT DISTINCT labeler_id FROM product WHERE drug_id = 'NITROPRUSSIDE|INJ'\").df()\nprint(df)\nprint('count:', len(df))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT DISTINCT labeler_id FROM product WHERE drug_id = 'NITROPRUSSIDE|INJ'\").df()\nprint(df)\nprint('count:', len(df))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT DISTINCT labeler_id FROM product WHERE drug_id = 'NITROPRUSSIDE|INJ'\").df()\nprint(df)\nprint('count:', len(df))"
+    },
+    "rows": [
+     "    labeler_id\n0   L862174955\n1   L039452765\n2   L802315887\n3   L831274399\n4   L098405973\n5   L650744670\n6   L079947873\n7   L790384502\n8   L827748190\n9   L081499296\n10  L654561638\n11  L968961354\ncount: 12\n"
+    ],
+    "rows_sha256": "f265dcd5f020f41486fb17a236c7920d9cf2f6c2e2cbe7710d6d8087c5b99f72"
+   },
+   "ms": 9.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"The drug NITROPRUSSIDE|INJ is sold by 12 distinct labelers.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [],\n  \"count\": 12,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2022,
+    "output_tokens": 130,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 2.31,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2092,
+    "output_tokens": 84,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "42d3609a6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The drug NITROPRUSSIDE|INJ is sold by 12 distinct labelers.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 12,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The drug NITROPRUSSIDE|INJ is sold by 12 distinct labelers.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 12,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7324,
+  "output_tokens": 580,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL14",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 3.17,
+ "backoff_wait_s": 2.0,
+ "cost_usd": 0.0029983999999999996,
+ "score": {
+  "qid": "test-KL14",
+  "pattern": "K_lookup",
+  "cluster": "NITROPRUSSIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7324,
+  "output_tokens": 580,
+  "cost_usd": 0.0029983999999999996,
+  "wall_s": 3.17
+ }
+}

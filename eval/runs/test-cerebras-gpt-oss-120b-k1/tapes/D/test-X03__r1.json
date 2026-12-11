@@ -1,0 +1,237 @@
+{
+ "tape_version": 1,
+ "question": "Omidria (phenylephrine and ketorolac intraocular solution) was sold by Omeros to Rayner in Dec 2021, and labels exist under both companies. Of these products, 82604-600, 62225-600, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:43+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2079,
+    "output_tokens": 422,
+    "reasoning_tokens_in_output": 311,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "7af841f9d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= p.made_at_from AND date('2023-07-19') < p.made_at_to",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= p.made_at_from AND date('2023-07-19') < p.made_at_to",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= p.made_at_from AND date('2023-07-19') < p.made_at_to",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidClauseComposition: query must conclude with RETURN, FINISH, an update, or a unit subquery",
+    "rows": []
+   },
+   "ms": 72.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2351,
+    "output_tokens": 255,
+    "reasoning_tokens_in_output": 142,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "58ada291a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= r.from AND date('2023-07-19') < r.to\nRETURN p.id AS ndc",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= r.from AND date('2023-07-19') < r.to\nRETURN p.id AS ndc",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "UNWIND ['82604-600','62225-600'] AS ndc\nMATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site {duns: '093132819'})\nWHERE date('2023-07-19') >= r.from AND date('2023-07-19') < r.to\nRETURN p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "ndc": "82604-600"
+     },
+     {
+      "ndc": "62225-600"
+     }
+    ],
+    "rows_sha256": "d714341a32e6fddf0a40ee70a8cc58eb075b288ed569e766767cb9b2d269b351",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 403.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"Both NDCs 82604-600 and 62225-600 had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"82604-600\", \"62225-600\"],\n  \"count\": -1,\n  \"cited_keys\": [\"82604-600\", \"62225-600\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2777,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 39,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.38,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2893,
+    "output_tokens": 135,
+    "reasoning_tokens_in_output": 23,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "bae34937a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Both NDCs 82604-600 and 62225-600 had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Both NDCs 82604-600 and 62225-600 had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10100,
+  "output_tokens": 970,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-X03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.83,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0042625,
+ "score": {
+  "qid": "test-X03",
+  "pattern": "X_letter",
+  "cluster": "letter:omidria-two-labelers",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 10100,
+  "output_tokens": 970,
+  "cost_usd": 0.0042625,
+  "wall_s": 1.83
+ }
+}

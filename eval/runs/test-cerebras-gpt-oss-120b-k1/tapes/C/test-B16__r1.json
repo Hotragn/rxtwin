@@ -1,0 +1,229 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 55150-928 (Eugia US LLC). Would product 71288-129 (Meitheal Pharmaceuticals Inc.) be an independent backup today? Give the backup verdict for current product 55150-928 and candidate 71288-129 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:34:31+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1514,
+    "output_tokens": 334,
+    "reasoning_tokens_in_output": 269,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "7af3b742b",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# let's see sample data shapes\nprint('tables', [t for t in duckdb.execute(\"SHOW TABLES\").fetchall()])\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# let's see sample data shapes\nprint('tables', [t for t in duckdb.execute(\"SHOW TABLES\").fetchall()])\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# let's see sample data shapes\nprint('tables', [t for t in duckdb.execute(\"SHOW TABLES\").fetchall()])\n"
+    },
+    "rows": [
+     "tables [('drug',), ('event',), ('event_hit',), ('labeler',), ('made_at',), ('other_op',), ('product',), ('registrant',), ('site',), ('substitute',)]\n"
+    ],
+    "rows_sha256": "c04ffc970952efd1a2868f196515646e5df789e258475b39adb9efdccbabdf20"
+   },
+   "ms": 12.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1743,
+    "output_tokens": 293,
+    "reasoning_tokens_in_output": 193,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "1b71f00d6",
+     "name": "run_python",
+     "args": {
+      "code": "# Get product records\nprod_a = duckdb.sql(\"SELECT * FROM product WHERE id = '55150-928'\").df()\nprod_b = duckdb.sql(\"SELECT * FROM product WHERE id = '71288-129'\").df()\nprint('product A', prod_a)\nprint('product B', prod_b)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Get product records\nprod_a = duckdb.sql(\"SELECT * FROM product WHERE id = '55150-928'\").df()\nprod_b = duckdb.sql(\"SELECT * FROM product WHERE id = '71288-129'\").df()\nprint('product A', prod_a)\nprint('product B', prod_b)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Get product records\nprod_a = duckdb.sql(\"SELECT * FROM product WHERE id = '55150-928'\").df()\nprod_b = duckdb.sql(\"SELECT * FROM product WHERE id = '71288-129'\").df()\nprint('product A', prod_a)\nprint('product B', prod_b)\n"
+    },
+    "rows": [
+     "product A           id          name       generic                                 setid          route                                   dosage_form marketing_category  labeler_id           drug_id\n0  55150-928  DACTINOMYCIN  DACTINOMYCIN  5da55538-2602-4704-a9da-603c9f7ff7dc  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  L968961354  DACTINOMYCIN|INJ\nproduct B           id          name       generic                                 setid          route                                   dosage_form marketing_category  labeler_id           drug_id\n0  71288-129  Dactinomycin  Dactinomycin  2aaca42a-3b79-4151-a727-83253556a540  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  L080548348  DACTINOMYCIN|INJ\n"
+    ],
+    "rows_sha256": "ae892f690f560eafe2764a3c0b6eda725a8aaf825d4cb9e5d8ecb15b384a17fd"
+   },
+   "ms": 29.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2211,
+    "output_tokens": 291,
+    "reasoning_tokens_in_output": 138,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "d4da8661c",
+     "name": "run_python",
+     "args": {
+      "code": "# Get MADE_AT entries for product A and B on today\ntoday = '2026-12-10'\nma = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '55150-928' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmb = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '71288-129' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made_at A', ma)\nprint('Made_at B', mb)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Get MADE_AT entries for product A and B on today\ntoday = '2026-12-10'\nma = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '55150-928' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmb = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '71288-129' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made_at A', ma)\nprint('Made_at B', mb)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Get MADE_AT entries for product A and B on today\ntoday = '2026-12-10'\nma = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '55150-928' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nmb = duckdb.sql(f\"SELECT * FROM made_at WHERE product_id = '71288-129' AND from_date <= '{today}' AND to_date > '{today}'\").df()\nprint('Made_at A', ma)\nprint('Made_at B', mb)\n"
+    },
+    "rows": [
+     "Made_at A   product_id     site_id   from_date     to_date                                 setid  version                                              ops\n0  55150-928  S676159830  2024-06-19  9999-12-31  5da55538-2602-4704-a9da-603c9f7ff7dc        2  [analysis, label, manufacture, pack, sterilize]\n1  55150-928  S872201704  2024-06-19  9999-12-31  5da55538-2602-4704-a9da-603c9f7ff7dc        2                    [analysis, manufacture, pack]\nMade_at B   product_id     site_id   from_date     to_date                                 setid  version            ops\n0  71288-129  S529111185  2020-11-19  9999-12-31  2aaca42a-3b79-4151-a727-83253556a540        3  [manufacture]\n"
+    ],
+    "rows_sha256": "ed19f9a232ce481d2cd04f6820d160c781b6f50aa78ef8ba2208852de6f39450"
+   },
+   "ms": 36.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2798,
+    "output_tokens": 432,
+    "reasoning_tokens_in_output": 168,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 610.15,
+   "calls": [
+    {
+     "id": "7683d6a76",
+     "name": "run_python",
+     "args": {
+      "code": "site_ids = ['S676159830','S872201704','S529111185']\nsites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('sites', sites)\n# join registrant\nregs = duckdb.sql(f\"SELECT * FROM registrant WHERE duns IN (SELECT registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])}))\").df()\nprint('registrants', regs)\n# get registrant ids for each site\nsite_reg = site_ids\n# we can join via site.registrant_id\njoined = duckdb.sql(f\"SELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked FROM site s LEFT JOIN registrant r ON s.registrant_id = r.duns WHERE s.id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('joined', joined)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "site_ids = ['S676159830','S872201704','S529111185']\nsites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('sites', sites)\n# join registrant\nregs = duckdb.sql(f\"SELECT * FROM registrant WHERE duns IN (SELECT registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])}))\").df()\nprint('registrants', regs)\n# get registrant ids for each site\nsite_reg = site_ids\n# we can join via site.registrant_id\njoined = duckdb.sql(f\"SELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked FROM site s LEFT JOIN registrant r ON s.registrant_id = r.duns WHERE s.id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('joined', joined)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "site_ids = ['S676159830','S872201704','S529111185']\nsites = duckdb.sql(f\"SELECT * FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('sites', sites)\n# join registrant\nregs = duckdb.sql(f\"SELECT * FROM registrant WHERE duns IN (SELECT registrant_id FROM site WHERE id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])}))\").df()\nprint('registrants', regs)\n# get registrant ids for each site\nsite_reg = site_ids\n# we can join via site.registrant_id\njoined = duckdb.sql(f\"SELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked FROM site s LEFT JOIN registrant r ON s.registrant_id = r.duns WHERE s.id IN ({', '.join([f\"'{sid}'\" for sid in site_ids])})\").df()\nprint('joined', joined)\n"
+    },
+    "rows": [
+     "sites            id       duns                               name country registrant_id\n0  S529111185  529111185   Kindos Pharmaceuticals Co., Ltd.     CHN    R420792624\n1  S676159830  676159830         Mylan Laboratories Limited     IND    R117542494\n2  S872201704  872201704  EUGIA Pharma Specialities Limited     IND    R650804896\nregistrants Empty DataFrame\nColumns: [id, duns, name, masked]\nIndex: []\njoined       site_id registrant_id registrant_name  masked\n0  S676159830    R117542494            None    <NA>\n1  S872201704    R650804896            None    <NA>\n2  S529111185    R420792624            None    <NA>\n"
+    ],
+    "rows_sha256": "e268e18c4f97c94e90d9964ffedd4fad33f7d5c2b22c4e5d646756877139cb1e"
+   },
+   "ms": 454.4,
+   "truncated_for_model": false
+  }
+ ],
+ "final": null,
+ "outcome": "capped_time",
+ "usage": {
+  "input_tokens": 8266,
+  "output_tokens": 1350,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-B16",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 611.65,
+ "backoff_wait_s": 8.93,
+ "cost_usd": 0.0039056,
+ "score": {
+  "qid": "test-B16",
+  "pattern": "B_backup_verdict",
+  "cluster": "DACTINOMYCIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "capped_time",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 8266,
+  "output_tokens": 1350,
+  "cost_usd": 0.0039056,
+  "wall_s": 611.65
+ }
+}

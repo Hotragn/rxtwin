@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "On 2018-11-21, which factories did the label of product 67184-1005 (Qilu Pharmaceutical Co., Ltd.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:59:46+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1499,
+    "output_tokens": 448,
+    "reasoning_tokens_in_output": 325,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "d65d7c1a2",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# Query made_at for product 67184-1005 on date 2018-11-21\nquery = \"\"\"\nSELECT DISTINCT site_id\nFROM made_at\nWHERE product_id = '67184-1005'\n  AND from_date <= '2018-11-21' AND to_date > '2018-11-21'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# Query made_at for product 67184-1005 on date 2018-11-21\nquery = \"\"\"\nSELECT DISTINCT site_id\nFROM made_at\nWHERE product_id = '67184-1005'\n  AND from_date <= '2018-11-21' AND to_date > '2018-11-21'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# Query made_at for product 67184-1005 on date 2018-11-21\nquery = \"\"\"\nSELECT DISTINCT site_id\nFROM made_at\nWHERE product_id = '67184-1005'\n  AND from_date <= '2018-11-21' AND to_date > '2018-11-21'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+    },
+    "rows": [
+     "      site_id\n0  S421279342\n"
+    ],
+    "rows_sha256": "d415cf053a86a9d5ee5db0c8a1d7f37a2214fe4ee1d6911d4beb1ecdb650c266"
+   },
+   "ms": 12.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1817,
+    "output_tokens": 88,
+    "reasoning_tokens_in_output": 33,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "52ba73836",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id = 'S421279342'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id = 'S421279342'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM site WHERE id = 'S421279342'\").df()\nprint(df)"
+    },
+    "rows": [
+     "           id       duns                                                name country registrant_id\n0  S421279342  421279342  Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)     CHN    R653878256\n"
+    ],
+    "rows_sha256": "3cd1c01d19db95dc889efd53f5ff3749a9a389a57ce46229ed25438793f9522c"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2013,
+    "output_tokens": 185,
+    "reasoning_tokens_in_output": 102,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.27,
+   "calls": [
+    {
+     "id": "9ae9ea2df",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2018-11-21 named the factory with DUNS 421279342.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "421279342"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "421279342"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2018-11-21 named the factory with DUNS 421279342.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "421279342"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "421279342"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5329,
+  "output_tokens": 721,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H01",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.92,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.0024058999999999994,
+ "score": {
+  "qid": "test-H01",
+  "pattern": "H_dated_label",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5329,
+  "output_tokens": 721,
+  "cost_usd": 0.0024058999999999994,
+  "wall_s": 4.92
+ }
+}

@@ -1,0 +1,520 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7122 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:58:17+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2025,
+    "output_tokens": 208,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "e6c6b7935",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $today >= date(p.from) RETURN s.id AS duns, p.id AS ndc, p.name AS pname, s.name AS sname, p.setid AS setid, p.version AS version, p.from AS from, p.to AS to",
+      "parameters": {
+       "ndc": "71872-7122",
+       "today": "2026-12-10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $today >= date(p.from) RETURN s.id AS duns, p.id AS ndc, p.name AS pname, s.name AS sname, p.setid AS setid, p.version AS version, p.from AS from, p.to AS to",
+    "parameters": {
+     "ndc": "71872-7122",
+     "today": "2026-12-10"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s:Site) WHERE $today >= date(p.from) RETURN s.id AS duns, p.id AS ndc, p.name AS pname, s.name AS sname, p.setid AS setid, p.version AS version, p.from AS from, p.to AS to",
+     "parameters": {
+      "ndc": "71872-7122",
+      "today": "2026-12-10"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "ndc",
+     "pname",
+     "sname",
+     "setid",
+     "version",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2377,
+    "output_tokens": 173,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "668970007",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE date($today) >= date(r.from) AND date($today) < date(r.to) RETURN s.id AS duns, p.id AS ndc, r.from AS from, r.to AS to",
+      "parameters": {
+       "ndc": "71872-7122",
+       "today": "2026-12-10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE date($today) >= date(r.from) AND date($today) < date(r.to) RETURN s.id AS duns, p.id AS ndc, r.from AS from, r.to AS to",
+    "parameters": {
+     "ndc": "71872-7122",
+     "today": "2026-12-10"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) WHERE date($today) >= date(r.from) AND date($today) < date(r.to) RETURN s.id AS duns, p.id AS ndc, r.from AS from, r.to AS to",
+     "parameters": {
+      "ndc": "71872-7122",
+      "today": "2026-12-10"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "ndc",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2694,
+    "output_tokens": 118,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "e29aa104f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+      "parameters": {
+       "ndc": "71872-7122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+    "parameters": {
+     "ndc": "71872-7122"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+     "parameters": {
+      "ndc": "71872-7122"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2935,
+    "output_tokens": 93,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.23,
+   "calls": [
+    {
+     "id": "b5f3b10c7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc}) RETURN p.id, p.name, p.setid, p.from, p.to LIMIT 5",
+      "parameters": {
+       "ndc": "71872-7122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc}) RETURN p.id, p.name, p.setid, p.from, p.to LIMIT 5",
+    "parameters": {
+     "ndc": "71872-7122"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc}) RETURN p.id, p.name, p.setid, p.from, p.to LIMIT 5",
+     "parameters": {
+      "ndc": "71872-7122"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.setid",
+     "p.from",
+     "p.to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71872-7122",
+      "p.name": "Dexmedetomidine Hydrochloride",
+      "p.setid": "6937235f-ea25-4950-e053-2991aa0a9b74",
+      "p.from": null,
+      "p.to": null
+     }
+    ],
+    "rows_sha256": "6518c3ae7b8ec8baed5b890ea10d7921ff547bfb89c31c2f59085a2378436754"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3230,
+    "output_tokens": 209,
+    "reasoning_tokens_in_output": 115,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.31,
+   "calls": [
+    {
+     "id": "5665c39e8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version",
+      "parameters": {
+       "ndc": "71872-7122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version",
+    "parameters": {
+     "ndc": "71872-7122"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:MADE_AT]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version",
+     "parameters": {
+      "ndc": "71872-7122"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3502,
+    "output_tokens": 113,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "21516f01f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[r:OTHER_OP]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+      "parameters": {
+       "ndc": "71872-7122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[r:OTHER_OP]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+    "parameters": {
+     "ndc": "71872-7122"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[r:OTHER_OP]->(s:Site) RETURN s.id AS duns, r.from AS from, r.to AS to",
+     "parameters": {
+      "ndc": "71872-7122"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S601458529",
+      "from": "2023-05-24",
+      "to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "1c7fd2dbe77e56223010f8594ac79e8ce47a4b41cb32196fda7cb7337aee2817"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3771,
+    "output_tokens": 106,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "145d9b07e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s) RETURN s LIMIT 5",
+      "parameters": {
+       "ndc": "71872-7122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s) RETURN s LIMIT 5",
+    "parameters": {
+     "ndc": "71872-7122"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[:MADE_AT]->(s) RETURN s LIMIT 5",
+     "parameters": {
+      "ndc": "71872-7122"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "s"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3977,
+    "output_tokens": 250,
+    "reasoning_tokens_in_output": 188,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.29,
+   "calls": [
+    {
+     "id": "9b3d08e20",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "No factories named on the current label of product 71872-7122"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "No factories named on the current label of product 71872-7122"
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 24511,
+  "output_tokens": 1270,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "qid": "test-U04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.45,
+ "backoff_wait_s": 2.0,
+ "cost_usd": 0.009531350000000001,
+ "score": {
+  "qid": "test-U04",
+  "pattern": "U_abstain",
+  "cluster": "DEXMEDETOMIDINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "input_tokens": 24511,
+  "output_tokens": 1270,
+  "cost_usd": 0.009531350000000001,
+  "wall_s": 4.45
+ }
+}

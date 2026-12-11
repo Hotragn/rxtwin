@@ -1,0 +1,616 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-078 (Dr.Reddy's Laboratories Inc). Today, name the nearest independent source for 43598-078. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:56:32+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2047,
+    "output_tokens": 939,
+    "reasoning_tokens_in_output": 856,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.72,
+   "calls": [
+    {
+     "id": "d7b505730",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43598-078'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN s.id AS site_duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43598-078'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN s.id AS site_duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43598-078'})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN s.id AS site_duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2298,
+    "output_tokens": 170,
+    "reasoning_tokens_in_output": 106,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "185e375e0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43598-078'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id AS site_duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43598-078'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id AS site_duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43598-078'})-[r:MADE_AT]->(s:Site) RETURN r.from, r.to, s.id AS site_duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "site_duns"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "r.from": "2024-06-10",
+      "r.to": "9999-12-31",
+      "site_duns": "S675487682"
+     },
+     {
+      "r.from": "2023-06-07",
+      "r.to": "2024-06-10",
+      "site_duns": "S675487682"
+     }
+    ],
+    "rows_sha256": "b9faee3f2e9f96b5ef8c469216211663e06b4da8d913e25163167921a0d18467"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2587,
+    "output_tokens": 201,
+    "reasoning_tokens_in_output": 131,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "ff21351e9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S675487682'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS registrant_id, r.name AS registrant_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S675487682'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS registrant_id, r.name AS registrant_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S675487682'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id AS registrant_id, r.name AS registrant_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "registrant_id",
+     "registrant_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "registrant_id": "R650562841",
+      "registrant_name": "Dr. Reddy's Laboratories Limited"
+     }
+    ],
+    "rows_sha256": "440a2bd4829435aeb152cafbc73ed312fb0417fc225cc60029a2bb4fd1501746"
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2821,
+    "output_tokens": 140,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "d03303e96",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43598-078'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43598-078'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43598-078'})-[:IS]->(d:Drug) RETURN d.id AS drug_id, d.name AS drug_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "drug_id",
+     "drug_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "drug_id": "ENALAPRILAT|INJ",
+      "drug_name": "ENALAPRILAT"
+     }
+    ],
+    "rows_sha256": "9c2cc895a73cc2470747da84f4441e41a46f8c11dff1567c4ac924be0da2598c"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3052,
+    "output_tokens": 286,
+    "reasoning_tokens_in_output": 215,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "78d108aa9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ENALAPRILAT'})<-[:IS]-(p:Product) WHERE p.id <> '43598-078' RETURN p.id AS ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ENALAPRILAT'})<-[:IS]-(p:Product) WHERE p.id <> '43598-078' RETURN p.id AS ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ENALAPRILAT'})<-[:IS]-(p:Product) WHERE p.id <> '43598-078' RETURN p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 8.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3266,
+    "output_tokens": 155,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "f8b6575c6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug)<-[:IS]-(p:Product) WHERE d.id = 'ENALAPRILAT|INJ' AND p.id <> '43598-078' RETURN p.id AS ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug)<-[:IS]-(p:Product) WHERE d.id = 'ENALAPRILAT|INJ' AND p.id <> '43598-078' RETURN p.id AS ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug)<-[:IS]-(p:Product) WHERE d.id = 'ENALAPRILAT|INJ' AND p.id <> '43598-078' RETURN p.id AS ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "ndc": "51662-1477"
+     },
+     {
+      "ndc": "43598-169"
+     },
+     {
+      "ndc": "0143-9787"
+     },
+     {
+      "ndc": "0143-9786"
+     }
+    ],
+    "rows_sha256": "2fe3b896b4c424dcbd078aa4b8a1234ebb55a9ec754865ee65cbab19c26fd35f"
+   },
+   "ms": 3.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 3529,
+    "output_tokens": 300,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.45,
+   "calls": [
+    {
+     "id": "6c32429ea",
+     "name": "read_cypher",
+     "args": {
+      "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN ndc, s.id AS site_duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN ndc, s.id AS site_duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= s.from AND date('2026-12-10') < s.to RETURN ndc, s.id AS site_duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site_duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 3844,
+    "output_tokens": 277,
+    "reasoning_tokens_in_output": 177,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.32,
+   "calls": [
+    {
+     "id": "71e4b2305",
+     "name": "read_cypher",
+     "args": {
+      "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns, r.from, r.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns, r.from, r.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "UNWIND ['51662-1477','43598-169','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[r:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns, r.from, r.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site_duns",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "ndc": "43598-169",
+      "site_duns": "S675487682",
+      "r.from": "2024-06-10",
+      "r.to": "9999-12-31"
+     },
+     {
+      "ndc": "43598-169",
+      "site_duns": "S675487682",
+      "r.from": "2023-06-07",
+      "r.to": "2024-06-10"
+     }
+    ],
+    "rows_sha256": "cfd6fe1a636889ad7c370ff0355cd3f910d4366db2a75a62a6dd3a0ac21d1072"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4218,
+    "output_tokens": 273,
+    "reasoning_tokens_in_output": 185,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "c0aac79d8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "UNWIND ['51662-1477','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "UNWIND ['51662-1477','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "UNWIND ['51662-1477','0143-9787','0143-9786'] AS ndc MATCH (p:Product {id: ndc})-[:MADE_AT]->(s:Site) RETURN ndc, s.id AS site_duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site_duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 11.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 4471,
+    "output_tokens": 454,
+    "reasoning_tokens_in_output": 387,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "b4b89b8c0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ENALAPRILAT|INJ'})-[:SUBSTITUTE]-(d2:Drug) RETURN d2.id AS sub_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ENALAPRILAT|INJ'})-[:SUBSTITUTE]-(d2:Drug) RETURN d2.id AS sub_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ENALAPRILAT|INJ'})-[:SUBSTITUTE]-(d2:Drug) RETURN d2.id AS sub_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "sub_id"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 4677,
+    "output_tokens": 538,
+    "reasoning_tokens_in_output": 444,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "181d6deba",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for product 43598-078 on the current date.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "No other product of the same drug has a factory distinct from the current product, and there are no substitute drugs to consider."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for product 43598-078 on the current date.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "No other product of the same drug has a factory distinct from the current product, and there are no substitute drugs to consider."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 36810,
+  "output_tokens": 3733,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-N12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.52,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.01568325,
+ "score": {
+  "qid": "test-N12",
+  "pattern": "N_nearest_independent",
+  "cluster": "ENALAPRILAT|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 36810,
+  "output_tokens": 3733,
+  "cost_usd": 0.01568325,
+  "wall_s": 8.52
+ }
+}

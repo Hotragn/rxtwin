@@ -1,0 +1,192 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 964768126 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:16+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1482,
+    "output_tokens": 231,
+    "reasoning_tokens_in_output": 111,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "5945ca137",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n# query\nquery = \"\"\"\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n# query\nquery = \"\"\"\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n# query\nquery = \"\"\"\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 12)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_d38tba_a/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 12\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 12)\n"
+   },
+   "ms": 1.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2001,
+    "output_tokens": 125,
+    "reasoning_tokens_in_output": 15,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.22,
+   "calls": [
+    {
+     "id": "2f641e75c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nquery = '''\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n'''\ndf = duckdb.sql(query).df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nquery = '''\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n'''\ndf = duckdb.sql(query).df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nquery = '''\nSELECT DISTINCT ma.product_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE s.duns = '964768126'\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\n'''\ndf = duckdb.sql(query).df()\nprint(df)\n"
+    },
+    "rows": [
+     "  product_id\n0  0407-8787\n1  17156-067\n"
+    ],
+    "rows_sha256": "858f017c245b239a93f697d65ab0919cc7d2b5b779f5d1fd0f15024774b6c1a7"
+   },
+   "ms": 16.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2300,
+    "output_tokens": 153,
+    "reasoning_tokens_in_output": 64,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.25,
+   "calls": [
+    {
+     "id": "da7630be7",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The NDCs are 0407-8787 and 17156-067.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0407-8787",
+       "17156-067"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0407-8787",
+       "17156-067"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The NDCs are 0407-8787 and 17156-067.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0407-8787",
+   "17156-067"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0407-8787",
+   "17156-067"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5783,
+  "output_tokens": 509,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-P04",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.86,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0024058,
+ "score": {
+  "qid": "test-P04",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S964768126",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 5783,
+  "output_tokens": 509,
+  "cost_usd": 0.0024058,
+  "wall_s": 1.86
+ }
+}

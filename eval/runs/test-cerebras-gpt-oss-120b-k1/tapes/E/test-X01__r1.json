@@ -1,0 +1,871 @@
+{
+ "tape_version": 1,
+ "question": "A Pfizer Hospital US letter of Jan 17 2024 (Inventory Management Update for Pfizer Hospital Rocky Mount Products) lists products after the Jul 19 2023 tornado at Rocky Mount, NC. Of these products, 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:59:31+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2286,
+    "output_tokens": 168,
+    "reasoning_tokens_in_output": 127,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "78fd29dd1",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-1141",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-1141",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-1141",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-1141",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-07-23",
+      "to": "2024-11-11",
+      "setid": "af6aebad-ef03-4d19-9a40-18e5a278b812",
+      "version": 6,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "6e392c21bbc985a217e2af173230c61f3c510535c96b6f1047a13b215f2e05f2",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2603,
+    "output_tokens": 66,
+    "reasoning_tokens_in_output": 19,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "6a5588151",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-1775",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-1775",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-1775",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-1775",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-07-14",
+      "to": "2024-01-12",
+      "setid": "672264e3-9709-4bba-2a9d-12bf70c7396a",
+      "version": 21,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "c1a8240ee309bd1342448953dcba33edddd34b06825620cb2aecbb8e2f9d5c50",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2917,
+    "output_tokens": 323,
+    "reasoning_tokens_in_output": 120,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "24bd445a0",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-2344",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-2344",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-2344",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-2344",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-12-10",
+      "to": "2024-12-11",
+      "setid": "89becb0c-da60-4f43-0a98-29ff7a9eca58",
+      "version": 17,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-2344",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2019-11-29",
+      "to": "2024-12-10",
+      "setid": "dc537761-d5f4-488d-24ab-b2bcd2b17b7a",
+      "version": 10,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "a4357fed9930c080a39c3552c571197ffe78d1540fac66a93470fd431dde2267",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 3364,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "787b7e890",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-3294",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-3294",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-3294",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-3294",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-07-22",
+      "to": "2024-11-13",
+      "setid": "c58f8112-d587-493a-91b7-2b48c80bb7bf",
+      "version": 8,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3294",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2019-12-05",
+      "to": "2024-11-18",
+      "setid": "e9772b82-1e2b-4c4b-aa47-677491dbf73c",
+      "version": 6,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3294",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-07-22",
+      "to": "2024-11-13",
+      "setid": "c58f8112-d587-493a-91b7-2b48c80bb7bf",
+      "version": 8,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3294",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2019-12-05",
+      "to": "2024-11-18",
+      "setid": "e9772b82-1e2b-4c4b-aa47-677491dbf73c",
+      "version": 6,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "de40958eb7402ac3c2233e1ca6587f8a0e7deab857e87e9542b9e0677f84c342",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 4101,
+    "output_tokens": 115,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "e0a0c7009",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-3299",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-3299",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-3299",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-3299",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2019-11-29",
+      "to": "2024-11-08",
+      "setid": "abc41ed1-9512-4bea-9295-1a9ca134b6c2",
+      "version": 13,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3299",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-05-12",
+      "to": "2024-11-11",
+      "setid": "c3be2468-45e8-4ecc-a30b-e966743a563f",
+      "version": 10,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3299",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2019-11-29",
+      "to": "2024-11-08",
+      "setid": "abc41ed1-9512-4bea-9295-1a9ca134b6c2",
+      "version": 13,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-3299",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-05-12",
+      "to": "2024-11-11",
+      "setid": "c3be2468-45e8-4ecc-a30b-e966743a563f",
+      "version": 10,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "e5d3fe7f331161f8182aac8e0a9365644cf96d4887696511c5886c3ea65ca007",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 4829,
+    "output_tokens": 83,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "864d5bdc6",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-4092",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-4092",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-4092",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-4092",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2022-07-04",
+      "to": "2024-12-02",
+      "setid": "a84d61a4-8e7f-4be1-aba6-f633b334aafc",
+      "version": 22,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "74497edb5f95464240fb1132ea86fb286074ab64a67f672fb131d9886ec65ede",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 5140,
+    "output_tokens": 113,
+    "reasoning_tokens_in_output": 30,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.23,
+   "calls": [
+    {
+     "id": "9dee2cc68",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-5555",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-5555",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-5555",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-5555",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2020-08-31",
+      "to": "2024-01-11",
+      "setid": "0c24b592-4bc8-456f-acac-9c9525844a06",
+      "version": 7,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-5555",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2020-06-10",
+      "to": "2024-01-11",
+      "setid": "ea9f4498-0d43-4043-8dd1-f22537841c21",
+      "version": 6,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "1c695a2abe324c5aea4811893ffa109ebb85210c3d4e2a075f2682399a43cbbe",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 5588,
+    "output_tokens": 117,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "1c3ff9511",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-5820",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-5820",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-5820",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-5820",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2020-05-21",
+      "to": "2023-09-22",
+      "setid": "1f306ad2-3606-4525-5a8a-ce78f426c1a2",
+      "version": 19,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "35762546e3eebff1146024e226f4dc4e24287c4b9c70b88783a61bc807dbd69b",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 5904,
+    "output_tokens": 114,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.4,
+   "calls": [
+    {
+     "id": "b9ac1c179",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-6625",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-6625",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-6625",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-6625",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-03-05",
+      "to": "2024-11-27",
+      "setid": "084f5572-8c1f-4802-b179-ca0cc838fc68",
+      "version": 3,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "0409-6625",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2021-11-22",
+      "to": "2024-11-01",
+      "setid": "8664c7ce-707b-4c6c-9ce4-7160b5f877f8",
+      "version": 2,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "8070b923b6503b929eeb4346397075e76bd5e25407a694e7b18b2e112bb19776",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 6355,
+    "output_tokens": 82,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.39,
+   "calls": [
+    {
+     "id": "8f9906946",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-7391",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-7391",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0409-7391",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0409-7391",
+      "labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "registrant_duns": "141588017",
+      "from": "2020-09-16",
+      "to": "2024-12-12",
+      "setid": "6f044d16-295e-43ff-72a3-b045c387bc5c",
+      "version": 15,
+      "on_date": "2023-07-19",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "6b6799b795e6dd7df7cc87e36dfae93935d8d2c4b678bc89f35f09dfc2c9b058",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "",
+   "usage": {
+    "input_tokens": 6673,
+    "output_tokens": 160,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "fccc77a59",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0409-9104",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 10,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0409-9104",
+    "on_date": "2023-07-19"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "",
+   "usage": {
+    "input_tokens": 6744,
+    "output_tokens": 683,
+    "reasoning_tokens_in_output": 596,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.7,
+   "calls": [
+    {
+     "id": "c674f1b18",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": "Unable to verify all listed NDCs due to tool budget exhaustion; could not check NDCs 0409-9104 and 0409-9157."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": "Unable to verify all listed NDCs due to tool budget exhaustion; could not check NDCs 0409-9104 and 0409-9157."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 56504,
+  "output_tokens": 2133,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-X01",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 13.48,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.021376149999999997,
+ "score": {
+  "qid": "test-X01",
+  "pattern": "X_letter",
+  "cluster": "letter:pfizer-rocky-mount-2024-01-17-event-date",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 56504,
+  "output_tokens": 2133,
+  "cost_usd": 0.021376149999999997,
+  "wall_s": 13.48
+ }
+}

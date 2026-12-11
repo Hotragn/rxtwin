@@ -1,0 +1,137 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68462-622 (GLENMARK PHARMACEUTICALS INC., USA). Would product 68083-461 (Gland Pharma Limited) be an independent backup on 2024-09-26? Give the backup verdict for current product 68462-622 and candidate 68083-461 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:55:09+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1535,
+    "output_tokens": 540,
+    "reasoning_tokens_in_output": 280,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "d231e62a4",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# query factories for product A\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68462-622'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nqueryB = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68083-461'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# query factories for product A\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68462-622'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nqueryB = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68083-461'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# query factories for product A\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68462-622'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nqueryB = f\"\"\"\nSELECT ma.site_id, ma.from_date, ma.to_date, s.duns, s.name, s.registrant_id\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '68083-461'\n  AND ma.from_date <= '{date}' AND ma.to_date > '{date}'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+    },
+    "rows": [
+     "A factories:\n      site_id   from_date     to_date       duns                  name registrant_id\n0  S858971074  2023-11-09  2025-12-19  858971074  GLAND PHARMA LIMITED    R918601238\nB factories:\n      site_id   from_date     to_date       duns                  name registrant_id\n0  S918601238  2023-10-24  9999-12-31  918601238  GLAND PHARMA LIMITED    R918601238\n"
+    ],
+    "rows_sha256": "be422b7bc397bff7df1869438637c2000fc3f6f04622519543c68e112e9d8e68"
+   },
+   "ms": 29.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2235,
+    "output_tokens": 389,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "4f15595a5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 3770,
+  "output_tokens": 929,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-B12",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.95,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00201625,
+ "score": {
+  "qid": "test-B12",
+  "pattern": "B_backup_verdict",
+  "cluster": "FOSPHENYTOIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 3770,
+  "output_tokens": 929,
+  "cost_usd": 0.00201625,
+  "wall_s": 0.95
+ }
+}

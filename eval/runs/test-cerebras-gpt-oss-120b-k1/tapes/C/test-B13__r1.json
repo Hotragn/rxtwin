@@ -1,0 +1,180 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0075-8030 (Sanofi-Aventis U.S. LLC). Would product 63323-609 (Fresenius Kabi USA, LLC) be an independent backup on 2024-09-26? Give the backup verdict for current product 0075-8030 and candidate 63323-609 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:30:17+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1538,
+    "output_tokens": 620,
+    "reasoning_tokens_in_output": 240,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 92.05,
+   "calls": [
+    {
+     "id": "e02b1b6eb",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# query factories for product 0075-8030 on date 2024-09-26\nquery = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nquery2 = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(query2).df())\n\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# query factories for product 0075-8030 on date 2024-09-26\nquery = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nquery2 = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(query2).df())\n\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# query factories for product 0075-8030 on date 2024-09-26\nquery = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n# product B\nquery2 = \"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(query2).df())\n\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 22\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 22)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 22\n    \"\n    ^\nSyntaxError: unterminated string literal (detected at line 22)\n"
+   },
+   "ms": 2.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2579,
+    "output_tokens": 399,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "55241acef",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# Factories for product A on date\nquery_a = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('A factories:')\nprint(duckdb.sql(query_a).df())\n# Factories for product B\nquery_b = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('B factories:')\nprint(duckdb.sql(query_b).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# Factories for product A on date\nquery_a = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('A factories:')\nprint(duckdb.sql(query_a).df())\n# Factories for product B\nquery_b = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('B factories:')\nprint(duckdb.sql(query_b).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# Factories for product A on date\nquery_a = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '0075-8030' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('A factories:')\nprint(duckdb.sql(query_a).df())\n# Factories for product B\nquery_b = '''\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, s.duns as site_duns, s.name as site_name, s.registrant_id, r.id as registrant_id, r.name as registrant_name, r.masked as registrant_masked\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id = '63323-609' AND ma.from_date <= '2024-09-26' AND ma.to_date > '2024-09-26'\n''' \nprint('B factories:')\nprint(duckdb.sql(query_b).df())\n"
+    },
+    "rows": [
+     "A factories:\n  product_id     site_id   from_date     to_date  site_duns                        site_name registrant_id registrant_id_1 registrant_name  registrant_masked\n0  0075-8030  S313218430  2022-04-12  2025-06-11  313218430  Sanofi-Aventis Deutschland GmbH    R739980787      R739980787          Sanofi              False\nB factories:\n  product_id     site_id   from_date     to_date  site_duns                  site_name registrant_id registrant_id_1 registrant_name  registrant_masked\n0  63323-609  S098066215  2022-01-25  2025-11-21  098066215        Genzyme Corporation                           NaN             NaN               <NA>\n1  63323-609  S098066215  2023-01-05  2025-11-21  098066215        Genzyme Corporation                           NaN             NaN               <NA>\n2  63323-609  S297730488  2022-01-25  2025-11-21  297730488  Sanofi Winthrop Industrie    R739980787      R739980787          Sanofi              False\n3  63323-609  S297730488  2023-01-05  2025-11-21  297730488  Sanofi Winthrop Industrie    R739980787      R739980787          Sanofi              False\n"
+    ],
+    "rows_sha256": "24d7f3706fd094dfd5605030f4d20cb8b1350bc8ecbb4aa3dbc6f500c63c31ba"
+   },
+   "ms": 44.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 3710,
+    "output_tokens": 510,
+    "reasoning_tokens_in_output": 455,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "1c6933ce9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_REGISTRANT",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_REGISTRANT",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7827,
+  "output_tokens": 1529,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-B13",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 93.07,
+ "backoff_wait_s": 2.0,
+ "cost_usd": 0.0038862,
+ "score": {
+  "qid": "test-B13",
+  "pattern": "B_backup_verdict",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 7827,
+  "output_tokens": 1529,
+  "cost_usd": 0.0038862,
+  "wall_s": 93.07
+ }
+}

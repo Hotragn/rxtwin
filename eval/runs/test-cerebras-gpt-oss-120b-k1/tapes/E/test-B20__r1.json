@@ -1,0 +1,364 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-179 (Meitheal Pharmaceuticals Inc.). Would product 61703-343 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 71288-179 and candidate 61703-343 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:16+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2181,
+    "output_tokens": 98,
+    "reasoning_tokens_in_output": 67,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.27,
+   "calls": [
+    {
+     "id": "4aab736cf",
+     "name": "find_product",
+     "args": {
+      "text": "71288-179",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "71288-179",
+    "limit": 5
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "71288-179",
+     "limit": 5
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "71288-179",
+      "name": "mitoXANTRONE",
+      "labeler": "Meitheal Pharmaceuticals Inc.",
+      "drug_id": "MITOXANTRONE|INJ"
+     }
+    ],
+    "rows_sha256": "7b3a972084b2011baf56f93307630f83db595aa090282c70addfc83247c5a323"
+   },
+   "ms": 138.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2360,
+    "output_tokens": 52,
+    "reasoning_tokens_in_output": 9,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "33a3c35e3",
+     "name": "find_product",
+     "args": {
+      "text": "61703-343",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "61703-343",
+    "limit": 5
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "61703-343",
+     "limit": 5
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "61703-343",
+      "name": "Mitoxantrone",
+      "labeler": "Hospira, Inc.",
+      "drug_id": "MITOXANTRONE|INJ"
+     }
+    ],
+    "rows_sha256": "f6eb8dc104143cbef913dbecb6c348119dd2f364b680cb2e63bb5c749e96e5a8"
+   },
+   "ms": 59.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2541,
+    "output_tokens": 67,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.18,
+   "calls": [
+    {
+     "id": "113c06193",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "71288-179",
+      "candidate_ndc": "61703-343"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "71288-179",
+    "candidate_ndc": "61703-343"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "71288-179",
+     "candidate_ndc": "61703-343",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "71288-179",
+      "candidate_input": "61703-343",
+      "current_ndc": "71288-179",
+      "current_labeler": "Meitheal Pharmaceuticals Inc.",
+      "candidate_ndc": "61703-343",
+      "candidate_labeler": "Hospira, Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "61703-343",
+        "label": "Product",
+        "name": "Mitoxantrone"
+       },
+       {
+        "key": "S676190889",
+        "label": "Site",
+        "name": "Zydus Hospira Oncology Private Limited"
+       },
+       {
+        "key": "R141588017",
+        "label": "Registrant",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2025-07-17",
+        "setid": "accf9569-4b57-4e83-a7db-4e890a75d1ba",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 25
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "71288-179",
+      "candidate_input": "61703-343",
+      "current_ndc": "71288-179",
+      "current_labeler": "Meitheal Pharmaceuticals Inc.",
+      "candidate_ndc": "61703-343",
+      "candidate_labeler": "Hospira, Inc.",
+      "on_date": "2026-12-11",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "71288-179",
+        "label": "Product",
+        "name": "mitoXANTRONE"
+       },
+       {
+        "key": "S529111185",
+        "label": "Site",
+        "name": "Kindos Pharmaceuticals Co., Ltd."
+       },
+       {
+        "key": "R420792624",
+        "label": "Registrant",
+        "name": "Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-11-02",
+        "setid": "1634528a-30c5-4309-acc8-4c0293ae14ae",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 2
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "56e91a4c3762906d073aa5adc966a82d89e3ee280fda26c004209f01d1ab832b",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "{\n  \"answer\": \"The candidate product 61703-343 is not an independent backup for the current product 71288-179 today.\",\n  \"verdict\": \"NO_SHARED_SOURCE\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [\"71288-179\", \"61703-343\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 3305,
+    "output_tokens": 154,
+    "reasoning_tokens_in_output": 67,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.28,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3383,
+    "output_tokens": 106,
+    "reasoning_tokens_in_output": 25,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "95c2424a5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The candidate product 61703-343 is not an independent backup for the current product 71288-179 today.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-179",
+       "61703-343"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The candidate product 61703-343 is not an independent backup for the current product 71288-179 today.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-179",
+   "61703-343"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13770,
+  "output_tokens": 477,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B20",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.59,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.00517725,
+ "score": {
+  "qid": "test-B20",
+  "pattern": "B_backup_verdict",
+  "cluster": "MITOXANTRONE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13770,
+  "output_tokens": 477,
+  "cost_usd": 0.00517725,
+  "wall_s": 8.59
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-702 (Meitheal Pharmaceuticals Inc.). Would product 55150-217 (Eugia US LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 71288-702 and candidate 55150-217 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:37+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1528,
+    "output_tokens": 341,
+    "reasoning_tokens_in_output": 179,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.55,
+   "calls": [
+    {
+     "id": "a8d9f5ff9",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# find MADE_AT for product 71288-702 on 2023-07-19\ndate='2023-07-19'\nquery = f\"SELECT * FROM made_at WHERE product_id='71288-702' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query).df())\n# same for 55150-217\nquery2 = f\"SELECT * FROM made_at WHERE product_id='55150-217' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query2).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# find MADE_AT for product 71288-702 on 2023-07-19\ndate='2023-07-19'\nquery = f\"SELECT * FROM made_at WHERE product_id='71288-702' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query).df())\n# same for 55150-217\nquery2 = f\"SELECT * FROM made_at WHERE product_id='55150-217' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query2).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# find MADE_AT for product 71288-702 on 2023-07-19\ndate='2023-07-19'\nquery = f\"SELECT * FROM made_at WHERE product_id='71288-702' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query).df())\n# same for 55150-217\nquery2 = f\"SELECT * FROM made_at WHERE product_id='55150-217' AND from_date <= '{date}' AND to_date > '{date}'\"\nprint(duckdb.sql(query2).df())\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n  product_id     site_id   from_date     to_date                                 setid  version                      ops\n0  55150-217  S650498244  2022-02-15  9999-12-31  f7b6a720-05a7-4d6a-9200-21bdc90fc1c4        5  [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "cf961336f33a188078e73b63edb2c2389afa8b22f4039cc9c7e57423bb1466c2"
+   },
+   "ms": 217.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2027,
+    "output_tokens": 294,
+    "reasoning_tokens_in_output": 209,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.65,
+   "calls": [
+    {
+     "id": "8bc179d9c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN because product 71288-702 has no factory listed on its label on 2023-07-19.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-702",
+       "55150-217"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN because product 71288-702 has no factory listed on its label on 2023-07-19.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-702",
+   "55150-217"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 3555,
+  "output_tokens": 635,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-B27",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.42,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.0017205,
+ "score": {
+  "qid": "test-B27",
+  "pattern": "B_backup_verdict",
+  "cluster": "ATRACURIUM|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 3555,
+  "output_tokens": 635,
+  "cost_usd": 0.0017205,
+  "wall_s": 5.42
+ }
+}

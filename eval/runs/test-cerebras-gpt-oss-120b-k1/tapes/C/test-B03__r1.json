@@ -1,0 +1,314 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70771-1685 (Zydus Lifesciences Limited). Would product 70710-1839 (Zydus Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 70771-1685 and candidate 70710-1839 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:52+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1522,
+    "output_tokens": 449,
+    "reasoning_tokens_in_output": 362,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "27cdac4c9",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# Query product ids for given NDCs\nproduct_ids = duckdb.sql(\"SELECT id, labeler_id FROM product WHERE id IN ('70771-1685','70710-1839')\").df()\nprint(product_ids)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# Query product ids for given NDCs\nproduct_ids = duckdb.sql(\"SELECT id, labeler_id FROM product WHERE id IN ('70771-1685','70710-1839')\").df()\nprint(product_ids)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# Query product ids for given NDCs\nproduct_ids = duckdb.sql(\"SELECT id, labeler_id FROM product WHERE id IN ('70771-1685','70710-1839')\").df()\nprint(product_ids)"
+    },
+    "rows": [
+     "           id  labeler_id\n0  70710-1839  L156861945\n1  70771-1685  L918596198\n"
+    ],
+    "rows_sha256": "ee868e28aae00490f61dc40c61d8658cf64d544aba3daa2bd3482413c3cb43ca"
+   },
+   "ms": 8.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1784,
+    "output_tokens": 495,
+    "reasoning_tokens_in_output": 309,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.48,
+   "calls": [
+    {
+     "id": "c07e7f088",
+     "name": "run_python",
+     "args": {
+      "code": "# get factories for product\ntoday = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\").df()\nprint('MADE_AT rows for A:', ma)\n# also get site details\nif not ma.empty:\n    sites = duckdb.sql('SELECT id, duns, name, country, registrant_id FROM site WHERE id IN (SELECT site_id FROM made_at WHERE product_id = \\\"70771-1685\\\")').df()\n    print('Site details for A factories:', sites)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# get factories for product\ntoday = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\").df()\nprint('MADE_AT rows for A:', ma)\n# also get site details\nif not ma.empty:\n    sites = duckdb.sql('SELECT id, duns, name, country, registrant_id FROM site WHERE id IN (SELECT site_id FROM made_at WHERE product_id = \\\"70771-1685\\\")').df()\n    print('Site details for A factories:', sites)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# get factories for product\ntoday = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\").df()\nprint('MADE_AT rows for A:', ma)\n# also get site details\nif not ma.empty:\n    sites = duckdb.sql('SELECT id, duns, name, country, registrant_id FROM site WHERE id IN (SELECT site_id FROM made_at WHERE product_id = \\\"70771-1685\\\")').df()\n    print('Site details for A factories:', sites)\n"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2\n    today = '2026-12-10'\n          ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 3\n    ma = duckdb.sql(f\"\"\"\n                    ^\nSyntaxError: unterminated triple-quoted f-string literal (detected at line 13)\n"
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2446,
+    "output_tokens": 123,
+    "reasoning_tokens_in_output": 9,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.21,
+   "calls": [
+    {
+     "id": "1b30b1509",
+     "name": "run_python",
+     "args": {
+      "code": "today = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT rows for A:', ma)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "today = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT rows for A:', ma)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "today = '2026-12-10'\nma = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70771-1685'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT rows for A:', ma)\n"
+    },
+    "rows": [
+     "MADE_AT rows for A:       site_id   from_date     to_date  version                      ops\n0  S650348852  2022-11-22  9999-12-31        2  [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "4a3661a1ae209b92304a8ef47fc80995c06d0b5bff59f4683f3d1d782bb160ea"
+   },
+   "ms": 11.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2772,
+    "output_tokens": 143,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.38,
+   "calls": [
+    {
+     "id": "18680ebad",
+     "name": "run_python",
+     "args": {
+      "code": "site_detail = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S650348852'\").df()\nprint(site_detail)\nif not site_detail.empty:\n    registrant = duckdb.sql(f\"SELECT id, duns, name, masked FROM registrant WHERE id = '{site_detail.loc[0,'registrant_id']}'\").df()\n    print('Registrant:', registrant)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "site_detail = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S650348852'\").df()\nprint(site_detail)\nif not site_detail.empty:\n    registrant = duckdb.sql(f\"SELECT id, duns, name, masked FROM registrant WHERE id = '{site_detail.loc[0,'registrant_id']}'\").df()\n    print('Registrant:', registrant)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "site_detail = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S650348852'\").df()\nprint(site_detail)\nif not site_detail.empty:\n    registrant = duckdb.sql(f\"SELECT id, duns, name, masked FROM registrant WHERE id = '{site_detail.loc[0,'registrant_id']}'\").df()\n    print('Registrant:', registrant)\n"
+    },
+    "rows": [
+     "           id       duns                        name country registrant_id\n0  S650348852  650348852  Zydus Lifesciences Limited     IND    R650348852\nRegistrant:            id       duns                        name  masked\n0  R650348852  650348852  Zydus Lifesciences Limited   False\n"
+    ],
+    "rows_sha256": "44e7a835282115b8f780f105d9376ac412ebe080cac54aff2656a2fca688a851"
+   },
+   "ms": 8.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3135,
+    "output_tokens": 116,
+    "reasoning_tokens_in_output": 13,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "1202375ed",
+     "name": "run_python",
+     "args": {
+      "code": "ma_b = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70710-1839'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT B:', ma_b)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "ma_b = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70710-1839'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT B:', ma_b)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "ma_b = duckdb.sql(f\"\"\"\nSELECT site_id, from_date, to_date, version, ops\nFROM made_at\nWHERE product_id = '70710-1839'\n  AND from_date <= '{today}' AND '{today}' < to_date\n\"\"\").df()\nprint('MADE_AT B:', ma_b)\n"
+    },
+    "rows": [
+     "MADE_AT B:       site_id   from_date     to_date  version                      ops\n0  S650348852  2025-04-18  9999-12-31        5  [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "49d479c9b9385713cfc892a1b5dfb919c7c6e6c4f4696261d834f07d4050f6fd"
+   },
+   "ms": 9.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3439,
+    "output_tokens": 263,
+    "reasoning_tokens_in_output": 161,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "dfbecc373",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The candidate product 70710-1839 shares the same factory site (S650348852) as product 70771-1685, so it is not an independent backup.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "70771-1685",
+       "70710-1839",
+       "S650348852"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The candidate product 70710-1839 shares the same factory site (S650348852) as product 70771-1685, so it is not an independent backup.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "70771-1685",
+   "70710-1839",
+   "S650348852"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15098,
+  "output_tokens": 1589,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 1,
+ "qid": "test-B03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.27,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.00647605,
+ "score": {
+  "qid": "test-B03",
+  "pattern": "B_backup_verdict",
+  "cluster": "NELARABINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 5,
+  "tool_errors": 1,
+  "input_tokens": 15098,
+  "output_tokens": 1589,
+  "cost_usd": 0.00647605,
+  "wall_s": 6.27
+ }
+}

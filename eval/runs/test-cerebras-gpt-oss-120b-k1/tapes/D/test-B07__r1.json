@@ -1,0 +1,368 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63539-252 (U.S. Pharmaceuticals). Would product 0069-2522 (Pfizer Laboratories Div Pfizer Inc) be an independent backup on 2024-09-26? Give the backup verdict for current product 63539-252 and candidate 0069-2522 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:53+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 517,
+    "reasoning_tokens_in_output": 439,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "b726056f6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id, s.name, from, to",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id, s.name, from, to",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT {from: fromDate, to: toDate}]->(s:Site) RETURN p.id, s.id, s.name, from, to",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'from' not defined",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2260,
+    "output_tokens": 228,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "dc5bc5723",
+     "name": "read_cypher",
+     "args": {
+      "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nWITH p1, collect(s1.id) AS factories1\nMATCH (p2:Product {id: '0069-2522'})-[r2:MADE_AT]->(s2:Site)\nWHERE target >= r2.from AND target < r2.to\nRETURN factories1, collect(s2.id) AS factories2",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nWITH p1, collect(s1.id) AS factories1\nMATCH (p2:Product {id: '0069-2522'})-[r2:MADE_AT]->(s2:Site)\nWHERE target >= r2.from AND target < r2.to\nRETURN factories1, collect(s2.id) AS factories2",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nWITH p1, collect(s1.id) AS factories1\nMATCH (p2:Product {id: '0069-2522'})-[r2:MADE_AT]->(s2:Site)\nWHERE target >= r2.from AND target < r2.to\nRETURN factories1, collect(s2.id) AS factories2",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'target' not defined",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2606,
+    "output_tokens": 194,
+    "reasoning_tokens_in_output": 134,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "2c91351c9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63539-252'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.id": "S618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "s.id": "S618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC"
+     }
+    ],
+    "rows_sha256": "c89dbfd825a61b9573f048f54bc939d683bea0fb464868616a7cf348e9bdb9e3"
+   },
+   "ms": 6.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2853,
+    "output_tokens": 114,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.22,
+   "calls": [
+    {
+     "id": "b2eab1fe2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0069-2522'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0069-2522'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0069-2522'})-[:MADE_AT]->(s:Site) RETURN s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.id": "S618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "s.id": "S618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC"
+     }
+    ],
+    "rows_sha256": "c89dbfd825a61b9573f048f54bc939d683bea0fb464868616a7cf348e9bdb9e3"
+   },
+   "ms": 7.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3102,
+    "output_tokens": 163,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.39,
+   "calls": [
+    {
+     "id": "da90b609e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nRETURN r1.from AS from1, r1.to AS to1, s1.id AS sid1",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nRETURN r1.from AS from1, r1.to AS to1, s1.id AS sid1",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "WITH date('2024-09-26') AS target\nMATCH (p1:Product {id: '63539-252'})-[r1:MADE_AT]->(s1:Site)\nWHERE target >= r1.from AND target < r1.to\nRETURN r1.from AS from1, r1.to AS to1, s1.id AS sid1",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "from1",
+     "to1",
+     "sid1"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "from1": "2023-08-17",
+      "to1": "2025-07-28",
+      "sid1": "S618054084"
+     }
+    ],
+    "rows_sha256": "3f792e9c402e6d8fc3c7b86d1d585fb571e52b0db964f4f81725b362e9fd4d68"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3438,
+    "output_tokens": 359,
+    "reasoning_tokens_in_output": 290,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "fda7a5b32",
+     "name": "submit_answer",
+     "args": {
+      "answer": "SAME_PLANT",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "63539-252",
+       "0069-2522",
+       "S618054084"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "SAME_PLANT",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "63539-252",
+   "0069-2522",
+   "S618054084"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16325,
+  "output_tokens": 1575,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 2,
+ "qid": "test-B07",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.1,
+ "backoff_wait_s": 3.0,
+ "cost_usd": 0.006895,
+ "score": {
+  "qid": "test-B07",
+  "pattern": "B_backup_verdict",
+  "cluster": "ELRANATAMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 1,
+  "tool_calls": 5,
+  "tool_errors": 2,
+  "input_tokens": 16325,
+  "output_tokens": 1575,
+  "cost_usd": 0.006895,
+  "wall_s": 5.1
+ }
+}

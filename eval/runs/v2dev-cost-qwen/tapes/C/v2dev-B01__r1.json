@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 14789-161 (Nexus Pharmaceuticals LLC). Would product 72888-146 (Advagen Pharma Limited) be an independent backup today? Give the backup verdict for current product 14789-161 and candidate 72888-146 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:02:07+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1895,
+    "output_tokens": 500,
+    "reasoning_tokens_in_output": 364,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.87,
+   "calls": [
+    {
+     "id": "b4f31b871",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncon = duckdb.connect()\ndf1 = duckdb.sql(\"SELECT * FROM product WHERE id IN ('14789-161','72888-146')\").df()\nprint(df1)\ndf2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('14789-161','72888-146'))\").df()\nprint(df2)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncon = duckdb.connect()\ndf1 = duckdb.sql(\"SELECT * FROM product WHERE id IN ('14789-161','72888-146')\").df()\nprint(df1)\ndf2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('14789-161','72888-146'))\").df()\nprint(df2)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncon = duckdb.connect()\ndf1 = duckdb.sql(\"SELECT * FROM product WHERE id IN ('14789-161','72888-146')\").df()\nprint(df1)\ndf2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('14789-161','72888-146'))\").df()\nprint(df2)"
+    },
+    "rows": [
+     "          id      name   generic                                 setid          route dosage_form marketing_category  labeler_id       drug_id\n0  14789-161  BACLOFEN  Baclofen  68c9ade0-d783-43e9-8a3f-a16ec1501ec1  [INTRATHECAL]   INJECTION               ANDA  L620714787  BACLOFEN|INJ\n1  72888-146  BACLOFEN  Baclofen  d63af5f0-c275-480b-89b5-6cf1ad55ab63  [INTRATHECAL]   INJECTION               ANDA  L051627256  BACLOFEN|INJ\n           id                       name       duns\n0  L051627256     Advagen Pharma Limited  051627256\n1  L620714787  Nexus Pharmaceuticals LLC  620714787\n"
+    ],
+    "rows_sha256": "e313a0eaefd6741be83494164e2b6409ad88aec9d2b0fb7fc1e59acc8b43ad8a"
+   },
+   "ms": 37.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (BACLOFEN|INJ). Now let me find their factories on today's date (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 2503,
+    "output_tokens": 283,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "f1b043317",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('14789-161','72888-146')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('14789-161','72888-146')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('14789-161','72888-146')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "  product_id     site_id       duns                              site_name  version   from_date     to_date                                              ops      reg_id   reg_duns                               reg_name  masked\n0  14789-161  S650694503  650694503  Immacule Lifesciences Private Limited        2  2025-01-10  9999-12-31  [analysis, label, manufacture, pack, sterilize]  R650694503  650694503  Immacule Lifesciences Private Limited   False\n1  72888-146  S650694503  650694503  Immacule Lifesciences Private Limited        6  2025-12-10  9999-12-31  [analysis, label, manufacture, pack, sterilize]  R650694503  650694503  Immacule Lifesciences Private Limited   False\n"
+    ],
+    "rows_sha256": "9b1be2df215d25b9b269dc44fea8546daf263f3f5e16d50826bd40e7a2e30fb8"
+   },
+   "ms": 13.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels (valid as of 2026-12-10) list exactly one factory each, and it's the **same** plant \u2014 Immacule Lifesciences Private Limited (DUNS 650694503). Since they share a factory, the judgment is **SAME_PLANT**, and product 72888-146 does not count as an independent backup for 14789-161.\n\n",
+   "usage": {
+    "input_tokens": 3293,
+    "output_tokens": 493,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.8,
+   "calls": [
+    {
+     "id": "c711a7310",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. Both products' current labels name the same factory, Immacule Lifesciences Private Limited (DUNS 650694503), so the backup verdict is SAME_PLANT and 72888-146 is not an independent backup for 14789-161.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "650694503"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "14789-161",
+       "72888-146",
+       "650694503"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. Both products' current labels name the same factory, Immacule Lifesciences Private Limited (DUNS 650694503), so the backup verdict is SAME_PLANT and 72888-146 is not an independent backup for 14789-161.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "650694503"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "14789-161",
+   "72888-146",
+   "650694503"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7691,
+  "output_tokens": 1276,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2dev-B01",
+ "run": 1,
+ "run_id": "v2dev-cost-qwen",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 15.16,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.00951533,
+ "score": {
+  "qid": "v2dev-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "BACLOFEN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7691,
+  "output_tokens": 1276,
+  "cost_usd": 0.00951533,
+  "wall_s": 15.16
+ }
+}

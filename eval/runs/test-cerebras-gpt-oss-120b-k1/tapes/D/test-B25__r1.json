@@ -1,0 +1,208 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 84549-011 (ProPharma Distribution). Would product 69097-004 (Cipla USA Inc.) be an independent backup today? Give the backup verdict for current product 84549-011 and candidate 69097-004 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:24+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 536,
+    "reasoning_tokens_in_output": 413,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "97f309034",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '84549-011'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '84549-011'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '84549-011'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "duns",
+     "site_name",
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 10.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2395,
+    "output_tokens": 212,
+    "reasoning_tokens_in_output": 83,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.31,
+   "calls": [
+    {
+     "id": "10a39c5b5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69097-004'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69097-004'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69097-004'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN s.id AS site_id, s.duns AS duns, s.name AS site_name, reg.id AS reg_id, reg.name AS reg_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "duns",
+     "site_name",
+     "reg_id",
+     "reg_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S650694503",
+      "duns": "650694503",
+      "site_name": "Immacule Lifesciences Private Limited",
+      "reg_id": "R650694503",
+      "reg_name": "Immacule Lifesciences Private Limited"
+     }
+    ],
+    "rows_sha256": "03baad435e43a880b85712a337986bbcc9c55904fded76373b6879203d6a2623"
+   },
+   "ms": 24.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2791,
+    "output_tokens": 220,
+    "reasoning_tokens_in_output": 169,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "85a738ced",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7235,
+  "output_tokens": 968,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B25",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.18,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.00325825,
+ "score": {
+  "qid": "test-B25",
+  "pattern": "B_backup_verdict",
+  "cluster": "HYDROCORTISONE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7235,
+  "output_tokens": 968,
+  "cost_usd": 0.00325825,
+  "wall_s": 7.18
+ }
+}

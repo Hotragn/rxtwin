@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0024-5901 (Sanofi-Aventis U.S. LLC). Today, name the nearest independent source for 0024-5901. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:58+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1517,
+    "output_tokens": 1803,
+    "reasoning_tokens_in_output": 755,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.06,
+   "calls": [
+    {
+     "id": "f774f9813",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# get target product info\nproduct_ndc = '0024-5901'\n# fetch target drug and labeler\ntarget = duckdb.sql(f\"SELECT * FROM product WHERE id = '{product_ndc}'\").df()\nprint('target product:', target)\n# get factories for target on today's date\ntoday = '2026-12-10'\nfactories = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{product_ndc}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('target factories site_ids:', factories)\n# get registrants of those factories\nif not factories.empty:\n    regs = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{product_ndc}' AND from_date <= '{today}' AND to_date > '{today}')\n\"\"\").df()\n    print('target registrants:', regs)\nelse:\n    regs = pd.DataFrame()\n# candidate products same drug\nif not target.empty:\n    drug_id = target.iloc[0]['drug_id']\nelse:\n    drug_id = None\ncand_same = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id, p.drug_id\nFROM product p\nWHERE p.drug_id = '{drug_id}' AND p.id <> '{product_ndc}'\n\"\"\").df()\nprint('candidate same drug count', len(cand_same))\n# function to get factories for a product\ndef get_factories(prod_id):\n    df = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{prod_id}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\n    return set(df['site_id'])\n# get registrant ids for a set of site_ids\ndef get_registrants(site_ids):\n    if not site_ids:\n        return set()\n    ids = ','.join([f\"'{sid}'\" for sid in site_ids])\n    df = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id FROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ({ids})\n\"\"\").df()\n    return set(df['registrant_id'].dropna())\n# target factories and registrants sets\ntarget_factories = set(factories['site_id'])\ntarget_regs = get_registrants(target_factories)\nprint('target factories set', target_factories)\nprint('target registrants set', target_regs)\n# find independent source among same drug\nindep = None\nfor idx,row in cand_same.iterrows():\n    pid = row['product_id']\n    facs = get_factories(pid)\n    if not facs:\n        continue\n    # check no overlap with target factories\n    if facs & target_factories:\n        continue\n    # registrants of candidate factories\n    cand_regs = get_registrants(facs)\n    if cand_regs & target_regs:\n        continue\n    indep = pid\n    break\nprint('independent same drug candidate:', indep)\n# If none, check substitute drugs\nif not indep:\n    # find substitute drug ids\n    subs = duckdb.sql(f\"\"\"\nSELECT DISTINCT drug_id_b as sub_id FROM substitute WHERE drug_id_a = '{drug_id}'\nUNION SELECT DISTINCT drug_id_a as sub_id FROM substitute WHERE drug_id_b = '{drug_id}'\n\"\"\").df()\n    print('substitute drugs', subs)\n    for sub in subs['sub_id']:\n        cand_sub = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id FROM product p WHERE p.drug_id = '{sub}' AND p.id <> '{product_ndc}'\n\"\"\").df()\n        for pid in cand_sub['product_id']:\n            facs = get_factories(pid)\n            if not facs:\n                continue\n            if facs & target_factories:\n                continue\n            cand_regs = get_registrants(facs)\n            if cand_regs & target_regs:\n                continue\n            indep = pid\n            break\n        if indep:\n            break\nprint('independent source found:', indep)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# get target product info\nproduct_ndc = '0024-5901'\n# fetch target drug and labeler\ntarget = duckdb.sql(f\"SELECT * FROM product WHERE id = '{product_ndc}'\").df()\nprint('target product:', target)\n# get factories for target on today's date\ntoday = '2026-12-10'\nfactories = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{product_ndc}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('target factories site_ids:', factories)\n# get registrants of those factories\nif not factories.empty:\n    regs = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{product_ndc}' AND from_date <= '{today}' AND to_date > '{today}')\n\"\"\").df()\n    print('target registrants:', regs)\nelse:\n    regs = pd.DataFrame()\n# candidate products same drug\nif not target.empty:\n    drug_id = target.iloc[0]['drug_id']\nelse:\n    drug_id = None\ncand_same = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id, p.drug_id\nFROM product p\nWHERE p.drug_id = '{drug_id}' AND p.id <> '{product_ndc}'\n\"\"\").df()\nprint('candidate same drug count', len(cand_same))\n# function to get factories for a product\ndef get_factories(prod_id):\n    df = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{prod_id}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\n    return set(df['site_id'])\n# get registrant ids for a set of site_ids\ndef get_registrants(site_ids):\n    if not site_ids:\n        return set()\n    ids = ','.join([f\"'{sid}'\" for sid in site_ids])\n    df = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id FROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ({ids})\n\"\"\").df()\n    return set(df['registrant_id'].dropna())\n# target factories and registrants sets\ntarget_factories = set(factories['site_id'])\ntarget_regs = get_registrants(target_factories)\nprint('target factories set', target_factories)\nprint('target registrants set', target_regs)\n# find independent source among same drug\nindep = None\nfor idx,row in cand_same.iterrows():\n    pid = row['product_id']\n    facs = get_factories(pid)\n    if not facs:\n        continue\n    # check no overlap with target factories\n    if facs & target_factories:\n        continue\n    # registrants of candidate factories\n    cand_regs = get_registrants(facs)\n    if cand_regs & target_regs:\n        continue\n    indep = pid\n    break\nprint('independent same drug candidate:', indep)\n# If none, check substitute drugs\nif not indep:\n    # find substitute drug ids\n    subs = duckdb.sql(f\"\"\"\nSELECT DISTINCT drug_id_b as sub_id FROM substitute WHERE drug_id_a = '{drug_id}'\nUNION SELECT DISTINCT drug_id_a as sub_id FROM substitute WHERE drug_id_b = '{drug_id}'\n\"\"\").df()\n    print('substitute drugs', subs)\n    for sub in subs['sub_id']:\n        cand_sub = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id FROM product p WHERE p.drug_id = '{sub}' AND p.id <> '{product_ndc}'\n\"\"\").df()\n        for pid in cand_sub['product_id']:\n            facs = get_factories(pid)\n            if not facs:\n                continue\n            if facs & target_factories:\n                continue\n            cand_regs = get_registrants(facs)\n            if cand_regs & target_regs:\n                continue\n            indep = pid\n            break\n        if indep:\n            break\nprint('independent source found:', indep)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# ensure tables are registered already\n# get target product info\nproduct_ndc = '0024-5901'\n# fetch target drug and labeler\ntarget = duckdb.sql(f\"SELECT * FROM product WHERE id = '{product_ndc}'\").df()\nprint('target product:', target)\n# get factories for target on today's date\ntoday = '2026-12-10'\nfactories = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{product_ndc}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint('target factories site_ids:', factories)\n# get registrants of those factories\nif not factories.empty:\n    regs = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{product_ndc}' AND from_date <= '{today}' AND to_date > '{today}')\n\"\"\").df()\n    print('target registrants:', regs)\nelse:\n    regs = pd.DataFrame()\n# candidate products same drug\nif not target.empty:\n    drug_id = target.iloc[0]['drug_id']\nelse:\n    drug_id = None\ncand_same = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id, p.drug_id\nFROM product p\nWHERE p.drug_id = '{drug_id}' AND p.id <> '{product_ndc}'\n\"\"\").df()\nprint('candidate same drug count', len(cand_same))\n# function to get factories for a product\ndef get_factories(prod_id):\n    df = duckdb.sql(f\"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '{prod_id}'\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\n    return set(df['site_id'])\n# get registrant ids for a set of site_ids\ndef get_registrants(site_ids):\n    if not site_ids:\n        return set()\n    ids = ','.join([f\"'{sid}'\" for sid in site_ids])\n    df = duckdb.sql(f\"\"\"\nSELECT DISTINCT r.id as registrant_id FROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ({ids})\n\"\"\").df()\n    return set(df['registrant_id'].dropna())\n# target factories and registrants sets\ntarget_factories = set(factories['site_id'])\ntarget_regs = get_registrants(target_factories)\nprint('target factories set', target_factories)\nprint('target registrants set', target_regs)\n# find independent source among same drug\nindep = None\nfor idx,row in cand_same.iterrows():\n    pid = row['product_id']\n    facs = get_factories(pid)\n    if not facs:\n        continue\n    # check no overlap with target factories\n    if facs & target_factories:\n        continue\n    # registrants of candidate factories\n    cand_regs = get_registrants(facs)\n    if cand_regs & target_regs:\n        continue\n    indep = pid\n    break\nprint('independent same drug candidate:', indep)\n# If none, check substitute drugs\nif not indep:\n    # find substitute drug ids\n    subs = duckdb.sql(f\"\"\"\nSELECT DISTINCT drug_id_b as sub_id FROM substitute WHERE drug_id_a = '{drug_id}'\nUNION SELECT DISTINCT drug_id_a as sub_id FROM substitute WHERE drug_id_b = '{drug_id}'\n\"\"\").df()\n    print('substitute drugs', subs)\n    for sub in subs['sub_id']:\n        cand_sub = duckdb.sql(f\"\"\"\nSELECT DISTINCT p.id as product_id FROM product p WHERE p.drug_id = '{sub}' AND p.id <> '{product_ndc}'\n\"\"\").df()\n        for pid in cand_sub['product_id']:\n            facs = get_factories(pid)\n            if not facs:\n                continue\n            if facs & target_factories:\n                continue\n            cand_regs = get_registrants(facs)\n            if cand_regs & target_regs:\n                continue\n            indep = pid\n            break\n        if indep:\n            break\nprint('independent source found:', indep)\n"
+    },
+    "rows": [
+     "target product:           id      name     generic                                 setid           route          dosage_form marketing_category  labeler_id         drug_id\n0  0024-5901  Praluent  alirocumab  446f6b5c-0dd4-44ff-9bc2-c2b41f2806b4  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L824676584  ALIROCUMAB|INJ\ntarget factories site_ids:       site_id\n0  S313218430\n1  S985127419\ntarget registrants:   registrant_id      registrant_name     site_id\n0    R739980787               Sanofi  S313218430\n1    R025322157  Genzyme Corporation  S985127419\ncandidate same drug count 3\ntarget factories set {'S985127419', 'S313218430'}\ntarget registrants set {'R025322157', 'R739980787'}\nindependent same drug candidate: None\nsubstitute drugs              sub_id\n0  LERODALCIBEP|INJ\n1    EVOLOCUMAB|INJ\n2    INCLISIRAN|INJ\nindependent source found: 84685-300\n"
+    ],
+    "rows_sha256": "2be25a526d46d4e2a5cfcddab7da530ba9319ac0e8c85921b4abc423dc69ee64"
+   },
+   "ms": 350.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 3954,
+    "output_tokens": 366,
+    "reasoning_tokens_in_output": 152,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.39,
+   "calls": [
+    {
+     "id": "3bd0c393d",
+     "name": "run_python",
+     "args": {
+      "code": "prod='84685-300'\n# factories\nf = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint('Factories for', prod, f)\n# registrants\nif not f.empty:\n    regs = duckdb.sql(f\"SELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id FROM site s LEFT JOIN registrant r ON s.registrant_id = r.id WHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10')\").df()\n    print('Regs:', regs)\nelse:\n    print('No factories')\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "prod='84685-300'\n# factories\nf = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint('Factories for', prod, f)\n# registrants\nif not f.empty:\n    regs = duckdb.sql(f\"SELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id FROM site s LEFT JOIN registrant r ON s.registrant_id = r.id WHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10')\").df()\n    print('Regs:', regs)\nelse:\n    print('No factories')\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "prod='84685-300'\n# factories\nf = duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10'\").df()\nprint('Factories for', prod, f)\n# registrants\nif not f.empty:\n    regs = duckdb.sql(f\"SELECT DISTINCT r.id as registrant_id, r.name as registrant_name, s.id as site_id FROM site s LEFT JOIN registrant r ON s.registrant_id = r.id WHERE s.id IN (SELECT site_id FROM made_at WHERE product_id = '{prod}' AND from_date <= '2026-12-10' AND to_date > '2026-12-10')\").df()\n    print('Regs:', regs)\nelse:\n    print('No factories')\n"
+    },
+    "rows": [
+     "Factories for 84685-300       site_id\n0  S023050730\n1  S023050730\nRegs:   registrant_id      registrant_name     site_id\n0    R023050730  PCI San Diego, Inc.  S023050730\n"
+    ],
+    "rows_sha256": "d865485525679a7506f3fa73dcdbd7c220cc9d681d510dbd83bac48b82d80067"
+   },
+   "ms": 26.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 4492,
+    "output_tokens": 170,
+    "reasoning_tokens_in_output": 90,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "a23892e26",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source product for 0024\u20115901 is 84685\u2011300.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "84685-300"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "84685-300"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source product for 0024\u20115901 is 84685\u2011300.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "84685-300"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "84685-300"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9963,
+  "output_tokens": 2339,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-N08",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.11,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.005241299999999999,
+ "score": {
+  "qid": "test-N08",
+  "pattern": "N_nearest_independent",
+  "cluster": "ALIROCUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9963,
+  "output_tokens": 2339,
+  "cost_usd": 0.005241299999999999,
+  "wall_s": 2.11
+ }
+}

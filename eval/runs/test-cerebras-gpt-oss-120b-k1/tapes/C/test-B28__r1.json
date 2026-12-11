@@ -1,0 +1,179 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71872-7213 (Medical Purchasing Solutions, LLC). Would product 76420-252 (Asclemed USA, Inc.) be an independent backup on 2024-09-26? Give the backup verdict for current product 71872-7213 and candidate 76420-252 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:54:49+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1532,
+    "output_tokens": 417,
+    "reasoning_tokens_in_output": 335,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "46e14c228",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys, os\n# Let's query product rows for the two NDCs\nquery = \"SELECT * FROM product WHERE id IN ('71872-7213', '76420-252')\"\nprint(duckdb.sql(query).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys, os\n# Let's query product rows for the two NDCs\nquery = \"SELECT * FROM product WHERE id IN ('71872-7213', '76420-252')\"\nprint(duckdb.sql(query).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys, os\n# Let's query product rows for the two NDCs\nquery = \"SELECT * FROM product WHERE id IN ('71872-7213', '76420-252')\"\nprint(duckdb.sql(query).df())"
+    },
+    "rows": [
+     "           id                    name                 generic                                 setid                         route          dosage_form     marketing_category  labeler_id  \\\n0  71872-7213  Ketorolac tromethamine  Ketorolac tromethamine  ada639d4-babb-2ad0-e053-2a95a90afce7  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION                   ANDA  L601458529   \n1   76420-252        Toronova II SUIK  Ketorolac Tromethamine  b574ccc9-936c-4877-bd65-7f58f741b5e6  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION  UNAPPROVED DRUG OTHER  L059888437   \n\n         drug_id  \n0  KETOROLAC|INJ  \n1  KETOROLAC|INJ  \n"
+    ],
+    "rows_sha256": "ea363a27de77bdb71ccdd238623a30af480a271eab6bd152aae39f41561864b5"
+   },
+   "ms": 13.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1965,
+    "output_tokens": 356,
+    "reasoning_tokens_in_output": 128,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "84ec1d4da",
+     "name": "run_python",
+     "args": {
+      "code": "# get factories for product 71872-7213 on date 2024-09-26\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='71872-7213' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n\nqueryB = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='76420-252' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# get factories for product 71872-7213 on date 2024-09-26\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='71872-7213' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n\nqueryB = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='76420-252' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# get factories for product 71872-7213 on date 2024-09-26\ndate='2024-09-26'\nquery = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='71872-7213' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('A factories:')\nprint(duckdb.sql(query).df())\n\nqueryB = f\"\"\"\nSELECT ma.product_id, ma.site_id, ma.from_date, ma.to_date, ma.version, ma.ops\nFROM made_at ma\nWHERE ma.product_id='76420-252' AND ma.from_date <= '{date}' AND '{date}' < ma.to_date\n\"\"\"\nprint('B factories:')\nprint(duckdb.sql(queryB).df())\n"
+    },
+    "rows": [
+     "A factories:\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, version, ops]\nIndex: []\nB factories:\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "3bbf85a5ce1618dc095551b5548d570e004379b014c2b69b0a5b018f8f8ab380"
+   },
+   "ms": 19.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2544,
+    "output_tokens": 185,
+    "reasoning_tokens_in_output": 140,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "4f0a60dcc",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6041,
+  "output_tokens": 958,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B28",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.06,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00283285,
+ "score": {
+  "qid": "test-B28",
+  "pattern": "B_backup_verdict",
+  "cluster": "KETOROLAC|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6041,
+  "output_tokens": 958,
+  "cost_usd": 0.00283285,
+  "wall_s": 1.06
+ }
+}

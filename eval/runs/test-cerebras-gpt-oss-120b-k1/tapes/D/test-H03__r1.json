@@ -1,0 +1,186 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-07-31, which factories did the label of product 63323-564 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:00:58+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2035,
+    "output_tokens": 422,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "d64c50246",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: $ndc})-[rel:MADE_AT]->(s:Site) WHERE date($date) >= rel.from AND date($date) < rel.to RETURN s.duns AS duns",
+      "parameters": {
+       "ndc": "63323-564",
+       "date": "2024-07-31"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: $ndc})-[rel:MADE_AT]->(s:Site) WHERE date($date) >= rel.from AND date($date) < rel.to RETURN s.duns AS duns",
+    "parameters": {
+     "ndc": "63323-564",
+     "date": "2024-07-31"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: $ndc})-[rel:MADE_AT]->(s:Site) WHERE date($date) >= rel.from AND date($date) < rel.to RETURN s.duns AS duns",
+     "parameters": {
+      "ndc": "63323-564",
+      "date": "2024-07-31"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "918601238"
+     },
+     {
+      "duns": "918601238"
+     }
+    ],
+    "rows_sha256": "c2e8019cbd3352862ce3cbfcd13ca58631e8ae1759ed251c1e6804e214e218a5"
+   },
+   "ms": 8.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "{\n  \"answer\": \"The label in force on 2024-07-31 for product 63323-564 names a single factory.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"918601238\"],\n  \"count\": -1,\n  \"cited_keys\": [\"918601238\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 2317,
+    "output_tokens": 122,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.42,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2405,
+    "output_tokens": 151,
+    "reasoning_tokens_in_output": 65,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "9c9aae381",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2024-07-31 for product 63323-564 names factory with DUNS 918601238.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2024-07-31 for product 63323-564 names factory with DUNS 918601238.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6757,
+  "output_tokens": 695,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.07,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0028862,
+ "score": {
+  "qid": "test-H03",
+  "pattern": "H_dated_label",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6757,
+  "output_tokens": 695,
+  "cost_usd": 0.0028862,
+  "wall_s": 2.07
+ }
+}

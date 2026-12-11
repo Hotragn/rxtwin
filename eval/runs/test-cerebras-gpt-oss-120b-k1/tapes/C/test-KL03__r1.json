@@ -1,0 +1,188 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0338-0509 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:53:50+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1480,
+    "output_tokens": 234,
+    "reasoning_tokens_in_output": 76,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "252ae83bc",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.table('labeler').columns)\n# query made_at\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)\n\"\"}"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.table('labeler').columns)\n# query made_at\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)\n\"\"}"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# ensure tables loaded\nprint('tables:', duckdb.table('labeler').columns)\n# query made_at\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)\n\"\"}"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 14\n    \"\"}\n      ^\nSyntaxError: unmatched '}'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 14\n    \"\"}\n      ^\nSyntaxError: unmatched '}'\n"
+   },
+   "ms": 2.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2063,
+    "output_tokens": 142,
+    "reasoning_tokens_in_output": 8,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "db5706937",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '0338-0509'\n  AND m.from_date <= '{today}' AND '{today}' < m.to_date\n\"\"\").df()\nprint(res)"
+    },
+    "rows": [
+     "  product_id     site_id       duns   from_date     to_date\n0  0338-0509  S189326168  189326168  2026-10-09  9999-12-31\n"
+    ],
+    "rows_sha256": "8f06ea9a5ef476a0e074052020c10bd5826629e9f2ea68e0230b22707adc8cab"
+   },
+   "ms": 13.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2426,
+    "output_tokens": 161,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "d4875fef8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today names a single factory with DUNS 189326168.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "189326168"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "189326168"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today names a single factory with DUNS 189326168.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "189326168"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "189326168"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5969,
+  "output_tokens": 537,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-KL03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.91,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0024919,
+ "score": {
+  "qid": "test-KL03",
+  "pattern": "K_lookup",
+  "cluster": "GENTAMICIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 5969,
+  "output_tokens": 537,
+  "cost_usd": 0.0024919,
+  "wall_s": 0.91
+ }
+}

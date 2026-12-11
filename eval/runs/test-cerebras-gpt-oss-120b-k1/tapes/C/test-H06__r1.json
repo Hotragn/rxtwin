@@ -1,0 +1,201 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-09, which factories did the label of product 65219-153 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:56+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1500,
+    "output_tokens": 266,
+    "reasoning_tokens_in_output": 162,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "776a270ee",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# query\nquery = \"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '65219-153' AND from_date <= '2023-01-09' AND to_date > '2023-01-09'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# query\nquery = \"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '65219-153' AND from_date <= '2023-01-09' AND to_date > '2023-01-09'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# query\nquery = \"\"\"\nSELECT site_id FROM made_at \nWHERE product_id = '65219-153' AND from_date <= '2023-01-09' AND to_date > '2023-01-09'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)\n"
+    },
+    "rows": [
+     "      site_id\n0  S731170932\n"
+    ],
+    "rows_sha256": "ea7507f1f0cb8382bf6d41a644359441d0a2503915453b815235c6395f25c3c7"
+   },
+   "ms": 9.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1776,
+    "output_tokens": 81,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.36,
+   "calls": [
+    {
+     "id": "5cea744cf",
+     "name": "run_python",
+     "args": {
+      "code": "query = \"SELECT id, duns FROM site WHERE id = 'S731170932'\"\nprint(duckdb.sql(query).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "query = \"SELECT id, duns FROM site WHERE id = 'S731170932'\"\nprint(duckdb.sql(query).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "query = \"SELECT id, duns FROM site WHERE id = 'S731170932'\"\nprint(duckdb.sql(query).df())"
+    },
+    "rows": [
+     "           id       duns\n0  S731170932  731170932\n"
+    ],
+    "rows_sha256": "85a0f0f2c34ad69f09aaaba97687b278c80398dc097e8812481247613fd85420"
+   },
+   "ms": 7.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "{\n  \"answer\": \"The label in force on 2023-01-09 names a single factory with DUNS 731170932.\",\n  \"verdict\": \"NOT_APPLICABLE\",\n  \"keys\": [\"731170932\"],\n  \"count\": -1,\n  \"cited_keys\": [\"731170932\"],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 1951,
+    "output_tokens": 177,
+    "reasoning_tokens_in_output": 91,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 0.25,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2034,
+    "output_tokens": 147,
+    "reasoning_tokens_in_output": 66,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.23,
+   "calls": [
+    {
+     "id": "aa5039739",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2023-01-09 names a single factory with DUNS 731170932.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "731170932"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2023-01-09 names a single factory with DUNS 731170932.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "731170932"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7261,
+  "output_tokens": 671,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H06",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.16,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.0030445999999999997,
+ "score": {
+  "qid": "test-H06",
+  "pattern": "H_dated_label",
+  "cluster": "DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7261,
+  "output_tokens": 671,
+  "cost_usd": 0.0030445999999999997,
+  "wall_s": 6.16
+ }
+}

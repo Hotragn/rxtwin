@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "Omidria (phenylephrine and ketorolac intraocular solution) was sold by Omeros to Rayner in Dec 2021, and labels exist under both companies. Of these products, 82604-600, 62225-600, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:32:43+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1544,
+    "output_tokens": 472,
+    "reasoning_tokens_in_output": 397,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.62,
+   "calls": [
+    {
+     "id": "7c078bd42",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\n# find site id for DUNS 093132819\nsite_df = duckdb.sql(\"SELECT id, duns FROM site WHERE duns = '093132819'\").df()\nprint(site_df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\n# find site id for DUNS 093132819\nsite_df = duckdb.sql(\"SELECT id, duns FROM site WHERE duns = '093132819'\").df()\nprint(site_df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\n# find site id for DUNS 093132819\nsite_df = duckdb.sql(\"SELECT id, duns FROM site WHERE duns = '093132819'\").df()\nprint(site_df)"
+    },
+    "rows": [
+     "           id       duns\n0  S093132819  093132819\n"
+    ],
+    "rows_sha256": "2e1330217e9b5ad40d26cebc6678d628cb4438f317b85eb1d9c64e7864ea6397"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1768,
+    "output_tokens": 351,
+    "reasoning_tokens_in_output": 227,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "a5a810999",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, from_date, to_date, setid, version\nFROM made_at\nWHERE product_id IN ('82604-600','62225-600')\n  AND site_id = 'S093132819'\n  AND from_date <= '2023-07-19' AND to_date > '2023-07-19'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, from_date, to_date, setid, version\nFROM made_at\nWHERE product_id IN ('82604-600','62225-600')\n  AND site_id = 'S093132819'\n  AND from_date <= '2023-07-19' AND to_date > '2023-07-19'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nquery = \"\"\"\nSELECT product_id, from_date, to_date, setid, version\nFROM made_at\nWHERE product_id IN ('82604-600','62225-600')\n  AND site_id = 'S093132819'\n  AND from_date <= '2023-07-19' AND to_date > '2023-07-19'\n\"\"\"\nres = duckdb.sql(query).df()\nprint(res)"
+    },
+    "rows": [
+     "  product_id   from_date     to_date                                 setid  version\n0  62225-600  2022-12-19  2026-05-11  21470688-4e81-4ea5-ac38-f72e10552e7e       15\n1  82604-600  2023-07-10  9999-12-31  f25d7a42-da2a-7310-e053-2995a90a590f        2\n"
+    ],
+    "rows_sha256": "542f0d67724902c94d10c1acd7603b470e59ddeaf903cb09fbdc651d73e8f893"
+   },
+   "ms": 22.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2184,
+    "output_tokens": 217,
+    "reasoning_tokens_in_output": 107,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "55be1d402",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Both products 82604-600 and 62225-600 had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Both products 82604-600 and 62225-600 had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5496,
+  "output_tokens": 1040,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-X03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.35,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0027036,
+ "score": {
+  "qid": "test-X03",
+  "pattern": "X_letter",
+  "cluster": "letter:omidria-two-labelers",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5496,
+  "output_tokens": 1040,
+  "cost_usd": 0.0027036,
+  "wall_s": 1.35
+ }
+}

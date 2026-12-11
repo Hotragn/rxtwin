@@ -1,0 +1,179 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 72266-119 (FOSUN PHARMA USA INC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T19:01:09+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1492,
+    "output_tokens": 217,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "6aa5ec123",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, datetime\n# query made_at factories for product 72266-119 on today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '72266-119'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, datetime\n# query made_at factories for product 72266-119 on today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '72266-119'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, datetime\n# query made_at factories for product 72266-119 on today\ntoday = '2026-12-10'\nquery = f\"\"\"\nSELECT ma.site_id, s.duns, s.name, s.country\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nWHERE ma.product_id = '72266-119'\n  AND ma.from_date <= '{today}' AND ma.to_date > '{today}'\n\"\"\"\ndf = duckdb.sql(query).df()\nprint(df)\n"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [site_id, duns, name, country]\nIndex: []\n"
+    ],
+    "rows_sha256": "e5b9fa8aad522c7dd14f2a39df1dac09ccfd25f7ffe0fb158741a0e17e18772a"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 1865,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 103,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.25,
+   "calls": [
+    {
+     "id": "3a978e4f8",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"SELECT * FROM product WHERE id = '72266-119'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"SELECT * FROM product WHERE id = '72266-119'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"SELECT * FROM product WHERE id = '72266-119'\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id                    name                 generic                                 setid            route          dosage_form marketing_category  labeler_id        drug_id\n0  72266-119  ketorolac tromethamine  ketorolac tromethamine  1aae6a4d-0909-4672-aa26-e3f2d8c4d413  [INTRAMUSCULAR]  INJECTION, SOLUTION               ANDA  L080920998  KETOROLAC|INJ\n"
+    ],
+    "rows_sha256": "4f6761df02c3becab7f0da62d9db70149e0e172d9ced86d0bae1bd852e73d27f"
+   },
+   "ms": 11.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2124,
+    "output_tokens": 314,
+    "reasoning_tokens_in_output": 241,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "f06370546",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The current label for product 72266-119 lists no factories, so there are no DUNS numbers to provide.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The current label for product 72266-119 lists no factories, so there are no DUNS numbers to provide.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5481,
+  "output_tokens": 689,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-U03",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.89,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.0024351,
+ "score": {
+  "qid": "test-U03",
+  "pattern": "U_abstain",
+  "cluster": "KETOROLAC|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5481,
+  "output_tokens": 689,
+  "cost_usd": 0.0024351,
+  "wall_s": 1.89
+ }
+}

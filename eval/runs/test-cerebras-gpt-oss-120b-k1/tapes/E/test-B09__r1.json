@@ -1,0 +1,342 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 76045-221 (Fresenius Kabi USA, LLC). Would product 65219-065 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 76045-221 and candidate 65219-065 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:56:09+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2188,
+    "output_tokens": 128,
+    "reasoning_tokens_in_output": 97,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "54a7c5861",
+     "name": "find_product",
+     "args": {
+      "text": "76045-221",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "76045-221",
+    "limit": 5
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "76045-221",
+     "limit": 5
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "76045-221",
+      "name": "Rocuronium",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "ROCURONIUM|INJ"
+     }
+    ],
+    "rows_sha256": "50bafd1b068d3a051af69ed76a3cf69134b0814582d8fd631a4ddc7894908442"
+   },
+   "ms": 133.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2369,
+    "output_tokens": 35,
+    "reasoning_tokens_in_output": 4,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "80cd855fa",
+     "name": "find_product",
+     "args": {
+      "text": "65219-065",
+      "limit": 5
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "65219-065",
+    "limit": 5
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "65219-065",
+     "limit": 5
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "65219-065",
+      "name": "Rocuronium",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "ROCURONIUM|INJ"
+     }
+    ],
+    "rows_sha256": "eac4aaa9763045f450023b8633679b9806162e96006c092ad3f361e7fd2e581b"
+   },
+   "ms": 63.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2549,
+    "output_tokens": 42,
+    "reasoning_tokens_in_output": 4,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "7d1405271",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "76045-221",
+      "candidate_ndc": "65219-065"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "76045-221",
+    "candidate_ndc": "65219-065"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "76045-221",
+     "candidate_ndc": "65219-065",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "76045-221",
+      "candidate_input": "65219-065",
+      "current_ndc": "76045-221",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "65219-065",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-11",
+      "verdict": "SAME_REGISTRANT",
+      "fact": "SHARED_REGISTRANT",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "76045-221",
+        "label": "Product",
+        "name": "Rocuronium"
+       },
+       {
+        "key": "S964475045",
+        "label": "Site",
+        "name": "Fresenius Kabi, USA LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "S840771732",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "65219-065",
+        "label": "Product",
+        "name": "Rocuronium"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-08-17",
+        "setid": "04c9812d-5aa3-4949-ad02-c618028f1bb0",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": "2022-03-07",
+        "setid": "209a654d-f92d-4242-bfef-2dcc90a30d3f",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "32414ced6e7bdb3d8d6e4e51f8be4d58ccf7a5ed6a5021f033773ea5446ec38d",
+    "verdict": "SAME_REGISTRANT",
+    "note": "No shared factory, but a factory of each is registered with the FDA by the same company."
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "{\n  \"answer\": \"The backup check shows a SAME_REGISTRANT verdict.\",\n  \"verdict\": \"SAME_REGISTRANT\",\n  \"keys\": [],\n  \"count\": -1,\n  \"cited_keys\": [],\n  \"unknown_reason\": \"\"\n}",
+   "usage": {
+    "input_tokens": 3189,
+    "output_tokens": 59,
+    "reasoning_tokens_in_output": 0,
+    "retries": 0
+   },
+   "stop": "stop",
+   "latency_s": 1.3,
+   "calls": []
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3245,
+    "output_tokens": 172,
+    "reasoning_tokens_in_output": 90,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "b7c19d18c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict for product 76045-221 with candidate 65219-065 is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "76045-221",
+       "65219-065"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict for product 76045-221 with candidate 65219-065 is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "76045-221",
+   "65219-065"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13540,
+  "output_tokens": 436,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B09",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.65,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.005066,
+ "score": {
+  "qid": "test-B09",
+  "pattern": "B_backup_verdict",
+  "cluster": "ROCURONIUM|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13540,
+  "output_tokens": 436,
+  "cost_usd": 0.005066,
+  "wall_s": 2.65
+ }
+}

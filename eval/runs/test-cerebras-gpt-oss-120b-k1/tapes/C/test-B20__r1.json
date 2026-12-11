@@ -1,0 +1,270 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-179 (Meitheal Pharmaceuticals Inc.). Would product 61703-343 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 71288-179 and candidate 61703-343 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:33:16+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 1514,
+    "output_tokens": 382,
+    "reasoning_tokens_in_output": 248,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "34c26a0fe",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb, json, sys\n# list factories for product A and B\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= ? AND to_date > ?\n\"\"\"\nres = duckdb.sql(query, [today, today]).df()\nprint(res)\n\"\""
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb, json, sys\n# list factories for product A and B\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= ? AND to_date > ?\n\"\"\"\nres = duckdb.sql(query, [today, today]).df()\nprint(res)\n\"\""
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb, json, sys\n# list factories for product A and B\ntoday = '2026-12-10'\nquery = \"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= ? AND to_date > ?\n\"\"\"\nres = duckdb.sql(query, [today, today]).df()\nprint(res)\n\"\""
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import pandas as pd, duckdb, json, sys\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_zrjd8wgx/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 10, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 1.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2064,
+    "output_tokens": 145,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.51,
+   "calls": [
+    {
+     "id": "454a33f43",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres=duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres=duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd, duckdb\ntoday='2026-12-10'\nres=duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('71288-179','61703-343')\n  AND from_date <= '{today}' AND to_date > '{today}'\n\"\"\").df()\nprint(res)"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                   ops\n0  61703-343  S676190889  2025-07-17  9999-12-31  [analysis, label, manufacture, pack]\n1  71288-179  S529111185  2026-11-02  9999-12-31                         [manufacture]\n"
+    ],
+    "rows_sha256": "0ed3ad5b38d811a3dc1edaaf65ff3b2a49653223d80935e5ac55f00a38aeb16f"
+   },
+   "ms": 411.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2437,
+    "output_tokens": 422,
+    "reasoning_tokens_in_output": 316,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "dff0c2eb9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntarget='S529111185'\nres=duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{target}'\n\"\"\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntarget='S529111185'\nres=duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{target}'\n\"\"\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntarget='S529111185'\nres=duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{target}'\n\"\"\").df()\nprint(res)"
+    },
+    "rows": [
+     "      site_id registrant_id                                           registrant_name  masked\n0  S529111185    R420792624  Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.   False\n"
+    ],
+    "rows_sha256": "1b90b4c6271e269ae1d41215d6074466bed8b5aee7e06ad0b8c57c706dda832b"
+   },
+   "ms": 158.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2747,
+    "output_tokens": 126,
+    "reasoning_tokens_in_output": 13,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.39,
+   "calls": [
+    {
+     "id": "ad2dddd6a",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsite='S676190889'\nprint(duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{site}'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsite='S676190889'\nprint(duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{site}'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsite='S676190889'\nprint(duckdb.sql(f\"\"\"\nSELECT s.id as site_id, s.registrant_id, r.name as registrant_name, r.masked\nFROM site s LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id = '{site}'\n\"\"\").df())"
+    },
+    "rows": [
+     "      site_id registrant_id registrant_name  masked\n0  S676190889    R141588017   Hospira, Inc.   False\n"
+    ],
+    "rows_sha256": "76f5a27a13f6a25388677c1eb66d79659d646c9c4fb976c7eff3a741617eb920"
+   },
+   "ms": 17.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3036,
+    "output_tokens": 543,
+    "reasoning_tokens_in_output": 481,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.58,
+   "calls": [
+    {
+     "id": "da9a6e877",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-179",
+       "61703-343"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-179",
+   "61703-343"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11798,
+  "output_tokens": 1618,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-B20",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.83,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.0053428,
+ "score": {
+  "qid": "test-B20",
+  "pattern": "B_backup_verdict",
+  "cluster": "MITOXANTRONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 11798,
+  "output_tokens": 1618,
+  "cost_usd": 0.0053428,
+  "wall_s": 8.83
+ }
+}

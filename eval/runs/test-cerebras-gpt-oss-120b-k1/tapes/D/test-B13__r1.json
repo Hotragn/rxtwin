@@ -1,0 +1,701 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0075-8030 (Sanofi-Aventis U.S. LLC). Would product 63323-609 (Fresenius Kabi USA, LLC) be an independent backup on 2024-09-26? Give the backup verdict for current product 0075-8030 and candidate 63323-609 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/gpt-oss-120b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T18:31:50+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "",
+   "usage": {
+    "input_tokens": 2073,
+    "output_tokens": 300,
+    "reasoning_tokens_in_output": 209,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "74ca9c564",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+      "parameters": {
+       "date": "2024-09-26"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+    "parameters": {
+     "date": "2024-09-26"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+     "parameters": {
+      "date": "2024-09-26"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 81.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "",
+   "usage": {
+    "input_tokens": 2342,
+    "output_tokens": 118,
+    "reasoning_tokens_in_output": 23,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.2,
+   "calls": [
+    {
+     "id": "abcd7274b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63323-609'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+      "parameters": {
+       "date": "2024-09-26"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63323-609'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+    "parameters": {
+     "date": "2024-09-26"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63323-609'})-[:MADE_AT]->(s:Site) WHERE $date >= s.from AND $date < s.to RETURN s.id AS duns, s.name AS name, s.country AS country",
+     "parameters": {
+      "date": "2024-09-26"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 8.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "",
+   "usage": {
+    "input_tokens": 2609,
+    "output_tokens": 118,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.33,
+   "calls": [
+    {
+     "id": "dc9244adc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) RETURN s.id AS duns, s.from AS from, s.to AS to",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) RETURN s.id AS duns, s.from AS from, s.to AS to",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0075-8030'})-[:MADE_AT]->(s:Site) RETURN s.id AS duns, s.from AS from, s.to AS to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "from",
+     "to"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "S313218430",
+      "from": null,
+      "to": null
+     },
+     {
+      "duns": "S313218430",
+      "from": null,
+      "to": null
+     }
+    ],
+    "rows_sha256": "90d4ca8f86dce33a4130adb4dd061991e70309b62be811d8c04429be7eb50c17"
+   },
+   "ms": 9.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "",
+   "usage": {
+    "input_tokens": 2872,
+    "output_tokens": 115,
+    "reasoning_tokens_in_output": 48,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.23,
+   "calls": [
+    {
+     "id": "86898c2ca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0075-8030'})-[:LABELS]->(l:Labeler) RETURN l.name, l.id",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0075-8030'})-[:LABELS]->(l:Labeler) RETURN l.name, l.id",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0075-8030'})-[:LABELS]->(l:Labeler) RETURN l.name, l.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name",
+     "l.id"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "",
+   "usage": {
+    "input_tokens": 3078,
+    "output_tokens": 165,
+    "reasoning_tokens_in_output": 88,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "6e2398643",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0075-8030'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0075-8030'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0075-8030'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "r.from",
+     "r.to",
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "0075-8030",
+      "r.from": "2026-02-10",
+      "r.to": "9999-12-31",
+      "s.id": "S313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH"
+     },
+     {
+      "p.id": "0075-8030",
+      "r.from": "2022-04-12",
+      "r.to": "2025-06-11",
+      "s.id": "S313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH"
+     }
+    ],
+    "rows_sha256": "eb55ea58daf23e69b0c21c79c928fd554c927734466c32e3291043c931d2ba5a"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "",
+   "usage": {
+    "input_tokens": 3429,
+    "output_tokens": 223,
+    "reasoning_tokens_in_output": 147,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "3d93c199f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63323-609'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+      "parameters": {}
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63323-609'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+    "parameters": {}
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63323-609'})-[r:MADE_AT]->(s:Site) RETURN p.id, r.from, r.to, s.id, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "r.from",
+     "r.to",
+     "s.id",
+     "s.name"
+    ],
+    "row_count": 8,
+    "rows": [
+     {
+      "p.id": "63323-609",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "s.id": "S297730488",
+      "s.name": "Sanofi Winthrop Industrie"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "s.id": "S297730488",
+      "s.name": "Sanofi Winthrop Industrie"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2023-01-05",
+      "r.to": "2025-11-21",
+      "s.id": "S297730488",
+      "s.name": "Sanofi Winthrop Industrie"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2022-01-25",
+      "r.to": "2025-11-21",
+      "s.id": "S297730488",
+      "s.name": "Sanofi Winthrop Industrie"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2023-01-05",
+      "r.to": "2025-11-21",
+      "s.id": "S098066215",
+      "s.name": "Genzyme Corporation"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2022-01-25",
+      "r.to": "2025-11-21",
+      "s.id": "S098066215",
+      "s.name": "Genzyme Corporation"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "s.id": "S062331516",
+      "s.name": "Patheon Manufacturing Services LLC"
+     },
+     {
+      "p.id": "63323-609",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "s.id": "S062331516",
+      "s.name": "Patheon Manufacturing Services LLC"
+     }
+    ],
+    "rows_sha256": "e62906537c2fad4ff51faaee19e913c78fe02d589b470db2a98fab673105762d"
+   },
+   "ms": 4.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "",
+   "usage": {
+    "input_tokens": 4097,
+    "output_tokens": 594,
+    "reasoning_tokens_in_output": 519,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.6,
+   "calls": [
+    {
+     "id": "fb9cb6890",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+      "parameters": {
+       "duns": "S313218430"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+    "parameters": {
+     "duns": "S313218430"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+     "parameters": {
+      "duns": "S313218430"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "rid",
+     "rname"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S313218430",
+      "rid": "R739980787",
+      "rname": "Sanofi"
+     }
+    ],
+    "rows_sha256": "90bab79a88e2c88fec966ef87e2c69ccb238b4bc41d4eefb773e71fbbdfde770"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "",
+   "usage": {
+    "input_tokens": 4359,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 15,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "a78c73b30",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN $dunses RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+      "parameters": {
+       "dunses": [
+        "S297730488",
+        "S098066215",
+        "S062331516"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN $dunses RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+    "parameters": {
+     "dunses": [
+      "S297730488",
+      "S098066215",
+      "S062331516"
+     ]
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant) WHERE s.id IN $dunses RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+     "parameters": {
+      "dunses": [
+       "S297730488",
+       "S098066215",
+       "S062331516"
+      ]
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "rid",
+     "rname"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "duns": "S062331516",
+      "rid": "R079415560",
+      "rname": "Patheon Manufacturing Services LLC"
+     },
+     {
+      "duns": "S297730488",
+      "rid": "R739980787",
+      "rname": "Sanofi"
+     }
+    ],
+    "rows_sha256": "99cdaaab227132c0d89939b848fe07390e2611c26625d43b624226bf9eea5046"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "",
+   "usage": {
+    "input_tokens": 4677,
+    "output_tokens": 575,
+    "reasoning_tokens_in_output": 500,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.65,
+   "calls": [
+    {
+     "id": "6f82e873f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+      "parameters": {
+       "duns": "S098066215"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+    "parameters": {
+     "duns": "S098066215"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: $duns})-[:REGISTERED_BY]->(r:Registrant) RETURN s.id AS duns, r.id AS rid, r.name AS rname",
+     "parameters": {
+      "duns": "S098066215"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "rid",
+     "rname"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "",
+   "usage": {
+    "input_tokens": 4917,
+    "output_tokens": 715,
+    "reasoning_tokens_in_output": 656,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.71,
+   "calls": [
+    {
+     "id": "be224c39c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S313218430",
+       "S297730488"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S313218430",
+   "S297730488"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 34453,
+  "output_tokens": 3032,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "test-B13",
+ "run": 1,
+ "run_id": "test-cerebras-gpt-oss-120b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.37,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.01433255,
+ "score": {
+  "qid": "test-B13",
+  "pattern": "B_backup_verdict",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/gpt-oss-120b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 34453,
+  "output_tokens": 3032,
+  "cost_usd": 0.01433255,
+  "wall_s": 21.37
+ }
+}
