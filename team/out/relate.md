@@ -91,7 +91,7 @@ outage_impact on v2 takes 1,113 ms median for Helene; about 800 ms of it is the 
 ## Open (why not DONE)
 1. outage_impact speedup waits for the end of the eval run.
 2. Skill benefit not measured (needs an eval arm).
-3. Optional Neo4j round trip (docs/neo4j.md): not started.
+3. Optional Neo4j round trip (docs/neo4j.md): skipped. No Neo4j on this box (`which neo4j docker podman cypher-shell` finds nothing, no NEO4J_* variables), and `relate push --to` needs a Neo4j or Aura endpoint with credentials, which means a signup only Hotragn can make. If he wants it, an Aura Free instance and its env file are enough; I would push a scoped subgraph (`--labels`) and pull it back.
 
 ## Contract interpretation (reversible, unchanged)
 - A plant counts as down only for an event the caller names. With an event and no date, the date is the event's date.
