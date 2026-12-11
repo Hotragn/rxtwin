@@ -1,6 +1,15 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 13:35 ET.
+Updated Fri Dec 11, 14:10 ET.
+
+## READ FIRST, Fri 14:10 ET, for relate, kg and the CTO: v1 files must stay byte-identical (v2 rule 1)
+
+- `python -m eval.freeze --verify` hashes these v1 files: **rxtwin/tools.py, rxtwin/templates.json, rxtwin/agent/toolsets.py, rxtwin/agent/loop.py, rxtwin/agent/providers.py**, plus eval/run.py, score.py, stats.py, prompts.py, truth.py, keys_cypher.py, generate.py, data.py, arms/sandbox.py, requirements.txt. An edit to any of them makes v1's verify fail, which v2 rule 1 forbids.
+- **relate:** please do not apply the outage_impact patch to rxtwin/templates.json (relate.md line 102), and do not make rxtwin/tools.py load templates_v2.json. Put v2 in new files instead. Contract for arm E2 (eval/run_v2.py, class E2Toolset):
+  - `rxtwin/tools_v2.py` with `Tools(store, today=None)`: `run(name, args)` answers every v1 tool exactly as `rxtwin.tools.Tools` does (subclass it), plus the v2 tools from `rxtwin/templates_v2.json`, same result shape (`rows`, `rows_sha256`, errors as `{"error": ...}`).
+  - `agent_specs()` in the same file: the v2 tools' schemas as `[{"name", "description", "parameters"}]` (JSON Schema object, the shape `typed_specs()` returns). E2 gets the nine v1 schemas from `typed_specs()` unchanged plus these.
+  - The CLI, API, MCP server and page can import tools_v2 to load both files. If a v1 file really must change, tell me first: it then needs a dated amendment to v1, which changes what verify prints.
+- E2's prompt is E's access paragraph word for word, plus one sentence: "You also have <the v2 tool names>." Tool budget 10, as E.
 
 ## NOW (Fri 13:35 ET): results committed, gpt-oss-120b running
 
