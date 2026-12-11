@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 84549-011 (ProPharma Distribution). Would product 69097-004 (Cipla USA Inc.) be an independent backup today? Give the backup verdict for current product 84549-011 and candidate 69097-004 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:19:54+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1896,
+    "output_tokens": 843,
+    "reasoning_tokens_in_output": 587,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.69,
+   "calls": [
+    {
+     "id": "7273e7953",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('84549-011','69097-004')\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('84549-011','69097-004')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('84549-011','69097-004')\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('84549-011','69097-004')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('84549-011','69097-004')\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('84549-011','69097-004')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "          id                             name                          generic                 labeler             drug_id\n0  69097-004  Hydrocortisone sodium succinate  Hydrocortisone sodium succinate          Cipla USA Inc.  HYDROCORTISONE|INJ\n1  84549-011                      Solu-Cortef  hydrocortisone sodium succinate  ProPharma Distribution  HYDROCORTISONE|INJ\n          id     site_id       duns                                   name   from_date     to_date                                 setid  version                                   ops\n0  69097-004  S650694503  650694503  Immacule Lifesciences Private Limited  2026-11-02  9999-12-31  451d6d04-b7d9-47d9-ba71-43cc5b9b3054       14  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "fc3f7f303d4b7ce6532dc88bced0974a687d3780b9950b6864c78ba51195fc05"
+   },
+   "ms": 22.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe candidate 69097-004's label lists one factory. Product 84549-011's label didn't return any production links as of today, so I'll check whether its label really doesn't list any factories (checking all versions and all sites).\n\n",
+   "usage": {
+    "input_tokens": 2740,
+    "output_tokens": 494,
+    "reasoning_tokens_in_output": 161,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "b305aab0a",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(\"=== ALL made_at for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name AS site_name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '84549-011' ORDER BY m.version\n\"\"\").df())\nprint(\"=== other_op for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT o.*, s.duns, s.name AS site_name\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '84549-011' ORDER BY o.version\n\"\"\").df())\nprint(\"=== any other products labelers check / product rows ===\")\nprint(duckdb.sql(\"\"\"\nSELECT id, name, setid, route, dosage_form, marketing_category, labeler_id\nFROM product WHERE id = '84549-011' OR drug_id = 'HYDROCORTISONE|INJ'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(\"=== ALL made_at for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name AS site_name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '84549-011' ORDER BY m.version\n\"\"\").df())\nprint(\"=== other_op for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT o.*, s.duns, s.name AS site_name\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '84549-011' ORDER BY o.version\n\"\"\").df())\nprint(\"=== any other products labelers check / product rows ===\")\nprint(duckdb.sql(\"\"\"\nSELECT id, name, setid, route, dosage_form, marketing_category, labeler_id\nFROM product WHERE id = '84549-011' OR drug_id = 'HYDROCORTISONE|INJ'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(\"=== ALL made_at for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name AS site_name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '84549-011' ORDER BY m.version\n\"\"\").df())\nprint(\"=== other_op for 84549-011 ===\")\nprint(duckdb.sql(\"\"\"\nSELECT o.*, s.duns, s.name AS site_name\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '84549-011' ORDER BY o.version\n\"\"\").df())\nprint(\"=== any other products labelers check / product rows ===\")\nprint(duckdb.sql(\"\"\"\nSELECT id, name, setid, route, dosage_form, marketing_category, labeler_id\nFROM product WHERE id = '84549-011' OR drug_id = 'HYDROCORTISONE|INJ'\n\"\"\").df())"
+    },
+    "rows": [
+     "=== ALL made_at for 84549-011 ===\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops, duns, site_name]\nIndex: []\n=== other_op for 84549-011 ===\n  product_id     site_id   from_date     to_date                                 setid  version                ops       duns               site_name\n0  84549-011  S883394285  2025-07-21  9999-12-31  386942d3-c75f-25f1-e063-6394a90a5af2        2  [relabel, repack]  883394285  ProPharma Distribution\n=== any other products labelers check / product rows ===\n            id                             name                                 setid                         route                      dosage_form marketing_category  labeler_id\n0    0009-0005                      Solu-Cortef  65eefd58-b166-4d71-ade6-45c8fdf86922  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L618054084\n1    0009-0011                      Solu-Cortef  65eefd58-b166-4d71-ade6-45c8fdf86922  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L618054084\n2    0009-0013                      Solu-Cortef  65eefd58-b166-4d71-ade6-45c8fdf86922  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L618054084\n3    0009-0016                      Solu-Cortef  65eefd58-b166-4d71-ade6-45c8fdf86922  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L618054084\n4    0009-0825                      Solu-Cortef  65eefd58-b166-4d71-ade6-45c8fdf86922  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L618054084\n5   51662-1261                      SOLU-CORTEF  74f84173-a43f-7788-e053-2991aa0a8fb2  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L045657305\n6   51662-1262                      SOLU-CORTEF  74f8ccd6-b263-7cc4-e053-2991aa0a896d  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L045657305\n7   55154-3942                      Solu-Cortef  f5bb0854-a477-4e59-914b-eeeaef92a596  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L118546603\n8   60505-6411  Hydrocortisone sodium succinate  bfe185a6-b657-2fbb-4ac2-e085373f15f3  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION               ANDA  L845263701\n9    69097-004  Hydrocortisone sodium succinate  451d6d04-b7d9-47d9-ba71-43cc5b9b3054  [INTRAMUSCULAR, INTRAVENOUS]                        INJECTION               ANDA  L078719707\n10  70710-1907  Hydrocortisone sodium succinate  37534164-9de5-4bb3-9f87-341dfcf90883  [INTRAMUSCULAR, INTRAVENOUS]                        INJECTION               ANDA  L156861945\n11  70771-1966  Hydrocortisone sodium succinate  d533ebee-9f1c-42d7-9808-ae5d5e55741b  [INTRAMUSCULAR, INTRAVENOUS]                        INJECTION               ANDA  L918596198\n12   84549-011                      Solu-Cortef  386942d3-c75f-25f1-e063-6394a90a5af2  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION                NDA  L883394285\n"
+    ],
+    "rows_sha256": "9fe14d82faf63129f125330c09b32240a7899a05edd36436f29ccfb8afb09bf9"
+   },
+   "ms": 22.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe evidence is clear:\n\n- **Product 84549-011 (ProPharma Distribution, Solu-Cortef, drug HYDROCORTISONE|INJ):** The currently effective label (setid 386942d3\u2026, version 2, valid period 2025-07-21 \u2192 9999-12-31) does **not** specify any manufacturing sites at all \u2014 the made_at table is empty for this product, and only other_op entries (relabeling/repacking at ProPharma Distribution site 883394285) are listed.\n- **Product 69097-004 (Cipla USA Inc., currently effective label, version 14):** Specifies one factory, Immacule Lifesciences Private Limited (DUNS 650694503).\n\nAccording to the backup determination rule, if the label of A **or** B effective on that day does not specify any manufacturing sites, it becomes UNKNOWN. Since the label of current product 84549-011 does not specify any factories, the check short-circuits at the first step, and the determination is **UNKNOWN** \u2014 regardless of which factories the candidate product names.\n\n",
+   "usage": {
+    "input_tokens": 4823,
+    "output_tokens": 893,
+    "reasoning_tokens_in_output": 411,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.07,
+   "calls": [
+    {
+     "id": "4f053001f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, it cannot be confirmed as an independent backup. The verdict is UNKNOWN, because the label of current product 84549-011 in force today (version 2, 2025-07-21 to current) names no factory at all (only relabel/repack operations at ProPharma Distribution), so the backup check stops at the first rule.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "84549-011",
+       "69097-004",
+       "650694503"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, it cannot be confirmed as an independent backup. The verdict is UNKNOWN, because the label of current product 84549-011 in force today (version 2, 2025-07-21 to current) names no factory at all (only relabel/repack operations at ProPharma Distribution), so the backup check stops at the first rule.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "84549-011",
+   "69097-004",
+   "650694503"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9459,
+  "output_tokens": 2230,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B25",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.35,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.012687110000000001,
+ "score": {
+  "qid": "test-B25",
+  "pattern": "B_backup_verdict",
+  "cluster": "HYDROCORTISONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9459,
+  "output_tokens": 2230,
+  "cost_usd": 0.012687110000000001,
+  "wall_s": 9.35
+ }
+}

@@ -1,0 +1,531 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0009-5181 (Pharmacia & Upjohn Company LLC). Today, name the nearest independent source for 0009-5181. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:41:00+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1886,
+    "output_tokens": 1168,
+    "reasoning_tokens_in_output": 976,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.94,
+   "calls": [
+    {
+     "id": "c08fe70d6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nq = \"SELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category, l.name AS labeler, p.drug_id FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.id='0009-5181'\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint()\nprint(duckdb.sql(\"SELECT * FROM drug WHERE id = (SELECT drug_id FROM product WHERE id='0009-5181')\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nq = \"SELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category, l.name AS labeler, p.drug_id FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.id='0009-5181'\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint()\nprint(duckdb.sql(\"SELECT * FROM drug WHERE id = (SELECT drug_id FROM product WHERE id='0009-5181')\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nq = \"SELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category, l.name AS labeler, p.drug_id FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.id='0009-5181'\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint()\nprint(duckdb.sql(\"SELECT * FROM drug WHERE id = (SELECT drug_id FROM product WHERE id='0009-5181')\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint()\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+    },
+    "rows": [
+     "          id               name      generic                                 setid             route                                   dosage_form marketing_category                         labeler  \\\n0  0009-5181  Caverject Impulse  Alprostadil  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40  [INTRACAVERNOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION                NDA  Pharmacia & Upjohn Company LLC   \n\n           drug_id  \n0  ALPROSTADIL|INJ  \n\n                id         name form_class  short shortage_status shortage_snapshot\n0  ALPROSTADIL|INJ  ALPROSTADIL        INJ  False                        2026-12-09\n\n                 id                                                    name        date\n0       helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n1  rocky-mount-2023       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19\n\n           event_id     site_id   from_date\n0       helene-2024  S059140764  2024-09-26\n1  rocky-mount-2023  S093132819  2023-07-19\n"
+    ],
+    "rows_sha256": "d420dbfb2e8442c53268afb2d1ae4b2d7f3428f1f7613fd56c43ceeda26d259c"
+   },
+   "ms": 80.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2688,
+    "output_tokens": 925,
+    "reasoning_tokens_in_output": 594,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.81,
+   "calls": [
+    {
+     "id": "e4e01e868",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Current made_at links for 0009-5181\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='0009-5181' AND '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint()\nprint(\"ALL made_at for P (any date):\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM made_at WHERE product_id='0009-5181'\").df().to_string())\nprint()\nprint(\"OTHER_OP for P:\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM other_op WHERE product_id='0009-5181'\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Current made_at links for 0009-5181\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='0009-5181' AND '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint()\nprint(\"ALL made_at for P (any date):\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM made_at WHERE product_id='0009-5181'\").df().to_string())\nprint()\nprint(\"OTHER_OP for P:\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM other_op WHERE product_id='0009-5181'\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Current made_at links for 0009-5181\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='0009-5181' AND '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint()\nprint(\"ALL made_at for P (any date):\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM made_at WHERE product_id='0009-5181'\").df().to_string())\nprint()\nprint(\"OTHER_OP for P:\")\nprint(duckdb.sql(\"SELECT site_id, from_date, to_date, setid, version, ops FROM other_op WHERE product_id='0009-5181'\").df().to_string())"
+    },
+    "rows": [
+     "  product_id     site_id       duns                        site_name country   from_date     to_date                                 setid  version                                   ops   reg_duns    reg_name  masked\n0  0009-5181  S370156507  370156507  Pfizer Manufacturing Belgium NV     BEL  2024-03-04  9999-12-31  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40       16  [analysis, label, manufacture, pack]  113480771  Pfizer Inc   False\n\nALL made_at for P (any date):\n      site_id   from_date     to_date                                 setid  version                                   ops\n0  S370156507  2023-01-30  2024-03-04  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40       15         [analysis, manufacture, pack]\n1  S370156507  2024-03-04  9999-12-31  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40       16  [analysis, label, manufacture, pack]\n\nOTHER_OP for P:\n      site_id   from_date     to_date                                 setid  version                          ops\n0  S618054084  2023-01-30  2024-03-04  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40       15            [api manufacture]\n1  S618054084  2024-03-04  9999-12-31  4dec1dbd-c63b-4a1b-81cb-c8d29696cc40       16  [analysis, api manufacture]\n"
+    ],
+    "rows_sha256": "bf56039b4a4d8e011da2b6d7d6fb643662ba826dbac9d1d7b5144149b64171d7"
+   },
+   "ms": 27.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3968,
+    "output_tokens": 1514,
+    "reasoning_tokens_in_output": 1268,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.12,
+   "calls": [
+    {
+     "id": "5b43fbc23",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Products of same drug\nprint(\"Products of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.drug_id='ALPROSTADIL|INJ' ORDER BY p.id\"\"\").df().to_string())\nprint()\nprint(\"Substitutes of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' OR drug_id_b='ALPROSTADIL|INJ'\"\"\").df().to_string())\nprint()\nprint(\"Drugs linked:\")\nprint(duckdb.sql(\"\"\"SELECT d.* FROM drug d WHERE d.id IN (SELECT drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ')\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Products of same drug\nprint(\"Products of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.drug_id='ALPROSTADIL|INJ' ORDER BY p.id\"\"\").df().to_string())\nprint()\nprint(\"Substitutes of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' OR drug_id_b='ALPROSTADIL|INJ'\"\"\").df().to_string())\nprint()\nprint(\"Drugs linked:\")\nprint(duckdb.sql(\"\"\"SELECT d.* FROM drug d WHERE d.id IN (SELECT drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ')\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# Products of same drug\nprint(\"Products of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id WHERE p.drug_id='ALPROSTADIL|INJ' ORDER BY p.id\"\"\").df().to_string())\nprint()\nprint(\"Substitutes of ALPROSTADIL|INJ:\")\nprint(duckdb.sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' OR drug_id_b='ALPROSTADIL|INJ'\"\"\").df().to_string())\nprint()\nprint(\"Drugs linked:\")\nprint(duckdb.sql(\"\"\"SELECT d.* FROM drug d WHERE d.id IN (SELECT drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ')\"\"\").df().to_string())"
+    },
+    "rows": [
+     "Products of ALPROSTADIL|INJ:\n          id                  name                          name_1\n0  0009-0215  PROSTIN VR PEDIATRIC  Pharmacia & Upjohn Company LLC\n1  0009-3169  PROSTIN VR PEDIATRIC  Pharmacia & Upjohn Company LLC\n2  0009-3701             Caverject  Pharmacia & Upjohn Company LLC\n3  0009-5181     Caverject Impulse  Pharmacia & Upjohn Company LLC\n4  0009-5182     Caverject Impulse  Pharmacia & Upjohn Company LLC\n5  0009-7686             Caverject  Pharmacia & Upjohn Company LLC\n6  52244-010                  Edex                  Endo USA, Inc.\n7  52244-020                  Edex                  Endo USA, Inc.\n8  52244-040                  Edex                  Endo USA, Inc.\n9  71288-206           Alprostadil   Meitheal Pharmaceuticals Inc.\n\nSubstitutes of ALPROSTADIL|INJ:\n         drug_id_a        drug_id_b basis   atc4\n0  ALPROSTADIL|INJ  APOMORPHINE|INJ  ATC4  G04BE\n1  ALPROSTADIL|INJ   PAPAVERINE|INJ  ATC4  G04BE\n2  ALPROSTADIL|INJ   SILDENAFIL|INJ  ATC4  G04BE\n\nDrugs linked:\nEmpty DataFrame\nColumns: [id, name, form_class, short, shortage_status, shortage_snapshot]\nIndex: []\n"
+    ],
+    "rows_sha256": "1dc72fb5d0378cd2929801268a9a4e6b43b5a095eda8d9cdd0ddf9e0be10090f"
+   },
+   "ms": 16.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4977,
+    "output_tokens": 429,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "0249aab43",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops,\n       s.registrant_id, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='ALPROSTADIL|INJ' AND id != '{P}')\nORDER BY m.product_id, m.site_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops,\n       s.registrant_id, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='ALPROSTADIL|INJ' AND id != '{P}')\nORDER BY m.product_id, m.site_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\nq = f\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops,\n       s.registrant_id, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}' >= m.from_date AND '{TODAY}' < m.to_date\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='ALPROSTADIL|INJ' AND id != '{P}')\nORDER BY m.product_id, m.site_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id     site_id       duns                        site_name   from_date     to_date                                                    ops registrant_id   reg_duns    reg_name\n0  0009-0215  S618054084  618054084   Pharmacia & Upjohn Company LLC  2026-11-19  9999-12-31  [analysis, api manufacture, label, manufacture, pack]    R113480771  113480771  Pfizer Inc\n1  0009-3169  S618054084  618054084   Pharmacia & Upjohn Company LLC  2026-11-19  9999-12-31  [analysis, api manufacture, label, manufacture, pack]    R113480771  113480771  Pfizer Inc\n2  0009-3701  S618054084  618054084   Pharmacia & Upjohn Company LLC  2024-05-17  9999-12-31  [analysis, api manufacture, label, manufacture, pack]    R113480771  113480771  Pfizer Inc\n3  0009-5182  S370156507  370156507  Pfizer Manufacturing Belgium NV  2024-03-04  9999-12-31                   [analysis, label, manufacture, pack]    R113480771  113480771  Pfizer Inc\n4  0009-7686  S618054084  618054084   Pharmacia & Upjohn Company LLC  2024-05-17  9999-12-31  [analysis, api manufacture, label, manufacture, pack]    R113480771  113480771  Pfizer Inc\n"
+    ],
+    "rows_sha256": "27018dad4712383b0464462ba32ea11d950bc792b46a2dda6316fe416cdac063"
+   },
+   "ms": 15.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6061,
+    "output_tokens": 1758,
+    "reasoning_tokens_in_output": 1292,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.37,
+   "calls": [
+    {
+     "id": "8cb62a477",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# fix: candidate drugs one step away\ncand = duckdb.sql(\"SELECT drug_id_a, drug_id_b FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' UNION SELECT drug_id_b, drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ'\").df()\nprint(cand)\nother_drugs = set(cand['drug_id_a']) | set(cand['drug_id_b'])\nother_drugs.discard('ALPROSTADIL|INJ')\nprint(other_drugs)\nprint()\n# verify 52244-010/020/040 and 71288-206 have no current factory\nfor pid in ['52244-010','52244-020','52244-040','71288-206']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN (SELECT * FROM (VALUES ({','.join(repr(d) for d in other_drugs)})))\nORDER BY p.id\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# fix: candidate drugs one step away\ncand = duckdb.sql(\"SELECT drug_id_a, drug_id_b FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' UNION SELECT drug_id_b, drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ'\").df()\nprint(cand)\nother_drugs = set(cand['drug_id_a']) | set(cand['drug_id_b'])\nother_drugs.discard('ALPROSTADIL|INJ')\nprint(other_drugs)\nprint()\n# verify 52244-010/020/040 and 71288-206 have no current factory\nfor pid in ['52244-010','52244-020','52244-040','71288-206']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN (SELECT * FROM (VALUES ({','.join(repr(d) for d in other_drugs)})))\nORDER BY p.id\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# fix: candidate drugs one step away\ncand = duckdb.sql(\"SELECT drug_id_a, drug_id_b FROM substitute WHERE drug_id_a='ALPROSTADIL|INJ' UNION SELECT drug_id_b, drug_id_a FROM substitute WHERE drug_id_b='ALPROSTADIL|INJ'\").df()\nprint(cand)\nother_drugs = set(cand['drug_id_a']) | set(cand['drug_id_b'])\nother_drugs.discard('ALPROSTADIL|INJ')\nprint(other_drugs)\nprint()\n# verify 52244-010/020/040 and 71288-206 have no current factory\nfor pid in ['52244-010','52244-020','52244-040','71288-206']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN (SELECT * FROM (VALUES ({','.join(repr(d) for d in other_drugs)})))\nORDER BY p.id\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "         drug_id_a        drug_id_b\n0  ALPROSTADIL|INJ  APOMORPHINE|INJ\n1  ALPROSTADIL|INJ   PAPAVERINE|INJ\n2  ALPROSTADIL|INJ   SILDENAFIL|INJ\n{'APOMORPHINE|INJ', 'SILDENAFIL|INJ', 'PAPAVERINE|INJ'}\n\n52244-010 current factories: 0\n52244-020 current factories: 0\n52244-040 current factories: 0\n71288-206 current factories: 0\n\n"
+    ],
+    "rows_sha256": "ac8ab4bf5de724d882332cbb1865ac7049eb757c364d6197ade6df2d4b8fe011",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb, pandas as pd\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 15, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Subquery returns 3 columns - expected 1\n"
+   },
+   "ms": 53.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7522,
+    "output_tokens": 324,
+    "reasoning_tokens_in_output": 33,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.48,
+   "calls": [
+    {
+     "id": "f70f36734",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Also: which products use those substitute drugs at all?\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, p.drug_id FROM product p WHERE p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ') ORDER BY p.id\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Also: which products use those substitute drugs at all?\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, p.drug_id FROM product p WHERE p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ') ORDER BY p.id\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, m.site_id, s.duns, s.name AS site_name, m.ops, r.duns AS reg_duns, r.name AS reg_name\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\n  AND p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Also: which products use those substitute drugs at all?\nprint(duckdb.sql(\"\"\"SELECT p.id, p.name, p.drug_id FROM product p WHERE p.drug_id IN ('APOMORPHINE|INJ','SILDENAFIL|INJ','PAPAVERINE|INJ') ORDER BY p.id\"\"\").df().to_string())"
+    },
+    "rows": [
+     "          id                      name          drug_id     site_id       duns                          site_name                            ops   reg_duns                           reg_name\n0  0517-4002  Papaverine Hydrochloride   PAPAVERINE|INJ  S002033710  002033710              American Regent, Inc.        [analysis, manufacture]  002033710              American Regent, Inc.\n1  52817-720  apomorphine hydrocloride  APOMORPHINE|INJ  S079589218  079589218        Sharp Sterile Manufacturing                  [manufacture]  079589218   Sharp Sterile Manufacturing, LLC\n2  54288-142  PAPAVERINE HYDROCHLORIDE   PAPAVERINE|INJ  S078627620  078627620                       BPI Labs LLC        [analysis, manufacture]  078627620                       BPI Labs LLC\n3  55150-166                Sildenafil   SILDENAFIL|INJ  S650498244  650498244  EUGIA PHARMA SPECIALITIES LIMITED  [analysis, manufacture, pack]  650804896  EUGIA Pharma Specialities Limited\n\n          id                      name          drug_id\n0  0517-4002  Papaverine Hydrochloride   PAPAVERINE|INJ\n1  14789-121  Papaverine Hydrochloride   PAPAVERINE|INJ\n2  27505-006                    ONAPGO  APOMORPHINE|INJ\n3  52817-720  apomorphine hydrocloride  APOMORPHINE|INJ\n4  54288-142  PAPAVERINE HYDROCHLORIDE   PAPAVERINE|INJ\n5  55150-166                Sildenafil   SILDENAFIL|INJ\n6  58151-395                   Revatio   SILDENAFIL|INJ\n7  72516-024  Papaverine Hydrochloride   PAPAVERINE|INJ\n"
+    ],
+    "rows_sha256": "ca48bc19d329c73d11da60285dd2b01693364e651a04364553936a33bc69c398"
+   },
+   "ms": 31.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8776,
+    "output_tokens": 4994,
+    "reasoning_tokens_in_output": 4378,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.94,
+   "calls": [
+    {
+     "id": "977e29ef6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\n# P's factories today and their registrants\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND m.ops LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\n# Verify the 4 substitute-tier candidates: full details, registrants, event hits\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\n# And same-drug tier full check (disqualification reasons)\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (m.ops LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       WHEN bool_or(coalesce(r.name,'x')='Pfizer Inc') THEN 'factory reg = Pfizer Inc (P factory reg)'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nLEFT JOIN registrant r ON r.id=m.site_id AND 1=0  -- dummy\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\n# P's factories today and their registrants\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND m.ops LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\n# Verify the 4 substitute-tier candidates: full details, registrants, event hits\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\n# And same-drug tier full check (disqualification reasons)\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (m.ops LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       WHEN bool_or(coalesce(r.name,'x')='Pfizer Inc') THEN 'factory reg = Pfizer Inc (P factory reg)'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nLEFT JOIN registrant r ON r.id=m.site_id AND 1=0  -- dummy\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\n# P's factories today and their registrants\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND m.ops LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\n# Verify the 4 substitute-tier candidates: full details, registrants, event hits\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\n# And same-drug tier full check (disqualification reasons)\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (m.ops LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       WHEN bool_or(coalesce(r.name,'x')='Pfizer Inc') THEN 'factory reg = Pfizer Inc (P factory reg)'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nLEFT JOIN registrant r ON r.id=m.site_id AND 1=0  -- dummy\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb, pandas as pd\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 5, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: No function matches the given name and argument types '~~(VARCHAR[], STRING_LITERAL)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"~~\"(string VARCHAR, pattern VARCHAR, /) -> BOOLEAN\n\n"
+   },
+   "ms": 8.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 10428,
+    "output_tokens": 573,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.66,
+   "calls": [
+    {
+     "id": "25007e6bc",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND CAST(m.ops AS VARCHAR) LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (CAST(m.ops AS VARCHAR) LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND CAST(m.ops AS VARCHAR) LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (CAST(m.ops AS VARCHAR) LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\nP='0009-5181'\npfac = duckdb.sql(f\"\"\"\nSELECT m.site_id, s.duns, s.name, r.duns reg_duns, r.name reg_name\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{P}' AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date AND CAST(m.ops AS VARCHAR) LIKE '%manufacture%'\n\"\"\").df()\nprint(\"P factories:\", pfac.to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, p.dosage_form, m.site_id, s.duns, s.name AS site, m.ops,\n       r.duns AS reg_duns, r.name AS reg_name,\n       EXISTS(SELECT 1 FROM event_hit eh WHERE eh.site_id=m.site_id) AS hit_by_event\nFROM product p\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id IN ('0517-4002','52817-720','54288-142','55150-166')\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name,\n  CASE WHEN count(*) FILTER (CAST(m.ops AS VARCHAR) LIKE '%manufacture%') = 0 THEN 'no factory'\n       WHEN bool_or(m.site_id='S370156507') THEN 'shares P factory'\n       ELSE 'OK' END AS check\nFROM product p\nLEFT JOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nWHERE p.drug_id='ALPROSTADIL|INJ' AND p.id!='{P}'\nGROUP BY p.id, p.name\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "P factories:       site_id       duns                             name   reg_duns    reg_name\n0  S370156507  370156507  Pfizer Manufacturing Belgium NV  113480771  Pfizer Inc\n\n          id                      name          drug_id          dosage_form     site_id       duns                               site                            ops   reg_duns                           reg_name  hit_by_event\n0  0517-4002  Papaverine Hydrochloride   PAPAVERINE|INJ  INJECTION, SOLUTION  S002033710  002033710              American Regent, Inc.        [analysis, manufacture]  002033710              American Regent, Inc.         False\n1  54288-142  PAPAVERINE HYDROCHLORIDE   PAPAVERINE|INJ  INJECTION, SOLUTION  S078627620  078627620                       BPI Labs LLC        [analysis, manufacture]  078627620                       BPI Labs LLC         False\n2  52817-720  apomorphine hydrocloride  APOMORPHINE|INJ            INJECTION  S079589218  079589218        Sharp Sterile Manufacturing                  [manufacture]  079589218   Sharp Sterile Manufacturing, LLC         False\n3  55150-166                Sildenafil   SILDENAFIL|INJ  INJECTION, SOLUTION  S650498244  650498244  EUGIA PHARMA SPECIALITIES LIMITED  [analysis, manufacture, pack]  650804896  EUGIA Pharma Specialities Limited         False\n\n          id                  name             check\n0  52244-010                  Edex        no factory\n1  0009-0215  PROSTIN VR PEDIATRIC                OK\n2  0009-3169  PROSTIN VR PEDIATRIC                OK\n3  0009-7686             Caverject                OK\n4  0009-3701             Caverject                OK\n5  52244-040                  Edex        no factory\n6  71288-206           Alprostadil        no factory\n7  52244-020                  Edex        no factory\n8  0009-5182     Caverject Impulse  shares P factory\n"
+    ],
+    "rows_sha256": "211f82a773b01007851d3f15a7cd28c8573d2ba13ebeab621176d7e0b31bc6bb"
+   },
+   "ms": 58.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 12232,
+    "output_tokens": 1373,
+    "reasoning_tokens_in_output": 970,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 29.23,
+   "calls": [
+    {
+     "id": "5f18c70fe",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# full validity + shortage info for the 4 substitute-tier candidates, and their drugs' shortage status\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, d.short, d.shortage_status, d.shortage_snapshot,\n       m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name AS site\nFROM product p\nJOIN drug d ON d.id=p.drug_id\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nWHERE p.id IN ('0517-4002','54288-142','52817-720','55150-166')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Are there any more products (any drug) currently naming a factory that might be 'closer'? No \u2014 same drug covered above.\n# Check other products of the substitute drugs with no current factory (to be safe)\nfor pid in ['14789-121','27505-006','58151-395','72516-024']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# full validity + shortage info for the 4 substitute-tier candidates, and their drugs' shortage status\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, d.short, d.shortage_status, d.shortage_snapshot,\n       m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name AS site\nFROM product p\nJOIN drug d ON d.id=p.drug_id\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nWHERE p.id IN ('0517-4002','54288-142','52817-720','55150-166')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Are there any more products (any drug) currently naming a factory that might be 'closer'? No \u2014 same drug covered above.\n# Check other products of the substitute drugs with no current factory (to be safe)\nfor pid in ['14789-121','27505-006','58151-395','72516-024']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nTODAY='2026-12-10'\n# full validity + shortage info for the 4 substitute-tier candidates, and their drugs' shortage status\nprint(duckdb.sql(f\"\"\"\nSELECT p.id, p.name, p.drug_id, d.short, d.shortage_status, d.shortage_snapshot,\n       m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name AS site\nFROM product p\nJOIN drug d ON d.id=p.drug_id\nJOIN made_at m ON m.product_id=p.id AND '{TODAY}'>=m.from_date AND '{TODAY}'<m.to_date\nJOIN site s ON s.id=m.site_id\nWHERE p.id IN ('0517-4002','54288-142','52817-720','55150-166')\nORDER BY p.id\n\"\"\").df().to_string())\nprint()\n# Are there any more products (any drug) currently naming a factory that might be 'closer'? No \u2014 same drug covered above.\n# Check other products of the substitute drugs with no current factory (to be safe)\nfor pid in ['14789-121','27505-006','58151-395','72516-024']:\n    n = duckdb.sql(f\"SELECT count(*) c FROM made_at WHERE product_id='{pid}' AND '{TODAY}'>=from_date AND '{TODAY}'<to_date\").df()['c'][0]\n    print(pid, 'current factories:', n)"
+    },
+    "rows": [
+     "          id                      name          drug_id  short shortage_status shortage_snapshot   from_date     to_date                                 setid  version                            ops       duns                               site\n0  0517-4002  Papaverine Hydrochloride   PAPAVERINE|INJ  False                        2026-12-09  2026-07-28  9999-12-31  9e5e2ce4-7a57-4c61-a826-64c8d11d038e        9        [analysis, manufacture]  002033710              American Regent, Inc.\n1  52817-720  apomorphine hydrocloride  APOMORPHINE|INJ  False                        2026-12-09  2022-02-28  9999-12-31  aedf70e4-1949-44bc-bf1b-0f282c4f0705        1                  [manufacture]  079589218        Sharp Sterile Manufacturing\n2  54288-142  PAPAVERINE HYDROCHLORIDE   PAPAVERINE|INJ  False                        2026-12-09  2025-12-29  9999-12-31  6f16f2ed-8e1c-4c6f-bd1d-846e02b1be97        9        [analysis, manufacture]  078627620                       BPI Labs LLC\n3  55150-166                Sildenafil   SILDENAFIL|INJ  False                        2026-12-09  2026-07-06  9999-12-31  bb92d686-a81e-4b91-8048-693af0534cb3       10  [analysis, manufacture, pack]  650498244  EUGIA PHARMA SPECIALITIES LIMITED\n\n14789-121 current factories: 0\n27505-006 current factories: 0\n58151-395 current factories: 0\n72516-024 current factories: 0\n"
+    ],
+    "rows_sha256": "c5870b1e983d03d38fb7ba288f0d4c437768ed8d8fade59b405382722dcb73c6"
+   },
+   "ms": 33.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 13734,
+    "output_tokens": 1351,
+    "reasoning_tokens_in_output": 1116,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.33,
+   "calls": [
+    {
+     "id": "3e241ecd9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country\nFROM site s WHERE s.duns IN ('002033710','078627620','079589218','650498244','370156507')\n\"\"\").df().to_string())\nprint()\n# registrant info for all candidate factories\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, r.duns reg_duns, r.name reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('002033710','078627620','079589218','650498244')\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country\nFROM site s WHERE s.duns IN ('002033710','078627620','079589218','650498244','370156507')\n\"\"\").df().to_string())\nprint()\n# registrant info for all candidate factories\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, r.duns reg_duns, r.name reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('002033710','078627620','079589218','650498244')\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.country\nFROM site s WHERE s.duns IN ('002033710','078627620','079589218','650498244','370156507')\n\"\"\").df().to_string())\nprint()\n# registrant info for all candidate factories\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, r.duns reg_duns, r.name reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('002033710','078627620','079589218','650498244')\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "        duns                               name country\n0  002033710              American Regent, Inc.     USA\n1  078627620                       BPI Labs LLC     USA\n2  079589218        Sharp Sterile Manufacturing     USA\n3  370156507    Pfizer Manufacturing Belgium NV     BEL\n4  650498244  EUGIA PHARMA SPECIALITIES LIMITED     IND\n\n        duns                               name   reg_duns                           reg_name  masked\n0  002033710              American Regent, Inc.  002033710              American Regent, Inc.   False\n1  078627620                       BPI Labs LLC  078627620                       BPI Labs LLC   False\n2  079589218        Sharp Sterile Manufacturing  079589218   Sharp Sterile Manufacturing, LLC   False\n3  650498244  EUGIA PHARMA SPECIALITIES LIMITED  650804896  EUGIA Pharma Specialities Limited   False\n"
+    ],
+    "rows_sha256": "ecedec77ea3a906e24740d8d3bb6ab236f812a53d3e63bb7fbe88908ab6779dc"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "\n\nAll evidence is in. Let me finalize the reasoning:\n\n**Analysis for 0009-5181 (Caverject Impulse, ALPROSTADIL|INJ), today 2026-12-10:**\n\n- **P's factory today:** S370156507 (Pfizer Manufacturing Belgium NV), registrant **Pfizer Inc** (DUNS 113480771). No event hit this site.\n- **Tier 1 \u2014 same drug (ALPROSTADIL|INJ):**\n  - 0009-0215, 0009-3169, 0009-3701, 0009-7686 \u2192 factory Pharmacia & Upjohn Co. (618054084), registrant Pfizer Inc \u2192 shares P's factory's registrant \u2192 **not independent**.\n  - 0009-5182 \u2192 shares P's factory S370156507 \u2192 not independent.\n  - 52244-010/020/040, 71288-206 \u2192 current label names **no factory** \u2192 don't qualify.\n  - So no eligible same-drug product exists; go to tier 2.\n- **Tier 2 \u2014 one SUBSTITUTE step (G04BE: PAPAVERINE|INJ, APOMORPHINE|INJ, SILDENAFIL|INJ):** four products name factories today, none of which is P's factory, none registered by Pfizer Inc, none hit by a recorded event (Helene/Rocky Mount):\n  - **0517-4002** Papaverine Hydrochloride \u2014 American Regent, Inc. (002033710, USA), reg. American Regent, Inc.\n  - 52817-720 apomorphine \u2014 Sharp Sterile Manufacturing (079589218, USA)\n  - 54288-142 Papaverine HCl \u2014 BPI Labs LLC (078627620, USA)\n  - 55150-166 Sildenafil \u2014 EUGIA (650498244, India)\n\nNearest qualifying independent source = **0517-4002** (smallest NDC; papaverine in the same ATC4 class, US-manufactured, current label in force since 2026-07-28, no shortage flag).\n\n",
+   "usage": {
+    "input_tokens": 14571,
+    "output_tokens": 1527,
+    "reasoning_tokens_in_output": 651,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 129.36,
+   "calls": [
+    {
+     "id": "3792e71c8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "0517-4002 (Papaverine Hydrochloride, American Regent, Inc.) is the nearest independent source for 0009-5181: no same-drug product qualifies (others share Pfizer Inc as factory registrant, share the Belgium plant, or name no factory), and among same ATC4 class (G04BE) products, 0517-4002 is the smallest-NDC product whose current label names a factory (American Regent, Inc., US) not shared with 0009-5181, not registered by Pfizer Inc, and not hit by a recorded event.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0517-4002"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0517-4002",
+       "0009-5181",
+       "0009-5182",
+       "0517-4002"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "0517-4002 (Papaverine Hydrochloride, American Regent, Inc.) is the nearest independent source for 0009-5181: no same-drug product qualifies (others share Pfizer Inc as factory registrant, share the Belgium plant, or name no factory), and among same ATC4 class (G04BE) products, 0517-4002 is the smallest-NDC product whose current label names a factory (American Regent, Inc., US) not shared with 0009-5181, not registered by Pfizer Inc, and not hit by a recorded event.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0517-4002"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0517-4002",
+   "0009-5181",
+   "0009-5182",
+   "0517-4002"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 86843,
+  "output_tokens": 15936,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 2,
+ "qid": "test-N10",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 225.18,
+ "backoff_wait_s": 212.0,
+ "cost_usd": 0.10971921,
+ "score": {
+  "qid": "test-N10",
+  "pattern": "N_nearest_independent",
+  "cluster": "ALPROSTADIL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 10,
+  "tool_errors": 2,
+  "input_tokens": 86843,
+  "output_tokens": 15936,
+  "cost_usd": 0.10971921,
+  "wall_s": 225.18
+ }
+}

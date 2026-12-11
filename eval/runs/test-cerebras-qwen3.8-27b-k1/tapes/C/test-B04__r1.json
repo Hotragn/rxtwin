@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 51004-0005 (Novocol Pharmaceutical of Canada, Inc.). Would product 66312-441 (Dentsply Pharmaceutical) be an independent backup today? Give the backup verdict for current product 51004-0005 and candidate 66312-441 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:09:00+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1900,
+    "output_tokens": 766,
+    "reasoning_tokens_in_output": 599,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 18.01,
+   "calls": [
+    {
+     "id": "1daac906e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd_opts = \"\"\"\nSELECT * FROM product WHERE id IN ('51004-0005','66312-441')\n\"\"\"\nprint(duckdb.sql(\"SELECT id,name,generic,labeler_id,drug_id FROM product WHERE id IN ('51004-0005','66312-441')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler l JOIN product p ON p.labeler_id=l.id WHERE p.id IN ('51004-0005','66312-441')\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd_opts = \"\"\"\nSELECT * FROM product WHERE id IN ('51004-0005','66312-441')\n\"\"\"\nprint(duckdb.sql(\"SELECT id,name,generic,labeler_id,drug_id FROM product WHERE id IN ('51004-0005','66312-441')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler l JOIN product p ON p.labeler_id=l.id WHERE p.id IN ('51004-0005','66312-441')\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd_opts = \"\"\"\nSELECT * FROM product WHERE id IN ('51004-0005','66312-441')\n\"\"\"\nprint(duckdb.sql(\"SELECT id,name,generic,labeler_id,drug_id FROM product WHERE id IN ('51004-0005','66312-441')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler l JOIN product p ON p.labeler_id=l.id WHERE p.id IN ('51004-0005','66312-441')\").df())"
+    },
+    "rows": [
+     "           id         name                    generic  labeler_id          drug_id\n0  51004-0005  Mepivacaine  Mepivacaine Hydrochloride  L201719960  MEPIVACAINE|INJ\n1   66312-441    Polocaine  Mepivacaine Hydrochloride  L102221942  MEPIVACAINE|INJ\n           id                                    name       duns        id_1       name_1                    generic                                 setid         route          dosage_form  \\\n0  L201719960  Novocol Pharmaceutical of Canada, Inc.  201719960  51004-0005  Mepivacaine  Mepivacaine Hydrochloride  f58cb2c7-22a6-4341-8f9a-85c5628af797  [SUBMUCOSAL]  INJECTION, SOLUTION   \n1  L102221942                 Dentsply Pharmaceutical  102221942   66312-441    Polocaine  Mepivacaine Hydrochloride  25074a6a-7f67-4ad8-86e0-2afe23ec5d04  [SUBMUCOSAL]  INJECTION, SOLUTION   \n\n  marketing_category  labeler_id          drug_id  \n0               ANDA  L201719960  MEPIVACAINE|INJ  \n1               ANDA  L102221942  MEPIVACAINE|INJ  \n"
+    ],
+    "rows_sha256": "e044cff4cbbe94462dc0a2d511100d2fa8d6aa22c2cd77a495563a721030295a"
+   },
+   "ms": 62.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2734,
+    "output_tokens": 257,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "b6be39175",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.name AS site_name, s.duns, m.ops, m.from_date, m.to_date, m.setid, m.version,\n       r.name AS registrant_name, r.duns AS reg_duns, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-0005','66312-441')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.name AS site_name, s.duns, m.ops, m.from_date, m.to_date, m.setid, m.version,\n       r.name AS registrant_name, r.duns AS reg_duns, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-0005','66312-441')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.name AS site_name, s.duns, m.ops, m.from_date, m.to_date, m.setid, m.version,\n       r.name AS registrant_name, r.duns AS reg_duns, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-0005','66312-441')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "   product_id     site_id                               site_name       duns            ops   from_date     to_date                                 setid  version  \\\n0  51004-0005  S201719960  Novocol Pharmaceuticals of Canada, Inc  201719960  [manufacture]  2026-03-30  9999-12-31  f58cb2c7-22a6-4341-8f9a-85c5628af797        1   \n1   66312-441  S201719960  Novocol Pharmaceuticals of Canada, Inc  201719960  [manufacture]  2024-02-23  9999-12-31  25074a6a-7f67-4ad8-86e0-2afe23ec5d04        9   \n\n                          registrant_name   reg_duns  masked  \n0  Novocol Pharmaceutical of Canada, Inc.  201719960   False  \n1  Novocol Pharmaceutical of Canada, Inc.  201719960   False  \n"
+    ],
+    "rows_sha256": "6b1275370a7cef39991eb6b1a1af95075e994a9599996c80b5f261883151d115"
+   },
+   "ms": 42.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels name the same factory (Novocol Pharmaceuticals of Canada, Inc., DUNS 201719960), so they share a factory \u2014 and 66312-441 is therefore *not* an independent backup (any of its factories is also a factory of 51004-0005).\n\n",
+   "usage": {
+    "input_tokens": 3558,
+    "output_tokens": 452,
+    "reasoning_tokens_in_output": 145,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.72,
+   "calls": [
+    {
+     "id": "e3d9060a6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 66312-441 (Polocaine, Dentsply Pharmaceutical) is not an independent backup: its current label names Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) as its sole factory, which is the same factory named by 51004-0005 (Mepivacaine, Novocol). The backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "201719960"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "51004-0005",
+       "66312-441",
+       "201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 66312-441 (Polocaine, Dentsply Pharmaceutical) is not an independent backup: its current label names Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) as its sole factory, which is the same factory named by 51004-0005 (Mepivacaine, Novocol). The backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "201719960"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "51004-0005",
+   "66312-441",
+   "201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8192,
+  "output_tokens": 1475,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 27.3,
+ "backoff_wait_s": 24.0,
+ "cost_usd": 0.01030783,
+ "score": {
+  "qid": "test-B04",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEPIVACAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8192,
+  "output_tokens": 1475,
+  "cost_usd": 0.01030783,
+  "wall_s": 27.3
+ }
+}

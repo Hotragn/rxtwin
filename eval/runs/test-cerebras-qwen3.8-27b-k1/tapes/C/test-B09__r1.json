@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 76045-221 (Fresenius Kabi USA, LLC). Would product 65219-065 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 76045-221 and candidate 65219-065 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:42:50+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1903,
+    "output_tokens": 612,
+    "reasoning_tokens_in_output": 386,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.69,
+   "calls": [
+    {
+     "id": "91ffea081",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nimport duckdb\n\nprod = pd.sql if False else None\nq = duckdb.sql(\"SELECT * FROM product WHERE id IN ('76045-221','65219-065')\").df()\nprint(q[['id','name','generic','setid','route','dosage_form','marketing_category','labeler_id','drug_id']].to_string())\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q2.to_string())\nq3 = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q3.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nimport duckdb\n\nprod = pd.sql if False else None\nq = duckdb.sql(\"SELECT * FROM product WHERE id IN ('76045-221','65219-065')\").df()\nprint(q[['id','name','generic','setid','route','dosage_form','marketing_category','labeler_id','drug_id']].to_string())\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q2.to_string())\nq3 = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q3.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nimport duckdb\n\nprod = pd.sql if False else None\nq = duckdb.sql(\"SELECT * FROM product WHERE id IN ('76045-221','65219-065')\").df()\nprint(q[['id','name','generic','setid','route','dosage_form','marketing_category','labeler_id','drug_id']].to_string())\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q2.to_string())\nq3 = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('76045-221','65219-065'))\").df()\nprint(q3.to_string())"
+    },
+    "rows": [
+     "          id        name             generic                                 setid          route          dosage_form marketing_category  labeler_id         drug_id\n0  65219-065  Rocuronium  ROCURONIUM BROMIDE  209a654d-f92d-4242-bfef-2dcc90a30d3f  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L013547657  ROCURONIUM|INJ\n1  76045-221  Rocuronium  ROCURONIUM BROMIDE  04c9812d-5aa3-4949-ad02-c618028f1bb0  [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L608775388  ROCURONIUM|INJ\n           id                     name       duns\n0  L608775388  Fresenius Kabi USA, LLC  608775388\n1  L013547657  Fresenius Kabi USA, LLC  013547657\n               id        name form_class  short shortage_status shortage_snapshot\n0  ROCURONIUM|INJ  ROCURONIUM        INJ   True         Current        2026-12-09\n"
+    ],
+    "rows_sha256": "28d9f3c3239cbf36200a88b3495c6aaa344b02fa2499b856ed832c0c8892f57c"
+   },
+   "ms": 26.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are the same drug (ROCURONIUM|INJ). Now let me get the factories for each product as of today (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 2764,
+    "output_tokens": 351,
+    "reasoning_tokens_in_output": 102,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "fcacac15a",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\nq = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.registrant_id, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('76045-221','65219-065')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\").df()\nprint(q.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\nq = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.registrant_id, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('76045-221','65219-065')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\").df()\nprint(q.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\nq = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.registrant_id, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('76045-221','65219-065')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\").df()\nprint(q.to_string())"
+    },
+    "rows": [
+     "  product_id     site_id       duns                site_name registrant_id                 reg_name  masked   from_date     to_date  version\n0  65219-065  S840771732  840771732  Fresenius Kabi USA, LLC    R608775388  Fresenius Kabi USA, LLC   False  2022-03-07  9999-12-31        1\n1  76045-221  S964475045  964475045  Fresenius Kabi, USA LLC    R608775388  Fresenius Kabi USA, LLC   False  2026-08-17  9999-12-31        1\n"
+    ],
+    "rows_sha256": "afd31fd4d23fec8cdc125a5d9e41c1ec5c82d01a873f69fb266d78fb25f47a2a"
+   },
+   "ms": 10.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products are currently named with a single factory today:\n\n- **76045-221** (current product): factory S964475045 (DUNS 964475045), registrant R608775388 (Fresenius Kabi USA, LLC)\n- **65219-065** (candidate): factory S840771732 (DUNS 840771732), registrant R608775388 (Fresenius Kabi USA, LLC)\n\nNeither product's label is missing a factory (not UNKNOWN). The two factories are different sites (not SAME_PLANT), but both factories are registered by the same registrant, R608775388 (Fresenius Kabi USA, LLC). So the verdict is SAME_REGISTRANT \u2014 the candidate is **not** truly an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 3511,
+    "output_tokens": 864,
+    "reasoning_tokens_in_output": 381,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.81,
+   "calls": [
+    {
+     "id": "ebb93286b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 65219-065 is not an independent backup. Verdict: SAME_REGISTRANT \u2014 76045-221's factory (S964475045, DUNS 964475045) and 65219-065's factory (S840771732, DUNS 840771732) are different plants, but both are registered by the same FDA registrant R608775388 (Fresenius Kabi USA, LLC).",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "964475045",
+       "840771732"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "964475045",
+       "840771732"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 65219-065 is not an independent backup. Verdict: SAME_REGISTRANT \u2014 76045-221's factory (S964475045, DUNS 964475045) and 65219-065's factory (S840771732, DUNS 840771732) are different plants, but both are registered by the same FDA registrant R608775388 (Fresenius Kabi USA, LLC).",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "964475045",
+   "840771732"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "964475045",
+   "840771732"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8178,
+  "output_tokens": 1827,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B09",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.04,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.01081845,
+ "score": {
+  "qid": "test-B09",
+  "pattern": "B_backup_verdict",
+  "cluster": "ROCURONIUM|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8178,
+  "output_tokens": 1827,
+  "cost_usd": 0.01081845,
+  "wall_s": 7.04
+ }
+}

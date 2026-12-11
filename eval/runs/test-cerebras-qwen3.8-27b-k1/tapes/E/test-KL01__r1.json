@@ -1,0 +1,831 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 66794-251? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:16:14+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 53,
+    "reasoning_tokens_in_output": 19,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.27,
+   "calls": [
+    {
+     "id": "72ca4daa3",
+     "name": "find_product",
+     "args": {
+      "text": "66794-251"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "66794-251"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "66794-251",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "66794-251",
+      "name": "Erythromycin Lactobionate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "ERYTHROMYCIN LACTOBIONATE|INJ"
+     }
+    ],
+    "rows_sha256": "0c77174fd8ac0202dd45a55e4e30411d7812bbaf1469378b1217b82c89e690cd"
+   },
+   "ms": 61.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe product is Erythromycin Lactobionate from Piramal Critical Care Inc. Now let me find the labeler's DUNS number.\n\n",
+   "usage": {
+    "input_tokens": 3249,
+    "output_tokens": 425,
+    "reasoning_tokens_in_output": 320,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "86e21c470",
+     "name": "who_makes",
+     "args": {
+      "ndc": "66794-251"
+     }
+    },
+    {
+     "id": "c6791e6ee",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-251"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "66794-251"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "66794-251",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "66794-251",
+      "labeler": "Piramal Critical Care Inc",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "registrant_duns": "918601238",
+      "from": "2026-08-18",
+      "to": "9999-12-31",
+      "setid": "ee345752-0f0c-c69b-e053-2995a90a7dac",
+      "version": 4,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "464b79710bf063598058367d678f5dc7629e057748ab822d731413bfba26e835",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-251"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "66794-251"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "66794-251",
+      "setid": "ee345752-0f0c-c69b-e053-2995a90a7dac",
+      "version": 4,
+      "from": "2026-08-18",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "3792744178df322d4093b3bd60cfdf8d39036089995fa2420634add1b76d27cc"
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe data so far gives the labeler name (Piramal Critical Care Inc) and the factory's DUNS, but not the labeler's own DUNS. Let me search for the labeler directly.\n\n",
+   "usage": {
+    "input_tokens": 3955,
+    "output_tokens": 205,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.51,
+   "calls": [
+    {
+     "id": "2fb957e62",
+     "name": "find_product",
+     "args": {
+      "text": "Piramal Critical Care Inc",
+      "limit": 20
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "Piramal Critical Care Inc",
+    "limit": 20
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "PIRAMAL CRITICAL CARE INC",
+     "limit": 20
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "66794-249",
+      "name": "Chlorpromazine hydrochloride",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "CHLORPROMAZINE|INJ"
+     },
+     {
+      "ndc": "66794-250",
+      "name": "Chlorpromazine hydrochloride",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "CHLORPROMAZINE|INJ"
+     },
+     {
+      "ndc": "66794-237",
+      "name": "DOXYCYCLINE",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "DOXYCYCLINE|INJ"
+     },
+     {
+      "ndc": "66794-230",
+      "name": "Dexmedetomidine",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "DEXMEDETOMIDINE|INJ"
+     },
+     {
+      "ndc": "66794-233",
+      "name": "Dexmedetomidine",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "DEXMEDETOMIDINE|INJ"
+     },
+     {
+      "ndc": "66794-234",
+      "name": "Dexmedetomidine Hydrochloride",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "DEXMEDETOMIDINE|INJ"
+     },
+     {
+      "ndc": "66794-235",
+      "name": "Dexmedetomidine Hydrochloride",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "DEXMEDETOMIDINE|INJ"
+     },
+     {
+      "ndc": "66794-259",
+      "name": "Edaravone",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "EDARAVONE|INJ"
+     },
+     {
+      "ndc": "66794-251",
+      "name": "Erythromycin Lactobionate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "ERYTHROMYCIN LACTOBIONATE|INJ"
+     },
+     {
+      "ndc": "66794-151",
+      "name": "Gablofen",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "BACLOFEN|INJ"
+     },
+     {
+      "ndc": "66794-155",
+      "name": "Gablofen",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "BACLOFEN|INJ"
+     },
+     {
+      "ndc": "66794-156",
+      "name": "Gablofen",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "BACLOFEN|INJ"
+     },
+     {
+      "ndc": "66794-157",
+      "name": "Gablofen",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "BACLOFEN|INJ"
+     },
+     {
+      "ndc": "66794-202",
+      "name": "Glycopyrrolate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "GLYCOPYRROLATE|INJ"
+     },
+     {
+      "ndc": "66794-203",
+      "name": "Glycopyrrolate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "GLYCOPYRROLATE|INJ"
+     },
+     {
+      "ndc": "66794-204",
+      "name": "Glycopyrrolate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "GLYCOPYRROLATE|INJ"
+     },
+     {
+      "ndc": "66794-205",
+      "name": "Glycopyrrolate",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "GLYCOPYRROLATE|INJ"
+     },
+     {
+      "ndc": "66794-200",
+      "name": "Levothyroxine Sodium",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "LEVOTHYROXINE|INJ"
+     },
+     {
+      "ndc": "66794-201",
+      "name": "Levothyroxine Sodium",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "LEVOTHYROXINE|INJ"
+     },
+     {
+      "ndc": "66794-219",
+      "name": "Linezolid",
+      "labeler": "Piramal Critical Care Inc",
+      "drug_id": "LINEZOLID|INJ"
+     }
+    ],
+    "rows_sha256": "43efab0da71add02ed08e56f2a05a654b637f5446f77f0e0e8816778809d61b8"
+   },
+   "ms": 74.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nI need Piramal Critical Care Inc's DUNS. Let me check other labels from this labeler for company plant sites, which might carry the DUNS.\n\n",
+   "usage": {
+    "input_tokens": 5226,
+    "output_tokens": 708,
+    "reasoning_tokens_in_output": 574,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.79,
+   "calls": [
+    {
+     "id": "df2894419",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-219"
+     }
+    },
+    {
+     "id": "25a3dff81",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-151"
+     }
+    },
+    {
+     "id": "31551f3e1",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "Piramal"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-219"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "66794-219"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "66794-219",
+      "setid": "95b8fd63-d018-8062-e053-2995a90ab96d",
+      "version": 6,
+      "from": "2023-01-02",
+      "to": "2024-03-28",
+      "role": "factory",
+      "site_duns": "681561866",
+      "site_name": "Infomed Fluids SRL",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "66794-219",
+      "setid": "95b8fd63-d018-8062-e053-2995a90ab96d",
+      "version": 7,
+      "from": "2024-03-28",
+      "to": "2024-10-25",
+      "role": "factory",
+      "site_duns": "681561866",
+      "site_name": "Infomed Fluids SRL",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "fd62df6ae563fceba2a4be4d6351b7f0f452048b2007b5929594c3c7e62379a2"
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-151"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "66794-151"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "66794-151",
+      "setid": "00d3e846-dd92-448d-9ab8-6a07be823cc1",
+      "version": 36,
+      "from": "2023-01-02",
+      "to": "2024-09-09",
+      "role": "other",
+      "site_duns": "369587311",
+      "site_name": "PCAS Finland O.y",
+      "ops": [
+       "api manufacture"
+      ]
+     },
+     {
+      "ndc": "66794-151",
+      "setid": "00d3e846-dd92-448d-9ab8-6a07be823cc1",
+      "version": 36,
+      "from": "2023-01-02",
+      "to": "2024-09-09",
+      "role": "other",
+      "site_duns": "805600439",
+      "site_name": "Piramal Critical Care Inc",
+      "ops": [
+       "label"
+      ]
+     },
+     {
+      "ndc": "66794-151",
+      "setid": "00d3e846-dd92-448d-9ab8-6a07be823cc1",
+      "version": 37,
+      "from": "2024-09-09",
+      "to": "2024-12-20",
+      "role": "other",
+      "site_duns": "369587311",
+      "site_name": "PCAS Finland O.y",
+      "ops": [
+       "api manufacture"
+      ]
+     },
+     {
+      "ndc": "66794-151",
+      "setid": "00d3e846-dd92-448d-9ab8-6a07be823cc1",
+      "version": 37,
+      "from": "2024-09-09",
+      "to": "2024-12-20",
+      "role": "other",
+      "site_duns": "805600439",
+      "site_name": "Piramal Critical Care Inc",
+      "ops": [
+       "label"
+      ]
+     }
+    ],
+    "rows_sha256": "4e4dc60cecd57afbe688df0acfd26be4675d44ea0233a47dbdb77bde5b9e69fa"
+   },
+   "ms": 1.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "Piramal"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "PIRAMAL",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nI found a site named \"Piramal Critical Care Inc\" (DUNS 805600439) listed for \"label\" operations in product 66794-151. To confirm this DUNS belongs to the labeler company, I'll check the labels of other products from this labeler to verify.\n\n",
+   "usage": {
+    "input_tokens": 6524,
+    "output_tokens": 671,
+    "reasoning_tokens_in_output": 489,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 30.68,
+   "calls": [
+    {
+     "id": "d8b9a3ebf",
+     "name": "who_makes",
+     "args": {
+      "ndc": "66794-151"
+     }
+    },
+    {
+     "id": "b254f0800",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-202"
+     }
+    },
+    {
+     "id": "5b2497cd5",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-237"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "66794-151"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "66794-151",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "66794-151",
+      "labeler": "Piramal Critical Care Inc",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-11",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "8a895d5fb7aa92add349ceba77075dc8db150054f4aa92e56efd626fb5c7d0be",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 2.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-202"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "66794-202"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "66794-202",
+      "setid": "83d70378-011b-4ce3-e053-2991aa0a22be",
+      "version": 6,
+      "from": "2022-06-28",
+      "to": "2023-12-22",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "66794-202",
+      "setid": "83d70378-011b-4ce3-e053-2991aa0a22be",
+      "version": 7,
+      "from": "2023-12-22",
+      "to": "2025-09-15",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "f628aa4871c54a242b193bc9f51989566115e2d761cca4188a746b9a488d1491"
+   },
+   "ms": 0.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-237"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "66794-237"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "66794-237",
+      "setid": "fd672959-014f-8300-e053-6394a90a5ec5",
+      "version": 1,
+      "from": "2023-06-08",
+      "to": "2025-03-21",
+      "role": "factory",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "a14c5ca92f6f3b5e78185156b2942c7fa962176b2ac9fb9dcf7f96635dfcc3c8"
+   },
+   "ms": 0.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nA site named \"Piramal Critical Care Inc\" with DUNS **805600439** appears on a label. Let me confirm this linkage is consistent across more product labels before answering.\n\n",
+   "usage": {
+    "input_tokens": 7626,
+    "output_tokens": 1119,
+    "reasoning_tokens_in_output": 968,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.93,
+   "calls": [
+    {
+     "id": "ecae251f0",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-200"
+     }
+    },
+    {
+     "id": "aa3906996",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-249"
+     }
+    },
+    {
+     "id": "ef40f81a8",
+     "name": "label_history",
+     "args": {
+      "ndc": "66794-259"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-200"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-249"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "66794-259"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nBased on the evidence gathered: Product 66794-251 (erythromycin lactobionate injection) has Piramal Critical Care Inc listed as the labeler. A site named \"Piramal Critical Care Inc\" (DUNS 805600439) appears on the label of the same labeler (product 66794-151) as the company's own labeling facility, which identifies the DUNS of that labeler.\n\n",
+   "usage": {
+    "input_tokens": 7845,
+    "output_tokens": 567,
+    "reasoning_tokens_in_output": 279,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "507c5e56d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 66794-251 (Erythromycin Lactobionate injection) is Piramal Critical Care Inc, whose DUNS number is 805600439.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "66794-251",
+       "805600439"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "66794-251",
+       "805600439"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 66794-251 (Erythromycin Lactobionate injection) is Piramal Critical Care Inc, whose DUNS number is 805600439.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "66794-251",
+   "805600439"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "66794-251",
+   "805600439"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 37442,
+  "output_tokens": 3748,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-KL01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 63.39,
+ "backoff_wait_s": 59.0,
+ "cost_usd": 0.0426521,
+ "score": {
+  "qid": "test-KL01",
+  "pattern": "K_lookup",
+  "cluster": "ERYTHROMYCIN LACTOBIONATE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 37442,
+  "output_tokens": 3748,
+  "cost_usd": 0.0426521,
+  "wall_s": 63.39
+ }
+}

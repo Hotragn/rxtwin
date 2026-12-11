@@ -1,0 +1,268 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-03-08, which factories did the label of product 65219-472 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:11:44+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2454,
+    "output_tokens": 189,
+    "reasoning_tokens_in_output": 75,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.02,
+   "calls": [
+    {
+     "id": "1fb0f801c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-472'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2023-03-08') AND t > date('2023-03-08')\nRETURN s.id AS duns, s.name, f, t"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-472'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2023-03-08') AND t > date('2023-03-08')\nRETURN s.id AS duns, s.name, f, t"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-472'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2023-03-08') AND t > date('2023-03-08')\nRETURN s.id AS duns, s.name, f, t",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'f' not defined",
+    "rows": []
+   },
+   "ms": 0.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nLet me fix the syntax \u2014 I'll bind the relationship and access its properties via the rel variable.\n\n",
+   "usage": {
+    "input_tokens": 2721,
+    "output_tokens": 186,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "02daa1ee6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS duns, s.name AS sname, r.from AS from, r.to AS to, r.setid, r.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS duns, s.name AS sname, r.from AS from, r.to AS to, r.setid, r.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS duns, s.name AS sname, r.from AS from, r.to AS to, r.setid, r.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "sname",
+     "from",
+     "to",
+     "r.setid",
+     "r.version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S078401205",
+      "sname": "Fresenius Medical Care North America",
+      "from": "2023-03-08",
+      "to": "2024-01-12",
+      "r.setid": "037ac04d-f8f3-4bb8-993a-ac8f7683ff83",
+      "r.version": 1
+     }
+    ],
+    "rows_sha256": "13d719edc02c8a3bdb92d68da64c56d59dc32d85ccb7fb8ba8b3acb63dc165c6"
+   },
+   "ms": 9.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe site ID is \"S078401205\" but the question asks for DUNS numbers specifically. Let me check both the site's `id` and `duns` properties.\n\n",
+   "usage": {
+    "input_tokens": 3207,
+    "output_tokens": 297,
+    "reasoning_tokens_in_output": 133,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "714d425ec",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS id, s.duns AS duns, s.name AS name, p.name AS product, p.generic"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS id, s.duns AS duns, s.name AS name, p.name AS product, p.generic"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-472'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2023-03-08') AND r.to > date('2023-03-08')\nRETURN s.id AS id, s.duns AS duns, s.name AS name, p.name AS product, p.generic",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "id",
+     "duns",
+     "name",
+     "product",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "id": "S078401205",
+      "duns": "078401205",
+      "name": "Fresenius Medical Care North America",
+      "product": "Sodium chloride",
+      "p.generic": "SODIUM CHLORIDE"
+     }
+    ],
+    "rows_sha256": "e85b28e412bb29d36dc40a8e44888abb5f316746867f81db6444c3fe02afe2da"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label of product 65219-472 in force on 2023-03-08 (validity window 2023-03-08 to 2024-01-12) names exactly one factory: **Fresenius Medical Care North America**, with DUNS number **078401205**.\n\n",
+   "usage": {
+    "input_tokens": 3666,
+    "output_tokens": 503,
+    "reasoning_tokens_in_output": 255,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "83445fc1c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of product 65219-472 in force on 2023-03-08 named one factory: Fresenius Medical Care North America (DUNS 078401205).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "078401205"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "078401205"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of product 65219-472 in force on 2023-03-08 named one factory: Fresenius Medical Care North America (DUNS 078401205).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "078401205"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "078401205"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12048,
+  "output_tokens": 1175,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-H04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 3.22,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.013678270000000001,
+ "score": {
+  "qid": "test-H04",
+  "pattern": "H_dated_label",
+  "cluster": "SODIUM CHLORIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 12048,
+  "output_tokens": 1175,
+  "cost_usd": 0.013678270000000001,
+  "wall_s": 3.22
+ }
+}

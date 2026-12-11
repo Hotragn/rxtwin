@@ -1,0 +1,231 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-09, which factories did the label of product 65219-153 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:22:21+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1870,
+    "output_tokens": 134,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "1dc946115",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '65219-153'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '65219-153'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '65219-153'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id                                                name                                 setid             labeler_name\n0  65219-153  Potassium Chloride in Dextrose and Sodium Chloride  f0cc6713-4d47-49be-8116-901c99002b6b  Fresenius Kabi USA, LLC\n"
+    ],
+    "rows_sha256": "5dba87cec25a510e1e38122c53006f6c29a8c4a9b4a610f4c89762f155163a13"
+   },
+   "ms": 15.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2225,
+    "output_tokens": 232,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "47092e81a",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS registrant, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '65219-153'\n  AND m.from_date <= '2023-01-09' AND m.to_date > '2023-01-09'\nORDER BY m.version DESC, s.duns\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS registrant, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '65219-153'\n  AND m.from_date <= '2023-01-09' AND m.to_date > '2023-01-09'\nORDER BY m.version DESC, s.duns\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS registrant, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '65219-153'\n  AND m.from_date <= '2023-01-09' AND m.to_date > '2023-01-09'\nORDER BY m.version DESC, s.duns\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "                                  setid  version   from_date     to_date                      ops       duns                site_name reg_duns registrant  masked\n0  f0cc6713-4d47-49be-8116-901c99002b6b        3  2023-01-09  2024-06-25  [analysis, manufacture]  731170932  Fresenius Kabi Norge AS     None       None    <NA>\n"
+    ],
+    "rows_sha256": "a2131c8d787988ee37ddabf24acfd18e638a8fbbad49bed317333689252f7f35"
+   },
+   "ms": 18.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2801,
+    "output_tokens": 311,
+    "reasoning_tokens_in_output": 171,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.3,
+   "calls": [
+    {
+     "id": "b46620739",
+     "name": "run_python",
+     "args": {
+      "code": "# Sanity check: all MADE_AT rows for this product to make sure no other version covers 2023-01-09\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '65219-153'\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Sanity check: all MADE_AT rows for this product to make sure no other version covers 2023-01-09\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '65219-153'\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Sanity check: all MADE_AT rows for this product to make sure no other version covers 2023-01-09\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '65219-153'\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+    },
+    "rows": [
+     "                                  setid  version   from_date     to_date                            ops       duns                     name\n0  f0cc6713-4d47-49be-8116-901c99002b6b        3  2023-01-09  2024-06-25        [analysis, manufacture]  731170932  Fresenius Kabi Norge AS\n1  f0cc6713-4d47-49be-8116-901c99002b6b        5  2024-06-25  9999-12-31  [analysis, manufacture, pack]  347747373      HP Halden Pharma AS\n"
+    ],
+    "rows_sha256": "b8d2c22e780951d96dba244eca596357810ce17759501dd9f779bea55c8543aa"
+   },
+   "ms": 84.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label of Product 65219-153 that was in effect as of 2023-01-09 is Version 3 (effective period 2023-01-09 to 2024-06-25), and the only manufacturing site listed is Fresenius Kabi Norge AS (DUNS 731170932, operations: analysis, manufacture).\n\n",
+   "usage": {
+    "input_tokens": 3355,
+    "output_tokens": 407,
+    "reasoning_tokens_in_output": 110,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.63,
+   "calls": [
+    {
+     "id": "8527da910",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2023-01-09 (version 3 of set f0cc6713, in force 2023-01-09 to 2024-06-25) named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "731170932",
+       "65219-153"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2023-01-09 (version 3 of set f0cc6713, in force 2023-01-09 to 2024-06-25) named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "731170932",
+   "65219-153"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10251,
+  "output_tokens": 1084,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-H06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.94,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.01176365,
+ "score": {
+  "qid": "test-H06",
+  "pattern": "H_dated_label",
+  "cluster": "DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10251,
+  "output_tokens": 1084,
+  "cost_usd": 0.01176365,
+  "wall_s": 10.94
+ }
+}

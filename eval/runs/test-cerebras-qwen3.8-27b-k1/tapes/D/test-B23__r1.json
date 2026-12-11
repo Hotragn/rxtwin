@@ -1,0 +1,609 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70436-089 (Slate Run Pharmaceuticals, LLC). Would product 63323-315 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 70436-089 and candidate 63323-315 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:20:46+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2485,
+    "output_tokens": 818,
+    "reasoning_tokens_in_output": 579,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "f95c69d60",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to"
+     }
+    },
+    {
+     "id": "556e4a5fc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63323-315'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "duns",
+     "s.name",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 9.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63323-315'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63323-315'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.name, s.id AS duns, s.name, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "duns",
+     "s.name",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.name": "Ganciclovir",
+      "duns": "S840771732",
+      "s.name": "Fresenius Kabi USA, LLC",
+      "m.setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+      "m.version": 8,
+      "m.from": "2026-02-12",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.name": "Ganciclovir",
+      "duns": "S840771732",
+      "s.name": "Fresenius Kabi USA, LLC",
+      "m.setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+      "m.version": 6,
+      "m.from": "2026-02-12",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.name": "Ganciclovir",
+      "duns": "S023648251",
+      "s.name": "Fresenius Kabi USA, LLC",
+      "m.setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+      "m.version": 8,
+      "m.from": "2026-02-12",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.name": "Ganciclovir",
+      "duns": "S023648251",
+      "s.name": "Fresenius Kabi USA, LLC",
+      "m.setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+      "m.version": 6,
+      "m.from": "2026-02-12",
+      "m.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "705c6381e59d267a67b8e090e8c5fa612f80a64d534a3c3c1339ecbf22ac6236"
+   },
+   "ms": 2.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3673,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.51,
+   "calls": [
+    {
+     "id": "0336c003d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nRETURN p.name, s.id AS duns, s.name, m.from, m.to, m.setid, m.version ORDER BY m.from"
+     }
+    },
+    {
+     "id": "50586a22f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id CONTAINS '70436' RETURN l.name, p.id, p.name LIMIT 20"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nRETURN p.name, s.id AS duns, s.name, m.from, m.to, m.setid, m.version ORDER BY m.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-089'})-[m:MADE_AT]->(s:Site)\nRETURN p.name, s.id AS duns, s.name, m.from, m.to, m.setid, m.version ORDER BY m.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "duns",
+     "s.name",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id CONTAINS '70436' RETURN l.name, p.id, p.name LIMIT 20"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id CONTAINS '70436' RETURN l.name, p.id, p.name LIMIT 20",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name",
+     "p.id",
+     "p.name"
+    ],
+    "row_count": 20,
+    "rows": [
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-019",
+      "p.name": "Azithromycin"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-020",
+      "p.name": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-021",
+      "p.name": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-022",
+      "p.name": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-023",
+      "p.name": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-025",
+      "p.name": "bivalirudin"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-026",
+      "p.name": "Eptifibatide"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-027",
+      "p.name": "Eptifibatide"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-028",
+      "p.name": "sodium nitroprusside"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-029",
+      "p.name": "voriconazole"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-030",
+      "p.name": "acyclovir"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-032",
+      "p.name": "doxycycline hyclate"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-033",
+      "p.name": "daptomycin"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-034",
+      "p.name": "lincomycin"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-035",
+      "p.name": "lincomycin"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-089",
+      "p.name": "ganciclovir"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-105",
+      "p.name": "Cyclophosphamide"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-106",
+      "p.name": "Cyclophosphamide"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-107",
+      "p.name": "Cyclophosphamide"
+     },
+     {
+      "l.name": "Slate Run Pharmaceuticals, LLC",
+      "p.id": "70436-110",
+      "p.name": "tobramycin"
+     }
+    ],
+    "rows_sha256": "c473e530952a9813b3e65c4700fa04996bec1d111b35b9aace6bac82ded6af1b"
+   },
+   "ms": 23.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4985,
+    "output_tokens": 140,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "69e6f6d13",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-089'})-[r]->(s)\nRETURN type(r) AS rel, s.id AS site_id, s.name AS site_name, r.from, r.to, count(*) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-089'})-[r]->(s)\nRETURN type(r) AS rel, s.id AS site_id, s.name AS site_name, r.from, r.to, count(*) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-089'})-[r]->(s)\nRETURN type(r) AS rel, s.id AS site_id, s.name AS site_name, r.from, r.to, count(*) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "rel",
+     "site_id",
+     "site_name",
+     "r.from",
+     "r.to",
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "rel": "IS",
+      "site_id": "GANCICLOVIR|INJ",
+      "site_name": "GANCICLOVIR",
+      "r.from": null,
+      "r.to": null,
+      "n": 1
+     }
+    ],
+    "rows_sha256": "704a1570b61eb82162eb029727935e619519c4c576eb4c9067746c36164b6de8"
+   },
+   "ms": 4.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5322,
+    "output_tokens": 398,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.63,
+   "calls": [
+    {
+     "id": "9c51c7f93",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (r)-[rel]->(p:Product {id: '70436-089'})\nRETURN label(r) AS from_label, type(rel) AS rel"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (r)-[rel]->(p:Product {id: '70436-089'})\nRETURN label(r) AS from_label, type(rel) AS rel"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (r)-[rel]->(p:Product {id: '70436-089'})\nRETURN label(r) AS from_label, type(rel) AS rel",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UnknownFunction: unknown function label()",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5492,
+    "output_tokens": 163,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.34,
+   "calls": [
+    {
+     "id": "a0d20f8ff",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (x:Site)-[rel]->(p:Product {id: '70436-089'})\nRETURN x.id AS site_id, type(rel) AS rel"
+     }
+    },
+    {
+     "id": "9a595e52b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-089'})-[r:MADE_AT]-(s:Site) RETURN r, s.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (x:Site)-[rel]->(p:Product {id: '70436-089'})\nRETURN x.id AS site_id, type(rel) AS rel"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (x:Site)-[rel]->(p:Product {id: '70436-089'})\nRETURN x.id AS site_id, type(rel) AS rel",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "rel"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-089'})-[r:MADE_AT]-(s:Site) RETURN r, s.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-089'})-[r:MADE_AT]-(s:Site) RETURN r, s.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r",
+     "s.id"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 2.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nIn the current label of product 70436-089, no factories are listed (no MADE_AT links of any kind exist for this NDC). Meanwhile, 63323-315 (Fresenius Kabi) does list factories (S840771732, S023648251).\n\nAccording to the defined decision rule, when the label of the current product A that is in effect on the date in question does not list any factories, the judgment is UNKNOWN \u2014 regardless of the candidate's factories. Therefore, I cannot confirm that 63323-315 is an independent backup of 70436-089.\n\n",
+   "usage": {
+    "input_tokens": 5947,
+    "output_tokens": 764,
+    "reasoning_tokens_in_output": 313,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.79,
+   "calls": [
+    {
+     "id": "73525a577",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Verdict is UNKNOWN: the current FDA label in force for product 70436-089 (Slate Run Pharmaceuticals, LLC, ganciclovir) names no factory, so its manufacturing source cannot be compared with 63323-315's (Fresenius Kabi USA, LLC), whose current label names factories S840771732 and S023648251. Independence of the backup therefore cannot be established.",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "70436-089",
+       "63323-315"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70436-089",
+       "63323-315",
+       "S840771732",
+       "S023648251"
+      ],
+      "unknown_reason": "Product 70436-089's label in force today names no factory, so the shared-source check cannot be performed and the verdict is UNKNOWN."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Verdict is UNKNOWN: the current FDA label in force for product 70436-089 (Slate Run Pharmaceuticals, LLC, ganciclovir) names no factory, so its manufacturing source cannot be compared with 63323-315's (Fresenius Kabi USA, LLC), whose current label names factories S840771732 and S023648251. Independence of the backup therefore cannot be established.",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "70436-089",
+   "63323-315"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70436-089",
+   "63323-315",
+   "S840771732",
+   "S023648251"
+  ],
+  "unknown_reason": "Product 70436-089's label in force today names no factory, so the shared-source check cannot be performed and the verdict is UNKNOWN."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 27904,
+  "output_tokens": 2510,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 8,
+ "tool_errors": 1,
+ "qid": "test-B23",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 34.27,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.03136486,
+ "score": {
+  "qid": "test-B23",
+  "pattern": "B_backup_verdict",
+  "cluster": "GANCICLOVIR|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 4,
+  "cited_valid": 3,
+  "tool_calls": 8,
+  "tool_errors": 1,
+  "input_tokens": 27904,
+  "output_tokens": 2510,
+  "cost_usd": 0.03136486,
+  "wall_s": 34.27
+ }
+}

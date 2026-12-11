@@ -1,0 +1,464 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-620 (Fresenius Kabi USA, LLC). Would product 50090-6707 (A-S Medication Solutions) be an independent backup today? Give the backup verdict for current product 65219-620 and candidate 50090-6707 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:17:07+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3074,
+    "output_tokens": 164,
+    "reasoning_tokens_in_output": 96,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "cef6080f8",
+     "name": "find_product",
+     "args": {
+      "text": "65219-620"
+     }
+    },
+    {
+     "id": "1b122c9af",
+     "name": "find_product",
+     "args": {
+      "text": "50090-6707"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "65219-620"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "65219-620",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "65219-620",
+      "name": "Adalimumab-aacf",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "ADALIMUMAB|INJ"
+     }
+    ],
+    "rows_sha256": "d8a2c3fe76d94e0cf3a8ced4058559088a8df86c443db9d921d2855b3b0a5adc"
+   },
+   "ms": 80.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "50090-6707"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "50090-6707",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "50090-6707",
+      "name": "HADLIMA",
+      "labeler": "A-S Medication Solutions",
+      "drug_id": "ADALIMUMAB|INJ"
+     }
+    ],
+    "rows_sha256": "66bfdfc36896f2ec19416b340812b5bb493fd3d4c8204293d63f28aba993b4e4"
+   },
+   "ms": 53.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3506,
+    "output_tokens": 88,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 19.49,
+   "calls": [
+    {
+     "id": "af44d7ae2",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "65219-620",
+      "candidate_ndc": "50090-6707"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "65219-620",
+    "candidate_ndc": "50090-6707"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "65219-620",
+     "candidate_ndc": "50090-6707",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "65219-620",
+      "candidate_input": "50090-6707",
+      "current_ndc": "65219-620",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "50090-6707",
+      "candidate_labeler": "A-S Medication Solutions",
+      "on_date": "2026-12-11",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "candidate",
+      "nodes": [],
+      "rels": []
+     },
+     {
+      "pair": 0,
+      "current_input": "65219-620",
+      "candidate_input": "50090-6707",
+      "current_ndc": "65219-620",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "50090-6707",
+      "candidate_labeler": "A-S Medication Solutions",
+      "on_date": "2026-12-11",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "65219-620",
+        "label": "Product",
+        "name": "Adalimumab-aacf"
+       },
+       {
+        "key": "S300206604",
+        "label": "Site",
+        "name": "Fresenius Kabi Austria"
+       },
+       {
+        "key": "R300206604",
+        "label": "Registrant",
+        "name": "Fresenius Kabi Austria"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-01-14",
+        "setid": "2488b0bc-7b8f-4cc8-91ea-48e7ea5e8915",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "3e5de99bf74875daf12ffeccb05ac2785c10f47520b57f056aa0a0825c03b0c0",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe default date used was 2026-12-11; since the data note says today is 2026-12-10, let me verify with the explicit date.\n\n",
+   "usage": {
+    "input_tokens": 4254,
+    "output_tokens": 323,
+    "reasoning_tokens_in_output": 160,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.89,
+   "calls": [
+    {
+     "id": "ffd8bcdbd",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "65219-620",
+      "candidate_ndc": "50090-6707",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "482c3e36c",
+     "name": "label_history",
+     "args": {
+      "ndc": "50090-6707"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "65219-620",
+    "candidate_ndc": "50090-6707",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "65219-620",
+     "candidate_ndc": "50090-6707",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "65219-620",
+      "candidate_input": "50090-6707",
+      "current_ndc": "65219-620",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "50090-6707",
+      "candidate_labeler": "A-S Medication Solutions",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "candidate",
+      "nodes": [],
+      "rels": []
+     },
+     {
+      "pair": 0,
+      "current_input": "65219-620",
+      "candidate_input": "50090-6707",
+      "current_ndc": "65219-620",
+      "current_labeler": "Fresenius Kabi USA, LLC",
+      "candidate_ndc": "50090-6707",
+      "candidate_labeler": "A-S Medication Solutions",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "65219-620",
+        "label": "Product",
+        "name": "Adalimumab-aacf"
+       },
+       {
+        "key": "S300206604",
+        "label": "Site",
+        "name": "Fresenius Kabi Austria"
+       },
+       {
+        "key": "R300206604",
+        "label": "Registrant",
+        "name": "Fresenius Kabi Austria"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-01-14",
+        "setid": "2488b0bc-7b8f-4cc8-91ea-48e7ea5e8915",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "9abfadda98afa4210d3ff0e3dce8f4255f5c91db271b2c0ae50e64744c653793",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "50090-6707"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "50090-6707"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "50090-6707",
+      "setid": "c361dd60-c88d-4f3c-b98c-79687bbc3450",
+      "version": 1,
+      "from": "2023-10-03",
+      "to": "2026-05-18",
+      "role": "other",
+      "site_duns": "830016429",
+      "site_name": "A-S Medication Solutions",
+      "ops": [
+       "relabel"
+      ]
+     },
+     {
+      "ndc": "50090-6707",
+      "setid": "c361dd60-c88d-4f3c-b98c-79687bbc3450",
+      "version": 3,
+      "from": "2026-05-20",
+      "to": "9999-12-31",
+      "role": "other",
+      "site_duns": "830016429",
+      "site_name": "A-S Medication Solutions",
+      "ops": [
+       "relabel"
+      ]
+     }
+    ],
+    "rows_sha256": "df4907a2bed1891e11de9a8597c911eab20cf2ae66604e0098a75a3122d49efc"
+   },
+   "ms": 0.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe data answers this: the candidate's label names no factory, so the verdict is UNKNOWN.\n\n",
+   "usage": {
+    "input_tokens": 5480,
+    "output_tokens": 475,
+    "reasoning_tokens_in_output": 186,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.84,
+   "calls": [
+    {
+     "id": "0036f8152",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No conclusion can be reached: the backup verdict for current product 65219-620 (Fresenius Kabi USA, LLC) and candidate 50090-6707 (A-S Medication Solutions) today is UNKNOWN. The candidate's label in force today names only a relabeling site (A-S Medication Solutions, DUNS 830016429) with no manufacture site, so independence cannot be established from the data; this is not the same as a sign of independence.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "65219-620",
+       "50090-6707"
+      ],
+      "unknown_reason": "The candidate product 50090-6707 has no label version in force today that names a factory (only a relabel/OTHER_OP site), so the backup check cannot determine independence."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No conclusion can be reached: the backup verdict for current product 65219-620 (Fresenius Kabi USA, LLC) and candidate 50090-6707 (A-S Medication Solutions) today is UNKNOWN. The candidate's label in force today names only a relabeling site (A-S Medication Solutions, DUNS 830016429) with no manufacture site, so independence cannot be established from the data; this is not the same as a sign of independence.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "65219-620",
+   "50090-6707"
+  ],
+  "unknown_reason": "The candidate product 50090-6707 has no label version in force today that names a factory (only a relabel/OTHER_OP site), so the backup check cannot determine independence."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16314,
+  "output_tokens": 1050,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-B24",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 41.86,
+ "backoff_wait_s": 39.0,
+ "cost_usd": 0.01771536,
+ "score": {
+  "qid": "test-B24",
+  "pattern": "B_backup_verdict",
+  "cluster": "ADALIMUMAB|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 16314,
+  "output_tokens": 1050,
+  "cost_usd": 0.01771536,
+  "wall_s": 41.86
+ }
+}

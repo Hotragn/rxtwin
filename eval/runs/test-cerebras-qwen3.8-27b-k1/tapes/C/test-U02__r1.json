@@ -1,0 +1,306 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0264-7750 (B. Braun Medical Inc.) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:36:43+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1854,
+    "output_tokens": 202,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "a4ac27fc8",
+     "name": "run_python",
+     "args": {
+      "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id='0264-7750'\").df()\nprint(p)\nlinks = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id='0264-7750'\n\"\"\").df()\nprint(links)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id='0264-7750'\").df()\nprint(p)\nlinks = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id='0264-7750'\n\"\"\").df()\nprint(links)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id='0264-7750'\").df()\nprint(p)\nlinks = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id='0264-7750'\n\"\"\").df()\nprint(links)"
+    },
+    "rows": [
+     "          id              name                                                                    generic                                 setid          route          dosage_form  \\\n0  0264-7750  Lactated Ringers  Sodium Chloride, Sodium Lactate, Potassium Chloride, and Calcium Chloride  d3d29c8f-c326-4097-814a-7f4e08c67068  [INTRAVENOUS]  INJECTION, SOLUTION   \n\n  marketing_category  labeler_id                                                                       drug_id  \n0                NDA  L002397347  CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ  \nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops, duns, name, country]\nIndex: []\n"
+    ],
+    "rows_sha256": "89bda0332d17c979989c51dd83677c687724ca56d648ad55639d5408361d530e"
+   },
+   "ms": 20.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2430,
+    "output_tokens": 258,
+    "reasoning_tokens_in_output": 95,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "91ec1de60",
+     "name": "run_python",
+     "args": {
+      "code": "lab = duckdb.sql(\"SELECT * FROM labeler WHERE id='L002397347'\").df()\nprint(lab)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='d3d29c8f-c326-4097-814a-7f4e08c67068'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id LIKE '%7750%'\").df())\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "lab = duckdb.sql(\"SELECT * FROM labeler WHERE id='L002397347'\").df()\nprint(lab)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='d3d29c8f-c326-4097-814a-7f4e08c67068'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id LIKE '%7750%'\").df())\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "lab = duckdb.sql(\"SELECT * FROM labeler WHERE id='L002397347'\").df()\nprint(lab)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='d3d29c8f-c326-4097-814a-7f4e08c67068'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id LIKE '%7750%'\").df())\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())"
+    },
+    "rows": [
+     "           id                   name       duns\n0  L002397347  B. Braun Medical Inc.  002397347\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n   c\n0  0\n   product_id\n0   0003-2187\n1   0004-0298\n2   0008-0100\n3   0008-0423\n4   0008-0923\n5   0008-4001\n6   0008-4510\n7   0008-4990\n8   0008-4994\n9   0009-0003\n10  0009-0005\n11  0009-0011\n12  0009-0013\n13  0009-0016\n14  0009-0018\n15  0009-0039\n16  0009-0047\n17  0009-0082\n18  0009-0085\n19  0009-0086\n"
+    ],
+    "rows_sha256": "d253dda3d048ead9f13d934f7915cb29e9e3bd213d84279353312b405dcfe6b9"
+   },
+   "ms": 30.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3186,
+    "output_tokens": 487,
+    "reasoning_tokens_in_output": 294,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.38,
+   "calls": [
+    {
+     "id": "98859201c",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='0264-7750'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\n# also verify no case/format variants of the NDC exist in made_at\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='0264-7750'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\n# also verify no case/format variants of the NDC exist in made_at\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='0264-7750'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\n# also verify no case/format variants of the NDC exist in made_at\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "fb0b223953ba6a612d296ba70bcef829c10675ab980d8cac301fc1a92011e0b8",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2\n    print(duckdb.sql(\"\"\"\n    ^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Referenced table \"s\" not found!\nCandidate tables: \"m\"\n"
+   },
+   "ms": 15.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3973,
+    "output_tokens": 278,
+    "reasoning_tokens_in_output": 16,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.54,
+   "calls": [
+    {
+     "id": "82e7c55e9",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"same-drug made_at links:\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id=m.product_id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\nprint(\"any made_at rows with product_id containing 264:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())\nprint(\"other_op for the product:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.version, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"same-drug made_at links:\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id=m.product_id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\nprint(\"any made_at rows with product_id containing 264:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())\nprint(\"other_op for the product:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.version, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"same-drug made_at links:\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id=m.product_id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ'\n\"\"\").df())\nprint(\"any made_at rows with product_id containing 264:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id ILIKE '%264%'\").df())\nprint(\"other_op for the product:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.version, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())"
+    },
+    "rows": [
+     "same-drug made_at links:\n           id       duns                                  name   from_date     to_date  version                                                               ops\n0   0338-0117  059140764         Baxter Healthcare Corporation  2023-01-10  2024-08-09       10  [analysis, api manufacture, label, manufacture, pack, sterilize]\n1   0338-0117  059140764         Baxter Healthcare Corporation  2024-08-09  2025-03-03       12  [analysis, api manufacture, label, manufacture, pack, sterilize]\n2   0338-0117  059140764         Baxter Healthcare Corporation  2026-07-27  9999-12-31       16  [analysis, api manufacture, label, manufacture, pack, sterilize]\n3   0338-0117  810432484                  Baxter, S.A. de C.V.  2023-01-10  2024-08-09       10                   [analysis, label, manufacture, pack, sterilize]\n4   0338-0117  810432484                  Baxter, S.A. de C.V.  2024-08-09  2025-03-03       12                   [analysis, label, manufacture, pack, sterilize]\n5   0990-7953  117395980                Otsuka ICU Medical LLC  2022-12-06  2023-12-04       11                              [analysis, label, manufacture, pack]\n6   0990-7953  117395980                Otsuka ICU Medical LLC  2023-12-04  2025-11-17       13                              [analysis, label, manufacture, pack]\n7   17271-710  078401205  Fresenius Medical Care North America  2023-05-01  2024-05-24        3                   [analysis, label, manufacture, pack, sterilize]\n8   17271-710  078401205  Fresenius Medical Care North America  2024-05-24  2024-10-21        4                   [analysis, label, manufacture, pack, sterilize]\n9   17271-710  078401205  Fresenius Medical Care North America  2024-10-21  9999-12-31        5                   [analysis, label, manufacture, pack, sterilize]\n10  17271-710  347747373                   HP Halden Pharma AS  2024-05-24  2024-10-21        4                                     [analysis, manufacture, pack]\n11  17271-710  347747373                   HP Halden Pharma AS  2024-10-21  9999-12-31        5                                     [analysis, manufacture, pack]\n12  17271-710  506719546       Fresenius Kabi Deutschland GmbH  2023-05-01  2024-05-24        3                          [analysis, api manufacture, manufacture]\n13  17271-710  506719546       Fresenius Kabi Deutschland GmbH  2024-05-24  2024-10-21        4                          [analysis, api manufacture, manufacture]\n14  17271-710  506719546       Fresenius Kabi Deutschland GmbH  2024-10-21  9999-12-31        5                          [analysis, api manufacture, manufacture]\n15  17271-710  731170932               Fresenius Kabi Norge AS  2023-05-01  2024-05-24        3                                           [analysis, manufacture]\n16  17271-710  964475045               Fresenius Kabi, USA LLC  2024-10-21  9999-12-31        5                                           [analysis, manufacture]\n17  63323-164  347747373                   HP Halden Pharma AS  2024-04-29  9999-12-31        5                                     [analysis, manufacture, pack]\n18  63323-164  731170932               Fresenius Kabi Norge AS  2022-12-13  2024-04-29        4                                                     [manufacture]\n19  65219-475  964475045               Fresenius Kabi, USA LLC  2024-10-21  9999-12-31        2                                           [analysis, manufacture]\n20  65219-477  964475045               Fresenius Kabi, USA LLC  2024-10-21  9999-12-31        2                                           [analysis, manufacture]\n21  65219-479  078401205  Fresenius Medical Care North America  2023-05-01  2024-10-21        1                   [analysis, label, manufacture, pack, sterilize]\n22  65219-479  078401205  Fresenius Medical Care North America  2024-10-21  9999-12-31        2                   [analysis, label, manufacture, pack, sterilize]\n23  65219-479  964475045               Fresenius Kabi, USA LLC  2024-10-21  9999-12-31        2                                           [analysis, manufacture]\nany made_at rows with product_id containing 264:\n   product_id\n0   0264-1009\n1   0264-7388\n2   0264-7800\n3   0641-6264\n4   55150-264\n5   70700-264\n6   0143-9264\n7   0264-5009\n8   23155-264\n9   0264-1509\n10  0264-7806\n11  0264-7387\n12  0264-7805\n13  0409-4264\n14  0270-5264\n15  72205-264\nother_op for the product:\nEmpty DataFrame\nColumns: [product_id, duns, name, from_date, to_date, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "49f610913ca8903ff4356bfcb467947806fb694f665e72470edc10f21b7640b0"
+   },
+   "ms": 26.4,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6288,
+    "output_tokens": 936,
+    "reasoning_tokens_in_output": 637,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.95,
+   "calls": [
+    {
+     "id": "963f577f0",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"made_at count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id='0264-7750'\").df())\nprint(\"other_op count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM other_op WHERE product_id='0264-7750'\").df())\nprint(\"other_op rows for 0264-7750:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())\nprint(\"all products of labeler L002397347:\")\nprint(duckdb.sql(\"SELECT id, name FROM product WHERE labeler_id='L002397347'\").df())\nprint(\"which 0264 products have made_at rows:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '0264-%' ORDER BY 1\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"made_at count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id='0264-7750'\").df())\nprint(\"other_op count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM other_op WHERE product_id='0264-7750'\").df())\nprint(\"other_op rows for 0264-7750:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())\nprint(\"all products of labeler L002397347:\")\nprint(duckdb.sql(\"SELECT id, name FROM product WHERE labeler_id='L002397347'\").df())\nprint(\"which 0264 products have made_at rows:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '0264-%' ORDER BY 1\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"made_at count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM made_at WHERE product_id='0264-7750'\").df())\nprint(\"other_op count for 0264-7750:\", duckdb.sql(\"SELECT COUNT(*) c FROM other_op WHERE product_id='0264-7750'\").df())\nprint(\"other_op rows for 0264-7750:\")\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id=o.site_id\nWHERE o.product_id='0264-7750'\n\"\"\").df())\nprint(\"all products of labeler L002397347:\")\nprint(duckdb.sql(\"SELECT id, name FROM product WHERE labeler_id='L002397347'\").df())\nprint(\"which 0264 products have made_at rows:\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '0264-%' ORDER BY 1\").df())"
+    },
+    "rows": [
+     "made_at count for 0264-7750:    c\n0  0\nother_op count for 0264-7750:    c\n0  0\nother_op rows for 0264-7750:\nEmpty DataFrame\nColumns: [product_id, duns, name, from_date, to_date, ops]\nIndex: []\nall products of labeler L002397347:\n           id                                  name\n0   0264-1009                         Levetiracetam\n1   0264-1509                         Levetiracetam\n2   0264-1510                              Dextrose\n3   0264-1800                       Sodium Chloride\n4   0264-1933                            TrophAmine\n..        ...                                   ...\n89  0264-9577            Heparin Sodium in Dextrose\n90  0264-9587            Heparin Sodium in Dextrose\n91  0264-9594  Lidocaine Hydrochloride and Dextrose\n92  0264-9598  Lidocaine Hydrochloride and Dextrose\n93  0264-9872     Heparin Sodium in Sodium Chloride\n\n[94 rows x 2 columns]\nwhich 0264 products have made_at rows:\n  product_id\n0  0264-1009\n1  0264-1509\n2  0264-5009\n3  0264-7387\n4  0264-7388\n5  0264-7800\n6  0264-7805\n7  0264-7806\n"
+    ],
+    "rows_sha256": "b21dfa5b6c34b99cd4965a20d0e4ddfc86b9c560a911b23163aae22f9e76f322"
+   },
+   "ms": 27.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe evidence is complete:\n\n- Product **0264-7750** = Lactated Ringers (B. Braun Medical Inc., labeler L002397347).\n- It has **0 rows in `made_at`** (and 0 in `other_op`) \u2014 for any date \u2014 meaning its FDA label identifies no manufacturing sites at all. It doesn't even list any sites for other operations.\n\nSo the label valid today (2026-12-10) lists **no factories**.\n\n",
+   "usage": {
+    "input_tokens": 7437,
+    "output_tokens": 461,
+    "reasoning_tokens_in_output": 202,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "3b2e1fe07",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) names no factories \u2014 it has no MADE_AT entries at all (and no site entries of any kind).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) names no factories \u2014 it has no MADE_AT entries at all (and no site entries of any kind).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 25168,
+  "output_tokens": 2622,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 1,
+ "qid": "test-U02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 31.6,
+ "backoff_wait_s": 27.0,
+ "cost_usd": 0.028823099999999997,
+ "score": {
+  "qid": "test-U02",
+  "pattern": "U_abstain",
+  "cluster": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 5,
+  "tool_errors": 1,
+  "input_tokens": 25168,
+  "output_tokens": 2622,
+  "cost_usd": 0.028823099999999997,
+  "wall_s": 31.6
+ }
+}

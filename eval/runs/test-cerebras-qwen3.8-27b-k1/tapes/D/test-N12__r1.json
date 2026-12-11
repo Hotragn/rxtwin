@@ -1,0 +1,829 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-078 (Dr.Reddy's Laboratories Inc). Today, name the nearest independent source for 43598-078. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:44:12+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2468,
+    "output_tokens": 770,
+    "reasoning_tokens_in_output": 664,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.65,
+   "calls": [
+    {
+     "id": "93fb11305",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    },
+    {
+     "id": "b41dded28",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43598-078'}) OPTIONAL MATCH (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id, d.name, d.short"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 25.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43598-078'}) OPTIONAL MATCH (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id, d.name, d.short"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43598-078'}) OPTIONAL MATCH (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id, d.name, d.short",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "d.id",
+     "d.name",
+     "d.short"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "43598-078",
+      "p.name": "Enalaprilat",
+      "p.generic": "enalaprilat",
+      "d.id": "ENALAPRILAT|INJ",
+      "d.name": "ENALAPRILAT",
+      "d.short": false
+     }
+    ],
+    "rows_sha256": "30e2a60ef673637bb1432d83236305cbcb9857a1b3756428e6b69bc879ecbe91"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3627,
+    "output_tokens": 668,
+    "reasoning_tokens_in_output": 478,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.7,
+   "calls": [
+    {
+     "id": "78bce88a8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'43598-078'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops"
+     }
+    },
+    {
+     "id": "d7d6a6d23",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event) OPTIONAL MATCH (e)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, s.id, s.duns, s.name, h.from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'43598-078'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'43598-078'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "m.ops"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S675487682",
+      "s.duns": "675487682",
+      "s.name": "Dr.Reddy's Laboratories Ltd-FTO 11",
+      "s.country": "IND",
+      "m.setid": "5d398da1-020c-ccb1-a775-ce8e0b29d621",
+      "m.version": 6,
+      "m.from": "2024-06-10",
+      "m.to": "9999-12-31",
+      "m.ops": [
+       "analysis",
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "4df01e7b6b5b3ed135976a24c5cb2e418659f44b37ac3158faff3fed0e026f4d"
+   },
+   "ms": 7.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event) OPTIONAL MATCH (e)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, s.id, s.duns, s.name, h.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event) OPTIONAL MATCH (e)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, s.id, s.duns, s.name, h.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "h.from"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26",
+      "s.id": "S059140764",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "h.from": "2024-09-26"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19",
+      "s.id": "S093132819",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "h.from": "2023-07-19"
+     }
+    ],
+    "rows_sha256": "dd41849d0b38d5632b737904b4cd5177fa593768be58574fb2e6e79176cccc34"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4609,
+    "output_tokens": 1483,
+    "reasoning_tokens_in_output": 1248,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.07,
+   "calls": [
+    {
+     "id": "45e85705e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'ENALAPRILAT|INJ'}) OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, l.name, s.duns, s.country, s.name, r.name, r.masked"
+     }
+    },
+    {
+     "id": "b49caa0e2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id:'ENALAPRILAT|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN o.id, o.name, o.atc4, o.shortage_status"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'ENALAPRILAT|INJ'}) OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, l.name, s.duns, s.country, s.name, r.name, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'ENALAPRILAT|INJ'}) OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, l.name, s.duns, s.country, s.name, r.name, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.name",
+     "s.duns",
+     "s.country",
+     "s.name",
+     "r.name",
+     "r.masked"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "p.id": "51662-1477",
+      "p.name": "ENALAPRILAT",
+      "l.name": "HF Acquisition Co LLC, DBA HealthFirst",
+      "s.duns": null,
+      "s.country": null,
+      "s.name": null,
+      "r.name": null,
+      "r.masked": null
+     },
+     {
+      "p.id": "43598-169",
+      "p.name": "Enalaprilat",
+      "l.name": "Dr.Reddy's Laboratories Inc",
+      "s.duns": "675487682",
+      "s.country": "IND",
+      "s.name": "Dr.Reddy's Laboratories Ltd-FTO 11",
+      "r.name": "Dr. Reddy's Laboratories Limited",
+      "r.masked": false
+     },
+     {
+      "p.id": "43598-078",
+      "p.name": "Enalaprilat",
+      "l.name": "Dr.Reddy's Laboratories Inc",
+      "s.duns": "675487682",
+      "s.country": "IND",
+      "s.name": "Dr.Reddy's Laboratories Ltd-FTO 11",
+      "r.name": "Dr. Reddy's Laboratories Limited",
+      "r.masked": false
+     },
+     {
+      "p.id": "0143-9787",
+      "p.name": "Enalaprilat",
+      "l.name": "Hikma Pharmaceuticals USA Inc.",
+      "s.duns": null,
+      "s.country": null,
+      "s.name": null,
+      "r.name": null,
+      "r.masked": null
+     },
+     {
+      "p.id": "0143-9786",
+      "p.name": "Enalaprilat",
+      "l.name": "Hikma Pharmaceuticals USA Inc.",
+      "s.duns": null,
+      "s.country": null,
+      "s.name": null,
+      "r.name": null,
+      "r.masked": null
+     }
+    ],
+    "rows_sha256": "36004fcf94b043a761c926fec2308019b60e11c983355cc85d4aaf2a2c123290"
+   },
+   "ms": 18.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id:'ENALAPRILAT|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN o.id, o.name, o.atc4, o.shortage_status"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id:'ENALAPRILAT|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN o.id, o.name, o.atc4, o.shortage_status",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.id",
+     "o.name",
+     "o.atc4",
+     "o.shortage_status"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe same-drug products don't yet show independent sources. Let me verify the Hikma labels' factory links without the date filter, and double-check the SUBSTITUTE links.\n\n",
+   "usage": {
+    "input_tokens": 5722,
+    "output_tokens": 602,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.69,
+   "calls": [
+    {
+     "id": "29ebd2a6d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id IN ['0143-9786','0143-9787','51662-1477','43598-169'] OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) RETURN p.id, count(m) AS made_at_links, collect(s.duns) AS sites, collect(m.from) AS froms, collect(m.to) AS tos, collect(m.setid) AS setids, collect(m.version) AS versions"
+     }
+    },
+    {
+     "id": "a205d0781",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (a:Drug)-[s:SUBSTITUTE]->(b:Drug) WHERE a.id = 'ENALAPRILAT|INJ' OR b.id = 'ENALAPRILAT|INJ' RETURN a.id, b.id, s.atc4, s.basis"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id IN ['0143-9786','0143-9787','51662-1477','43598-169'] OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) RETURN p.id, count(m) AS made_at_links, collect(s.duns) AS sites, collect(m.from) AS froms, collect(m.to) AS tos, collect(m.setid) AS setids, collect(m.version) AS versions"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id IN ['0143-9786','0143-9787','51662-1477','43598-169'] OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) RETURN p.id, count(m) AS made_at_links, collect(s.duns) AS sites, collect(m.from) AS froms, collect(m.to) AS tos, collect(m.setid) AS setids, collect(m.version) AS versions",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "made_at_links",
+     "sites",
+     "froms",
+     "tos",
+     "setids",
+     "versions"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.id": "0143-9786",
+      "made_at_links": 0,
+      "sites": [],
+      "froms": [],
+      "tos": [],
+      "setids": [],
+      "versions": []
+     },
+     {
+      "p.id": "0143-9787",
+      "made_at_links": 0,
+      "sites": [],
+      "froms": [],
+      "tos": [],
+      "setids": [],
+      "versions": []
+     },
+     {
+      "p.id": "43598-169",
+      "made_at_links": 2,
+      "sites": [
+       "675487682",
+       "675487682"
+      ],
+      "froms": [
+       "2024-06-10",
+       "2023-06-07"
+      ],
+      "tos": [
+       "9999-12-31",
+       "2024-06-10"
+      ],
+      "setids": [
+       "5d398da1-020c-ccb1-a775-ce8e0b29d621",
+       "5d398da1-020c-ccb1-a775-ce8e0b29d621"
+      ],
+      "versions": [
+       6,
+       5
+      ]
+     },
+     {
+      "p.id": "51662-1477",
+      "made_at_links": 0,
+      "sites": [],
+      "froms": [],
+      "tos": [],
+      "setids": [],
+      "versions": []
+     }
+    ],
+    "rows_sha256": "e5a0b14f8c55430703cf32dead31df75ebb3965a2856333b00a312ac194ef651"
+   },
+   "ms": 44.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (a:Drug)-[s:SUBSTITUTE]->(b:Drug) WHERE a.id = 'ENALAPRILAT|INJ' OR b.id = 'ENALAPRILAT|INJ' RETURN a.id, b.id, s.atc4, s.basis"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (a:Drug)-[s:SUBSTITUTE]->(b:Drug) WHERE a.id = 'ENALAPRILAT|INJ' OR b.id = 'ENALAPRILAT|INJ' RETURN a.id, b.id, s.atc4, s.basis",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "a.id",
+     "b.id",
+     "s.atc4",
+     "s.basis"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 12.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nI have all the evidence I need. Let me summarize the analysis:\n\n**Question:** Nearest independent source for 43598-078 (Dr.Reddy's enalaprilat INJ, drug ENALAPRILAT|INJ) today (2026-12-10).\n\n**P's factory (current label, from 2024-06-10, v6):** S675487682 \u2014 Dr.Reddy's Laboratories Ltd-FTO 11 (IND), registrant: Dr. Reddy's Laboratories Limited.\n\n**Tier 1 \u2014 same drug (ENALAPRILAT|INJ), 5 products total:**\n- 43598-078 \u2014 P itself\n- 43598-169 (Dr.Reddy's) \u2014 current factory is 675487682, i.e. P's own factory \u2192 not independent\n- 0143-9786 (Hikma) \u2014 no MADE_AT links in any label \u2192 names no factory\n- 0143-9787 (Hikma) \u2014 no MADE_AT links in any label \u2192 names no factory\n- 51662-1477 (HealthFirst) \u2014 no MADE_AT links in any label \u2192 names no factory\n\nNo same-drug product qualifies.\n\n**Tier 2 \u2014 drugs one SUBSTITUTE step away:** ENALAPRILAT|INJ has zero SUBSTITUTE links (in either direction), so the second tier is empty.\n\n**Conclusion:** There is no independent source for 43598-078.\n\n",
+   "usage": {
+    "input_tokens": 6769,
+    "output_tokens": 2559,
+    "reasoning_tokens_in_output": 1880,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.66,
+   "calls": [
+    {
+     "id": "1ba8d2827",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for 43598-078 today: the only same-drug product with a current factory (43598-169) uses the same plant (DUNS 675487682, Dr.Reddy's Laboratories Ltd-FTO 11, IND) that 43598-078 uses, the other same-drug products (0143-9786, 0143-9787, 51662-1477) name no factory in force today, and ENALAPRILAT|INJ has no SUBSTITUTE-linked drug, so the second tier is empty.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "43598-078",
+       "43598-169",
+       "675487682",
+       "0143-9786",
+       "0143-9787",
+       "51662-1477"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for 43598-078 today: the only same-drug product with a current factory (43598-169) uses the same plant (DUNS 675487682, Dr.Reddy's Laboratories Ltd-FTO 11, IND) that 43598-078 uses, the other same-drug products (0143-9786, 0143-9787, 51662-1477) name no factory in force today, and ENALAPRILAT|INJ has no SUBSTITUTE-linked drug, so the second tier is empty.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "43598-078",
+   "43598-169",
+   "675487682",
+   "0143-9786",
+   "0143-9787",
+   "51662-1477"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 23195,
+  "output_tokens": 6082,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 8,
+ "tool_errors": 0,
+ "qid": "test-N12",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.9,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.03202523,
+ "score": {
+  "qid": "test-N12",
+  "pattern": "N_nearest_independent",
+  "cluster": "ENALAPRILAT|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "input_tokens": 23195,
+  "output_tokens": 6082,
+  "cost_usd": 0.03202523,
+  "wall_s": 22.9
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68083-586 (Gland Pharma Limited). Would product 69097-522 (Cipla USA Inc.) be an independent backup today? Give the backup verdict for current product 68083-586 and candidate 69097-522 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:05:08+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2480,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 184,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 22.46,
+   "calls": [
+    {
+     "id": "9d2ba58f5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68083-586'}) RETURN p.id, p.name, p.generic LIMIT 5;"
+     }
+    },
+    {
+     "id": "90f4d6198",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69097-522'}) RETURN p.id, p.name, p.generic LIMIT 5;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68083-586'}) RETURN p.id, p.name, p.generic LIMIT 5;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68083-586'}) RETURN p.id, p.name, p.generic LIMIT 5;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "68083-586",
+      "p.name": "isoproterenol hydrochloride",
+      "p.generic": "isoproterenol hydrochloride"
+     }
+    ],
+    "rows_sha256": "8d1d33d8034e7dcc06d480d32228ed1f549370051625a0beaf99d08d2b3437f4"
+   },
+   "ms": 8.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69097-522'}) RETURN p.id, p.name, p.generic LIMIT 5;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69097-522'}) RETURN p.id, p.name, p.generic LIMIT 5;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "69097-522",
+      "p.name": "ISOPROTERENOL",
+      "p.generic": "isoproterenol hydrochloride"
+     }
+    ],
+    "rows_sha256": "e56bd3b36ee0dad4cc9d0280fd584e5bb049819d0c651cea6b75529334384ec8"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products exist. Now let me get their current factory links (in force today, 2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 3002,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "03b7411c9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '68083-586'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country, s.duns AS site_duns;"
+     }
+    },
+    {
+     "id": "ce2e60af3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69097-522'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '68083-586'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country, s.duns AS site_duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '68083-586'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country, s.duns AS site_duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "site_duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "r.setid": "2581854e-e654-4ac3-98e8-36c9f27748bf",
+      "r.version": 4,
+      "r.from": "2024-10-10",
+      "r.to": "9999-12-31",
+      "s.id": "S858971074",
+      "s.duns": "858971074",
+      "s.name": "GLAND PHARMA LIMITED",
+      "s.country": "IND",
+      "site_duns": "858971074"
+     }
+    ],
+    "rows_sha256": "dba546c17b90f9eb1c4033adbe9646a49f3d5444ebacfac901e5dcd68442920a"
+   },
+   "ms": 7.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69097-522'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69097-522'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN r.setid, r.version, r.from, r.to, s.id, s.duns, s.name, s.country;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "r.setid": "f724120d-da28-4065-9e05-d7dd6afbb546",
+      "r.version": 7,
+      "r.from": "2024-01-18",
+      "r.to": "9999-12-31",
+      "s.id": "S918601238",
+      "s.duns": "918601238",
+      "s.name": "GLAND PHARMA LIMITED",
+      "s.country": "IND"
+     }
+    ],
+    "rows_sha256": "9eb3cb0e91e1e4d3eaa0fb387fcb68a170912d24417b844a24148e5ea9130775"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth current labels name a site called \"GLAND PHARMA LIMITED\", but with different DUNS numbers (858971074 vs 918601238) \u2014 so separate sites. Now check their registrants.\n\n",
+   "usage": {
+    "input_tokens": 4050,
+    "output_tokens": 463,
+    "reasoning_tokens_in_output": 315,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.55,
+   "calls": [
+    {
+     "id": "84f84fe72",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(reg:Registrant) WHERE s.duns IN ['858971074','918601238'] RETURN s.duns, s.name, reg.id, reg.duns, reg.name, reg.masked;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(reg:Registrant) WHERE s.duns IN ['858971074','918601238'] RETURN s.duns, s.name, reg.id, reg.duns, reg.name, reg.masked;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(reg:Registrant) WHERE s.duns IN ['858971074','918601238'] RETURN s.duns, s.name, reg.id, reg.duns, reg.name, reg.masked;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "reg.id",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "918601238",
+      "s.name": "GLAND PHARMA LIMITED",
+      "reg.id": "R918601238",
+      "reg.duns": "918601238",
+      "reg.name": "GLAND PHARMA LIMITED",
+      "reg.masked": false
+     },
+     {
+      "s.duns": "858971074",
+      "s.name": "GLAND PHARMA LIMITED",
+      "reg.id": "R918601238",
+      "reg.duns": "918601238",
+      "reg.name": "GLAND PHARMA LIMITED",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "2de269d9e087b95b6e8cca93d212c061d2f86b5de0d39de40dff6c0d95b1827b"
+   },
+   "ms": 6.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe two sites are distinct (different DUNS), but both are registered by the same registrant. Evidence complete:\n\n- **68083-586 (isoproterenol hydrochloride, Gland Pharma)** current label (v4, in force since 2024-10-10): factory = GLAND PHARMA LIMITED, DUNS 858971074\n- **69097-522 (ISOPROTERENOL, Cipla USA Inc.)** current label (v7, in force since 2024-01-18): factory = GLAND PHARMA LIMITED, DUNS 918601238\n- No shared factory (858971074 \u2260 918601238), so not SAME_PLANT\n- Both sites' registrant is R918601238 = GLAND PHARMA LIMITED (DUNS 918601238) \u2192 same registrant \u2192 **SAME_REGISTRANT**\n\nSo it would not be an independent backup: the two products' labeled factories trace back to the same FDA registrant (Gland Pharma).\n\n",
+   "usage": {
+    "input_tokens": 4571,
+    "output_tokens": 1426,
+    "reasoning_tokens_in_output": 879,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.04,
+   "calls": [
+    {
+     "id": "68036b07d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 the current label of 68083-586 names factory GLAND PHARMA LIMITED (DUNS 858971074) and the current label of 69097-522 names GLAND PHARMA LIMITED (DUNS 918601238). The factories are not shared, but both sites are registered by the same registrant, GLAND PHARMA LIMITED (DUNS 918601238), so the backup verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "68083-586",
+       "69097-522"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "68083-586",
+       "69097-522",
+       "858971074",
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 the current label of 68083-586 names factory GLAND PHARMA LIMITED (DUNS 858971074) and the current label of 69097-522 names GLAND PHARMA LIMITED (DUNS 918601238). The factories are not shared, but both sites are registered by the same registrant, GLAND PHARMA LIMITED (DUNS 918601238), so the backup verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "68083-586",
+   "69097-522"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "68083-586",
+   "69097-522",
+   "858971074",
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14103,
+  "output_tokens": 2495,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-B11",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 34.45,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.01767952,
+ "score": {
+  "qid": "test-B11",
+  "pattern": "B_backup_verdict",
+  "cluster": "ISOPROTERENOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 14103,
+  "output_tokens": 2495,
+  "cost_usd": 0.01767952,
+  "wall_s": 34.45
+ }
+}

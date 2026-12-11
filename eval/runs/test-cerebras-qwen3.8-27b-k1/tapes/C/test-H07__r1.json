@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "On 2022-12-14, which factories did the label of product 0941-0415 (Vantive US Healthcare LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:42:29+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1868,
+    "output_tokens": 196,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.42,
+   "calls": [
+    {
+     "id": "c5c2bd504",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT made_at.setid, made_at.version, made_at.from_date, made_at.to_date, made_at.ops,\n       s.duns, s.name, s.country\nFROM made_at\nJOIN site s ON s.id = made_at.site_id\nWHERE made_at.product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\nORDER BY made_at.version\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT made_at.setid, made_at.version, made_at.from_date, made_at.to_date, made_at.ops,\n       s.duns, s.name, s.country\nFROM made_at\nJOIN site s ON s.id = made_at.site_id\nWHERE made_at.product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\nORDER BY made_at.version\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT made_at.setid, made_at.version, made_at.from_date, made_at.to_date, made_at.ops,\n       s.duns, s.name, s.country\nFROM made_at\nJOIN site s ON s.id = made_at.site_id\nWHERE made_at.product_id = '0941-0415'\n  AND from_date <= '2022-12-14' AND '2022-12-14' < to_date\nORDER BY made_at.version\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "                                  setid  version   from_date     to_date                                                               ops       duns                           name country\n0  aa268d3f-7389-4f25-801f-5d4825495f08       28  2022-12-14  2023-08-23  [analysis, api manufacture, label, manufacture, pack, sterilize]  059140764  Baxter Healthcare Corporation     USA\n"
+    ],
+    "rows_sha256": "075462d20ee99e74a9cac7b3f6db2473ac113a39fd139453a6a437a9bdafca01"
+   },
+   "ms": 21.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2376,
+    "output_tokens": 411,
+    "reasoning_tokens_in_output": 218,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "ec77c5037",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id='0941-0415'\n\"\"\").df())\n# Also list all made_at/other_op links for this product for context\nprint(duckdb.sql(\"\"\"\nSELECT 'made_at' src, setid, version, from_date, to_date, ops FROM made_at WHERE product_id='0941-0415'\nUNION ALL\nSELECT 'other_op' src, setid, version, from_date, to_date, ops FROM other_op WHERE product_id='0941-0415'\nORDER BY src, version\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id='0941-0415'\n\"\"\").df())\n# Also list all made_at/other_op links for this product for context\nprint(duckdb.sql(\"\"\"\nSELECT 'made_at' src, setid, version, from_date, to_date, ops FROM made_at WHERE product_id='0941-0415'\nUNION ALL\nSELECT 'other_op' src, setid, version, from_date, to_date, ops FROM other_op WHERE product_id='0941-0415'\nORDER BY src, version\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name FROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id='0941-0415'\n\"\"\").df())\n# Also list all made_at/other_op links for this product for context\nprint(duckdb.sql(\"\"\"\nSELECT 'made_at' src, setid, version, from_date, to_date, ops FROM made_at WHERE product_id='0941-0415'\nUNION ALL\nSELECT 'other_op' src, setid, version, from_date, to_date, ops FROM other_op WHERE product_id='0941-0415'\nORDER BY src, version\n\"\"\").df())"
+    },
+    "rows": [
+     "          id                        name                     name_1\n0  0941-0415  DIANEAL PD-2 with Dextrose  Vantive US Healthcare LLC\n        src                                 setid  version   from_date     to_date                                                               ops\n0   made_at  aa268d3f-7389-4f25-801f-5d4825495f08       28  2022-12-14  2023-08-23  [analysis, api manufacture, label, manufacture, pack, sterilize]\n1   made_at  aa268d3f-7389-4f25-801f-5d4825495f08       30  2023-12-20  2024-12-13  [analysis, api manufacture, label, manufacture, pack, sterilize]\n2   made_at  aa268d3f-7389-4f25-801f-5d4825495f08       38  2026-11-13  9999-12-31  [analysis, api manufacture, label, manufacture, pack, sterilize]\n3  other_op  aa268d3f-7389-4f25-801f-5d4825495f08       28  2022-12-14  2023-08-23                                                        [analysis]\n4  other_op  aa268d3f-7389-4f25-801f-5d4825495f08       28  2022-12-14  2023-08-23                                                        [analysis]\n5  other_op  aa268d3f-7389-4f25-801f-5d4825495f08       30  2023-12-20  2024-12-13                                                        [analysis]\n6  other_op  aa268d3f-7389-4f25-801f-5d4825495f08       30  2023-12-20  2024-12-13                                                        [analysis]\n"
+    ],
+    "rows_sha256": "579253841427fa1ef6aeb324666c89620b8497b1ac7fbc6efd052e8af9e7cfea"
+   },
+   "ms": 18.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nLabels valid on December 14, 2022 for product 0941-0415 (Version 28, effective 2022-12-14 to 2023-08-23) name exactly one factory: Baxter Healthcare Corporation (DUNS 059140764, USA), with the operation including \"manufacturing.\" The other site referenced in that label version is only for the \"analysis\" operation, so it is not a factory.\n\n",
+   "usage": {
+    "input_tokens": 3444,
+    "output_tokens": 452,
+    "reasoning_tokens_in_output": 173,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.7,
+   "calls": [
+    {
+     "id": "fba8b6d15",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2022-12-14, the in-force label (version 28) of product 0941-0415 named one factory: Baxter Healthcare Corporation, DUNS 059140764.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "059140764"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "059140764"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2022-12-14, the in-force label (version 28) of product 0941-0415 named one factory: Baxter Healthcare Corporation, DUNS 059140764.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "059140764"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "059140764"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7688,
+  "output_tokens": 1059,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 16.7,
+ "backoff_wait_s": 15.0,
+ "cost_usd": 0.00918903,
+ "score": {
+  "qid": "test-H07",
+  "pattern": "H_dated_label",
+  "cluster": "CALCIUM CHLORIDE + DEXTROSE + MAGNESIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7688,
+  "output_tokens": 1059,
+  "cost_usd": 0.00918903,
+  "wall_s": 16.7
+ }
+}

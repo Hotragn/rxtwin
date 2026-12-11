@@ -1,0 +1,189 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 033231923 as a factory. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:03:55+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3021,
+    "output_tokens": 146,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.48,
+   "calls": [
+    {
+     "id": "1438982c3",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "033231923",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "033231923",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "033231923",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "033231923",
+      "site_name": "Cardinal Health, Inc. (Glendale Heights, IL)",
+      "registrant": "Cardinal Health 414, LLC",
+      "ndc": "0407-8787",
+      "product": "Flyrcado",
+      "labeler": "GE Healthcare",
+      "drug_id": "FLURPIRIDAZ F 18|INJ",
+      "from": "2026-10-05",
+      "to": "9999-12-31",
+      "setid": "3bb6caf8-ac98-46c7-a9f0-961e66032705",
+      "version": 30,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "033231923",
+      "site_name": "Cardinal Health, Inc. (Glendale Heights, IL)",
+      "registrant": "Cardinal Health 414, LLC",
+      "ndc": "17156-067",
+      "product": "Vizamyl",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "FLUTEMETAMOL F 18|INJ",
+      "from": "2026-04-15",
+      "to": "9999-12-31",
+      "setid": "b3558f16-8f9a-4e55-8d9c-836427ebaa57",
+      "version": 31,
+      "on_date": "2026-12-10"
+     }
+    ],
+    "rows_sha256": "21fa8b1f77c88970c5e95e78d08cc4a809a27e464a0f9f32f7fe3db13457fe75"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3615,
+    "output_tokens": 348,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.52,
+   "calls": [
+    {
+     "id": "d613ae4d2",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two products have labels in force today naming the plant with DUNS 033231923 (Cardinal Health, Inc., Glendale Heights, IL) as a factory: Flyrcado (NDC 0407-8787, GE Healthcare) and Vizamyl (NDC 17156-067, Medi-Physics Inc. dba GE Healthcare).",
+      "keys": [
+       "0407-8787",
+       "17156-067"
+      ],
+      "verdict": "NOT_APPLICABLE",
+      "count": 2,
+      "cited_keys": [
+       "0407-8787",
+       "17156-067",
+       "033231923"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two products have labels in force today naming the plant with DUNS 033231923 (Cardinal Health, Inc., Glendale Heights, IL) as a factory: Flyrcado (NDC 0407-8787, GE Healthcare) and Vizamyl (NDC 17156-067, Medi-Physics Inc. dba GE Healthcare).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0407-8787",
+   "17156-067"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "0407-8787",
+   "17156-067",
+   "033231923"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6636,
+  "output_tokens": 494,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.0,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.007305700000000001,
+ "score": {
+  "qid": "test-P02",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S033231923",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6636,
+  "output_tokens": 494,
+  "cost_usd": 0.007305700000000001,
+  "wall_s": 10.0
+ }
+}

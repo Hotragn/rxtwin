@@ -1,0 +1,267 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7122 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:55:13+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1856,
+    "output_tokens": 225,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.57,
+   "calls": [
+    {
+     "id": "e71249f24",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler,\n       m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7122'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler,\n       m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7122'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler,\n       m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7122'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "          ndc                           name                            labeler setid  version from_date to_date   ops site_id  duns site_name\n0  71872-7122  Dexmedetomidine Hydrochloride  Medical Purchasing Solutions, LLC  None     <NA>      None    None  <NA>    None  None      None\n"
+    ],
+    "rows_sha256": "a33467830b39fd5a9fbfc41de7dbef4d093a74417f5d9983223db5baea6f6b30"
+   },
+   "ms": 38.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nNo direct MADE_AT rows found with that join. Let me check the product's setid and the made_at table more carefully.\n\n",
+   "usage": {
+    "input_tokens": 2339,
+    "output_tokens": 264,
+    "reasoning_tokens_in_output": 66,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "fca597a2f",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\np = duckdb.sql(\"SELECT * FROM product WHERE id = '71872-7122'\").df()\nprint(p.to_string())\nprint()\nm = duckdb.sql(\"SELECT * FROM made_at WHERE setid IN (SELECT setid FROM product WHERE id='71872-7122') OR product_id IN (SELECT id FROM product WHERE id='71872-7122')\").df()\nprint(m.to_string())\nprint()\n# also check distinct product_id formats\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 10\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\np = duckdb.sql(\"SELECT * FROM product WHERE id = '71872-7122'\").df()\nprint(p.to_string())\nprint()\nm = duckdb.sql(\"SELECT * FROM made_at WHERE setid IN (SELECT setid FROM product WHERE id='71872-7122') OR product_id IN (SELECT id FROM product WHERE id='71872-7122')\").df()\nprint(m.to_string())\nprint()\n# also check distinct product_id formats\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 10\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\np = duckdb.sql(\"SELECT * FROM product WHERE id = '71872-7122'\").df()\nprint(p.to_string())\nprint()\nm = duckdb.sql(\"SELECT * FROM made_at WHERE setid IN (SELECT setid FROM product WHERE id='71872-7122') OR product_id IN (SELECT id FROM product WHERE id='71872-7122')\").df()\nprint(m.to_string())\nprint()\n# also check distinct product_id formats\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 10\").df().to_string())"
+    },
+    "rows": [
+     "           id                           name                        generic                                 setid          route          dosage_form marketing_category  labeler_id              drug_id\n0  71872-7122  Dexmedetomidine Hydrochloride  DEXMEDETOMIDINE HYDROCHLORIDE  6937235f-ea25-4950-e053-2991aa0a9b74  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L601458529  DEXMEDETOMIDINE|INJ\n\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n\n  product_id\n0  0003-2187\n1  0004-0298\n2  0008-0100\n3  0008-0423\n4  0008-0923\n5  0008-4001\n6  0008-4510\n7  0008-4990\n8  0008-4994\n9  0009-0003\n"
+    ],
+    "rows_sha256": "b5ceec4045a5eaa2bfe640854a7c04d44d018550324a766a9f0abed056548ed4"
+   },
+   "ms": 24.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3087,
+    "output_tokens": 407,
+    "reasoning_tokens_in_output": 165,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "237b1ffdb",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Check made_at for this setid with looser matching\nq = \"SELECT COUNT(*) AS c FROM made_at WHERE setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\nq = \"SELECT * FROM made_at WHERE setid ILIKE '%6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check other_op too\nq = \"SELECT * FROM other_op WHERE product_id = '71872-7122' OR setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check what setids exist for this drug's other products (same drug_id)\nq = \"\"\"\nSELECT p.id, p.setid FROM product p\nWHERE p.drug_id = 'DEXMEDETOMIDINE|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Check made_at for this setid with looser matching\nq = \"SELECT COUNT(*) AS c FROM made_at WHERE setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\nq = \"SELECT * FROM made_at WHERE setid ILIKE '%6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check other_op too\nq = \"SELECT * FROM other_op WHERE product_id = '71872-7122' OR setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check what setids exist for this drug's other products (same drug_id)\nq = \"\"\"\nSELECT p.id, p.setid FROM product p\nWHERE p.drug_id = 'DEXMEDETOMIDINE|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Check made_at for this setid with looser matching\nq = \"SELECT COUNT(*) AS c FROM made_at WHERE setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\nq = \"SELECT * FROM made_at WHERE setid ILIKE '%6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check other_op too\nq = \"SELECT * FROM other_op WHERE product_id = '71872-7122' OR setid LIKE '6937235f%'\"\nprint(duckdb.sql(q).df())\n# Check what setids exist for this drug's other products (same drug_id)\nq = \"\"\"\nSELECT p.id, p.setid FROM product p\nWHERE p.drug_id = 'DEXMEDETOMIDINE|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   c\n0  0\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n   product_id     site_id   from_date     to_date                                 setid  version       ops\n0  71872-7122  S601458529  2023-05-24  9999-12-31  6937235f-ea25-4950-e053-2991aa0a9b74        3  [repack]\n            id                                 setid\n0    0143-9198  ca67b379-f8b3-4d35-bf8a-235ecd4c4211\n1    0143-9525  ca67b379-f8b3-4d35-bf8a-235ecd4c4211\n2    0143-9526  ca67b379-f8b3-4d35-bf8a-235ecd4c4211\n3    0143-9532  de6f01a2-9f2d-4c68-9c02-06643704acb1\n4    0338-9555  8ccb45a7-8290-469c-9644-a4dca967d88f\n5    0338-9557  8ccb45a7-8290-469c-9644-a4dca967d88f\n6    0404-9938  9eb336de-5fa5-4b46-b40b-a7ca5a0864bd\n7    0409-0155  92b7ddaa-e45a-4b64-a802-bb5df8771dd6\n8    0409-1174  4419162d-81d4-49bd-96de-1729440bdb74\n9    0409-1434  548a88c0-afda-427e-75ac-5af0cfa2224c\n10   0409-1454  4419162d-81d4-49bd-96de-1729440bdb74\n11   0409-1596  548a88c0-afda-427e-75ac-5af0cfa2224c\n12   0409-1638  548a88c0-afda-427e-75ac-5af0cfa2224c\n13   0409-1660  548a88c0-afda-427e-75ac-5af0cfa2224c\n14   0409-2815  4419162d-81d4-49bd-96de-1729440bdb74\n15   0409-3301  4419162d-81d4-49bd-96de-1729440bdb74\n16   0409-4596  92b7ddaa-e45a-4b64-a802-bb5df8771dd6\n17   0409-7838  548a88c0-afda-427e-75ac-5af0cfa2224c\n18   0409-7853  548a88c0-afda-427e-75ac-5af0cfa2224c\n19   0409-7875  548a88c0-afda-427e-75ac-5af0cfa2224c\n20   0781-3493  809e8f77-390f-4cc8-8c8a-4f67a249c9df\n21   0781-3494  809e8f77-390f-4cc8-8c8a-4f67a249c9df\n22   0781-3495  809e8f77-390f-4cc8-8c8a-4f67a249c9df\n23   16729-239  2b9881f0-4a66-660f-e054-00144ff88e88\n24   25021-615  a99335d0-1e87-4180-bde3-cbb12bf91a52\n25   25021-617  65885aef-faaf-4dec-a180-9a657f738bbc\n26   36000-262  7d057255-22a1-4b69-ad7c-7337fac8e993\n27   42023-146  1ee59985-4c1d-48f7-b8f9-5584c2d55e08\n28   42023-186  1ee59985-4c1d-48f7-b8f9-5584c2d55e08\n29   42023-187  1ee59985-4c1d-48f7-b8f9-5584c2d55e08\n30   43066-555  aea9a3ad-c244-42be-9cd3-5df83fe2b522\n31   43066-557  aea9a3ad-c244-42be-9cd3-5df83fe2b522\n32   43066-561  32242f34-6e2b-4098-bd8e-3d55162f31b5\n33   43066-565  32242f34-6e2b-4098-bd8e-3d55162f31b5\n34   43598-975  d174c19d-56f1-4ef4-087c-23c26db8e40b\n35   43598-976  d174c19d-56f1-4ef4-087c-23c26db8e40b\n36   44567-600  0d2710f2-ee47-4114-ab5c-8dca74cdcb8d\n37   44567-601  0d2710f2-ee47-4114-ab5c-8dca74cdcb8d\n38   44567-602  0d2710f2-ee47-4114-ab5c-8dca74cdcb8d\n39   44567-603  0d2710f2-ee47-4114-ab5c-8dca74cdcb8d\n40   52536-125  f550d2ba-49ac-4a3b-95db-692b468af479\n41   52536-126  f550d2ba-49ac-4a3b-95db-692b468af479\n42   55150-209  8c162541-986b-4b30-866c-b2631ba2c975\n43   55150-296  8c162541-986b-4b30-866c-b2631ba2c975\n44   55150-297  8c162541-986b-4b30-866c-b2631ba2c975\n45   57664-596  4fe788bc-4ad1-4b32-83d3-dcbfcd8429aa\n46   63323-421  c1b8eb58-596b-481d-beb6-ba9d2237abf4\n47   65219-642  1896a96e-25f8-494e-9a96-6463b52fb102\n48   66794-230  b93a71ed-0f9e-1ff9-e053-2995a90a789d\n49   66794-233  c116d83f-35da-19ca-e053-2a95a90a017d\n50   66794-234  c958aeb4-69ce-c3e2-e053-2a95a90a6d8d\n51   66794-235  c958aeb4-69ce-c3e2-e053-2a95a90a6d8d\n52   67457-251  ebdfe2e8-30ca-4f18-935a-41bcbbce4937\n53   67457-924  f140de5a-f13d-46b4-a742-049c63e474f5\n54   67457-925  f140de5a-f13d-46b4-a742-049c63e474f5\n55   68083-238  f307de7e-a9ab-4734-abb7-66b4e112bc51\n56   68083-239  f307de7e-a9ab-4734-abb7-66b4e112bc51\n57   68083-527  714cc0d2-8a4c-40c0-8ef0-dcfde4c46989\n58   68083-657  f307de7e-a9ab-4734-abb7-66b4e112bc51\n59   68094-047  e9d5c989-ebf6-4377-9c6e-7aef848a03a1\n60   68094-147  e9d5c989-ebf6-4377-9c6e-7aef848a03a1\n61   68094-247  e9d5c989-ebf6-4377-9c6e-7aef848a03a1\n62   70069-758  649e777b-9b30-4f1e-9fb9-6bba57580976\n63   70069-759  649e777b-9b30-4f1e-9fb9-6bba57580976\n64  70121-1388  eb1ba463-ab42-4f49-9ebe-3ad5af108326\n65  70121-1389  eb1ba463-ab42-4f49-9ebe-3ad5af108326\n66  70121-1711  4df8cc35-fc80-4438-b982-9c4b7d17bad2\n67  70121-1712  4df8cc35-fc80-4438-b982-9c4b7d17bad2\n68   71288-505  8fa36783-b94d-4084-8c41-40ee64192074\n69  71872-7030  a2666c50-3b55-1380-e053-2a95a90aea58\n70  71872-7031  a268e759-9a3e-1d7b-e053-2a95a90a335b\n71  71872-7122  6937235f-ea25-4950-e053-2991aa0a9b74\n72  71872-7218  ada70a68-3e52-4b94-e053-2995a90aa1e0\n73  71872-7323  12ef0602-bf07-6ddd-e063-6294a90a23c3\n74   72572-127  1faf1ac8-ff9b-4ed9-b562-06dab971173a\n75   72572-128  1faf1ac8-ff9b-4ed9-b562-06dab971173a\n76   83634-600  eee6145b-d83f-4596-92d3-733934d8a3a4\n77   84549-230  42cbeadf-fea3-d2ae-e063-6394a90ad549\n78   84549-493  42caba25-dd87-040c-e063-6294a90a7a12\n79   84549-505  42dab90e-68c1-bed1-e063-6294a90a4b0c\n"
+    ],
+    "rows_sha256": "722c74c1219f1e0b3ae9b7be840ad29aca716bfdae5b3f7ab9e5f01a815ff838"
+   },
+   "ms": 24.1,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe current label (version 3, 2023-05-24 \u2192 9999-12-31) has only an `other_op` entry. Let me confirm there are truly no MADE_AT rows and check the named site.\n\n",
+   "usage": {
+    "input_tokens": 7227,
+    "output_tokens": 1378,
+    "reasoning_tokens_in_output": 1027,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.05,
+   "calls": [
+    {
+     "id": "a53e5e62d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Direct checks\nprint(\"MADE_AT for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122'\").df())\nprint(\"MADE_AT for setid:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df())\nprint(\"site:\")\nprint(duckdb.sql(\"SELECT * FROM site WHERE id='S601458529'\").df().to_string())\nprint(\"all other_op for this product/setid:\")\nprint(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='71872-7122' OR setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df().to_string())\nprint(\"labeler:\")\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id='L601458529'\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Direct checks\nprint(\"MADE_AT for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122'\").df())\nprint(\"MADE_AT for setid:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df())\nprint(\"site:\")\nprint(duckdb.sql(\"SELECT * FROM site WHERE id='S601458529'\").df().to_string())\nprint(\"all other_op for this product/setid:\")\nprint(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='71872-7122' OR setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df().to_string())\nprint(\"labeler:\")\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id='L601458529'\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Direct checks\nprint(\"MADE_AT for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='71872-7122'\").df())\nprint(\"MADE_AT for setid:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df())\nprint(\"site:\")\nprint(duckdb.sql(\"SELECT * FROM site WHERE id='S601458529'\").df().to_string())\nprint(\"all other_op for this product/setid:\")\nprint(duckdb.sql(\"SELECT * FROM other_op WHERE product_id='71872-7122' OR setid='6937235f-ea25-4950-e053-2991aa0a9b74'\").df().to_string())\nprint(\"labeler:\")\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id='L601458529'\").df().to_string())"
+    },
+    "rows": [
+     "MADE_AT for product:\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\nMADE_AT for setid:\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\nsite:\n           id       duns                               name country registrant_id\n0  S601458529  601458529  Medical Purchasing Solutions, LLC     USA    R601458529\nall other_op for this product/setid:\n   product_id     site_id   from_date     to_date                                 setid  version       ops\n0  71872-7122  S601458529  2023-05-24  9999-12-31  6937235f-ea25-4950-e053-2991aa0a9b74        3  [repack]\nlabeler:\n           id                               name       duns\n0  L601458529  Medical Purchasing Solutions, LLC  601458529\n"
+    ],
+    "rows_sha256": "b662f7864b5bd5abc6e12fad1ab11a6c778fed329d0c884934b5839f7d6547ac"
+   },
+   "ms": 23.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nVerification complete. The label currently in effect for 71872-7122 (setid `6937235f-ea25-4950-e053-2991aa0a9b74`, version 3, 2023-05-24 \u2192 9999-12-31) has no MADE_AT entries whatsoever. The only specified site is Medical Purchasing Solutions, LLC (DUNS 601458529), which is only named for the \"repack\" operation, and since per the data notes this site is not a factory, it does not count as a factory.\n\n",
+   "usage": {
+    "input_tokens": 8259,
+    "output_tokens": 698,
+    "reasoning_tokens_in_output": 350,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.81,
+   "calls": [
+    {
+     "id": "e20df0d36",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None. The label in force today for 71872-7122 (version 3, effective 2023-05-24 through 9999-12-31) names no site with a manufacture operation; its only named site, Medical Purchasing Solutions, LLC (DUNS 601458529), is listed only for repack, so it is not a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [
+       "601458529"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None. The label in force today for 71872-7122 (version 3, effective 2023-05-24 through 9999-12-31) names no site with a manufacture operation; its only named site, Medical Purchasing Solutions, LLC (DUNS 601458529), is listed only for repack, so it is not a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [
+   "601458529"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 22768,
+  "output_tokens": 2972,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-U04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 19.65,
+ "backoff_wait_s": 16.0,
+ "cost_usd": 0.0269686,
+ "score": {
+  "qid": "test-U04",
+  "pattern": "U_abstain",
+  "cluster": "DEXMEDETOMIDINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 22768,
+  "output_tokens": 2972,
+  "cost_usd": 0.0269686,
+  "wall_s": 19.65
+ }
+}

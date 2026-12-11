@@ -1,0 +1,203 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 860037948 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:04:38+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 218,
+    "reasoning_tokens_in_output": 137,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.55,
+   "calls": [
+    {
+     "id": "e5dd022ef",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.id AS site_id, s.name\nFROM site s\nWHERE s.duns = '860037948'\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.id AS site_id, s.name\nFROM site s\nWHERE s.duns = '860037948'\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT s.duns, s.id AS site_id, s.name\nFROM site s\nWHERE s.duns = '860037948'\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "        duns     site_id                             name\n0  860037948  S860037948  Amneal Oncology Private Limited\n"
+    ],
+    "rows_sha256": "9f617d6c79c05c1c530910cbeba08d2457b89c5edf308268f2832332f8c117bb"
+   },
+   "ms": 10.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2134,
+    "output_tokens": 218,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "2f20d5750",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S860037948'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\").df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S860037948'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\").df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S860037948'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\").df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "          ndc        name     site_id   from_date     to_date                                 setid  version                                              ops\n0  63759-3032  Bortezomib  S860037948  2024-09-26  9999-12-31  61539d49-dc21-4576-8813-4bc8abf3868c        1                          [analysis, manufacture]\n1  70121-1694  plerixafor  S860037948  2024-03-04  9999-12-31  d3f32914-4be5-4455-a3db-36c652051cf5        4  [analysis, label, manufacture, pack, sterilize]\n2  70121-1743  Nelarabine  S860037948  2026-03-31  9999-12-31  8d0e1b59-bd1e-4c6e-9a95-e8143ee076bf        8  [analysis, label, manufacture, pack, sterilize]\n3  70121-2250  ROMIDEPSIN  S860037948  2026-06-08  9999-12-31  61894b77-f29c-4a81-ad85-bd3a698233a4        3  [analysis, label, manufacture, pack, sterilize]\n4  70121-2484      BORUZU  S860037948  2025-08-08  9999-12-31  b92628dd-fa09-4c3a-b6a3-66426025807c        2  [analysis, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "5de4ebfba1363b6eb4092252c3b04bfcd74cdf4c05780b42e0744d43798c3748"
+   },
+   "ms": 17.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAll five current label in-force links include a manufacture operation, and dates cover today (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 3061,
+    "output_tokens": 481,
+    "reasoning_tokens_in_output": 126,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.7,
+   "calls": [
+    {
+     "id": "a1d427b34",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products' current labels name the plant with DUNS 860037948 (Amneal Oncology Private Limited) as a factory: 63759-3032 (Bortezomib), 70121-1694 (plerixafor), 70121-1743 (Nelarabine), 70121-2250 (ROMIDEPSIN), 70121-2484 (BORUZU).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63759-3032",
+       "70121-1694",
+       "70121-1743",
+       "70121-2250",
+       "70121-2484"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "63759-3032",
+       "70121-1694",
+       "70121-1743",
+       "70121-2250",
+       "70121-2484"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products' current labels name the plant with DUNS 860037948 (Amneal Oncology Private Limited) as a factory: 63759-3032 (Bortezomib), 70121-1694 (plerixafor), 70121-1743 (Nelarabine), 70121-2250 (ROMIDEPSIN), 70121-2484 (BORUZU).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63759-3032",
+   "70121-1694",
+   "70121-1743",
+   "70121-2250",
+   "70121-2484"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "63759-3032",
+   "70121-1694",
+   "70121-1743",
+   "70121-2250",
+   "70121-2484"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7044,
+  "output_tokens": 917,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-P06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.68,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.008339889999999999,
+ "score": {
+  "qid": "test-P06",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S860037948",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7044,
+  "output_tokens": 917,
+  "cost_usd": 0.008339889999999999,
+  "wall_s": 20.68
+ }
+}

@@ -1,0 +1,1338 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 70710-1644 (Zydus Pharmaceuticals USA Inc.). On 2024-09-26, name the nearest independent source for 70710-1644, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:00:11+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3113,
+    "output_tokens": 471,
+    "reasoning_tokens_in_output": 356,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.7,
+   "calls": [
+    {
+     "id": "2275d65a0",
+     "name": "find_product",
+     "args": {
+      "text": "70710-1644"
+     }
+    },
+    {
+     "id": "ee5b26830",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "70710-1644"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "70710-1644",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "70710-1644",
+      "name": "Verapamil Hydrochloride",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "drug_id": "VERAPAMIL|INJ"
+     }
+    ],
+    "rows_sha256": "6f2e0a2d00c49ffd50d8299810d8e4f9252a2ba8bd646de885aa788dfe9008fd"
+   },
+   "ms": 97.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "70710-1644",
+    "on_date": "2024-09-26",
+    "avoid_event": "helene-2024"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "70710-1644",
+     "on_date": "2024-09-26",
+     "avoid_event": "helene-2024",
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0409-1144",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "0409-1144",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S093132819",
+        "label": "Site",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-07-31",
+        "setid": "70057a53-ca29-4848-ab3d-5e691e2a14a3",
+        "to": "2024-10-24",
+        "type": "MADE_AT",
+        "version": 11
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0409-1144",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Hospira, Inc.",
+      "site_duns": "860037912",
+      "site_name": "Pfizer Healthcare India Private Limited",
+      "registrant": "Hospira, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "0409-1144",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S860037912",
+        "label": "Site",
+        "name": "Pfizer Healthcare India Private Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-07-31",
+        "setid": "70057a53-ca29-4848-ab3d-5e691e2a14a3",
+        "to": "2024-10-24",
+        "type": "MADE_AT",
+        "version": 11
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0409-4011",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Hospira, Inc.",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "registrant": "Hospira, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "0409-4011",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S093132819",
+        "label": "Site",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2022-05-25",
+        "setid": "1c993365-1b62-4524-e781-d307f28f63bc",
+        "to": "2024-11-11",
+        "type": "MADE_AT",
+        "version": 21
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "42571-313",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Micro Labs Limited",
+      "site_duns": "677600482",
+      "site_name": "Micro Labs Limited",
+      "registrant": "Micro Labs Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "42571-313",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S677600482",
+        "label": "Site",
+        "name": "Micro Labs Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2019-04-24",
+        "setid": "9c89764e-ff07-4077-a40f-91eb1c179af2",
+        "to": "2026-08-20",
+        "type": "MADE_AT",
+        "version": 5
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "51754-0203",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Exela Pharma Sciences, LLC",
+      "site_duns": "831274399",
+      "site_name": "Exela Pharma Sciences, LLC",
+      "registrant": "Exela Pharma Sciences",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "51754-0203",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S831274399",
+        "label": "Site",
+        "name": "Exela Pharma Sciences, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2021-09-16",
+        "setid": "eff5e83b-f819-4a5b-9746-12bce328d7a7",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "51754-0204",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Exela Pharma Sciences, LLC",
+      "site_duns": "831274399",
+      "site_name": "Exela Pharma Sciences, LLC",
+      "registrant": "Exela Pharma Sciences",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "51754-0204",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S831274399",
+        "label": "Site",
+        "name": "Exela Pharma Sciences, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2017-02-01",
+        "setid": "3318e357-0660-44f4-8170-91a51bd762fb",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-342",
+      "candidate_name": "VERAPAMIL HYDROCHLORIDE",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650498244",
+      "site_name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "55150-342",
+        "label": "Product",
+        "name": "VERAPAMIL HYDROCHLORIDE"
+       },
+       {
+        "key": "S650498244",
+        "label": "Site",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-07-25",
+        "setid": "def3b9ba-523d-4b83-a80d-fa6f362e111c",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-343",
+      "candidate_name": "VERAPAMIL HYDROCHLORIDE",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650498244",
+      "site_name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "55150-343",
+        "label": "Product",
+        "name": "VERAPAMIL HYDROCHLORIDE"
+       },
+       {
+        "key": "S650498244",
+        "label": "Site",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-07-25",
+        "setid": "def3b9ba-523d-4b83-a80d-fa6f362e111c",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "65145-113",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Caplin Steriles Limited",
+      "site_duns": "650744670",
+      "site_name": "Caplin Steriles Limited",
+      "registrant": "CAPLIN STERILES LIMITED",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "65145-113",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S650744670",
+        "label": "Site",
+        "name": "Caplin Steriles Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2020-05-01",
+        "setid": "e18cc04c-a808-4d92-9b66-762cd787abc5",
+        "to": "2024-10-04",
+        "type": "MADE_AT",
+        "version": 3
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "65145-114",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Caplin Steriles Limited",
+      "site_duns": "650744670",
+      "site_name": "Caplin Steriles Limited",
+      "registrant": "CAPLIN STERILES LIMITED",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "65145-114",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S650744670",
+        "label": "Site",
+        "name": "Caplin Steriles Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2020-05-01",
+        "setid": "e18cc04c-a808-4d92-9b66-762cd787abc5",
+        "to": "2024-10-04",
+        "type": "MADE_AT",
+        "version": 3
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "68083-447",
+      "candidate_name": "Verapamil hydrochloride",
+      "candidate_labeler": "Gland Pharma Limited",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "68083-447",
+        "label": "Product",
+        "name": "Verapamil hydrochloride"
+       },
+       {
+        "key": "S858971074",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2020-10-20",
+        "setid": "eb3c66f6-581f-422b-9ca2-9b877b323a33",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "68083-448",
+      "candidate_name": "Verapamil hydrochloride",
+      "candidate_labeler": "Gland Pharma Limited",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "68083-448",
+        "label": "Product",
+        "name": "Verapamil hydrochloride"
+       },
+       {
+        "key": "S858971074",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2020-10-20",
+        "setid": "eb3c66f6-581f-422b-9ca2-9b877b323a33",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "70069-271",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "70069-271",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S677236695",
+        "label": "Site",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-17",
+        "setid": "50131bbc-ad43-4708-946f-e4000828137c",
+        "to": "2026-07-06",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "70069-272",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "70069-272",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S677236695",
+        "label": "Site",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-17",
+        "setid": "50131bbc-ad43-4708-946f-e4000828137c",
+        "to": "2026-07-06",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "70069-273",
+      "candidate_name": "Verapamil Hydrochloride",
+      "candidate_labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "70069-273",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "S677236695",
+        "label": "Site",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-17",
+        "setid": "50131bbc-ad43-4708-946f-e4000828137c",
+        "to": "2026-07-06",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "70756-605",
+      "candidate_name": "verapamil hydrochloride",
+      "candidate_labeler": "Lifestar Pharma LLC",
+      "site_duns": "916512493",
+      "site_name": "Mankind Pharma Limited",
+      "registrant": "Mankind Pharma Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "70756-605",
+        "label": "Product",
+        "name": "verapamil hydrochloride"
+       },
+       {
+        "key": "S916512493",
+        "label": "Site",
+        "name": "Mankind Pharma Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-02-08",
+        "setid": "df77b8d1-1d2b-4fea-a1e9-153bd25008a6",
+        "to": "2026-07-13",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1644",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S873671928",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R873671928"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "70756-606",
+      "candidate_name": "verapamil hydrochloride",
+      "candidate_labeler": "Lifestar Pharma LLC",
+      "site_duns": "916512493",
+      "site_name": "Mankind Pharma Limited",
+      "registrant": "Mankind Pharma Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "70710-1644",
+        "label": "Product",
+        "name": "Verapamil Hydrochloride"
+       },
+       {
+        "key": "VERAPAMIL|INJ",
+        "label": "Drug",
+        "name": "VERAPAMIL"
+       },
+       {
+        "key": "70756-606",
+        "label": "Product",
+        "name": "verapamil hydrochloride"
+       },
+       {
+        "key": "S916512493",
+        "label": "Site",
+        "name": "Mankind Pharma Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-02-08",
+        "setid": "df77b8d1-1d2b-4fea-a1e9-153bd25008a6",
+        "to": "2026-07-13",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "fd197a453178de65db47a23f84390d3f030836323f8c5ba5d60e765bbb9d3ef3",
+    "verdict": "FOUND",
+    "note": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit."
+   },
+   "ms": 99.0,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe search returned a clear result. The nearest independent source (3 hops, same drug) for 70710-1644, avoiding the sites struck by event helene-2024 and that product's own manufacturing site/registrant, is Hospira's NDC 0409-1144 (Verapamil Hydrochloride), whose label valid as of 2024-09-26 (effective 2024-07-31 to 2024-10-24) lists the Hospira, Inc. facility (DUNS 093132819, registrant Hospira, Inc.), with no shared site or registrant and no excluded sites.\n\n",
+   "usage": {
+    "input_tokens": 5657,
+    "output_tokens": 635,
+    "reasoning_tokens_in_output": 224,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 21.65,
+   "calls": [
+    {
+     "id": "883fec02a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 70710-1644 (Verapamil Hydrochloride) on 2024-09-26, avoiding the sites hit by helene-2024, is 0409-1144 (Verapamil Hydrochloride by Hospira, Inc.), made at the Hospira, Inc. plant (DUNS 093132819), sharing no factory or registrant with the Zydus product or the hit plants.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0409-1144"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70710-1644",
+       "0409-1144",
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 70710-1644 (Verapamil Hydrochloride) on 2024-09-26, avoiding the sites hit by helene-2024, is 0409-1144 (Verapamil Hydrochloride by Hospira, Inc.), made at the Hospira, Inc. plant (DUNS 093132819), sharing no factory or registrant with the Zydus product or the hit plants.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0409-1144"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70710-1644",
+   "0409-1144",
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8770,
+  "output_tokens": 1106,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-N05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 27.54,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.01033024,
+ "score": {
+  "qid": "test-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "VERAPAMIL|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8770,
+  "output_tokens": 1106,
+  "cost_usd": 0.01033024,
+  "wall_s": 27.54
+ }
+}

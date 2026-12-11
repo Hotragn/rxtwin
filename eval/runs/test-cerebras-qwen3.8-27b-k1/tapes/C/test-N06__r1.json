@@ -1,0 +1,569 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65282-1510 (Spectra Medical Deviecs, LLC). Today, name the nearest independent source for 65282-1510. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:06:45+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1889,
+    "output_tokens": 784,
+    "reasoning_tokens_in_output": 672,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.76,
+   "calls": [
+    {
+     "id": "e9ba23c8c",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nprod = pd.read_sql(\"SELECT * FROM product WHERE id='65282-1510'\", con=duckdb)\nprint(prod)\nlab = pd.read_sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\", con=duckdb)\nprint(lab)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nprod = pd.read_sql(\"SELECT * FROM product WHERE id='65282-1510'\", con=duckdb)\nprint(prod)\nlab = pd.read_sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\", con=duckdb)\nprint(lab)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nprod = pd.read_sql(\"SELECT * FROM product WHERE id='65282-1510'\", con=duckdb)\nprint(prod)\nlab = pd.read_sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\", con=duckdb)\nprint(lab)"
+    },
+    "rows": [
+     "<cell>:2: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.\n"
+    ],
+    "rows_sha256": "65ef1b420078e570192ee1e9c0778d27461b746932985e0f9730984b2becb447",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import pandas as pd\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/pandas/io/sql.py\", line 752, in read_sql\n    return pandas_sql.read_query(\n           ~~~~~~~~~~~~~~~~~~~~~^\n        sql,\n        ^^^^\n    ...<6 lines>...\n        dtype=dtype,\n        ^^^^^^^^^^^^\n    )\n    ^\n_duckdb.CatalogException: Catalog Error: Table with name product does not exist!\nDid you mean \"duckdb_types\"?\n\nLINE 1: SELECT * FROM product WHERE id='65282-1510'\n                      ^^^^^^^\n"
+   },
+   "ms": 24.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2592,
+    "output_tokens": 83,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.41,
+   "calls": [
+    {
+     "id": "353bd7dbb",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SHOW TABLES\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SHOW TABLES\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SHOW TABLES\").df())"
+    },
+    "rows": [
+     "         name\n0        drug\n1       event\n2   event_hit\n3     labeler\n4     made_at\n5    other_op\n6     product\n7  registrant\n8        site\n9  substitute\n"
+    ],
+    "rows_sha256": "fcd3019419444b3dd04148ca5092991b04d10f93e635e43fc4c53e90c4f577c4"
+   },
+   "ms": 19.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2805,
+    "output_tokens": 139,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "64fa773ea",
+     "name": "run_python",
+     "args": {
+      "code": "q = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(q)\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\").df()\nprint(q2)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(q)\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\").df()\nprint(q2)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = duckdb.sql(\"SELECT * FROM product WHERE id='65282-1510'\").df()\nprint(q)\nq2 = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='65282-1510')\").df()\nprint(q2)"
+    },
+    "rows": [
+     "           id             name          generic                                 setid                                       route          dosage_form marketing_category  labeler_id  \\\n0  65282-1510  Sodium Chloride  Sodium Chloride  7e316d21-d6ad-4976-bd90-268fd7e51361  [INTRAMUSCULAR, INTRAVENOUS, SUBCUTANEOUS]  INJECTION, SOLUTION               ANDA  L118301171   \n\n               drug_id  \n0  SODIUM CHLORIDE|INJ  \n           id                          name       duns\n0  L118301171  Spectra Medical Deviecs, LLC  118301171\n"
+    ],
+    "rows_sha256": "92c8376bdee483c6c7a2432f68d2305a7d0dc45a93459b83eee66c5d751339e3"
+   },
+   "ms": 15.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3275,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 103,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "50449333c",
+     "name": "run_python",
+     "args": {
+      "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s USING (site_id)\nLEFT JOIN registrant r USING (registrant_id)\nWHERE m.product_id='65282-1510' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q)\nprint(\"all made_at rows for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s USING (site_id)\nLEFT JOIN registrant r USING (registrant_id)\nWHERE m.product_id='65282-1510' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q)\nprint(\"all made_at rows for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s USING (site_id)\nLEFT JOIN registrant r USING (registrant_id)\nWHERE m.product_id='65282-1510' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q)\nprint(\"all made_at rows for product:\")\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='65282-1510'\").df())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    q = duckdb.sql(\"\"\"\n      ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Column \"site_id\" does not exist on right side of join!\n"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4044,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 89,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.56,
+   "calls": [
+    {
+     "id": "d69e3c472",
+     "name": "run_python",
+     "args": {
+      "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.product_id='65282-1510'\n\"\"\").df()\nprint(q)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.product_id='65282-1510'\n\"\"\").df()\nprint(q)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = duckdb.sql(\"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.ops, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.product_id='65282-1510'\n\"\"\").df()\nprint(q)"
+    },
+    "rows": [
+     "   product_id     site_id       duns             name country  registrant_name  masked            ops   from_date     to_date\n0  65282-1510  S631099384  631099384  Huons Co., Ltd.     KOR  Huons Co., Ltd.   False  [manufacture]  2022-12-19  2024-01-15\n1  65282-1510  S631099384  631099384  Huons Co., Ltd.     KOR  Huons Co., Ltd.   False  [manufacture]  2024-01-15  2025-11-27\n2  65282-1510  S631099384  631099384  Huons Co., Ltd.     KOR  Huons Co., Ltd.   False  [manufacture]  2025-11-27  9999-12-31\n"
+    ],
+    "rows_sha256": "bebd7a86c465201194b6784469bb719c4a1db54b36793c87a665608f3741c45f"
+   },
+   "ms": 27.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe product's current factory is DUNS 631099384 (Huons Co., Ltd., KOR), registrant \"Huons Co., Ltd.\" Now let me find candidate independent sources, starting with same-drug products.\n\n",
+   "usage": {
+    "input_tokens": 4678,
+    "output_tokens": 670,
+    "reasoning_tokens_in_output": 498,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.74,
+   "calls": [
+    {
+     "id": "2c4f6ce8a",
+     "name": "run_python",
+     "args": {
+      "code": "same_drug = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n\"\"\").df()\nprint(same_drug.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "same_drug = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n\"\"\").df()\nprint(same_drug.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "same_drug = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n\"\"\").df()\nprint(same_drug.to_string())"
+    },
+    "rows": [
+     "             id                            name  labeler_id                                       labeler_name\n0     0019-1188                 SODIUM CHLORIDE  L057880002                       Liebel-Flarsheim Company LLC\n1     0264-1800                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n2     0264-5802                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n3     0264-5804                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n4     0264-7800                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n5     0264-7802                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n6     0264-7805                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n7     0264-7806                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n8     0264-9375                 Sodium Chloride  L002397347                              B. Braun Medical Inc.\n9     0338-0043                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n10    0338-0049                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n11    0338-0050                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n12    0338-0054                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n13    0338-0056                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n14    0338-0160                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n15    0338-0162                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n16    0338-0164                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n17    0338-0166                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n18    0338-0182                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n19    0338-0186                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n20    0338-0192                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n21    0338-0196                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n22    0338-0553                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n23    0338-9151                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n24    0338-9159                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n25    0338-9543                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n26    0338-9657                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n27    0338-9659                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n28    0338-9660                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n29    0338-9661                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n30    0338-9662                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n31    0338-9663                 SODIUM CHLORIDE  L005083209                      Baxter Healthcare Corporation\n32    0338-9804                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n33    0338-9806                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n34    0338-9810                 Sodium Chloride  L005083209                      Baxter Healthcare Corporation\n35    0404-9953  Bacteriostatic Sodium Chloride  L012430880                                 Henry Schein, Inc.\n36    0404-9954                 Sodium Chloride  L012430880                                 Henry Schein, Inc.\n37    0404-9955                 Sodium Chloride  L012430880                                 Henry Schein, Inc.\n38    0404-9978                 SODIUM CHLORIDE  L012430880                                 Henry Schein, Inc.\n39    0409-1141                 SODIUM CHLORIDE  L141588017                                      Hospira, Inc.\n40    0409-1966  BACTERIOSTATIC SODIUM CHLORIDE  L141588017                                      Hospira, Inc.\n41    0409-4888                 Sodium Chloride  L141588017                                      Hospira, Inc.\n42    0409-6660                 Sodium Chloride  L141588017                                      Hospira, Inc.\n43    0409-7101                 Sodium Chloride  L141588017                                      Hospira, Inc.\n44    0487-4301                 Sodium Chloride  L079160190                Nephron Pharmaceuticals Corporation\n45    0641-0497                 Sodium Chloride  L946499746                     Hikma Pharmaceuticals USA Inc.\n46    0641-6144                 Sodium Chloride  L946499746                     Hikma Pharmaceuticals USA Inc.\n47    0990-7730                 Sodium Chloride  L118380146                                   ICU Medical Inc.\n48    0990-7983                 Sodium Chloride  L118380146                                   ICU Medical Inc.\n49    0990-7984                 Sodium Chloride  L118380146                                   ICU Medical Inc.\n50    0990-7985                 Sodium Chloride  L118380146                                   ICU Medical Inc.\n51    17271-700                 sodium chloride  L124987988                       BECTON DICKINSON AND COMPANY\n52    17271-701                 Sodium chloride  L124987988                       BECTON DICKINSON AND COMPANY\n53    17271-703              3% Sodium Chloride  L124987988                       BECTON DICKINSON AND COMPANY\n54    17271-771                 Sodium chloride  L124987988                       BECTON DICKINSON AND COMPANY\n55    17271-800                 Sodium chloride  L124987988                       BECTON DICKINSON AND COMPANY\n56    46163-300                 Sodium Chloride  L812652287     Fresenius Medical Care de Mexico, S.A. de C.V.\n57    49230-300                 Sodium Chloride  L079732391  Fresenius Medical Care Renal Therapies Group, LLC\n58   51662-1257  BACTERIOSTATIC SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n59   51662-1259  BACTERIOSTATIC SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n60   51662-1342                 SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n61   51662-1359            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n62   51662-1464                 SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n63   51662-1517            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n64   51662-1518            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n65   51662-1520            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n66   51662-1522                 SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n67   51662-1577            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n68   51662-1609            0.9% SODIUM CHLORIDE  L045657305             HF Acquisition Co LLC, DBA HealthFirst\n69   55154-0126                 Sodium Chloride  L118546603                           Cardinal Health 107, LLC\n70   55154-9357                 Sodium Chloride  L118546603                           Cardinal Health 107, LLC\n71    63323-088                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n72    63323-090                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n73    63323-093                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n74    63323-095                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n75    63323-099                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n76    63323-186                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n77    63323-530                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n78    63323-623                 Sodium chloride  L608775388                            Fresenius Kabi USA, LLC\n79    63323-626                 Sodium chloride  L608775388                            Fresenius Kabi USA, LLC\n80    63323-632                 Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n81    63323-924  Bacteriostatic Sodium Chloride  L608775388                            Fresenius Kabi USA, LLC\n82    64253-202                 sodium chloride  L016448669                                      Medefil, Inc.\n83    65219-218                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n84    65219-220                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n85    65219-222                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n86    65219-224                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n87    65219-226                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n88    65219-228                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n89    65219-230                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n90    65219-232                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n91    65219-282                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n92    65219-328                 Sodium Chloride  L013547657                            Fresenius Kabi USA, LLC\n93    65219-432                 Sodium Chloride  L013547657                            Fresenius Kabi USA, LLC\n94    65219-466                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n95    65219-468                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n96    65219-470                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n97    65219-472                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n98    65219-474                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n99    65219-502                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n100   65219-504                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n101   65219-506                 Sodium chloride  L013547657                            Fresenius Kabi USA, LLC\n102  65282-1505                 Sodium Chloride  L118301171                       Spectra Medical Deviecs, LLC\n103   70512-841                 Sodium Chloride  L080121345                          SOLA Pharmaceuticals, LLC\n104  71872-7083  BACTERIOSTATIC SODIUM CHLORIDE  L601458529                  Medical Purchasing Solutions, LLC\n105  71872-7248                 Sodium Chloride  L601458529                  Medical Purchasing Solutions, LLC\n106   76297-001                 Sodium Chloride  L461842294                            LABORATORIOS GRIFOLS SA\n107   76420-083                 Sodium Chloride  L059888437                                 Asclemed USA, Inc.\n108   79672-613                 Sodium Chloride  L117587552                        Nextgen Pharmaceuticals LLC\n109   81826-001                 Sodium Chloride  L058027475                               CODAN US CORPORATION\n110   84549-049                 Sodium Chloride  L883394285                             ProPharma Distribution\n111   84549-888                 Sodium Chloride  L883394285                             ProPharma Distribution\n112   84549-966  BACTERIOSTATIC SODIUM CHLORIDE  L883394285                             ProPharma Distribution\n113   85766-059                 Sodium Chloride  L125298538                                     Sportpharm LLC\n"
+    ],
+    "rows_sha256": "52fd9658b5983a414b8f5024b30e87f59178546c557c5d9e0efc1e000de4d89c"
+   },
+   "ms": 14.5,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6483,
+    "output_tokens": 392,
+    "reasoning_tokens_in_output": 116,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.73,
+   "calls": [
+    {
+     "id": "4c17e5fb2",
+     "name": "run_python",
+     "args": {
+      "code": "# Get current factories for each same-drug product\nsql = \"\"\"\nWITH same AS (\n  SELECT p.id FROM product p WHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n),\ncur AS (\n  SELECT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\n)\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nJOIN same ON m.product_id = same.id\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(len(df))\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Get current factories for each same-drug product\nsql = \"\"\"\nWITH same AS (\n  SELECT p.id FROM product p WHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n),\ncur AS (\n  SELECT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\n)\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nJOIN same ON m.product_id = same.id\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(len(df))\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Get current factories for each same-drug product\nsql = \"\"\"\nWITH same AS (\n  SELECT p.id FROM product p WHERE p.drug_id = 'SODIUM CHLORIDE|INJ' AND p.id <> '65282-1510'\n),\ncur AS (\n  SELECT product_id FROM made_at WHERE from_date <= '2026-12-10' AND to_date > '2026-12-10'\n)\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nJOIN same ON m.product_id = same.id\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(len(df))\nprint(df.to_string())"
+    },
+    "rows": [
+     "108\n     product_id       duns                                          name country                                           reg_name  masked\n0     0019-1188  109024984                  LIEBEL-FLARSHEIM COMPANY LLC     USA                      LIEBEL-FLARSHEIM COMPANY LLC.   False\n1     0264-7800  037425308  B. Braun US Pharmaceutical Manufacturing LLC     USA       B. Braun US Pharmaceutical Manufacturing LLC   False\n2     0264-7805  037425308  B. Braun US Pharmaceutical Manufacturing LLC     USA       B. Braun US Pharmaceutical Manufacturing LLC   False\n3     0264-7806  037425308  B. Braun US Pharmaceutical Manufacturing LLC     USA       B. Braun US Pharmaceutical Manufacturing LLC   False\n4     0338-0043  059140764                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n5     0338-0043  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n6     0338-0049  059140764                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n7     0338-0049  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n8     0338-0049  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n9     0338-0049  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n10    0338-0050  059140764                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n11    0338-0054  059140764                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n12    0338-0056  059140764                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n13    0338-0182  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n14    0338-0182  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n15    0338-0186  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n16    0338-0186  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n17    0338-0192  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n18    0338-0192  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n19    0338-0196  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n20    0338-0196  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n21    0338-0553  091171389                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n22    0338-0553  189326168                 Baxter Healthcare Corporation     USA                      Baxter Healthcare Corporation   False\n23    0338-9543  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n24    0338-9657  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n25    0338-9659  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n26    0338-9661  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n27    0338-9663  464755693                             Bieffe Medital SA     ESP                      Baxter Healthcare Corporation   False\n28    0338-9804  527191860         Baxter Healthcare (Shanghai) Co. Ltd.     CHN                      Baxter Healthcare Corporation   False\n29    0338-9806  527191860         Baxter Healthcare (Shanghai) Co. Ltd.     CHN                      Baxter Healthcare Corporation   False\n30    0338-9810  527191860         Baxter Healthcare (Shanghai) Co. Ltd.     CHN                      Baxter Healthcare Corporation   False\n31    0409-1141  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n32    0409-1966  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n33    0409-1966  860037912       Pfizer Healthcare India Private Limited     IND                                      Hospira, Inc.   False\n34    0409-4888  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n35    0409-4888  860037912       Pfizer Healthcare India Private Limited     IND                                      Hospira, Inc.   False\n36    0409-6660  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n37    0409-6660  860037912       Pfizer Healthcare India Private Limited     IND                                      Hospira, Inc.   False\n38    0487-4301  079160190                               Nephron SC, LLC     USA                                    Nephron SC, LLC   False\n39    0641-0497  946499746                Hikma Pharmaceuticals USA Inc.     USA                     Hikma Pharmaceuticals USA Inc.   False\n40    0641-6144  946499746                Hikma Pharmaceuticals USA Inc.     USA                     Hikma Pharmaceuticals USA Inc.   False\n41    0990-7983  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n42    0990-7985  093132819                                 Hospira, Inc.     USA                                      Hospira, Inc.   False\n43    17271-700  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n44    17271-700  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n45    17271-700  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n46    17271-701  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n47    17271-701  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n48    17271-701  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n49    17271-701  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n50    17271-703  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n51    17271-771  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n52    17271-800  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n53    63323-088  023648251                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n54    63323-088  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n55    63323-090  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n56    63323-093  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n57    63323-095  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n58    63323-099  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n59    63323-186  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n60    63323-530  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n61    63323-623  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n62    63323-623  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n63    63323-626  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n64    63323-626  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n65    63323-626  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n66    63323-632  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n67    63323-924  840771732                       Fresenius Kabi USA, LLC     USA                            Fresenius Kabi USA, LLC   False\n68    65219-218  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n69    65219-218  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n70    65219-220  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n71    65219-220  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n72    65219-222  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n73    65219-222  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n74    65219-224  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n75    65219-224  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n76    65219-226  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n77    65219-226  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n78    65219-228  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n79    65219-228  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n80    65219-230  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n81    65219-230  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n82    65219-232  347747373                           HP Halden Pharma AS     NOR                                HP Halden Pharma AS   False\n83    65219-232  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n84    65219-282  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n85    65219-282  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n86    65219-328  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n87    65219-432  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n88    65219-432  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n89    65219-466  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n90    65219-466  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n91    65219-468  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n92    65219-468  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n93    65219-470  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n94    65219-470  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n95    65219-472  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n96    65219-472  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n97    65219-474  078401205          Fresenius Medical Care North America     USA  Fresenius Medical Care Renal Therapies Group, LLC   False\n98    65219-474  964475045                       Fresenius Kabi, USA LLC     USA                            Fresenius Kabi USA, LLC   False\n99    65219-502  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n100   65219-504  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n101   65219-506  506719546               Fresenius Kabi Deutschland GmbH     DEU                    Fresenius Kabi Deutschland GmbH   False\n102  65282-1505  631099384                               Huons Co., Ltd.     KOR                                    Huons Co., Ltd.   False\n103   70512-841  463720681                       LABORATORIOS GRIFOLS SA     ESP                         Laboratorios Grifols, S.A.   False\n104   76297-001  463719725                    LABORATORIOS GRIFOLS, S.A.     ESP                         Laboratorios Grifols, S.A.   False\n105   76297-001  463720681                       LABORATORIOS GRIFOLS SA     ESP                         Laboratorios Grifols, S.A.   False\n106   79672-613  463720681                       LABORATORIOS GRIFOLS SA     ESP                         Laboratorios Grifols, S.A.   False\n107   81826-001  463720681                       LABORATORIOS GRIFOLS SA     ESP                         Laboratorios Grifols, S.A.   False\n"
+    ],
+    "rows_sha256": "65acc15e54ff854aa8780612bd1283f0fc9d988a96498b63a97c6121bd3eafe4"
+   },
+   "ms": 31.0,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8222,
+    "output_tokens": 1630,
+    "reasoning_tokens_in_output": 1334,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.39,
+   "calls": [
+    {
+     "id": "f06d4fa87",
+     "name": "run_python",
+     "args": {
+      "code": "print(df[df.duns=='631099384'].to_string() if len(df[df.duns=='631099384']) else \"no same-drug product shares factory 631099384\")\n# registrant of P's factory\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='631099384' OR name ILIKE '%huon%'\").df())\n# site 631099384\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='631099384'\").df())\n# product's own other_op (not factories, just info)\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, r.name reg, o.ops\nFROM other_op o JOIN site s ON o.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE o.product_id='65282-1510' AND o.from_date<='2026-12-10' AND o.to_date>'2026-12-10'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(df[df.duns=='631099384'].to_string() if len(df[df.duns=='631099384']) else \"no same-drug product shares factory 631099384\")\n# registrant of P's factory\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='631099384' OR name ILIKE '%huon%'\").df())\n# site 631099384\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='631099384'\").df())\n# product's own other_op (not factories, just info)\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, r.name reg, o.ops\nFROM other_op o JOIN site s ON o.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE o.product_id='65282-1510' AND o.from_date<='2026-12-10' AND o.to_date>'2026-12-10'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(df[df.duns=='631099384'].to_string() if len(df[df.duns=='631099384']) else \"no same-drug product shares factory 631099384\")\n# registrant of P's factory\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns='631099384' OR name ILIKE '%huon%'\").df())\n# site 631099384\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='631099384'\").df())\n# product's own other_op (not factories, just info)\nprint(duckdb.sql(\"\"\"\nSELECT o.product_id, s.duns, s.name, r.name reg, o.ops\nFROM other_op o JOIN site s ON o.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE o.product_id='65282-1510' AND o.from_date<='2026-12-10' AND o.to_date>'2026-12-10'\n\"\"\").df())"
+    },
+    "rows": [
+     "     product_id       duns             name country         reg_name  masked\n102  65282-1505  631099384  Huons Co., Ltd.     KOR  Huons Co., Ltd.   False\n           id       duns             name  masked\n0  R631099384  631099384  Huons Co., Ltd.   False\n           id       duns             name country registrant_id\n0  S631099384  631099384  Huons Co., Ltd.     KOR    R631099384\nEmpty DataFrame\nColumns: [product_id, duns, name, reg, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "31a3bf52985b012b1dc506d4f258431d119d93eaf03384567ed01685bd47a85d"
+   },
+   "ms": 38.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 9082,
+    "output_tokens": 925,
+    "reasoning_tokens_in_output": 655,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.07,
+   "calls": [
+    {
+     "id": "4575d0f45",
+     "name": "run_python",
+     "args": {
+      "code": "# Per-product current factories (dedup by duns) for same-drug products\ncur = df.drop_duplicates()\n# products with at least one current factory\nprods = cur['product_id'].unique()\nsame = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510'\").df()['id'])\nprint(\"same-drug products:\", len(same), \"with current factory:\", len(prods))\nqualified = []\nfor pid in prods:\n    fac = cur[cur.product_id==pid]\n    duns_set = set(fac['duns'])\n    reg_set = set(fac['reg_name'].dropna())\n    if '631099384' in duns_set: continue\n    if 'Huons Co., Ltd.' in reg_set: continue\n    if len(duns_set)==0: continue\n    qualified.append((pid, sorted(duns_set), sorted(reg_set)))\nprint(len(qualified))\nfor x in sorted(qualified): print(x)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Per-product current factories (dedup by duns) for same-drug products\ncur = df.drop_duplicates()\n# products with at least one current factory\nprods = cur['product_id'].unique()\nsame = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510'\").df()['id'])\nprint(\"same-drug products:\", len(same), \"with current factory:\", len(prods))\nqualified = []\nfor pid in prods:\n    fac = cur[cur.product_id==pid]\n    duns_set = set(fac['duns'])\n    reg_set = set(fac['reg_name'].dropna())\n    if '631099384' in duns_set: continue\n    if 'Huons Co., Ltd.' in reg_set: continue\n    if len(duns_set)==0: continue\n    qualified.append((pid, sorted(duns_set), sorted(reg_set)))\nprint(len(qualified))\nfor x in sorted(qualified): print(x)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Per-product current factories (dedup by duns) for same-drug products\ncur = df.drop_duplicates()\n# products with at least one current factory\nprods = cur['product_id'].unique()\nsame = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510'\").df()['id'])\nprint(\"same-drug products:\", len(same), \"with current factory:\", len(prods))\nqualified = []\nfor pid in prods:\n    fac = cur[cur.product_id==pid]\n    duns_set = set(fac['duns'])\n    reg_set = set(fac['reg_name'].dropna())\n    if '631099384' in duns_set: continue\n    if 'Huons Co., Ltd.' in reg_set: continue\n    if len(duns_set)==0: continue\n    qualified.append((pid, sorted(duns_set), sorted(reg_set)))\nprint(len(qualified))\nfor x in sorted(qualified): print(x)"
+    },
+    "rows": [
+     "same-drug products: 114 with current factory: 71\n70\n('0019-1188', ['109024984'], ['LIEBEL-FLARSHEIM COMPANY LLC.'])\n('0264-7800', ['037425308'], ['B. Braun US Pharmaceutical Manufacturing LLC'])\n('0264-7805', ['037425308'], ['B. Braun US Pharmaceutical Manufacturing LLC'])\n('0264-7806', ['037425308'], ['B. Braun US Pharmaceutical Manufacturing LLC'])\n('0338-0043', ['059140764', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-0049', ['059140764', '091171389', '189326168', '464755693'], ['Baxter Healthcare Corporation'])\n('0338-0050', ['059140764'], ['Baxter Healthcare Corporation'])\n('0338-0054', ['059140764'], ['Baxter Healthcare Corporation'])\n('0338-0056', ['059140764'], ['Baxter Healthcare Corporation'])\n('0338-0182', ['091171389', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-0186', ['091171389', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-0192', ['091171389', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-0196', ['091171389', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-0553', ['091171389', '189326168'], ['Baxter Healthcare Corporation'])\n('0338-9543', ['464755693'], ['Baxter Healthcare Corporation'])\n('0338-9657', ['464755693'], ['Baxter Healthcare Corporation'])\n('0338-9659', ['464755693'], ['Baxter Healthcare Corporation'])\n('0338-9661', ['464755693'], ['Baxter Healthcare Corporation'])\n('0338-9663', ['464755693'], ['Baxter Healthcare Corporation'])\n('0338-9804', ['527191860'], ['Baxter Healthcare Corporation'])\n('0338-9806', ['527191860'], ['Baxter Healthcare Corporation'])\n('0338-9810', ['527191860'], ['Baxter Healthcare Corporation'])\n('0409-1141', ['093132819'], ['Hospira, Inc.'])\n('0409-1966', ['093132819', '860037912'], ['Hospira, Inc.'])\n('0409-4888', ['093132819', '860037912'], ['Hospira, Inc.'])\n('0409-6660', ['093132819', '860037912'], ['Hospira, Inc.'])\n('0487-4301', ['079160190'], ['Nephron SC, LLC'])\n('0641-0497', ['946499746'], ['Hikma Pharmaceuticals USA Inc.'])\n('0641-6144', ['946499746'], ['Hikma Pharmaceuticals USA Inc.'])\n('0990-7983', ['093132819'], ['Hospira, Inc.'])\n('0990-7985', ['093132819'], ['Hospira, Inc.'])\n('17271-700', ['347747373', '506719546', '964475045'], ['Fresenius Kabi Deutschland GmbH', 'Fresenius Kabi USA, LLC', 'HP Halden Pharma AS'])\n('17271-701', ['078401205', '347747373', '506719546', '964475045'], ['Fresenius Kabi Deutschland GmbH', 'Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC', 'HP Halden Pharma AS'])\n('17271-703', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('17271-771', ['964475045'], ['Fresenius Kabi USA, LLC'])\n('17271-800', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('63323-088', ['023648251', '840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-090', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-093', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-095', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-099', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-186', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('63323-530', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('63323-623', ['347747373', '506719546'], ['Fresenius Kabi Deutschland GmbH', 'HP Halden Pharma AS'])\n('63323-626', ['347747373', '506719546', '964475045'], ['Fresenius Kabi Deutschland GmbH', 'Fresenius Kabi USA, LLC', 'HP Halden Pharma AS'])\n('63323-632', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('63323-924', ['840771732'], ['Fresenius Kabi USA, LLC'])\n('65219-218', ['347747373', '964475045'], ['Fresenius Kabi USA, LLC', 'HP Halden Pharma AS'])\n('65219-220', ['347747373', '964475045'], ['Fresenius Kabi USA, LLC', 'HP Halden Pharma AS'])\n('65219-222', ['506719546', '964475045'], ['Fresenius Kabi Deutschland GmbH', 'Fresenius Kabi USA, LLC'])\n('65219-224', ['506719546', '964475045'], ['Fresenius Kabi Deutschland GmbH', 'Fresenius Kabi USA, LLC'])\n('65219-226', ['347747373', '506719546'], ['Fresenius Kabi Deutschland GmbH', 'HP Halden Pharma AS'])\n('65219-228', ['347747373', '506719546'], ['Fresenius Kabi Deutschland GmbH', 'HP Halden Pharma AS'])\n('65219-230', ['347747373', '506719546'], ['Fresenius Kabi Deutschland GmbH', 'HP Halden Pharma AS'])\n('65219-232', ['347747373', '506719546'], ['Fresenius Kabi Deutschland GmbH', 'HP Halden Pharma AS'])\n('65219-282', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-328', ['078401205'], ['Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-432', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-466', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-468', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-470', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-472', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-474', ['078401205', '964475045'], ['Fresenius Kabi USA, LLC', 'Fresenius Medical Care Renal Therapies Group, LLC'])\n('65219-502', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('65219-504', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('65219-506', ['506719546'], ['Fresenius Kabi Deutschland GmbH'])\n('70512-841', ['463720681'], ['Laboratorios Grifols, S.A.'])\n('76297-001', ['463719725', '463720681'], ['Laboratorios Grifols, S.A.'])\n('79672-613', ['463720681'], ['Laboratorios Grifols, S.A.'])\n('81826-001', ['463720681'], ['Laboratorios Grifols, S.A.'])\n"
+    ],
+    "rows_sha256": "bb0332bc04f59aaf6bb9ccf3940e9ad435841bf1a884d63aba2314d939ae800d"
+   },
+   "ms": 83.9,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 11826,
+    "output_tokens": 1616,
+    "reasoning_tokens_in_output": 1004,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.29,
+   "calls": [
+    {
+     "id": "a458644c1",
+     "name": "run_python",
+     "args": {
+      "code": "cur2 = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\nORDER BY m.product_id, s.duns\n\"\"\").df()\nqual = cur2[~cur2.duns.eq('631099384') & ~cur2.reg_name.eq('Huons Co., Ltd.')]\n# unique candidate products (must have >=1 factory - they do by construction; also ensure no factory is 631099384)\nbad = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND m.site_id='S631099384'\n\"\"\").df()['product_id'])\nbad_reg = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m JOIN site s ON m.site_id=s.id JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND r.name='Huons Co., Ltd.'\n\"\"\").df()['product_id'])\ncands = sorted(set(cur2['product_id']) - bad - bad_reg)\nprint(len(cands), \"qualified same-drug products\")\n# countries of each candidate's factories\nimport collections\nrows = []\nfor pid in cands:\n    f = qual[qual.product_id==pid]\n    countries = sorted(set(f['country']))\n    rows.append((pid, countries, sorted(set(f['duns']))))\n    print(pid, countries)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 9,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "cur2 = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\nORDER BY m.product_id, s.duns\n\"\"\").df()\nqual = cur2[~cur2.duns.eq('631099384') & ~cur2.reg_name.eq('Huons Co., Ltd.')]\n# unique candidate products (must have >=1 factory - they do by construction; also ensure no factory is 631099384)\nbad = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND m.site_id='S631099384'\n\"\"\").df()['product_id'])\nbad_reg = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m JOIN site s ON m.site_id=s.id JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND r.name='Huons Co., Ltd.'\n\"\"\").df()['product_id'])\ncands = sorted(set(cur2['product_id']) - bad - bad_reg)\nprint(len(cands), \"qualified same-drug products\")\n# countries of each candidate's factories\nimport collections\nrows = []\nfor pid in cands:\n    f = qual[qual.product_id==pid]\n    countries = sorted(set(f['country']))\n    rows.append((pid, countries, sorted(set(f['duns']))))\n    print(pid, countries)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "cur2 = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id AND r.id <> ''\nWHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n  AND m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\nORDER BY m.product_id, s.duns\n\"\"\").df()\nqual = cur2[~cur2.duns.eq('631099384') & ~cur2.reg_name.eq('Huons Co., Ltd.')]\n# unique candidate products (must have >=1 factory - they do by construction; also ensure no factory is 631099384)\nbad = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND m.site_id='S631099384'\n\"\"\").df()['product_id'])\nbad_reg = set(duckdb.sql(\"\"\"\nSELECT DISTINCT m.product_id FROM made_at m JOIN site s ON m.site_id=s.id JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='SODIUM CHLORIDE|INJ' AND id<>'65282-1510')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AND r.name='Huons Co., Ltd.'\n\"\"\").df()['product_id'])\ncands = sorted(set(cur2['product_id']) - bad - bad_reg)\nprint(len(cands), \"qualified same-drug products\")\n# countries of each candidate's factories\nimport collections\nrows = []\nfor pid in cands:\n    f = qual[qual.product_id==pid]\n    countries = sorted(set(f['country']))\n    rows.append((pid, countries, sorted(set(f['duns']))))\n    print(pid, countries)"
+    },
+    "rows": [
+     "70 qualified same-drug products\n0019-1188 ['USA']\n0264-7800 ['USA']\n0264-7805 ['USA']\n0264-7806 ['USA']\n0338-0043 ['USA']\n0338-0049 ['ESP', 'USA']\n0338-0050 ['USA']\n0338-0054 ['USA']\n0338-0056 ['USA']\n0338-0182 ['USA']\n0338-0186 ['USA']\n0338-0192 ['USA']\n0338-0196 ['USA']\n0338-0553 ['USA']\n0338-9543 ['ESP']\n0338-9657 ['ESP']\n0338-9659 ['ESP']\n0338-9661 ['ESP']\n0338-9663 ['ESP']\n0338-9804 ['CHN']\n0338-9806 ['CHN']\n0338-9810 ['CHN']\n0409-1141 ['USA']\n0409-1966 ['IND', 'USA']\n0409-4888 ['IND', 'USA']\n0409-6660 ['IND', 'USA']\n0487-4301 ['USA']\n0641-0497 ['USA']\n0641-6144 ['USA']\n0990-7983 ['USA']\n0990-7985 ['USA']\n17271-700 ['DEU', 'NOR', 'USA']\n17271-701 ['DEU', 'NOR', 'USA']\n17271-703 ['DEU']\n17271-771 ['USA']\n17271-800 ['DEU']\n63323-088 ['USA']\n63323-090 ['USA']\n63323-093 ['USA']\n63323-095 ['USA']\n63323-099 ['USA']\n63323-186 ['USA']\n63323-530 ['DEU']\n63323-623 ['DEU', 'NOR']\n63323-626 ['DEU', 'NOR', 'USA']\n63323-632 ['DEU']\n63323-924 ['USA']\n65219-218 ['NOR', 'USA']\n65219-220 ['NOR', 'USA']\n65219-222 ['DEU', 'USA']\n65219-224 ['DEU', 'USA']\n65219-226 ['DEU', 'NOR']\n65219-228 ['DEU', 'NOR']\n65219-230 ['DEU', 'NOR']\n65219-232 ['DEU', 'NOR']\n65219-282 ['USA']\n65219-328 ['USA']\n65219-432 ['USA']\n65219-466 ['USA']\n65219-468 ['USA']\n65219-470 ['USA']\n65219-472 ['USA']\n65219-474 ['USA']\n65219-502 ['DEU']\n65219-504 ['DEU']\n65219-506 ['DEU']\n70512-841 ['ESP']\n76297-001 ['ESP']\n79672-613 ['ESP']\n81826-001 ['ESP']\n"
+    ],
+    "rows_sha256": "b006627fdf06268eac0f4ace58bb3a2fae76fe673e532c10e0c596ade1c775ed"
+   },
+   "ms": 57.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 10,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 14215,
+    "output_tokens": 1133,
+    "reasoning_tokens_in_output": 859,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 30.26,
+   "calls": [
+    {
+     "id": "729ff84f3",
+     "name": "run_python",
+     "args": {
+      "code": "# Verify candidate 0019-1188 in full\nprint(duckdb.sql(\"SELECT id,name,dosage_form,route,drug_id FROM product WHERE id='0019-1188'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name reg, m.ops, m.from_date\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE m.product_id='0019-1188' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\n\"\"\").df())\n# confirm no shared DUNS/registrant with 65282-1510\nprint(\"P factory DUNS: 631099384 (Huons Co., Ltd., KOR); candidate factory: 109024984 (Liebel-Flarsheim, USA)  -> independent\")"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 10,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Verify candidate 0019-1188 in full\nprint(duckdb.sql(\"SELECT id,name,dosage_form,route,drug_id FROM product WHERE id='0019-1188'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name reg, m.ops, m.from_date\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE m.product_id='0019-1188' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\n\"\"\").df())\n# confirm no shared DUNS/registrant with 65282-1510\nprint(\"P factory DUNS: 631099384 (Huons Co., Ltd., KOR); candidate factory: 109024984 (Liebel-Flarsheim, USA)  -> independent\")"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Verify candidate 0019-1188 in full\nprint(duckdb.sql(\"SELECT id,name,dosage_form,route,drug_id FROM product WHERE id='0019-1188'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, r.name reg, m.ops, m.from_date\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id AND r.id<>''\nWHERE m.product_id='0019-1188' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\n\"\"\").df())\n# confirm no shared DUNS/registrant with 65282-1510\nprint(\"P factory DUNS: 631099384 (Huons Co., Ltd., KOR); candidate factory: 109024984 (Liebel-Flarsheim, USA)  -> independent\")"
+    },
+    "rows": [
+     "          id             name dosage_form            route              drug_id\n0  0019-1188  SODIUM CHLORIDE   INJECTION  [INTRAVASCULAR]  SODIUM CHLORIDE|INJ\n  product_id       duns                          name country                            reg                      ops   from_date\n0  0019-1188  109024984  LIEBEL-FLARSHEIM COMPANY LLC     USA  LIEBEL-FLARSHEIM COMPANY LLC.  [analysis, manufacture]  2022-12-28\nP factory DUNS: 631099384 (Huons Co., Ltd., KOR); candidate factory: 109024984 (Liebel-Flarsheim, USA)  -> independent\n"
+    ],
+    "rows_sha256": "f9c6a165e4219d17deead4107aad930cc119676b5ae7f14cea9a7ad22529c56f"
+   },
+   "ms": 72.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 11,
+   "text": "\n\nThere are 70 appropriate alternative drugs (same NDC) that meet all the conditions. The first entry when arranged by NDC order is \"0019-1188\" (Sodium Chloride, Liebel-Flarsheim Company LLC). This is manufactured at DUNS 109024984 (the USA), which is different from the 631099384 (Huons Co., Ltd., KOR) manufactured for 65282-1510, and it has a different supplier as well.\n\n",
+   "usage": {
+    "input_tokens": 15031,
+    "output_tokens": 637,
+    "reasoning_tokens_in_output": 262,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 311.58,
+   "calls": [
+    {
+     "id": "923fbadf7",
+     "name": "submit_answer",
+     "args": {
+      "answer": "0019-1188 (SODIUM CHLORIDE, Liebel-Flarsheim Company LLC) is the nearest independent source for 65282-1510: its current label names only factory DUNS 109024984 (LIEBEL-FLARSHEIM COMPANY LLC, USA), which is not a factory of 65282-1510 (DUNS 631099384, Huons Co., Ltd., KOR) and is not registered by a registrant of that site.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0019-1188"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0019-1188",
+       "65282-1510"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "0019-1188 (SODIUM CHLORIDE, Liebel-Flarsheim Company LLC) is the nearest independent source for 65282-1510: its current label names only factory DUNS 109024984 (LIEBEL-FLARSHEIM COMPANY LLC, USA), which is not a factory of 65282-1510 (DUNS 631099384, Huons Co., Ltd., KOR) and is not registered by a registrant of that site.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0019-1188"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0019-1188",
+   "65282-1510"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 84142,
+  "output_tokens": 8539,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 11,
+ "tool_errors": 2,
+ "qid": "test-N06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 414.08,
+ "backoff_wait_s": 403.0,
+ "cost_usd": 0.09602369000000001,
+ "score": {
+  "qid": "test-N06",
+  "pattern": "N_nearest_independent",
+  "cluster": "SODIUM CHLORIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 11,
+  "tool_errors": 2,
+  "input_tokens": 84142,
+  "output_tokens": 8539,
+  "cost_usd": 0.09602369000000001,
+  "wall_s": 414.08
+ }
+}

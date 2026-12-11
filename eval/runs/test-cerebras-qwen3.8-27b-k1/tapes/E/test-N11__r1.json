@@ -1,0 +1,536 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 11994-011 (Lantheus Medical Imaging, Inc.). Today, name the nearest independent source for 11994-011. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:02:16+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3058,
+    "output_tokens": 345,
+    "reasoning_tokens_in_output": 311,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.7,
+   "calls": [
+    {
+     "id": "2e2fa6da7",
+     "name": "find_product",
+     "args": {
+      "text": "11994-011"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "11994-011"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "11994-011",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "11994-011",
+      "name": "Definity",
+      "labeler": "Lantheus Medical Imaging, Inc.",
+      "drug_id": "PERFLUTREN|INJ"
+     }
+    ],
+    "rows_sha256": "2f1c06b2d6d915732e911db8a9469f3ef08498257ce7ef8c6b23d1ade906823c"
+   },
+   "ms": 59.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3279,
+    "output_tokens": 129,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "046c6ed77",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "11994-011",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "11994-011",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "11994-011",
+     "on_date": "2026-12-10",
+     "avoid_event": null,
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "11994-011",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S176786812",
+       "S069263643"
+      ],
+      "avoid_registrants": [
+       "R069263643",
+       "R176786812"
+      ],
+      "verdict": "NONE_FOUND",
+      "candidate_ndc": null,
+      "candidate_name": null,
+      "candidate_labeler": null,
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "hops": null,
+      "same_drug": null,
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "43f3650decd718bf34bd485e5b80ac284c8255e27c15eb809e9f19b9e1b14675",
+    "verdict": "NONE_FOUND",
+    "note": "No product of the same drug or of one therapeutic substitute names an independent factory on that date."
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3700,
+    "output_tokens": 207,
+    "reasoning_tokens_in_output": 171,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.45,
+   "calls": [
+    {
+     "id": "c6ef14f32",
+     "name": "label_history",
+     "args": {
+      "ndc": "11994-011"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "11994-011"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "11994-011"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "11994-011",
+      "setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "version": 29,
+      "from": "2023-06-15",
+      "to": "2023-08-21",
+      "role": "factory",
+      "site_duns": "069263643",
+      "site_name": "Jubilant HollisterStier",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "11994-011",
+      "setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "version": 29,
+      "from": "2023-06-15",
+      "to": "2023-08-21",
+      "role": "factory",
+      "site_duns": "176786812",
+      "site_name": "Lantheus Medical Imaging, Inc.",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "11994-011",
+      "setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "version": 32,
+      "from": "2024-03-18",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "069263643",
+      "site_name": "Jubilant HollisterStier",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "11994-011",
+      "setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "version": 32,
+      "from": "2024-03-18",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "176786812",
+      "site_name": "Lantheus Medical Imaging, Inc.",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "5bc073826a9d2ae05c248c0e20526f8116be2f183081085fd7ebc6378c4dbca2"
+   },
+   "ms": 1.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe search returned no candidates. Let me verify there are no other products of the same drug that might be overlooked.\n\n",
+   "usage": {
+    "input_tokens": 4410,
+    "output_tokens": 314,
+    "reasoning_tokens_in_output": 206,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.43,
+   "calls": [
+    {
+     "id": "dd4c0d677",
+     "name": "find_product",
+     "args": {
+      "text": "PERFLUTREN|INJ",
+      "limit": 20
+     }
+    },
+    {
+     "id": "02a622800",
+     "name": "find_product",
+     "args": {
+      "text": "Definity",
+      "limit": 20
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "PERFLUTREN|INJ",
+    "limit": 20
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "PERFLUTREN|INJ",
+     "limit": 20
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "11994-017",
+      "name": "DEFINITY RT",
+      "labeler": "Lantheus Medical Imaging, Inc.",
+      "drug_id": "PERFLUTREN|INJ"
+     },
+     {
+      "ndc": "11994-011",
+      "name": "Definity",
+      "labeler": "Lantheus Medical Imaging, Inc.",
+      "drug_id": "PERFLUTREN|INJ"
+     },
+     {
+      "ndc": "0407-2707",
+      "name": "Optison Perflutren Protein-Type A Microspheres",
+      "labeler": "GE Healthcare",
+      "drug_id": "HUMAN ALBUMIN MICROSPHERES + PERFLUTREN|INJ"
+     }
+    ],
+    "rows_sha256": "2fc0ae8f3169cfe0f6401a8ac4f40632d1249ca983cd9ab39e8b7afd926ee8e4"
+   },
+   "ms": 55.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "Definity",
+    "limit": 20
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "DEFINITY",
+     "limit": 20
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "11994-017",
+      "name": "DEFINITY RT",
+      "labeler": "Lantheus Medical Imaging, Inc.",
+      "drug_id": "PERFLUTREN|INJ"
+     },
+     {
+      "ndc": "11994-011",
+      "name": "Definity",
+      "labeler": "Lantheus Medical Imaging, Inc.",
+      "drug_id": "PERFLUTREN|INJ"
+     }
+    ],
+    "rows_sha256": "04dd708f7631990202083c26eaeb45f79e21648ac7cf0f4371be6cc64a88741b"
+   },
+   "ms": 51.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe DB search said NONE_FOUND. Let me cross-check the other same-drug product's label.\n\n",
+   "usage": {
+    "input_tokens": 5033,
+    "output_tokens": 138,
+    "reasoning_tokens_in_output": 81,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.38,
+   "calls": [
+    {
+     "id": "215c32789",
+     "name": "label_history",
+     "args": {
+      "ndc": "11994-017"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "11994-017"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "11994-017"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "11994-017",
+      "setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "version": 8,
+      "from": "2023-06-15",
+      "to": "2024-03-18",
+      "role": "factory",
+      "site_duns": "176786812",
+      "site_name": "Lantheus Medical Imaging, Inc.",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "11994-017",
+      "setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "version": 8,
+      "from": "2023-06-15",
+      "to": "2024-03-18",
+      "role": "factory",
+      "site_duns": "557810567",
+      "site_name": "Samsung Biologics Co., Ltd.",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "11994-017",
+      "setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "version": 9,
+      "from": "2024-03-18",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "176786812",
+      "site_name": "Lantheus Medical Imaging, Inc.",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "11994-017",
+      "setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "version": 9,
+      "from": "2024-03-18",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "557810567",
+      "site_name": "Samsung Biologics Co., Ltd.",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "ba57213ad05d24e8f10079625963aad71f841b351ac45e4e02efa0d60f4ecc4d"
+   },
+   "ms": 2.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe database's shortest-path search for an independent source of 11994-011 (Definity, PERFLUTREN|INJ) returned NONE_FOUND today. Cross-checking confirms this: the only other product of the same drug (11994-017) names Lantheus site 176786812, which is also 11994-011's own factory, so it is not independent, and no product of the same drug or one therapeutic substitute hop away names a factory that is not one of 11994-011's factories (176786812, 069263643) or registered by a registrant of those sites.\n\n",
+   "usage": {
+    "input_tokens": 5761,
+    "output_tokens": 1042,
+    "reasoning_tokens_in_output": 554,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.85,
+   "calls": [
+    {
+     "id": "b5dca2788",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No independent source exists for 11994-011 (Definity, PERFLUTREN|INJ) today: none of the same-drug products (only 11994-017, which shares its own Lantheus factory 176786812) nor any product one therapeutic-substitute hop away names a factory outside 11994-011's own factories (176786812, 069263643) or their registrants.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "11994-011",
+       "069263643",
+       "176786812"
+      ],
+      "unknown_reason": "The nearest-independent-source search returned NONE_FOUND: no product of the same drug or of one therapeutic-substitute drug has a label in force today naming a factory that is independent of 11994-011's own factories (176786812, 069263643) and their registrants."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No independent source exists for 11994-011 (Definity, PERFLUTREN|INJ) today: none of the same-drug products (only 11994-017, which shares its own Lantheus factory 176786812) nor any product one therapeutic-substitute hop away names a factory outside 11994-011's own factories (176786812, 069263643) or their registrants.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "11994-011",
+   "069263643",
+   "176786812"
+  ],
+  "unknown_reason": "The nearest-independent-source search returned NONE_FOUND: no product of the same drug or of one therapeutic-substitute drug has a label in force today naming a factory that is independent of 11994-011's own factories (176786812, 069263643) and their registrants."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 25241,
+  "output_tokens": 2175,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "qid": "test-N11",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 46.85,
+ "backoff_wait_s": 40.0,
+ "cost_usd": 0.02822934,
+ "score": {
+  "qid": "test-N11",
+  "pattern": "N_nearest_independent",
+  "cluster": "PERFLUTREN|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "input_tokens": 25241,
+  "output_tokens": 2175,
+  "cost_usd": 0.02822934,
+  "wall_s": 46.85
+ }
+}

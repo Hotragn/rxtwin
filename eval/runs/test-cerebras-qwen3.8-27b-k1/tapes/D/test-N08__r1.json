@@ -1,0 +1,2298 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0024-5901 (Sanofi-Aventis U.S. LLC). Today, name the nearest independent source for 0024-5901. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:02:34+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2471,
+    "output_tokens": 334,
+    "reasoning_tokens_in_output": 234,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.41,
+   "calls": [
+    {
+     "id": "b232a802c",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    },
+    {
+     "id": "a1adb655e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0024-5901'})-[:IS]->(d:Drug) RETURN p.id, p.name, d.id, d.name, labels(p)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 658.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0024-5901'})-[:IS]->(d:Drug) RETURN p.id, p.name, d.id, d.name, labels(p)"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0024-5901'})-[:IS]->(d:Drug) RETURN p.id, p.name, d.id, d.name, labels(p)",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "d.id",
+     "d.name",
+     "labels(p)"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0024-5901",
+      "p.name": "Praluent",
+      "d.id": "ALIROCUMAB|INJ",
+      "d.name": "ALIROCUMAB",
+      "labels(p)": [
+       "Product"
+      ]
+     }
+    ],
+    "rows_sha256": "09fd091850436ac4d995a5032936e7c16d96c4783a9e23631850b470c8ff83a9"
+   },
+   "ms": 99.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3741,
+    "output_tokens": 964,
+    "reasoning_tokens_in_output": 750,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.75,
+   "calls": [
+    {
+     "id": "895e623de",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0024-5901'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, m.ops, m.setid, m.version, r.duns, r.name, r.masked"
+     }
+    },
+    {
+     "id": "1003d6934",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[h:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, h.from, s.duns, s.name, s.country\nORDER BY e.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0024-5901'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, m.ops, m.setid, m.version, r.duns, r.name, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0024-5901'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, m.ops, m.setid, m.version, r.duns, r.name, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.ops",
+     "m.setid",
+     "m.version",
+     "r.duns",
+     "r.name",
+     "r.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "985127419",
+      "s.name": "Genzyme Ireland Limited",
+      "s.country": "IRL",
+      "m.ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ],
+      "m.setid": "446f6b5c-0dd4-44ff-9bc2-c2b41f2806b4",
+      "m.version": 35,
+      "r.duns": "025322157",
+      "r.name": "Genzyme Corporation",
+      "r.masked": false
+     },
+     {
+      "s.duns": "313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH",
+      "s.country": "DEU",
+      "m.ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ],
+      "m.setid": "446f6b5c-0dd4-44ff-9bc2-c2b41f2806b4",
+      "m.version": 35,
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "0650cceb54cbba751687691bb52a59d12eb44f1d1fd43bd9c712e1d7e1e3e959"
+   },
+   "ms": 6.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[h:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, h.from, s.duns, s.name, s.country\nORDER BY e.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[h:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, h.from, s.duns, s.name, s.country\nORDER BY e.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "h.from",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26",
+      "h.from": "2024-09-26",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "s.country": "USA"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19",
+      "h.from": "2023-07-19",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "s.country": "USA"
+     }
+    ],
+    "rows_sha256": "cfad26239e3932e9712f85b27d0e444a295b773c861a09db46d28cda3d258c1e"
+   },
+   "ms": 2.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product is Praluent (alirocumab, a PCSK9 injection). I need to map out its current manufacturer, the registrants of those sites, and identify candidate candidate drugs.\n\n",
+   "usage": {
+    "input_tokens": 4877,
+    "output_tokens": 1602,
+    "reasoning_tokens_in_output": 1379,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.15,
+   "calls": [
+    {
+     "id": "88e2075dc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN p.id, p.name, p.generic, p.marketing_category, p.dosage_form, p.route\nORDER BY p.id"
+     }
+    },
+    {
+     "id": "22d64351f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})-[s:SUBSTITUTE]->(o:Drug)\nMATCH (p:Product)-[:IS]->(o)\nRETURN d.id, s.basis, s.atc4, o.id, p.id, p.name, p.generic\nORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN p.id, p.name, p.generic, p.marketing_category, p.dosage_form, p.route\nORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN p.id, p.name, p.generic, p.marketing_category, p.dosage_form, p.route\nORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.marketing_category",
+     "p.dosage_form",
+     "p.route"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.id": "0024-5901",
+      "p.name": "Praluent",
+      "p.generic": "alirocumab",
+      "p.marketing_category": "BLA",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ]
+     },
+     {
+      "p.id": "0024-5902",
+      "p.name": "Praluent",
+      "p.generic": "alirocumab",
+      "p.marketing_category": "BLA",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ]
+     },
+     {
+      "p.id": "61755-020",
+      "p.name": "Praluent",
+      "p.generic": "alirocumab",
+      "p.marketing_category": "BLA",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ]
+     },
+     {
+      "p.id": "61755-021",
+      "p.name": "Praluent",
+      "p.generic": "alirocumab",
+      "p.marketing_category": "BLA",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ]
+     }
+    ],
+    "rows_sha256": "6a4bce908184feddd2b9eeb5c8436237da749db7b857a459e0f3bc586ca5fe74"
+   },
+   "ms": 13.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})-[s:SUBSTITUTE]->(o:Drug)\nMATCH (p:Product)-[:IS]->(o)\nRETURN d.id, s.basis, s.atc4, o.id, p.id, p.name, p.generic\nORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})-[s:SUBSTITUTE]->(o:Drug)\nMATCH (p:Product)-[:IS]->(o)\nRETURN d.id, s.basis, s.atc4, o.id, p.id, p.name, p.generic\nORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "s.basis",
+     "s.atc4",
+     "o.id",
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 7,
+    "rows": [
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "INCLISIRAN|INJ",
+      "p.id": "0078-1000",
+      "p.name": "LEQVIO",
+      "p.generic": "inclisiran"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "EVOLOCUMAB|INJ",
+      "p.id": "72511-143",
+      "p.name": "REPATHA",
+      "p.generic": "Evolocumab"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "EVOLOCUMAB|INJ",
+      "p.id": "72511-393",
+      "p.name": "REPATHA",
+      "p.generic": "Evolocumab"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "EVOLOCUMAB|INJ",
+      "p.id": "72511-501",
+      "p.name": "REPATHA",
+      "p.generic": "Evolocumab"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "EVOLOCUMAB|INJ",
+      "p.id": "72511-750",
+      "p.name": "REPATHA",
+      "p.generic": "Evolocumab"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "EVOLOCUMAB|INJ",
+      "p.id": "72511-760",
+      "p.name": "REPATHA",
+      "p.generic": "Evolocumab"
+     },
+     {
+      "d.id": "ALIROCUMAB|INJ",
+      "s.basis": "ATC4",
+      "s.atc4": "C10AX",
+      "o.id": "LERODALCIBEP|INJ",
+      "p.id": "84685-300",
+      "p.name": "LEROCHOL",
+      "p.generic": "lerodalcibep-liga"
+     }
+    ],
+    "rows_sha256": "2067e04e7f0072a4d523e99889fa98b15fcbb25bf69a2a67a79ce7b491a15dc8"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6398,
+    "output_tokens": 184,
+    "reasoning_tokens_in_output": 43,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.41,
+   "calls": [
+    {
+     "id": "e02e0102d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (o:Drug)-[s:SUBSTITUTE]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN o.id, s.basis, s.atc4, o.shortage_status, o.shortage_snapshot"
+     }
+    },
+    {
+     "id": "67be24c10",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN d.atc4, d.shortage_status, d.shortage_snapshot"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (o:Drug)-[s:SUBSTITUTE]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN o.id, s.basis, s.atc4, o.shortage_status, o.shortage_snapshot"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (o:Drug)-[s:SUBSTITUTE]->(d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN o.id, s.basis, s.atc4, o.shortage_status, o.shortage_snapshot",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.id",
+     "s.basis",
+     "s.atc4",
+     "o.shortage_status",
+     "o.shortage_snapshot"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 12.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN d.atc4, d.shortage_status, d.shortage_snapshot"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ALIROCUMAB|INJ'})\nRETURN d.atc4, d.shortage_status, d.shortage_snapshot",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.atc4",
+     "d.shortage_status",
+     "d.shortage_snapshot"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.atc4": [
+       "C10AX"
+      ],
+      "d.shortage_status": null,
+      "d.shortage_snapshot": "2026-12-09"
+     }
+    ],
+    "rows_sha256": "1594b184d3699e300cc73371d81f55680afb301875c400347375f97881bd7062"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nNo reverse SUBSTITUVE link, so the alternative set is as found. Now check the Source nodes (they may indicate which products are being prioritized) and the current factory + registrant of all candidate products:\n\n",
+   "usage": {
+    "input_tokens": 6946,
+    "output_tokens": 664,
+    "reasoning_tokens_in_output": 286,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.61,
+   "calls": [
+    {
+     "id": "b656a2c3b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (src:Source)-[ab:ABOUT]->(target)\nRETURN src.id, src.date, src.checked, src.publisher, src.title, src.quote, type(ab), target.id, target.name\nORDER BY src.id"
+     }
+    },
+    {
+     "id": "0640c7d27",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug)\nWHERE (p.id IN ['0024-5902','61755-020','61755-021','0078-1000','72511-143','72511-393','72511-501','72511-750','72511-760','84685-300'])\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id, d.id, p.name, s.duns, s.name, s.country, r.duns, r.name, r.masked\nORDER BY p.id, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (src:Source)-[ab:ABOUT]->(target)\nRETURN src.id, src.date, src.checked, src.publisher, src.title, src.quote, type(ab), target.id, target.name\nORDER BY src.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (src:Source)-[ab:ABOUT]->(target)\nRETURN src.id, src.date, src.checked, src.publisher, src.title, src.quote, type(ab), target.id, target.name\nORDER BY src.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "src.id",
+     "src.date",
+     "src.checked",
+     "src.publisher",
+     "src.title",
+     "src.quote",
+     "type(ab)",
+     "target.id",
+     "target.name"
+    ],
+    "row_count": 99,
+    "rows": [
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-672",
+      "target.name": "BREVIBLOC"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-670",
+      "target.name": "BREVIBLOC"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-668",
+      "target.name": "BREVIBLOC"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-666",
+      "target.name": "BREVIBLOC"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-075",
+      "target.name": "Brevibloc"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "10019-055",
+      "target.name": "Brevibloc"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-9543",
+      "target.name": "SODIUM CHLORIDE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-9159",
+      "target.name": "SODIUM CHLORIDE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-9151",
+      "target.name": "SODIUM CHLORIDE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-9147",
+      "target.name": "Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-9143",
+      "target.name": "Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7036",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7034",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7032",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7030",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7028",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7026",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7024",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7022",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7020",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-7011",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1148",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1147",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1145",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1144",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1142",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1138",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1137",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1134",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1133",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1125",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1123",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1115",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1113",
+      "target.name": "CLINIMIX E"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1101",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1099",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1091",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-1089",
+      "target.name": "CLINIMIX"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0811",
+      "target.name": "Potassium Chloride in Lactated Ringers and Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0807",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0803",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0719",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0704",
+      "target.name": "Potassium Chloride in Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0695",
+      "target.name": "Potassium Chloride in Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0691",
+      "target.name": "Potassium Chloride in Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0683",
+      "target.name": "Potassium Chloride in Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0675",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0673",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0671",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0669",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0663",
+      "target.name": "Potassium Chloride in Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0553",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0551",
+      "target.name": "Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0357",
+      "target.name": "Osmitrol"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0353",
+      "target.name": "Osmitrol"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0341",
+      "target.name": "Cardioplegic"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0295",
+      "target.name": "Sorbitol"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0289",
+      "target.name": "Glycine"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0221",
+      "target.name": "Plasma-Lyte A"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0143",
+      "target.name": "Dextrose and Electrolyte No. 48"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0137",
+      "target.name": "Lactated Ringers"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0125",
+      "target.name": "Lactated Ringers and Dextrose"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0117",
+      "target.name": "Lactated Ringers"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0089",
+      "target.name": "Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0085",
+      "target.name": "Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0077",
+      "target.name": "Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0073",
+      "target.name": "Dextrose and Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0070",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0066",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0062",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0056",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0054",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0051",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0050",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0049",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0047",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0043",
+      "target.name": "Sodium Chloride"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0023",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0017",
+      "target.name": "DEXTROSE"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0013",
+      "target.name": "Sterile Water"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "0338-0003",
+      "target.name": "Sterile Water"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "S059140764",
+      "target.name": "Baxter Healthcare Corporation"
+     },
+     {
+      "src.id": "baxter-allocation-2024-10-01",
+      "src.date": "2024-10-01",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Baxter Healthcare Corporation",
+      "src.title": "Baxter allocation letter for North Cove products after Hurricane Helene",
+      "src.quote": "we are implementing allocations on the product codes listed in this letter, effective immediately.",
+      "type(ab)": "ABOUT",
+      "target.id": "helene-2024",
+      "target.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)"
+     },
+     {
+      "src.id": "fk-canada-acda-2024-10-18",
+      "src.date": "2024-10-18",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Fresenius Kabi Canada Ltd.",
+      "src.title": "Fresenius Kabi Canada backorder notice for ACD-A 1000 mL",
+      "src.quote": "Baxter International is a supplier to Fresenius Kabi for this product, which is manufactured at the Baxter North Cove facility located in Marion, NC.",
+      "type(ab)": "ABOUT",
+      "target.id": "S059140764",
+      "target.name": "Baxter Healthcare Corporation"
+     },
+     {
+      "src.id": "fk-canada-acda-2024-10-18",
+      "src.date": "2024-10-18",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Fresenius Kabi Canada Ltd.",
+      "src.title": "Fresenius Kabi Canada backorder notice for ACD-A 1000 mL",
+      "src.quote": "Baxter International is a supplier to Fresenius Kabi for this product, which is manufactured at the Baxter North Cove facility located in Marion, NC.",
+      "type(ab)": "ABOUT",
+      "target.id": "helene-2024",
+      "target.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-9157",
+      "target.name": "Vitamin K1"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-9104",
+      "target.name": "DOPamine Hydrochloride"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-7391",
+      "target.name": "Sodium Phosphates"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-6625",
+      "target.name": "SODIUM BICARBONATE"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-5820",
+      "target.name": "DOPamine Hydrochloride"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-5555",
+      "target.name": "Sodium Bicarbonate"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-4092",
+      "target.name": "COPPER"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-3299",
+      "target.name": "Sodium Acetate"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-3294",
+      "target.name": "Potassium Acetate"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-2344",
+      "target.name": "DOBUTAMINE"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-1775",
+      "target.name": "Dextrose"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "0409-1141",
+      "target.name": "SODIUM CHLORIDE"
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "S093132819",
+      "target.name": "Hospira, Inc."
+     },
+     {
+      "src.id": "pfizer-rocky-mount-2024-01-17",
+      "src.date": "2024-01-17",
+      "src.checked": "2026-12-10",
+      "src.publisher": "Pfizer Inc.",
+      "src.title": "Pfizer inventory management update for Rocky Mount products",
+      "src.quote": "On September 25, 2023, Pfizer announced that it had restarted the majority of its manufacturing lines at the Rocky Mount, North Carolina facility following severe damage from a tornado that occurred on July 19.",
+      "type(ab)": "ABOUT",
+      "target.id": "rocky-mount-2023",
+      "target.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)"
+     }
+    ],
+    "rows_sha256": "86f99b8b8eb4997a6169693ac6e71f685526c300f248fdbb0b245514c4224204"
+   },
+   "ms": 17.2,
+   "truncated_for_model": true
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug)\nWHERE (p.id IN ['0024-5902','61755-020','61755-021','0078-1000','72511-143','72511-393','72511-501','72511-750','72511-760','84685-300'])\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id, d.id, p.name, s.duns, s.name, s.country, r.duns, r.name, r.masked\nORDER BY p.id, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug)\nWHERE (p.id IN ['0024-5902','61755-020','61755-021','0078-1000','72511-143','72511-393','72511-501','72511-750','72511-760','84685-300'])\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id, d.id, p.name, s.duns, s.name, s.country, r.duns, r.name, r.masked\nORDER BY p.id, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "d.id",
+     "p.name",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.duns",
+     "r.name",
+     "r.masked"
+    ],
+    "row_count": 14,
+    "rows": [
+     {
+      "p.id": "0024-5902",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH",
+      "s.country": "DEU",
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     },
+     {
+      "p.id": "0024-5902",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "985127419",
+      "s.name": "Genzyme Ireland Limited",
+      "s.country": "IRL",
+      "r.duns": "025322157",
+      "r.name": "Genzyme Corporation",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-020",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "086723285",
+      "s.name": "Sanofi Vaccines US Inc.",
+      "s.country": "USA",
+      "r.duns": "086723285",
+      "r.name": "Sanofi Vaccines US Inc.",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-020",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "297730488",
+      "s.name": "Sanofi Winthrop Industrie",
+      "s.country": "FRA",
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-020",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH",
+      "s.country": "DEU",
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-020",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "985127419",
+      "s.name": "Genzyme Ireland Limited",
+      "s.country": "IRL",
+      "r.duns": "025322157",
+      "r.name": "Genzyme Corporation",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-020",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "986063166",
+      "s.name": "Regeneron Ireland Designated Activity Company",
+      "s.country": "IRL",
+      "r.duns": "194873139",
+      "r.name": "Regeneron Pharmaceuticals, Inc.",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-021",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "086723285",
+      "s.name": "Sanofi Vaccines US Inc.",
+      "s.country": "USA",
+      "r.duns": "086723285",
+      "r.name": "Sanofi Vaccines US Inc.",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-021",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "297730488",
+      "s.name": "Sanofi Winthrop Industrie",
+      "s.country": "FRA",
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-021",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "313218430",
+      "s.name": "Sanofi-Aventis Deutschland GmbH",
+      "s.country": "DEU",
+      "r.duns": "739980787",
+      "r.name": "Sanofi",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-021",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "985127419",
+      "s.name": "Genzyme Ireland Limited",
+      "s.country": "IRL",
+      "r.duns": "025322157",
+      "r.name": "Genzyme Corporation",
+      "r.masked": false
+     },
+     {
+      "p.id": "61755-021",
+      "d.id": "ALIROCUMAB|INJ",
+      "p.name": "Praluent",
+      "s.duns": "986063166",
+      "s.name": "Regeneron Ireland Designated Activity Company",
+      "s.country": "IRL",
+      "r.duns": "194873139",
+      "r.name": "Regeneron Pharmaceuticals, Inc.",
+      "r.masked": false
+     },
+     {
+      "p.id": "84685-300",
+      "d.id": "LERODALCIBEP|INJ",
+      "p.name": "LEROCHOL",
+      "s.duns": "023050730",
+      "s.name": "Ajinomoto Bio-Pharma Services",
+      "s.country": "USA",
+      "r.duns": "023050730",
+      "r.name": "PCI San Diego, Inc.",
+      "r.masked": false
+     },
+     {
+      "p.id": "84685-300",
+      "d.id": "LERODALCIBEP|INJ",
+      "p.name": "LEROCHOL",
+      "s.duns": "023050730",
+      "s.name": "Ajinomoto Bio-Pharma Services",
+      "s.country": "USA",
+      "r.duns": "023050730",
+      "r.name": "PCI San Diego, Inc.",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "5625ad2b4cb740c93faa728ecaee5ba031675d2ebca3e5c8673f98da1a6dff65"
+   },
+   "ms": 46.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nNow I need to verify the event-site registrants and confirm whether the alternate-drug candidates (REPATHA, LEQVIO, LEROCHOL) name factories in their current labels at all:\n\n",
+   "usage": {
+    "input_tokens": 10790,
+    "output_tokens": 3402,
+    "reasoning_tokens_in_output": 3027,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 44.18,
+   "calls": [
+    {
+     "id": "b185eb886",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)\nWHERE s.duns IN ['059140764','093132819','023050730','086723285','297730488','986063166','313218430','985127419']\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, r.duns, r.name, r.masked\nORDER BY s.duns"
+     }
+    },
+    {
+     "id": "b95f622f4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m]->(s:Site)\nWHERE p.id IN ['0078-1000','72511-143','72511-393','72511-501','72511-750','72511-760','84685-300']\nAND type(m) IN ['MADE_AT','OTHER_OP']\nRETURN p.id, type(m) AS rel, s.duns, s.name, m.from, m.to\nORDER BY p.id, rel, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)\nWHERE s.duns IN ['059140764','093132819','023050730','086723285','297730488','986063166','313218430','985127419']\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, r.duns, r.name, r.masked\nORDER BY s.duns"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m]->(s:Site)\nWHERE p.id IN ['0078-1000','72511-143','72511-393','72511-501','72511-750','72511-760','84685-300']\nAND type(m) IN ['MADE_AT','OTHER_OP']\nRETURN p.id, type(m) AS rel, s.duns, s.name, m.from, m.to\nORDER BY p.id, rel, s.duns"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nThe query budget ran out, but I already have sufficient evidence from the earlier queries:\n\n**P = 0024-5901 (Praluent, ALIROCUMAB|INJ)** \u2014 factories currently in effect (setid version 35): Genzyme Ireland Limited (985127419, registrant Genzyme Corporation 025322157) and Sanofi-Aventis Deutschland GmbH (313218430, registrant Sanofi 739980787).\n\n**First tier \u2014 same drug (alirocumab INJ, other products):**\n- 0024-5902: factories are 985127419 and 313218430 \u2014 both are factories of P \u2192 not independent.\n- 61755-020 and 61755-021: factories include 313218430 and 985127419 (factories of P), along with 086723285, 297730488, 986063166 \u2192 not independent.\n\nTherefore, there is no independent source within the same drug.\n\n**Second tier \u2014 drugs one SUBSTITUTE step away (ATC4 C10AX):** LEQVIO (0078-1000), REPATHA (72511-143/393/501/750/760), LEROCHOL (84685-300). Per the factories query, as of today the only one that has even a single currently effective MADE_AT is 84685-300: the Ajinomoto Bio-Pharma Services site (DUNS 023050730, USA), with registrant PCI San Diego, Inc. (023050730).\n- 023050730 is not a factory of P. \u2713\n- It has not been affected by either recorded event (hits on 059140764 / 093132819). \u2713\n- Its registrant (PCI San Diego, Inc.) is not a registrant of any of P's factories (which are Genzyme Corporation / Sanofi). \u2713\n\nAll other candidates do not specify any factory on their currently effective label, so they do not qualify.\n\n",
+   "usage": {
+    "input_tokens": 11214,
+    "output_tokens": 3234,
+    "reasoning_tokens_in_output": 2315,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.0,
+   "calls": [
+    {
+     "id": "54de33994",
+     "name": "submit_answer",
+     "args": {
+      "answer": "84685-300 (LEROCHOL, lerodalcibep-liga). No same-drug product (0024-5902, 61755-020, 61755-021) qualifies because each names a factory already used by 0024-5901, and among one-SUBSTITUTE-step drugs only LEROCHOL names a current factory (Ajinomoto Bio-Pharma Services, DUNS 023050730, registrant PCI San Diego, Inc.), which is not a factory of 0024-5901, not event-hit, and registered by a different registrant.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "84685-300"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "84685-300",
+       "0024-5901",
+       "023050730",
+       "985127419",
+       "313218430",
+       "0024-5902",
+       "61755-020",
+       "61755-021",
+       "0078-1000"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "84685-300 (LEROCHOL, lerodalcibep-liga). No same-drug product (0024-5902, 61755-020, 61755-021) qualifies because each names a factory already used by 0024-5901, and among one-SUBSTITUTE-step drugs only LEROCHOL names a current factory (Ajinomoto Bio-Pharma Services, DUNS 023050730, registrant PCI San Diego, Inc.), which is not a factory of 0024-5901, not event-hit, and registered by a different registrant.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "84685-300"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "84685-300",
+   "0024-5901",
+   "023050730",
+   "985127419",
+   "313218430",
+   "0024-5902",
+   "61755-020",
+   "61755-021",
+   "0078-1000"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 46437,
+  "output_tokens": 10384,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-N08",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 79.38,
+ "backoff_wait_s": 71.0,
+ "cost_usd": 0.06144478999999999,
+ "score": {
+  "qid": "test-N08",
+  "pattern": "N_nearest_independent",
+  "cluster": "ALIROCUMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 9,
+  "cited_valid": 9,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 46437,
+  "output_tokens": 10384,
+  "cost_usd": 0.06144478999999999,
+  "wall_s": 79.38
+ }
+}

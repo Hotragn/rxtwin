@@ -1,0 +1,406 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 68083-415 (Gland Pharma Limited). On 2024-09-26, name the nearest independent source for 68083-415, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:17:38+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1937,
+    "output_tokens": 1277,
+    "reasoning_tokens_in_output": 1059,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.97,
+   "calls": [
+    {
+     "id": "a720fa560",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT * FROM product WHERE id = '68083-415'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT * FROM event WHERE id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT eh.*, s.duns AS site_duns, s.name AS site_name, r.name AS registrant_name, r.masked\nFROM event_hit eh\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE eh.event_id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q3).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT * FROM product WHERE id = '68083-415'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT * FROM event WHERE id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT eh.*, s.duns AS site_duns, s.name AS site_name, r.name AS registrant_name, r.masked\nFROM event_hit eh\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE eh.event_id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q3).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT * FROM product WHERE id = '68083-415'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT * FROM event WHERE id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT eh.*, s.duns AS site_duns, s.name AS site_name, r.name AS registrant_name, r.masked\nFROM event_hit eh\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE eh.event_id = 'helene-2024'\n\"\"\"\nprint(duckdb.sql(q3).df())"
+    },
+    "rows": [
+     "          id          name       generic                                 setid          route          dosage_form marketing_category  labeler_id           drug_id\n0  68083-415  levofloxacin  levofloxacin  95479f18-76dc-41cf-a359-922febeed0f2  [INTRAVENOUS]  INJECTION, SOLUTION               ANDA  L918601238  LEVOFLOXACIN|INJ\n            id                                                    name        date\n0  helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n      event_id     site_id   from_date  site_duns                      site_name                registrant_name  masked\n0  helene-2024  S059140764  2024-09-26  059140764  Baxter Healthcare Corporation  Baxter Healthcare Corporation   False\n"
+    ],
+    "rows_sha256": "2dc24884d1a926c17e06f9482dc177b17bfc556aeb146d0f3c439376d64c97ce"
+   },
+   "ms": 19.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2703,
+    "output_tokens": 813,
+    "reasoning_tokens_in_output": 605,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.38,
+   "calls": [
+    {
+     "id": "25750902b",
+     "name": "run_python",
+     "args": {
+      "code": "# Factories of P = 68083-415 in force on 2024-09-26\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Factories of P = 68083-415 in force on 2024-09-26\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Factories of P = 68083-415 in force on 2024-09-26\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "  product_id     site_id       duns             site_name   from_date     to_date registrant_id       registrant_name\n0  68083-415  S918601238  918601238  GLAND PHARMA LIMITED  2024-07-05  9999-12-31    R918601238  GLAND PHARMA LIMITED\n"
+    ],
+    "rows_sha256": "3122d31f6ed01ae85bf2f4dd3692621f28a9bc051c6955fe90318c79ab6d02a7"
+   },
+   "ms": 14.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3307,
+    "output_tokens": 838,
+    "reasoning_tokens_in_output": 551,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.88,
+   "calls": [
+    {
+     "id": "9fb32159f",
+     "name": "run_python",
+     "args": {
+      "code": "# Get Baxter site registrant id\nprint(duckdb.sql(\"\"\"\nSELECT id, duns, name, registrant_id FROM site WHERE duns = '059140764'\n\"\"\").df())\n\n# All products of the same drug (LEVOFLOXACIN|INJ)\nprint(duckdb.sql(\"\"\"\nSELECT id, name, labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY id\n\"\"\").df())\n\n# Drugs one SUBSTITUTE step away from LEVOFLOXACIN|INJ\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Get Baxter site registrant id\nprint(duckdb.sql(\"\"\"\nSELECT id, duns, name, registrant_id FROM site WHERE duns = '059140764'\n\"\"\").df())\n\n# All products of the same drug (LEVOFLOXACIN|INJ)\nprint(duckdb.sql(\"\"\"\nSELECT id, name, labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY id\n\"\"\").df())\n\n# Drugs one SUBSTITUTE step away from LEVOFLOXACIN|INJ\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Get Baxter site registrant id\nprint(duckdb.sql(\"\"\"\nSELECT id, duns, name, registrant_id FROM site WHERE duns = '059140764'\n\"\"\").df())\n\n# All products of the same drug (LEVOFLOXACIN|INJ)\nprint(duckdb.sql(\"\"\"\nSELECT id, name, labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY id\n\"\"\").df())\n\n# Drugs one SUBSTITUTE step away from LEVOFLOXACIN|INJ\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+    },
+    "rows": [
+     "           id       duns                           name registrant_id\n0  S059140764  059140764  Baxter Healthcare Corporation    R005083209\n"
+    ],
+    "rows_sha256": "693b225f040ab7744dc5204dd3b89848324ed167a06ac87d52ee45836189c31f",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 7\n    print(duckdb.sql(\"\"\"\n    ^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 7, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Ambiguous reference to column name \"id\" (use: 'product.id' or 'labeler.id')\n"
+   },
+   "ms": 8.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4317,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 21,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.52,
+   "calls": [
+    {
+     "id": "f6076b639",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"\"\"\nSELECT product.id, product.name, product.labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE product.drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY product.id\n\"\"\").df())\n\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"\"\"\nSELECT product.id, product.name, product.labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE product.drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY product.id\n\"\"\").df())\n\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"\"\"\nSELECT product.id, product.name, product.labeler_id, labeler.name AS labeler_name\nFROM product JOIN labeler ON labeler.id = product.labeler_id\nWHERE product.drug_id = 'LEVOFLOXACIN|INJ'\nORDER BY product.id\n\"\"\").df())\n\nprint(duckdb.sql(\"\"\"\nSELECT drug_a.id AS drug_a, drug_b.id AS drug_b, s.basis, s.atc4\nFROM substitute s\nJOIN drug drug_a ON drug_a.id = s.drug_id_a\nJOIN drug drug_b ON drug_b.id = s.drug_id_b\nWHERE s.drug_id_a = 'LEVOFLOXACIN|INJ' OR s.drug_id_b = 'LEVOFLOXACIN|INJ'\n\"\"\").df())"
+    },
+    "rows": [
+     "           id          name  labeler_id                    labeler_name\n0   0143-9315  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n1   0143-9316  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n2   0143-9317  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n3   0143-9720  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n4   0143-9721  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n5   0143-9722  Levofloxacin  L001230762  Hikma Pharmaceuticals USA Inc.\n6   0409-2220  Levofloxacin  L141588017                   Hospira, Inc.\n7   0409-3330  Levofloxacin  L141588017                   Hospira, Inc.\n8   0409-4444  Levofloxacin  L141588017                   Hospira, Inc.\n9   25021-132  Levofloxacin  L080579617          Sagent Pharmaceuticals\n10  36000-045  Levofloxacin  L005083209   Baxter Healthcare Corporation\n11  44567-435  Levofloxacin  L829274633           WG Critical Care, LLC\n12  44567-436  Levofloxacin  L829274633           WG Critical Care, LLC\n13  44567-437  Levofloxacin  L829274633           WG Critical Care, LLC\n14  55150-156  Levofloxacin  L968961354                    Eugia US LLC\n15  55150-157  Levofloxacin  L968961354                    Eugia US LLC\n16  55150-243  Levofloxacin  L968961354                    Eugia US LLC\n17  55150-244  Levofloxacin  L968961354                    Eugia US LLC\n18  55150-245  Levofloxacin  L968961354                    Eugia US LLC\n19  63323-355  Levofloxacin  L608775388         Fresenius Kabi USA, LLC\n20  68083-394  LEVOFLOXACIN  L918601238            Gland Pharma Limited\n21  68083-395  LEVOFLOXACIN  L918601238            Gland Pharma Limited\n22  68083-414  Levofloxacin  L918601238            Gland Pharma Limited\n23  68083-415  levofloxacin  L918601238            Gland Pharma Limited\n24  68083-416  levofloxacin  L918601238            Gland Pharma Limited\n              drug_a            drug_b basis   atc4\n0   DELAFLOXACIN|INJ  LEVOFLOXACIN|INJ  ATC4  J01MA\n1   LEVOFLOXACIN|INJ  MOXIFLOXACIN|INJ  ATC4  J01MA\n2  CIPROFLOXACIN|INJ  LEVOFLOXACIN|INJ  ATC4  J01MA\n"
+    ],
+    "rows_sha256": "dd41e95fbf85eeff410ddb6a730493faf2480c7caee790f262a99b4c28f7ea73"
+   },
+   "ms": 15.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5822,
+    "output_tokens": 431,
+    "reasoning_tokens_in_output": 152,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.75,
+   "calls": [
+    {
+     "id": "bfc891be3",
+     "name": "run_python",
+     "args": {
+      "code": "# Factories in force on 2024-09-26 for all same-drug (LEVOFLOXACIN|INJ) products\nq = \"\"\"\nSELECT m.product_id, p.name AS pname, l.name AS labeler,\n       m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'LEVOFLOXACIN|INJ'\n  AND p.id <> '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_string()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Factories in force on 2024-09-26 for all same-drug (LEVOFLOXACIN|INJ) products\nq = \"\"\"\nSELECT m.product_id, p.name AS pname, l.name AS labeler,\n       m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'LEVOFLOXACIN|INJ'\n  AND p.id <> '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_string()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Factories in force on 2024-09-26 for all same-drug (LEVOFLOXACIN|INJ) products\nq = \"\"\"\nSELECT m.product_id, p.name AS pname, l.name AS labeler,\n       m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date,\n       s.registrant_id, r.name AS registrant_name\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'LEVOFLOXACIN|INJ'\n  AND p.id <> '68083-415'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_string()\nprint(df)"
+    },
+    "rows": [
+     "   product_id         pname                         labeler     site_id       duns                                     site_name   from_date     to_date registrant_id                      registrant_name\n0   0143-9720  Levofloxacin  Hikma Pharmaceuticals USA Inc.  S452742943  452742943            HIKMA FARMACEUTICA (PORTUGAL), S.A  2019-03-29  9999-12-31    R452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A.\n1   0143-9721  Levofloxacin  Hikma Pharmaceuticals USA Inc.  S452742943  452742943            HIKMA FARMACEUTICA (PORTUGAL), S.A  2019-03-29  9999-12-31    R452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A.\n2   0143-9722  Levofloxacin  Hikma Pharmaceuticals USA Inc.  S452742943  452742943            HIKMA FARMACEUTICA (PORTUGAL), S.A  2019-03-29  9999-12-31    R452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A.\n3   0409-2220  Levofloxacin                   Hospira, Inc.  S681561866  681561866                            Infomed Fluids SRL  2024-05-20  2025-12-02    R681561866                   INFOMED FLUIDS SRL\n4   0409-3330  Levofloxacin                   Hospira, Inc.  S681561866  681561866                            Infomed Fluids SRL  2024-05-20  2025-12-02    R681561866                   INFOMED FLUIDS SRL\n5   0409-4444  Levofloxacin                   Hospira, Inc.  S681561866  681561866                            Infomed Fluids SRL  2024-05-20  2025-12-02    R681561866                   INFOMED FLUIDS SRL\n6   36000-045  Levofloxacin   Baxter Healthcare Corporation  S918603338  918603338  BAXTER PHARMACEUTICALS INDIA PRIVATE LIMITED  2024-06-06  2024-11-01    R005083209        Baxter Healthcare Corporation\n7   44567-435  Levofloxacin           WG Critical Care, LLC  S481732753  481732753                                  InfoRLife SA  2023-10-25  2025-02-06    R481732753                         InfoRLife SA\n8   44567-436  Levofloxacin           WG Critical Care, LLC  S481732753  481732753                                  InfoRLife SA  2023-10-25  2025-02-06    R481732753                         InfoRLife SA\n9   44567-437  Levofloxacin           WG Critical Care, LLC  S481732753  481732753                                  InfoRLife SA  2023-10-25  2025-02-06    R481732753                         InfoRLife SA\n10  55150-156  Levofloxacin                    Eugia US LLC  S650498244  650498244             EUGIA PHARMA SPECIALITIES LIMITED  2024-06-24  9999-12-31    R650804896    EUGIA Pharma Specialities Limited\n11  55150-157  Levofloxacin                    Eugia US LLC  S650498244  650498244             EUGIA PHARMA SPECIALITIES LIMITED  2024-06-24  9999-12-31    R650804896    EUGIA Pharma Specialities Limited\n12  55150-243  Levofloxacin                    Eugia US LLC  S650498244  650498244             EUGIA PHARMA SPECIALITIES LIMITED  2024-06-27  9999-12-31    R650804896    EUGIA Pharma Specialities Limited\n13  55150-244  Levofloxacin                    Eugia US LLC  S650498244  650498244             EUGIA PHARMA SPECIALITIES LIMITED  2024-06-27  9999-12-31    R650804896    EUGIA Pharma Specialities Limited\n14  55150-245  Levofloxacin                    Eugia US LLC  S650498244  650498244             EUGIA PHARMA SPECIALITIES LIMITED  2024-06-27  9999-12-31    R650804896    EUGIA Pharma Specialities Limited\n15  63323-355  Levofloxacin         Fresenius Kabi USA, LLC  S347747373  347747373                           HP Halden Pharma AS  2024-05-24  9999-12-31    R347747373                  HP Halden Pharma AS\n16  68083-394  LEVOFLOXACIN            Gland Pharma Limited  S918601238  918601238                          GLAND PHARMA LIMITED  2024-09-10  9999-12-31    R918601238                 GLAND PHARMA LIMITED\n17  68083-395  LEVOFLOXACIN            Gland Pharma Limited  S918601238  918601238                          GLAND PHARMA LIMITED  2024-09-10  9999-12-31    R918601238                 GLAND PHARMA LIMITED\n18  68083-414  Levofloxacin            Gland Pharma Limited  S918601238  918601238                          GLAND PHARMA LIMITED  2024-07-05  9999-12-31    R918601238                 GLAND PHARMA LIMITED\n19  68083-416  levofloxacin            Gland Pharma Limited  S918601238  918601238                          GLAND PHARMA LIMITED  2024-07-05  9999-12-31    R918601238                 GLAND PHARMA LIMITED\n"
+    ],
+    "rows_sha256": "984e493875150fc8f1d03631c6de328968f0ec3d8c8167faabeb293d6549c837"
+   },
+   "ms": 24.3,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8398,
+    "output_tokens": 5038,
+    "reasoning_tokens_in_output": 4358,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.95,
+   "calls": [
+    {
+     "id": "060e967bb",
+     "name": "run_python",
+     "args": {
+      "code": "# Full verification: qualifying independent sources for P=68083-415 on 2024-09-26\nP = '68083-415'\nD = '2024-09-26'\nP_sites = {'S918601238'}                     # P's factory on D\nP_regs  = {r for r in [q for q in duckdb.sql(f\"SELECT registrant_id FROM site WHERE id='{P_sites.pop()}'\").df()['registrant_id']]}\nP_regs = {'R918601238'}\nhit_sites = {r for r in duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id']}\nhit_regs = {'R005083209'}  # Baxter Healthcare Corporation\nforb_sites = P_sites | hit_sites\nforb_regs  = P_regs | hit_regs\nprint(\"forbidden sites:\", forb_sites, \"forbidden regs:\", forb_regs)\n\nq = f\"\"\"\nSELECT DISTINCT m.product_id, p.name, l.name AS labeler, p.drug_id\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\"\ncands = duckdb.sql(q).df()\n\n# group candidate factories per product\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.duns, s.registrant_id\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\ndef qualifies(pid):\n    fset = fact[fact.product_id == pid]\n    if len(fset) == 0:\n        return False, []\n    ok_sites = []\n    for _, row in fset.iterrows():\n        if row.site_id in forb_sites: return False, []\n        if row.registrant_id in forb_regs: return False, []\n        ok_sites.append(row.duns)\n    return True, ok_sites\n\nsame_drug = set(cands[cands.drug_id=='LEVOFLOXACIN|INJ'].product_id)\ntier = [p for p in same_drug if p != P]\nqual = []\ntier_detail = []\nfor pid in sorted(tier):\n    ok, sites = qualifies(pid)\n    tier_detail.append((pid, ok, sites))\n    if ok: qual.append((pid, sites))\nfor row in tier_detail: print(row)\nprint(\"QUALIFYING same-drug:\", qual)\n\n# products with no factory in force (excluded by requirement): check which same-drug have none\nprint(\"same-drug products total:\", len(tier))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Full verification: qualifying independent sources for P=68083-415 on 2024-09-26\nP = '68083-415'\nD = '2024-09-26'\nP_sites = {'S918601238'}                     # P's factory on D\nP_regs  = {r for r in [q for q in duckdb.sql(f\"SELECT registrant_id FROM site WHERE id='{P_sites.pop()}'\").df()['registrant_id']]}\nP_regs = {'R918601238'}\nhit_sites = {r for r in duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id']}\nhit_regs = {'R005083209'}  # Baxter Healthcare Corporation\nforb_sites = P_sites | hit_sites\nforb_regs  = P_regs | hit_regs\nprint(\"forbidden sites:\", forb_sites, \"forbidden regs:\", forb_regs)\n\nq = f\"\"\"\nSELECT DISTINCT m.product_id, p.name, l.name AS labeler, p.drug_id\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\"\ncands = duckdb.sql(q).df()\n\n# group candidate factories per product\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.duns, s.registrant_id\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\ndef qualifies(pid):\n    fset = fact[fact.product_id == pid]\n    if len(fset) == 0:\n        return False, []\n    ok_sites = []\n    for _, row in fset.iterrows():\n        if row.site_id in forb_sites: return False, []\n        if row.registrant_id in forb_regs: return False, []\n        ok_sites.append(row.duns)\n    return True, ok_sites\n\nsame_drug = set(cands[cands.drug_id=='LEVOFLOXACIN|INJ'].product_id)\ntier = [p for p in same_drug if p != P]\nqual = []\ntier_detail = []\nfor pid in sorted(tier):\n    ok, sites = qualifies(pid)\n    tier_detail.append((pid, ok, sites))\n    if ok: qual.append((pid, sites))\nfor row in tier_detail: print(row)\nprint(\"QUALIFYING same-drug:\", qual)\n\n# products with no factory in force (excluded by requirement): check which same-drug have none\nprint(\"same-drug products total:\", len(tier))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Full verification: qualifying independent sources for P=68083-415 on 2024-09-26\nP = '68083-415'\nD = '2024-09-26'\nP_sites = {'S918601238'}                     # P's factory on D\nP_regs  = {r for r in [q for q in duckdb.sql(f\"SELECT registrant_id FROM site WHERE id='{P_sites.pop()}'\").df()['registrant_id']]}\nP_regs = {'R918601238'}\nhit_sites = {r for r in duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id']}\nhit_regs = {'R005083209'}  # Baxter Healthcare Corporation\nforb_sites = P_sites | hit_sites\nforb_regs  = P_regs | hit_regs\nprint(\"forbidden sites:\", forb_sites, \"forbidden regs:\", forb_regs)\n\nq = f\"\"\"\nSELECT DISTINCT m.product_id, p.name, l.name AS labeler, p.drug_id\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN labeler l ON l.id = p.labeler_id\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\"\ncands = duckdb.sql(q).df()\n\n# group candidate factories per product\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.duns, s.registrant_id\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\ndef qualifies(pid):\n    fset = fact[fact.product_id == pid]\n    if len(fset) == 0:\n        return False, []\n    ok_sites = []\n    for _, row in fset.iterrows():\n        if row.site_id in forb_sites: return False, []\n        if row.registrant_id in forb_regs: return False, []\n        ok_sites.append(row.duns)\n    return True, ok_sites\n\nsame_drug = set(cands[cands.drug_id=='LEVOFLOXACIN|INJ'].product_id)\ntier = [p for p in same_drug if p != P]\nqual = []\ntier_detail = []\nfor pid in sorted(tier):\n    ok, sites = qualifies(pid)\n    tier_detail.append((pid, ok, sites))\n    if ok: qual.append((pid, sites))\nfor row in tier_detail: print(row)\nprint(\"QUALIFYING same-drug:\", qual)\n\n# products with no factory in force (excluded by requirement): check which same-drug have none\nprint(\"same-drug products total:\", len(tier))"
+    },
+    "rows": [
+     "forbidden sites: {'S059140764'} forbidden regs: {'R918601238', 'R005083209'}\n('0143-9720', True, ['452742943'])\n('0143-9721', True, ['452742943'])\n('0143-9722', True, ['452742943'])\n('0409-2220', True, ['681561866'])\n('0409-3330', True, ['681561866'])\n('0409-4444', True, ['681561866'])\n('36000-045', False, [])\n('44567-435', True, ['481732753'])\n('44567-436', True, ['481732753'])\n('44567-437', True, ['481732753'])\n('55150-156', True, ['650498244'])\n('55150-157', True, ['650498244'])\n('55150-243', True, ['650498244'])\n('55150-244', True, ['650498244'])\n('55150-245', True, ['650498244'])\n('63323-355', True, ['347747373'])\n('68083-394', False, [])\n('68083-395', False, [])\n('68083-414', False, [])\n('68083-416', False, [])\nQUALIFYING same-drug: [('0143-9720', ['452742943']), ('0143-9721', ['452742943']), ('0143-9722', ['452742943']), ('0409-2220', ['681561866']), ('0409-3330', ['681561866']), ('0409-4444', ['681561866']), ('44567-435', ['481732753']), ('44567-436', ['481732753']), ('44567-437', ['481732753']), ('55150-156', ['650498244']), ('55150-157', ['650498244']), ('55150-243', ['650498244']), ('55150-244', ['650498244']), ('55150-245', ['650498244']), ('63323-355', ['347747373'])]\nsame-drug products total: 20\n"
+    ],
+    "rows_sha256": "a08e7b895d9204dc6f2746d4296d04d5233bb615e12c3f8095d89f0640b1f74e"
+   },
+   "ms": 53.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 10726,
+    "output_tokens": 4404,
+    "reasoning_tokens_in_output": 3696,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 60.93,
+   "calls": [
+    {
+     "id": "520bca48a",
+     "name": "run_python",
+     "args": {
+      "code": "# Correct forbidden set and \"nearest\" ordering check\nD = '2024-09-26'\nP_sites = set(duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='68083-415' AND from_date<='{D}' AND '{D}'<to_date\").df()['site_id'])\nP_regs  = set(duckdb.sql(f\"\"\"SELECT s.registrant_id FROM made_at m JOIN site s ON s.id=m.site_id\n                                WHERE m.product_id='68083-415' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df()['registrant_id'])\nhit_sites = set(duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id'])\nhit_regs  = set(duckdb.sql(\"\"\"SELECT s.registrant_id FROM event_hit eh JOIN site s ON s.id=eh.site_id WHERE eh.event_id='helene-2024'\"\"\").df()['registrant_id'])\nforb_sites = P_sites | hit_sites\nforb_regs = P_regs | hit_regs\nprint(\"P sites\", P_sites, \"P regs\", P_regs)\nprint(\"forb sites\", forb_sites, \"forb regs\", forb_regs)\n\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\nsame_drug = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='LEVOFLOXACIN|INJ'\").df()['id']) - {'68083-415'}\nqual = {}\nfor pid in sorted(same_drug):\n    fset = fact[fact.product_id==pid]\n    if len(fset)==0: continue\n    if any(r.site_id in forb_sites or r.registrant_id in forb_regs for r in fset.itertuples()):\n        continue\n    qual[pid] = list(fset.site_id)\nprint(\"qualifying same-drug products:\", qual)\n\ndef num(ndc):\n    lab, prod = ndc.split('-')\n    return int(lab)*10000 + int(prod)\ntarget = num('68083-415')\nranked = sorted(qual, key=lambda x: (abs(num(x)-target), x))\nprint(\"ranked by NDC distance:\", ranked)\nw = ranked[0]\nprint(\"WINNER:\", w, qual[w])\nprint(duckdb.sql(f\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, r.name AS registrant, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{w}' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Correct forbidden set and \"nearest\" ordering check\nD = '2024-09-26'\nP_sites = set(duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='68083-415' AND from_date<='{D}' AND '{D}'<to_date\").df()['site_id'])\nP_regs  = set(duckdb.sql(f\"\"\"SELECT s.registrant_id FROM made_at m JOIN site s ON s.id=m.site_id\n                                WHERE m.product_id='68083-415' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df()['registrant_id'])\nhit_sites = set(duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id'])\nhit_regs  = set(duckdb.sql(\"\"\"SELECT s.registrant_id FROM event_hit eh JOIN site s ON s.id=eh.site_id WHERE eh.event_id='helene-2024'\"\"\").df()['registrant_id'])\nforb_sites = P_sites | hit_sites\nforb_regs = P_regs | hit_regs\nprint(\"P sites\", P_sites, \"P regs\", P_regs)\nprint(\"forb sites\", forb_sites, \"forb regs\", forb_regs)\n\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\nsame_drug = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='LEVOFLOXACIN|INJ'\").df()['id']) - {'68083-415'}\nqual = {}\nfor pid in sorted(same_drug):\n    fset = fact[fact.product_id==pid]\n    if len(fset)==0: continue\n    if any(r.site_id in forb_sites or r.registrant_id in forb_regs for r in fset.itertuples()):\n        continue\n    qual[pid] = list(fset.site_id)\nprint(\"qualifying same-drug products:\", qual)\n\ndef num(ndc):\n    lab, prod = ndc.split('-')\n    return int(lab)*10000 + int(prod)\ntarget = num('68083-415')\nranked = sorted(qual, key=lambda x: (abs(num(x)-target), x))\nprint(\"ranked by NDC distance:\", ranked)\nw = ranked[0]\nprint(\"WINNER:\", w, qual[w])\nprint(duckdb.sql(f\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, r.name AS registrant, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{w}' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Correct forbidden set and \"nearest\" ordering check\nD = '2024-09-26'\nP_sites = set(duckdb.sql(f\"SELECT site_id FROM made_at WHERE product_id='68083-415' AND from_date<='{D}' AND '{D}'<to_date\").df()['site_id'])\nP_regs  = set(duckdb.sql(f\"\"\"SELECT s.registrant_id FROM made_at m JOIN site s ON s.id=m.site_id\n                                WHERE m.product_id='68083-415' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df()['registrant_id'])\nhit_sites = set(duckdb.sql(\"SELECT site_id FROM event_hit WHERE event_id='helene-2024'\").df()['site_id'])\nhit_regs  = set(duckdb.sql(\"\"\"SELECT s.registrant_id FROM event_hit eh JOIN site s ON s.id=eh.site_id WHERE eh.event_id='helene-2024'\"\"\").df()['registrant_id'])\nforb_sites = P_sites | hit_sites\nforb_regs = P_regs | hit_regs\nprint(\"P sites\", P_sites, \"P regs\", P_regs)\nprint(\"forb sites\", forb_sites, \"forb regs\", forb_regs)\n\nfact = duckdb.sql(f\"\"\"\nSELECT DISTINCT m.product_id, m.site_id, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.from_date <= '{D}' AND '{D}' < m.to_date\n\"\"\").df()\n\nsame_drug = set(duckdb.sql(\"SELECT id FROM product WHERE drug_id='LEVOFLOXACIN|INJ'\").df()['id']) - {'68083-415'}\nqual = {}\nfor pid in sorted(same_drug):\n    fset = fact[fact.product_id==pid]\n    if len(fset)==0: continue\n    if any(r.site_id in forb_sites or r.registrant_id in forb_regs for r in fset.itertuples()):\n        continue\n    qual[pid] = list(fset.site_id)\nprint(\"qualifying same-drug products:\", qual)\n\ndef num(ndc):\n    lab, prod = ndc.split('-')\n    return int(lab)*10000 + int(prod)\ntarget = num('68083-415')\nranked = sorted(qual, key=lambda x: (abs(num(x)-target), x))\nprint(\"ranked by NDC distance:\", ranked)\nw = ranked[0]\nprint(\"WINNER:\", w, qual[w])\nprint(duckdb.sql(f\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, r.name AS registrant, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE m.product_id='{w}' AND m.from_date<='{D}' AND '{D}'<m.to_date\"\"\").df())"
+    },
+    "rows": [
+     "P sites {'S918601238'} P regs {'R918601238'}\nforb sites {'S918601238', 'S059140764'} forb regs {'R918601238', 'R005083209'}\nqualifying same-drug products: {'0143-9720': ['S452742943'], '0143-9721': ['S452742943'], '0143-9722': ['S452742943'], '0409-2220': ['S681561866'], '0409-3330': ['S681561866'], '0409-4444': ['S681561866'], '44567-435': ['S481732753'], '44567-436': ['S481732753'], '44567-437': ['S481732753'], '55150-156': ['S650498244'], '55150-157': ['S650498244'], '55150-243': ['S650498244'], '55150-244': ['S650498244'], '55150-245': ['S650498244'], '63323-355': ['S347747373']}\nranked by NDC distance: ['63323-355', '55150-245', '55150-244', '55150-243', '55150-157', '55150-156', '44567-437', '44567-436', '44567-435', '0409-4444', '0409-3330', '0409-2220', '0143-9722', '0143-9721', '0143-9720']\nWINNER: 63323-355 ['S347747373']\n  product_id       duns                 site           registrant   from_date     to_date                            ops\n0  63323-355  347747373  HP Halden Pharma AS  HP Halden Pharma AS  2024-05-24  9999-12-31  [analysis, manufacture, pack]\n"
+    ],
+    "rows_sha256": "65f389d5e63fd12db1504d9f514f6bd523a1be2175e6cd14409f37d60372ccb8"
+   },
+   "ms": 69.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nVerification complete. Summary of evidence:\n\n- **P = 68083-415** (Gland Pharma levofloxacin injection): the factory in the label valid on 2024-09-26 is **S918601238** (GLAND PHARMA LIMITED), registrant R918601238.\n- **Event helene-2024** (2024-09-26) affects **S059140764** (Baxter North Cove, Marion, NC), whose registrant is **R005083209** (Baxter Healthcare Corporation).\n- Excluded zones: factories {S918601238, S059140764} and registrants {R918601238, R005083209}.\n- Products of the same drug (LEVOFLOXACIN|INJ) that have factories valid on 2024-09-26 and completely avoid these: Hikma 0143-9720/9721/9722 (452742943), Hospira 0409-2220/3330/4444 (681561866), WG Critical Care 44567-435/436/437 (481732753), Eugia 55150-156/157/243/244/245 (650498244), Fresenius Kabi **63323-355** (347747373, HP Halden Pharma AS, manufacturing + analysis + packaging). Since there are independent sources at the same-drug tier, no substitution is needed.\n- Excluded: Baxter 36000-045 (factory is registered by the affected Baxter Healthcare Corporation) and Gland's own 68083-* NDCs (identical factory S918601238).\n- Nearest by NDC: |63323\u221268083| = 4760 < |68083\u221255150| = 12933 \u2192 **63323-355**.\n\n",
+   "usage": {
+    "input_tokens": 12972,
+    "output_tokens": 1664,
+    "reasoning_tokens_in_output": 843,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 497.65,
+   "calls": [
+    {
+     "id": "d973f8aac",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 68083-415 on 2024-09-26 avoiding the Hurricane Helene-hit site is 63323-355 (levofloxacin, Fresenius Kabi USA, LLC), made at HP Halden Pharma AS (DUNS 347747373), registered by HP Halden Pharma AS, in force since 2024-05-24.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63323-355"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "63323-355",
+       "68083-415",
+       "347747373",
+       "918601238",
+       "059140764"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 68083-415 on 2024-09-26 avoiding the Hurricane Helene-hit site is 63323-355 (levofloxacin, Fresenius Kabi USA, LLC), made at HP Halden Pharma AS (DUNS 347747373), registered by HP Halden Pharma AS, in force since 2024-05-24.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63323-355"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "63323-355",
+   "68083-415",
+   "347747373",
+   "918601238",
+   "059140764"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 50182,
+  "output_tokens": 14692,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "test-N01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 603.24,
+ "backoff_wait_s": 589.0,
+ "cost_usd": 0.07157126,
+ "score": {
+  "qid": "test-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "LEVOFLOXACIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 50182,
+  "output_tokens": 14692,
+  "cost_usd": 0.07157126,
+  "wall_s": 603.24
+ }
+}

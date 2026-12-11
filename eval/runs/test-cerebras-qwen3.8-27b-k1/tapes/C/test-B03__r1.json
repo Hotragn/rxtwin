@@ -1,0 +1,195 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70771-1685 (Zydus Lifesciences Limited). Would product 70710-1839 (Zydus Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 70771-1685 and candidate 70710-1839 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:06:56+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1904,
+    "output_tokens": 539,
+    "reasoning_tokens_in_output": 401,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.73,
+   "calls": [
+    {
+     "id": "3a754295c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name as labeler_name, p.drug_id, d.name as drug_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id LEFT JOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('70771-1685','70710-1839')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name as labeler_name, p.drug_id, d.name as drug_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id LEFT JOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('70771-1685','70710-1839')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name as labeler_name, p.drug_id, d.name as drug_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id LEFT JOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('70771-1685','70710-1839')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "           id        name     generic  labeler_id                    labeler_name         drug_id   drug_name\n0  70710-1839  Nelarabine  Nelarabine  L156861945  Zydus Pharmaceuticals USA Inc.  NELARABINE|INJ  NELARABINE\n1  70771-1685  Nelarabine  Nelarabine  L918596198      Zydus Lifesciences Limited  NELARABINE|INJ  NELARABINE\n"
+    ],
+    "rows_sha256": "dfa01a7410b6d1d4e72c2d782746f362d71ee74972c64df18ee2c1661918e8a3"
+   },
+   "ms": 13.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are nelarabine (same drug). Now let me find the current factories for each product (label in force on 2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 2395,
+    "output_tokens": 345,
+    "reasoning_tokens_in_output": 93,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "d3b180ef0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, m.version, m.from_date, m.to_date, m.ops,\n       r.id as reg_id, r.duns as reg_duns, r.name as reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('70771-1685','70710-1839')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, m.version, m.from_date, m.to_date, m.ops,\n       r.id as reg_id, r.duns as reg_duns, r.name as reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('70771-1685','70710-1839')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, s.country, m.version, m.from_date, m.to_date, m.ops,\n       r.id as reg_id, r.duns as reg_duns, r.name as reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('70771-1685','70710-1839')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.product_id, m.site_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   product_id     site_id       duns                        name country  version   from_date     to_date                      ops      reg_id   reg_duns                    reg_name  masked\n0  70710-1839  S650348852  650348852  Zydus Lifesciences Limited     IND        5  2025-04-18  9999-12-31  [analysis, manufacture]  R650348852  650348852  Zydus Lifesciences Limited   False\n1  70771-1685  S650348852  650348852  Zydus Lifesciences Limited     IND        2  2022-11-22  9999-12-31  [analysis, manufacture]  R650348852  650348852  Zydus Lifesciences Limited   False\n"
+    ],
+    "rows_sha256": "09896dd59a180918dabbbdd2d44729664e1285d85bed4c23850959d0d7e8fb69"
+   },
+   "ms": 14.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels (in force today, 2026-12-10) name exactly one factory each, and it's the same site:\n\n- 70771-1685 (Zydus Lifesciences Limited): factory DUNS 650348852 (Zydus Lifesciences Limited, India), registrant Zydus Lifesciences Limited\n- 70710-1839 (Zydus Pharmaceuticals USA Inc.): factory DUNS 650348852 (same site), same registrant\n\nBoth labels name a factory, and they share factory 650348852 \u2192 the first applicable verdict is SAME_PLANT. Therefore 70710-1839 is not an independent backup today \u2014 it is made at the very same plant named on 70771-1685's label.\n\n",
+   "usage": {
+    "input_tokens": 3198,
+    "output_tokens": 840,
+    "reasoning_tokens_in_output": 414,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.8,
+   "calls": [
+    {
+     "id": "acfd007e0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 70710-1839 would not be an independent backup today. Both products' current labels name the same single factory, Zydus Lifesciences Limited (DUNS 650348852), so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "70771-1685",
+       "70710-1839",
+       "650348852"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70771-1685",
+       "70710-1839",
+       "650348852"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 70710-1839 would not be an independent backup today. Both products' current labels name the same single factory, Zydus Lifesciences Limited (DUNS 650348852), so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "70771-1685",
+   "70710-1839",
+   "650348852"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70771-1685",
+   "70710-1839",
+   "650348852"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7497,
+  "output_tokens": 1724,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.14,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.00999079,
+ "score": {
+  "qid": "test-B03",
+  "pattern": "B_backup_verdict",
+  "cluster": "NELARABINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7497,
+  "output_tokens": 1724,
+  "cost_usd": 0.00999079,
+  "wall_s": 11.14
+ }
+}

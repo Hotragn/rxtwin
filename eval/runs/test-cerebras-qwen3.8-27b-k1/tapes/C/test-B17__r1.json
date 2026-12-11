@@ -1,0 +1,222 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0641-6142 (Hikma Pharmaceuticals USA Inc.). Would product 0781-9226 (Sandoz Inc) be an independent backup on 2023-07-19? Give the backup verdict for current product 0641-6142 and candidate 0781-9226 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:58:08+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1919,
+    "output_tokens": 1672,
+    "reasoning_tokens_in_output": 1369,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.07,
+   "calls": [
+    {
+     "id": "a646aed44",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('0641-6142','0781-9226');\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    },
+    {
+     "id": "302dfe5c9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.id AS site_id, s.duns, s.name AS site_name, s.country,\n       s.registrant_id, r.name AS registrant, r.masked,\n       ma.from_date, ma.to_date, ma.version, ma.setid, ma.ops\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id IN ('0641-6142','0781-9226'), ma2 as (SELECT 1);\n\"\"\"\ntry:\n    print(duckdb.sql(q).df().to_string())\nexcept Exception as e:\n    print(\"ERR\", e)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('0641-6142','0781-9226');\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('0641-6142','0781-9226');\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "          id                         name            drug_id                         labeler\n0  0641-6142  Phenylephrine Hydrochloride  PHENYLEPHRINE|INJ  Hikma Pharmaceuticals USA Inc.\n1  0781-9226  Phenylephrine Hydrochloride  PHENYLEPHRINE|INJ                      Sandoz Inc\n"
+    ],
+    "rows_sha256": "ed678b9909e405b6ef747026ffc20d4b39d37c908b371c1eca844fa7b700c780"
+   },
+   "ms": 17.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.id AS site_id, s.duns, s.name AS site_name, s.country,\n       s.registrant_id, r.name AS registrant, r.masked,\n       ma.from_date, ma.to_date, ma.version, ma.setid, ma.ops\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id IN ('0641-6142','0781-9226'), ma2 as (SELECT 1);\n\"\"\"\ntry:\n    print(duckdb.sql(q).df().to_string())\nexcept Exception as e:\n    print(\"ERR\", e)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.id AS site_id, s.duns, s.name AS site_name, s.country,\n       s.registrant_id, r.name AS registrant, r.masked,\n       ma.from_date, ma.to_date, ma.version, ma.setid, ma.ops\nFROM made_at ma\nJOIN site s ON ma.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE ma.product_id IN ('0641-6142','0781-9226'), ma2 as (SELECT 1);\n\"\"\"\ntry:\n    print(duckdb.sql(q).df().to_string())\nexcept Exception as e:\n    print(\"ERR\", e)"
+    },
+    "rows": [
+     "ERR Parser Error: syntax error at or near \",\"\n\nLINE 8: WHERE ma.product_id IN ('0641-6142','0781-9226'), ma2 as (SELECT 1);\n                                                        ^\n"
+    ],
+    "rows_sha256": "d105740eafbf5927a15a8153f8dda05d8a97ea525748e4b78655522c9526b011"
+   },
+   "ms": 1.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are the same drug (PHENYLEPHRINE|INJ). Now let me get the factory (MADE_AT) links in force on 2023-07-19 and currently.\n\n",
+   "usage": {
+    "input_tokens": 2819,
+    "output_tokens": 734,
+    "reasoning_tokens_in_output": 342,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.68,
+   "calls": [
+    {
+     "id": "10089fd72",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nimport pandas as pd\nq = \"\"\"\nWITH links AS (\n  SELECT product_id, site_id,\n         CASE WHEN from_date <= '2023-07-19' AND '2023-07-19' < to_date THEN 1 ELSE 0 END AS on_2023,\n         CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS on_today,\n         from_date, to_date, version, setid, ops\n  FROM made_at\n  WHERE product_id IN ('0641-6142','0781-9226')\n)\nSELECT l.product_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS registrant, r.masked, l.on_2023, l.on_today, l.from_date, l.to_date, l.version, l.ops\nFROM links l\nJOIN site s ON l.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nORDER BY l.product_id, s.duns, l.from_date;\n\"\"\"\ndf = duckdb.sql(q).df()\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nimport pandas as pd\nq = \"\"\"\nWITH links AS (\n  SELECT product_id, site_id,\n         CASE WHEN from_date <= '2023-07-19' AND '2023-07-19' < to_date THEN 1 ELSE 0 END AS on_2023,\n         CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS on_today,\n         from_date, to_date, version, setid, ops\n  FROM made_at\n  WHERE product_id IN ('0641-6142','0781-9226')\n)\nSELECT l.product_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS registrant, r.masked, l.on_2023, l.on_today, l.from_date, l.to_date, l.version, l.ops\nFROM links l\nJOIN site s ON l.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nORDER BY l.product_id, s.duns, l.from_date;\n\"\"\"\ndf = duckdb.sql(q).df()\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nimport pandas as pd\nq = \"\"\"\nWITH links AS (\n  SELECT product_id, site_id,\n         CASE WHEN from_date <= '2023-07-19' AND '2023-07-19' < to_date THEN 1 ELSE 0 END AS on_2023,\n         CASE WHEN from_date <= '2026-12-10' AND '2026-12-10' < to_date THEN 1 ELSE 0 END AS on_today,\n         from_date, to_date, version, setid, ops\n  FROM made_at\n  WHERE product_id IN ('0641-6142','0781-9226')\n)\nSELECT l.product_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS registrant, r.masked, l.on_2023, l.on_today, l.from_date, l.to_date, l.version, l.ops\nFROM links l\nJOIN site s ON l.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nORDER BY l.product_id, s.duns, l.from_date;\n\"\"\"\ndf = duckdb.sql(q).df()\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id       duns                          site_name country registrant_id                         registrant  masked  on_2023  on_today   from_date     to_date  version                                              ops\n0  0641-6142  946499746     Hikma Pharmaceuticals USA Inc.     USA    R946499746     Hikma Pharmaceuticals USA Inc.   False        1         0  2023-04-13  2024-04-10       11                   [analysis, label, manufacture]\n1  0641-6142  946499746     Hikma Pharmaceuticals USA Inc.     USA    R946499746     Hikma Pharmaceuticals USA Inc.   False        0         0  2024-04-10  2026-08-20       12                   [analysis, label, manufacture]\n2  0641-6142  946499746     Hikma Pharmaceuticals USA Inc.     USA    R946499746     Hikma Pharmaceuticals USA Inc.   False        0         1  2026-08-20  9999-12-31       13                   [analysis, label, manufacture]\n3  0781-9226  242254227  Delpharm Boucherville Canada Inc.     CAN    R242254227  Delpharm Boucherville Canada Inc.   False        1         1  2022-10-18  9999-12-31        3  [analysis, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "13f7bb709742b22cb6fb38659da68e4274bd623b03687f914275d594a8fe3d80"
+   },
+   "ms": 35.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products are factories for the same drug (PHENYLEPHRINE|INJ), and both have valid labels on 2023-07-19:\n\n- **0641-6142 (Hikma)** \u2014 valid on 2023-07-19 (version 11, 2023-04-13 \u2192 2024-04-10): manufacturing facility DUNS **946499746** (Hikma Pharmaceuticals USA Inc., USA), registrant R946499746.\n- **0781-9226 (Sandoz)** \u2014 valid on 2023-07-19 (version 3, 2022-10-18 \u2192 current): manufacturing facility DUNS **242254227** (Delpharm Boucherville Canada Inc., Canada), registrant R242254227.\n\nVerdict check for 2023-07-19:\n1. UNKNOWN? No \u2014 labels for both products list manufacturing facilities.\n2. SAME_PLANT? No \u2014 946499746 \u2260 242254227, no overlap.\n3. SAME_REGISTRANT? No \u2014 the registrants differ (R946499746 vs. R242254227).\n4. \u2192 **NO_SHARED_SOURCE**.\n\nIn other words, 0781-9226 does not share any manufacturing facility or registrant with 0641-6142 \u2014 it's the most standalone backup option available for this drug.\n\n",
+   "usage": {
+    "input_tokens": 4067,
+    "output_tokens": 1540,
+    "reasoning_tokens_in_output": 849,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.13,
+   "calls": [
+    {
+     "id": "4773e126c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes - on 2023-07-19, product 0641-6142 (Hikma) was made only at site DUNS 946499746 (Hikma Pharmaceuticals USA Inc., registrant R946499746), while candidate 0781-9226 (Sandoz) was made only at site DUNS 242254227 (Delpharm Boucherville Canada Inc., registrant R242254227). No shared factory and no shared registrant, so the backup verdict is NO_SHARED_SOURCE - the most independent backup.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0641-6142",
+       "0781-9226"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0641-6142",
+       "0781-9226",
+       "946499746",
+       "242254227"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes - on 2023-07-19, product 0641-6142 (Hikma) was made only at site DUNS 946499746 (Hikma Pharmaceuticals USA Inc., registrant R946499746), while candidate 0781-9226 (Sandoz) was made only at site DUNS 242254227 (Delpharm Boucherville Canada Inc., registrant R242254227). No shared factory and no shared registrant, so the backup verdict is NO_SHARED_SOURCE - the most independent backup.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0641-6142",
+   "0781-9226"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0641-6142",
+   "0781-9226",
+   "946499746",
+   "242254227"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8805,
+  "output_tokens": 3946,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B17",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.94,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.014596490000000002,
+ "score": {
+  "qid": "test-B17",
+  "pattern": "B_backup_verdict",
+  "cluster": "PHENYLEPHRINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 8805,
+  "output_tokens": 3946,
+  "cost_usd": 0.014596490000000002,
+  "wall_s": 2.94
+ }
+}

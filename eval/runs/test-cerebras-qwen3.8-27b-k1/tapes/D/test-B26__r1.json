@@ -1,0 +1,417 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-371 (Fresenius Kabi USA, LLC). Would product 69448-025 (Accord BioPharma Inc.) be an independent backup today? Give the backup verdict for current product 65219-371 and candidate 69448-025 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:04:16+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2485,
+    "output_tokens": 816,
+    "reasoning_tokens_in_output": 561,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.75,
+   "calls": [
+    {
+     "id": "accba808c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-371'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+     }
+    },
+    {
+     "id": "2ae637605",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-371'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-371'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "prod",
+     "name",
+     "duns",
+     "site",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "prod": "65219-371",
+      "name": "STIMUFEND",
+      "duns": "964475045",
+      "site": "Fresenius Kabi, USA LLC",
+      "m.setid": "b44bcb82-7e60-4dab-a658-115bdf5c053c",
+      "m.version": 4,
+      "m.from": "2023-10-26",
+      "m.to": "9999-12-31"
+     },
+     {
+      "prod": "65219-371",
+      "name": "STIMUFEND",
+      "duns": "437803088",
+      "site": "Merck Serono SPA",
+      "m.setid": "b44bcb82-7e60-4dab-a658-115bdf5c053c",
+      "m.version": 4,
+      "m.from": "2023-10-26",
+      "m.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "915e406e1e56ac7b1a86d689be430392f281346e2dda0df1c6130c6a202471e5"
+   },
+   "ms": 8.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id AS prod, p.name AS name, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "prod",
+     "name",
+     "duns",
+     "site",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nProduct 65219-371 has two current factories. Now let me verify whether 69448-025 exists and what its label looks like.\n\n",
+   "usage": {
+    "input_tokens": 3491,
+    "output_tokens": 314,
+    "reasoning_tokens_in_output": 118,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.42,
+   "calls": [
+    {
+     "id": "ce95667f0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69448-025'}) RETURN p.id AS prod, p.name AS name, p.generic, p.setid, p.route, p.dosage_form"
+     }
+    },
+    {
+     "id": "08c9ee5e7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69448-025'}) RETURN p.id AS prod, p.name AS name, p.generic, p.setid, p.route, p.dosage_form"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69448-025'}) RETURN p.id AS prod, p.name AS name, p.generic, p.setid, p.route, p.dosage_form",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "prod",
+     "name",
+     "p.generic",
+     "p.setid",
+     "p.route",
+     "p.dosage_form"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "prod": "69448-025",
+      "name": "UDENYCA",
+      "p.generic": "pegfilgrastim-cbqv",
+      "p.setid": "77a8576f-b91e-42ce-b613-2fa3c3d4a571",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION"
+     }
+    ],
+    "rows_sha256": "bdb9cb834c0d619a1f68ecaad5974ce9f12868899857b861c836d748e8de8db8"
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69448-025'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n69448-025 exists (Udenyca). Let me check if it has any factory links at all, in any version, or only OTHER_OP sites.\n\n",
+   "usage": {
+    "input_tokens": 4171,
+    "output_tokens": 228,
+    "reasoning_tokens_in_output": 101,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "de1df3cf5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN labels(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN labels(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN labels(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: Type mismatch: expected Node but was Relationship",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4428,
+    "output_tokens": 112,
+    "reasoning_tokens_in_output": 23,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.35,
+   "calls": [
+    {
+     "id": "adf03441b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN type(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN type(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '69448-025'})-[m]->(s:Site) RETURN type(m) AS rel, s.duns AS duns, s.name AS site, m.setid, m.version, m.from, m.to, m.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "rel",
+     "duns",
+     "site",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "m.ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n69448-025 has no site links at all in the graph \u2014 its FDA label names no factory (no MADE_AT or OTHER_OP). Per the backup check order, that makes the verdict UNKNOWN.\n\n",
+   "usage": {
+    "input_tokens": 4731,
+    "output_tokens": 521,
+    "reasoning_tokens_in_output": 205,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.66,
+   "calls": [
+    {
+     "id": "334c3c2a4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. The current label (as of today, 2026-12-10) of candidate 69448-025 (Udenyca, Accord BioPharma Inc.) names no factory, so the backup check stops at the first step and results in UNKNOWN. (Current product 65219-371 lists factories 964475045 and 437803088, but they cannot be compared because the candidate names none.)",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "65219-371",
+       "69448-025"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "964475045",
+       "437803088"
+      ],
+      "unknown_reason": "Candidate 69448-025's label in force today names no factory, so no independence comparison can be made."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. The current label (as of today, 2026-12-10) of candidate 69448-025 (Udenyca, Accord BioPharma Inc.) names no factory, so the backup check stops at the first step and results in UNKNOWN. (Current product 65219-371 lists factories 964475045 and 437803088, but they cannot be compared because the candidate names none.)",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "65219-371",
+   "69448-025"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "964475045",
+   "437803088"
+  ],
+  "unknown_reason": "Candidate 69448-025's label in force today names no factory, so no independence comparison can be made."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 19306,
+  "output_tokens": 1991,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 1,
+ "qid": "test-B26",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 41.69,
+ "backoff_wait_s": 39.0,
+ "cost_usd": 0.02207953,
+ "score": {
+  "qid": "test-B26",
+  "pattern": "B_backup_verdict",
+  "cluster": "PEGFILGRASTIM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 6,
+  "tool_errors": 1,
+  "input_tokens": 19306,
+  "output_tokens": 1991,
+  "cost_usd": 0.02207953,
+  "wall_s": 41.69
+ }
+}

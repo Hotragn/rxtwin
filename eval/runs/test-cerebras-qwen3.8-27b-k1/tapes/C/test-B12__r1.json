@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68462-622 (GLENMARK PHARMACEUTICALS INC., USA). Would product 68083-461 (Gland Pharma Limited) be an independent backup on 2024-09-26? Give the backup verdict for current product 68462-622 and candidate 68083-461 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:39:53+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1925,
+    "output_tokens": 367,
+    "reasoning_tokens_in_output": 214,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.48,
+   "calls": [
+    {
+     "id": "7304f8782",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncon = duckdb\nq = con.sql(\"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, p.setid\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('68462-622','68083-461')\n\"\"\").df()\nprint(q)\nprint(con.sql(\"SELECT * FROM drug WHERE id LIKE '%HES%' OR name LIKE '%ruxolitinib%' OR short\").df().head(20))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncon = duckdb\nq = con.sql(\"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, p.setid\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('68462-622','68083-461')\n\"\"\").df()\nprint(q)\nprint(con.sql(\"SELECT * FROM drug WHERE id LIKE '%HES%' OR name LIKE '%ruxolitinib%' OR short\").df().head(20))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncon = duckdb\nq = con.sql(\"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, p.setid\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('68462-622','68083-461')\n\"\"\").df()\nprint(q)\nprint(con.sql(\"SELECT * FROM drug WHERE id LIKE '%HES%' OR name LIKE '%ruxolitinib%' OR short\").df().head(20))"
+    },
+    "rows": [
+     "          id                 name              generic                             labeler           drug_id                                 setid\n0  68083-461  Fosphenytoin sodium  Fosphenytoin sodium                Gland Pharma Limited  FOSPHENYTOIN|INJ  49b08648-6a83-42c7-ae7b-80c29f2534fc\n1  68462-622  Fosphenytoin sodium  Fosphenytoin sodium  GLENMARK PHARMACEUTICALS INC., USA  FOSPHENYTOIN|INJ  a0def32c-e693-43e5-9509-0cef9642441c\n                                                                                 id                                                                             name form_class  short  \\\n0   ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC...  ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC...        INJ   True   \n1   ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLY...  ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLY...        INJ   True   \n2   ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HI...  ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HI...        INJ   True   \n3   ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + I...  ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + I...        INJ   True   \n4   ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + I...  ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + I...        INJ   True   \n5   ALANINE + ARGININE + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE HYD...  ALANINE + ARGININE + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE HYD...        INJ   True   \n6                                                            ALGLUCOSIDASE ALFA|INJ                                                               ALGLUCOSIDASE ALFA        INJ   True   \n7                                                                      ATROPINE|INJ                                                                         ATROPINE        INJ   True   \n8                                                                   AZACITIDINE|INJ                                                                      AZACITIDINE        INJ   True   \n9                                                                   BICARBONATE|INJ                                                                      BICARBONATE        INJ   True   \n10                                                    BUPIVACAINE + EPINEPHRINE|INJ                                                        BUPIVACAINE + EPINEPHRINE        INJ   True   \n11                                                                  BUPIVACAINE|INJ                                                                      BUPIVACAINE        INJ   True   \n12                                                                  CARBOPLATIN|INJ                                                                      CARBOPLATIN        INJ   True   \n13                                                                   CEFOTAXIME|INJ                                                                       CEFOTAXIME        INJ   True   \n14                                                                  CLINDAMYCIN|INJ                                                                      CLINDAMYCIN        INJ   True   \n15                                                                DEXAMETHASONE|INJ                                                                    DEXAMETHASONE        INJ   True   \n16                                                              DEXMEDETOMIDINE|INJ                                                                  DEXMEDETOMIDINE        INJ   True   \n17                                                         DEXTROSE + LIDOCAINE|INJ                                                             DEXTROSE + LIDOCAINE        INJ   True   \n18                                                                     DEXTROSE|INJ                                                                         DEXTROSE        INJ   True   \n19                                                                   DOBUTAMINE|INJ                                                                       DOBUTAMINE        INJ   True   \n\n   shortage_status shortage_snapshot  \n0          Current        2026-12-09  \n1          Current        2026-12-09  \n2          Current        2026-12-09  \n3          Current        2026-12-09  \n4          Current        2026-12-09  \n5          Current        2026-12-09  \n6          Current        2026-12-09  \n7          Current        2026-12-09  \n8          Current        2026-12-09  \n9          Current        2026-12-09  \n10         Current        2026-12-09  \n11         Current        2026-12-09  \n12         Current        2026-12-09  \n13         Current        2026-12-09  \n14         Current        2026-12-09  \n15         Current        2026-12-09  \n16         Current        2026-12-09  \n17         Current        2026-12-09  \n18         Current        2026-12-09  \n19         Current        2026-12-09  \n"
+    ],
+    "rows_sha256": "985313cdf310abebecd944e2d498c8aae30d0c9760d66c112a2639b52cddb4a4"
+   },
+   "ms": 30.8,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (FOSPHENYTOIN|INJ). Now let me check their factory links in force on 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 3331,
+    "output_tokens": 718,
+    "reasoning_tokens_in_output": 386,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.89,
+   "calls": [
+    {
+     "id": "e73030006",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = con.sql(f\"\"\"\nWITH fac AS (\n  SELECT product_id, site_id, version, ops\n  FROM made_at\n  WHERE from_date <= '{d}' AND '{d}' < to_date\n)\nSELECT f.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, f.version\nFROM fac f\nJOIN site s ON s.id = f.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE f.product_id IN ('68462-622','68083-461')\nORDER BY f.product_id, f.version\n\"\"\").df()\nprint(q)\n# also any label versions for these products on that date\nprint(con.sql(f\"\"\"\nSELECT product_id, setid, version, min(from_date), max(to_date)\nFROM made_at WHERE product_id IN ('68462-622','68083-461')\nGROUP BY 1,2,3 ORDER BY 1,3\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = con.sql(f\"\"\"\nWITH fac AS (\n  SELECT product_id, site_id, version, ops\n  FROM made_at\n  WHERE from_date <= '{d}' AND '{d}' < to_date\n)\nSELECT f.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, f.version\nFROM fac f\nJOIN site s ON s.id = f.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE f.product_id IN ('68462-622','68083-461')\nORDER BY f.product_id, f.version\n\"\"\").df()\nprint(q)\n# also any label versions for these products on that date\nprint(con.sql(f\"\"\"\nSELECT product_id, setid, version, min(from_date), max(to_date)\nFROM made_at WHERE product_id IN ('68462-622','68083-461')\nGROUP BY 1,2,3 ORDER BY 1,3\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = con.sql(f\"\"\"\nWITH fac AS (\n  SELECT product_id, site_id, version, ops\n  FROM made_at\n  WHERE from_date <= '{d}' AND '{d}' < to_date\n)\nSELECT f.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, f.version\nFROM fac f\nJOIN site s ON s.id = f.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE f.product_id IN ('68462-622','68083-461')\nORDER BY f.product_id, f.version\n\"\"\").df()\nprint(q)\n# also any label versions for these products on that date\nprint(con.sql(f\"\"\"\nSELECT product_id, setid, version, min(from_date), max(to_date)\nFROM made_at WHERE product_id IN ('68462-622','68083-461')\nGROUP BY 1,2,3 ORDER BY 1,3\n\"\"\").df())"
+    },
+    "rows": [
+     "  product_id       duns                  name country registrant_id              reg_name  masked  version\n0  68083-461  918601238  GLAND PHARMA LIMITED     IND    R918601238  GLAND PHARMA LIMITED   False        6\n1  68462-622  858971074  GLAND PHARMA LIMITED     IND    R918601238  GLAND PHARMA LIMITED   False        1\n  product_id                                 setid  version min(from_date) max(to_date)\n0  68083-461  49b08648-6a83-42c7-ae7b-80c29f2534fc        6     2023-10-24   9999-12-31\n1  68462-622  a0def32c-e693-43e5-9509-0cef9642441c        1     2023-11-09   2025-12-19\n2  68462-622  a0def32c-e693-43e5-9509-0cef9642441c        3     2026-03-09   9999-12-31\n"
+    ],
+    "rows_sha256": "30e87d472dadb3cec9bc51275a6ad77066716bbec9f679a16f4dd745925067e7"
+   },
+   "ms": 48.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products were identified as FOSPHENYTOIN|INJ. Investigating the factory sites (MADE_AT) that became effective on September 26, 2024:\n\n- **68462-622** (Glenmark): factory = DUNS **858971074** (GLAND PHARMA LIMITED, India), registrant **R918601238 GLAND PHARMA LIMITED**\n- **68083-461** (Gland): factory = DUNS **918601238** (GLAND PHARMA LIMITED, India), registrant **R918601238 GLAND PHARMA LIMITED**\n\nBoth labels specify factory sites, and there is no overlap in the site DUNS (no SAME_PLANT), but the factories are registered by the same registrant (GLAND PHARMA LIMITED). Therefore, 68083-461 is **not** an independent backup \u2014 its manufacturing facility is registered by the same entity that is the registrant of Glenmark's manufacturing facility.\n\n",
+   "usage": {
+    "input_tokens": 4404,
+    "output_tokens": 1479,
+    "reasoning_tokens_in_output": 962,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.16,
+   "calls": [
+    {
+     "id": "28e505b12",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 68083-461 is not an independent backup on 2024-09-26. On that date, 68462-622's label names factory DUNS 858971074 (Gland Pharma Limited, India) and 68083-461's label names factory DUNS 918601238 (Gland Pharma Limited, India); the sites differ, but both are registered by the same registrant (GLAND PHARMA LIMITED, R918601238).",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "68462-622",
+       "68083-461"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "858971074",
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 68083-461 is not an independent backup on 2024-09-26. On that date, 68462-622's label names factory DUNS 858971074 (Gland Pharma Limited, India) and 68083-461's label names factory DUNS 918601238 (Gland Pharma Limited, India); the sites differ, but both are registered by the same registrant (GLAND PHARMA LIMITED, R918601238).",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "68462-622",
+   "68083-461"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "858971074",
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9660,
+  "output_tokens": 2564,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B12",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 16.61,
+ "backoff_wait_s": 14.0,
+ "cost_usd": 0.01338376,
+ "score": {
+  "qid": "test-B12",
+  "pattern": "B_backup_verdict",
+  "cluster": "FOSPHENYTOIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9660,
+  "output_tokens": 2564,
+  "cost_usd": 0.01338376,
+  "wall_s": 16.61
+ }
+}

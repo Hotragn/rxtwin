@@ -1,0 +1,289 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63539-252 (U.S. Pharmaceuticals). Would product 0069-2522 (Pfizer Laboratories Div Pfizer Inc) be an independent backup on 2024-09-26? Give the backup verdict for current product 63539-252 and candidate 0069-2522 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:11:15+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3091,
+    "output_tokens": 233,
+    "reasoning_tokens_in_output": 166,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.41,
+   "calls": [
+    {
+     "id": "73b3b441c",
+     "name": "find_product",
+     "args": {
+      "text": "63539-252"
+     }
+    },
+    {
+     "id": "4d05f6c3d",
+     "name": "find_product",
+     "args": {
+      "text": "0069-2522"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "63539-252"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "63539-252",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "63539-252",
+      "name": "Elrexfio",
+      "labeler": "U.S. Pharmaceuticals",
+      "drug_id": "ELRANATAMAB|INJ"
+     }
+    ],
+    "rows_sha256": "61ea4ed9cdd26e56f8fa3ebf9bd755203dba737a3b0993ce348ddecef4ca4d70"
+   },
+   "ms": 70.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0069-2522"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0069-2522",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0069-2522",
+      "name": "Elrexfio",
+      "labeler": "Pfizer Laboratories Div Pfizer Inc",
+      "drug_id": "ELRANATAMAB|INJ"
+     }
+    ],
+    "rows_sha256": "81f6ea17973854ee0d7c4035df65b2fdf58ed9595ea3fff969fac92c976430d9"
+   },
+   "ms": 51.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products confirmed. Now I'll run the backup check for 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 3510,
+    "output_tokens": 148,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "a72a3f092",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "63539-252",
+      "candidate_ndc": "0069-2522",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "63539-252",
+    "candidate_ndc": "0069-2522",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "63539-252",
+     "candidate_ndc": "0069-2522",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "63539-252",
+      "candidate_input": "0069-2522",
+      "current_ndc": "63539-252",
+      "current_labeler": "U.S. Pharmaceuticals",
+      "candidate_ndc": "0069-2522",
+      "candidate_labeler": "Pfizer Laboratories Div Pfizer Inc",
+      "on_date": "2024-09-26",
+      "verdict": "SAME_PLANT",
+      "fact": "SHARED_SITE",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "63539-252",
+        "label": "Product",
+        "name": "Elrexfio"
+       },
+       {
+        "key": "S618054084",
+        "label": "Site",
+        "name": "Pharmacia & Upjohn Company LLC"
+       },
+       {
+        "key": "0069-2522",
+        "label": "Product",
+        "name": "Elrexfio"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2023-08-17",
+        "setid": "aa044060-5b4b-4692-bf0f-9a50e140b10e",
+        "to": "2025-07-28",
+        "type": "MADE_AT",
+        "version": 1
+       },
+       {
+        "from": "2023-08-17",
+        "setid": "f6fea598-ff58-4a20-b5e8-8a51f37d8beb",
+        "to": "2025-07-16",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "66ea093ff156be8e378600a4261c6c0b31c88fde690d5bf63b70d17a29426e9c",
+    "verdict": "SAME_PLANT",
+    "note": "Both labels name the same factory. If that plant goes down, this backup goes down with it."
+   },
+   "ms": 4.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe database verdict is SAME_PLANT: on 2024-09-26, both the U.S. Pharmaceuticals label (63539-252) and the Pfizer label (0069-2522) name the same factory \u2014 site DUNS 618054084, Pharmacia & Upjohn Company LLC. Because both products depend on the very same plant, this candidate would not be an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 4209,
+    "output_tokens": 342,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.47,
+   "calls": [
+    {
+     "id": "a8e0f76e5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. On 2024-09-26 both products' labels in force name the same factory (DUNS 618054084, Pharmacia & Upjohn Company LLC), so 0069-2522 would not be an independent backup; the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "63539-252",
+       "0069-2522",
+       "618054084"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. On 2024-09-26 both products' labels in force name the same factory (DUNS 618054084, Pharmacia & Upjohn Company LLC), so 0069-2522 would not be an independent backup; the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "63539-252",
+   "0069-2522",
+   "618054084"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10810,
+  "output_tokens": 723,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.33,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01177917,
+ "score": {
+  "qid": "test-B07",
+  "pattern": "B_backup_verdict",
+  "cluster": "ELRANATAMAB|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10810,
+  "output_tokens": 723,
+  "cost_usd": 0.01177917,
+  "wall_s": 9.33
+ }
+}

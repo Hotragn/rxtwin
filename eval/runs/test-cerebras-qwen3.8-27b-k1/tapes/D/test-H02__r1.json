@@ -1,0 +1,168 @@
+{
+ "tape_version": 1,
+ "question": "On 2022-11-21, which factories did the label of product 70121-1631 (Amneal Pharmaceuticals LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:06:01+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2452,
+    "output_tokens": 194,
+    "reasoning_tokens_in_output": 58,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.17,
+   "calls": [
+    {
+     "id": "95427665b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site)\n  WHERE r.from <= date('2022-11-21') AND date('2022-11-21') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version\nORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site)\n  WHERE r.from <= date('2022-11-21') AND date('2022-11-21') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version\nORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1631'})-[r:MADE_AT]->(s:Site)\n  WHERE r.from <= date('2022-11-21') AND date('2022-11-21') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version\nORDER BY duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "857007830",
+      "site": "BSP Pharmaceuticals SpA",
+      "from": "2022-11-21",
+      "to": "2023-12-28",
+      "setid": "559e353c-2dc0-16ba-e054-00144ff8d46c",
+      "version": 14
+     }
+    ],
+    "rows_sha256": "8598b0534c0caa5c6650bd3dfe14503bd325396be101fc5f4a5178dbff3e1d87"
+   },
+   "ms": 16.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe query confirmed that there is exactly one link to MADE_AT valid on November 21, 2022 (from 2022-11-21 to 2023-12-28, label setid 559e353c... version 14), pointing to the site \"BSP Pharmaceuticals SpA\", DUNS 857007830.\n\n",
+   "usage": {
+    "input_tokens": 2936,
+    "output_tokens": 483,
+    "reasoning_tokens_in_output": 229,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "d0b00ca4d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2022-11-21 the in-force label of product 70121-1631 named one factory: BSP Pharmaceuticals SpA, DUNS 857007830.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "857007830"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "857007830"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2022-11-21 the in-force label of product 70121-1631 named one factory: BSP Pharmaceuticals SpA, DUNS 857007830.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "857007830"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "857007830"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5388,
+  "output_tokens": 677,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-H02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.71,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.006342850000000001,
+ "score": {
+  "qid": "test-H02",
+  "pattern": "H_dated_label",
+  "cluster": "THIOTEPA|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5388,
+  "output_tokens": 677,
+  "cost_usd": 0.006342850000000001,
+  "wall_s": 1.71
+ }
+}

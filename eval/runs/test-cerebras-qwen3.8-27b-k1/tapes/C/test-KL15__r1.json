@@ -1,0 +1,145 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0409-7809 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:38:26+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 286,
+    "reasoning_tokens_in_output": 123,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "8581b97b5",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, m.site_id, s.duns, s.name, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0409-7809'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, m.site_id, s.duns, s.name, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0409-7809'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, m.site_id, s.duns, s.name, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0409-7809'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "          id                                name     site_id       duns         name_1  version   from_date     to_date                                   ops\n0  0409-7809  Dopamine Hydrochloride in Dextrose  S093132819  093132819  Hospira, Inc.       28  2026-10-26  9999-12-31  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "7001c286ff728485abdb7bc42d7c940c62ddfda56f4c5083da2813d52015e950"
+   },
+   "ms": 18.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe label in force today (version 28, in force from 2026-10-26 through 9999-12-31) for product 0409-7809 names exactly one factory with a manufacture operation: Hospira, Inc., DUNS 093132819.\n\n",
+   "usage": {
+    "input_tokens": 2363,
+    "output_tokens": 466,
+    "reasoning_tokens_in_output": 227,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.6,
+   "calls": [
+    {
+     "id": "490cac567",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 0409-7809 (Dopamine Hydrochloride in Dextrose) names one factory: Hospira, Inc., DUNS 093132819.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "093132819"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 0409-7809 (Dopamine Hydrochloride in Dextrose) names one factory: Hospira, Inc., DUNS 093132819.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "093132819"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4208,
+  "output_tokens": 752,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL15",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.07,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.005286399999999999,
+ "score": {
+  "qid": "test-KL15",
+  "pattern": "K_lookup",
+  "cluster": "DOPAMINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4208,
+  "output_tokens": 752,
+  "cost_usd": 0.005286399999999999,
+  "wall_s": 2.07
+ }
+}

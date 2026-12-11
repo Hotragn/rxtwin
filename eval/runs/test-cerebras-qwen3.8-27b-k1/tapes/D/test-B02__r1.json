@@ -1,0 +1,273 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71347-210 (The Atlanta Dental Supply Company DBA Advanced Dental Products). Would product 0362-0898 (Septodont Inc.) be an independent backup today? Give the backup verdict for current product 71347-210 and candidate 0362-0898 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:58:38+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2484,
+    "output_tokens": 1250,
+    "reasoning_tokens_in_output": 958,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.8,
+   "calls": [
+    {
+     "id": "0a7b8024e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:MADE_AT {from, to}]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND from <= date('2026-12-10') AND to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, p.name AS product_name, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked\nORDER BY product, site_id"
+     }
+    },
+    {
+     "id": "26f4f926f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.id IN ['71347-210', '0362-0898']\nOPTIONAL MATCH (p)<-[:LABELS]-(l:Labeler)\nRETURN p.id AS product, p.name AS name, p.generic AS generic, l.name AS labeler, l.duns AS labeler_duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:MADE_AT {from, to}]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND from <= date('2026-12-10') AND to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, p.name AS product_name, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked\nORDER BY product, site_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:MADE_AT {from, to}]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND from <= date('2026-12-10') AND to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, p.name AS product_name, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked\nORDER BY product, site_id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected Colon, got \",\" (Comma)\n  MATCH (p:Product)-[:MADE_AT {from, to}]->(s:Site)\n                                   ^",
+    "rows": []
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.id IN ['71347-210', '0362-0898']\nOPTIONAL MATCH (p)<-[:LABELS]-(l:Labeler)\nRETURN p.id AS product, p.name AS name, p.generic AS generic, l.name AS labeler, l.duns AS labeler_duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.id IN ['71347-210', '0362-0898']\nOPTIONAL MATCH (p)<-[:LABELS]-(l:Labeler)\nRETURN p.id AS product, p.name AS name, p.generic AS generic, l.name AS labeler, l.duns AS labeler_duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "name",
+     "generic",
+     "labeler",
+     "labeler_duns"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "product": "0362-0898",
+      "name": "Lidocaine",
+      "generic": "Lidocaine Hydrochloride and Epinephrine",
+      "labeler": "Septodont Inc.",
+      "labeler_duns": "627058738"
+     },
+     {
+      "product": "71347-210",
+      "name": "Lidocaine",
+      "generic": "Lidocaine Hydrochloride and Epinephrine Bitartrate",
+      "labeler": "The Atlanta Dental Supply Company DBA Advanced Dental Products",
+      "labeler_duns": "033505389"
+     }
+    ],
+    "rows_sha256": "6355369757294d97ebed578ed39166c96905aad9450d4e1727c82232970cc3dc"
+   },
+   "ms": 15.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3385,
+    "output_tokens": 256,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.42,
+   "calls": [
+    {
+     "id": "cb1ce9104",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked, m.setid AS setid, m.version AS version\nORDER BY product, site_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked, m.setid AS setid, m.version AS version\nORDER BY product, site_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['71347-210', '0362-0898']\n  AND m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS product, s.id AS site_id, s.name AS site_name, s.country AS site_country, r.id AS reg_id, r.name AS registrant, r.masked AS masked, m.setid AS setid, m.version AS version\nORDER BY product, site_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "site_id",
+     "site_name",
+     "site_country",
+     "reg_id",
+     "registrant",
+     "masked",
+     "setid",
+     "version"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "product": "0362-0898",
+      "site_id": "S201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "site_country": "CAN",
+      "reg_id": "R201719960",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "masked": false,
+      "setid": "864e511b-cc50-4ed9-b122-8e1a93457332",
+      "version": 5
+     },
+     {
+      "product": "71347-210",
+      "site_id": "S201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "site_country": "CAN",
+      "reg_id": "R201719960",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "masked": false,
+      "setid": "55030c51-250b-4fc2-ba3c-ac38dab7cc8e",
+      "version": 4
+     }
+    ],
+    "rows_sha256": "10673d0a2a40e3141e91f8ef1cbc3eede904c29dc787ad11d8b71f2bce1a5536"
+   },
+   "ms": 14.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels (in force today, 2026-12-10) name exactly one factory each, and it is the same site:\n\n- **71347-210**: factory S201719960 (Novocol Pharmaceuticals of Canada, Inc, Canada), registered by R201719960 (Novocol Pharmaceutical of Canada, Inc.)\n- **0362-0898**: factory S201719960 (same site, same registrant)\n\nSince neither label is factory-less (not UNKNOWN) and the two products share a factory, the verdict is **SAME_PLANT** \u2014 the candidate is not an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 4144,
+    "output_tokens": 722,
+    "reasoning_tokens_in_output": 391,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.67,
+   "calls": [
+    {
+     "id": "cfa06e482",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. Both 71347-210 and 0362-0898 are currently manufactured at the same factory (S201719960, Novocol Pharmaceuticals of Canada, Inc, Canada), so 0362-0898 is not an independent backup.",
+      "verdict": "SAME_PLANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. Both 71347-210 and 0362-0898 are currently manufactured at the same factory (S201719960, Novocol Pharmaceuticals of Canada, Inc, Canada), so 0362-0898 is not an independent backup.",
+  "verdict": "SAME_PLANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10013,
+  "output_tokens": 2228,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-B02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.92,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.01323259,
+ "score": {
+  "qid": "test-B02",
+  "pattern": "B_backup_verdict",
+  "cluster": "EPINEPHRINE + LIDOCAINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 10013,
+  "output_tokens": 2228,
+  "cost_usd": 0.01323259,
+  "wall_s": 10.92
+ }
+}

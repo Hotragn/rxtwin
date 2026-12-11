@@ -1,0 +1,306 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 542977621 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:21:42+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 259,
+    "reasoning_tokens_in_output": 142,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.84,
+   "calls": [
+    {
+     "id": "e6bc60cef",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name AS name, s.name AS site\nORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name AS name, s.name AS site\nORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name AS name, s.name AS site\nORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "name",
+     "site"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "ndc": "70095-080",
+      "name": "ERIBULIN MESYLATE",
+      "site": "Chia Tai Tianqing Pharmaceutical Group Co., Ltd."
+     },
+     {
+      "ndc": "71731-4171",
+      "name": "Eribulin Mesylate",
+      "site": "Chia Tai Tianqing Pharmaceutical Group Co., Ltd."
+     },
+     {
+      "ndc": "71731-5111",
+      "name": "FOSAPREPITANT",
+      "site": "Chia Tai Tianqing Pharmaceutical Group Co., Ltd."
+     },
+     {
+      "ndc": "71731-6121",
+      "name": "Fulvestrant",
+      "site": "Chia Tai Tianqing Pharmaceutical Group Co., Ltd."
+     }
+    ],
+    "rows_sha256": "a5d5a225a52191d94d82e63072c4c9e9f881a50c5f10c51df8efd3ed958f4abb",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 66.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3048,
+    "output_tokens": 204,
+    "reasoning_tokens_in_output": 107,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "799b163e8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nRETURN p.id AS ndc, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version\nORDER BY p.id, m.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nRETURN p.id AS ndc, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version\nORDER BY p.id, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '542977621'})\nRETURN p.id AS ndc, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version\nORDER BY p.id, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 6,
+    "rows": [
+     {
+      "ndc": "70095-080",
+      "from": "2026-11-09",
+      "to": "9999-12-31",
+      "setid": "2c0e145b-96b0-4f7b-8993-0f5f59afa81d",
+      "version": 2
+     },
+     {
+      "ndc": "71731-4171",
+      "from": "2025-03-17",
+      "to": "9999-12-31",
+      "setid": "8a81f3e9-ac52-4f98-bf62-da7974d012b3",
+      "version": 1
+     },
+     {
+      "ndc": "71731-5111",
+      "from": "2023-05-11",
+      "to": "2024-12-30",
+      "setid": "7375ab3f-a6fc-4601-9415-07b4f681cdef",
+      "version": 3
+     },
+     {
+      "ndc": "71731-5111",
+      "from": "2025-12-29",
+      "to": "9999-12-31",
+      "setid": "7375ab3f-a6fc-4601-9415-07b4f681cdef",
+      "version": 5
+     },
+     {
+      "ndc": "71731-6121",
+      "from": "2023-01-27",
+      "to": "2024-12-30",
+      "setid": "46086fe7-190d-4963-97bc-1fe22d36e6d2",
+      "version": 4
+     },
+     {
+      "ndc": "71731-6121",
+      "from": "2026-12-01",
+      "to": "9999-12-31",
+      "setid": "46086fe7-190d-4963-97bc-1fe22d36e6d2",
+      "version": 7
+     }
+    ],
+    "rows_sha256": "b532617e2ca16faf45faf904243b1ce30903fcbb591620fe363a87f7b7602ba7",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 6.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAll four products have the current label (in force today) that lists the manufacturing site DUNS 542977621 (Chia Tai Tianqing Pharmaceutical Group Co., Ltd.) as the manufacturing plant:\n\n- 70095-080 \u2014 Eribulin Mesylate (label v2, since 2026-11-09)\n- 71731-4171 \u2014 Eribulin Mesylate (label v1, since 2025-03-17)\n- 71731-5111 \u2014 Fosaprepitant (label v5, since 2025-12-29)\n- 71731-6121 \u2014 Fulvestrant (label v7, since 2026-12-01)\n\n",
+   "usage": {
+    "input_tokens": 3996,
+    "output_tokens": 790,
+    "reasoning_tokens_in_output": 317,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "3abfd6659",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Four products' labels in force today (2026-12-10) name the factory with DUNS 542977621 (Chia Tai Tianqing Pharmaceutical Group Co., Ltd.): NDCs 70095-080, 71731-4171, 71731-5111, and 71731-6121.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "70095-080",
+       "71731-4171",
+       "71731-5111",
+       "71731-6121"
+      ],
+      "count": 4,
+      "cited_keys": [
+       "70095-080",
+       "71731-4171",
+       "71731-5111",
+       "71731-6121"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Four products' labels in force today (2026-12-10) name the factory with DUNS 542977621 (Chia Tai Tianqing Pharmaceutical Group Co., Ltd.): NDCs 70095-080, 71731-4171, 71731-5111, and 71731-6121.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "70095-080",
+   "71731-4171",
+   "71731-5111",
+   "71731-6121"
+  ],
+  "count": 4,
+  "cited_keys": [
+   "70095-080",
+   "71731-4171",
+   "71731-5111",
+   "71731-6121"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9477,
+  "output_tokens": 1253,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-P03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.95,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.011249199999999999,
+ "score": {
+  "qid": "test-P03",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S542977621",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9477,
+  "output_tokens": 1253,
+  "cost_usd": 0.011249199999999999,
+  "wall_s": 8.95
+ }
+}

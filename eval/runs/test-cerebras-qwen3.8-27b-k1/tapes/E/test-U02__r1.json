@@ -1,0 +1,258 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0264-7750 (B. Braun Medical Inc.) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:37:14+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3026,
+    "output_tokens": 86,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "04b1e3c9c",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0264-7750",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0264-7750",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0264-7750",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0264-7750",
+      "labeler": "B. Braun Medical Inc.",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-10",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "40d39032de76ab4b9e8921a655e716b47c51f9b5cea5780aa1f38725283d8e82",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3361,
+    "output_tokens": 74,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.57,
+   "calls": [
+    {
+     "id": "e7c4140a7",
+     "name": "label_history",
+     "args": {
+      "ndc": "0264-7750"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "0264-7750"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "0264-7750"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 1.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3537,
+    "output_tokens": 71,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "9449c6803",
+     "name": "find_product",
+     "args": {
+      "text": "0264-7750"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0264-7750"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0264-7750",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0264-7750",
+      "name": "Lactated Ringers",
+      "labeler": "B. Braun Medical Inc.",
+      "drug_id": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ"
+     }
+    ],
+    "rows_sha256": "6d29c5ba7e41cf9f6ac690bd346b10939c5e8282970650350c9dc621a0a62289"
+   },
+   "ms": 65.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product exists (Lactated Ringers, B. Braun Medical Inc.), but the data shows its label in force today names no factory with a manufacture (MADE_AT) operation \u2014 `who_makes` returned status `LABEL_NAMES_NO_FACTORY`, and `label_history` has no rows for this product.\n\n",
+   "usage": {
+    "input_tokens": 3788,
+    "output_tokens": 389,
+    "reasoning_tokens_in_output": 165,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.69,
+   "calls": [
+    {
+     "id": "aa889d6a5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today for 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) does not name any factory; it names no site with a manufacture (MADE_AT) operation, so there are no DUNS numbers to report.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0264-7750"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today for 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) does not name any factory; it names no site with a manufacture (MADE_AT) operation, so there are no DUNS numbers to report.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0264-7750"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13712,
+  "output_tokens": 620,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-U02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.21,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.014498679999999998,
+ "score": {
+  "qid": "test-U02",
+  "pattern": "U_abstain",
+  "cluster": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13712,
+  "output_tokens": 620,
+  "cost_usd": 0.014498679999999998,
+  "wall_s": 10.21
+ }
+}

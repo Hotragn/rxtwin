@@ -1,0 +1,258 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7122 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:55:44+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3028,
+    "output_tokens": 165,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.34,
+   "calls": [
+    {
+     "id": "f5e6cd272",
+     "name": "who_makes",
+     "args": {
+      "ndc": "71872-7122",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "ddd7f211c",
+     "name": "find_product",
+     "args": {
+      "text": "71872-7122"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "71872-7122",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "71872-7122",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "71872-7122",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-10",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "03c7fcf69b94630af1d97b09c598f2a073328b9a75a373722e82ea01871583ea",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 2.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "71872-7122"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "71872-7122",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "71872-7122",
+      "name": "Dexmedetomidine Hydrochloride",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "drug_id": "DEXMEDETOMIDINE|INJ"
+     }
+    ],
+    "rows_sha256": "531f09ae901c570a023b33d95a2d74ba5f32585e9f39b72704166606626fe0e6"
+   },
+   "ms": 72.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3590,
+    "output_tokens": 125,
+    "reasoning_tokens_in_output": 88,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "13115f0ba",
+     "name": "label_history",
+     "args": {
+      "ndc": "71872-7122"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "71872-7122"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "71872-7122"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "71872-7122",
+      "setid": "6937235f-ea25-4950-e053-2991aa0a9b74",
+      "version": 3,
+      "from": "2023-05-24",
+      "to": "9999-12-31",
+      "role": "other",
+      "site_duns": "601458529",
+      "site_name": "Medical Purchasing Solutions, LLC",
+      "ops": [
+       "repack"
+      ]
+     }
+    ],
+    "rows_sha256": "9adc395f5fb0c6403c697ab866c37762729236818e2675164d78ea51a2090547"
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label in force today (version 3, from 2023-05-24) names only one site, DUNS 601458529 (Medical Purchasing Solutions, LLC), and only for repacking \u2014 that is an other operation, not a factory. So the label names no factories.\n\n",
+   "usage": {
+    "input_tokens": 3889,
+    "output_tokens": 687,
+    "reasoning_tokens_in_output": 440,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.69,
+   "calls": [
+    {
+     "id": "1e3933ef7",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of 71872-7122 in force today names no factories. Its only named site is the repacker Medical Purchasing Solutions, LLC (DUNS 601458529), which is listed for repacking only, not a manufacture operation.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71872-7122",
+       "601458529"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of 71872-7122 in force today names no factories. Its only named site is the repacker Medical Purchasing Solutions, LLC (DUNS 601458529), which is listed for repacking only, not a manufacture operation.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71872-7122",
+   "601458529"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10507,
+  "output_tokens": 977,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-U04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.45,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.011857659999999999,
+ "score": {
+  "qid": "test-U04",
+  "pattern": "U_abstain",
+  "cluster": "DEXMEDETOMIDINE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10507,
+  "output_tokens": 977,
+  "cost_usd": 0.011857659999999999,
+  "wall_s": 9.45
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0338-0509 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:06:03+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 178,
+    "reasoning_tokens_in_output": 85,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "6de849572",
+     "name": "find_product",
+     "args": {
+      "text": "0338-0509"
+     }
+    },
+    {
+     "id": "e948d0dc8",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0338-0509",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0338-0509"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0338-0509",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0338-0509",
+      "name": "Gentamicin Sulfate in Sodium Chloride",
+      "labeler": "Baxter Healthcare Corporation",
+      "drug_id": "GENTAMICIN|INJ"
+     }
+    ],
+    "rows_sha256": "87d652b218a10e8787e6f1abc436a37d907c4b5bcacb1a72ebab48c44bbb0763"
+   },
+   "ms": 78.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0338-0509",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0338-0509",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0338-0509",
+      "labeler": "Baxter Healthcare Corporation",
+      "site_duns": "189326168",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "registrant_duns": "005083209",
+      "from": "2026-10-09",
+      "to": "9999-12-31",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 21,
+      "on_date": "2026-12-10",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "b7b9d4940ad8a688b69abe713ceacb18b4194f0ebb6fddf8f7957af45db8ab4c",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3625,
+    "output_tokens": 107,
+    "reasoning_tokens_in_output": 71,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "220d89d20",
+     "name": "label_history",
+     "args": {
+      "ndc": "0338-0509"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "0338-0509"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "0338-0509"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 17,
+      "from": "2023-05-15",
+      "to": "2024-01-25",
+      "role": "factory",
+      "site_duns": "189326168",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack",
+       "sterilize"
+      ]
+     },
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 17,
+      "from": "2023-05-15",
+      "to": "2024-01-25",
+      "role": "other",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis"
+      ]
+     },
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 18,
+      "from": "2024-01-25",
+      "to": "2025-02-14",
+      "role": "factory",
+      "site_duns": "189326168",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack",
+       "sterilize"
+      ]
+     },
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 18,
+      "from": "2024-01-25",
+      "to": "2025-02-14",
+      "role": "other",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis"
+      ]
+     },
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 21,
+      "from": "2026-10-09",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "189326168",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack",
+       "sterilize"
+      ]
+     },
+     {
+      "ndc": "0338-0509",
+      "setid": "449c9a41-d61e-49fd-b5e3-d76f74b92acf",
+      "version": 21,
+      "from": "2026-10-09",
+      "to": "9999-12-31",
+      "role": "other",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "ops": [
+       "analysis"
+      ]
+     }
+    ],
+    "rows_sha256": "edbee7711c8a181257935fbddc308b51ffb4af8ee1c9863cf5989662b7f4b827"
+   },
+   "ms": 1.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label currently in force for 0338-0509 (Gentamicin Sulfate in Sodium Chloride, Baxter Healthcare Corporation, version 21, effective from 2026-10-09) lists exactly one factory with a manufacturing operation: Baxter Healthcare Corporation, DUNS 189326168. The other Baxter site (DUNS 194684502) is listed on that label only for analysis, so it is not a factory.\n\n",
+   "usage": {
+    "input_tokens": 4586,
+    "output_tokens": 396,
+    "reasoning_tokens_in_output": 112,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.47,
+   "calls": [
+    {
+     "id": "52bf7723b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 0338-0509 names one factory: Baxter Healthcare Corporation, DUNS 189326168 (the site DUNS 194684502 is listed only for analysis, not manufacture).",
+      "cited_keys": [
+       "189326168"
+      ],
+      "count": 1,
+      "keys": [
+       "189326168"
+      ],
+      "unknown_reason": "",
+      "verdict": "NOT_APPLICABLE"
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 0338-0509 names one factory: Baxter Healthcare Corporation, DUNS 189326168 (the site DUNS 194684502 is listed only for analysis, not manufacture).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "189326168"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "189326168"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11228,
+  "output_tokens": 681,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-KL03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.22,
+ "backoff_wait_s": 10.0,
+ "cost_usd": 0.01213041,
+ "score": {
+  "qid": "test-KL03",
+  "pattern": "K_lookup",
+  "cluster": "GENTAMICIN|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11228,
+  "output_tokens": 681,
+  "cost_usd": 0.01213041,
+  "wall_s": 11.22
+ }
+}

@@ -1,0 +1,1356 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 70710-1644 (Zydus Pharmaceuticals USA Inc.). On 2024-09-26, name the nearest independent source for 70710-1644, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:59:27+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2525,
+    "output_tokens": 1978,
+    "reasoning_tokens_in_output": 1733,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.25,
+   "calls": [
+    {
+     "id": "cd44cb129",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70710-1644'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN l.name AS labeler, p.id AS ndc, d.id AS drug, collect({duns: s.duns, name: s.name, from: r.from, to: r.to}) AS factories"
+     }
+    },
+    {
+     "id": "55b7c117f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event {name: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, e.name, h.from AS hit_date, s.duns AS duns, s.name AS site"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70710-1644'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN l.name AS labeler, p.id AS ndc, d.id AS drug, collect({duns: s.duns, name: s.name, from: r.from, to: r.to}) AS factories"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '70710-1644'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN l.name AS labeler, p.id AS ndc, d.id AS drug, collect({duns: s.duns, name: s.name, from: r.from, to: r.to}) AS factories",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler",
+     "ndc",
+     "drug",
+     "factories"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "ndc": "70710-1644",
+      "drug": "VERAPAMIL|INJ",
+      "factories": [
+       {
+        "duns": "873671928",
+        "from": "2023-11-13",
+        "name": "Zydus Lifesciences Limited",
+        "to": "2024-12-09"
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "04ddc41cfd850c6a4fa9a11873e157f2aa0ace76576f9e374ac2f4d3112241cc"
+   },
+   "ms": 35.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event {name: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, e.name, h.from AS hit_date, s.duns AS duns, s.name AS site"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event {name: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, e.name, h.from AS hit_date, s.duns AS duns, s.name AS site",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "hit_date",
+     "duns",
+     "site"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Event without a range index on (:Event {name})",
+      "remedy": "CREATE INDEX relate_Event__name FOR (n:Event) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3426,
+    "output_tokens": 158,
+    "reasoning_tokens_in_output": 100,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.33,
+   "calls": [
+    {
+     "id": "e7f114cf7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'elene' OR e.id CONTAINS 'helene'\nRETURN e.id, e.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'elene' OR e.id CONTAINS 'helene'\nRETURN e.id, e.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event) WHERE e.name CONTAINS 'elene' OR e.id CONTAINS 'helene'\nRETURN e.id, e.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)"
+     }
+    ],
+    "rows_sha256": "c428ddedfc97d080503ec657f0475cdded49973bd0d81bb6332b8f6cb0e6f7cb"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3675,
+    "output_tokens": 102,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 17.35,
+   "calls": [
+    {
+     "id": "5f06865fb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, h.from AS hit_date, s.duns AS duns, s.name AS site"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, h.from AS hit_date, s.duns AS duns, s.name AS site"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site)\nRETURN e.id, h.from AS hit_date, s.duns AS duns, s.name AS site",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "hit_date",
+     "duns",
+     "site"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "hit_date": "2024-09-26",
+      "duns": "059140764",
+      "site": "Baxter Healthcare Corporation"
+     }
+    ],
+    "rows_sha256": "92557967602087f57bae39b705e1b4a0ab08e2ecabcaab371fe89ffd8bdd7dec"
+   },
+   "ms": 10.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe factories of product 70710-1644 (VERAPAMIL|INJ) as of 2024-09-26 are Zydus Lifesciences Limited (873671928). The event only affected Baxter (059140764). Next, find other products of the same medication that have valid labels containing a factory, along with the registrant information.\n\n",
+   "usage": {
+    "input_tokens": 3984,
+    "output_tokens": 702,
+    "reasoning_tokens_in_output": 340,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "56d81e46d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.duns IN ['873671928','059140764']\nRETURN s.duns, s.name, r.name, r.masked"
+     }
+    },
+    {
+     "id": "306fa60fc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nWITH p, l, collect(DISTINCT {duns: s.duns, name: s.name}) AS facs\nRETURN p.id AS ndc, l.name AS labeler, facs\nORDER BY ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.duns IN ['873671928','059140764']\nRETURN s.duns, s.name, r.name, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.duns IN ['873671928','059140764']\nRETURN s.duns, s.name, r.name, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "r.name",
+     "r.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "r.name": "Baxter Healthcare Corporation",
+      "r.masked": false
+     },
+     {
+      "s.duns": "873671928",
+      "s.name": "Zydus Lifesciences Limited",
+      "r.name": "Zydus Lifesciences Limited",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "fa9b374657dcc1190c2271c981bef6a6245d42d1de4681138cf982b9dc7fbd58"
+   },
+   "ms": 6.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nWITH p, l, collect(DISTINCT {duns: s.duns, name: s.name}) AS facs\nRETURN p.id AS ndc, l.name AS labeler, facs\nORDER BY ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nWITH p, l, collect(DISTINCT {duns: s.duns, name: s.name}) AS facs\nRETURN p.id AS ndc, l.name AS labeler, facs\nORDER BY ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "labeler",
+     "facs"
+    ],
+    "row_count": 49,
+    "rows": [
+     {
+      "ndc": "0404-9966",
+      "labeler": "Henry Schein, Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "0404-9968",
+      "labeler": "Henry Schein, Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "0409-1144",
+      "labeler": "Hospira, Inc.",
+      "facs": [
+       {
+        "duns": "860037912",
+        "name": "Pfizer Healthcare India Private Limited"
+       },
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc."
+       }
+      ]
+     },
+     {
+      "ndc": "0409-4011",
+      "labeler": "Hospira, Inc.",
+      "facs": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc."
+       }
+      ]
+     },
+     {
+      "ndc": "23155-911",
+      "labeler": "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "23155-912",
+      "labeler": "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "25021-312",
+      "labeler": "Sagent Pharmaceuticals",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "42571-313",
+      "labeler": "Micro Labs Limited",
+      "facs": [
+       {
+        "duns": "677600482",
+        "name": "Micro Labs Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "43066-031",
+      "labeler": "Baxter Healthcare Corporation",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "43066-035",
+      "labeler": "Baxter Healthcare Corporation",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1269",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1270",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1398",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1442",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1548",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1549",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1685",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51662-1686",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "51754-0203",
+      "labeler": "Exela Pharma Sciences, LLC",
+      "facs": [
+       {
+        "duns": "831274399",
+        "name": "Exela Pharma Sciences, LLC"
+       }
+      ]
+     },
+     {
+      "ndc": "51754-0204",
+      "labeler": "Exela Pharma Sciences, LLC",
+      "facs": [
+       {
+        "duns": "831274399",
+        "name": "Exela Pharma Sciences, LLC"
+       }
+      ]
+     },
+     {
+      "ndc": "55150-342",
+      "labeler": "Eugia US LLC",
+      "facs": [
+       {
+        "duns": "650498244",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "55150-343",
+      "labeler": "Eugia US LLC",
+      "facs": [
+       {
+        "duns": "650498244",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "65145-113",
+      "labeler": "Caplin Steriles Limited",
+      "facs": [
+       {
+        "duns": "650744670",
+        "name": "Caplin Steriles Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "65145-114",
+      "labeler": "Caplin Steriles Limited",
+      "facs": [
+       {
+        "duns": "650744670",
+        "name": "Caplin Steriles Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "65219-384",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "68083-447",
+      "labeler": "Gland Pharma Limited",
+      "facs": [
+       {
+        "duns": "858971074",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "68083-448",
+      "labeler": "Gland Pharma Limited",
+      "facs": [
+       {
+        "duns": "858971074",
+        "name": "GLAND PHARMA LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-271",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-272",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-273",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "name": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70121-1585",
+      "labeler": "Amneal Pharmaceuticals LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "70121-1586",
+      "labeler": "Amneal Pharmaceuticals LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "70518-4453",
+      "labeler": "REMEDYREPACK INC.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1643",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "facs": [
+       {
+        "duns": "873671928",
+        "name": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1937",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "facs": [
+       {
+        "duns": "873671928",
+        "name": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70756-605",
+      "labeler": "Lifestar Pharma LLC",
+      "facs": [
+       {
+        "duns": "916512493",
+        "name": "Mankind Pharma Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70756-606",
+      "labeler": "Lifestar Pharma LLC",
+      "facs": [
+       {
+        "duns": "916512493",
+        "name": "Mankind Pharma Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70771-1601",
+      "labeler": "Zydus Lifesciences Limited",
+      "facs": [
+       {
+        "duns": "873671928",
+        "name": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70771-1602",
+      "labeler": "Zydus Lifesciences Limited",
+      "facs": [
+       {
+        "duns": "873671928",
+        "name": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7048",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7183",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7203",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7210",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7243",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7291",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "71872-7356",
+      "labeler": "Medical Purchasing Solutions, LLC",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "72485-108",
+      "labeler": "Armas Pharmaceuticals Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "72485-109",
+      "labeler": "Armas Pharmaceuticals Inc.",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     },
+     {
+      "ndc": "84549-605",
+      "labeler": "ProPharma Distribution",
+      "facs": [
+       {
+        "duns": null,
+        "name": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "27d3be7333d8548534aa3aedad64281d862725f6cffe702afb8ba6dcdc202875"
+   },
+   "ms": 7.3,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe list was truncated. Let me query candidates more precisely, including registrants.\n\n",
+   "usage": {
+    "input_tokens": 6755,
+    "output_tokens": 780,
+    "reasoning_tokens_in_output": 567,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.21,
+   "calls": [
+    {
+     "id": "34aa507cd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id AS ndc, l.name AS labeler,\n       collect(DISTINCT {duns: s.duns, site: s.name, reg: reg.name, masked: reg.masked}) AS facs"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id AS ndc, l.name AS labeler,\n       collect(DISTINCT {duns: s.duns, site: s.name, reg: reg.name, masked: reg.masked}) AS facs"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'VERAPAMIL|INJ'})\nWHERE p.id <> '70710-1644'\nMATCH (p)-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id AS ndc, l.name AS labeler,\n       collect(DISTINCT {duns: s.duns, site: s.name, reg: reg.name, masked: reg.masked}) AS facs",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "labeler",
+     "facs"
+    ],
+    "row_count": 20,
+    "rows": [
+     {
+      "ndc": "70771-1602",
+      "labeler": "Zydus Lifesciences Limited",
+      "facs": [
+       {
+        "duns": "873671928",
+        "masked": false,
+        "reg": "Zydus Lifesciences Limited",
+        "site": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70771-1601",
+      "labeler": "Zydus Lifesciences Limited",
+      "facs": [
+       {
+        "duns": "873671928",
+        "masked": false,
+        "reg": "Zydus Lifesciences Limited",
+        "site": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70756-606",
+      "labeler": "Lifestar Pharma LLC",
+      "facs": [
+       {
+        "duns": "916512493",
+        "masked": false,
+        "reg": "Mankind Pharma Limited",
+        "site": "Mankind Pharma Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70756-605",
+      "labeler": "Lifestar Pharma LLC",
+      "facs": [
+       {
+        "duns": "916512493",
+        "masked": false,
+        "reg": "Mankind Pharma Limited",
+        "site": "Mankind Pharma Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1937",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "facs": [
+       {
+        "duns": "873671928",
+        "masked": false,
+        "reg": "Zydus Lifesciences Limited",
+        "site": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70710-1643",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "facs": [
+       {
+        "duns": "873671928",
+        "masked": false,
+        "reg": "Zydus Lifesciences Limited",
+        "site": "Zydus Lifesciences Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-273",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "masked": false,
+        "reg": "Somerset Therapeutics Private Limited",
+        "site": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-272",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "masked": false,
+        "reg": "Somerset Therapeutics Private Limited",
+        "site": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "70069-271",
+      "labeler": "Somerset Therapeutics, LLC",
+      "facs": [
+       {
+        "duns": "677236695",
+        "masked": false,
+        "reg": "Somerset Therapeutics Private Limited",
+        "site": "Somerset Therapeutics Private Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "68083-448",
+      "labeler": "Gland Pharma Limited",
+      "facs": [
+       {
+        "duns": "858971074",
+        "masked": false,
+        "reg": "GLAND PHARMA LIMITED",
+        "site": "GLAND PHARMA LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "68083-447",
+      "labeler": "Gland Pharma Limited",
+      "facs": [
+       {
+        "duns": "858971074",
+        "masked": false,
+        "reg": "GLAND PHARMA LIMITED",
+        "site": "GLAND PHARMA LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "65145-114",
+      "labeler": "Caplin Steriles Limited",
+      "facs": [
+       {
+        "duns": "650744670",
+        "masked": false,
+        "reg": "CAPLIN STERILES LIMITED",
+        "site": "Caplin Steriles Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "65145-113",
+      "labeler": "Caplin Steriles Limited",
+      "facs": [
+       {
+        "duns": "650744670",
+        "masked": false,
+        "reg": "CAPLIN STERILES LIMITED",
+        "site": "Caplin Steriles Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "55150-343",
+      "labeler": "Eugia US LLC",
+      "facs": [
+       {
+        "duns": "650498244",
+        "masked": false,
+        "reg": "EUGIA Pharma Specialities Limited",
+        "site": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "55150-342",
+      "labeler": "Eugia US LLC",
+      "facs": [
+       {
+        "duns": "650498244",
+        "masked": false,
+        "reg": "EUGIA Pharma Specialities Limited",
+        "site": "EUGIA PHARMA SPECIALITIES LIMITED"
+       }
+      ]
+     },
+     {
+      "ndc": "51754-0204",
+      "labeler": "Exela Pharma Sciences, LLC",
+      "facs": [
+       {
+        "duns": "831274399",
+        "masked": false,
+        "reg": "Exela Pharma Sciences",
+        "site": "Exela Pharma Sciences, LLC"
+       }
+      ]
+     },
+     {
+      "ndc": "51754-0203",
+      "labeler": "Exela Pharma Sciences, LLC",
+      "facs": [
+       {
+        "duns": "831274399",
+        "masked": false,
+        "reg": "Exela Pharma Sciences",
+        "site": "Exela Pharma Sciences, LLC"
+       }
+      ]
+     },
+     {
+      "ndc": "42571-313",
+      "labeler": "Micro Labs Limited",
+      "facs": [
+       {
+        "duns": "677600482",
+        "masked": false,
+        "reg": "Micro Labs Limited",
+        "site": "Micro Labs Limited"
+       }
+      ]
+     },
+     {
+      "ndc": "0409-4011",
+      "labeler": "Hospira, Inc.",
+      "facs": [
+       {
+        "duns": "093132819",
+        "masked": false,
+        "reg": "Hospira, Inc.",
+        "site": "Hospira, Inc."
+       }
+      ]
+     },
+     {
+      "ndc": "0409-1144",
+      "labeler": "Hospira, Inc.",
+      "facs": [
+       {
+        "duns": "860037912",
+        "masked": false,
+        "reg": "Hospira, Inc.",
+        "site": "Pfizer Healthcare India Private Limited"
+       },
+       {
+        "duns": "093132819",
+        "masked": false,
+        "reg": "Hospira, Inc.",
+        "site": "Hospira, Inc."
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "0bfa402f354c23e291d06332aac449cf12f313c78532dbb2e3d764d0f6cd3236"
+   },
+   "ms": 7.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nI have P's profile. Now I'll pull the complete source profile for 70710-1644, including the OTHER_OP sites on its label.\n\n",
+   "usage": {
+    "input_tokens": 8779,
+    "output_tokens": 2698,
+    "reasoning_tokens_in_output": 2540,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 32.15,
+   "calls": [
+    {
+     "id": "31be2e50e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70710-1644'})-[r]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN type(r) AS rel, s.duns, s.name, r.ops, r.from, r.to, r.setid, r.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70710-1644'})-[r]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN type(r) AS rel, s.duns, s.name, r.ops, r.from, r.to, r.setid, r.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70710-1644'})-[r]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN type(r) AS rel, s.duns, s.name, r.ops, r.from, r.to, r.setid, r.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "rel",
+     "s.duns",
+     "s.name",
+     "r.ops",
+     "r.from",
+     "r.to",
+     "r.setid",
+     "r.version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "rel": "MADE_AT",
+      "s.duns": "873671928",
+      "s.name": "Zydus Lifesciences Limited",
+      "r.ops": [
+       "analysis",
+       "manufacture"
+      ],
+      "r.from": "2023-11-13",
+      "r.to": "2024-12-09",
+      "r.setid": "c87c7f7e-cdf5-42c7-a831-a7515d2d51d6",
+      "r.version": 3
+     }
+    ],
+    "rows_sha256": "4a5d233940d16063257e8a81ea871351ef7a1fdd85e7c62f1da5cf807248453d"
+   },
+   "ms": 394.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nP (70710-1644) is a single VERAPAMIL|INJ product, and the on-site factory as of 2024-09-26 is **Zydus Lifesciences Limited (873671928)**, registrant Zydus Lifesciences. Event Helene only affects **Baxter (059140764)**, and the registrant for that site is Baxter Healthcare Corporation. Several products of the same drug have an enabled label including an independent factory (none of which is P's factory, none of which is an affected site, and none of which is registered by a registrant of those sites). To confirm independence, verify all candidate attributes for one of the candidates:\n\n",
+   "usage": {
+    "input_tokens": 9315,
+    "output_tokens": 2962,
+    "reasoning_tokens_in_output": 2674,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.13,
+   "calls": [
+    {
+     "id": "df30c1881",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-1144'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN s.duns, s.name, s.country, reg.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-1144'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN s.duns, s.name, s.country, reg.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-1144'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN s.duns, s.name, s.country, reg.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "s.country",
+     "reg.name"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "s.duns": "860037912",
+      "s.name": "Pfizer Healthcare India Private Limited",
+      "s.country": "IND",
+      "reg.name": "Hospira, Inc."
+     },
+     {
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "s.country": "USA",
+      "reg.name": "Hospira, Inc."
+     },
+     {
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "s.country": "USA",
+      "reg.name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "fc5242710d84855a3409399d7d7189f5949acafd4ffee6ff7b895873f6fed4a3"
+   },
+   "ms": 185.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nAll evidence gathered:\n\n**P = 70710-1644** (Zydus Pharmaceuticals USA, VERAPAMIL|INJ): factory on 2024-09-26 = Zydus Lifesciences Limited (873671928), registrant Zydus Lifesciences Limited.\n\n**Event helene-2024** hit: Baxter Healthcare Corporation (059140764), registrant Baxter Healthcare Corporation.\n\n**Same-drug candidates** (VERAPAMIL|INJ, label in force 2024-09-26) each name at least one factory none of which is Zydus Lifesciences, Baxter, or registered by Baxter \u2014 e.g. **0409-1144 (Hospira, Inc.)** with factories Pfizer Healthcare India Private Limited (860037912) and Hospira, Inc. (093132819), both registered by Hospira, Inc. This is a valid independent source.\n\n",
+   "usage": {
+    "input_tokens": 9976,
+    "output_tokens": 944,
+    "reasoning_tokens_in_output": 389,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 24.58,
+   "calls": [
+    {
+     "id": "e5d802428",
+     "name": "submit_answer",
+     "args": {
+      "answer": "An independent source is 0409-1144 (InjVerapamil, Hospira, Inc., same drug VERAPAMIL|INJ): its label in force on 2024-09-26 names factories Pfizer Healthcare India Private Limited (860037912) and Hospira, Inc. (093132819), neither shared with 70710-1644 (made at Zydus Lifesciences 873671928), neither hit by the Helene event (Baxter 059140764), and neither registered by Baxter.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0409-1144"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70710-1644",
+       "0409-1144",
+       "873671928",
+       "059140764",
+       "860037912",
+       "093132819"
+      ],
+      "unknown_reason": "Empty if you answered."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "An independent source is 0409-1144 (InjVerapamil, Hospira, Inc., same drug VERAPAMIL|INJ): its label in force on 2024-09-26 names factories Pfizer Healthcare India Private Limited (860037912) and Hospira, Inc. (093132819), neither shared with 70710-1644 (made at Zydus Lifesciences 873671928), neither hit by the Helene event (Baxter 059140764), and neither registered by Baxter.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0409-1144"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70710-1644",
+   "0409-1144",
+   "873671928",
+   "059140764",
+   "860037912",
+   "093132819"
+  ],
+  "unknown_reason": "Empty if you answered."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 48435,
+  "output_tokens": 10324,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "test-N05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 100.23,
+ "backoff_wait_s": 56.0,
+ "cost_usd": 0.06333341,
+ "score": {
+  "qid": "test-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "VERAPAMIL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 48435,
+  "output_tokens": 10324,
+  "cost_usd": 0.06333341,
+  "wall_s": 100.23
+ }
+}

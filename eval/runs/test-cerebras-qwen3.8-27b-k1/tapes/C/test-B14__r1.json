@@ -1,0 +1,237 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 66794-239 (Piramal Critical Care Inc). Would product 68083-499 (Gland Pharma Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 66794-239 and candidate 68083-499 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:16:15+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1919,
+    "output_tokens": 434,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "49060979d",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('66794-239','68083-499')\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('66794-239','68083-499')\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('66794-239','68083-499')\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id          name  labeler_id               labeler_name\n0  66794-239  Zinc Sulfate  L805600439  Piramal Critical Care Inc\n1  68083-499  Zinc Sulfate  L918601238       Gland Pharma Limited\n"
+    ],
+    "rows_sha256": "7faf114051788ecd30cc923fe411de4802eb92565b38775b742df3f2daf020a6"
+   },
+   "ms": 15.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2282,
+    "output_tokens": 205,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "cd72caf57",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns AS site_duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked, m.from_date, m.to_date, m.version, m.ops, m.setid\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('66794-239','68083-499')\nORDER BY m.product_id, m.setid, m.version\n\"\"\").df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns AS site_duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked, m.from_date, m.to_date, m.version, m.ops, m.setid\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('66794-239','68083-499')\nORDER BY m.product_id, m.setid, m.version\n\"\"\").df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns AS site_duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked, m.from_date, m.to_date, m.version, m.ops, m.setid\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('66794-239','68083-499')\nORDER BY m.product_id, m.setid, m.version\n\"\"\").df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id  site_duns                  name country   reg_duns              reg_name  masked   from_date     to_date  version                            ops                                 setid\n0  66794-239  918601238  GLAND PHARMA LIMITED     IND  918601238  GLAND PHARMA LIMITED   False  2023-01-02  2023-12-22        3  [analysis, manufacture, pack]  dfa8a859-c285-17a3-e053-2a95a90a9343\n1  66794-239  918601238  GLAND PHARMA LIMITED     IND  918601238  GLAND PHARMA LIMITED   False  2023-12-22  2025-11-17        4  [analysis, manufacture, pack]  dfa8a859-c285-17a3-e053-2a95a90a9343\n2  68083-499  858971074  GLAND PHARMA LIMITED     IND  918601238  GLAND PHARMA LIMITED   False  2022-05-12  2023-09-21        4  [analysis, manufacture, pack]  8f354f0a-4e10-4e4e-b86c-49d97cbd631d\n3  68083-499  858971074  GLAND PHARMA LIMITED     IND  918601238  GLAND PHARMA LIMITED   False  2023-09-21  9999-12-31        5  [analysis, manufacture, pack]  8f354f0a-4e10-4e4e-b86c-49d97cbd631d\n"
+    ],
+    "rows_sha256": "a66c3b32494723cdcbb69343e3e6d35ea5aea266e30808df0938f613351ce340"
+   },
+   "ms": 17.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' label factories are confirmed on 2023-07-19. Let me verify the shared-source logic:\n\n",
+   "usage": {
+    "input_tokens": 3223,
+    "output_tokens": 922,
+    "reasoning_tokens_in_output": 570,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.88,
+   "calls": [
+    {
+     "id": "527c00b62",
+     "name": "run_python",
+     "args": {
+      "code": "# Factories in force 2023-07-19:\n#  66794-239: site DUNS 918601238 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\n#  68083-499: site DUNS 858971074 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\nA = {'factories': {'918601238'}, 'reg': {('918601238','918601238')}}\nB = {'factories': {'858971074'}, 'reg': {('858971074','918601238')}}\nshared = A['factories'] & B['factories']\nprint(\"shared factory:\", shared)\nregA = {'918601238'}\nregB = {'918601238'}\nprint(\"same registrant (factory of A & factory of B):\", regA & regB)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Factories in force 2023-07-19:\n#  66794-239: site DUNS 918601238 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\n#  68083-499: site DUNS 858971074 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\nA = {'factories': {'918601238'}, 'reg': {('918601238','918601238')}}\nB = {'factories': {'858971074'}, 'reg': {('858971074','918601238')}}\nshared = A['factories'] & B['factories']\nprint(\"shared factory:\", shared)\nregA = {'918601238'}\nregB = {'918601238'}\nprint(\"same registrant (factory of A & factory of B):\", regA & regB)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Factories in force 2023-07-19:\n#  66794-239: site DUNS 918601238 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\n#  68083-499: site DUNS 858971074 (GLAND PHARMA LIMITED, IND), registrant DUNS 918601238 (GLAND PHARMA LIMITED)\nA = {'factories': {'918601238'}, 'reg': {('918601238','918601238')}}\nB = {'factories': {'858971074'}, 'reg': {('858971074','918601238')}}\nshared = A['factories'] & B['factories']\nprint(\"shared factory:\", shared)\nregA = {'918601238'}\nregB = {'918601238'}\nprint(\"same registrant (factory of A & factory of B):\", regA & regB)"
+    },
+    "rows": [
+     "shared factory: set()\nsame registrant (factory of A & factory of B): {'918601238'}\n"
+    ],
+    "rows_sha256": "de4214682e594d0a948e8b064c5e373b597f35457dd05b224924cc0c0921d19c"
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n**Analysis complete:**\n\n- **66794-239 (Piramal Critical Care Inc)** \u2014 FDA label (setid dfa8a859..., version 3, effective 2023-01-02 to 2023-12-22, so valid on 2023-07-19) designates the factory as the **Gland Pharma Limited** site **DUNS 918601238** (India), whose registrant is Gland Pharma Limited (DUNS 918601238).\n- **68083-499 (Gland Pharma Limited)** \u2014 label (setid 8f354f0a..., version 4, effective 2022-05-12 to 2023-09-21) designates the factory as the **Gland Pharma Limited** site **DUNS 858971074** (India), also registered to Gland Pharma Limited (DUNS 918601238).\n\nBoth labels name a factory \u2192 not **UNKNOWN**. The factories differ (918601238 vs. 858971074) \u2192 not **SAME_PLANT**. However, both factories are registered to the same registrant, **Gland Pharma Limited (DUNS 918601238)** \u2192 **SAME_REGISTRANT**. Therefore, 68083-499 is **not** an independent backup for 66794-239 on July 19, 2023 \u2014 both ultimately trace back to the same Gland Pharma source.\n\n",
+   "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 802,
+    "reasoning_tokens_in_output": 137,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.88,
+   "calls": [
+    {
+     "id": "9ed265c5e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. On 2023-07-19, product 66794-239's label names factory site DUNS 918601238 and product 68083-499's label names factory site DUNS 858971074. They do not share a factory, but both factories are registered by the same registrant, Gland Pharma Limited (DUNS 918601238), so 68083-499 is not an independent backup.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "918601238",
+       "858971074"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "66794-239",
+       "68083-499",
+       "918601238",
+       "858971074"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. On 2023-07-19, product 66794-239's label names factory site DUNS 918601238 and product 68083-499's label names factory site DUNS 858971074. They do not share a factory, but both factories are registered by the same registrant, Gland Pharma Limited (DUNS 918601238), so 68083-499 is not an independent backup.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "918601238",
+   "858971074"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "66794-239",
+   "68083-499",
+   "918601238",
+   "858971074"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11435,
+  "output_tokens": 2363,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B14",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.71,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.01484152,
+ "score": {
+  "qid": "test-B14",
+  "pattern": "B_backup_verdict",
+  "cluster": "ZINC|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11435,
+  "output_tokens": 2363,
+  "cost_usd": 0.01484152,
+  "wall_s": 20.71
+ }
+}

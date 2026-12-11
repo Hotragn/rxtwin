@@ -1,0 +1,305 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0781-3209 (Sandoz Inc) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:51:58+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1853,
+    "output_tokens": 268,
+    "reasoning_tokens_in_output": 102,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "8252dd6d0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0781-3209'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0781-3209'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops, s.duns, s.name, s.country\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '0781-3209'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nORDER BY m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, version, ops, duns, name, country]\nIndex: []\n"
+    ],
+    "rows_sha256": "aed4753d1d827c30d9bdd2979ac93851da94ea419b6f176e9f367bfef12545c8"
+   },
+   "ms": 27.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2297,
+    "output_tokens": 190,
+    "reasoning_tokens_in_output": 54,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "4af198e4d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Check the product exists and its made_at rows (all versions)\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Check the product exists and its made_at rows (all versions)\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Check the product exists and its made_at rows (all versions)\nprint(duckdb.sql(\"SELECT * FROM product WHERE id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "          id                name             generic                                 setid                         route                      dosage_form marketing_category  labeler_id          drug_id\n0  0781-3209  Ceftriaxone Sodium  Ceftriaxone Sodium  de028434-46cf-44f6-8ac6-889c7c6943b3  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION               ANDA  L005387188  CEFTRIAXONE|INJ\n\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops, duns, name]\nIndex: []\n"
+    ],
+    "rows_sha256": "6a2f78fa1b741c30934d8171bbb95278b4729edf265d40be22dd5f8c38278ee3"
+   },
+   "ms": 23.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2816,
+    "output_tokens": 219,
+    "reasoning_tokens_in_output": 58,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "760696297",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# sample made_at to see what product_id looks like\nprint(duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df().to_string())\nprint()\n# sample other_op\nprint(duckdb.sql(\"SELECT * FROM other_op LIMIT 5\").df().to_string())\nprint()\n# all other_op for this product\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# sample made_at to see what product_id looks like\nprint(duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df().to_string())\nprint()\n# sample other_op\nprint(duckdb.sql(\"SELECT * FROM other_op LIMIT 5\").df().to_string())\nprint()\n# all other_op for this product\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# sample made_at to see what product_id looks like\nprint(duckdb.sql(\"SELECT * FROM made_at LIMIT 5\").df().to_string())\nprint()\n# sample other_op\nprint(duckdb.sql(\"SELECT * FROM other_op LIMIT 5\").df().to_string())\nprint()\n# all other_op for this product\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209' ORDER BY m.version\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                                       ops\n0  0003-2187  S338336589  2025-11-18  9999-12-31  0836c6ac-ee37-5640-2fed-a3185a0b16eb       35                   [analysis, manufacture]\n1  0004-0298  S315028860  2023-03-14  2024-02-27  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       44                   [analysis, manufacture]\n2  0004-0298  S315028860  2024-02-27  2024-11-27  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       45                   [analysis, manufacture]\n3  0004-0298  S315028860  2026-08-10  9999-12-31  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40       51                   [analysis, manufacture]\n4  0008-0100  S054065909  2020-09-22  2024-03-18  cc7014b1-c775-411d-b374-8113248b4077        4  [analysis, api manufacture, manufacture]\n\n  product_id     site_id   from_date     to_date                                 setid  version                ops\n0  0003-2560  S339062883  2023-03-31  2024-10-30  9a105eaf-ee77-4016-beeb-d425a5565db2       13  [api manufacture]\n1  0003-2560  S563371111  2023-03-31  2024-10-30  9a105eaf-ee77-4016-beeb-d425a5565db2       13         [analysis]\n2  0003-2570  S339062883  2023-03-31  2024-10-30  9a105eaf-ee77-4016-beeb-d425a5565db2       13  [api manufacture]\n3  0003-2570  S563371111  2023-03-31  2024-10-30  9a105eaf-ee77-4016-beeb-d425a5565db2       13         [analysis]\n4  0003-3120  S505004556  2026-08-03  9999-12-31  7f8c38fa-42f4-4387-9e8c-7a1c66855d8b        9         [analysis]\n\n  product_id     site_id   from_date     to_date                                 setid  version                ops       duns                                     name\n0  0781-3209  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]  554518058  Shandong Anxin Pharmaceutical Co., Ltd.\n"
+    ],
+    "rows_sha256": "9a10aeb34866a822ece69fe198f9cdca0f2ac9eb0c69cb7ca8371da135c4492e"
+   },
+   "ms": 43.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4290,
+    "output_tokens": 233,
+    "reasoning_tokens_in_output": 91,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "e814ead42",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsetid = 'de028434-46cf-44f6-8ac6-889c7c6943b3'\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM made_at WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM other_op WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsetid = 'de028434-46cf-44f6-8ac6-889c7c6943b3'\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM made_at WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM other_op WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsetid = 'de028434-46cf-44f6-8ac6-889c7c6943b3'\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM made_at WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())\nprint()\nprint(duckdb.sql(f\"\"\"\nSELECT * FROM other_op WHERE setid='{setid}' ORDER BY product_id, version\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n\n  product_id     site_id   from_date     to_date                                 setid  version                ops\n0  0781-3206  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]\n1  0781-3207  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]\n2  0781-3208  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]\n3  0781-3209  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]\n"
+    ],
+    "rows_sha256": "2071edb12f52a22cc4643b40b35afc5884f95adcd3366afd97bb5742b739baa6"
+   },
+   "ms": 66.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5068,
+    "output_tokens": 686,
+    "reasoning_tokens_in_output": 548,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.81,
+   "calls": [
+    {
+     "id": "7c668d3e0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Confirm: every row in made_at / other_op that references this product, any version\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209'\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Confirm: every row in made_at / other_op that references this product, any version\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209'\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Confirm: every row in made_at / other_op that references this product, any version\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id='0781-3209'\").df().to_string())\nprint()\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name FROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0781-3209'\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n\n  product_id     site_id   from_date     to_date                                 setid  version                ops       duns                                     name\n0  0781-3209  S554518058  2022-05-09  2024-12-16  de028434-46cf-44f6-8ac6-889c7c6943b3       20  [api manufacture]  554518058  Shandong Anxin Pharmaceutical Co., Ltd.\n"
+    ],
+    "rows_sha256": "cf4c5a9fa26b00cba4e39ab554fc946a2d53b3294722ddc0009d12ba6ceb3abd"
+   },
+   "ms": 24.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nBased on the data:\n\n- Product 0781-3209 (Ceftriaxone Sodium, labeler Sandoz Inc) has **no rows in `made_at`** at all \u2014 no label version ever lists a site with a manufacturing (MADE_AT) operation.\n- The only site link for this product is in `other_op`: DUNS 554518058 (Shandong Anxin Pharmaceutical Co., Ltd.) listed **only for [api manufacture]**, and that version (20) has already lapsed (2022-05-09 to 2024-12-16), so it doesn't apply today either.\n\nTherefore, the label of 0781-3209 currently in force (as of 2026-12-10) does not list any factory.\n\n",
+   "usage": {
+    "input_tokens": 5586,
+    "output_tokens": 649,
+    "reasoning_tokens_in_output": 276,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.76,
+   "calls": [
+    {
+     "id": "7913b0505",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 0781-3209 names no factories: it has no MADE_AT (manufacture) links at any version. Its only site link was an API-manufacture site (DUNS 554518058) on an expired label version (ended 2024-12-16), which is not a factory and not in force today.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 0781-3209 names no factories: it has no MADE_AT (manufacture) links at any version. Its only site link was an API-manufacture site (DUNS 554518058) on an expired label version (ended 2024-12-16), which is not a factory and not in force today.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 21910,
+  "output_tokens": 2245,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-U01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.55,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.02503595,
+ "score": {
+  "qid": "test-U01",
+  "pattern": "U_abstain",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 21910,
+  "output_tokens": 2245,
+  "cost_usd": 0.02503595,
+  "wall_s": 11.55
+ }
+}

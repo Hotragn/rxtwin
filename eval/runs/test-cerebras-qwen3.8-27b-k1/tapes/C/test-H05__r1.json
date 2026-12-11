@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-05-26, which factories did the label of product 0338-9541 (Baxter Healthcare Corporation) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:59:40+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1866,
+    "output_tokens": 185,
+    "reasoning_tokens_in_output": 69,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "1e93a86a0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='0338-9541'\").df()\nprint(prod)\nlab = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='0338-9541')\").df()\nprint(lab)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='0338-9541'\").df()\nprint(prod)\nlab = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='0338-9541')\").df()\nprint(lab)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\nprod = duckdb.sql(\"SELECT * FROM product WHERE id='0338-9541'\").df()\nprint(prod)\nlab = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='0338-9541')\").df()\nprint(lab)"
+    },
+    "rows": [
+     "          id           name        generic                                 setid          route          dosage_form marketing_category  labeler_id            drug_id\n0  0338-9541  Metronidazole  Metronidazole  9d762edb-12ac-429d-b1f0-7af5d3b909d4  [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L005083209  METRONIDAZOLE|INJ\n           id                           name       duns\n0  L005083209  Baxter Healthcare Corporation  005083209\n"
+    ],
+    "rows_sha256": "462c8c6177d1dac0d8d0a45f27790fb9d562dc667902cbebf6643a697f6eeb0b"
+   },
+   "ms": 23.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2325,
+    "output_tokens": 230,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "ffa83036b",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id='0338-9541'\n  AND m.from_date <= '2023-05-26' AND '2023-05-26' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- all made_at for product (any dates) ---\")\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='0338-9541' ORDER BY from_date\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id='0338-9541'\n  AND m.from_date <= '2023-05-26' AND '2023-05-26' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- all made_at for product (any dates) ---\")\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='0338-9541' ORDER BY from_date\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id='0338-9541'\n  AND m.from_date <= '2023-05-26' AND '2023-05-26' < m.to_date\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- all made_at for product (any dates) ---\")\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='0338-9541' ORDER BY from_date\"\"\").df())"
+    },
+    "rows": [
+     "  product_id     site_id       duns                           name   from_date     to_date                                 setid  version                                              ops\n0  0338-9541  S059140764  059140764  Baxter Healthcare Corporation  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n1  0338-9541  S189326168  189326168  Baxter Healthcare Corporation  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n--- all made_at for product (any dates) ---\n  product_id     site_id   from_date     to_date                                 setid  version                                              ops\n0  0338-9541  S059140764  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n1  0338-9541  S189326168  2023-05-26  2024-07-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       10  [analysis, label, manufacture, pack, sterilize]\n2  0338-9541  S059140764  2024-07-31  2024-10-04  9d762edb-12ac-429d-b1f0-7af5d3b909d4       11  [analysis, label, manufacture, pack, sterilize]\n3  0338-9541  S189326168  2024-07-31  2024-10-04  9d762edb-12ac-429d-b1f0-7af5d3b909d4       11  [analysis, label, manufacture, pack, sterilize]\n4  0338-9541  S189326168  2026-03-12  9999-12-31  9d762edb-12ac-429d-b1f0-7af5d3b909d4       16  [analysis, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "b87840415d314b03274b38c98dae4800e6b76581694272684cf28a1927677e7a"
+   },
+   "ms": 23.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nOn 2023-05-26, the label version in force was setid 9d762edb\u2026 version 10 (2023-05-26 to 2024-07-31), which listed exactly two manufacturing sites, both with the manufacturing operation: DUNS 059140764 and DUNS 189326168 (both Baxter Healthcare Corporation sites).\n\n",
+   "usage": {
+    "input_tokens": 3572,
+    "output_tokens": 470,
+    "reasoning_tokens_in_output": 132,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.63,
+   "calls": [
+    {
+     "id": "65f370e5d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of 0338-9541 in force on 2023-05-26 (version 10, 2023-05-26 to 2024-07-31) named two factories: Baxter Healthcare Corporation sites with DUNS 059140764 and 189326168 (each performing analysis, label, manufacture, pack, sterilize).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "059140764",
+       "189326168"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "059140764",
+       "189326168"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of 0338-9541 in force on 2023-05-26 (version 10, 2023-05-26 to 2024-07-31) named two factories: Baxter Healthcare Corporation sites with DUNS 059140764 and 189326168 (each performing analysis, label, manufacture, pack, sterilize).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "059140764",
+   "189326168"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "059140764",
+   "189326168"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7763,
+  "output_tokens": 885,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.55,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00900402,
+ "score": {
+  "qid": "test-H05",
+  "pattern": "H_dated_label",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7763,
+  "output_tokens": 885,
+  "cost_usd": 0.00900402,
+  "wall_s": 1.55
+ }
+}

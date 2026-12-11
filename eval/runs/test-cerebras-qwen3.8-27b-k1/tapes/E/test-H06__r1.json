@@ -1,0 +1,244 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-09, which factories did the label of product 65219-153 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:58:27+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3042,
+    "output_tokens": 53,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.36,
+   "calls": [
+    {
+     "id": "b0e32f20d",
+     "name": "label_history",
+     "args": {
+      "ndc": "65219-153"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "65219-153"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "65219-153"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "65219-153",
+      "setid": "f0cc6713-4d47-49be-8116-901c99002b6b",
+      "version": 3,
+      "from": "2023-01-09",
+      "to": "2024-06-25",
+      "role": "factory",
+      "site_duns": "731170932",
+      "site_name": "Fresenius Kabi Norge AS",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "65219-153",
+      "setid": "f0cc6713-4d47-49be-8116-901c99002b6b",
+      "version": 5,
+      "from": "2024-06-25",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "347747373",
+      "site_name": "HP Halden Pharma AS",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "aa144dc2652244841348f4f9b45ae62356de6eb05bbf8a019e117afdc4182312"
+   },
+   "ms": 23.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3478,
+    "output_tokens": 325,
+    "reasoning_tokens_in_output": 265,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "297ba0c50",
+     "name": "who_makes",
+     "args": {
+      "ndc": "65219-153",
+      "on_date": "2023-01-09"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "65219-153",
+    "on_date": "2023-01-09"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "65219-153",
+     "on_date": "2023-01-09"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "65219-153",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "731170932",
+      "site_name": "Fresenius Kabi Norge AS",
+      "registrant": null,
+      "registrant_duns": null,
+      "from": "2023-01-09",
+      "to": "2024-06-25",
+      "setid": "f0cc6713-4d47-49be-8116-901c99002b6b",
+      "version": 3,
+      "on_date": "2023-01-09",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "cd5830e097fd1edc586994d45174f3ca4281262153020723b6d3f1992beddb91",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAccording to both the label history and the who_makes check, the label version in force on 2023-01-09 (version 3, in force 2023-01-09 through 2024-06-25) names exactly one factory: Fresenius Kabi Norge AS, DUNS 731170932.\n\n",
+   "usage": {
+    "input_tokens": 3878,
+    "output_tokens": 369,
+    "reasoning_tokens_in_output": 111,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "20f43045a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-01-09 the label of 65219-153 named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "65219-153",
+       "731170932"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-01-09 the label of 65219-153 named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "65219-153",
+   "731170932"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10398,
+  "output_tokens": 747,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.24,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.011407050000000002,
+ "score": {
+  "qid": "test-H06",
+  "pattern": "H_dated_label",
+  "cluster": "DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 10398,
+  "output_tokens": 747,
+  "cost_usd": 0.011407050000000002,
+  "wall_s": 10.24
+ }
+}

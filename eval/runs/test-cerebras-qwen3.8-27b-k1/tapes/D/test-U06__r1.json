@@ -1,0 +1,427 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 70121-1657 (Amneal Pharmaceuticals LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:14:45+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2439,
+    "output_tokens": 184,
+    "reasoning_tokens_in_output": 65,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.71,
+   "calls": [
+    {
+     "id": "55e9fbe00",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN s.duns AS duns, s.name AS site, from, to\nORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN s.duns AS duns, s.name AS site, from, to\nORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN s.duns AS duns, s.name AS site, from, to\nORDER BY duns",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected Colon, got \",\" (Comma)\n  MATCH (p:Product {id: '70121-1657'})-[:MADE_AT {from, to}]->(s:Site)\n                                                      ^",
+    "rows": []
+   },
+   "ms": 2.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2761,
+    "output_tokens": 169,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "18480ad24",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to\nORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to\nORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to\nORDER BY duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 15.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo rows came back \u2014 let me verify the product exists and inspect its links.\n\n",
+   "usage": {
+    "input_tokens": 3114,
+    "output_tokens": 192,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "870fce94d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})\nRETURN p.id AS id, p.name AS name, p.generic AS generic"
+     }
+    },
+    {
+     "id": "8920e2194",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r]->(s)\nWHERE p.id = '70121-1657'\nRETURN labels(r), s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})\nRETURN p.id AS id, p.name AS name, p.generic AS generic"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})\nRETURN p.id AS id, p.name AS name, p.generic AS generic",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "id",
+     "name",
+     "generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "id": "70121-1657",
+      "name": "Triamcinolone Acetonide",
+      "generic": "Triamcinolone Acetonide"
+     }
+    ],
+    "rows_sha256": "dcfd108dec586bfbaf6034537e9c939d91a1196a24bd528de018007026b11487"
+   },
+   "ms": 12.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r]->(s)\nWHERE p.id = '70121-1657'\nRETURN labels(r), s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r]->(s)\nWHERE p.id = '70121-1657'\nRETURN labels(r), s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: Type mismatch: expected Node but was Relationship",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe `labels()` call on a relationship is the problem. Let me query per relationship type.\n\n",
+   "usage": {
+    "input_tokens": 3623,
+    "output_tokens": 252,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.41,
+   "calls": [
+    {
+     "id": "1bab2e991",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops"
+     }
+    },
+    {
+     "id": "b010bd701",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})-[r:OTHER_OP]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to",
+     "setid",
+     "version",
+     "ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 19.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})-[r:OTHER_OP]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})-[r:OTHER_OP]->(s:Site)\nRETURN s.duns AS duns, s.name AS site, r.from AS from, r.to AS to, r.setid AS setid, r.version AS version, r.ops AS ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to",
+     "setid",
+     "version",
+     "ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nNo site links in either direction. Let me check all outgoing/ingoing relationships of the product node.\n\n",
+   "usage": {
+    "input_tokens": 4263,
+    "output_tokens": 143,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.71,
+   "calls": [
+    {
+     "id": "059853b66",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70121-1657'})-[r]-(o)\nRETURN type(r) AS reltype, labels(o) AS olab, o.id AS oid, o.name AS oname"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70121-1657'})-[r]-(o)\nRETURN type(r) AS reltype, labels(o) AS olab, o.id AS oid, o.name AS oname"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70121-1657'})-[r]-(o)\nRETURN type(r) AS reltype, labels(o) AS olab, o.id AS oid, o.name AS oname",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reltype",
+     "olab",
+     "oid",
+     "oname"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "reltype": "IS",
+      "olab": [
+       "Drug"
+      ],
+      "oid": "TRIAMCINOLONE ACETONIDE|INJ",
+      "oname": "TRIAMCINOLONE ACETONIDE"
+     },
+     {
+      "reltype": "LABELS",
+      "olab": [
+       "Labeler"
+      ],
+      "oid": "L827748190",
+      "oname": "Amneal Pharmaceuticals LLC"
+     }
+    ],
+    "rows_sha256": "e7916556f734d4decc470db4fc8343afceef6b97fc8ccd253e1764c14d835d2d"
+   },
+   "ms": 13.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe product exists and I've verified its complete relationship set: only `LABELS` (Amneal Pharmaceuticals LLC) and `IS` (TRIAMCINOLONE ACETONIDE|INJ). It has **no MADE_AT or OTHER_OP links to any site at all**, so the label in force today names no factories \u2014 not even for past or future periods.\n\n",
+   "usage": {
+    "input_tokens": 4642,
+    "output_tokens": 746,
+    "reasoning_tokens_in_output": 513,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.75,
+   "calls": [
+    {
+     "id": "8481dbdc2",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) of product 70121-1657 (Triamcinolone Acetonide, Amneal Pharmaceuticals LLC) names no factories: the product has no MADE_AT links to any site in the graph.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) of product 70121-1657 (Triamcinolone Acetonide, Amneal Pharmaceuticals LLC) names no factories: the product has no MADE_AT links to any site in the graph.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 20842,
+  "output_tokens": 1686,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 2,
+ "qid": "test-U06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 36.2,
+ "backoff_wait_s": 29.0,
+ "cost_usd": 0.023145719999999998,
+ "score": {
+  "qid": "test-U06",
+  "pattern": "U_abstain",
+  "cluster": "TRIAMCINOLONE ACETONIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 7,
+  "tool_errors": 2,
+  "input_tokens": 20842,
+  "output_tokens": 1686,
+  "cost_usd": 0.023145719999999998,
+  "wall_s": 36.2
+ }
+}

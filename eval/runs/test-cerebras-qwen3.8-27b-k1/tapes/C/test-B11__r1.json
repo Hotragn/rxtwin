@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 68083-586 (Gland Pharma Limited). Would product 69097-522 (Cipla USA Inc.) be an independent backup today? Give the backup verdict for current product 68083-586 and candidate 69097-522 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:05:00+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1896,
+    "output_tokens": 873,
+    "reasoning_tokens_in_output": 740,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.87,
+   "calls": [
+    {
+     "id": "fb3492963",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, route, dosage_form, labeler_id, drug_id FROM product WHERE id IN ('68083-586','69097-522')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('68083-586','69097-522'))\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, route, dosage_form, labeler_id, drug_id FROM product WHERE id IN ('68083-586','69097-522')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('68083-586','69097-522'))\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, route, dosage_form, labeler_id, drug_id FROM product WHERE id IN ('68083-586','69097-522')\").df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('68083-586','69097-522'))\").df())"
+    },
+    "rows": [
+     "          id                         name                      generic                                                     route          dosage_form  labeler_id            drug_id\n0  68083-586  isoproterenol hydrochloride  isoproterenol hydrochloride                                             [INTRAVENOUS]  INJECTION, SOLUTION  L918601238  ISOPROTERENOL|INJ\n1  69097-522                ISOPROTERENOL  isoproterenol hydrochloride  [INTRACARDIAC, INTRAMUSCULAR, INTRAVENOUS, SUBCUTANEOUS]  INJECTION, SOLUTION  L078719707  ISOPROTERENOL|INJ\n           id                  name       duns\n0  L078719707        Cipla USA Inc.  078719707\n1  L918601238  Gland Pharma Limited  918601238\n"
+    ],
+    "rows_sha256": "cb59a6bcf8f9c18e3703a675d64f83bc992374618788c5fe5839218bb54ec904"
+   },
+   "ms": 21.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2472,
+    "output_tokens": 250,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "c8786f75f",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name, s.country, s.registrant_id, r.name AS registrant_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('68083-586','69097-522')\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name, s.country, s.registrant_id, r.name AS registrant_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('68083-586','69097-522')\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name, s.country, s.registrant_id, r.name AS registrant_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('68083-586','69097-522')\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                                   ops       duns                  name country registrant_id  \\\n0  68083-586  S858971074  2024-10-10  9999-12-31  2581854e-e654-4ac3-98e8-36c9f27748bf        4  [analysis, label, manufacture, pack]  858971074  GLAND PHARMA LIMITED     IND    R918601238   \n1  69097-522  S918601238  2024-01-18  9999-12-31  f724120d-da28-4065-9e05-d7dd6afbb546        7  [analysis, label, manufacture, pack]  918601238  GLAND PHARMA LIMITED     IND    R918601238   \n\n        registrant_name  masked  \n0  GLAND PHARMA LIMITED   False  \n1  GLAND PHARMA LIMITED   False  \n"
+    ],
+    "rows_sha256": "bfb85df40c2bfc9101cc5d077572f258560b47a5ae4fbfd525a31565b70b3875"
+   },
+   "ms": 14.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels name a factory, so the backup check applies:\n\n- **68083-586** (Gland Pharma label): factory DUNS **858971074** (GLAND PHARMA LIMITED, India), registrant R918601238 \"GLAND PHARMA LIMITED\"\n- **69097-522** (Cipla USA label): factory DUNS **918601238** (GLAND PHARMA LIMITED, India), registrant R918601238 \"GLAND PHARMA LIMITED\"\n\nThe two products do **not share a factory** (858971074 \u2260 918601238), but both factories are registered by the same registrant (R918601238, Gland Pharma Limited). So the verdict is **SAME_REGISTRANT** \u2014 the Cipla-labeled product is not an independent backup today.\n\n",
+   "usage": {
+    "input_tokens": 3264,
+    "output_tokens": 673,
+    "reasoning_tokens_in_output": 204,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.69,
+   "calls": [
+    {
+     "id": "54dd92d71",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. Product 68083-586's current label names factory 858971074 and product 69097-522's current label names factory 918601238; the factories differ, but both are registered by the same registrant, GLAND PHARMA LIMITED (R918601238). Verdict: SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "68083-586",
+       "69097-522"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "858971074",
+       "918601238",
+       "R918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. Product 68083-586's current label names factory 858971074 and product 69097-522's current label names factory 918601238; the factories differ, but both are registered by the same registrant, GLAND PHARMA LIMITED (R918601238). Verdict: SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "68083-586",
+   "69097-522"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "858971074",
+   "918601238",
+   "R918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7632,
+  "output_tokens": 1796,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B11",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.02,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.010231720000000001,
+ "score": {
+  "qid": "test-B11",
+  "pattern": "B_backup_verdict",
+  "cluster": "ISOPROTERENOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7632,
+  "output_tokens": 1796,
+  "cost_usd": 0.010231720000000001,
+  "wall_s": 8.02
+ }
+}

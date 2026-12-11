@@ -1,0 +1,216 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 463720681 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:00:34+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 315,
+    "reasoning_tokens_in_output": 201,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.35,
+   "calls": [
+    {
+     "id": "5d7efadb8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id, s.duns, m.from, m.to\nORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id, s.duns, m.from, m.to\nORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '463720681'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id, s.duns, m.from, m.to\nORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.duns",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "p.id": "70512-841",
+      "s.duns": "463720681",
+      "m.from": "2026-10-15",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.id": "76297-001",
+      "s.duns": "463720681",
+      "m.from": "2026-10-15",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.id": "76297-006",
+      "s.duns": "463720681",
+      "m.from": "2026-04-20",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.id": "79672-613",
+      "s.duns": "463720681",
+      "m.from": "2026-10-15",
+      "m.to": "9999-12-31"
+     },
+     {
+      "p.id": "81826-001",
+      "s.duns": "463720681",
+      "m.from": "2026-10-15",
+      "m.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "8e41e1f3e8b989ecd8b3daf13afb97f4762e5ab75edb436eaeaedc850082bd90",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 9.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe query has confirmed 5 products whose current label (valid as of today, from <= 2026-12-10 < to) lists the facility with DUNS 463720681 as the manufacturing site:\n\n| NDC | Label valid period |\n|---|---|\n| 70512-841 | 2026-10-15 \u2192 present |\n| 76297-001 | 2026-10-15 \u2192 present |\n| 76297-006 | 2026-04-20 \u2192 present |\n| 79672-613 | 2026-10-15 \u2192 present |\n| 81826-001 | 2026-10-15 \u2192 present |\n\n",
+   "usage": {
+    "input_tokens": 3188,
+    "output_tokens": 660,
+    "reasoning_tokens_in_output": 168,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "4418344d9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products' labels in force on 2026-12-10 name the factory with DUNS 463720681: 70512-841, 76297-001, 76297-006, 79672-613, 81826-001.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "70512-841",
+       "76297-001",
+       "76297-006",
+       "79672-613",
+       "81826-001"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "70512-841",
+       "76297-001",
+       "76297-006",
+       "79672-613",
+       "81826-001"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products' labels in force on 2026-12-10 name the factory with DUNS 463720681: 70512-841, 76297-001, 76297-006, 79672-613, 81826-001.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "70512-841",
+   "76297-001",
+   "76297-006",
+   "79672-613",
+   "81826-001"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "70512-841",
+   "76297-001",
+   "76297-006",
+   "79672-613",
+   "81826-001"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5621,
+  "output_tokens": 975,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.91,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00701754,
+ "score": {
+  "qid": "test-P07",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S463720681",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5621,
+  "output_tokens": 975,
+  "cost_usd": 0.00701754,
+  "wall_s": 8.91
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "tape_version": 1,
+ "question": "On 2018-11-21, which factories did the label of product 67184-1005 (Qilu Pharmaceutical Co., Ltd.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:03:03+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2453,
+    "output_tokens": 200,
+    "reasoning_tokens_in_output": 75,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.37,
+   "calls": [
+    {
+     "id": "e5e72c906",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product, from, to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product, from, to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product, from, to",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: ColumnNameConflict: multiple result columns with the same name 'from'",
+    "rows": []
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2745,
+    "output_tokens": 143,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.48,
+   "calls": [
+    {
+     "id": "aeff38526",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67184-1005'})-[:MADE_AT {from: from, to: to}]->(s:Site) WHERE from <= date('2018-11-21') AND date('2018-11-21') < to RETURN s.duns AS duns, s.name AS site, from, to, p.name AS product",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'from' not defined",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3025,
+    "output_tokens": 195,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "b17bef2d0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2018-11-21') AND date('2018-11-21') < m.to RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, p.name AS product"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2018-11-21') AND date('2018-11-21') < m.to RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, p.name AS product"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2018-11-21') AND date('2018-11-21') < m.to RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, p.name AS product",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to",
+     "product"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "421279342",
+      "site": "Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)",
+      "from": "2018-11-21",
+      "to": "2025-11-17",
+      "product": "Ceftriaxone Sodium"
+     }
+    ],
+    "rows_sha256": "68e069022f0c17bebd1d8a088eabe92584b4be8c94904aa91e4617fda482a582"
+   },
+   "ms": 12.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3450,
+    "output_tokens": 212,
+    "reasoning_tokens_in_output": 114,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "5be205da3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version ORDER BY m.from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version ORDER BY m.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67184-1005'})-[m:MADE_AT]->(s:Site) RETURN s.duns AS duns, s.name AS site, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version ORDER BY m.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "duns": "421279342",
+      "site": "Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)",
+      "from": "2018-11-21",
+      "to": "2025-11-17",
+      "setid": "4cdf0743-c62b-4969-b9c9-4c6400644f6c",
+      "version": 2
+     },
+     {
+      "duns": "527271779",
+      "site": "Qilu Antibiotics Pharmaceutical Co., Ltd.",
+      "from": "2026-02-06",
+      "to": "9999-12-31",
+      "setid": "4cdf0743-c62b-4969-b9c9-4c6400644f6c",
+      "version": 4
+     },
+     {
+      "duns": "421279342",
+      "site": "Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)",
+      "from": "2026-02-06",
+      "to": "9999-12-31",
+      "setid": "4cdf0743-c62b-4969-b9c9-4c6400644f6c",
+      "version": 4
+     }
+    ],
+    "rows_sha256": "49d74754952445651b1a0ed8c024614fa7a888a293bdd62a706f92ae1bb9b7d6"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nOn 2018-11-21 the label of product 67184-1005 (Ceftriaxone Sodium) in force (setid 4cdf0743\u2026, version 2, from 2018-11-21 to 2025-11-17) named exactly one factory: Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site), DUNS 421279342.\n\n",
+   "usage": {
+    "input_tokens": 4073,
+    "output_tokens": 346,
+    "reasoning_tokens_in_output": 81,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.44,
+   "calls": [
+    {
+     "id": "11dd2d08e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2018-11-21 named one factory: Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site), DUNS 421279342.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "421279342"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "421279342"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2018-11-21 named one factory: Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site), DUNS 421279342.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "421279342"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "421279342"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15746,
+  "output_tokens": 1096,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 2,
+ "qid": "test-H01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 29.97,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.017221579999999997,
+ "score": {
+  "qid": "test-H01",
+  "pattern": "H_dated_label",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 4,
+  "tool_errors": 2,
+  "input_tokens": 15746,
+  "output_tokens": 1096,
+  "cost_usd": 0.017221579999999997,
+  "wall_s": 29.97
+ }
+}

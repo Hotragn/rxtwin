@@ -1,0 +1,164 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 0517-6560? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:04:05+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 124,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "d5178931b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0517-6560'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler",
+     "duns",
+     "labeler_id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "labeler": "American Regent, Inc.",
+      "duns": "002033710",
+      "labeler_id": "L002033710"
+     }
+    ],
+    "rows_sha256": "9de9e89e806f46ffc8aab3881fe2fd23133662e23de5ef8ccefba42d852411a6"
+   },
+   "ms": 6.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2729,
+    "output_tokens": 187,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.39,
+   "calls": [
+    {
+     "id": "b53911f0a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 0517-6560 is American Regent, Inc., with DUNS number 002033710.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0517-6560",
+       "002033710"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "002033710"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 0517-6560 is American Regent, Inc., with DUNS number 002033710.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0517-6560",
+   "002033710"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "002033710"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5158,
+  "output_tokens": 311,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL10",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.67,
+ "backoff_wait_s": 10.0,
+ "cost_usd": 0.0055698100000000006,
+ "score": {
+  "qid": "test-KL10",
+  "pattern": "K_lookup",
+  "cluster": "SELENIUM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5158,
+  "output_tokens": 311,
+  "cost_usd": 0.0055698100000000006,
+  "wall_s": 10.67
+ }
+}

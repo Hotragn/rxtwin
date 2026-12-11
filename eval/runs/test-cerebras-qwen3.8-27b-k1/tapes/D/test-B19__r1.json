@@ -1,0 +1,213 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-805 (Meitheal Pharmaceuticals Inc.). Would product 70069-221 (Somerset Therapeutics, LLC) be an independent backup today? Give the backup verdict for current product 71288-805 and candidate 70069-221 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:57:48+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2482,
+    "output_tokens": 416,
+    "reasoning_tokens_in_output": 125,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "a7de46713",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (a:Product {id:'71288-805'}) OPTIONAL MATCH (a)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN a.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked"
+     }
+    },
+    {
+     "id": "96f75a5f3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (b:Product {id:'70069-221'}) OPTIONAL MATCH (b)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN b.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (a:Product {id:'71288-805'}) OPTIONAL MATCH (a)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN a.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (a:Product {id:'71288-805'}) OPTIONAL MATCH (a)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN a.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "a.name",
+     "site",
+     "site_name",
+     "reg_duns",
+     "reg_name",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "a.name": "Isosulfan Blue",
+      "site": "421297554",
+      "site_name": "Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.",
+      "reg_duns": "420792624",
+      "reg_name": "Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "fc322f849e1cdfd4bf6a1b44ff9b5e69423641a783d0a01aaceecafbf628425c"
+   },
+   "ms": 10.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (b:Product {id:'70069-221'}) OPTIONAL MATCH (b)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN b.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (b:Product {id:'70069-221'}) OPTIONAL MATCH (b)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN b.name, s.duns AS site, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "b.name",
+     "site",
+     "site_name",
+     "reg_duns",
+     "reg_name",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "b.name": "Isosulfan Blue",
+      "site": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "reg_duns": "677236695",
+      "reg_name": "Somerset Therapeutics Private Limited",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "76c137e0db086eecdebc6e59f14be2906e81e3f1f596f4356bf4eac64a8c3979"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products each have a single current factory:\n- 71288-805 (Isosulfan Blue) \u2192 factory 421297554 (Nanjing King-Friend), registrant 420792624\n- 70069-221 (Isosulfan Blue) \u2192 factory 677236695 (Somerset Therapeutics Pvt), registrant 677236695\n\nNo shared factory, no shared registrant \u2192 NO_SHARED_SOURCE.\n\n",
+   "usage": {
+    "input_tokens": 3446,
+    "output_tokens": 1861,
+    "reasoning_tokens_in_output": 1531,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.17,
+   "calls": [
+    {
+     "id": "3d8205b84",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes, 70069-221 is an independent backup for 71288-805 today: the two products name different factories (421297554 vs 677236695) with different registrants (420792624 vs 677236695).",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "421297554",
+       "677236695",
+       "420792624"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes, 70069-221 is an independent backup for 71288-805 today: the two products name different factories (421297554 vs 677236695) with different registrants (420792624 vs 677236695).",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "421297554",
+   "677236695",
+   "420792624"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5928,
+  "output_tokens": 2277,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B19",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.59,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.009261450000000001,
+ "score": {
+  "qid": "test-B19",
+  "pattern": "B_backup_verdict",
+  "cluster": "ISOSULFAN BLUE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5928,
+  "output_tokens": 2277,
+  "cost_usd": 0.009261450000000001,
+  "wall_s": 10.59
+ }
+}

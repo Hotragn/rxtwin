@@ -1,0 +1,278 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70771-1685 (Zydus Lifesciences Limited). Would product 70710-1839 (Zydus Pharmaceuticals USA Inc.) be an independent backup today? Give the backup verdict for current product 70771-1685 and candidate 70710-1839 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:07:07+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\nI'll verify both products and run the backup check for today.\n\n",
+   "usage": {
+    "input_tokens": 3076,
+    "output_tokens": 925,
+    "reasoning_tokens_in_output": 760,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.76,
+   "calls": [
+    {
+     "id": "d38a0609e",
+     "name": "find_product",
+     "args": {
+      "text": "70771-1685"
+     }
+    },
+    {
+     "id": "ad0932575",
+     "name": "find_product",
+     "args": {
+      "text": "70710-1839"
+     }
+    },
+    {
+     "id": "eb9cdb7cb",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "70771-1685",
+      "candidate_ndc": "70710-1839",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "70771-1685"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "70771-1685",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "70771-1685",
+      "name": "Nelarabine",
+      "labeler": "Zydus Lifesciences Limited",
+      "drug_id": "NELARABINE|INJ"
+     }
+    ],
+    "rows_sha256": "93b04a23d87b38831c3ed09a593ac02e4443874c07179aaa6f4bda138aab5b57"
+   },
+   "ms": 88.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "70710-1839"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "70710-1839",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "70710-1839",
+      "name": "Nelarabine",
+      "labeler": "Zydus Pharmaceuticals USA Inc.",
+      "drug_id": "NELARABINE|INJ"
+     }
+    ],
+    "rows_sha256": "e861664b359f6e5bc8422ecacd6d8a81ab9989b22e955501e6eb3b98d9a88419"
+   },
+   "ms": 67.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "70771-1685",
+    "candidate_ndc": "70710-1839",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "70771-1685",
+     "candidate_ndc": "70710-1839",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "70771-1685",
+      "candidate_input": "70710-1839",
+      "current_ndc": "70771-1685",
+      "current_labeler": "Zydus Lifesciences Limited",
+      "candidate_ndc": "70710-1839",
+      "candidate_labeler": "Zydus Pharmaceuticals USA Inc.",
+      "on_date": "2026-12-10",
+      "verdict": "SAME_PLANT",
+      "fact": "SHARED_SITE",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "70771-1685",
+        "label": "Product",
+        "name": "Nelarabine"
+       },
+       {
+        "key": "S650348852",
+        "label": "Site",
+        "name": "Zydus Lifesciences Limited"
+       },
+       {
+        "key": "70710-1839",
+        "label": "Product",
+        "name": "Nelarabine"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-11-22",
+        "setid": "877b69a0-0899-455d-926e-f5a7478c31f8",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 2
+       },
+       {
+        "from": "2025-04-18",
+        "setid": "8cb23281-93ca-40b8-b8e0-c57dd4298322",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 5
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "cc36a3a63f1a0dd0c80601a959baeb1696f2e3fdb221285e31347e0fe40b838b",
+    "verdict": "SAME_PLANT",
+    "note": "Both labels name the same factory. If that plant goes down, this backup goes down with it."
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4200,
+    "output_tokens": 320,
+    "reasoning_tokens_in_output": 92,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "1f47be645",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 product 70710-1839 (Zydus Pharmaceuticals USA Inc., Nelarabine) is not an independent backup of 70771-1685. Today's labels for both products name the same factory site (Zydus Lifesciences Limited, DUNS 650348852), so if that plant goes down, the backup goes down with it.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "70771-1685",
+       "70710-1839"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70771-1685",
+       "70710-1839"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 product 70710-1839 (Zydus Pharmaceuticals USA Inc., Nelarabine) is not an independent backup of 70771-1685. Today's labels for both products name the same factory site (Zydus Lifesciences Limited, DUNS 650348852), so if that plant goes down, the backup goes down with it.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "70771-1685",
+   "70710-1839"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70771-1685",
+   "70710-1839"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7276,
+  "output_tokens": 1245,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.6,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.009058289999999998,
+ "score": {
+  "qid": "test-B03",
+  "pattern": "B_backup_verdict",
+  "cluster": "NELARABINE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 7276,
+  "output_tokens": 1245,
+  "cost_usd": 0.009058289999999998,
+  "wall_s": 9.6
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "tape_version": 1,
+ "question": "On 2020-05-13, which factories did the label of product 45567-0060 (Sun Pharmaceutical Industries, Inc.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:17:18+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2452,
+    "output_tokens": 172,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.48,
+   "calls": [
+    {
+     "id": "2ae683402",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '45567-0060'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2020-05-13') AND date('2020-05-13') < to\nRETURN s.id, s.name, s.duns, s.country, from, to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '45567-0060'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2020-05-13') AND date('2020-05-13') < to\nRETURN s.id, s.name, s.duns, s.country, from, to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '45567-0060'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2020-05-13') AND date('2020-05-13') < to\nRETURN s.id, s.name, s.duns, s.country, from, to",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected Colon, got \",\" (Comma)\n  MATCH (p:Product {id: '45567-0060'})-[:MADE_AT {from, to}]->(s:Site)\n                                                      ^",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2766,
+    "output_tokens": 194,
+    "reasoning_tokens_in_output": 69,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "442cc30e7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2020-05-13') AND date('2020-05-13') < r.to\nRETURN s.id AS site_id, s.name, s.duns, s.country, r.from, r.to, r.setid, r.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2020-05-13') AND date('2020-05-13') < r.to\nRETURN s.id AS site_id, s.name, s.duns, s.country, r.from, r.to, r.setid, r.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2020-05-13') AND date('2020-05-13') < r.to\nRETURN s.id AS site_id, s.name, s.duns, s.country, r.from, r.to, r.setid, r.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "s.name",
+     "s.duns",
+     "s.country",
+     "r.from",
+     "r.to",
+     "r.setid",
+     "r.version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S139261648",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "s.duns": "139261648",
+      "s.country": null,
+      "r.from": "2020-05-13",
+      "r.to": "2024-09-12",
+      "r.setid": "1f0cbd23-2fb3-43b7-b8af-7de246151149",
+      "r.version": 7
+     }
+    ],
+    "rows_sha256": "313876f59ddb4456c1bf586d0876d6c27d2284282bb935c09a2659980806b809"
+   },
+   "ms": 7.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3273,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 138,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "df4bacbf4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns, s.name, r.setid, r.version, r.from, r.to ORDER BY r.setid, r.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns, s.name, r.setid, r.version, r.from, r.to ORDER BY r.setid, r.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '45567-0060'})-[r:MADE_AT]->(s:Site)\nRETURN s.duns, s.name, r.setid, r.version, r.from, r.to ORDER BY r.setid, r.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "s.duns": "139261648",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "r.setid": "1f0cbd23-2fb3-43b7-b8af-7de246151149",
+      "r.version": 7,
+      "r.from": "2020-05-13",
+      "r.to": "2024-09-12"
+     },
+     {
+      "s.duns": "037074409",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "r.setid": "1f0cbd23-2fb3-43b7-b8af-7de246151149",
+      "r.version": 8,
+      "r.from": "2024-09-12",
+      "r.to": "2025-04-14"
+     },
+     {
+      "s.duns": "037074409",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "r.setid": "1f0cbd23-2fb3-43b7-b8af-7de246151149",
+      "r.version": 9,
+      "r.from": "2025-04-14",
+      "r.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "79ec5e938bab80d901366d639b7fa04ad394865499da1bf231014ad77f0b555e"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label in effect on May 13, 2020 (setid 1f0cbd23... version 7, valid period 2020-05-13 to 2024-09-12) names exactly one manufacturing plant: Sun Pharmaceutical Industries, Inc., DUNS 139261648. The other two DUNS values on the label (037074409) only become effective starting in 2024.\n\n",
+   "usage": {
+    "input_tokens": 3882,
+    "output_tokens": 399,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.51,
+   "calls": [
+    {
+     "id": "e23fd7eda",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of 45567-0060 in force on 2020-05-13 (label version 7 of setid 1f0cbd23-2fb3-43b7-b8af-7de246151149) named one factory: Sun Pharmaceutical Industries, Inc. (DUNS 139261648).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "139261648"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "139261648"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of 45567-0060 in force on 2020-05-13 (label version 7 of setid 1f0cbd23-2fb3-43b7-b8af-7de246151149) named one factory: Sun Pharmaceutical Industries, Inc. (DUNS 139261648).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "139261648"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "139261648"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12373,
+  "output_tokens": 992,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-H08",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 19.75,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.013727350000000001,
+ "score": {
+  "qid": "test-H08",
+  "pattern": "H_dated_label",
+  "cluster": "TECHNETIUM TC 99M PYROPHOSPHATE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 12373,
+  "output_tokens": 992,
+  "cost_usd": 0.013727350000000001,
+  "wall_s": 19.75
+ }
+}

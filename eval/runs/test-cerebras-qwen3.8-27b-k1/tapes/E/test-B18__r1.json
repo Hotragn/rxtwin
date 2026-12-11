@@ -1,0 +1,328 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-0152 (Hospira, Inc.). Would product 80830-2465 (Amneal Pharmaceuticals Private Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-0152 and candidate 80830-2465 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:22:11+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3094,
+    "output_tokens": 353,
+    "reasoning_tokens_in_output": 204,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "9a02cf758",
+     "name": "find_product",
+     "args": {
+      "text": "0409-0152"
+     }
+    },
+    {
+     "id": "c909610c9",
+     "name": "find_product",
+     "args": {
+      "text": "80830-2465"
+     }
+    },
+    {
+     "id": "292cba05e",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "0409-0152",
+      "candidate_ndc": "80830-2465",
+      "on_date": "2023-07-19"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0409-0152"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0409-0152",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0409-0152",
+      "name": "Metronidazole",
+      "labeler": "Hospira, Inc.",
+      "drug_id": "METRONIDAZOLE|INJ"
+     }
+    ],
+    "rows_sha256": "7984c913171a7921788d69ecf9e6543e748d1b5d5514fc5d5a504db0f5f09327"
+   },
+   "ms": 79.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "80830-2465"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "80830-2465",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "80830-2465",
+      "name": "Metronidazole",
+      "labeler": "Amneal Pharmaceuticals Private Limited",
+      "drug_id": "METRONIDAZOLE|INJ"
+     }
+    ],
+    "rows_sha256": "f37b6c402cfc92589e256032c0b81b629d64b5ad65ac1ce2741cfbdc5424eff2"
+   },
+   "ms": 79.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "0409-0152",
+    "candidate_ndc": "80830-2465",
+    "on_date": "2023-07-19"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0409-0152",
+     "candidate_ndc": "80830-2465",
+     "on_date": "2023-07-19"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0409-0152",
+      "candidate_input": "80830-2465",
+      "current_ndc": "0409-0152",
+      "current_labeler": "Hospira, Inc.",
+      "candidate_ndc": "80830-2465",
+      "candidate_labeler": "Amneal Pharmaceuticals Private Limited",
+      "on_date": "2023-07-19",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "80830-2465",
+        "label": "Product",
+        "name": "Metronidazole"
+       },
+       {
+        "key": "S675474666",
+        "label": "Site",
+        "name": "Amneal Pharmaceuticals Private Limited"
+       },
+       {
+        "key": "R123797875",
+        "label": "Registrant",
+        "name": "Amneal Pharmaceuticals of New York, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2023-06-19",
+        "setid": "843447a5-525c-48ea-860a-230db549fecb",
+        "to": "2024-01-22",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0409-0152",
+      "candidate_input": "80830-2465",
+      "current_ndc": "0409-0152",
+      "current_labeler": "Hospira, Inc.",
+      "candidate_ndc": "80830-2465",
+      "candidate_labeler": "Amneal Pharmaceuticals Private Limited",
+      "on_date": "2023-07-19",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0409-0152",
+        "label": "Product",
+        "name": "Metronidazole"
+       },
+       {
+        "key": "S681561866",
+        "label": "Site",
+        "name": "Infomed Fluids SRL"
+       },
+       {
+        "key": "R681561866",
+        "label": "Registrant",
+        "name": "INFOMED FLUIDS SRL"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-12-01",
+        "setid": "49360d6f-c8b3-420e-af75-154cf7b05255",
+        "to": "2023-12-21",
+        "type": "MADE_AT",
+        "version": 2
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "717d241a689cb71a2c1810f6c37b8e2b849075326ab54ae442749b643aea19f8",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4492,
+    "output_tokens": 396,
+    "reasoning_tokens_in_output": 114,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.49,
+   "calls": [
+    {
+     "id": "0c924f7d8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes \u2014 on 2023-07-19, 80830-2465 (Amneal) would be an independent backup for 0409-0152 (Hospira). Both labels named factories on that date, but they shared no factory and no registrant: Hospira's label named Infomed Fluids SRL (registrant INFOMED FLUIDS SRL), and Amneal's label named its own Amneal site (registrant Amneal Pharmaceuticals of New York, LLC), so the backup verdict is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0409-0152",
+       "80830-2465"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0409-0152",
+       "80830-2465",
+       "681561866",
+       "675474666"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes \u2014 on 2023-07-19, 80830-2465 (Amneal) would be an independent backup for 0409-0152 (Hospira). Both labels named factories on that date, but they shared no factory and no registrant: Hospira's label named Infomed Fluids SRL (registrant INFOMED FLUIDS SRL), and Amneal's label named its own Amneal site (registrant Amneal Pharmaceuticals of New York, LLC), so the backup verdict is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0409-0152",
+   "80830-2465"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0409-0152",
+   "80830-2465",
+   "681561866",
+   "675474666"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7586,
+  "output_tokens": 749,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B18",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.07,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.008626149999999999,
+ "score": {
+  "qid": "test-B18",
+  "pattern": "B_backup_verdict",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 7586,
+  "output_tokens": 749,
+  "cost_usd": 0.008626149999999999,
+  "wall_s": 10.07
+ }
+}

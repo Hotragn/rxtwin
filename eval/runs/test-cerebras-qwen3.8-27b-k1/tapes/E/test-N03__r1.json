@@ -1,0 +1,1137 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 43498-816 (Burkhart Dental Supply Co., Inc). On 2024-09-26, name the nearest independent source for 43498-816, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:05:19+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3113,
+    "output_tokens": 417,
+    "reasoning_tokens_in_output": 304,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.59,
+   "calls": [
+    {
+     "id": "a6e7f6ed1",
+     "name": "find_product",
+     "args": {
+      "text": "43498-816"
+     }
+    },
+    {
+     "id": "9cc6c53c9",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "43498-816",
+      "avoid_event": "helene-2024",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "43498-816"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "43498-816",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "43498-816",
+      "name": "Articaine Hydrochloride and Epinephrine",
+      "labeler": "Burkhart Dental Supply Co., Inc",
+      "drug_id": "ARTICAINE + EPINEPHRINE|INJ"
+     }
+    ],
+    "rows_sha256": "4ed5fa16b47ac0d15554a5768e166f3178249ec84c709c01a8e538851c3068f4"
+   },
+   "ms": 88.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "43498-816",
+    "avoid_event": "helene-2024",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "43498-816",
+     "on_date": "2024-09-26",
+     "avoid_event": "helene-2024",
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0362-0830",
+      "candidate_name": "Zorcaine",
+      "candidate_labeler": "Septodont Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0362-0830",
+        "label": "Product",
+        "name": "Zorcaine"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-08",
+        "setid": "1767d606-69b8-419e-840f-36550ed91b8f",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0362-9048",
+      "candidate_name": "Septocaine and Epinephrine",
+      "candidate_labeler": "Septodont Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0362-9048",
+        "label": "Product",
+        "name": "Septocaine and Epinephrine"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-06",
+        "setid": "0eba0bd2-ccb6-4f7e-8d0c-e4b4e6cdce03",
+        "to": "2024-10-04",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0362-9049",
+      "candidate_name": "Septocaine and Epinephrine",
+      "candidate_labeler": "Septodont Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0362-9049",
+        "label": "Product",
+        "name": "Septocaine and Epinephrine"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-06",
+        "setid": "0eba0bd2-ccb6-4f7e-8d0c-e4b4e6cdce03",
+        "to": "2024-10-04",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0362-9049",
+      "candidate_name": "Septocaine and Epinephrine",
+      "candidate_labeler": "Septodont Inc.",
+      "site_duns": "275273795",
+      "site_name": "Septodont SAS Specialites Septodont",
+      "registrant": "Septodont SAS",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0362-9049",
+        "label": "Product",
+        "name": "Septocaine and Epinephrine"
+       },
+       {
+        "key": "S275273795",
+        "label": "Site",
+        "name": "Septodont SAS Specialites Septodont"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-06",
+        "setid": "0eba0bd2-ccb6-4f7e-8d0c-e4b4e6cdce03",
+        "to": "2024-10-04",
+        "type": "MADE_AT",
+        "version": 12
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0404-6620",
+      "candidate_name": "Articaine Hydrochloride and Epinephrine",
+      "candidate_labeler": "Henry Schein, Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0404-6620",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "d9402ac2-fedd-4fb0-90a3-2c466a786526",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 11
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0404-6625",
+      "candidate_name": "Articaine Hydrochloride and Epinephrine",
+      "candidate_labeler": "Henry Schein, Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "0404-6625",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "d9402ac2-fedd-4fb0-90a3-2c466a786526",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 11
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "43128-101",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "NDC, Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "43128-101",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-08",
+        "setid": "0b0cbbec-8216-434f-892e-226c89d7239c",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "43128-102",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "NDC, Inc.",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "43128-102",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-08",
+        "setid": "60d11ba2-e9e0-4f0a-bdfc-3bc49006c2df",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "50227-1040",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "Patterson Dental",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "50227-1040",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-08",
+        "setid": "406de6e6-40f5-44c5-a109-3be0b9d48e58",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "50227-1050",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "Patterson Dental",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "50227-1050",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-08",
+        "setid": "2b5a7ee3-71ee-4c41-ad9f-852f170470b3",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "66312-601",
+      "candidate_name": "Articadent",
+      "candidate_labeler": "Dentsply Pharmaceutical",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "66312-601",
+        "label": "Product",
+        "name": "Articadent"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "9ca8fb43-4f34-47c0-8b79-3b5bd1eaee00",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "66312-602",
+      "candidate_name": "Articadent",
+      "candidate_labeler": "Dentsply Pharmaceutical",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "66312-602",
+        "label": "Product",
+        "name": "Articadent"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "9ca8fb43-4f34-47c0-8b79-3b5bd1eaee00",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "66975-417",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "Benco Dental",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "66975-417",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "d47d7842-930e-41db-9631-d1aba0f05ae0",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 7
+       }
+      ]
+     },
+     {
+      "ndc": "43498-816",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S458463044",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R458463044"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "66975-418",
+      "candidate_name": "ARTICAINE",
+      "candidate_labeler": "Benco Dental",
+      "site_duns": "201719960",
+      "site_name": "Novocol Pharmaceuticals of Canada, Inc",
+      "registrant": "Novocol Pharmaceutical of Canada, Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "43498-816",
+        "label": "Product",
+        "name": "Articaine Hydrochloride and Epinephrine"
+       },
+       {
+        "key": "ARTICAINE + EPINEPHRINE|INJ",
+        "label": "Drug",
+        "name": "ARTICAINE + EPINEPHRINE"
+       },
+       {
+        "key": "66975-418",
+        "label": "Product",
+        "name": "ARTICAINE"
+       },
+       {
+        "key": "S201719960",
+        "label": "Site",
+        "name": "Novocol Pharmaceuticals of Canada, Inc"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-03-04",
+        "setid": "4524cb96-40f7-471f-bfc6-1dcab47628ec",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 7
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "3b3781d7b13a614e9c9bc0ee0b5303da2e409dd4827389c8d9255f74136bee23",
+    "verdict": "FOUND",
+    "note": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit."
+   },
+   "ms": 9.4,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nSearch found a nearest independent source (judgment: FOUND). As of September 26, 2024:\n\n- Original product: 43498-816, \"Articaine Hydrochloride and Epinephrine\" (Burkhart Dental Supply Co., Inc.), drug ARTICAINE + EPINEPHRINE|INJ\n- Independent sources to avoid: sites S458463044 and S059140764 (the facility where the label is affixed + the facility affected by the event), registrants R005083209 and R458463044\n- Closest candidates (all at distance 3, same drug): products from Septodont Inc. are listed first, named as a manufacturing facility is Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960), whose registrant \"Novocol Pharmaceutical of Canada, Inc.\" differs from any of the facilities to be avoided.\n\nFirst line = nearest: **0362-0830** (Zorcaine, Septodont Inc.), label version 4 issued on 2024-03-08\u20139999-12-31, manufacturing site is Novocol (201719960).\n\n",
+   "usage": {
+    "input_tokens": 5597,
+    "output_tokens": 2354,
+    "reasoning_tokens_in_output": 1789,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.76,
+   "calls": [
+    {
+     "id": "76af307df",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 43498-816 on 2024-09-26, avoiding the event-hit sites, is Zorcaine (Articaine Hydrochloride and Epinephrine) by Septodont Inc., NDC 0362-0830, whose in-force label names Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) as its factory \u2014 a site and registrant neither shared with 43498-816's own factories nor hit by helene-2024 (same drug, 3 hops).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0362-0830"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0362-0830",
+       "43498-816",
+       "201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 43498-816 on 2024-09-26, avoiding the event-hit sites, is Zorcaine (Articaine Hydrochloride and Epinephrine) by Septodont Inc., NDC 0362-0830, whose in-force label names Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) as its factory \u2014 a site and registrant neither shared with 43498-816's own factories nor hit by helene-2024 (same drug, 3 hops).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0362-0830"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0362-0830",
+   "43498-816",
+   "201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8710,
+  "output_tokens": 2771,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-N03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.45,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.01275169,
+ "score": {
+  "qid": "test-N03",
+  "pattern": "N_nearest_independent",
+  "cluster": "ARTICAINE + EPINEPHRINE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8710,
+  "output_tokens": 2771,
+  "cost_usd": 0.01275169,
+  "wall_s": 11.45
+ }
+}

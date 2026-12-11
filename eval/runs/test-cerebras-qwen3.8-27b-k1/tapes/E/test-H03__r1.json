@@ -1,0 +1,373 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-07-31, which factories did the label of product 63323-564 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:07:27+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3042,
+    "output_tokens": 61,
+    "reasoning_tokens_in_output": 27,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "01cb38f58",
+     "name": "find_product",
+     "args": {
+      "text": "63323-564"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "63323-564"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "63323-564",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "63323-564",
+      "name": "Enoxaparin Sodium",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "ENOXAPARIN|INJ"
+     }
+    ],
+    "rows_sha256": "38d3f86f4541be48a1a5a84ef939aa953fe12a808220d34553595e5c10a2d6ab"
+   },
+   "ms": 83.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3268,
+    "output_tokens": 119,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "985e1e0b2",
+     "name": "who_makes",
+     "args": {
+      "ndc": "63323-564",
+      "on_date": "2024-07-31"
+     }
+    },
+    {
+     "id": "4de48c3de",
+     "name": "label_history",
+     "args": {
+      "ndc": "63323-564"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "63323-564",
+    "on_date": "2024-07-31"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "63323-564",
+     "on_date": "2024-07-31"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "63323-564",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "registrant_duns": "918601238",
+      "from": "2024-07-31",
+      "to": "2025-06-12",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 8,
+      "on_date": "2024-07-31",
+      "status": "NAMED"
+     },
+     {
+      "ndc": "63323-564",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "registrant": "GLAND PHARMA LIMITED",
+      "registrant_duns": "918601238",
+      "from": "2023-06-23",
+      "to": "2026-04-17",
+      "setid": "c3be543e-8aff-4311-bf77-e7a5a814ca6f",
+      "version": 2,
+      "on_date": "2024-07-31",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "325c50489d1414d2634be4727c2b9654edd804b301d1a5fc6b7eebd9596028a5",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "63323-564"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "63323-564"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "63323-564",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 7,
+      "from": "2023-06-23",
+      "to": "2024-07-31",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 8,
+      "from": "2024-07-31",
+      "to": "2025-06-12",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 10,
+      "from": "2026-10-06",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e",
+      "version": 10,
+      "from": "2026-10-06",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "c3be543e-8aff-4311-bf77-e7a5a814ca6f",
+      "version": 2,
+      "from": "2023-06-23",
+      "to": "2026-04-17",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "c3be543e-8aff-4311-bf77-e7a5a814ca6f",
+      "version": 3,
+      "from": "2026-04-17",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "858971074",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "63323-564",
+      "setid": "c3be543e-8aff-4311-bf77-e7a5a814ca6f",
+      "version": 3,
+      "from": "2026-04-17",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "918601238",
+      "site_name": "GLAND PHARMA LIMITED",
+      "ops": [
+       "analysis",
+       "api manufacture",
+       "manufacture",
+       "pack"
+      ]
+     }
+    ],
+    "rows_sha256": "afdf244b84d0c37efdd127e7b9f2a9fcdfe7bc762594115ebfc4900ef23a2b56"
+   },
+   "ms": 0.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nOn 2024-07-31, the in-force labels of 63323-564 (Enoxaparin Sodium, Fresenius Kabi USA, LLC) name a single factory: **GLAND PHARMA LIMITED**, DUNS **918601238** (manufacture, plus API manufacture, pack, and analysis operations), listed under both product label sets in force that day (setid a694bbc3\u2026 v8, from 2024-07-31; setid c3be543e\u2026 v2, 2023-06-23 \u2192 2026-04-17).\n\n",
+   "usage": {
+    "input_tokens": 4958,
+    "output_tokens": 541,
+    "reasoning_tokens_in_output": 222,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.79,
+   "calls": [
+    {
+     "id": "177ed7c46",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2024-07-31 named one factory: GLAND PHARMA LIMITED, DUNS 918601238.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "918601238",
+       "63323-564"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2024-07-31 named one factory: GLAND PHARMA LIMITED, DUNS 918601238.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "918601238",
+   "63323-564"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11268,
+  "output_tokens": 721,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-H03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.83,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.01222961,
+ "score": {
+  "qid": "test-H03",
+  "pattern": "H_dated_label",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11268,
+  "output_tokens": 721,
+  "cost_usd": 0.01222961,
+  "wall_s": 10.83
+ }
+}

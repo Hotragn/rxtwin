@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "Omidria (phenylephrine and ketorolac intraocular solution) was sold by Omeros to Rayner in Dec 2021, and labels exist under both companies. Of these products, 82604-600, 62225-600, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:21:29+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1928,
+    "output_tokens": 269,
+    "reasoning_tokens_in_output": 107,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.53,
+   "calls": [
+    {
+     "id": "dd2685424",
+     "name": "run_python",
+     "args": {
+      "code": "pd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nimport pandas as pd, duckdb\n\n# Look at the two products\nfor ndc in ['82604-600', '62225-600']:\n    df = duckdb.sql(f\"SELECT * FROM product WHERE id = '{ndc}'\").df()\n    print(df)\nprint()\n# Look at the site\ndf = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "pd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nimport pandas as pd, duckdb\n\n# Look at the two products\nfor ndc in ['82604-600', '62225-600']:\n    df = duckdb.sql(f\"SELECT * FROM product WHERE id = '{ndc}'\").df()\n    print(df)\nprint()\n# Look at the site\ndf = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "pd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nimport pandas as pd, duckdb\n\n# Look at the two products\nfor ndc in ['82604-600', '62225-600']:\n    df = duckdb.sql(f\"SELECT * FROM product WHERE id = '{ndc}'\").df()\n    print(df)\nprint()\n# Look at the site\ndf = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id     name                      generic                                 setid          route                       dosage_form marketing_category  labeler_id                        drug_id\n0  82604-600  Omidria  phenylephrine and ketorolac  f25d7a42-da2a-7310-e053-2995a90a590f  [INTRAOCULAR]  INJECTION, SOLUTION, CONCENTRATE                NDA  L118502278  KETOROLAC + PHENYLEPHRINE|INJ\n          id     name                      generic                                 setid          route                       dosage_form marketing_category  labeler_id                        drug_id\n0  62225-600  Omidria  phenylephrine and ketorolac  21470688-4e81-4ea5-ac38-f72e10552e7e  [INTRAOCULAR]  INJECTION, SOLUTION, CONCENTRATE                NDA  L033364923  KETOROLAC + PHENYLEPHRINE|INJ\n\n           id       duns           name country registrant_id\n0  S093132819  093132819  Hospira, Inc.     USA    R141588017\n"
+    ],
+    "rows_sha256": "f7c5f7fb968805937a8aabbb5640d5ff3f2458a4a3c3837cdd70b10289f161fb"
+   },
+   "ms": 20.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2649,
+    "output_tokens": 267,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "32d34de90",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\n# made_at links for the two products with the site in force on 2023-07-19\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name, s.country\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\n# made_at links for the two products with the site in force on 2023-07-19\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name, s.country\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\n# made_at links for the two products with the site in force on 2023-07-19\nq = \"\"\"\nSELECT m.product_id, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.duns, s.name, s.country\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('82604-600','62225-600')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+    },
+    "rows": [
+     "  product_id     site_id                                 setid  version   from_date     to_date            ops       duns           name country\n0  62225-600  S093132819  21470688-4e81-4ea5-ac38-f72e10552e7e       15  2022-12-19  2026-05-11  [manufacture]  093132819  Hospira, Inc.     USA\n1  82604-600  S093132819  f25d7a42-da2a-7310-e053-2995a90a590f        2  2023-07-10  9999-12-31  [manufacture]  093132819  Hospira, Inc.     USA\n"
+    ],
+    "rows_sha256": "4e497ff45bf2a38382cf3ca6ccb3b515a743221a462299ade040e35de2be4ae5"
+   },
+   "ms": 11.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products have in force on 2023-07-19 a label naming DUNS 093132819 (Hospira, Inc.) as a manufacturing site: 62225-600 (setid 21470688\u2026, version 15, 2022-12-19\u21922026-05-11) and 82604-600 (setid f25d7a42\u2026, version 2, 2023-07-10\u21929999-12-31).\n\n",
+   "usage": {
+    "input_tokens": 3395,
+    "output_tokens": 485,
+    "reasoning_tokens_in_output": 127,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.69,
+   "calls": [
+    {
+     "id": "844ac21bd",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Both products: 82604-600 and 62225-600 each had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc.) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "82604-600",
+       "62225-600",
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Both products: 82604-600 and 62225-600 each had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc.) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "82604-600",
+   "62225-600",
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7972,
+  "output_tokens": 1021,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-X03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.69,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00941357,
+ "score": {
+  "qid": "test-X03",
+  "pattern": "X_letter",
+  "cluster": "letter:omidria-two-labelers",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7972,
+  "output_tokens": 1021,
+  "cost_usd": 0.00941357,
+  "wall_s": 9.69
+ }
+}

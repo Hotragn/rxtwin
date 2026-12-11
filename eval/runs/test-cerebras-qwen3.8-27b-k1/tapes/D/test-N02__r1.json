@@ -1,0 +1,959 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 31722-205 (Camber Pharmaceuticals, Inc.). Today, name the nearest independent source for 31722-205. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:53:33+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2467,
+    "output_tokens": 2112,
+    "reasoning_tokens_in_output": 1829,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.42,
+   "calls": [
+    {
+     "id": "e1b586148",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id AS drug;"
+     }
+    },
+    {
+     "id": "493d6b355",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '31722-205'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.name, s.duns, s.country, m.from, m.to, m.setid, m.version;"
+     }
+    },
+    {
+     "id": "10c7af1cb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug)<-[:IS]-(o:Product) WHERE o.id <> '31722-205' RETURN o.id, o.name, o.generic ORDER BY o.id;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id AS drug;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, d.id AS drug;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "drug"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "31722-205",
+      "p.name": "Acetaminophen",
+      "p.generic": "Acetaminophen",
+      "drug": "ACETAMINOPHEN|INJ"
+     }
+    ],
+    "rows_sha256": "433c156fcaa7ed7a2445b01becd3ab6c7eaebaa7d14a2e7b0a4f48ae8efef16b"
+   },
+   "ms": 14.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '31722-205'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.name, s.duns, s.country, m.from, m.to, m.setid, m.version;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '31722-205'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.name, s.duns, s.country, m.from, m.to, m.setid, m.version;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name",
+     "s.duns",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S872341023",
+      "s.name": "Aspiro Pharma Limited",
+      "s.duns": "872341023",
+      "s.country": "IND",
+      "m.from": "2026-04-27",
+      "m.to": "9999-12-31",
+      "m.setid": "1c8fef8f-2ff5-4bea-bccb-90c2c8544c21",
+      "m.version": 3
+     }
+    ],
+    "rows_sha256": "0eb45ab8630f6496ae7be8c02c4fe4b312c59d874603fa782b3333cf2f876ace"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug)<-[:IS]-(o:Product) WHERE o.id <> '31722-205' RETURN o.id, o.name, o.generic ORDER BY o.id;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '31722-205'})-[:IS]->(d:Drug)<-[:IS]-(o:Product) WHERE o.id <> '31722-205' RETURN o.id, o.name, o.generic ORDER BY o.id;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.id",
+     "o.name",
+     "o.generic"
+    ],
+    "row_count": 24,
+    "rows": [
+     {
+      "o.id": "0143-9386",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "0264-4050",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "0264-4100",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "0781-3156",
+      "o.name": "Acetaminophen",
+      "o.generic": "acetaminophen"
+     },
+     {
+      "o.id": "0781-9274",
+      "o.name": "Acetaminophen",
+      "o.generic": "acetaminophen"
+     },
+     {
+      "o.id": "24201-100",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "24201-110",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "25021-705",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "36000-306",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "36000-372",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "44567-340",
+      "o.name": "Acetaminophen",
+      "o.generic": "acetaminophen"
+     },
+     {
+      "o.id": "51662-1540",
+      "o.name": "ACETAMINOPHEN",
+      "o.generic": "ACETAMINOPHEN"
+     },
+     {
+      "o.id": "55150-307",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "55579-110",
+      "o.name": "Acetaminophen",
+      "o.generic": "ACETAMINOPHEN"
+     },
+     {
+      "o.id": "55579-405",
+      "o.name": "Acetaminophen",
+      "o.generic": "ACETAMINOPHEN"
+     },
+     {
+      "o.id": "63323-434",
+      "o.name": "Acetaminophen",
+      "o.generic": "ACETAMINOPHEN"
+     },
+     {
+      "o.id": "65145-157",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "67457-940",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "68083-647",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "68083-648",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "70069-871",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "70518-4184",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     },
+     {
+      "o.id": "72572-050",
+      "o.name": "Acetaminophen",
+      "o.generic": "acetaminophen"
+     },
+     {
+      "o.id": "84549-100",
+      "o.name": "Acetaminophen",
+      "o.generic": "Acetaminophen"
+     }
+    ],
+    "rows_sha256": "1221d2c17a675a8fdb3775e8fafd69ceeb261491a0589ccb9b8bbde0f6a387ec"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4416,
+    "output_tokens": 494,
+    "reasoning_tokens_in_output": 350,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.61,
+   "calls": [
+    {
+     "id": "5073e3de9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[h:HIT]->(s:Site {duns: '872341023'}) RETURN e.id, e.name, e.date, h.from;"
+     }
+    },
+    {
+     "id": "ae23fb352",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {duns: '872341023'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id, r.duns, r.name, r.masked;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[h:HIT]->(s:Site {duns: '872341023'}) RETURN e.id, e.name, e.date, h.from;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[h:HIT]->(s:Site {duns: '872341023'}) RETURN e.id, e.name, e.date, h.from;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "h.from"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {duns: '872341023'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id, r.duns, r.name, r.masked;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {duns: '872341023'})-[:REGISTERED_BY]->(r:Registrant) RETURN r.id, r.duns, r.name, r.masked;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.id",
+     "r.duns",
+     "r.name",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "r.id": "R872341023",
+      "r.duns": "872341023",
+      "r.name": "Aspiro Pharma Limited",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "598c9a9dc6e44aac36ba11df18c3ea6b7a708d5c6e5c79e4c97c192f86f9c740",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 9.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo event hit the factory, and its registrant is Aspiro Pharma Limited (DUNS 872341023). Now let me examine current-label factories of the 24 other acetaminophen products (same drug first).\n\n",
+   "usage": {
+    "input_tokens": 5178,
+    "output_tokens": 780,
+    "reasoning_tokens_in_output": 498,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.69,
+   "calls": [
+    {
+     "id": "b550f1c80",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ACETAMINOPHEN|INJ'})<-[m:MADE_AT]-(o:Product)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nMATCH (o)-[:IS]->(d)\nRETURN o.id AS candidate, collect(distinct s.duns) AS factory_duns, s2.name AS factories, min(size(collect(distinct s.id))) AS nfac\nWITH o.id AS candidate, [x IN collect(DISTINCT s.duns) | x] AS duns_list, collect(DISTINCT s.name) AS fnames, min(size(collect(DISTINCT s.id))) AS n\nWHERE 0 <> 0\nRETURN candidate;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ACETAMINOPHEN|INJ'})<-[m:MADE_AT]-(o:Product)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nMATCH (o)-[:IS]->(d)\nRETURN o.id AS candidate, collect(distinct s.duns) AS factory_duns, s2.name AS factories, min(size(collect(distinct s.id))) AS nfac\nWITH o.id AS candidate, [x IN collect(DISTINCT s.duns) | x] AS duns_list, collect(DISTINCT s.name) AS fnames, min(size(collect(DISTINCT s.id))) AS n\nWHERE 0 <> 0\nRETURN candidate;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ACETAMINOPHEN|INJ'})<-[m:MADE_AT]-(o:Product)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nMATCH (o)-[:IS]->(d)\nRETURN o.id AS candidate, collect(distinct s.duns) AS factory_duns, s2.name AS factories, min(size(collect(distinct s.id))) AS nfac\nWITH o.id AS candidate, [x IN collect(DISTINCT s.duns) | x] AS duns_list, collect(DISTINCT s.name) AS fnames, min(size(collect(DISTINCT s.id))) AS n\nWHERE 0 <> 0\nRETURN candidate;",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 's' not defined",
+    "rows": []
+   },
+   "ms": 0.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nI had a syntax error; let me rewrite the query cleanly, listing current factories and their registrants for each candidate product of the same drug.\n\n",
+   "usage": {
+    "input_tokens": 5726,
+    "output_tokens": 861,
+    "reasoning_tokens_in_output": 638,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.72,
+   "calls": [
+    {
+     "id": "27179d61c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN o.id AS candidate, o.name AS name, s.duns AS duns, s.name AS site, s.country AS country, m.from AS active_from,\n       r.duns AS reg_duns, r.name AS reg_name\nORDER BY candidate, duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN o.id AS candidate, o.name AS name, s.duns AS duns, s.name AS site, s.country AS country, m.from AS active_from,\n       r.duns AS reg_duns, r.name AS reg_name\nORDER BY candidate, duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\n  AND m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN o.id AS candidate, o.name AS name, s.duns AS duns, s.name AS site, s.country AS country, m.from AS active_from,\n       r.duns AS reg_duns, r.name AS reg_name\nORDER BY candidate, duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "candidate",
+     "name",
+     "duns",
+     "site",
+     "country",
+     "active_from",
+     "reg_duns",
+     "reg_name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 86.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nZero rows \u2014 none of the other acetaminophen products have a current-label factory. Let me verify by looking at all MADE_AT links (any period) for the same-drug candidates.\n\n",
+   "usage": {
+    "input_tokens": 6265,
+    "output_tokens": 589,
+    "reasoning_tokens_in_output": 71,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.56,
+   "calls": [
+    {
+     "id": "41c1aabaa",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\nRETURN o.id AS candidate, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t, m.version AS v\nORDER BY candidate, f;"
+     }
+    },
+    {
+     "id": "ff6653965",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (o:Product)-[:IS]->(:Drug)\nWHERE o.id IN ['0143-9386','0264-4050','0264-4100','0781-3156','0781-9274','24201-100','24201-110','25021-705','36000-306','36000-372','44567-340','51662-1540','55150-307','55579-110','55579-405','63323-434','65145-157','67457-940','68083-647','68083-648','70069-871','70518-4184','72572-050','84549-100']\nMATCH (o)-[m]-(s:Site)\nWHERE type(m) IN ['MADE_AT','OTHER_OP']\nRETURN o.id AS candidate, type(m) AS op, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t\nORDER BY candidate, op, f;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\nRETURN o.id AS candidate, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t, m.version AS v\nORDER BY candidate, f;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (o:Product)-[:IS]->(:Drug {id: 'ACETAMINOPHEN|INJ'})-[m:MADE_AT]->(s:Site)\nWHERE o.id <> '31722-205'\nRETURN o.id AS candidate, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t, m.version AS v\nORDER BY candidate, f;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "candidate",
+     "duns",
+     "site",
+     "f",
+     "t",
+     "v"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 17.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (o:Product)-[:IS]->(:Drug)\nWHERE o.id IN ['0143-9386','0264-4050','0264-4100','0781-3156','0781-9274','24201-100','24201-110','25021-705','36000-306','36000-372','44567-340','51662-1540','55150-307','55579-110','55579-405','63323-434','65145-157','67457-940','68083-647','68083-648','70069-871','70518-4184','72572-050','84549-100']\nMATCH (o)-[m]-(s:Site)\nWHERE type(m) IN ['MADE_AT','OTHER_OP']\nRETURN o.id AS candidate, type(m) AS op, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t\nORDER BY candidate, op, f;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (o:Product)-[:IS]->(:Drug)\nWHERE o.id IN ['0143-9386','0264-4050','0264-4100','0781-3156','0781-9274','24201-100','24201-110','25021-705','36000-306','36000-372','44567-340','51662-1540','55150-307','55579-110','55579-405','63323-434','65145-157','67457-940','68083-647','68083-648','70069-871','70518-4184','72572-050','84549-100']\nMATCH (o)-[m]-(s:Site)\nWHERE type(m) IN ['MADE_AT','OTHER_OP']\nRETURN o.id AS candidate, type(m) AS op, s.duns AS duns, s.name AS site, m.from AS f, m.to AS t\nORDER BY candidate, op, f;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "candidate",
+     "op",
+     "duns",
+     "site",
+     "f",
+     "t"
+    ],
+    "row_count": 19,
+    "rows": [
+     {
+      "candidate": "36000-306",
+      "op": "MADE_AT",
+      "duns": "988899845",
+      "site": "Baxter Healthcare S.A.",
+      "f": "2022-01-21",
+      "t": "2023-12-21"
+     },
+     {
+      "candidate": "36000-306",
+      "op": "MADE_AT",
+      "duns": "988899845",
+      "site": "Baxter Healthcare S.A.",
+      "f": "2023-12-21",
+      "t": "2024-11-01"
+     },
+     {
+      "candidate": "36000-306",
+      "op": "MADE_AT",
+      "duns": "986154341",
+      "site": "VANTIVE MANUFACTURING LIMITED",
+      "f": "2026-11-30",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "36000-372",
+      "op": "MADE_AT",
+      "duns": "986154341",
+      "site": "VANTIVE MANUFACTURING LIMITED",
+      "f": "2026-11-30",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "44567-340",
+      "op": "MADE_AT",
+      "duns": "481732753",
+      "site": "InfoRLife SA",
+      "f": "2024-06-25",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "51662-1540",
+      "op": "OTHER_OP",
+      "duns": "045657305",
+      "site": "HF Acquisition Co LLC, DBA HealthFirst",
+      "f": "2022-04-11",
+      "t": "2023-09-25"
+     },
+     {
+      "candidate": "51662-1540",
+      "op": "OTHER_OP",
+      "duns": "045657305",
+      "site": "HF Acquisition Co LLC, DBA HealthFirst",
+      "f": "2024-07-01",
+      "t": "2026-09-28"
+     },
+     {
+      "candidate": "51662-1540",
+      "op": "OTHER_OP",
+      "duns": "045657305",
+      "site": "HF Acquisition Co LLC, DBA HealthFirst",
+      "f": "2026-09-28",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "55150-307",
+      "op": "MADE_AT",
+      "duns": "650498244",
+      "site": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "f": "2021-12-27",
+      "t": "2023-08-04"
+     },
+     {
+      "candidate": "55150-307",
+      "op": "MADE_AT",
+      "duns": "650498244",
+      "site": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "f": "2023-08-04",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "55579-110",
+      "op": "MADE_AT",
+      "duns": "316875129",
+      "site": "Solupharm Pharmazeutische Erzeugnisse GmbH",
+      "f": "2023-02-14",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "55579-405",
+      "op": "MADE_AT",
+      "duns": "316875129",
+      "site": "Solupharm Pharmazeutische Erzeugnisse GmbH",
+      "f": "2022-03-02",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "63323-434",
+      "op": "MADE_AT",
+      "duns": "731170932",
+      "site": "Fresenius Kabi Norge AS",
+      "f": "2021-10-13",
+      "t": "2024-04-29"
+     },
+     {
+      "candidate": "63323-434",
+      "op": "MADE_AT",
+      "duns": "347747373",
+      "site": "HP Halden Pharma AS",
+      "f": "2024-04-29",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "65145-157",
+      "op": "MADE_AT",
+      "duns": "650744670",
+      "site": "Caplin Steriles Limited",
+      "f": "2025-12-19",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "68083-647",
+      "op": "MADE_AT",
+      "duns": "918601238",
+      "site": "GLAND PHARMA LIMITED",
+      "f": "2025-04-07",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "68083-648",
+      "op": "MADE_AT",
+      "duns": "918601238",
+      "site": "GLAND PHARMA LIMITED",
+      "f": "2025-04-07",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "70069-871",
+      "op": "MADE_AT",
+      "duns": "650744670",
+      "site": "Caplin Steriles Limited",
+      "f": "2026-09-23",
+      "t": "9999-12-31"
+     },
+     {
+      "candidate": "84549-100",
+      "op": "OTHER_OP",
+      "duns": "883394285",
+      "site": "ProPharma Distribution",
+      "f": "2025-09-25",
+      "t": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "e18aede67bb9de9110eda0aa61b5220f639856653159605bd7e5dd05e0833c6c"
+   },
+   "ms": 20.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe bug in the first query (reusing the Drug node) is now fixed \u2014 the second query shows the actual data. Other acetaminophen candidates with a currently valid label have the following current factories: Vantive (36000-306, 36000-372), InfoRLife SA (44567-340), EUGIA (55150-307), Solupharm (55579-110, 55579-405), HP Halden (63323-434), Caplin Steriles (65145-157, 70069-871), GLAND PHARMA (68083-647, 68083-648). Let's verify the registrants (that none of them are P's registrant, Aspiro), the countries, and double-check the events against P's factory.\n\n",
+   "usage": {
+    "input_tokens": 8982,
+    "output_tokens": 4278,
+    "reasoning_tokens_in_output": 3692,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.41,
+   "calls": [
+    {
+     "id": "03b0eead8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)\nWHERE s.duns IN ['986154341','481732753','650498244','316875129','347747373','650744670','918601238','872341023']\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name;"
+     }
+    },
+    {
+     "id": "716802d94",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[:HIT]->(s:Site) WHERE s.id = 'S872341023' OR s.duns = '872341023' OR s.name CONTAINS 'Aspiro' RETURN e.id, e.name, e.date, s.duns;"
+     }
+    },
+    {
+     "id": "c0ee22696",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '31722-205'})-[m:OTHER_OP]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.duns, s.name;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)\nWHERE s.duns IN ['986154341','481732753','650498244','316875129','347747373','650744670','918601238','872341023']\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)\nWHERE s.duns IN ['986154341','481732753','650498244','316875129','347747373','650744670','918601238','872341023']\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "s.country",
+     "reg_duns",
+     "reg_name"
+    ],
+    "row_count": 8,
+    "rows": [
+     {
+      "s.duns": "316875129",
+      "s.name": "Solupharm Pharmazeutische Erzeugnisse GmbH",
+      "s.country": "DEU",
+      "reg_duns": "316875129",
+      "reg_name": "Solupharm Pharmazeutische Erzeugnisse GmbH"
+     },
+     {
+      "s.duns": "347747373",
+      "s.name": "HP Halden Pharma AS",
+      "s.country": "NOR",
+      "reg_duns": "347747373",
+      "reg_name": "HP Halden Pharma AS"
+     },
+     {
+      "s.duns": "481732753",
+      "s.name": "InfoRLife SA",
+      "s.country": "CHE",
+      "reg_duns": "481732753",
+      "reg_name": "InfoRLife SA"
+     },
+     {
+      "s.duns": "650498244",
+      "s.name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "s.country": "IND",
+      "reg_duns": "650804896",
+      "reg_name": "EUGIA Pharma Specialities Limited"
+     },
+     {
+      "s.duns": "650744670",
+      "s.name": "Caplin Steriles Limited",
+      "s.country": "IND",
+      "reg_duns": "861484556",
+      "reg_name": "CAPLIN STERILES LIMITED"
+     },
+     {
+      "s.duns": "872341023",
+      "s.name": "Aspiro Pharma Limited",
+      "s.country": "IND",
+      "reg_duns": "872341023",
+      "reg_name": "Aspiro Pharma Limited"
+     },
+     {
+      "s.duns": "918601238",
+      "s.name": "GLAND PHARMA LIMITED",
+      "s.country": "IND",
+      "reg_duns": "918601238",
+      "reg_name": "GLAND PHARMA LIMITED"
+     },
+     {
+      "s.duns": "986154341",
+      "s.name": "VANTIVE MANUFACTURING LIMITED",
+      "s.country": "IRL",
+      "reg_duns": "119533513",
+      "reg_name": "Vantive US Healthcare LLC"
+     }
+    ],
+    "rows_sha256": "d6a3c0694a5e63daddbdafc61b99c588665315608f77f97022eb33eaccb79b01"
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[:HIT]->(s:Site) WHERE s.id = 'S872341023' OR s.duns = '872341023' OR s.name CONTAINS 'Aspiro' RETURN e.id, e.name, e.date, s.duns;"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '31722-205'})-[m:OTHER_OP]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.duns, s.name;"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nLooking at the collected evidence:\n\n- **P = 31722-205** (Acetaminophen, drug `ACETAMINOPHEN|INJ`), current label (effective since 2026-04-27): a single factory **Aspiro Pharma Limited**, DUNS 872341023, India.\n- No events have been recorded at site 872341023, and its sole registrant is Aspiro Pharma Limited (the same DUNS) \u2014 so the \"avoid\" set is P's factory and no events.\n- Of the 24 other products of the same drug, the ones whose current label specifies a factory are: 36000-306 and 36000-372 (Vantive, IRL), 44567-340 (InfoRLife, CHE), 55150-307 (EUGIA, IND), 55579-110 and 55579-405 (Solupharm, DEU), 63323-434 (HP Halden, NOR), 65145-157 and 70069-871 (Caplin, IND), 68083-647 and 68083-648 (GLAND, IND). None of these factories is Aspiro, and none of the registrants is Aspiro Pharma Limited, so all of them are qualifying and independent sources (same drug \u2192 priority pool).\n- Nearest by geography = same country as P's factory (India). Among qualifying Indian candidates, 55150-307 (EUGIA PHARMA SPECIALITIES LIMITED, DUNS 650498244, registrant EUGIA Pharma Specialities Limited) is the closest (the same country as Aspiro's plant).\n\n",
+   "usage": {
+    "input_tokens": 10405,
+    "output_tokens": 8121,
+    "reasoning_tokens_in_output": 7423,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.57,
+   "calls": [
+    {
+     "id": "e50bbff8c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 31722-205 today is 55150-307: its current label names factory EUGIA PHARMA SPECIALITIES LIMITED (DUNS 650498244, India) \u2014 same country as 31722-205's only current factory, Aspiro Pharma Limited (DUNS 872341023) \u2014 and is neither a factory of 31722-205 nor registered by Aspiro Pharma Limited.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "55150-307"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "55150-307",
+       "872341023",
+       "650498244"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 31722-205 today is 55150-307: its current label names factory EUGIA PHARMA SPECIALITIES LIMITED (DUNS 650498244, India) \u2014 same country as 31722-205's only current factory, Aspiro Pharma Limited (DUNS 872341023) \u2014 and is neither a factory of 31722-205 nor registered by Aspiro Pharma Limited.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "55150-307"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "55150-307",
+   "872341023",
+   "650498244"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 43439,
+  "output_tokens": 17235,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 1,
+ "qid": "test-N02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 36.15,
+ "backoff_wait_s": 25.0,
+ "cost_usd": 0.06868476000000001,
+ "score": {
+  "qid": "test-N02",
+  "pattern": "N_nearest_independent",
+  "cluster": "ACETAMINOPHEN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "input_tokens": 43439,
+  "output_tokens": 17235,
+  "cost_usd": 0.06868476000000001,
+  "wall_s": 36.15
+ }
+}

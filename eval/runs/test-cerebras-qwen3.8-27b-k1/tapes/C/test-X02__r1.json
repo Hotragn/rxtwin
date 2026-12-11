@@ -1,0 +1,231 @@
+{
+ "tape_version": 1,
+ "question": "A Pfizer Hospital US letter of Jan 17 2024 (Inventory Management Update for Pfizer Hospital Rocky Mount Products) lists products after the Jul 19 2023 tornado at Rocky Mount, NC. Of these products, 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157, which had a label in force on 2026-12-10 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:14:01+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2044,
+    "output_tokens": 502,
+    "reasoning_tokens_in_output": 204,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "3dfad30c7",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nsql = f\"\"\"\nSELECT p.id, m.site_id, s.duns, m.from_date, m.to_date, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN {tuple(ndcs)}\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df.to_string())\nprint(df[df['duns']=='093132819'][['id']].drop_duplicates())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nsql = f\"\"\"\nSELECT p.id, m.site_id, s.duns, m.from_date, m.to_date, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN {tuple(ndcs)}\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df.to_string())\nprint(df[df['duns']=='093132819'][['id']].drop_duplicates())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nsql = f\"\"\"\nSELECT p.id, m.site_id, s.duns, m.from_date, m.to_date, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN {tuple(ndcs)}\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df.to_string())\nprint(df[df['duns']=='093132819'][['id']].drop_duplicates())"
+    },
+    "rows": [
+     "           id     site_id       duns   from_date     to_date  version\n0   0409-9157  S093132819  093132819  2026-08-11  9999-12-31       23\n1   0409-3299  S860037912  860037912  2026-03-30  9999-12-31       12\n2   0409-9104  S093132819  093132819  2026-05-28  9999-12-31       22\n3   0409-3299  S860037912  860037912  2026-03-30  9999-12-31       15\n4   0409-7391  S093132819  093132819  2026-11-13  9999-12-31       19\n5   0409-3294  S860037912  860037912  2026-04-29  9999-12-31        8\n6   0409-6625  S093132819  093132819  2026-04-08  9999-12-31        6\n7   0409-3294  S860037912  860037912  2026-04-29  9999-12-31       10\n8   0409-6625  S093132819  093132819  2026-03-11  9999-12-31        7\n9   0409-5820  S093132819  093132819  2026-05-28  9999-12-31       22\n10  0409-5555  S093132819  093132819  2026-04-08  9999-12-31       11\n11  0409-5555  S093132819  093132819  2026-03-11  9999-12-31       10\n12  0409-4092  S093132819  093132819  2026-05-18  9999-12-31       25\n13  0409-3299  S093132819  093132819  2026-03-30  9999-12-31       12\n14  0409-3299  S093132819  093132819  2026-03-30  9999-12-31       15\n15  0409-3294  S093132819  093132819  2026-04-29  9999-12-31        8\n16  0409-3294  S093132819  093132819  2026-04-29  9999-12-31       10\n17  0409-2344  S093132819  093132819  2026-05-28  9999-12-31       19\n18  0409-2344  S093132819  093132819  2024-12-10  9999-12-31       11\n19  0409-1775  S093132819  093132819  2026-06-30  9999-12-31       26\n20  0409-1141  S093132819  093132819  2025-11-17  9999-12-31        8\n           id\n0   0409-9157\n2   0409-9104\n4   0409-7391\n6   0409-6625\n9   0409-5820\n10  0409-5555\n12  0409-4092\n13  0409-3299\n15  0409-3294\n17  0409-2344\n19  0409-1775\n20  0409-1141\n"
+    ],
+    "rows_sha256": "bcb198125cacec376c3f8f9b2d4cba876c75f6983d5e0061cba8f65df654f036"
+   },
+   "ms": 45.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nAll 12 listed NDCs have a current label (in force on 2026-12-10, to_date = 9999-12-31) listing DUNS 093132819 as a manufacturing site via a `made_at` (MADE_AT) link. I'll confirm the count and send it.\n\n",
+   "usage": {
+    "input_tokens": 4233,
+    "output_tokens": 701,
+    "reasoning_tokens_in_output": 346,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "4bbd2bb72",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsql = \"\"\"\nSELECT DISTINCT p.id\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)\nprint(len(df))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsql = \"\"\"\nSELECT DISTINCT p.id\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)\nprint(len(df))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsql = \"\"\"\nSELECT DISTINCT p.id\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\n  AND s.duns = '093132819'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(sql).df()\nprint(df)\nprint(len(df))"
+    },
+    "rows": [
+     "           id\n0   0409-1141\n1   0409-1775\n2   0409-2344\n3   0409-3294\n4   0409-3299\n5   0409-4092\n6   0409-5555\n7   0409-5820\n8   0409-6625\n9   0409-7391\n10  0409-9104\n11  0409-9157\n12\n"
+    ],
+    "rows_sha256": "c8ec7d5ffc5b31b30704061ee6dfb2f7b2faf41c86be0c6a2b4d7eb1a2d67bd7"
+   },
+   "ms": 20.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAll 12 products in the letter have a label in force on 2026-12-10 naming DUNS 093132819 as a factory (MADE_AT link with to_date 9999-12-31).\n\n",
+   "usage": {
+    "input_tokens": 5101,
+    "output_tokens": 643,
+    "reasoning_tokens_in_output": 53,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.66,
+   "calls": [
+    {
+     "id": "26ba6658f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "All 12 listed products had a label in force on 2026-12-10 naming the plant with DUNS 093132819 as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "count": 12,
+      "cited_keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "All 12 listed products had a label in force on 2026-12-10 naming the plant with DUNS 093132819 as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157"
+  ],
+  "count": 12,
+  "cited_keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11378,
+  "output_tokens": 1846,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-X02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.03,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.014014759999999998,
+ "score": {
+  "qid": "test-X02",
+  "pattern": "X_letter",
+  "cluster": "letter:pfizer-rocky-mount-2024-01-17-today",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 12,
+  "cited_valid": 12,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 11378,
+  "output_tokens": 1846,
+  "cost_usd": 0.014014759999999998,
+  "wall_s": 2.03
+ }
+}

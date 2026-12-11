@@ -1,0 +1,153 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 079589218 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:55:54+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 400,
+    "reasoning_tokens_in_output": 146,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "a75dd116d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = \"2026-12-10\"\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '079589218'\n  AND m.from_date <= '{today}'\n  AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint(\"count:\", len(duckdb.sql(q).df()))\n# also check all made_at rows for this site regardless of dates\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE s.duns='079589218'\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = \"2026-12-10\"\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '079589218'\n  AND m.from_date <= '{today}'\n  AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint(\"count:\", len(duckdb.sql(q).df()))\n# also check all made_at rows for this site regardless of dates\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE s.duns='079589218'\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = \"2026-12-10\"\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '079589218'\n  AND m.from_date <= '{today}'\n  AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nprint(\"count:\", len(duckdb.sql(q).df()))\n# also check all made_at rows for this site regardless of dates\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE s.duns='079589218'\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "      site_id       duns                         name product_id   from_date     to_date                                 setid  version                         ops\n0  S079589218  079589218  Sharp Sterile Manufacturing  52817-720  2022-02-28  9999-12-31  aedf70e4-1949-44bc-bf1b-0f282c4f0705        1               [manufacture]\n1  S079589218  079589218  Sharp Sterile Manufacturing  73077-010  2025-11-17  9999-12-31  f98c7076-2a7b-4fd7-ab90-eed5e9137bae        7               [manufacture]\n2  S079589218  079589218  Sharp Sterile Manufacturing  81137-001  2025-12-02  9999-12-31  cb27654f-c7a1-4796-ab08-60a5fa16f5c0        3  [label, manufacture, pack]\ncount: 3\n  product_id   from_date     to_date  version                         ops\n0  52817-720  2022-02-28  9999-12-31        1               [manufacture]\n1  73077-010  2022-10-10  2024-10-28        5               [manufacture]\n2  73077-010  2025-11-17  9999-12-31        7               [manufacture]\n3  81137-001  2025-12-02  9999-12-31        3  [label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "2d98d93ab7ae0cf1dfcac755f3559b5e8dc07cfee4bcbb23b5e5d1a994a9cceb"
+   },
+   "ms": 31.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe site with DUNS 079589218 (Sharp Sterile Manufacturing) is named as a factory (manufacture operation) in the labels in force today for three products:\n\n- **52817-720** (label v1, in force since 2022-02-28)\n- **73077-010** (label v7, in force since 2025-11-17)\n- **81137-001** (label v3, in force since 2025-12-02)\n\nAn earlier version of 73077-010 (v5, to 2024-10-28) is out of force and not counted.\n\n",
+   "usage": {
+    "input_tokens": 2981,
+    "output_tokens": 610,
+    "reasoning_tokens_in_output": 197,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.63,
+   "calls": [
+    {
+     "id": "424aebe5a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Products 52817-720, 73077-010, and 81137-001 have labels in force today (2026-12-10) that name the plant with DUNS 079589218 (Sharp Sterile Manufacturing) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "52817-720",
+       "73077-010",
+       "81137-001"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "52817-720",
+       "73077-010",
+       "81137-001"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Products 52817-720, 73077-010, and 81137-001 have labels in force today (2026-12-10) that name the plant with DUNS 079589218 (Sharp Sterile Manufacturing) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "52817-720",
+   "73077-010",
+   "81137-001"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "52817-720",
+   "73077-010",
+   "81137-001"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4830,
+  "output_tokens": 1010,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.17,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.006286600000000001,
+ "score": {
+  "qid": "test-P05",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S079589218",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4830,
+  "output_tokens": 1010,
+  "cost_usd": 0.006286600000000001,
+  "wall_s": 1.17
+ }
+}

@@ -1,0 +1,593 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70436-089 (Slate Run Pharmaceuticals, LLC). Would product 63323-315 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 70436-089 and candidate 63323-315 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:21:20+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3073,
+    "output_tokens": 168,
+    "reasoning_tokens_in_output": 101,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "17e617783",
+     "name": "find_product",
+     "args": {
+      "text": "70436-089"
+     }
+    },
+    {
+     "id": "5683b4131",
+     "name": "find_product",
+     "args": {
+      "text": "63323-315"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "70436-089"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "70436-089",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "70436-089",
+      "name": "ganciclovir",
+      "labeler": "Slate Run Pharmaceuticals, LLC",
+      "drug_id": "GANCICLOVIR|INJ"
+     }
+    ],
+    "rows_sha256": "17d9ddc712a1dde145d97ed7fd3044e519be010099604ff57b18fc59bbdfc790"
+   },
+   "ms": 86.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "63323-315"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "63323-315",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "63323-315",
+      "name": "Ganciclovir",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "GANCICLOVIR|INJ"
+     }
+    ],
+    "rows_sha256": "5f14a5d3ef5df1e4307133b1ccc883bab1b7e39dab5b948272c72098a5435fe7"
+   },
+   "ms": 50.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth NDCs are confirmed. Now let me check the backup verdict for today.\n\n",
+   "usage": {
+    "input_tokens": 3505,
+    "output_tokens": 183,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "b22cfe342",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "70436-089",
+      "candidate_ndc": "63323-315",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "70436-089",
+    "candidate_ndc": "63323-315",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "70436-089",
+     "candidate_ndc": "63323-315",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "70436-089",
+      "candidate_input": "63323-315",
+      "current_ndc": "70436-089",
+      "current_labeler": "Slate Run Pharmaceuticals, LLC",
+      "candidate_ndc": "63323-315",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "63323-315",
+        "label": "Product",
+        "name": "Ganciclovir"
+       },
+       {
+        "key": "S023648251",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-02-12",
+        "setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "70436-089",
+      "candidate_input": "63323-315",
+      "current_ndc": "70436-089",
+      "current_labeler": "Slate Run Pharmaceuticals, LLC",
+      "candidate_ndc": "63323-315",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "63323-315",
+        "label": "Product",
+        "name": "Ganciclovir"
+       },
+       {
+        "key": "S023648251",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-02-12",
+        "setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 8
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "70436-089",
+      "candidate_input": "63323-315",
+      "current_ndc": "70436-089",
+      "current_labeler": "Slate Run Pharmaceuticals, LLC",
+      "candidate_ndc": "63323-315",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "63323-315",
+        "label": "Product",
+        "name": "Ganciclovir"
+       },
+       {
+        "key": "S840771732",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-02-12",
+        "setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "70436-089",
+      "candidate_input": "63323-315",
+      "current_ndc": "70436-089",
+      "current_labeler": "Slate Run Pharmaceuticals, LLC",
+      "candidate_ndc": "63323-315",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "63323-315",
+        "label": "Product",
+        "name": "Ganciclovir"
+       },
+       {
+        "key": "S840771732",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       },
+       {
+        "key": "R608775388",
+        "label": "Registrant",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-02-12",
+        "setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 8
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "70436-089",
+      "candidate_input": "63323-315",
+      "current_ndc": "70436-089",
+      "current_labeler": "Slate Run Pharmaceuticals, LLC",
+      "candidate_ndc": "63323-315",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "current",
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "aca6edd3807f29c69173f47817a06b3e32251b33ec25aa9e2254d9a75c8aa8ca",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe backup check returned UNKNOWN. Let me verify by inspecting the label histories of both products to confirm the reason.\n\n",
+   "usage": {
+    "input_tokens": 5335,
+    "output_tokens": 199,
+    "reasoning_tokens_in_output": 104,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.61,
+   "calls": [
+    {
+     "id": "3826d2522",
+     "name": "label_history",
+     "args": {
+      "ndc": "70436-089"
+     }
+    },
+    {
+     "id": "446417f60",
+     "name": "label_history",
+     "args": {
+      "ndc": "63323-315"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "70436-089"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "70436-089"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "63323-315"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "63323-315"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "63323-315",
+      "setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+      "version": 5,
+      "from": "2023-01-16",
+      "to": "2026-02-12",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-315",
+      "setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+      "version": 6,
+      "from": "2026-02-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "023648251",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-315",
+      "setid": "35addab5-09db-4f8a-9c69-6fbce33ecc37",
+      "version": 6,
+      "from": "2026-02-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-315",
+      "setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+      "version": 7,
+      "from": "2022-12-12",
+      "to": "2026-02-12",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-315",
+      "setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+      "version": 8,
+      "from": "2026-02-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "023648251",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-315",
+      "setid": "b47f5d1c-36b8-49b6-a410-3b3f4661dde7",
+      "version": 8,
+      "from": "2026-02-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "analysis",
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "7d2dc7f19a6ac662a389e046496837df005b72dffa456906c0de9b8bce631a9a"
+   },
+   "ms": 0.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe evidence is clear. The backup check verdict for 70436-089 (current) vs. 63323-315 (candidate) today is **UNKNOWN**: the label in force today for the current product 70436-089 (Slate Run Pharmaceuticals) names no factory (`NO_FACTORY_ON_LABEL`), so the database cannot determine whether candidate 63323-315 is an independent backup. The candidate's current label does name factories (Fresenius Kabi USA, LLC sites DUNS 023648251 and 840771732), but since the current product's label names none, independence cannot be assessed.\n\n",
+   "usage": {
+    "input_tokens": 6487,
+    "output_tokens": 1087,
+    "reasoning_tokens_in_output": 712,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.95,
+   "calls": [
+    {
+     "id": "45b372495",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The backup verdict is UNKNOWN: the label in force today for current product 70436-089 (Slate Run Pharmaceuticals) names no factory, so the check cannot determine whether candidate 63323-315 (Fresenius Kabi USA, LLC) is an independent backup, even though the candidate's label names factories (Fresenius Kabi USA, LLC, DUNS 023648251 and 840771732).",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "70436-089",
+       "63323-315"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The backup verdict is UNKNOWN: the label in force today for current product 70436-089 (Slate Run Pharmaceuticals) names no factory, so the check cannot determine whether candidate 63323-315 (Fresenius Kabi USA, LLC) is an independent backup, even though the candidate's label names factories (Fresenius Kabi USA, LLC, DUNS 023648251 and 840771732).",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "70436-089",
+   "63323-315"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 18400,
+  "output_tokens": 1637,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-B23",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.69,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.02065513,
+ "score": {
+  "qid": "test-B23",
+  "pattern": "B_backup_verdict",
+  "cluster": "GANCICLOVIR|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 18400,
+  "output_tokens": 1637,
+  "cost_usd": 0.02065513,
+  "wall_s": 8.69
+ }
+}

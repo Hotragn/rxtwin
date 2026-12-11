@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 51004-5801 (Novocol Pharmaceutical of Canada, Inc.). Would product 66312-580 (Dentsply Pharmaceutical) be an independent backup today? Give the backup verdict for current product 51004-5801 and candidate 66312-580 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:03:24+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1900,
+    "output_tokens": 618,
+    "reasoning_tokens_in_output": 494,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.67,
+   "calls": [
+    {
+     "id": "876f0ee00",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\ntoday = '2026-12-10'\n\n# Find the two products\nprods = duckdb.sql(f\"\"\"\nSELECT id, name, generic, labeler_id, drug_id, setid, route, dosage_form\nFROM product\nWHERE id IN ('51004-5801', '66312-580')\n\"\"\").df()\nprint(prods.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\ntoday = '2026-12-10'\n\n# Find the two products\nprods = duckdb.sql(f\"\"\"\nSELECT id, name, generic, labeler_id, drug_id, setid, route, dosage_form\nFROM product\nWHERE id IN ('51004-5801', '66312-580')\n\"\"\").df()\nprint(prods.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\ntoday = '2026-12-10'\n\n# Find the two products\nprods = duckdb.sql(f\"\"\"\nSELECT id, name, generic, labeler_id, drug_id, setid, route, dosage_form\nFROM product\nWHERE id IN ('51004-5801', '66312-580')\n\"\"\").df()\nprint(prods.to_string())"
+    },
+    "rows": [
+     "           id                   name                         generic  labeler_id                       drug_id                                 setid         route          dosage_form\n0  51004-5801  Citanest Forte DENTAL  prilocaine hcl and epinephrine  L201719960  EPINEPHRINE + PRILOCAINE|INJ  801a4f80-397b-46c5-ad3e-a80594e7bda2  [SUBMUCOSAL]  INJECTION, SOLUTION\n1   66312-580  Citanest Forte DENTAL  prilocaine hcl and epinephrine  L102221942  EPINEPHRINE + PRILOCAINE|INJ  60c8710b-ae55-4fdf-e053-2991aa0adc75  [SUBMUCOSAL]  INJECTION, SOLUTION\n"
+    ],
+    "rows_sha256": "8c2933746d9a0410c470f606ad28df39f7c1ac6a8f0774e133483bbb89d23311"
+   },
+   "ms": 14.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2458,
+    "output_tokens": 394,
+    "reasoning_tokens_in_output": 157,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.76,
+   "calls": [
+    {
+     "id": "560a798a0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\ntoday = '2026-12-10'\n\nlinks = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-5801', '66312-580')\nORDER BY m.product_id, m.from_date, m.to_date\n\"\"\").df()\nprint(links.to_string())\n\n# Also check which links are in force today\nprint(\"\\nIn force today:\")\nprint(links[(links.from_date <= today) & (links.to_date > today)].to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\ntoday = '2026-12-10'\n\nlinks = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-5801', '66312-580')\nORDER BY m.product_id, m.from_date, m.to_date\n\"\"\").df()\nprint(links.to_string())\n\n# Also check which links are in force today\nprint(\"\\nIn force today:\")\nprint(links[(links.from_date <= today) & (links.to_date > today)].to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\ntoday = '2026-12-10'\n\nlinks = duckdb.sql(f\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.setid, m.version, m.ops,\n       s.duns, s.name AS site_name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('51004-5801', '66312-580')\nORDER BY m.product_id, m.from_date, m.to_date\n\"\"\").df()\nprint(links.to_string())\n\n# Also check which links are in force today\nprint(\"\\nIn force today:\")\nprint(links[(links.from_date <= today) & (links.to_date > today)].to_string())"
+    },
+    "rows": [
+     "   product_id     site_id   from_date     to_date                                 setid  version            ops       duns                               site_name country registrant_id                                reg_name  masked\n0  51004-5801  S201719960  2026-03-30  9999-12-31  801a4f80-397b-46c5-ad3e-a80594e7bda2        1  [manufacture]  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN    R201719960  Novocol Pharmaceutical of Canada, Inc.   False\n1   66312-580  S201719960  2021-08-06  2024-03-04  60c8710b-ae55-4fdf-e053-2991aa0adc75        6  [manufacture]  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN    R201719960  Novocol Pharmaceutical of Canada, Inc.   False\n2   66312-580  S201719960  2024-03-04  9999-12-31  60c8710b-ae55-4fdf-e053-2991aa0adc75        7  [manufacture]  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN    R201719960  Novocol Pharmaceutical of Canada, Inc.   False\n\nIn force today:\n   product_id     site_id   from_date     to_date                                 setid  version            ops       duns                               site_name country registrant_id                                reg_name  masked\n0  51004-5801  S201719960  2026-03-30  9999-12-31  801a4f80-397b-46c5-ad3e-a80594e7bda2        1  [manufacture]  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN    R201719960  Novocol Pharmaceutical of Canada, Inc.   False\n2   66312-580  S201719960  2024-03-04  9999-12-31  60c8710b-ae55-4fdf-e053-2991aa0adc75        7  [manufacture]  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN    R201719960  Novocol Pharmaceutical of Canada, Inc.   False\n"
+    ],
+    "rows_sha256": "ef7512f309bae167dcef1713134afce1ede00e11d3ed871ef956ff41fd447100"
+   },
+   "ms": 19.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current labels both specify the same factory, S201719960 (Novocol Pharmaceuticals of Canada, Inc., DUNS 201719960), as the manufacturing site:\n- 51004-5801 (setid 801a4f80..., valid from 2026-03-30 to 9999-12-31) \u2192 facility S201719960\n- 66312-580 (setid 60c8710b..., valid from 2024-03-04 to 9999-12-31) \u2192 facility S201719960\n\nBoth products' labels currently in effect list a facility (so it's not UNKNOWN), and they share the same facility S201719960. Therefore, following the evaluation order, the determination falls under SAME_PLANT \u2014 before even reaching the registrant check, they share a common facility. Therefore, 66312-580 is not an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 3748,
+    "output_tokens": 732,
+    "reasoning_tokens_in_output": 237,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "f00242e73",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 66312-580 is not an independent backup today. The current labels of both 51004-5801 and 66312-580 name the same factory, S201719960 (Novocol Pharmaceuticals of Canada, Inc., DUNS 201719960), so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "51004-5801",
+       "66312-580"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "51004-5801",
+       "66312-580",
+       "201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 66312-580 is not an independent backup today. The current labels of both 51004-5801 and 66312-580 name the same factory, S201719960 (Novocol Pharmaceuticals of Canada, Inc., DUNS 201719960), so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "51004-5801",
+   "66312-580"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "51004-5801",
+   "66312-580",
+   "201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8106,
+  "output_tokens": 1744,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.23,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.0106235,
+ "score": {
+  "qid": "test-B06",
+  "pattern": "B_backup_verdict",
+  "cluster": "EPINEPHRINE + PRILOCAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8106,
+  "output_tokens": 1744,
+  "cost_usd": 0.0106235,
+  "wall_s": 21.23
+ }
+}

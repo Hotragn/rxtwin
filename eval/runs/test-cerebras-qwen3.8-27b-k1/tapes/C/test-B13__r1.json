@@ -1,0 +1,243 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0075-8030 (Sanofi-Aventis U.S. LLC). Would product 63323-609 (Fresenius Kabi USA, LLC) be an independent backup on 2024-09-26? Give the backup verdict for current product 0075-8030 and candidate 63323-609 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:18:10+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1926,
+    "output_tokens": 486,
+    "reasoning_tokens_in_output": 374,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.62,
+   "calls": [
+    {
+     "id": "185a45299",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0075-8030','63323-609')\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0075-8030','63323-609')\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0075-8030','63323-609')\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id               name  labeler_id             labeler_name         drug_id\n0  0075-8030            Lovenox  L824676584  Sanofi-Aventis U.S. LLC  ENOXAPARIN|INJ\n1  63323-609  Enoxaparin Sodium  L608775388  Fresenius Kabi USA, LLC  ENOXAPARIN|INJ\n"
+    ],
+    "rows_sha256": "d1d8f96ae7ba1848c8a14c3d397624a68675fa8440d973c41f440a87b1bd88f9"
+   },
+   "ms": 16.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2343,
+    "output_tokens": 345,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "551de3963",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nfor pid in ('0075-8030','63323-609'):\n    q = f\"\"\"\n    SELECT m.product_id, s.id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, m.version, m.from_date, m.to_date, m.ops\n    FROM made_at m\n    JOIN site s ON s.id = m.site_id\n    LEFT JOIN registrant r ON r.id = s.registrant_id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n    \"\"\"\n    df = duckdb.sql(q).df()\n    print(pid, df)\n    # also check other versions maybe overlapping? let's list all made_at for these products\nq2 = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, site_id, ops FROM made_at\nWHERE product_id IN ('0075-8030','63323-609') ORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nfor pid in ('0075-8030','63323-609'):\n    q = f\"\"\"\n    SELECT m.product_id, s.id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, m.version, m.from_date, m.to_date, m.ops\n    FROM made_at m\n    JOIN site s ON s.id = m.site_id\n    LEFT JOIN registrant r ON r.id = s.registrant_id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n    \"\"\"\n    df = duckdb.sql(q).df()\n    print(pid, df)\n    # also check other versions maybe overlapping? let's list all made_at for these products\nq2 = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, site_id, ops FROM made_at\nWHERE product_id IN ('0075-8030','63323-609') ORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nfor pid in ('0075-8030','63323-609'):\n    q = f\"\"\"\n    SELECT m.product_id, s.id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, m.version, m.from_date, m.to_date, m.ops\n    FROM made_at m\n    JOIN site s ON s.id = m.site_id\n    LEFT JOIN registrant r ON r.id = s.registrant_id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n    \"\"\"\n    df = duckdb.sql(q).df()\n    print(pid, df)\n    # also check other versions maybe overlapping? let's list all made_at for these products\nq2 = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, site_id, ops FROM made_at\nWHERE product_id IN ('0075-8030','63323-609') ORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "0075-8030   product_id          id       duns                             name country registrant_id reg_name  version   from_date     to_date                                   ops\n0  0075-8030  S313218430  313218430  Sanofi-Aventis Deutschland GmbH     DEU    R739980787   Sanofi       10  2022-04-12  2025-06-11  [analysis, label, manufacture, pack]\n63323-609   product_id          id       duns                       name country registrant_id reg_name  version   from_date     to_date                                   ops\n0  63323-609  S098066215  098066215        Genzyme Corporation                            NaN        5  2022-01-25  2025-11-21  [analysis, label, manufacture, pack]\n1  63323-609  S098066215  098066215        Genzyme Corporation                            NaN        7  2023-01-05  2025-11-21  [analysis, label, manufacture, pack]\n2  63323-609  S297730488  297730488  Sanofi Winthrop Industrie     FRA    R739980787   Sanofi        5  2022-01-25  2025-11-21  [analysis, label, manufacture, pack]\n3  63323-609  S297730488  297730488  Sanofi Winthrop Industrie     FRA    R739980787   Sanofi        7  2023-01-05  2025-11-21  [analysis, label, manufacture, pack]\n  product_id                                 setid  version   from_date     to_date     site_id                                   ops\n0  0075-8030  de6fb917-a94a-41ea-9d7d-937d4080ffcd       10  2022-04-12  2025-06-11  S313218430  [analysis, label, manufacture, pack]\n1  0075-8030  de6fb917-a94a-41ea-9d7d-937d4080ffcd       15  2026-02-10  9999-12-31  S313218430  [analysis, label, manufacture, pack]\n2  63323-609  066f27ec-352c-4051-ba29-248e292690db        5  2022-01-25  2025-11-21  S098066215  [analysis, label, manufacture, pack]\n3  63323-609  066f27ec-352c-4051-ba29-248e292690db        5  2022-01-25  2025-11-21  S297730488  [analysis, label, manufacture, pack]\n4  63323-609  066f27ec-352c-4051-ba29-248e292690db        7  2026-02-06  9999-12-31  S062331516  [analysis, label, manufacture, pack]\n5  63323-609  066f27ec-352c-4051-ba29-248e292690db        7  2026-02-06  9999-12-31  S297730488  [analysis, label, manufacture, pack]\n6  63323-609  21b095d1-5ade-43e9-9114-30fbfb2331c9        7  2023-01-05  2025-11-21  S098066215  [analysis, label, manufacture, pack]\n7  63323-609  21b095d1-5ade-43e9-9114-30fbfb2331c9        7  2023-01-05  2025-11-21  S297730488  [analysis, label, manufacture, pack]\n8  63323-609  21b095d1-5ade-43e9-9114-30fbfb2331c9        9  2026-02-06  9999-12-31  S062331516  [analysis, label, manufacture, pack]\n9  63323-609  21b095d1-5ade-43e9-9114-30fbfb2331c9        9  2026-02-06  9999-12-31  S297730488  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "230d951dcf187242b037ee3d1e6dc20200fca1e49daa4be5a0123640544d004b"
+   },
+   "ms": 38.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4514,
+    "output_tokens": 1835,
+    "reasoning_tokens_in_output": 1636,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.26,
+   "calls": [
+    {
+     "id": "b3484779d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Registrants for all sites involved, on/around date\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, s.registrant_id, r.name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S313218430','S098066215','S297730488')\n\"\"\"\nprint(duckdb.sql(q).df())\n# any event hits? (no event named in question, but check just in case)\nprint(duckdb.sql(\"SELECT * FROM event LIMIT 10\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit LIMIT 20\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Registrants for all sites involved, on/around date\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, s.registrant_id, r.name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S313218430','S098066215','S297730488')\n\"\"\"\nprint(duckdb.sql(q).df())\n# any event hits? (no event named in question, but check just in case)\nprint(duckdb.sql(\"SELECT * FROM event LIMIT 10\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit LIMIT 20\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Registrants for all sites involved, on/around date\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, s.registrant_id, r.name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S313218430','S098066215','S297730488')\n\"\"\"\nprint(duckdb.sql(q).df())\n# any event hits? (no event named in question, but check just in case)\nprint(duckdb.sql(\"SELECT * FROM event LIMIT 10\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit LIMIT 20\").df())"
+    },
+    "rows": [
+     "           id       duns                             name country registrant_id  name_1  masked\n0  S313218430  313218430  Sanofi-Aventis Deutschland GmbH     DEU    R739980787  Sanofi   False\n1  S297730488  297730488        Sanofi Winthrop Industrie     FRA    R739980787  Sanofi   False\n2  S098066215  098066215              Genzyme Corporation                           NaN    <NA>\n                 id                                                    name        date\n0       helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n1  rocky-mount-2023       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19\n           event_id     site_id   from_date\n0       helene-2024  S059140764  2024-09-26\n1  rocky-mount-2023  S093132819  2023-07-19\n"
+    ],
+    "rows_sha256": "1948afd248763a4fc46519b2cb98e24cf3b0744817165b613f68c582f4ac1f59"
+   },
+   "ms": 16.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe evidence is clear:\n\n**Product A \u2013 0075-8030 (Lovenox, Sanofi-Aventis U.S. LLC)**, label in effect as of 2024-09-26 (v10, 2022-04-12\u21922025-06-11):\n- Factory: S313218430, Sanofi-Aventis Deutschland GmbH (DUNS 313218430), registrant **Sanofi** (R739980787)\n\n**Product B \u2013 63323-609 (Enoxaparin Sodium, Fresenius Kabi USA, LLC)**, labels in effect as of 2024-09-26 (v5/v7, 2022-01-25\u21922025-11-21):\n- Factories: S098066215 Genzyme Corporation (no registrant on file), and S297730488 Sanofi Winthrop Industrie (DUNS 297730488), registrant **Sanofi** (R739980787)\n\nVerdict check (in order):\n1. Both labels list factories as of 2024-09-26 \u2192 not UNKNOWN.\n2. No common factory (S313218430 \u2209 {S098066215, S297730488}) \u2192 not SAME_PLANT.\n3. Plant S313218430 of A and plant S297730488 of B share the same FDA registrant (Sanofi, DUNS 739980787) \u2192 **SAME_REGISTRANT**.\n\nSince the two share a registrant, 63323-609 cannot qualify as an independent backup either (an independent source must have no plant registered by A's registrant) \u2014 even while the hurricane hit on that date only affected the Baxter site (S059140764), not these plants.\n\n",
+   "usage": {
+    "input_tokens": 5304,
+    "output_tokens": 1903,
+    "reasoning_tokens_in_output": 1100,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.22,
+   "calls": [
+    {
+     "id": "396166900",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 63323-609 would not be an independent backup on 2024-09-26, because its factory Sanofi Winthrop Industrie (DUNS 297730488) shares FDA registrant Sanofi (R739980787) with 0075-8030's factory Sanofi-Aventis Deutschland GmbH (DUNS 313218430); the two products share no factory, so the backup verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "0075-8030",
+       "63323-609",
+       "313218430",
+       "297730488"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0075-8030",
+       "63323-609",
+       "313218430",
+       "297730488",
+       "098066215"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 63323-609 would not be an independent backup on 2024-09-26, because its factory Sanofi Winthrop Industrie (DUNS 297730488) shares FDA registrant Sanofi (R739980787) with 0075-8030's factory Sanofi-Aventis Deutschland GmbH (DUNS 313218430); the two products share no factory, so the backup verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "0075-8030",
+   "63323-609",
+   "313218430",
+   "297730488"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0075-8030",
+   "63323-609",
+   "313218430",
+   "297730488",
+   "098066215"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14087,
+  "output_tokens": 4569,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B13",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.73,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.02075394,
+ "score": {
+  "qid": "test-B13",
+  "pattern": "B_backup_verdict",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 14087,
+  "output_tokens": 4569,
+  "cost_usd": 0.02075394,
+  "wall_s": 21.73
+ }
+}

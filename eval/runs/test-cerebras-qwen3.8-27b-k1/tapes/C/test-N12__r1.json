@@ -1,0 +1,402 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-078 (Dr.Reddy's Laboratories Inc). Today, name the nearest independent source for 43598-078. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:43:49+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1884,
+    "output_tokens": 1011,
+    "reasoning_tokens_in_output": 868,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.88,
+   "calls": [
+    {
+     "id": "06ad13027",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nlab = sql(\"SELECT * FROM labeler WHERE id={}\".format(prod['labeler_id'].iloc[0])).df()\nprint(lab)\nprint(sql(\"SELECT * FROM drug WHERE id={}\").format?) if False else None\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nlab = sql(\"SELECT * FROM labeler WHERE id={}\".format(prod['labeler_id'].iloc[0])).df()\nprint(lab)\nprint(sql(\"SELECT * FROM drug WHERE id={}\").format?) if False else None\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nlab = sql(\"SELECT * FROM labeler WHERE id={}\".format(prod['labeler_id'].iloc[0])).df()\nprint(lab)\nprint(sql(\"SELECT * FROM drug WHERE id={}\").format?) if False else None\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    sql = duckdb.sql\n        ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 7\n    print(sql(\"SELECT * FROM drug WHERE id={}\").format?) if False else None\n                                                      ^\nSyntaxError: invalid syntax\n"
+   },
+   "ms": 2.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2480,
+    "output_tokens": 143,
+    "reasoning_tokens_in_output": 17,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "03b6c19b9",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nprint(sql(\"SELECT * FROM labeler WHERE id='\" + prod['labeler_id'].iloc[0] + \"'\").df())\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nprint(sql(\"SELECT * FROM labeler WHERE id='\" + prod['labeler_id'].iloc[0] + \"'\").df())\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprod = sql(\"SELECT * FROM product WHERE id='43598-078'\").df()\nprint(prod)\ndrug_id = prod['drug_id'].iloc[0]\nprint(sql(\"SELECT * FROM labeler WHERE id='\" + prod['labeler_id'].iloc[0] + \"'\").df())\nprint(sql(\"SELECT * FROM drug WHERE id='\" + drug_id + \"'\").df().to_dict('records'))"
+    },
+    "rows": [
+     "          id         name      generic                                 setid          route dosage_form marketing_category  labeler_id          drug_id\n0  43598-078  Enalaprilat  enalaprilat  5d398da1-020c-ccb1-a775-ce8e0b29d621  [INTRAVENOUS]   INJECTION               ANDA  L802315887  ENALAPRILAT|INJ\n           id                         name       duns\n0  L802315887  Dr.Reddy's Laboratories Inc  802315887\n[{'id': 'ENALAPRILAT|INJ', 'name': 'ENALAPRILAT', 'form_class': 'INJ', 'short': False, 'shortage_status': '', 'shortage_snapshot': '2026-12-09'}]\n"
+    ],
+    "rows_sha256": "cf8209d028ad2a376fa098e4fdd768525e0046a4305a710689bbae7290d76af2"
+   },
+   "ms": 25.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3028,
+    "output_tokens": 562,
+    "reasoning_tokens_in_output": 313,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.84,
+   "calls": [
+    {
+     "id": "fcea43e5e",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id='43598-078' AND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+    },
+    "rows": [
+     "[{'product_id': '43598-078', 'site_id': 'S675487682', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'country': 'IND', 'version': 6, 'from_date': '2024-06-10', 'to_date': '9999-12-31', 'ops': array(['analysis', 'manufacture'], dtype=object)}]\n[]\n"
+    ],
+    "rows_sha256": "8f092541dfb2aa84678c32c39ed6d2195d611898c9999462cf360d9154e0aa57"
+   },
+   "ms": 17.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 842,
+    "reasoning_tokens_in_output": 535,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.83,
+   "calls": [
+    {
+     "id": "8a52e61c9",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprint(\"REGISTRANT OF P's FACTORY:\")\nprint(sql(\"\"\"SELECT s.id, s.duns, s.name, s.registrant_id, r.duns AS r_duns, r.name AS r_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"EVENTS HITTING P's FACTORY:\")\nprint(sql(\"\"\"SELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event_hit eh JOIN event e ON e.id=eh.event_id\nWHERE eh.site_id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"SUBSTITUTES FOR ENALAPRILAT|INJ:\")\nprint(sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\"\"\").df().to_dict('records'))\nprint(\"PRODUCTS OF SAME DRUG:\")\nprint(sql(\"SELECT id, name, setid FROM product WHERE drug_id='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprint(\"REGISTRANT OF P's FACTORY:\")\nprint(sql(\"\"\"SELECT s.id, s.duns, s.name, s.registrant_id, r.duns AS r_duns, r.name AS r_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"EVENTS HITTING P's FACTORY:\")\nprint(sql(\"\"\"SELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event_hit eh JOIN event e ON e.id=eh.event_id\nWHERE eh.site_id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"SUBSTITUTES FOR ENALAPRILAT|INJ:\")\nprint(sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\"\"\").df().to_dict('records'))\nprint(\"PRODUCTS OF SAME DRUG:\")\nprint(sql(\"SELECT id, name, setid FROM product WHERE drug_id='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprint(\"REGISTRANT OF P's FACTORY:\")\nprint(sql(\"\"\"SELECT s.id, s.duns, s.name, s.registrant_id, r.duns AS r_duns, r.name AS r_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"EVENTS HITTING P's FACTORY:\")\nprint(sql(\"\"\"SELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event_hit eh JOIN event e ON e.id=eh.event_id\nWHERE eh.site_id='S675487682'\"\"\").df().to_dict('records'))\nprint(\"SUBSTITUTES FOR ENALAPRILAT|INJ:\")\nprint(sql(\"\"\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\"\"\").df().to_dict('records'))\nprint(\"PRODUCTS OF SAME DRUG:\")\nprint(sql(\"SELECT id, name, setid FROM product WHERE drug_id='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+    },
+    "rows": [
+     "REGISTRANT OF P's FACTORY:\n[{'id': 'S675487682', 'duns': '675487682', 'name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'registrant_id': 'R650562841', 'r_duns': '650562841', 'r_name': \"Dr. Reddy's Laboratories Limited\", 'masked': False}]\nEVENTS HITTING P's FACTORY:\n[]\nSUBSTITUTES FOR ENALAPRILAT|INJ:\n[]\nPRODUCTS OF SAME DRUG:\n[{'id': '0143-9786', 'name': 'Enalaprilat', 'setid': 'eabae489-e254-4987-ab90-7cda20a6f856'}, {'id': '0143-9787', 'name': 'Enalaprilat', 'setid': 'eabae489-e254-4987-ab90-7cda20a6f856'}, {'id': '43598-078', 'name': 'Enalaprilat', 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621'}, {'id': '43598-169', 'name': 'Enalaprilat', 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621'}, {'id': '51662-1477', 'name': 'ENALAPRILAT', 'setid': '9d88f915-13dd-5463-e053-2a95a90a09bf'}]\n"
+    ],
+    "rows_sha256": "6c0bb785eb4d13445e987c08ab596de875c02bd9161777e1d530b3c1f94b15fc"
+   },
+   "ms": 15.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4903,
+    "output_tokens": 548,
+    "reasoning_tokens_in_output": 250,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.72,
+   "calls": [
+    {
+     "id": "9bf345bda",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name AS site_name, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-169','51662-1477')\nAND m.from_date<='2026-12-10' AND m.to_date>'2026-12-10'\"\"\").df().to_dict('records'))"
+    },
+    "rows": [
+     "[{'product_id': '43598-169', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'from_date': '2024-06-10', 'to_date': '9999-12-31', 'ops': array(['analysis', 'manufacture'], dtype=object), 'registrant_id': 'R650562841'}]\n[{'product_id': '51662-1477', 'duns': '045657305', 'site_name': 'HF Acquisition Co LLC, DBA HealthFirst', 'ops': array(['relabel'], dtype=object)}]\n"
+    ],
+    "rows_sha256": "7286adb0be7ec680d20221405d450341b6353df0fa33c9d79bd7239069567f2c"
+   },
+   "ms": 18.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5759,
+    "output_tokens": 1157,
+    "reasoning_tokens_in_output": 861,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.01,
+   "calls": [
+    {
+     "id": "7dac3dda5",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprint(\"ALL made_at history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.setid, m.version, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-078','43598-169','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))\nprint(\"ALL other_op history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprint(\"ALL made_at history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.setid, m.version, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-078','43598-169','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))\nprint(\"ALL other_op history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprint(\"ALL made_at history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.setid, m.version, m.from_date, m.to_date, m.ops, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','43598-078','43598-169','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))\nprint(\"ALL other_op history for candidate setids:\")\nprint(sql(\"\"\"SELECT m.product_id, s.duns, s.name site_name, m.version, m.from_date, m.to_date, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN ('0143-9786','0143-9787','51662-1477')\nORDER BY m.product_id, m.from_date, m.version\"\"\").df().to_dict('records'))"
+    },
+    "rows": [
+     "ALL made_at history for candidate setids:\n[{'product_id': '43598-078', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621', 'version': 5, 'from_date': '2023-06-07', 'to_date': '2024-06-10', 'ops': array(['analysis', 'manufacture'], dtype=object), 'registrant_id': 'R650562841'}, {'product_id': '43598-078', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621', 'version': 6, 'from_date': '2024-06-10', 'to_date': '9999-12-31', 'ops': array(['analysis', 'manufacture'], dtype=object), 'registrant_id': 'R650562841'}, {'product_id': '43598-169', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621', 'version': 5, 'from_date': '2023-06-07', 'to_date': '2024-06-10', 'ops': array(['analysis', 'manufacture'], dtype=object), 'registrant_id': 'R650562841'}, {'product_id': '43598-169', 'duns': '675487682', 'site_name': \"Dr.Reddy's Laboratories Ltd-FTO 11\", 'setid': '5d398da1-020c-ccb1-a775-ce8e0b29d621', 'version': 6, 'from_date': '2024-06-10', 'to_date': '9999-12-31', 'ops': array(['analysis', 'manufacture'], dtype=object), 'registrant_id': 'R650562841'}]\nALL other_op history for candidate setids:\n[{'product_id': '51662-1477', 'duns': '045657305', 'site_name': 'HF Acquisition Co LLC, DBA HealthFirst', 'version': 2, 'from_date': '2020-02-24', 'to_date': '2024-02-27', 'ops': array(['relabel'], dtype=object)}, {'product_id': '51662-1477', 'duns': '045657305', 'site_name': 'HF Acquisition Co LLC, DBA HealthFirst', 'version': 3, 'from_date': '2024-02-27', 'to_date': '9999-12-31', 'ops': array(['relabel'], dtype=object)}]\n"
+    ],
+    "rows_sha256": "656f32a175681297b2a720d2026da4fedb83975f481cc85f7c0cb368a4ba3b72"
+   },
+   "ms": 26.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7274,
+    "output_tokens": 498,
+    "reasoning_tokens_in_output": 227,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.66,
+   "calls": [
+    {
+     "id": "9e4a76bc7",
+     "name": "run_python",
+     "args": {
+      "code": "sql = duckdb.sql\nprint(\"ANY made_at rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops FROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"ANY other_op rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops FROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"Substitute check (both directions, all):\")\nprint(sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = duckdb.sql\nprint(\"ANY made_at rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops FROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"ANY other_op rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops FROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"Substitute check (both directions, all):\")\nprint(sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = duckdb.sql\nprint(\"ANY made_at rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops FROM made_at m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"ANY other_op rows for 0143 products:\")\nprint(sql(\"SELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops FROM other_op m JOIN site s ON s.id=m.site_id WHERE m.product_id IN ('0143-9786','0143-9787')\").df().to_dict('records'))\nprint(\"Substitute check (both directions, all):\")\nprint(sql(\"SELECT * FROM substitute WHERE drug_id_a='ENALAPRILAT|INJ' OR drug_id_b='ENALAPRILAT|INJ'\").df().to_dict('records'))"
+    },
+    "rows": [
+     "ANY made_at rows for 0143 products:\n[]\nANY other_op rows for 0143 products:\n[]\nSubstitute check (both directions, all):\n[]\n"
+    ],
+    "rows_sha256": "cfcc8874e134b0261db22ef793c196563ab784a81adaa29b1e726a2287bee65e"
+   },
+   "ms": 33.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nThe investigation is complete. Summary of what the data shows as of today (2026-12-10):\n\n- **43598-078** (Dr. Reddy's enalaprilat for injection) is manufactured at a single factory named on its current label (v6, 2024-06-10 \u2192 present): **675487682** (Dr.Reddy's Laboratories Ltd-FTO 11, India). The registrant is Dr. Reddy's Laboratories Limited (650562841). According to this data, no events hit that site.\n- **Other products of the same drug (ENALAPRILAT|INJ):**\n  - 0143-9786 and 0143-9787: no site designated on the current label (no factory) \u2192 ineligible as independent sources.\n  - 43598-169: manufactured at the same factory, 675487682 \u2192 shares a factory with P, therefore not independent.\n  - 51662-1477: the label only names HF Acquisition Co LLC, DBA HealthFirst (045657305) as a *relabeling* site, with no manufacturing operation \u2192 no factory, ineligible.\n- **Substitutes:** ENALAPRILAT|INJ has no SUBSTITUTE links in either direction, so there are no products at one step away to check.\n\nTherefore, there is no product whose current label names a factory that is not a factory of 43598-078 and is also not registered by the same registrant.\n\n",
+   "usage": {
+    "input_tokens": 7943,
+    "output_tokens": 967,
+    "reasoning_tokens_in_output": 160,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.01,
+   "calls": [
+    {
+     "id": "3dc899109",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for 43598-078 today. The only other enalaprilat products on the market have no factory named on their current labels (0143-9786, 0143-9787 name no site at all; 51662-1477 only names a relabel site), 43598-169 shares the same factory (Dr.Reddy's Laboratories Ltd-FTO 11, DUNS 675487682) as 43598-078, and ENALAPRILAT|INJ has no substitute (ATC4) drug links, so no candidate qualifies.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "43598-078",
+       "0143-9786",
+       "0143-9787",
+       "43598-169",
+       "51662-1477"
+      ],
+      "unknown_reason": "No independent source exists: same-drug products 0143-9786 and 0143-9787 name no factory on their labels in force today, 43598-169 shares 43598-078's only factory (DUNS 675487682), 51662-1477 names only a relabel site (no manufacture operation), and ENALAPRILAT|INJ has no substitute-class products to fall back to."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for 43598-078 today. The only other enalaprilat products on the market have no factory named on their current labels (0143-9786, 0143-9787 name no site at all; 51662-1477 only names a relabel site), 43598-169 shares the same factory (Dr.Reddy's Laboratories Ltd-FTO 11, DUNS 675487682) as 43598-078, and ENALAPRILAT|INJ has no substitute (ATC4) drug links, so no candidate qualifies.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "43598-078",
+   "0143-9786",
+   "0143-9787",
+   "43598-169",
+   "51662-1477"
+  ],
+  "unknown_reason": "No independent source exists: same-drug products 0143-9786 and 0143-9787 name no factory on their labels in force today, 43598-169 shares 43598-078's only factory (DUNS 675487682), 51662-1477 names only a relabel site (no manufacture operation), and ENALAPRILAT|INJ has no substitute-class products to fall back to."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 37010,
+  "output_tokens": 5728,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "test-N12",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.56,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.045174620000000006,
+ "score": {
+  "qid": "test-N12",
+  "pattern": "N_nearest_independent",
+  "cluster": "ENALAPRILAT|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 37010,
+  "output_tokens": 5728,
+  "cost_usd": 0.045174620000000006,
+  "wall_s": 23.56
+ }
+}

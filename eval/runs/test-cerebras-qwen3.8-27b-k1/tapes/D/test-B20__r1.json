@@ -1,0 +1,299 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-179 (Meitheal Pharmaceuticals Inc.). Would product 61703-343 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 71288-179 and candidate 61703-343 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:59:53+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2481,
+    "output_tokens": 754,
+    "reasoning_tokens_in_output": 509,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.6,
+   "calls": [
+    {
+     "id": "985fba4f0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-179'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country"
+     }
+    },
+    {
+     "id": "2c5e069ac",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '61703-343'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-179'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-179'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.from",
+     "l.to",
+     "l.setid",
+     "l.version",
+     "s.id",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71288-179",
+      "p.name": "mitoXANTRONE",
+      "l.from": "2026-11-02",
+      "l.to": "9999-12-31",
+      "l.setid": "1634528a-30c5-4309-acc8-4c0293ae14ae",
+      "l.version": 2,
+      "s.id": "S529111185",
+      "s.name": "Kindos Pharmaceuticals Co., Ltd.",
+      "s.country": "CHN"
+     }
+    ],
+    "rows_sha256": "7d5f85c1578f41205d8aff101b1afe7c53ee38a0106ece41e035335feed007e3"
+   },
+   "ms": 9.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '61703-343'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '61703-343'})-[l:MADE_AT]->(s:Site)\nWHERE l.from <= date('2026-12-10') AND date('2026-12-10') < l.to\nRETURN p.id, p.name, l.from, l.to, l.setid, l.version, s.id, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.from",
+     "l.to",
+     "l.setid",
+     "l.version",
+     "s.id",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "61703-343",
+      "p.name": "Mitoxantrone",
+      "l.from": "2025-07-17",
+      "l.to": "9999-12-31",
+      "l.setid": "accf9569-4b57-4e83-a7db-4e890a75d1ba",
+      "l.version": 25,
+      "s.id": "S676190889",
+      "s.name": "Zydus Hospira Oncology Private Limited",
+      "s.country": "IND"
+     }
+    ],
+    "rows_sha256": "447c03d9cc6544f7f61f40f070aacb5befa84ce1861a57641db655d4d48691c4"
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products currently have exactly one factory each, and they are different sites (a site in China and a site in India). Next, I'll check the registrants in order to rule out SAME_REGISTRANT.\n\n",
+   "usage": {
+    "input_tokens": 3505,
+    "output_tokens": 313,
+    "reasoning_tokens_in_output": 173,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.42,
+   "calls": [
+    {
+     "id": "640aa6b45",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[r:REGISTERED_BY]->(reg:Registrant)\nWHERE s.id IN ['S529111185','S676190889']\nRETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[r:REGISTERED_BY]->(reg:Registrant)\nWHERE s.id IN ['S529111185','S676190889']\nRETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[r:REGISTERED_BY]->(reg:Registrant)\nWHERE s.id IN ['S529111185','S676190889']\nRETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name",
+     "reg.id",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.id": "S676190889",
+      "s.name": "Zydus Hospira Oncology Private Limited",
+      "reg.id": "R141588017",
+      "reg.duns": "141588017",
+      "reg.name": "Hospira, Inc.",
+      "reg.masked": false
+     },
+     {
+      "s.id": "S529111185",
+      "s.name": "Kindos Pharmaceuticals Co., Ltd.",
+      "reg.id": "R420792624",
+      "reg.duns": "420792624",
+      "reg.name": "Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "8259b16a2c0158079920111500af3ca4965d8ee6c3031d6e11395dc363e9a45c"
+   },
+   "ms": 7.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products have exactly one factory each, and they differ: product 71288-179 is made by Kindos Pharmaceuticals (China, DUNS 529111185, registered by Nanjing King-Friend Biochemical), while 61703-343 is made by Zydus Hospira Oncology (India, DUNS 676190889, registered by Hospira, Inc.). No shared factory and no shared registrant.\n\n",
+   "usage": {
+    "input_tokens": 4032,
+    "output_tokens": 521,
+    "reasoning_tokens_in_output": 138,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "86d00200f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 61703-343 is not an independent backup of 71288-179 today. Their current labels name different factories (71288-179: Kindos Pharmaceuticals Co., Ltd., DUNS 529111185; 61703-343: Zydus Hospira Oncology Private Limited, DUNS 676190889) with different registrants, so no plant or registrant is shared.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-179",
+       "61703-343",
+       "S529111185",
+       "S676190889",
+       "R420792624",
+       "R141588017"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 61703-343 is not an independent backup of 71288-179 today. Their current labels name different factories (71288-179: Kindos Pharmaceuticals Co., Ltd., DUNS 529111185; 61703-343: Zydus Hospira Oncology Private Limited, DUNS 676190889) with different registrants, so no plant or registrant is shared.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-179",
+   "61703-343",
+   "S529111185",
+   "S676190889",
+   "R420792624",
+   "R141588017"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10018,
+  "output_tokens": 1588,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B20",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.64,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.012283939999999998,
+ "score": {
+  "qid": "test-B20",
+  "pattern": "B_backup_verdict",
+  "cluster": "MITOXANTRONE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10018,
+  "output_tokens": 1588,
+  "cost_usd": 0.012283939999999998,
+  "wall_s": 9.64
+ }
+}

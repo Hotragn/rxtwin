@@ -1,0 +1,293 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0187-5600 (Bausch Health US LLC). Would product 24208-560 (Bausch & Lomb Incorporated) be an independent backup on 2024-09-26? Give the backup verdict for current product 0187-5600 and candidate 24208-560 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:19:45+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3093,
+    "output_tokens": 328,
+    "reasoning_tokens_in_output": 261,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.48,
+   "calls": [
+    {
+     "id": "63ad742a0",
+     "name": "find_product",
+     "args": {
+      "text": "0187-5600"
+     }
+    },
+    {
+     "id": "22429cfdf",
+     "name": "find_product",
+     "args": {
+      "text": "24208-560"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0187-5600"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0187-5600",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0187-5600",
+      "name": "Visudyne",
+      "labeler": "Bausch Health US LLC",
+      "drug_id": "VERTEPORFIN|INJ"
+     }
+    ],
+    "rows_sha256": "3e2dcf6ddcd62632e7f02fae977e4008ecd6854737a2e939665628d51a296be6"
+   },
+   "ms": 93.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "24208-560"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "24208-560",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "24208-560",
+      "name": "Visudyne",
+      "labeler": "Bausch & Lomb Incorporated",
+      "drug_id": "VERTEPORFIN|INJ"
+     }
+    ],
+    "rows_sha256": "d3e73b8ec06224f3430ec13f0d372949691955c64dd977b167cce940c58c9e79"
+   },
+   "ms": 53.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3521,
+    "output_tokens": 129,
+    "reasoning_tokens_in_output": 48,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.37,
+   "calls": [
+    {
+     "id": "66a698562",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "0187-5600",
+      "candidate_ndc": "24208-560",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "0187-5600",
+    "candidate_ndc": "24208-560",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0187-5600",
+     "candidate_ndc": "24208-560",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0187-5600",
+      "candidate_input": "24208-560",
+      "current_ndc": "0187-5600",
+      "current_labeler": "Bausch Health US LLC",
+      "candidate_ndc": "24208-560",
+      "candidate_labeler": "Bausch & Lomb Incorporated",
+      "on_date": "2024-09-26",
+      "verdict": "SAME_PLANT",
+      "fact": "SHARED_SITE",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "0187-5600",
+        "label": "Product",
+        "name": "Visudyne"
+       },
+       {
+        "key": "S832394733",
+        "label": "Site",
+        "name": "Alcami Carolinas Corporation"
+       },
+       {
+        "key": "24208-560",
+        "label": "Product",
+        "name": "Visudyne"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2022-05-06",
+        "setid": "952f4c80-50b1-4308-9ee6-311ffefb13df",
+        "to": "2025-08-25",
+        "type": "MADE_AT",
+        "version": 13
+       },
+       {
+        "from": "2023-06-05",
+        "setid": "2f0a34ce-3c57-4ac8-b28e-512be807272f",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 5
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "6329e1bed7833db28dac5ccee78afe7338807adb279e5d62603b96bac9ec614a",
+    "verdict": "SAME_PLANT",
+    "note": "Both labels name the same factory. If that plant goes down, this backup goes down with it."
+   },
+   "ms": 7.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth NDCs match the Visudyne (verteporfin) injection. A backup check for a label in effect on September 26, 2024 revealed that both products specify the same factory (Alkami Carolinas Corporation, DUNS 832394733), so they are **not** an independent backup: if that plant goes down, this backup goes down with it as well.\n\n",
+   "usage": {
+    "input_tokens": 4184,
+    "output_tokens": 377,
+    "reasoning_tokens_in_output": 72,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "69c6b7146",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 24208-560 (Bausch & Lomb) is not an independent backup for 0187-5600 (Bausch Health US): on 2024-09-26 both labels in force name the same factory, Alcami Carolinas Corporation (DUNS 832394733). The backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "SAME_PLANT"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0187-5600",
+       "24208-560",
+       "832394733"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 24208-560 (Bausch & Lomb) is not an independent backup for 0187-5600 (Bausch Health US): on 2024-09-26 both labels in force name the same factory, Alcami Carolinas Corporation (DUNS 832394733). The backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "SAME_PLANT"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0187-5600",
+   "24208-560",
+   "832394733"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10798,
+  "output_tokens": 834,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.48,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.011932680000000001,
+ "score": {
+  "qid": "test-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "VERTEPORFIN|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10798,
+  "output_tokens": 834,
+  "cost_usd": 0.011932680000000001,
+  "wall_s": 8.48
+ }
+}

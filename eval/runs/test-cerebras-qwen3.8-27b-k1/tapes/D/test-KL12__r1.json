@@ -1,0 +1,272 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:13:41+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 168,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.4,
+   "calls": [
+    {
+     "id": "632774dfc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE date('2026-12-10') >= date(f) AND date('2026-12-10') < date(t)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE date('2026-12-10') >= date(f) AND date('2026-12-10') < date(t)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83270-177'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE date('2026-12-10') >= date(f) AND date('2026-12-10') < date(t)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'f' not defined",
+    "rows": []
+   },
+   "ms": 7.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2715,
+    "output_tokens": 138,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "e604bd095",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN p.name, s.id AS duns, s.name, s.country ORDER BY duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.name",
+     "duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.name": "METOPROLOL",
+      "duns": "S676199117",
+      "s.name": "Onesource Specialty Pharma Limited",
+      "s.country": "IND"
+     }
+    ],
+    "rows_sha256": "55e79f5147e1ec9076eeb4b89dbf47684c28f4db9f48a87f900578841e85b86a"
+   },
+   "ms": 23.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3111,
+    "output_tokens": 181,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "02c1b5eb6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83270-177'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= date(m.from) AND date('2026-12-10') < date(m.to)\nRETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S676199117",
+      "s.duns": "676199117",
+      "s.name": "Onesource Specialty Pharma Limited",
+      "s.country": "IND",
+      "m.from": "2026-07-23",
+      "m.to": "9999-12-31",
+      "m.setid": "05946833-9d66-4832-a0d8-b91b1ff01b8b",
+      "m.version": 1
+     }
+    ],
+    "rows_sha256": "0bbbc38206dbb88597c30e8de66b83852af0ea109bd125f5cdb2a987219637ec"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe current label (in force since 2026-07-23, to 9999-12-31) of product 83270-177 (METOPROLOL) names exactly one factory: Onesource Specialty Pharma Limited in India, DUNS 676199117.\n\n",
+   "usage": {
+    "input_tokens": 3617,
+    "output_tokens": 330,
+    "reasoning_tokens_in_output": 82,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "c1c99d70e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 83270-177 (METOPROLOL) names one factory: Onesource Specialty Pharma Limited (IND), DUNS 676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "676199117"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "83270-177",
+       "676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 83270-177 (METOPROLOL) names one factory: Onesource Specialty Pharma Limited (IND), DUNS 676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "676199117"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "83270-177",
+   "676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11872,
+  "output_tokens": 817,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.78,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01297061,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 11872,
+  "output_tokens": 817,
+  "cost_usd": 0.01297061,
+  "wall_s": 9.78
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 49643-379? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:56:58+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 111,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.26,
+   "calls": [
+    {
+     "id": "4f712e9ef",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '49643-379'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '49643-379'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '49643-379'}) RETURN l.name AS labeler, l.duns AS duns, l.id AS labeler_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler",
+     "duns",
+     "labeler_id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "labeler": "Allermed Laboratories, Inc.",
+      "duns": "073364531",
+      "labeler_id": "L073364531"
+     }
+    ],
+    "rows_sha256": "f264087655a38165e94a949d2f8a8581b8527b9ba0e45f7d1ffca0bb55be77fc"
+   },
+   "ms": 5.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2736,
+    "output_tokens": 207,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "e7fd1197e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 49643-379 is Allermed Laboratories, Inc., with DUNS number 073364531.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "Allermed Laboratories, Inc.",
+       "073364531"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "073364531",
+       "49643-379"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 49643-379 is Allermed Laboratories, Inc., with DUNS number 073364531.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "Allermed Laboratories, Inc.",
+   "073364531"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "073364531",
+   "49643-379"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5165,
+  "output_tokens": 318,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL16",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.63,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00558717,
+ "score": {
+  "qid": "test-KL16",
+  "pattern": "K_lookup",
+  "cluster": "LOLIUM PERENNE POLLEN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5165,
+  "output_tokens": 318,
+  "cost_usd": 0.00558717,
+  "wall_s": 0.63
+ }
+}

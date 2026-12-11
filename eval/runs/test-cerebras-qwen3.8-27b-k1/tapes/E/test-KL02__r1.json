@@ -1,0 +1,157 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug RETIFANLIMAB|INJ? Put the number in count.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:15:53+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3008,
+    "output_tokens": 82,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "c20dd8ccd",
+     "name": "find_product",
+     "args": {
+      "text": "RETIFANLIMAB|INJ",
+      "limit": 50
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "RETIFANLIMAB|INJ",
+    "limit": 50
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "RETIFANLIMAB|INJ",
+     "limit": 50
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "50881-006",
+      "name": "ZYNYZ",
+      "labeler": "Incyte Corporation",
+      "drug_id": "RETIFANLIMAB|INJ"
+     }
+    ],
+    "rows_sha256": "b5d7551d04ef99b01ac65f015266f9efc6fb219723ff88ed488c3ee965a522f4"
+   },
+   "ms": 73.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3240,
+    "output_tokens": 272,
+    "reasoning_tokens_in_output": 132,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.65,
+   "calls": [
+    {
+     "id": "07439c12c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "One distinct labeler sells products of drug RETIFANLIMAB|INJ: Incyte Corporation (product ZYNYZ, NDC 50881-006).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 1,
+      "cited_keys": [
+       "50881-006"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "One distinct labeler sells products of drug RETIFANLIMAB|INJ: Incyte Corporation (product ZYNYZ, NDC 50881-006).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 1,
+  "cited_keys": [
+   "50881-006"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6248,
+  "output_tokens": 354,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.21,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.0067129799999999995,
+ "score": {
+  "qid": "test-KL02",
+  "pattern": "K_lookup",
+  "cluster": "RETIFANLIMAB|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6248,
+  "output_tokens": 354,
+  "cost_usd": 0.0067129799999999995,
+  "wall_s": 10.21
+ }
+}

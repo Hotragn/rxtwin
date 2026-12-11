@@ -1,0 +1,221 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug FUROSEMIDE|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:37:57+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1834,
+    "output_tokens": 233,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.49,
+   "calls": [
+    {
+     "id": "085f3b78d",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers,\n       COUNT(DISTINCT l.duns) AS n_duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nORDER BY l.duns\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers,\n       COUNT(DISTINCT l.duns) AS n_duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nORDER BY l.duns\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers,\n       COUNT(DISTINCT l.duns) AS n_duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nORDER BY l.duns\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+    },
+    "rows": [
+     "   n_labelers  n_duns\n0          28      28\n            id        name                                                                     name_1       duns\n0    0143-9157  Furosemide                                             Hikma Pharmaceuticals USA Inc.  001230762\n1    0143-9159  Furosemide                                             Hikma Pharmaceuticals USA Inc.  001230762\n2    0143-9158  Furosemide                                             Hikma Pharmaceuticals USA Inc.  001230762\n3    0143-9156  Furosemide                                             Hikma Pharmaceuticals USA Inc.  001230762\n4    0143-9155  Furosemide                                             Hikma Pharmaceuticals USA Inc.  001230762\n5    36000-064  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n6    36000-284  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n7    36000-283  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n8    36000-065  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n9    36000-282  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n10   36000-063  FUROSEMIDE                                              Baxter Healthcare Corporation  005083209\n11   0404-9863  Furosemide                                                         Henry Schein, Inc.  012430880\n12   0404-9862  FUROSEMIDE                                                         Henry Schein, Inc.  012430880\n13  51662-1574  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n14  51662-1575  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n15  51662-1226  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n16  51662-1227  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n17  51662-1336  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n18  51662-1572  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n19  51662-1719  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n20  51662-1720  FUROSEMIDE                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n21   71767-111    FUROSCIX  scPharmaceuticals Inc., a wholly owned subsidiary of MannKind Corporation  079386513\n22   71767-100    FUROSCIX  scPharmaceuticals Inc., a wholly owned subsidiary of MannKind Corporation  079386513\n23   70756-618  Furosemide                                                        Lifestar Pharma LLC  080268943\n24   70756-619  Furosemide                                                        Lifestar Pharma LLC  080268943\n25   70756-620  Furosemide                                                        Lifestar Pharma LLC  080268943\n26   71288-203  Furosemide                                              Meitheal Pharmaceuticals Inc.  080548348\n27   25021-320  Furosemide                                                     Sagent Pharmaceuticals  080579617\n28   72572-275  Furosemide                                                               Civica, Inc.  081373942\n29   72572-190  FUROSEMIDE                                                               Civica, Inc.  081373942\n30   73043-024  FUROSEMIDE                                                               Devatis Inc.  116839699\n31   73043-023  FUROSEMIDE                                                               Devatis Inc.  116839699\n32   73043-022  FUROSEMIDE                                                               Devatis Inc.  116839699\n33   81137-001  LASIX ONYU                                                        SQ Innovation, Inc.  117146655\n34   81565-201  Furosemide                                                          Phlow Corporation  117445813\n35  55154-4452  FUROSEMIDE                                                   Cardinal Health 107, LLC  118546603\n36  55154-2365  Furosemide                                                   Cardinal Health 107, LLC  118546603\n37  55154-9581  Furosemide                                                   Cardinal Health 107, LLC  118546603\n38  55154-2364  Furosemide                                                   Cardinal Health 107, LLC  118546603\n39  55154-9582  Furosemide                                                   Cardinal Health 107, LLC  118546603\n40   83634-302  Furosemide                                                              Avenacy, Inc.  119060628\n41   0409-6102  Furosemide                                                              Hospira, Inc.  141588017\n42  71872-7059  FUROSEMIDE                                          Medical Purchasing Solutions, LLC  601458529\n43  71872-7295  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n44  71872-7127  FUROSEMIDE                                          Medical Purchasing Solutions, LLC  601458529\n45  71872-7380  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n46  71872-7236  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n47  71872-7308  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n48  71872-7278  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n49  71872-7350  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n50  71872-7314  Furosemide                                          Medical Purchasing Solutions, LLC  601458529\n51   16729-502  Furosemide                                                    Accord Healthcare, Inc.  604222237\n52   16729-501  Furosemide                                                    Accord Healthcare, Inc.  604222237\n53   16729-500  Furosemide                                                    Accord Healthcare, Inc.  604222237\n54   63323-280  Furosemide                                                    Fresenius Kabi USA, LLC  608775388\n55   73542-101  Furosemide                                               Maiva Pharma Private Limited  725656438\n56   73542-103  Furosemide                                               Maiva Pharma Private Limited  725656438\n57   73542-102  Furosemide                                               Maiva Pharma Private Limited  725656438\n58   23155-473  Furosemide              Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.  780779901\n59   31722-309  Furosemide                                               Camber Pharmaceuticals, Inc.  826774775\n60   31722-310  Furosemide                                               Camber Pharmaceuticals, Inc.  826774775\n61   31722-311  Furosemide                                               Camber Pharmaceuticals, Inc.  826774775\n62  70121-1163  Furosemide                                                 Amneal Pharmaceuticals LLC  827748190\n63  70121-1164  Furosemide                                                 Amneal Pharmaceuticals LLC  827748190\n64  70518-4444  FUROSEMIDE                                                          REMEDYREPACK INC.  829572556\n65   72603-133  Furosemide                                                            NorthStar RxLLC  830546433\n66   72603-251  Furosemide                                                            NorthStar RxLLC  830546433\n67   72603-474  Furosemide                                                            NorthStar RxLLC  830546433\n68   42571-437  Furosemide                                                         Micro Labs Limited  862174955\n69   42571-438  Furosemide                                                         Micro Labs Limited  862174955\n70   42571-436  Furosemide                                                         Micro Labs Limited  862174955\n71   84549-474  Furosemide                                                     ProPharma Distribution  883394285\n72   84549-251  Furosemide                                                     ProPharma Distribution  883394285\n73   68083-434  Furosemide                                                       Gland Pharma Limited  918601238\n74   68083-433  Furosemide                                                       Gland Pharma Limited  918601238\n75   68083-432  Furosemide                                                       Gland Pharma Limited  918601238\n76   55150-322  Furosemide                                                               Eugia US LLC  968961354\n77   55150-323  Furosemide                                                               Eugia US LLC  968961354\n78   55150-324  Furosemide                                                               Eugia US LLC  968961354\n"
+    ],
+    "rows_sha256": "67b80197b5a785ac47d31b36a46d1ebc1e9307e57036e943130584b568cc56b9"
+   },
+   "ms": 21.1,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3686,
+    "output_tokens": 209,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.48,
+   "calls": [
+    {
+     "id": "d987cc387",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT l.id, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nGROUP BY l.id, l.name, l.duns\nORDER BY l.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT l.id, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nGROUP BY l.id, l.name, l.duns\nORDER BY l.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT l.id, l.name, l.duns\nFROM product p\nJOIN drug d ON d.id = p.drug_id\nJOIN labeler l ON l.id = p.labeler_id\nWHERE d.id = 'FUROSEMIDE|INJ'\nGROUP BY l.id, l.name, l.duns\nORDER BY l.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+    },
+    "rows": [
+     "28\n            id                                                                       name       duns\n0   L001230762                                             Hikma Pharmaceuticals USA Inc.  001230762\n1   L005083209                                              Baxter Healthcare Corporation  005083209\n2   L012430880                                                         Henry Schein, Inc.  012430880\n3   L045657305                                     HF Acquisition Co LLC, DBA HealthFirst  045657305\n4   L079386513  scPharmaceuticals Inc., a wholly owned subsidiary of MannKind Corporation  079386513\n5   L080268943                                                        Lifestar Pharma LLC  080268943\n6   L080548348                                              Meitheal Pharmaceuticals Inc.  080548348\n7   L080579617                                                     Sagent Pharmaceuticals  080579617\n8   L081373942                                                               Civica, Inc.  081373942\n9   L116839699                                                               Devatis Inc.  116839699\n10  L117146655                                                        SQ Innovation, Inc.  117146655\n11  L117445813                                                          Phlow Corporation  117445813\n12  L118546603                                                   Cardinal Health 107, LLC  118546603\n13  L119060628                                                              Avenacy, Inc.  119060628\n14  L141588017                                                              Hospira, Inc.  141588017\n15  L601458529                                          Medical Purchasing Solutions, LLC  601458529\n16  L604222237                                                    Accord Healthcare, Inc.  604222237\n17  L608775388                                                    Fresenius Kabi USA, LLC  608775388\n18  L725656438                                               Maiva Pharma Private Limited  725656438\n19  L780779901              Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.  780779901\n20  L826774775                                               Camber Pharmaceuticals, Inc.  826774775\n21  L827748190                                                 Amneal Pharmaceuticals LLC  827748190\n22  L829572556                                                          REMEDYREPACK INC.  829572556\n23  L830546433                                                            NorthStar RxLLC  830546433\n24  L862174955                                                         Micro Labs Limited  862174955\n25  L883394285                                                     ProPharma Distribution  883394285\n26  L918601238                                                       Gland Pharma Limited  918601238\n27  L968961354                                                               Eugia US LLC  968961354\n"
+    ],
+    "rows_sha256": "03f4cc009dc337db6ec936e7d69397e4e74015cd36cbc553229c0c828a726325"
+   },
+   "ms": 8.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4907,
+    "output_tokens": 175,
+    "reasoning_tokens_in_output": 67,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.62,
+   "calls": [
+    {
+     "id": "2789395b3",
+     "name": "run_python",
+     "args": {
+      "code": "# Sanity check: verify drug id exists and count of distinct labeler ids matches duns count\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE id LIKE 'FUROSEMIDE|INJ'\").df())\nprint(duckdb.sql(\"SELECT COUNT(DISTINCT labeler_id) c FROM product WHERE drug_id='FUROSEMIDE|INJ'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Sanity check: verify drug id exists and count of distinct labeler ids matches duns count\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE id LIKE 'FUROSEMIDE|INJ'\").df())\nprint(duckdb.sql(\"SELECT COUNT(DISTINCT labeler_id) c FROM product WHERE drug_id='FUROSEMIDE|INJ'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Sanity check: verify drug id exists and count of distinct labeler ids matches duns count\nprint(duckdb.sql(\"SELECT id, name FROM drug WHERE id LIKE 'FUROSEMIDE|INJ'\").df())\nprint(duckdb.sql(\"SELECT COUNT(DISTINCT labeler_id) c FROM product WHERE drug_id='FUROSEMIDE|INJ'\").df())"
+    },
+    "rows": [
+     "               id        name\n0  FUROSEMIDE|INJ  FUROSEMIDE\n    c\n0  28\n"
+    ],
+    "rows_sha256": "9f2033b6f0d9cf5488fb480acda15cb868e18b996cfda4319bc711589a72f352"
+   },
+   "ms": 14.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe drug FUROSEMIDE|INJ has 28 distinct labelers, each with a unique DUNS number (28 distinct labeler IDs also).\n\n",
+   "usage": {
+    "input_tokens": 5226,
+    "output_tokens": 188,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "269d0e668",
+     "name": "submit_answer",
+     "args": {
+      "answer": "28 distinct labelers sell products of drug FUROSEMIDE|INJ.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 28,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "28 distinct labelers sell products of drug FUROSEMIDE|INJ.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 28,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15653,
+  "output_tokens": 805,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-KL05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 19.19,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.01669592,
+ "score": {
+  "qid": "test-KL05",
+  "pattern": "K_lookup",
+  "cluster": "FUROSEMIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 15653,
+  "output_tokens": 805,
+  "cost_usd": 0.01669592,
+  "wall_s": 19.19
+ }
+}

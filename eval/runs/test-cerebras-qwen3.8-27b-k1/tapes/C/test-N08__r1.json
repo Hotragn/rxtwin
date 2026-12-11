@@ -1,0 +1,363 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0024-5901 (Sanofi-Aventis U.S. LLC). Today, name the nearest independent source for 0024-5901. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:01:48+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1887,
+    "output_tokens": 1367,
+    "reasoning_tokens_in_output": 1185,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.01,
+   "calls": [
+    {
+     "id": "c36b85d73",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\npd.set_option('display.max_rows', 200)\n\nq = \"\"\"\nSELECT p.id ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category,\n       l.name labeler, l.duns labeler_duns, d.id drug_id, d.short AS shortage\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id = '0024-5901'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\npd.set_option('display.max_rows', 200)\n\nq = \"\"\"\nSELECT p.id ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category,\n       l.name labeler, l.duns labeler_duns, d.id drug_id, d.short AS shortage\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id = '0024-5901'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\npd.set_option('display.max_rows', 200)\n\nq = \"\"\"\nSELECT p.id ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category,\n       l.name labeler, l.duns labeler_duns, d.id drug_id, d.short AS shortage\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN drug d ON p.drug_id = d.id\nWHERE p.id = '0024-5901'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "         ndc      name     generic           route          dosage_form marketing_category                  labeler labeler_duns         drug_id  shortage\n0  0024-5901  Praluent  alirocumab  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  Sanofi-Aventis U.S. LLC    824676584  ALIROCUMAB|INJ     False\n"
+    ],
+    "rows_sha256": "19b22bb4d3049b2e99e32a0ee7a3ec550dcd5641ff3783ce0380fd3c75c8cdb2"
+   },
+   "ms": 21.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThis product is **Praluent (alirocumab)**, the drug ID is `ALIROCUMAB|INJ`. Next, let's retrieve the current factory for 0024-5901 as of today (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 2427,
+    "output_tokens": 857,
+    "reasoning_tokens_in_output": 615,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.78,
+   "calls": [
+    {
+     "id": "f84742488",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT s.id site_id, s.duns, s.name, s.country, r.duns reg_duns, r.name reg_name, r.masked,\n       m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0024-5901'\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT s.id site_id, s.duns, s.name, s.country, r.duns reg_duns, r.name reg_name, r.masked,\n       m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0024-5901'\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT s.id site_id, s.duns, s.name, s.country, r.duns reg_duns, r.name reg_name, r.masked,\n       m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0024-5901'\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "      site_id       duns                             name country   reg_duns             reg_name  masked  version   from_date     to_date                                   ops\n0  S313218430  313218430  Sanofi-Aventis Deutschland GmbH     DEU  739980787               Sanofi   False       35  2026-07-24  9999-12-31  [analysis, label, manufacture, pack]\n1  S985127419  985127419          Genzyme Ireland Limited     IRL  025322157  Genzyme Corporation   False       35  2026-07-24  9999-12-31  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "65da3af5c824194f7e528c4c996e8a1e9d5a241a34a1ea2d1088f2f2b93fdfd5"
+   },
+   "ms": 41.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI've identified the current factory as of 2026-12-10: **313218430** (Sanofi-Aventis Deutschland GmbH, registered with \"Sanofi\" 739980787) and **985127419** (Genzyme Ireland Limited, registered with \"Genzyme Corporation\" 025322157). Next, I'll identify the candidates \u2014 first, starting with other products of the same drug, `ALIROCUMAB|INJ`.\n\n",
+   "usage": {
+    "input_tokens": 3135,
+    "output_tokens": 1112,
+    "reasoning_tokens_in_output": 774,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.81,
+   "calls": [
+    {
+     "id": "9ffe6725e",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id ndc, l.name labeler, p.name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'ALIROCUMAB|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- substitutes for ALIROCUMAB|INJ ---\")\nq2 = \"\"\"\nSELECT s.*, b.name as drug_b\nFROM substitute s\nJOIN drug b ON s.drug_id_b = b.id\nWHERE s.drug_id_a = 'ALIROCUMAB|INJ'\nUNION\nSELECT s.*, b.name\nFROM substitute s\nJOIN drug b ON s.drug_id_a = b.id\nWHERE s.drug_id_b = 'ALIROCUMAB|INJ'\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id ndc, l.name labeler, p.name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'ALIROCUMAB|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- substitutes for ALIROCUMAB|INJ ---\")\nq2 = \"\"\"\nSELECT s.*, b.name as drug_b\nFROM substitute s\nJOIN drug b ON s.drug_id_b = b.id\nWHERE s.drug_id_a = 'ALIROCUMAB|INJ'\nUNION\nSELECT s.*, b.name\nFROM substitute s\nJOIN drug b ON s.drug_id_a = b.id\nWHERE s.drug_id_b = 'ALIROCUMAB|INJ'\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id ndc, l.name labeler, p.name\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.drug_id = 'ALIROCUMAB|INJ'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(\"--- substitutes for ALIROCUMAB|INJ ---\")\nq2 = \"\"\"\nSELECT s.*, b.name as drug_b\nFROM substitute s\nJOIN drug b ON s.drug_id_b = b.id\nWHERE s.drug_id_a = 'ALIROCUMAB|INJ'\nUNION\nSELECT s.*, b.name\nFROM substitute s\nJOIN drug b ON s.drug_id_a = b.id\nWHERE s.drug_id_b = 'ALIROCUMAB|INJ'\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "         ndc                          labeler      name\n0  0024-5901          Sanofi-Aventis U.S. LLC  Praluent\n1  0024-5902          Sanofi-Aventis U.S. LLC  Praluent\n2  61755-020  Regeneron Pharmaceuticals, Inc.  Praluent\n3  61755-021  Regeneron Pharmaceuticals, Inc.  Praluent\n--- substitutes for ALIROCUMAB|INJ ---\n        drug_id_a         drug_id_b basis   atc4        drug_b\n0  ALIROCUMAB|INJ  LERODALCIBEP|INJ  ATC4  C10AX  LERODALCIBEP\n1  ALIROCUMAB|INJ    EVOLOCUMAB|INJ  ATC4  C10AX    EVOLOCUMAB\n2  ALIROCUMAB|INJ    INCLISIRAN|INJ  ATC4  C10AX    INCLISIRAN\n"
+    ],
+    "rows_sha256": "d78ec412f2b76ab7042737efd8de09f493ab7e9ccbb59dc0c3fd082ed352435b"
+   },
+   "ms": 35.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThere are 4 same-drug products. Let me get the current factories for the other three (0024-5902, 61755-020, 61755-021).\n\n",
+   "usage": {
+    "input_tokens": 4023,
+    "output_tokens": 412,
+    "reasoning_tokens_in_output": 171,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.55,
+   "calls": [
+    {
+     "id": "94e967e2d",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('0024-5902','61755-020','61755-021')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('0024-5902','61755-020','61755-021')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name, r.masked\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id IN ('0024-5902','61755-020','61755-021')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY m.product_id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "   product_id       duns                                           site country   reg_duns                         reg_name  masked\n0   0024-5902  313218430                Sanofi-Aventis Deutschland GmbH     DEU  739980787                           Sanofi   False\n1   0024-5902  985127419                        Genzyme Ireland Limited     IRL  025322157              Genzyme Corporation   False\n2   61755-020  086723285                        Sanofi Vaccines US Inc.     USA  086723285          Sanofi Vaccines US Inc.   False\n3   61755-020  297730488                      Sanofi Winthrop Industrie     FRA  739980787                           Sanofi   False\n4   61755-020  313218430                Sanofi-Aventis Deutschland GmbH     DEU  739980787                           Sanofi   False\n5   61755-020  985127419                        Genzyme Ireland Limited     IRL  025322157              Genzyme Corporation   False\n6   61755-020  986063166  Regeneron Ireland Designated Activity Company     IRL  194873139  Regeneron Pharmaceuticals, Inc.   False\n7   61755-021  086723285                        Sanofi Vaccines US Inc.     USA  086723285          Sanofi Vaccines US Inc.   False\n8   61755-021  297730488                      Sanofi Winthrop Industrie     FRA  739980787                           Sanofi   False\n9   61755-021  313218430                Sanofi-Aventis Deutschland GmbH     DEU  739980787                           Sanofi   False\n10  61755-021  985127419                        Genzyme Ireland Limited     IRL  025322157              Genzyme Corporation   False\n11  61755-021  986063166  Regeneron Ireland Designated Activity Company     IRL  194873139  Regeneron Pharmaceuticals, Inc.   False\n"
+    ],
+    "rows_sha256": "40a9d6f854283783bf9744fb4173e6e5e31c4c9384fcac5fae7290fde09321d2"
+   },
+   "ms": 16.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nCandidates for the same drug:\n- **0024-5902**: Has the same factories as 0024-5901 \u2192 not independent.\n- **61755-020** and **61755-021**: Both include factories 313218430 and 985127419 (factories of P) \u2192 these fail because *any* of their factories end up being a factory of P or registered with P's registrant (Sanofi 739980787 also registers 297730488).\n\nTherefore, there is no independent source for the same drug. Next, I'll check products of drug classes that are one SUBSTITUTE step away (EVOLOCUMAB|INJ, INCLISIRAN|INJ, LERODALCIBEP|INJ).\n\n",
+   "usage": {
+    "input_tokens": 5176,
+    "output_tokens": 1209,
+    "reasoning_tokens_in_output": 780,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.93,
+   "calls": [
+    {
+     "id": "814744801",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler,\n       s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\n   AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE p.drug_id IN ('LERODALCIBEP|INJ','EVOLOCUMAB|INJ','INCLISIRAN|INJ')\nORDER BY p.drug_id, p.id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler,\n       s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\n   AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE p.drug_id IN ('LERODALCIBEP|INJ','EVOLOCUMAB|INJ','INCLISIRAN|INJ')\nORDER BY p.drug_id, p.id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler,\n       s.duns, s.name site, s.country, r.duns reg_duns, r.name reg_name\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\n   AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE p.drug_id IN ('LERODALCIBEP|INJ','EVOLOCUMAB|INJ','INCLISIRAN|INJ')\nORDER BY p.drug_id, p.id, s.duns\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "         ndc      name           drug_id                 labeler       duns                           site country   reg_duns             reg_name\n0  84685-300  LEROCHOL  LERODALCIBEP|INJ  LIB Therapeutics, Inc.  023050730  Ajinomoto Bio-Pharma Services     USA  023050730  PCI San Diego, Inc.\n1  84685-300  LEROCHOL  LERODALCIBEP|INJ  LIB Therapeutics, Inc.  023050730  Ajinomoto Bio-Pharma Services     USA  023050730  PCI San Diego, Inc.\n"
+    ],
+    "rows_sha256": "e0543b535da613f50180c972b18eccee527781a52749a96d18f3f620c401a16e"
+   },
+   "ms": 23.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe only candidate that is one substitute step away and has a factory listed on the current label is **84685-300 (LEROCHOL)**, with the factory being 023050730 (Ajinomoto Bio-Pharma Services, registered as PCI San Diego, Inc. 023050730). Let's verify whether the EVOLOCUMAB/INCLISIRAN products really have no factory listed on the current label, and confirm that 84685-300 passes the independence test against 0024-5901.\n\n",
+   "usage": {
+    "input_tokens": 6092,
+    "output_tokens": 729,
+    "reasoning_tokens_in_output": 182,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 16.75,
+   "calls": [
+    {
+     "id": "da1ddb5f9",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')\n\"\"\"\nprint(\"products:\", duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT m.product_id, s.duns, s.name,\n       '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AS current\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE s.duns IN (SELECT s2.duns FROM site s2 WHERE 1=1)\n  AND m.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ'))\n\"\"\"\nprint(\"made_at for evolocumab/inclisiran products:\", duckdb.sql(q2).df())\n\n# Also check other_op to be thorough (these would disqualify as factories anyway but shows what labels say)\nq3 = \"\"\"\nSELECT o.product_id, s.duns, s.name, o.ops,\n       '2026-12-10' >= o.from_date AND '2026-12-10' < o.to_date AS current\nFROM other_op o JOIN site s ON o.site_id=s.id\nWHERE (o.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')))\n\"\"\"\nprint(\"other_op:\", duckdb.sql(q3).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')\n\"\"\"\nprint(\"products:\", duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT m.product_id, s.duns, s.name,\n       '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AS current\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE s.duns IN (SELECT s2.duns FROM site s2 WHERE 1=1)\n  AND m.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ'))\n\"\"\"\nprint(\"made_at for evolocumab/inclisiran products:\", duckdb.sql(q2).df())\n\n# Also check other_op to be thorough (these would disqualify as factories anyway but shows what labels say)\nq3 = \"\"\"\nSELECT o.product_id, s.duns, s.name, o.ops,\n       '2026-12-10' >= o.from_date AND '2026-12-10' < o.to_date AS current\nFROM other_op o JOIN site s ON o.site_id=s.id\nWHERE (o.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')))\n\"\"\"\nprint(\"other_op:\", duckdb.sql(q3).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id ndc, p.name, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')\n\"\"\"\nprint(\"products:\", duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT m.product_id, s.duns, s.name,\n       '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date AS current\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE s.duns IN (SELECT s2.duns FROM site s2 WHERE 1=1)\n  AND m.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ'))\n\"\"\"\nprint(\"made_at for evolocumab/inclisiran products:\", duckdb.sql(q2).df())\n\n# Also check other_op to be thorough (these would disqualify as factories anyway but shows what labels say)\nq3 = \"\"\"\nSELECT o.product_id, s.duns, s.name, o.ops,\n       '2026-12-10' >= o.from_date AND '2026-12-10' < o.to_date AS current\nFROM other_op o JOIN site s ON o.site_id=s.id\nWHERE (o.product_id IN (SELECT p.id FROM product p WHERE p.drug_id IN ('EVOLOCUMAB|INJ','INCLISIRAN|INJ')))\n\"\"\"\nprint(\"other_op:\", duckdb.sql(q3).df())"
+    },
+    "rows": [
+     "products:          ndc     name         drug_id                               labeler\n0  0078-1000   LEQVIO  INCLISIRAN|INJ  Novartis Pharmaceuticals Corporation\n1  72511-143  REPATHA  EVOLOCUMAB|INJ                        Amgen USA Inc.\n2  72511-393  REPATHA  EVOLOCUMAB|INJ                        Amgen USA Inc.\n3  72511-501  REPATHA  EVOLOCUMAB|INJ                        Amgen USA Inc.\n4  72511-750  REPATHA  EVOLOCUMAB|INJ                        Amgen USA Inc.\n5  72511-760  REPATHA  EVOLOCUMAB|INJ                        Amgen USA Inc.\nmade_at for evolocumab/inclisiran products: Empty DataFrame\nColumns: [product_id, duns, name, current]\nIndex: []\nother_op: Empty DataFrame\nColumns: [product_id, duns, name, ops, current]\nIndex: []\n"
+    ],
+    "rows_sha256": "ea263dc71abbdc2a931925032d8de60536baf7fa24ca8244ac6c9aab8c4897e6"
+   },
+   "ms": 481.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nAll checked. Summary of the analysis:\n\n**Target (P = 0024-5901, Praluent/alirocumab, current label):** Factories are 313218430 (Sanofi-Aventis Deutschland GmbH; registrant Sanofi 739980787) and 985127419 (Genzyme Ireland Limited; registrant Genzyme Corporation 025322157).\n\n**Same-drug candidates (ALIROCUMAB|INJ):**\n- 0024-5902 \u2014 exactly the same two factories \u2192 not independent.\n- 61755-020 and 61755-021 (Regeneron Praluent) \u2014 current labels list 313218430 and 985127419 among their factories (i.e., P's own factories are included) \u2192 fail \"none of its factories is a factory of P\".\n- \u2192 No independent source found among same-drug products.\n\n**One SUBSTITUTE step (ATC4 C10AX):**\n- LEROCHOL, **84685-300** (lerocondalip, LIB Therapeutics) \u2014 current label lists factory 023050730 (Ajinomoto Bio-Pharma Services, registrant PCI San Diego Inc 023050730). This is neither one of P's factories, nor registered with Sanofi (739980787) or Genzyme Corporation (025322157) \u2192 **qualifies as an independent source**.\n- REPATHA (72511-*) and LEQVIO (0078-1000) \u2014 none of their current labels lists a factory at all \u2192 disqualified.\n\nTherefore, the nearest independent source is 84685-300.\n\n",
+   "usage": {
+    "input_tokens": 7410,
+    "output_tokens": 1468,
+    "reasoning_tokens_in_output": 608,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.12,
+   "calls": [
+    {
+     "id": "092b900b0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 0024-5901 (Praluent/alirocumab) is 84685-300 (LEROCHOL, lerodalcibep), a product in the same ATC4 class (C10AX, one SUBSTITUTE step away). It has a current-label factory (023050730, Ajinomoto Bio-Pharma Services, registered by PCI San Diego, Inc. 023050730) that is not a factory of 0024-5901 and is not registered by Sanofi (739980787) or Genzyme Corporation (025322157), the registrants of 0024-5901's factories. No same-drug (ALIROCUMAB|INJ) product qualifies: 0024-5902 shares both factories, and 61755-020/61755-021 also list 0024-5901's factories 313218430 and 985127419.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "84685-300"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0024-5901",
+       "0024-5902",
+       "61755-020",
+       "61755-021",
+       "84685-300"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 0024-5901 (Praluent/alirocumab) is 84685-300 (LEROCHOL, lerodalcibep), a product in the same ATC4 class (C10AX, one SUBSTITUTE step away). It has a current-label factory (023050730, Ajinomoto Bio-Pharma Services, registered by PCI San Diego, Inc. 023050730) that is not a factory of 0024-5901 and is not registered by Sanofi (739980787) or Genzyme Corporation (025322157), the registrants of 0024-5901's factories. No same-drug (ALIROCUMAB|INJ) product qualifies: 0024-5902 shares both factories, and 61755-020/61755-021 also list 0024-5901's factories 313218430 and 985127419.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "84685-300"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0024-5901",
+   "0024-5902",
+   "61755-020",
+   "61755-021",
+   "84685-300"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 30150,
+  "output_tokens": 7154,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "qid": "test-N08",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 39.56,
+ "backoff_wait_s": 33.0,
+ "cost_usd": 0.04050796,
+ "score": {
+  "qid": "test-N08",
+  "pattern": "N_nearest_independent",
+  "cluster": "ALIROCUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "input_tokens": 30150,
+  "output_tokens": 7154,
+  "cost_usd": 0.04050796,
+  "wall_s": 39.56
+ }
+}

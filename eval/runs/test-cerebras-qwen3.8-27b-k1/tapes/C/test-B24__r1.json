@@ -1,0 +1,222 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-620 (Fresenius Kabi USA, LLC). Would product 50090-6707 (A-S Medication Solutions) be an independent backup today? Give the backup verdict for current product 65219-620 and candidate 50090-6707 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:16:47+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1902,
+    "output_tokens": 658,
+    "reasoning_tokens_in_output": 343,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.76,
+   "calls": [
+    {
+     "id": "761823c7d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('65219-620','50090-6707')\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    },
+    {
+     "id": "8907b539d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN (\n  SELECT id FROM product WHERE id IN ('65219-620','50090-6707')\n)\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('65219-620','50090-6707')\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('65219-620','50090-6707')\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "           id             name                   labeler         drug_id\n0  50090-6707          HADLIMA  A-S Medication Solutions  ADALIMUMAB|INJ\n1   65219-620  Adalimumab-aacf   Fresenius Kabi USA, LLC  ADALIMUMAB|INJ\n"
+    ],
+    "rows_sha256": "2583695684772ec1c99025316742a0283be90ee42c21c837f2ce8a5c3acc96fb"
+   },
+   "ms": 12.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN (\n  SELECT id FROM product WHERE id IN ('65219-620','50090-6707')\n)\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN (\n  SELECT id FROM product WHERE id IN ('65219-620','50090-6707')\n)\nAND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "  product_id     site_id       duns               site_name   reg_duns                reg_name  masked   from_date     to_date                                 setid  version                    ops\n0  65219-620  S300206604  300206604  Fresenius Kabi Austria  300206604  Fresenius Kabi Austria   False  2026-01-14  9999-12-31  2488b0bc-7b8f-4cc8-91ea-48e7ea5e8915        6  [manufacture, repack]\n"
+    ],
+    "rows_sha256": "93aced833028c6f1e44aa3dd808a9fc04a6da8cba5a26c0d5612365dd8d52d2e"
+   },
+   "ms": 13.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe current label of 65219-620 lists one factory (Fresenius Kabi Austria), but today there was no factory in the current version of 50090-6707. Going to check both products in detail.\n\n",
+   "usage": {
+    "input_tokens": 2923,
+    "output_tokens": 596,
+    "reasoning_tokens_in_output": 129,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "9a85c2b91",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '50090-6707'\nORDER BY m.version\n\"\"\"\nprint(\"MADE_AT 50090-6707:\")\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name AS site_name, o.from_date, o.to_date, o.setid, o.version, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '50090-6707'\nORDER BY o.version\n\"\"\"\nprint(\"OTHER_OP 50090-6707:\")\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '65219-620' AND o.from_date <= '2026-12-10' AND o.to_date > '2026-12-10'\n\"\"\"\nprint(\"OTHER_OP 65219-620 (current):\")\nprint(duckdb.sql(q3).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '50090-6707'\nORDER BY m.version\n\"\"\"\nprint(\"MADE_AT 50090-6707:\")\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name AS site_name, o.from_date, o.to_date, o.setid, o.version, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '50090-6707'\nORDER BY o.version\n\"\"\"\nprint(\"OTHER_OP 50090-6707:\")\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '65219-620' AND o.from_date <= '2026-12-10' AND o.to_date > '2026-12-10'\n\"\"\"\nprint(\"OTHER_OP 65219-620 (current):\")\nprint(duckdb.sql(q3).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id = '50090-6707'\nORDER BY m.version\n\"\"\"\nprint(\"MADE_AT 50090-6707:\")\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name AS site_name, o.from_date, o.to_date, o.setid, o.version, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '50090-6707'\nORDER BY o.version\n\"\"\"\nprint(\"OTHER_OP 50090-6707:\")\nprint(duckdb.sql(q2).df())\n\nq3 = \"\"\"\nSELECT o.product_id, o.site_id, s.duns, s.name, o.from_date, o.to_date, o.ops\nFROM other_op o JOIN site s ON s.id = o.site_id\nWHERE o.product_id = '65219-620' AND o.from_date <= '2026-12-10' AND o.to_date > '2026-12-10'\n\"\"\"\nprint(\"OTHER_OP 65219-620 (current):\")\nprint(duckdb.sql(q3).df())"
+    },
+    "rows": [
+     "MADE_AT 50090-6707:\nEmpty DataFrame\nColumns: [product_id, site_id, duns, site_name, reg_duns, reg_name, from_date, to_date, setid, version, ops]\nIndex: []\nOTHER_OP 50090-6707:\n   product_id     site_id       duns                 site_name   from_date     to_date                                 setid  version        ops\n0  50090-6707  S830016429  830016429  A-S Medication Solutions  2023-10-03  2026-05-18  c361dd60-c88d-4f3c-b98c-79687bbc3450        1  [relabel]\n1  50090-6707  S830016429  830016429  A-S Medication Solutions  2026-05-20  9999-12-31  c361dd60-c88d-4f3c-b98c-79687bbc3450        3  [relabel]\nOTHER_OP 65219-620 (current):\nEmpty DataFrame\nColumns: [product_id, site_id, duns, name, from_date, to_date, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "a41794e0c92f4407692166d119fdc6e016e79e97ed0c2364633e6494ad580406"
+   },
+   "ms": 26.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI've confirmed both pieces of evidence.\n\n- Product A = 65219-620 (Adalimumab-aacf, Fresenius Kabi USA): its current label (setid 2488b0bc..., version 6, effective 2026-01-14 \u2192 9999-12-31) shows **one manufacturing site**: Fresenius Kabi Austria (DUNS 300206604).\n- Product B = 50090-6707 (HADLIMA, A-S Medication Solutions): its current label (setid c361dd60..., version 3, effective 2026-05-20 \u2192 9999-12-31) names A-S Medication Solutions **only as a relabeling site** (OTHER_OP), with no manufacturing (MADE_AT) link whatsoever.\n\nAccording to the backup judgment rule, if a candidate's valid label does not name a manufacturing site, the judgment is **UNKNOWN** \u2014 no matter how similar the drugs are (both are in the ADALIMUMAB|INJ group), independence with respect to the manufacturing source cannot be established.\n\n",
+   "usage": {
+    "input_tokens": 4259,
+    "output_tokens": 731,
+    "reasoning_tokens_in_output": 211,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.95,
+   "calls": [
+    {
+     "id": "ef7e5e96e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, it cannot be confirmed as an independent backup. Today's (2026-12-10) in-force label of candidate 50090-6707 (Hadlima, A-S Medication Solutions) names no factory \u2014 its A-S site is listed only to relabel \u2014 so the backup verdict for current product 65219-620 vs candidate 50090-6707 is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "65219-620",
+       "50090-6707"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "65219-620",
+       "50090-6707",
+       "300206604",
+       "830016429"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, it cannot be confirmed as an independent backup. Today's (2026-12-10) in-force label of candidate 50090-6707 (Hadlima, A-S Medication Solutions) names no factory \u2014 its A-S site is listed only to relabel \u2014 so the backup verdict for current product 65219-620 vs candidate 50090-6707 is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "65219-620",
+   "50090-6707"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "65219-620",
+   "50090-6707",
+   "300206604",
+   "830016429"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9084,
+  "output_tokens": 1985,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B24",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.34,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.01195081,
+ "score": {
+  "qid": "test-B24",
+  "pattern": "B_backup_verdict",
+  "cluster": "ADALIMUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 9084,
+  "output_tokens": 1985,
+  "cost_usd": 0.01195081,
+  "wall_s": 20.34
+ }
+}

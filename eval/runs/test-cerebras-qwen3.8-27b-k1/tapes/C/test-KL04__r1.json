@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 71655-103? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:08:46+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 148,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.38,
+   "calls": [
+    {
+     "id": "70e5d1204",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71655-103'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71655-103'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71655-103'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "         ndc         name  labeler_id                                      name_1       duns\n0  71655-103  Raxibacumab  L026489018  Emergent BioDefense Operations Lansing LLC  026489018\n"
+    ],
+    "rows_sha256": "43b36ea8397e83a1ca81f1f5e65376540e79bf2c02cbe52c81901c17a17837b8"
+   },
+   "ms": 12.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2202,
+    "output_tokens": 221,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "cb19c4fa5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 71655-103 (Raxibacumab) is Emergent BioDefense Operations Lansing LLC, whose DUNS number is 026489018.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "71655-103",
+       "Emergent BioDefense Operations Lansing LLC",
+       "026489018"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "026489018"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 71655-103 (Raxibacumab) is Emergent BioDefense Operations Lansing LLC, whose DUNS number is 026489018.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "71655-103",
+   "Emergent BioDefense Operations Lansing LLC",
+   "026489018"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "026489018"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4047,
+  "output_tokens": 369,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.85,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00455634,
+ "score": {
+  "qid": "test-KL04",
+  "pattern": "K_lookup",
+  "cluster": "RAXIBACUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4047,
+  "output_tokens": 369,
+  "cost_usd": 0.00455634,
+  "wall_s": 0.85
+ }
+}

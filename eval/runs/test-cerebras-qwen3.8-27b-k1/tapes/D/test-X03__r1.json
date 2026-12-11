@@ -1,0 +1,247 @@
+{
+ "tape_version": 1,
+ "question": "Omidria (phenylephrine and ketorolac intraocular solution) was sold by Omeros to Rayner in Dec 2021, and labels exist under both companies. Of these products, 82604-600, 62225-600, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:21:39+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2512,
+    "output_tokens": 372,
+    "reasoning_tokens_in_output": 135,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "f705893ca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '82604-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version"
+     }
+    },
+    {
+     "id": "f5eaf0c98",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '62225-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '82604-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '82604-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "82604-600",
+      "s.id": "S093132819",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "m.from": "2023-07-10",
+      "m.to": "9999-12-31",
+      "m.setid": "f25d7a42-da2a-7310-e053-2995a90a590f",
+      "m.version": 2
+     },
+     {
+      "p.id": "82604-600",
+      "s.id": "S079415560",
+      "s.duns": "079415560",
+      "s.name": "Patheon Manufacturing Services LLC",
+      "m.from": "2023-07-10",
+      "m.to": "9999-12-31",
+      "m.setid": "f25d7a42-da2a-7310-e053-2995a90a590f",
+      "m.version": 2
+     }
+    ],
+    "rows_sha256": "02dbe64c17bbb46b68ff0fec51bacfb1b13f606c1ad5eae245d7787306f035ce"
+   },
+   "ms": 27.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '62225-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '62225-600'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND date('2023-07-19') < m.to RETURN p.id, s.id, s.duns, s.name, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "62225-600",
+      "s.id": "S093132819",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc.",
+      "m.from": "2022-12-19",
+      "m.to": "2026-05-11",
+      "m.setid": "21470688-4e81-4ea5-ac38-f72e10552e7e",
+      "m.version": 15
+     },
+     {
+      "p.id": "62225-600",
+      "s.id": "S079415560",
+      "s.duns": "079415560",
+      "s.name": "Patheon Manufacturing Services LLC",
+      "m.from": "2022-12-19",
+      "m.to": "2026-05-11",
+      "m.setid": "21470688-4e81-4ea5-ac38-f72e10552e7e",
+      "m.version": 15
+     }
+    ],
+    "rows_sha256": "d1f4cd82616569cc1513cefb070aae032d6d7c5324df31b92dc34c37567c3173"
+   },
+   "ms": 2.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products had a label in force on 2023-07-19 naming DUNS 093132819 (Hospira, Inc.) as a factory:\n- **82604-600**: label version in force from 2023-07-10 \u2192 9999-12-31 names Hospira 093132819\n- **62225-600**: label version in force 2022-12-19 \u2192 2026-05-11 names Hospira 093132819\n\n",
+   "usage": {
+    "input_tokens": 3780,
+    "output_tokens": 454,
+    "reasoning_tokens_in_output": 90,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "bd4f58fc2",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Both products: 82604-600 and 62225-600 each had a label in force on 2023-07-19 that named the plant with DUNS 093132819 (Hospira, Inc.) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "82604-600",
+       "62225-600"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "82604-600",
+       "62225-600",
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Both products: 82604-600 and 62225-600 each had a label in force on 2023-07-19 that named the plant with DUNS 093132819 (Hospira, Inc.) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "82604-600",
+   "62225-600"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "82604-600",
+   "62225-600",
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6292,
+  "output_tokens": 826,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-X03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.0,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00745982,
+ "score": {
+  "qid": "test-X03",
+  "pattern": "X_letter",
+  "cluster": "letter:omidria-two-labelers",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6292,
+  "output_tokens": 826,
+  "cost_usd": 0.00745982,
+  "wall_s": 1.0
+ }
+}

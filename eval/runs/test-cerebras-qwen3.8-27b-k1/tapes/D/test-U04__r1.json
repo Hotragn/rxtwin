@@ -1,0 +1,431 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7122 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:55:33+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2440,
+    "output_tokens": 248,
+    "reasoning_tokens_in_output": 108,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.34,
+   "calls": [
+    {
+     "id": "8bb0b80bd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nRETURN s.name AS site, s.duns AS duns, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nRETURN s.name AS site, s.duns AS duns, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10')\nRETURN s.name AS site, s.duns AS duns, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "duns",
+     "country",
+     "from",
+     "to",
+     "setid",
+     "version",
+     "ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 11.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nNo rows. Let me check how that product is stored.\n\n",
+   "usage": {
+    "input_tokens": 2841,
+    "output_tokens": 224,
+    "reasoning_tokens_in_output": 71,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "304fba838",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7122' AND p.id CONTAINS '71872' RETURN p.id, p.name, p.generic ORDER BY p.id"
+     }
+    },
+    {
+     "id": "33c7b4669",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE toLower(p.name) CONTAINS 'medical purchasing' OR toLower(coalesce(p.generic,'')) CONTAINS 'medical purchasing' RETURN p.id, p.name LIMIT 20"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7122' AND p.id CONTAINS '71872' RETURN p.id, p.name, p.generic ORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7122' AND p.id CONTAINS '71872' RETURN p.id, p.name, p.generic ORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71872-7122",
+      "p.name": "Dexmedetomidine Hydrochloride",
+      "p.generic": "DEXMEDETOMIDINE HYDROCHLORIDE"
+     }
+    ],
+    "rows_sha256": "be3e8b332cf951acfb5e205af7f73a72d1e7b16833edcbac4d975c9b1bcce2c7"
+   },
+   "ms": 21.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE toLower(p.name) CONTAINS 'medical purchasing' OR toLower(coalesce(p.generic,'')) CONTAINS 'medical purchasing' RETURN p.id, p.name LIMIT 20"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE toLower(p.name) CONTAINS 'medical purchasing' OR toLower(coalesce(p.generic,'')) CONTAINS 'medical purchasing' RETURN p.id, p.name LIMIT 20",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 16.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product exists but has no MADE_AT link in force today. Let me check all its MADE_AT links and other site links.\n\n",
+   "usage": {
+    "input_tokens": 3380,
+    "output_tokens": 265,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "01d6ca116",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops ORDER BY m.from"
+     }
+    },
+    {
+     "id": "c34bb115a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7122'})-[o:OTHER_OP]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, o.from AS from, o.to AS to, o.setid AS setid, o.version AS version, o.ops AS ops ORDER BY o.from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops ORDER BY m.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7122'})-[m:MADE_AT]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version, m.ops AS ops ORDER BY m.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "duns",
+     "from",
+     "to",
+     "setid",
+     "version",
+     "ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7122'})-[o:OTHER_OP]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, o.from AS from, o.to AS to, o.setid AS setid, o.version AS version, o.ops AS ops ORDER BY o.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7122'})-[o:OTHER_OP]->(s:Site)\nRETURN s.name AS site, s.duns AS duns, o.from AS from, o.to AS to, o.setid AS setid, o.version AS version, o.ops AS ops ORDER BY o.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "duns",
+     "from",
+     "to",
+     "setid",
+     "version",
+     "ops"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site": "Medical Purchasing Solutions, LLC",
+      "duns": "601458529",
+      "from": "2023-05-24",
+      "to": "9999-12-31",
+      "setid": "6937235f-ea25-4950-e053-2991aa0a9b74",
+      "version": 3,
+      "ops": [
+       "repack"
+      ]
+     }
+    ],
+    "rows_sha256": "66c89466d21678ab7d7b36b611d9c8cbbb3147059057c425cab3631f47c83f54"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe current label has no MADE_AT link in force today \u2014 no MADE_AT links at all. Only an OTHER_OP (repack at the labeler's own site, which is not a factory). Let me confirm the labeler and that no MADE_AT relationship exists in either direction.\n\n",
+   "usage": {
+    "input_tokens": 4153,
+    "output_tokens": 816,
+    "reasoning_tokens_in_output": 617,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.85,
+   "calls": [
+    {
+     "id": "6986e7c1c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7122'}) RETURN l.name, l.duns"
+     }
+    },
+    {
+     "id": "2a0807afd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7122'}) WHERE ()-[:MADE_AT]->(p) OR (p)-[:MADE_AT]->() RETURN count(p) AS made_at_any"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7122'}) RETURN l.name, l.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7122'}) RETURN l.name, l.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.name": "Medical Purchasing Solutions, LLC",
+      "l.duns": "601458529"
+     }
+    ],
+    "rows_sha256": "3f362dd0cc1c1af9314d49d6e2d750460b66834c1e3d45ac6412c9dd6706d603"
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7122'}) WHERE ()-[:MADE_AT]->(p) OR (p)-[:MADE_AT]->() RETURN count(p) AS made_at_any"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7122'}) WHERE ()-[:MADE_AT]->(p) OR (p)-[:MADE_AT]->() RETURN count(p) AS made_at_any",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "made_at_any"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "made_at_any": 0
+     }
+    ],
+    "rows_sha256": "dd423206ff0bd204ceefc9d70769eb9a0d7c77894260d2a8a9bf4cad5d436067"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nConfirmed. Product 71872-7122 (Dexmedetomidine Hydrochloride, labeler Medical Purchasing Solutions, LLC, DUNS 601458529) has **zero MADE_AT links in force today (or at all)**. Its current label (setid 6937235f-\u2026, version 3, in force 2023-05-24 \u2192 9999-12-31) names only one site, the labeler itself, and only for a repack (OTHER_OP), which is not a factory.\n\n",
+   "usage": {
+    "input_tokens": 4722,
+    "output_tokens": 859,
+    "reasoning_tokens_in_output": 551,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "8c436abd0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None. The label in force today of product 71872-7122 (labeler Medical Purchasing Solutions, LLC) names no factory: it has no MADE_AT (manufacture) entry; the only site it names is Medical Purchasing Solutions, LLC itself, for repack (an other operation, not a factory).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71872-7122"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None. The label in force today of product 71872-7122 (labeler Medical Purchasing Solutions, LLC) names no factory: it has no MADE_AT (manufacture) entry; the only site it names is Medical Purchasing Solutions, LLC itself, for repack (an other operation, not a factory).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71872-7122"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 17536,
+  "output_tokens": 2412,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "qid": "test-U04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.91,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.02095452,
+ "score": {
+  "qid": "test-U04",
+  "pattern": "U_abstain",
+  "cluster": "DEXMEDETOMIDINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "input_tokens": 17536,
+  "output_tokens": 2412,
+  "cost_usd": 0.02095452,
+  "wall_s": 10.91
+ }
+}

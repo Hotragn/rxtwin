@@ -1,0 +1,206 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 079589218 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:55:55+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 179,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.29,
+   "calls": [
+    {
+     "id": "39063dcfe",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '079589218'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, m.setid, m.version, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '079589218'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '079589218'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "p.name",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "ndc": "81137-001",
+      "p.name": "LASIX ONYU",
+      "m.setid": "cb27654f-c7a1-4796-ab08-60a5fa16f5c0",
+      "m.version": 3,
+      "m.from": "2025-12-02",
+      "m.to": "9999-12-31"
+     },
+     {
+      "ndc": "73077-010",
+      "p.name": "PEDMARK",
+      "m.setid": "f98c7076-2a7b-4fd7-ab90-eed5e9137bae",
+      "m.version": 7,
+      "m.from": "2025-11-17",
+      "m.to": "9999-12-31"
+     },
+     {
+      "ndc": "52817-720",
+      "p.name": "apomorphine hydrocloride",
+      "m.setid": "aedf70e4-1949-44bc-bf1b-0f282c4f0705",
+      "m.version": 1,
+      "m.from": "2022-02-28",
+      "m.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "071ff1c0108ec303a9466da29095c491939a811d3e4cc69b9f16c96b2f1a7234",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3207,
+    "output_tokens": 367,
+    "reasoning_tokens_in_output": 111,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "b4253e1da",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three products have labels in force today (2026-12-10) that name the plant with DUNS 079589218 as a factory: 81137-001 (LASIX ONYU), 73077-010 (PEDMARK), and 52817-720 (apomorphine hydrochloride).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "81137-001",
+       "73077-010",
+       "52817-720"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "81137-001",
+       "73077-010",
+       "52817-720",
+       "079589218"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three products have labels in force today (2026-12-10) that name the plant with DUNS 079589218 as a factory: 81137-001 (LASIX ONYU), 73077-010 (PEDMARK), and 52817-720 (apomorphine hydrochloride).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "81137-001",
+   "73077-010",
+   "52817-720"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "81137-001",
+   "73077-010",
+   "52817-720",
+   "079589218"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5640,
+  "output_tokens": 546,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.78,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00639714,
+ "score": {
+  "qid": "test-P05",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S079589218",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5640,
+  "output_tokens": 546,
+  "cost_usd": 0.00639714,
+  "wall_s": 1.78
+ }
+}

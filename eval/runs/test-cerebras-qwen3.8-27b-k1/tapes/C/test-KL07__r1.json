@@ -1,0 +1,151 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 17156-235? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:05:31+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 138,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.54,
+   "calls": [
+    {
+     "id": "831d53b41",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '17156-235'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '17156-235'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name, l.duns\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '17156-235'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id      name                                name_1       duns\n0  17156-235  AdreView  Medi-Physics Inc. dba GE Healthcare.  095263729\n"
+    ],
+    "rows_sha256": "7cfa7e94b0d9a6630752a8057e9c3154037b421bc0776501833f5b9439f71241"
+   },
+   "ms": 13.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2166,
+    "output_tokens": 243,
+    "reasoning_tokens_in_output": 52,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "153d3179d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 17156-235 (AdreView) is Medi-Physics Inc. dba GE Healthcare., with DUNS number 095263729.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "17156-235",
+       "Medi-Physics Inc. dba GE Healthcare.",
+       "095263729"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "17156-235",
+       "095263729"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 17156-235 (AdreView) is Medi-Physics Inc. dba GE Healthcare., with DUNS number 095263729.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "17156-235",
+   "Medi-Physics Inc. dba GE Healthcare.",
+   "095263729"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "17156-235",
+   "095263729"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4011,
+  "output_tokens": 381,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.0,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0045385799999999995,
+ "score": {
+  "qid": "test-KL07",
+  "pattern": "K_lookup",
+  "cluster": "IOBENGUANE I 123|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4011,
+  "output_tokens": 381,
+  "cost_usd": 0.0045385799999999995,
+  "wall_s": 8.0
+ }
+}

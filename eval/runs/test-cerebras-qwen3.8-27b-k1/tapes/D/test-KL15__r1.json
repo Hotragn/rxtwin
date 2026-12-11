@@ -1,0 +1,224 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0409-7809 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:38:28+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 184,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "328bc3afa",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.id AS duns, s.name AS name, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.id AS duns, s.name AS name, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.id AS duns, s.name AS name, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S093132819",
+      "name": "Hospira, Inc.",
+      "country": "USA",
+      "from": "2026-10-26",
+      "to": "9999-12-31",
+      "setid": "08f23f6e-150d-45ea-098e-f2edf64c21a1",
+      "version": 28
+     }
+    ],
+    "rows_sha256": "eae0ab06a9825e6f7724dda76b14057a5d533fb5e024a54fa04a4a82b00ec8e5"
+   },
+   "ms": 10.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2933,
+    "output_tokens": 175,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.39,
+   "calls": [
+    {
+     "id": "19d98b5a0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.duns AS duns, s.name AS name, s.country AS country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.duns AS duns, s.name AS name, s.country AS country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0409-7809'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND (m.to IS NULL OR m.to > date('2026-12-10'))\nRETURN s.duns AS duns, s.name AS name, s.country AS country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "name",
+     "country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "093132819",
+      "name": "Hospira, Inc.",
+      "country": "USA"
+     }
+    ],
+    "rows_sha256": "e1b4229842be3c3eaec0e3335c0ef0808fd4605e4d3482a6dcdb6ac9c914d18d"
+   },
+   "ms": 5.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label in force today (setid 08f23f6e..., version 28, in force from 2026-10-26) names exactly one factory: Hospira, Inc. in the USA, DUNS 093132819.\n\n",
+   "usage": {
+    "input_tokens": 3305,
+    "output_tokens": 290,
+    "reasoning_tokens_in_output": 72,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "69c20763b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 0409-7809 names one factory: Hospira, Inc. (USA), DUNS 093132819.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "093132819"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 0409-7809 names one factory: Hospira, Inc. (USA), DUNS 093132819.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "093132819"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8667,
+  "output_tokens": 649,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL15",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.15,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.00954734,
+ "score": {
+  "qid": "test-KL15",
+  "pattern": "K_lookup",
+  "cluster": "DOPAMINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8667,
+  "output_tokens": 649,
+  "cost_usd": 0.00954734,
+  "wall_s": 8.15
+ }
+}

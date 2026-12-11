@@ -1,0 +1,179 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct registrants have at least one site that a label in force today names as a factory? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:56:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1838,
+    "output_tokens": 690,
+    "reasoning_tokens_in_output": 486,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.79,
+   "calls": [
+    {
+     "id": "256c67833",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) AS distinct_reg_ids,\n  COUNT(DISTINCT r.duns) AS distinct_reg_duns,\n  COUNT(DISTINCT s.id) AS site_count,\n  SUM(CASE WHEN s.registrant_id = '' THEN 1 ELSE 0 END) AS sites_no_reg\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) AS distinct_reg_ids,\n  COUNT(DISTINCT r.duns) AS distinct_reg_duns,\n  COUNT(DISTINCT s.id) AS site_count,\n  SUM(CASE WHEN s.registrant_id = '' THEN 1 ELSE 0 END) AS sites_no_reg\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) AS distinct_reg_ids,\n  COUNT(DISTINCT r.duns) AS distinct_reg_duns,\n  COUNT(DISTINCT s.id) AS site_count,\n  SUM(CASE WHEN s.registrant_id = '' THEN 1 ELSE 0 END) AS sites_no_reg\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "   distinct_reg_ids  distinct_reg_duns  site_count  sites_no_reg\n0               285                284         414           5.0\n"
+    ],
+    "rows_sha256": "ced426a75e661591ee887323bbe79574abc776d3f7ab2da92b897728b3e71280"
+   },
+   "ms": 18.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2362,
+    "output_tokens": 559,
+    "reasoning_tokens_in_output": 159,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "8ab099e15",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_ids,\n  COUNT(DISTINCT r.duns) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_duns,\n  COUNT(DISTINCT r.name) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_names\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# Check for DUNS with multiple registrant ids among these\nq2 = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT r.duns, COUNT(DISTINCT r.id) AS n_ids, COUNT(DISTINCT r.name) AS n_names,\n       array_agg(DISTINCT r.name) AS names\nFROM m JOIN site s ON s.id = m.site_id\nJOIN registrant r ON r.id = s.registrant_id\nGROUP BY r.duns\nHAVING COUNT(DISTINCT r.id) > 1 OR COUNT(DISTINCT r.name) > 1;\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_ids,\n  COUNT(DISTINCT r.duns) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_duns,\n  COUNT(DISTINCT r.name) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_names\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# Check for DUNS with multiple registrant ids among these\nq2 = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT r.duns, COUNT(DISTINCT r.id) AS n_ids, COUNT(DISTINCT r.name) AS n_names,\n       array_agg(DISTINCT r.name) AS names\nFROM m JOIN site s ON s.id = m.site_id\nJOIN registrant r ON r.id = s.registrant_id\nGROUP BY r.duns\nHAVING COUNT(DISTINCT r.id) > 1 OR COUNT(DISTINCT r.name) > 1;\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT\n  COUNT(DISTINCT s.registrant_id) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_ids,\n  COUNT(DISTINCT r.duns) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_duns,\n  COUNT(DISTINCT r.name) FILTER (WHERE s.registrant_id <> '') AS nonempty_distinct_names\nFROM m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id;\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# Check for DUNS with multiple registrant ids among these\nq2 = \"\"\"\nWITH m AS (\n  SELECT DISTINCT m.site_id\n  FROM made_at m\n  WHERE m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n)\nSELECT r.duns, COUNT(DISTINCT r.id) AS n_ids, COUNT(DISTINCT r.name) AS n_names,\n       array_agg(DISTINCT r.name) AS names\nFROM m JOIN site s ON s.id = m.site_id\nJOIN registrant r ON r.id = s.registrant_id\nGROUP BY r.duns\nHAVING COUNT(DISTINCT r.id) > 1 OR COUNT(DISTINCT r.name) > 1;\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "   nonempty_distinct_ids  nonempty_distinct_duns  nonempty_distinct_names\n0                    284                     284                      275\nEmpty DataFrame\nColumns: [duns, n_ids, n_names, names]\nIndex: []\n"
+    ],
+    "rows_sha256": "0aba8df8b1f4b9fdd8f3775110a1722ea644b8882e54c60fb0d1a9965f5e1088"
+   },
+   "ms": 20.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNumber of distinct registrants is 284 (284 distinct registrant IDs and 284 distinct DUNS. Consistency is between them, and each DUNS corresponds to a single registrant).\n\n",
+   "usage": {
+    "input_tokens": 3308,
+    "output_tokens": 226,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.58,
+   "calls": [
+    {
+     "id": "b6fd7be96",
+     "name": "submit_answer",
+     "args": {
+      "answer": "284 registrants have at least one site named as a factory (MADE_AT) on a label in force today.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 284,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "284 registrants have at least one site named as a factory (MADE_AT) on a label in force today.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 284,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7508,
+  "output_tokens": 1475,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KS07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.18,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.009630670000000001,
+ "score": {
+  "qid": "test-KS07",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7508,
+  "output_tokens": 1475,
+  "cost_usd": 0.009630670000000001,
+  "wall_s": 2.18
+ }
+}

@@ -1,0 +1,797 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0075-8030 (Sanofi-Aventis U.S. LLC). Would product 63323-609 (Fresenius Kabi USA, LLC) be an independent backup on 2024-09-26? Give the backup verdict for current product 0075-8030 and candidate 63323-609 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:18:32+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2510,
+    "output_tokens": 400,
+    "reasoning_tokens_in_output": 295,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.47,
+   "calls": [
+    {
+     "id": "9ba67fa2b",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    },
+    {
+     "id": "6557f7944",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id, p.name, p.generic, p.route, p.dosage_form"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 305.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id, p.name, p.generic, p.route, p.dosage_form"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id, p.name, p.generic, p.route, p.dosage_form",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "p.dosage_form"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "0075-8030",
+      "p.name": "Lovenox",
+      "p.generic": "enoxaparin sodium",
+      "p.route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "p.dosage_form": "INJECTION"
+     },
+     {
+      "p.id": "63323-609",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "enoxaparin sodium",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ],
+      "p.dosage_form": "INJECTION"
+     }
+    ],
+    "rows_sha256": "8bab45e68e62d831a0291ae835e742e8d5e446122d6f815bc782bf3e9610bd33"
+   },
+   "ms": 5.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nLet me query the factories in force on 2024-09-26 for both products.\n\n",
+   "usage": {
+    "input_tokens": 3858,
+    "output_tokens": 442,
+    "reasoning_tokens_in_output": 165,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "fd9949aca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)-[reg:REGISTERED_BY]->(rg:Registrant) WHERE p.id IN ['0075-8030','63323-609'] AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, rg.masked AS masked, r.setid, r.version"
+     }
+    },
+    {
+     "id": "7952d7c6f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id AS product, count(r) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)-[reg:REGISTERED_BY]->(rg:Registrant) WHERE p.id IN ['0075-8030','63323-609'] AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, rg.masked AS masked, r.setid, r.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site)-[reg:REGISTERED_BY]->(rg:Registrant) WHERE p.id IN ['0075-8030','63323-609'] AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, rg.masked AS masked, r.setid, r.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "site_id",
+     "site_duns",
+     "site_name",
+     "registrant_name",
+     "registrant_duns",
+     "masked",
+     "r.setid",
+     "r.version"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "product": "0075-8030",
+      "site_id": "S313218430",
+      "site_duns": "313218430",
+      "site_name": "Sanofi-Aventis Deutschland GmbH",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "masked": false,
+      "r.setid": "de6fb917-a94a-41ea-9d7d-937d4080ffcd",
+      "r.version": 10
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "masked": false,
+      "r.setid": "21b095d1-5ade-43e9-9114-30fbfb2331c9",
+      "r.version": 7
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "masked": false,
+      "r.setid": "066f27ec-352c-4051-ba29-248e292690db",
+      "r.version": 5
+     }
+    ],
+    "rows_sha256": "71df78b04a855aa3c012ee9516dbd7d1cddff43bc730f94c507ea0d008474a15"
+   },
+   "ms": 14.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id AS product, count(r) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] RETURN p.id AS product, count(r) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "n"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "product": "0075-8030",
+      "n": 2
+     },
+     {
+      "product": "63323-609",
+      "n": 8
+     }
+    ],
+    "rows_sha256": "7754676031d7a59b33b80066c9379ad7511bd8f63f9acb0b92cc49789d060cee"
+   },
+   "ms": 2.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' current (2024-09-26) label sites seem to trace to Sanofi registrant, but let me verify all MADE_AT links including dates and sites without registrants.\n\n",
+   "usage": {
+    "input_tokens": 5056,
+    "output_tokens": 593,
+    "reasoning_tokens_in_output": 402,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.62,
+   "calls": [
+    {
+     "id": "00098dd66",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] OPTIONAL MATCH (s)-[:REGISTERED_BY]->(rg:Registrant) RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, r.from, r.to, r.setid, r.version ORDER BY product, r.from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] OPTIONAL MATCH (s)-[:REGISTERED_BY]->(rg:Registrant) RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, r.from, r.to, r.setid, r.version ORDER BY product, r.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id IN ['0075-8030','63323-609'] OPTIONAL MATCH (s)-[:REGISTERED_BY]->(rg:Registrant) RETURN p.id AS product, s.id AS site_id, s.duns AS site_duns, s.name AS site_name, rg.name AS registrant_name, rg.duns AS registrant_duns, r.from, r.to, r.setid, r.version ORDER BY product, r.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "site_id",
+     "site_duns",
+     "site_name",
+     "registrant_name",
+     "registrant_duns",
+     "r.from",
+     "r.to",
+     "r.setid",
+     "r.version"
+    ],
+    "row_count": 10,
+    "rows": [
+     {
+      "product": "0075-8030",
+      "site_id": "S313218430",
+      "site_duns": "313218430",
+      "site_name": "Sanofi-Aventis Deutschland GmbH",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2022-04-12",
+      "r.to": "2025-06-11",
+      "r.setid": "de6fb917-a94a-41ea-9d7d-937d4080ffcd",
+      "r.version": 10
+     },
+     {
+      "product": "0075-8030",
+      "site_id": "S313218430",
+      "site_duns": "313218430",
+      "site_name": "Sanofi-Aventis Deutschland GmbH",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2026-02-10",
+      "r.to": "9999-12-31",
+      "r.setid": "de6fb917-a94a-41ea-9d7d-937d4080ffcd",
+      "r.version": 15
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2022-01-25",
+      "r.to": "2025-11-21",
+      "r.setid": "066f27ec-352c-4051-ba29-248e292690db",
+      "r.version": 5
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S098066215",
+      "site_duns": "098066215",
+      "site_name": "Genzyme Corporation",
+      "registrant_name": null,
+      "registrant_duns": null,
+      "r.from": "2022-01-25",
+      "r.to": "2025-11-21",
+      "r.setid": "066f27ec-352c-4051-ba29-248e292690db",
+      "r.version": 5
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2023-01-05",
+      "r.to": "2025-11-21",
+      "r.setid": "21b095d1-5ade-43e9-9114-30fbfb2331c9",
+      "r.version": 7
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S098066215",
+      "site_duns": "098066215",
+      "site_name": "Genzyme Corporation",
+      "registrant_name": null,
+      "registrant_duns": null,
+      "r.from": "2023-01-05",
+      "r.to": "2025-11-21",
+      "r.setid": "21b095d1-5ade-43e9-9114-30fbfb2331c9",
+      "r.version": 7
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "r.setid": "21b095d1-5ade-43e9-9114-30fbfb2331c9",
+      "r.version": 9
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S297730488",
+      "site_duns": "297730488",
+      "site_name": "Sanofi Winthrop Industrie",
+      "registrant_name": "Sanofi",
+      "registrant_duns": "739980787",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "r.setid": "066f27ec-352c-4051-ba29-248e292690db",
+      "r.version": 7
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S062331516",
+      "site_duns": "062331516",
+      "site_name": "Patheon Manufacturing Services LLC",
+      "registrant_name": "Patheon Manufacturing Services LLC",
+      "registrant_duns": "079415560",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "r.setid": "21b095d1-5ade-43e9-9114-30fbfb2331c9",
+      "r.version": 9
+     },
+     {
+      "product": "63323-609",
+      "site_id": "S062331516",
+      "site_duns": "062331516",
+      "site_name": "Patheon Manufacturing Services LLC",
+      "registrant_name": "Patheon Manufacturing Services LLC",
+      "registrant_duns": "079415560",
+      "r.from": "2026-02-06",
+      "r.to": "9999-12-31",
+      "r.setid": "066f27ec-352c-4051-ba29-248e292690db",
+      "r.version": 7
+     }
+    ],
+    "rows_sha256": "de10fc9135a12e497c514596787c60e72435fa0c6f162c4fae22d9e6866e68f2"
+   },
+   "ms": 14.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe evidence is clear. On 2024-09-26:\n\n- **0075-8030 (Lovenox)**: one factory in force (label v10, 2022-04-12 \u2192 2025-06-11): Sanofi-Aventis Deutschland GmbH (DUNS 313218430), registered by **Sanofi (DUNS 739980787)**.\n- **63323-609 (Enoxaparin Sodium)**: two factories in force (label v5 and v7, both running through 2025-11-21): Sanofi Winthrop Industrie (DUNS 297730488, registered by **Sanofi, DUNS 739980787**) and Genzyme Corporation (DUNS 098066215, no registrant).\n\nApplying the verdict order:\n1. Both labels name factories \u2192 not UNKNOWN.\n2. No shared factory (313218430 vs 297730488/098066215) \u2192 not SAME_PLANT.\n3. A's factory (Sanofi-Aventis Deutschland GmbH) and B's factory (Sanofi Winthrop Industrie) share the same registrant, Sanofi (DUNS 739980787) \u2192 **SAME_REGISTRANT**.\n\nSo 63323-609 would NOT be an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 7137,
+    "output_tokens": 1928,
+    "reasoning_tokens_in_output": 1262,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.16,
+   "calls": [
+    {
+     "id": "d11ce45fd",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 63323-609 is not an independent backup. Verdict SAME_REGISTRANT: on 2024-09-26 product 0075-8030's only factory (Sanofi-Aventis Deutschland GmbH, DUNS 313218430) and 63323-609's factory Sanofi Winthrop Industrie (DUNS 297730488) share no plant, but both are registered by the same registrant, Sanofi (DUNS 739980787).",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "0075-8030",
+       "63323-609"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0075-8030",
+       "63323-609",
+       "739980787",
+       "313218430",
+       "297730488",
+       "098066215"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 63323-609 is not an independent backup. Verdict SAME_REGISTRANT: on 2024-09-26 product 0075-8030's only factory (Sanofi-Aventis Deutschland GmbH, DUNS 313218430) and 63323-609's factory Sanofi Winthrop Industrie (DUNS 297730488) share no plant, but both are registered by the same registrant, Sanofi (DUNS 739980787).",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "0075-8030",
+   "63323-609"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0075-8030",
+   "63323-609",
+   "739980787",
+   "313218430",
+   "297730488",
+   "098066215"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 18561,
+  "output_tokens": 3363,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "test-B13",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 17.07,
+ "backoff_wait_s": 14.0,
+ "cost_usd": 0.02338626,
+ "score": {
+  "qid": "test-B13",
+  "pattern": "B_backup_verdict",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 18561,
+  "output_tokens": 3363,
+  "cost_usd": 0.02338626,
+  "wall_s": 17.07
+ }
+}

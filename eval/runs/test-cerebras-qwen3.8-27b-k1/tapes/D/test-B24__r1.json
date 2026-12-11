@@ -1,0 +1,474 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 65219-620 (Fresenius Kabi USA, LLC). Would product 50090-6707 (A-S Medication Solutions) be an independent backup today? Give the backup verdict for current product 65219-620 and candidate 50090-6707 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:16:47+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2486,
+    "output_tokens": 1123,
+    "reasoning_tokens_in_output": 943,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.94,
+   "calls": [
+    {
+     "id": "20fb6f965",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-620'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;"
+     }
+    },
+    {
+     "id": "12e737d14",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50090-6707'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-620'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-620'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "name",
+     "generic",
+     "labeler",
+     "labeler_duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "ndc": "65219-620",
+      "name": "Adalimumab-aacf",
+      "generic": "adalimumab",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "labeler_duns": "013547657"
+     }
+    ],
+    "rows_sha256": "e6f4674cc5084b8324069e3fbec2733d2538773a7169b5658e218465294cb9a3"
+   },
+   "ms": 6.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50090-6707'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50090-6707'})<-[:LABELS]-(lab:Labeler) RETURN p.id AS ndc, p.name AS name, p.generic AS generic, lab.name AS labeler, lab.duns AS labeler_duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "name",
+     "generic",
+     "labeler",
+     "labeler_duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "ndc": "50090-6707",
+      "name": "HADLIMA",
+      "generic": "adalimumab-bwwd",
+      "labeler": "A-S Medication Solutions",
+      "labeler_duns": "830016429"
+     }
+    ],
+    "rows_sha256": "39b48b192f815991d7bcc240258f3b4269524e6a22f6efc1dce8a7521b80f5ec"
+   },
+   "ms": 2.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3199,
+    "output_tokens": 416,
+    "reasoning_tokens_in_output": 16,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.47,
+   "calls": [
+    {
+     "id": "8fa5cd9fc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p1:Product {id: '65219-620'})-[:IS]->(d1:Drug), (p2:Product {id: '50090-6707'})-[:IS]->(d2:Drug) RETURN d1.id AS drug1, d1.name AS drug1name, d2.id AS drug2, d2.name AS drug2name;"
+     }
+    },
+    {
+     "id": "bbec6ccc7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-620'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;"
+     }
+    },
+    {
+     "id": "8cf3297c9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p1:Product {id: '65219-620'})-[:IS]->(d1:Drug), (p2:Product {id: '50090-6707'})-[:IS]->(d2:Drug) RETURN d1.id AS drug1, d1.name AS drug1name, d2.id AS drug2, d2.name AS drug2name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p1:Product {id: '65219-620'})-[:IS]->(d1:Drug), (p2:Product {id: '50090-6707'})-[:IS]->(d2:Drug) RETURN d1.id AS drug1, d1.name AS drug1name, d2.id AS drug2, d2.name AS drug2name;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "drug1",
+     "drug1name",
+     "drug2",
+     "drug2name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "drug1": "ADALIMUMAB|INJ",
+      "drug1name": "ADALIMUMAB",
+      "drug2": "ADALIMUMAB|INJ",
+      "drug2name": "ADALIMUMAB"
+     }
+    ],
+    "rows_sha256": "f87d52870659c670fefb1139509ba001d15b2227bd7343fabba2b113a074379b",
+    "notifications": [
+     {
+      "code": "Neo.ClientNotification.Statement.CartesianProduct",
+      "gql_status": "03N90",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Cartesian product",
+      "description": "the MATCH patterns share no join anchor",
+      "remedy": "Give the patterns a join anchor: reuse a node variable across them, or add a pattern that relates their endpoints; otherwise run them as separate queries.",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 11.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-620'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-620'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "setid",
+     "version",
+     "from",
+     "to",
+     "duns",
+     "site_name",
+     "country",
+     "site_duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "setid": "2488b0bc-7b8f-4cc8-91ea-48e7ea5e8915",
+      "version": 6,
+      "from": "2026-01-14",
+      "to": "9999-12-31",
+      "duns": "S300206604",
+      "site_name": "Fresenius Kabi Austria",
+      "country": "AUT",
+      "site_duns": "300206604"
+     }
+    ],
+    "rows_sha256": "4e645cb97da842a1a099f77525cf23ba6ee8fc075e29094cf75505d442309fed"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name, s.country AS country, s.duns AS site_duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "setid",
+     "version",
+     "from",
+     "to",
+     "duns",
+     "site_name",
+     "country",
+     "site_duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products are the same drug (ADALIMUMAB|INJ). Product A has one factory; product B's current label appears to name no factory. Let me verify B has no MADE_AT links at all and check what sites B's label does name.\n\n",
+   "usage": {
+    "input_tokens": 4612,
+    "output_tokens": 305,
+    "reasoning_tokens_in_output": 71,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.59,
+   "calls": [
+    {
+     "id": "4643ec32a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) RETURN count(*) AS mad_at_total, collect({from: m.from, to: m.to, version: m.version, duns: s.id}) AS links;"
+     }
+    },
+    {
+     "id": "78647d912",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '50090-6707'})-[m:OTHER_OP]->(s:Site) RETURN m.ops AS ops, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) RETURN count(*) AS mad_at_total, collect({from: m.from, to: m.to, version: m.version, duns: s.id}) AS links;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50090-6707'})-[m:MADE_AT]->(s:Site) RETURN count(*) AS mad_at_total, collect({from: m.from, to: m.to, version: m.version, duns: s.id}) AS links;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "mad_at_total",
+     "links"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "mad_at_total": 0,
+      "links": []
+     }
+    ],
+    "rows_sha256": "f4835571dec664c6e3e3e78286f2403efc19565d3f1b8cf516d29e1748c0c368"
+   },
+   "ms": 8.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '50090-6707'})-[m:OTHER_OP]->(s:Site) RETURN m.ops AS ops, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '50090-6707'})-[m:OTHER_OP]->(s:Site) RETURN m.ops AS ops, m.from AS from, m.to AS to, s.id AS duns, s.name AS site_name;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ops",
+     "from",
+     "to",
+     "duns",
+     "site_name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "ops": [
+       "relabel"
+      ],
+      "from": "2026-05-20",
+      "to": "9999-12-31",
+      "duns": "S830016429",
+      "site_name": "A-S Medication Solutions"
+     },
+     {
+      "ops": [
+       "relabel"
+      ],
+      "from": "2023-10-03",
+      "to": "2026-05-18",
+      "duns": "S830016429",
+      "site_name": "A-S Medication Solutions"
+     }
+    ],
+    "rows_sha256": "a0d2ffa31f3b81834ae25d38b91970bac55363c2ad12b38f18046157e7b30969"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe current label of candidate 50090-6707 (versions active today) names only its relabel/packing site (A-S Medication Solutions, DUNS 830016429, ops = \"relabel\" \u2014 OTHER_OP) and **zero factories** (no MADE_AT links at all). Meanwhile, 65219-620's current label names one factory: Fresenius Kabi Austria (DUNS 300206604, Austria).\n\nPer the backup verdict rules, the check order starts with UNKNOWN when the label of A or B in force on that date names no factory. Since B's label names no factory, the verdict is UNKNOWN \u2014 it cannot be judged an independent backup (independence would require at least one named factory), and it's not confirmable as sharing a source either.\n\n",
+   "usage": {
+    "input_tokens": 5374,
+    "output_tokens": 718,
+    "reasoning_tokens_in_output": 292,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.12,
+   "calls": [
+    {
+     "id": "bdb79f9b3",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, it cannot be confirmed as an independent backup. The backup verdict for current product 65219-620 (factory: Fresenius Kabi Austria, DUNS 300206604) and candidate 50090-6707 (current label names only a relabel site, A-S Medication Solutions, DUNS 830016429, and no factory) is UNKNOWN, because the candidate's label in force today names no factory.",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "65219-620",
+       "50090-6707"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "300206604",
+       "830016429"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, it cannot be confirmed as an independent backup. The backup verdict for current product 65219-620 (factory: Fresenius Kabi Austria, DUNS 300206604) and candidate 50090-6707 (current label names only a relabel site, A-S Medication Solutions, DUNS 830016429, and no factory) is UNKNOWN, because the candidate's label in force today names no factory.",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "65219-620",
+   "50090-6707"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "300206604",
+   "830016429"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15671,
+  "output_tokens": 2562,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 0,
+ "qid": "test-B24",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.15,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.01933167,
+ "score": {
+  "qid": "test-B24",
+  "pattern": "B_backup_verdict",
+  "cluster": "ADALIMUMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "input_tokens": 15671,
+  "output_tokens": 2562,
+  "cost_usd": 0.01933167,
+  "wall_s": 23.15
+ }
+}

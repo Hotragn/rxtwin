@@ -1,0 +1,234 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 033231923 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:03:44+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 233,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "6474ef352",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT DISTINCT p.id\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '033231923'\n  AND m.from_date <= '2026-12-10'\n  AND '2026-12-10' < m.to_date\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"count:\", len(df))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT DISTINCT p.id\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '033231923'\n  AND m.from_date <= '2026-12-10'\n  AND '2026-12-10' < m.to_date\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"count:\", len(df))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT DISTINCT p.id\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '033231923'\n  AND m.from_date <= '2026-12-10'\n  AND '2026-12-10' < m.to_date\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"count:\", len(df))"
+    },
+    "rows": [
+     "          id\n0  0407-8787\n1  17156-067\ncount: 2\n"
+    ],
+    "rows_sha256": "bbc7f5366f7795e8dabdb0dd2b05b85f1e8e947c3fbe70ca445df265d43a4e6c"
+   },
+   "ms": 15.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2254,
+    "output_tokens": 152,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.42,
+   "calls": [
+    {
+     "id": "4227c2406",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"SELECT * FROM site WHERE duns='033231923'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, version, ops FROM made_at\nJOIN site USING(site_id) WHERE site.duns='033231923'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"SELECT * FROM site WHERE duns='033231923'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, version, ops FROM made_at\nJOIN site USING(site_id) WHERE site.duns='033231923'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"SELECT * FROM site WHERE duns='033231923'\").df())\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, version, ops FROM made_at\nJOIN site USING(site_id) WHERE site.duns='033231923'\n\"\"\").df())"
+    },
+    "rows": [
+     "           id       duns                                          name country registrant_id\n0  S033231923  033231923  Cardinal Health, Inc. (Glendale Heights, IL)     USA    R069410546\n"
+    ],
+    "rows_sha256": "a3245fd5849b7d74425454eeeaa043becc1f57ddd574caf22d821ede6171d828",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bg3u_s9p/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2\n    print(duckdb.sql(\"\"\"\n    ^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bg3u_s9p/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Column \"site_id\" does not exist on right side of join!\n"
+   },
+   "ms": 13.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2893,
+    "output_tokens": 207,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "089bd32fb",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '033231923'\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic FROM product p\nWHERE p.id IN ('0407-8787','17156-067')\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '033231923'\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic FROM product p\nWHERE p.id IN ('0407-8787','17156-067')\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '033231923'\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic FROM product p\nWHERE p.id IN ('0407-8787','17156-067')\n\"\"\").df())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date  version                                                          ops\n0  0407-8787  S033231923  2026-10-05  9999-12-31       30  [manufacture, positron emission tomography drug production]\n1  17156-067  S033231923  2023-04-06  2025-03-10       15  [manufacture, positron emission tomography drug production]\n2  17156-067  S033231923  2026-04-15  9999-12-31       31  [manufacture, positron emission tomography drug production]\n          id      name            generic\n0  0407-8787  Flyrcado   FLURPIRIDAZ F-18\n1  17156-067   Vizamyl  Flutemetamol F-18\n"
+    ],
+    "rows_sha256": "72df61ad0f7c986c12cc3031f177f53274808b8af4b6b7e9889ca6404c73e952"
+   },
+   "ms": 15.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth products are verified: the current label versions (to_date 9999-12-31) of 0407-8787 and 17156-067 name the Cardinal Health (Glendale Heights, IL) site, DUNS 033231923, with the manufacture operation.\n\n",
+   "usage": {
+    "input_tokens": 3538,
+    "output_tokens": 370,
+    "reasoning_tokens_in_output": 99,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.62,
+   "calls": [
+    {
+     "id": "8e7dc07ba",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two products have labels in force today (2026-12-10) naming the plant with DUNS 033231923 as a factory: 0407-8787 and 17156-067.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0407-8787",
+       "17156-067"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "0407-8787",
+       "17156-067"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two products have labels in force today (2026-12-10) naming the plant with DUNS 033231923 as a factory: 0407-8787 and 17156-067.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0407-8787",
+   "17156-067"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "0407-8787",
+   "17156-067"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10534,
+  "output_tokens": 962,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-P02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.09,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.011862039999999999,
+ "score": {
+  "qid": "test-P02",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S033231923",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 10534,
+  "output_tokens": 962,
+  "cost_usd": 0.011862039999999999,
+  "wall_s": 11.09
+ }
+}

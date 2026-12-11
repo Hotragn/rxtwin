@@ -1,0 +1,4294 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-702 (Meitheal Pharmaceuticals Inc.). Would product 55150-217 (Eugia US LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 71288-702 and candidate 55150-217 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:01:06+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2502,
+    "output_tokens": 636,
+    "reasoning_tokens_in_output": 522,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.53,
+   "calls": [
+    {
+     "id": "1b97ee408",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    },
+    {
+     "id": "671363f67",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id IN ['71288-702','55150-217'] RETURN p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 92.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id IN ['71288-702','55150-217'] RETURN p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id IN ['71288-702','55150-217'] RETURN p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.setid",
+     "p.route",
+     "p.dosage_form",
+     "p.marketing_category"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "55150-217",
+      "p.name": "Atracurium Besylate",
+      "p.generic": "Atracurium Besylate",
+      "p.setid": "f7b6a720-05a7-4d6a-9200-21bdc90fc1c4",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.marketing_category": "ANDA"
+     },
+     {
+      "p.id": "71288-702",
+      "p.name": "Atracurium Besylate",
+      "p.generic": "Atracurium Besylate",
+      "p.setid": "efe90ee2-fe9e-421f-9e54-2961085d3b12",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.marketing_category": "ANDA"
+     }
+    ],
+    "rows_sha256": "9125c276b8fbfa662200d43aca79e6e1e4279ba3079bcc827994c367cd9bf304"
+   },
+   "ms": 116.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are Atracurium Besylate products. Now let me check the factories named by each label in force on 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 3846,
+    "output_tokens": 215,
+    "reasoning_tokens_in_output": 43,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.36,
+   "calls": [
+    {
+     "id": "a9d7b244b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['71288-702','55150-217'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['71288-702','55150-217'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['71288-702','55150-217'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "55150-217",
+      "s.id": "S650498244",
+      "s.duns": "650498244",
+      "s.name": "EUGIA PHARMA SPECIALITIES LIMITED",
+      "s.country": "IND",
+      "m.setid": "f7b6a720-05a7-4d6a-9200-21bdc90fc1c4",
+      "m.version": 5,
+      "m.from": "2022-02-15",
+      "m.to": "9999-12-31"
+     }
+    ],
+    "rows_sha256": "2880f26e33dcb6b1be1682f8f5dc5830ede644d31f06a018226ea7c274e1048c"
+   },
+   "ms": 21.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product 71288-702 doesn't show any MADE_AT link in force on that date. Let me check all of its MADE_AT links and verify the label versions in force on the date.\n\n",
+   "usage": {
+    "input_tokens": 4435,
+    "output_tokens": 275,
+    "reasoning_tokens_in_output": 64,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.4,
+   "calls": [
+    {
+     "id": "8cfd22624",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, s.id, s.duns, s.name"
+     }
+    },
+    {
+     "id": "6bb639daa",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71288-702'}) RETURN l.id, l.name, l.duns, p.label_setid, p.label_version, p.label_from, p.label_to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71288-702'}) RETURN l.id, l.name, l.duns, p.label_setid, p.label_version, p.label_from, p.label_to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71288-702'}) RETURN l.id, l.name, l.duns, p.label_setid, p.label_version, p.label_from, p.label_to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns",
+     "p.label_setid",
+     "p.label_version",
+     "p.label_from",
+     "p.label_to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L080548348",
+      "l.name": "Meitheal Pharmaceuticals Inc.",
+      "l.duns": "080548348",
+      "p.label_setid": [
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12",
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2019-10-02",
+       "2024-12-06"
+      ],
+      "p.label_to": [
+       "2024-12-06",
+       "9999-12-31"
+      ]
+     }
+    ],
+    "rows_sha256": "8ccb9bd18ed608622b9f4560fdf6ce7bd7fb7f18dbbd945d4251ba7e782aa822"
+   },
+   "ms": 2.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nI'm checking if there are similar NDC variants for 71288-702 since it has no MADE_AT relationship, and will verify the label versions and dates to confirm.\n\n",
+   "usage": {
+    "input_tokens": 5232,
+    "output_tokens": 309,
+    "reasoning_tokens_in_output": 196,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.49,
+   "calls": [
+    {
+     "id": "d8f9cd47a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id CONTAINS '71288' RETURN p.id, p.name, p.generic, p.label_setid, p.label_version, p.label_from, p.label_to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id CONTAINS '71288' RETURN p.id, p.name, p.generic, p.label_setid, p.label_version, p.label_from, p.label_to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id CONTAINS '71288' RETURN p.id, p.name, p.generic, p.label_setid, p.label_version, p.label_from, p.label_to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.label_setid",
+     "p.label_version",
+     "p.label_from",
+     "p.label_to"
+    ],
+    "row_count": 169,
+    "rows": [
+     {
+      "p.id": "71288-016",
+      "p.name": "DAPTOMYCIN",
+      "p.generic": "DAPTOMYCIN",
+      "p.label_setid": [
+       "f5736d54-5bc2-48c6-97c6-65f7422725f0",
+       "278ad91e-2141-4bc1-b142-a9caca65f1bf",
+       "f5736d54-5bc2-48c6-97c6-65f7422725f0",
+       "278ad91e-2141-4bc1-b142-a9caca65f1bf",
+       "7d50f20e-5e26-4cc0-ae45-830df5a46a42",
+       "7d50f20e-5e26-4cc0-ae45-830df5a46a42"
+      ],
+      "p.label_version": [
+       1,
+       1,
+       4,
+       5,
+       8,
+       10
+      ],
+      "p.label_from": [
+       "2022-05-09",
+       "2022-05-19",
+       "2026-02-19",
+       "2026-02-18",
+       "2023-06-08",
+       "2025-11-19"
+      ],
+      "p.label_to": [
+       "2026-02-19",
+       "2026-02-10",
+       "9999-12-31",
+       "9999-12-31",
+       "2025-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-017",
+      "p.name": "DAPTOMYCIN",
+      "p.generic": "DAPTOMYCIN",
+      "p.label_setid": [
+       "191f0224-67b7-4945-bdcd-38d60645e38c",
+       "191f0224-67b7-4945-bdcd-38d60645e38c",
+       "4f39cddc-1cb7-41d4-a657-07f7903ee24f",
+       "4f39cddc-1cb7-41d4-a657-07f7903ee24f"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       7,
+       8
+      ],
+      "p.label_from": [
+       "2022-05-09",
+       "2026-03-12",
+       "2022-05-04",
+       "2025-12-10"
+      ],
+      "p.label_to": [
+       "2026-03-12",
+       "9999-12-31",
+       "2025-12-10",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-019",
+      "p.name": "Tigecycline",
+      "p.generic": "Tigecycline",
+      "p.label_setid": [
+       "6e9a34af-8dee-4ba2-9157-2f5cb46958a9",
+       "4cbefeb0-7d63-4c49-9906-384acc53dd15",
+       "4cbefeb0-7d63-4c49-9906-384acc53dd15"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2026-04-02",
+       "2021-05-20",
+       "2025-09-05"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2025-09-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-022",
+      "p.name": "Vancomycin Hydrochloride",
+      "p.generic": "Vancomycin Hydrochloride",
+      "p.label_setid": [
+       "033efc76-11d5-4a93-91de-56ed41bab9c3",
+       "033efc76-11d5-4a93-91de-56ed41bab9c3",
+       "033efc76-11d5-4a93-91de-56ed41bab9c3"
+      ],
+      "p.label_version": [
+       4,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2023-06-30",
+       "2023-12-20",
+       "2026-07-20"
+      ],
+      "p.label_to": [
+       "2023-12-20",
+       "2026-07-20",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-023",
+      "p.name": "Vancomycin Hydrochloride",
+      "p.generic": "Vancomycin Hydrochloride",
+      "p.label_setid": [
+       "033efc76-11d5-4a93-91de-56ed41bab9c3",
+       "033efc76-11d5-4a93-91de-56ed41bab9c3",
+       "033efc76-11d5-4a93-91de-56ed41bab9c3"
+      ],
+      "p.label_version": [
+       4,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2023-06-30",
+       "2023-12-20",
+       "2026-07-20"
+      ],
+      "p.label_to": [
+       "2023-12-20",
+       "2026-07-20",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-024",
+      "p.name": "Vancomycin hydrochloride",
+      "p.generic": "Vancomycin hydrochloride",
+      "p.label_setid": [
+       "e5e26614-4119-40cc-b092-48ab97a41287"
+      ],
+      "p.label_version": [
+       5
+      ],
+      "p.label_from": [
+       "2023-03-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-025",
+      "p.name": "Vancomycin Hydrochloride",
+      "p.generic": "Vancomycin Hydrochloride",
+      "p.label_setid": [
+       "45642a47-4712-4a12-8cf7-ee6c2ab8e6c6",
+       "45642a47-4712-4a12-8cf7-ee6c2ab8e6c6"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2023-03-24",
+       "2023-10-03"
+      ],
+      "p.label_to": [
+       "2023-10-03",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-026",
+      "p.name": "Vancomycin Hydrochloride",
+      "p.generic": "Vancomycin Hydrochloride",
+      "p.label_setid": [
+       "45642a47-4712-4a12-8cf7-ee6c2ab8e6c6",
+       "45642a47-4712-4a12-8cf7-ee6c2ab8e6c6"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2023-03-24",
+       "2023-10-03"
+      ],
+      "p.label_to": [
+       "2023-10-03",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-027",
+      "p.name": "Voriconazole",
+      "p.generic": "Voriconazole",
+      "p.label_setid": [
+       "d962d459-254f-4b78-ae28-7d9ec5d4e4d5",
+       "d962d459-254f-4b78-ae28-7d9ec5d4e4d5"
+      ],
+      "p.label_version": [
+       8,
+       10
+      ],
+      "p.label_from": [
+       "2023-01-09",
+       "2026-07-06"
+      ],
+      "p.label_to": [
+       "2025-09-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-028",
+      "p.name": "Micafungin",
+      "p.generic": "Micafungin sodium",
+      "p.label_setid": [
+       "579ff093-0359-4e0e-a6ea-2b6adac80bf0",
+       "579ff093-0359-4e0e-a6ea-2b6adac80bf0"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2023-06-16",
+       "2024-08-23"
+      ],
+      "p.label_to": [
+       "2024-08-23",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-029",
+      "p.name": "Micafungin",
+      "p.generic": "Micafungin sodium",
+      "p.label_setid": [
+       "579ff093-0359-4e0e-a6ea-2b6adac80bf0",
+       "579ff093-0359-4e0e-a6ea-2b6adac80bf0"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2023-06-16",
+       "2024-08-23"
+      ],
+      "p.label_to": [
+       "2024-08-23",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-030",
+      "p.name": "Doxycycline",
+      "p.generic": "Doxycycline",
+      "p.label_setid": [
+       "7772e702-20b3-473a-8bd5-9c7c92e753c6"
+      ],
+      "p.label_version": [
+       6
+      ],
+      "p.label_from": [
+       "2026-04-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-031",
+      "p.name": "Ampicillin and Sulbactam",
+      "p.generic": "Ampicillin sodium and Sulbactam sodium",
+      "p.label_setid": [
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4",
+       "006f9a3f-b4e3-4aa5-ac65-6cc3d3e2582d",
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4",
+       "006f9a3f-b4e3-4aa5-ac65-6cc3d3e2582d",
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4"
+      ],
+      "p.label_version": [
+       1,
+       1,
+       3,
+       3,
+       7
+      ],
+      "p.label_from": [
+       "2023-02-08",
+       "2024-05-24",
+       "2023-11-30",
+       "2026-07-24",
+       "2026-06-12"
+      ],
+      "p.label_to": [
+       "2023-10-24",
+       "2025-08-04",
+       "2024-12-09",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-032",
+      "p.name": "Ampicillin and Sulbactam",
+      "p.generic": "Ampicillin sodium and Sulbactam sodium",
+      "p.label_setid": [
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4",
+       "006f9a3f-b4e3-4aa5-ac65-6cc3d3e2582d",
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4",
+       "006f9a3f-b4e3-4aa5-ac65-6cc3d3e2582d",
+       "e6cf14a8-3ed9-4a7a-ba69-be0b794cbdc4"
+      ],
+      "p.label_version": [
+       1,
+       1,
+       3,
+       3,
+       7
+      ],
+      "p.label_from": [
+       "2023-02-08",
+       "2024-05-24",
+       "2023-11-30",
+       "2026-07-24",
+       "2026-06-12"
+      ],
+      "p.label_to": [
+       "2023-10-24",
+       "2025-08-04",
+       "2024-12-09",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-033",
+      "p.name": "Ampicillin and Sulbactam",
+      "p.generic": "Ampicillin Sodium and Sulbactam Sodium",
+      "p.label_setid": [
+       "139b4b2e-46f7-44a8-9cc1-774afa463b80",
+       "9f2ff165-2a21-4155-a4f0-57885a83c7dc",
+       "9f2ff165-2a21-4155-a4f0-57885a83c7dc",
+       "139b4b2e-46f7-44a8-9cc1-774afa463b80"
+      ],
+      "p.label_version": [
+       1,
+       1,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-31",
+       "2024-05-24",
+       "2026-11-30",
+       "2026-08-05"
+      ],
+      "p.label_to": [
+       "2024-12-09",
+       "2025-08-11",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-034",
+      "p.name": "Dalbavancin",
+      "p.generic": "Dalbavancin",
+      "p.label_setid": [
+       "966995bb-9d92-434d-b75a-1786072b81c9"
+      ],
+      "p.label_version": [
+       5
+      ],
+      "p.label_from": [
+       "2025-12-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-035",
+      "p.name": "Contepo",
+      "p.generic": "fosfomycin disodium",
+      "p.label_setid": [
+       "855574f2-39f8-43bc-a3d2-79dbb578cb94"
+      ],
+      "p.label_version": [
+       10
+      ],
+      "p.label_from": [
+       "2025-11-17"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-039",
+      "p.name": "Xenleta",
+      "p.generic": "lefamulin acetate",
+      "p.label_setid": [
+       "eb972ea8-7502-422e-84bb-66cb8e93ca06"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2026-07-24"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-040",
+      "p.name": "Citric Buffered Normal Saline",
+      "p.generic": "anhydrous citric acid",
+      "p.label_setid": [
+       "eb972ea8-7502-422e-84bb-66cb8e93ca06"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2026-07-24"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-101",
+      "p.name": "Oxaliplatin",
+      "p.generic": "Oxaliplatin",
+      "p.label_setid": [
+       "873fa936-157a-4f85-bc70-5df31d71d122",
+       "873fa936-157a-4f85-bc70-5df31d71d122"
+      ],
+      "p.label_version": [
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2022-08-03",
+       "2024-06-28"
+      ],
+      "p.label_to": [
+       "2024-01-12",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-102",
+      "p.name": "Bendamustine",
+      "p.generic": "bendamustine HCl",
+      "p.label_setid": [
+       "40f6f58d-d9ac-4f65-9fc7-16984bf1f180"
+      ],
+      "p.label_version": [
+       10
+      ],
+      "p.label_from": [
+       "2026-05-11"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-103",
+      "p.name": "Bendamustine",
+      "p.generic": "Bendamustine HCl",
+      "p.label_setid": [
+       "40f6f58d-d9ac-4f65-9fc7-16984bf1f180"
+      ],
+      "p.label_version": [
+       10
+      ],
+      "p.label_from": [
+       "2026-05-11"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-104",
+      "p.name": "Levoleucovorin",
+      "p.generic": "levoleucovorin calcium",
+      "p.label_setid": [
+       "b4dd0e14-d42a-4581-b1f0-7ba95b50bca6"
+      ],
+      "p.label_version": [
+       7
+      ],
+      "p.label_from": [
+       "2022-12-08"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-105",
+      "p.name": "Levoleucovorin",
+      "p.generic": "levoleucovorin calcium",
+      "p.label_setid": [
+       "059a3306-6207-497f-a947-33198f18761f",
+       "059a3306-6207-497f-a947-33198f18761f"
+      ],
+      "p.label_version": [
+       8,
+       9
+      ],
+      "p.label_from": [
+       "2021-03-11",
+       "2024-01-10"
+      ],
+      "p.label_to": [
+       "2024-01-10",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-106",
+      "p.name": "Bleomycin",
+      "p.generic": "Bleomycin Sulfate",
+      "p.label_setid": [
+       "640602f9-a7df-46f0-a9b1-19c471008bee",
+       "640602f9-a7df-46f0-a9b1-19c471008bee"
+      ],
+      "p.label_version": [
+       2,
+       3
+      ],
+      "p.label_from": [
+       "2021-06-28",
+       "2026-04-22"
+      ],
+      "p.label_to": [
+       "2026-04-22",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-107",
+      "p.name": "Bleomycin",
+      "p.generic": "Bleomycin Sulfate",
+      "p.label_setid": [
+       "640602f9-a7df-46f0-a9b1-19c471008bee",
+       "640602f9-a7df-46f0-a9b1-19c471008bee"
+      ],
+      "p.label_version": [
+       2,
+       3
+      ],
+      "p.label_from": [
+       "2021-06-28",
+       "2026-04-22"
+      ],
+      "p.label_to": [
+       "2026-04-22",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-108",
+      "p.name": "Cytarabine",
+      "p.generic": "Cytarabine",
+      "p.label_setid": [
+       "446f6765-5375-6368-4755-4944574f5721"
+      ],
+      "p.label_version": [
+       5
+      ],
+      "p.label_from": [
+       "2022-01-17"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-109",
+      "p.name": "Cytarabine",
+      "p.generic": "Cytarabine",
+      "p.label_setid": [
+       "8105e590-fc7e-45b7-9604-c2d0d1be5eac",
+       "8105e590-fc7e-45b7-9604-c2d0d1be5eac"
+      ],
+      "p.label_version": [
+       2,
+       3
+      ],
+      "p.label_from": [
+       "2020-11-12",
+       "2024-05-17"
+      ],
+      "p.label_to": [
+       "2024-05-17",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-113",
+      "p.name": "GEMCITABINE",
+      "p.generic": "GEMCITABINE HYDROCHLORIDE",
+      "p.label_setid": [
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95",
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95",
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95"
+      ],
+      "p.label_version": [
+       3,
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2020-02-05",
+       "2024-06-14",
+       "2026-12-07"
+      ],
+      "p.label_to": [
+       "2024-06-14",
+       "2025-02-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-114",
+      "p.name": "GEMCITABINE",
+      "p.generic": "GEMCITABINE HYDROCHLORIDE",
+      "p.label_setid": [
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95",
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95",
+       "a5949d02-29eb-4626-ad35-b7614bb0fa95"
+      ],
+      "p.label_version": [
+       3,
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2020-02-05",
+       "2024-06-14",
+       "2026-12-07"
+      ],
+      "p.label_to": [
+       "2024-06-14",
+       "2025-02-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-115",
+      "p.name": "Azacitidine",
+      "p.generic": "Azacitidine",
+      "p.label_setid": [
+       "97b0917a-03fa-4cc4-91cf-1bed57a988c9",
+       "97b0917a-03fa-4cc4-91cf-1bed57a988c9"
+      ],
+      "p.label_version": [
+       5,
+       8
+      ],
+      "p.label_from": [
+       "2022-12-02",
+       "2025-07-28"
+      ],
+      "p.label_to": [
+       "2024-12-16",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-116",
+      "p.name": "Busulfan",
+      "p.generic": "Busulfan",
+      "p.label_setid": [
+       "6e68ab21-19bd-4b7e-b8d0-bf284d5af183"
+      ],
+      "p.label_version": [
+       6
+      ],
+      "p.label_from": [
+       "2021-06-16"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-117",
+      "p.name": "Gemcitabine",
+      "p.generic": "Gemcitabine hydrochloride",
+      "p.label_setid": [
+       "c0b1b715-9ff8-43ca-9e49-465f1f380084"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-07-25"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-119",
+      "p.name": "Decitabine",
+      "p.generic": "Decitabine",
+      "p.label_setid": [
+       "a3771445-1c68-4883-a014-74f8793f3136",
+       "a535a235-e1d2-4520-93fe-b7dd9b047784",
+       "a535a235-e1d2-4520-93fe-b7dd9b047784"
+      ],
+      "p.label_version": [
+       1,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2025-07-28",
+       "2021-07-08",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2025-12-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-126",
+      "p.name": "Carmustine",
+      "p.generic": "Carmustine",
+      "p.label_setid": [
+       "37a16d53-6a0d-4d24-a5f9-e8824b244b48",
+       "37a16d53-6a0d-4d24-a5f9-e8824b244b48",
+       "37a16d53-6a0d-4d24-a5f9-e8824b244b48"
+      ],
+      "p.label_version": [
+       4,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2021-08-26",
+       "2023-11-15",
+       "2025-06-06"
+      ],
+      "p.label_to": [
+       "2023-11-15",
+       "2025-06-06",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-128",
+      "p.name": "Clofarabine",
+      "p.generic": "Clofarabine",
+      "p.label_setid": [
+       "54436453-882e-406b-87a3-049d150101c6"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-12-13"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-129",
+      "p.name": "Dactinomycin",
+      "p.generic": "Dactinomycin",
+      "p.label_setid": [
+       "2aaca42a-3b79-4151-a727-83253556a540"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2020-11-19"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-132",
+      "p.name": "Melphalan hydrochloride",
+      "p.generic": "Melphalan hydrochloride",
+      "p.label_setid": [
+       "d99b3865-e0f0-482a-9ec6-da642e5104ea"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2021-06-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-133",
+      "p.name": "Docetaxel",
+      "p.generic": "Docetaxel",
+      "p.label_setid": [
+       "f970e352-3d43-4cc4-a859-503ec37b6e22"
+      ],
+      "p.label_version": [
+       7
+      ],
+      "p.label_from": [
+       "2025-05-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-137",
+      "p.name": "MITOMYCIN",
+      "p.generic": "MITOMYCIN",
+      "p.label_setid": [
+       "9dd0e3f2-0938-4c57-8d09-040b5405b44f",
+       "9dd0e3f2-0938-4c57-8d09-040b5405b44f"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2022-09-14",
+       "2026-11-02"
+      ],
+      "p.label_to": [
+       "2026-11-02",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-138",
+      "p.name": "MITOMYCIN",
+      "p.generic": "MITOMYCIN",
+      "p.label_setid": [
+       "9dd0e3f2-0938-4c57-8d09-040b5405b44f",
+       "9dd0e3f2-0938-4c57-8d09-040b5405b44f"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2022-09-14",
+       "2026-11-02"
+      ],
+      "p.label_to": [
+       "2026-11-02",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-139",
+      "p.name": "MITOMYCIN",
+      "p.generic": "MITOMYCIN",
+      "p.label_setid": [
+       "eae9a8bc-84ec-4303-bc43-f656a5ce0fb7"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2022-09-12"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-144",
+      "p.name": "Docetaxel anhydrous",
+      "p.generic": "Docetaxel anhydrous",
+      "p.label_setid": [
+       "9fb533da-a7ba-4c2b-8e4f-8e336ba55d12",
+       "9fb533da-a7ba-4c2b-8e4f-8e336ba55d12"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2022-05-16",
+       "2023-08-18"
+      ],
+      "p.label_to": [
+       "2023-08-18",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-145",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "b185f459-5489-4e18-8521-1686b5d16f67"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-12-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-146",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "b185f459-5489-4e18-8521-1686b5d16f67"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-12-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-147",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "b185f459-5489-4e18-8521-1686b5d16f67"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-12-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-148",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "b185f459-5489-4e18-8521-1686b5d16f67"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-12-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-149",
+      "p.name": "Oxaliplatin",
+      "p.generic": "Oxaliplatin",
+      "p.label_setid": [
+       "7e38318e-c569-4ad4-8f10-a235f30444d1",
+       "7e38318e-c569-4ad4-8f10-a235f30444d1"
+      ],
+      "p.label_version": [
+       2,
+       4
+      ],
+      "p.label_from": [
+       "2022-08-15",
+       "2024-06-28"
+      ],
+      "p.label_to": [
+       "2024-03-01",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-152",
+      "p.name": "Docetaxel",
+      "p.generic": "Docetaxel",
+      "p.label_setid": [
+       "f970e352-3d43-4cc4-a859-503ec37b6e22"
+      ],
+      "p.label_version": [
+       7
+      ],
+      "p.label_from": [
+       "2025-05-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-153",
+      "p.name": "Azacitidine",
+      "p.generic": "Azacitidine",
+      "p.label_setid": [
+       "3b96b508-046b-49ae-aefe-6d39c89a1d0e",
+       "3b96b508-046b-49ae-aefe-6d39c89a1d0e"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2022-12-19",
+       "2025-07-25"
+      ],
+      "p.label_to": [
+       "2025-07-25",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-154",
+      "p.name": "Fluorouracil",
+      "p.generic": "Fluorouracil",
+      "p.label_setid": [
+       "de8a3fce-85a9-4a77-a3cd-e50179b93098"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2026-04-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-155",
+      "p.name": "Plerixafor",
+      "p.generic": "Plerixafor",
+      "p.label_setid": [
+       "646d87cd-e2e0-49cf-96e6-112701230969"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2024-01-26"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-156",
+      "p.name": "Thiotepa",
+      "p.generic": "Thiotepa",
+      "p.label_setid": [
+       "4b4725eb-95f1-45cc-852f-152beb5f1e2c"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2023-12-29"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-157",
+      "p.name": "Thiotepa",
+      "p.generic": "Thiotepa",
+      "p.label_setid": [
+       "4b4725eb-95f1-45cc-852f-152beb5f1e2c"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2023-12-29"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-158",
+      "p.name": "Busulfan",
+      "p.generic": "Busulfan",
+      "p.label_setid": [
+       "dc384f16-4e25-458e-874c-553f81c6d8c9"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2021-06-15"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-160",
+      "p.name": "leucovorin calcium",
+      "p.generic": "leucovorin calcium",
+      "p.label_setid": [
+       "9df20901-6980-4d4e-89ec-40f3c1f91852",
+       "9df20901-6980-4d4e-89ec-40f3c1f91852"
+      ],
+      "p.label_version": [
+       5,
+       7
+      ],
+      "p.label_from": [
+       "2024-06-10",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-161",
+      "p.name": "leucovorin calcium",
+      "p.generic": "leucovorin calcium",
+      "p.label_setid": [
+       "9df20901-6980-4d4e-89ec-40f3c1f91852",
+       "9df20901-6980-4d4e-89ec-40f3c1f91852"
+      ],
+      "p.label_version": [
+       5,
+       7
+      ],
+      "p.label_from": [
+       "2024-06-10",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-162",
+      "p.name": "leucovorin calcium",
+      "p.generic": "leucovorin calcium",
+      "p.label_setid": [
+       "9df20901-6980-4d4e-89ec-40f3c1f91852",
+       "9df20901-6980-4d4e-89ec-40f3c1f91852"
+      ],
+      "p.label_version": [
+       5,
+       7
+      ],
+      "p.label_from": [
+       "2024-06-10",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-163",
+      "p.name": "leucovorin calcium",
+      "p.generic": "leucovorin calcium",
+      "p.label_setid": [
+       "9df20901-6980-4d4e-89ec-40f3c1f91852",
+       "9df20901-6980-4d4e-89ec-40f3c1f91852"
+      ],
+      "p.label_version": [
+       5,
+       7
+      ],
+      "p.label_from": [
+       "2024-06-10",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-164",
+      "p.name": "leucovorin calcium",
+      "p.generic": "leucovorin calcium",
+      "p.label_setid": [
+       "9df20901-6980-4d4e-89ec-40f3c1f91852",
+       "9df20901-6980-4d4e-89ec-40f3c1f91852"
+      ],
+      "p.label_version": [
+       5,
+       7
+      ],
+      "p.label_from": [
+       "2024-06-10",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-165",
+      "p.name": "Nelarabine",
+      "p.generic": "Nelarabine",
+      "p.label_setid": [
+       "21919314-5c25-49ab-beba-099983ed4a71",
+       "21919314-5c25-49ab-beba-099983ed4a71",
+       "21919314-5c25-49ab-beba-099983ed4a71"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-01-16",
+       "2024-04-01",
+       "2025-11-17"
+      ],
+      "p.label_to": [
+       "2024-04-01",
+       "2025-11-17",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-166",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d"
+      ],
+      "p.label_version": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       5
+      ],
+      "p.label_from": [
+       "2022-12-19",
+       "2022-11-23",
+       "2024-04-23",
+       "2024-04-23",
+       "2026-11-26",
+       "2026-11-27"
+      ],
+      "p.label_to": [
+       "2023-11-16",
+       "2023-12-01",
+       "2025-11-21",
+       "2026-11-26",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-167",
+      "p.name": "Pemetrexed",
+      "p.generic": "Pemetrexed disodium",
+      "p.label_setid": [
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "1ceacc3e-f555-489b-8b16-2baa58b2f5a5",
+       "e0d000a3-b9d2-4fa9-9591-f7acb077481d"
+      ],
+      "p.label_version": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       5
+      ],
+      "p.label_from": [
+       "2022-12-19",
+       "2022-11-23",
+       "2024-04-23",
+       "2024-04-23",
+       "2026-11-26",
+       "2026-11-27"
+      ],
+      "p.label_to": [
+       "2023-11-16",
+       "2023-12-01",
+       "2025-11-21",
+       "2026-11-26",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-168",
+      "p.name": "Cytarabine",
+      "p.generic": "Cytarabine",
+      "p.label_setid": [
+       "1be2668b-d76f-4c65-aea9-86c5c40889a2"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2022-07-07"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-169",
+      "p.name": "Cytarabine",
+      "p.generic": "Cytarabine",
+      "p.label_setid": [
+       "8b366382-c8d1-4344-86b7-f65e92a8952b"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-11-30"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-170",
+      "p.name": "Fluorouracil",
+      "p.generic": "Fluorouracil",
+      "p.label_setid": [
+       "a0cd6301-c6e0-4b62-8683-39c99913db24"
+      ],
+      "p.label_version": [
+       11
+      ],
+      "p.label_from": [
+       "2026-04-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-171",
+      "p.name": "Oxaliplatin",
+      "p.generic": "Oxaliplatin",
+      "p.label_setid": [
+       "11377169-7986-45b1-8298-6f0533efa3c3",
+       "ee2e0da9-5ae7-405b-8dd1-635be72bc439"
+      ],
+      "p.label_version": [
+       1,
+       4
+      ],
+      "p.label_from": [
+       "2024-10-21",
+       "2024-08-09"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-172",
+      "p.name": "Oxaliplatin",
+      "p.generic": "Oxaliplatin",
+      "p.label_setid": [
+       "11377169-7986-45b1-8298-6f0533efa3c3",
+       "ee2e0da9-5ae7-405b-8dd1-635be72bc439"
+      ],
+      "p.label_version": [
+       1,
+       4
+      ],
+      "p.label_from": [
+       "2024-10-21",
+       "2024-08-09"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-173",
+      "p.name": "ERIBULIN MESYLATE",
+      "p.generic": "eribulin mesylate",
+      "p.label_setid": [
+       "311a12f4-e5b3-4959-ab84-3d0eb6558d13"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2026-11-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-174",
+      "p.name": "Dacarbazine",
+      "p.generic": "Dacarbazine",
+      "p.label_setid": [
+       "64037f45-6245-49f0-9ae8-18d75753ae1f"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2024-04-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-175",
+      "p.name": "Etoposide",
+      "p.generic": "Etoposide",
+      "p.label_setid": [
+       "50491106-dddd-4efd-bd83-060e7947a244"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-176",
+      "p.name": "Etoposide",
+      "p.generic": "Etoposide",
+      "p.label_setid": [
+       "50491106-dddd-4efd-bd83-060e7947a244"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-177",
+      "p.name": "Etoposide",
+      "p.generic": "Etoposide",
+      "p.label_setid": [
+       "50491106-dddd-4efd-bd83-060e7947a244"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-178",
+      "p.name": "mitoXANTRONE",
+      "p.generic": "mitoXANTRONE",
+      "p.label_setid": [
+       "1634528a-30c5-4309-acc8-4c0293ae14ae"
+      ],
+      "p.label_version": [
+       2
+      ],
+      "p.label_from": [
+       "2026-11-02"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-179",
+      "p.name": "mitoXANTRONE",
+      "p.generic": "mitoXANTRONE",
+      "p.label_setid": [
+       "1634528a-30c5-4309-acc8-4c0293ae14ae"
+      ],
+      "p.label_version": [
+       2
+      ],
+      "p.label_from": [
+       "2026-11-02"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-180",
+      "p.name": "Ifosfamide",
+      "p.generic": "Ifosfamide",
+      "p.label_setid": [
+       "ee600728-df69-4e61-9c94-5ef3801b80ad"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2026-10-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-181",
+      "p.name": "Ifosfamide",
+      "p.generic": "Ifosfamide",
+      "p.label_setid": [
+       "ee600728-df69-4e61-9c94-5ef3801b80ad"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2026-10-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-182",
+      "p.name": "daunorubicin hydrochloride",
+      "p.generic": "daunorubicin hydrochloride",
+      "p.label_setid": [
+       "ff6b9bd4-8a9f-400f-a0b9-70e25fa8a28f"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-06-02"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-200",
+      "p.name": "Milrinone Lactate",
+      "p.generic": "Milrinone Lactate",
+      "p.label_setid": [
+       "6c6b69f9-e229-4a93-a108-9eafdab614f0"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-01-17"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-201",
+      "p.name": "Regadenoson",
+      "p.generic": "Regadenoson",
+      "p.label_setid": [
+       "a550b451-fb30-4c1c-a60e-6e40fba20c88"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2022-04-18"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-203",
+      "p.name": "Furosemide",
+      "p.generic": "Furosemide",
+      "p.label_setid": [
+       "3aadaca7-3661-4bfe-87f8-6368e4ab6536",
+       "a2e3c748-28ce-4c50-a182-721912919840",
+       "a2e3c748-28ce-4c50-a182-721912919840"
+      ],
+      "p.label_version": [
+       1,
+       3,
+       6
+      ],
+      "p.label_from": [
+       "2025-11-17",
+       "2022-02-01",
+       "2026-01-16"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2025-04-28",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-204",
+      "p.name": "nicardipine hydrochloride",
+      "p.generic": "nicardipine hydrochloride",
+      "p.label_setid": [
+       "372a4381-7302-4df7-81bb-a9521907f867"
+      ],
+      "p.label_version": [
+       5
+      ],
+      "p.label_from": [
+       "2026-09-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-205",
+      "p.name": "HYDRALAZINE HYDROCHLORIDE",
+      "p.generic": "HYDRALAZINE HYDROCHLORIDE",
+      "p.label_setid": [
+       "f3c806a4-b971-421c-bcb9-9979c6d7aaec"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2026-03-18"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-206",
+      "p.name": "Alprostadil",
+      "p.generic": "Alprostadil",
+      "p.label_setid": [
+       "35d229e1-6947-435c-bf54-bfa09cca7e53"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2024-09-16"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-207",
+      "p.name": "Adenosine",
+      "p.generic": "Adenosine",
+      "p.label_setid": [
+       "b6851256-6cef-4f23-8129-19bb64380cd5"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-04-30"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-208",
+      "p.name": "Adenosine",
+      "p.generic": "Adenosine",
+      "p.label_setid": [
+       "b6851256-6cef-4f23-8129-19bb64380cd5"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-04-30"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-300",
+      "p.name": "Cyanocobalamin",
+      "p.generic": "Cyanocobalamin",
+      "p.label_setid": [
+       "064c6841-3ed2-417f-a77c-a730785b6036",
+       "9c37fd25-2143-410c-8d89-d39aa5c7b453"
+      ],
+      "p.label_version": [
+       1,
+       3
+      ],
+      "p.label_from": [
+       "2025-06-20",
+       "2024-11-27"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-301",
+      "p.name": "Cyanocobalamin",
+      "p.generic": "Cyanocobalamin",
+      "p.label_setid": [
+       "9c37fd25-2143-410c-8d89-d39aa5c7b453"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2024-11-27"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-302",
+      "p.name": "Cyanocobalamin",
+      "p.generic": "Cyanocobalamin",
+      "p.label_setid": [
+       "9c37fd25-2143-410c-8d89-d39aa5c7b453"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2024-11-27"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-400",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "83a59e7d-63e9-4eb8-87f0-52039d6893a5",
+       "83a59e7d-63e9-4eb8-87f0-52039d6893a5"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2021-11-12",
+       "2025-03-31"
+      ],
+      "p.label_to": [
+       "2025-03-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-401",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "7df6c90c-3b55-4bb6-8a72-6e6a6aca4e7c",
+       "7df6c90c-3b55-4bb6-8a72-6e6a6aca4e7c"
+      ],
+      "p.label_version": [
+       6,
+       7
+      ],
+      "p.label_from": [
+       "2021-11-12",
+       "2025-02-14"
+      ],
+      "p.label_to": [
+       "2025-02-14",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-402",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       7,
+       10,
+       12
+      ],
+      "p.label_from": [
+       "2022-01-17",
+       "2024-07-15",
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "2024-05-06",
+       "2025-02-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-403",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       7,
+       10,
+       12
+      ],
+      "p.label_from": [
+       "2022-01-17",
+       "2024-07-15",
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "2024-05-06",
+       "2025-02-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-404",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c",
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       7,
+       10,
+       12
+      ],
+      "p.label_from": [
+       "2022-01-17",
+       "2024-07-15",
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "2024-05-06",
+       "2025-02-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-405",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "ad0f410c-6121-43f9-9844-943472961cb0",
+       "ad0f410c-6121-43f9-9844-943472961cb0"
+      ],
+      "p.label_version": [
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2020-07-28",
+       "2025-04-17"
+      ],
+      "p.label_to": [
+       "2025-04-17",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-406",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "57f1ec87-8a7d-41da-b8b8-9ecc8601c60f",
+       "57f1ec87-8a7d-41da-b8b8-9ecc8601c60f"
+      ],
+      "p.label_version": [
+       6,
+       7
+      ],
+      "p.label_from": [
+       "2020-07-28",
+       "2025-03-24"
+      ],
+      "p.label_to": [
+       "2025-03-24",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-409",
+      "p.name": "Palonosetron Hydrochloride",
+      "p.generic": "Palonosetron Hydrochloride",
+      "p.label_setid": [
+       "11bb07b2-6530-45ab-a916-ba9dd3107fc3"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2023-08-18"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-412",
+      "p.name": "Eptifibatide",
+      "p.generic": "Eptifibatide",
+      "p.label_setid": [
+       "3e7e7cd3-8efa-4d91-a5ab-7fd78b0cc65e"
+      ],
+      "p.label_version": [
+       8
+      ],
+      "p.label_from": [
+       "2024-05-16"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-413",
+      "p.name": "Eptifibatide",
+      "p.generic": "Eptifibatide",
+      "p.label_setid": [
+       "3e7e7cd3-8efa-4d91-a5ab-7fd78b0cc65e"
+      ],
+      "p.label_version": [
+       8
+      ],
+      "p.label_from": [
+       "2024-05-16"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-414",
+      "p.name": "Glycopyrrolate",
+      "p.generic": "Glycopyrrolate",
+      "p.label_setid": [
+       "02f914a8-2356-4525-91ff-cf0c9e41ba23",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       5,
+       8
+      ],
+      "p.label_from": [
+       "2023-01-19",
+       "2021-07-09",
+       "2023-11-16",
+       "2026-10-21"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2023-11-16",
+       "2025-12-16",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-415",
+      "p.name": "Glycopyrrolate",
+      "p.generic": "Glycopyrrolate",
+      "p.label_setid": [
+       "02f914a8-2356-4525-91ff-cf0c9e41ba23",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d",
+       "02541cfd-b209-49b9-a73f-13ef18dce06d"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       5,
+       8
+      ],
+      "p.label_from": [
+       "2023-01-19",
+       "2021-07-09",
+       "2023-11-16",
+       "2026-10-21"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2023-11-16",
+       "2025-12-16",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-426",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "adfc2b23-00a5-4f05-a08b-83087e1e4843",
+       "7d38c307-767f-4c38-ac0e-b8bb62782602",
+       "7d38c307-767f-4c38-ac0e-b8bb62782602",
+       "7d38c307-767f-4c38-ac0e-b8bb62782602"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2024-02-06",
+       "2022-06-30",
+       "2023-11-16",
+       "2024-12-09"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2023-11-16",
+       "2024-12-09",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-427",
+      "p.name": "BIVALIRUDIN",
+      "p.generic": "BIVALIRUDIN",
+      "p.label_setid": [
+       "26fb46f6-0088-42b8-b6f2-c67224776803",
+       "4119b710-ef30-4e3e-b99a-38e42b4b3fca"
+      ],
+      "p.label_version": [
+       1,
+       2
+      ],
+      "p.label_from": [
+       "2024-04-05",
+       "2021-06-10"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-432",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-433",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-434",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-435",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-436",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-437",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-438",
+      "p.name": "Enoxaparin Sodium",
+      "p.generic": "Enoxaparin Sodium",
+      "p.label_setid": [
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d",
+       "b6fb85ab-1fe5-4dd3-a97f-adbed0674f67",
+       "adbba7bb-fa72-4cec-aa69-13965591a45d"
+      ],
+      "p.label_version": [
+       2,
+       3,
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2023-05-29",
+       "2023-05-29",
+       "2026-01-09",
+       "2025-12-19"
+      ],
+      "p.label_to": [
+       "2026-01-09",
+       "2025-12-19",
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-439",
+      "p.name": "Norepinephrine Bitartrate",
+      "p.generic": "Norepinephrine Bitartrate",
+      "p.label_setid": [
+       "53578ac5-b510-4698-a097-f785bfea9fc0",
+       "53578ac5-b510-4698-a097-f785bfea9fc0"
+      ],
+      "p.label_version": [
+       1,
+       2
+      ],
+      "p.label_from": [
+       "2024-06-03",
+       "2024-12-02"
+      ],
+      "p.label_to": [
+       "2024-12-02",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-440",
+      "p.name": "Desmopressin acetate",
+      "p.generic": "Desmopressin acetate",
+      "p.label_setid": [
+       "2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5",
+       "2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5"
+      ],
+      "p.label_version": [
+       1,
+       2
+      ],
+      "p.label_from": [
+       "2024-08-02",
+       "2026-02-16"
+      ],
+      "p.label_to": [
+       "2026-02-16",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-441",
+      "p.name": "Desmopressin acetate",
+      "p.generic": "Desmopressin acetate",
+      "p.label_setid": [
+       "2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5",
+       "2a2a6eba-c5bf-4ee4-bb18-c992ae59dce5"
+      ],
+      "p.label_version": [
+       1,
+       2
+      ],
+      "p.label_from": [
+       "2024-08-02",
+       "2026-02-16"
+      ],
+      "p.label_to": [
+       "2026-02-16",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-449",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       12
+      ],
+      "p.label_from": [
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-450",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       12
+      ],
+      "p.label_from": [
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-451",
+      "p.name": "Heparin Sodium",
+      "p.generic": "Heparin Sodium",
+      "p.label_setid": [
+       "02fb700d-a28c-4d45-b78d-382dc0d5986c"
+      ],
+      "p.label_version": [
+       12
+      ],
+      "p.label_from": [
+       "2025-09-29"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-500",
+      "p.name": "neostigmine methylsulfate",
+      "p.generic": "neostigmine methylsulfate",
+      "p.label_setid": [
+       "5a01a429-a346-4253-8994-b58d34b57974"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2021-04-07"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-501",
+      "p.name": "neostigmine methylsulfate",
+      "p.generic": "neostigmine methylsulfate",
+      "p.label_setid": [
+       "5a01a429-a346-4253-8994-b58d34b57974"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2021-04-07"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-502",
+      "p.name": "Haloperidol Decanoate",
+      "p.generic": "Haloperidol Decanoate",
+      "p.label_setid": [
+       "14f40303-9604-4a30-8e86-8abaeb177ce1",
+       "14f40303-9604-4a30-8e86-8abaeb177ce1"
+      ],
+      "p.label_version": [
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2021-07-29",
+       "2026-04-08"
+      ],
+      "p.label_to": [
+       "2025-04-28",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-503",
+      "p.name": "Haloperidol Decanoate",
+      "p.generic": "Haloperidol Decanoate",
+      "p.label_setid": [
+       "14f40303-9604-4a30-8e86-8abaeb177ce1",
+       "14f40303-9604-4a30-8e86-8abaeb177ce1"
+      ],
+      "p.label_version": [
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2021-07-29",
+       "2026-04-08"
+      ],
+      "p.label_to": [
+       "2025-04-28",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-504",
+      "p.name": "Haloperidol Decanoate",
+      "p.generic": "Haloperidol Decanoate",
+      "p.label_setid": [
+       "14f40303-9604-4a30-8e86-8abaeb177ce1",
+       "14f40303-9604-4a30-8e86-8abaeb177ce1"
+      ],
+      "p.label_version": [
+       4,
+       6
+      ],
+      "p.label_from": [
+       "2021-07-29",
+       "2026-04-08"
+      ],
+      "p.label_to": [
+       "2025-04-28",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-505",
+      "p.name": "DEXMEDETOMIDINE",
+      "p.generic": "DEXMEDETOMIDINE",
+      "p.label_setid": [
+       "8fa36783-b94d-4084-8c41-40ee64192074",
+       "8fa36783-b94d-4084-8c41-40ee64192074"
+      ],
+      "p.label_version": [
+       6,
+       9
+      ],
+      "p.label_from": [
+       "2023-07-14",
+       "2026-08-05"
+      ],
+      "p.label_to": [
+       "2026-08-05",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-554",
+      "p.name": "Ganirelix Acetate",
+      "p.generic": "Ganirelix Acetate",
+      "p.label_setid": [
+       "1f067dfb-f9c7-4020-ab7b-da2ba695ab32",
+       "1f067dfb-f9c7-4020-ab7b-da2ba695ab32",
+       "1f067dfb-f9c7-4020-ab7b-da2ba695ab32"
+      ],
+      "p.label_version": [
+       4,
+       6,
+       7
+      ],
+      "p.label_from": [
+       "2022-06-14",
+       "2023-11-09",
+       "2025-04-17"
+      ],
+      "p.label_to": [
+       "2023-11-09",
+       "2025-04-17",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-555",
+      "p.name": "Fulvestrant",
+      "p.generic": "Fulvestrant",
+      "p.label_setid": [
+       "015fafb6-23f7-4566-9c23-386eee7b035d",
+       "015fafb6-23f7-4566-9c23-386eee7b035d"
+      ],
+      "p.label_version": [
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2021-03-30",
+       "2024-06-27"
+      ],
+      "p.label_to": [
+       "2024-06-27",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-558",
+      "p.name": "Cetrorelix Acetate",
+      "p.generic": "Cetrorelix Acetate",
+      "p.label_setid": [
+       "9b3057ac-6cac-4509-a355-df76247b992c",
+       "9b3057ac-6cac-4509-a355-df76247b992c"
+      ],
+      "p.label_version": [
+       6,
+       8
+      ],
+      "p.label_from": [
+       "2024-04-29",
+       "2026-09-21"
+      ],
+      "p.label_to": [
+       "2024-12-12",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-563",
+      "p.name": "Liraglutide",
+      "p.generic": "liraglutide",
+      "p.label_setid": [
+       "0efc3a89-211a-4496-baab-e8265e07de2b"
+      ],
+      "p.label_version": [
+       9
+      ],
+      "p.label_from": [
+       "2026-07-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-566",
+      "p.name": "Octreotide Acetate",
+      "p.generic": "Octreotide Acetate",
+      "p.label_setid": [
+       "01962c67-e551-47b6-a276-e1ae1860d2a4"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-02-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-567",
+      "p.name": "Octreotide Acetate",
+      "p.generic": "Octreotide Acetate",
+      "p.label_setid": [
+       "01962c67-e551-47b6-a276-e1ae1860d2a4"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-02-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-568",
+      "p.name": "Octreotide Acetate",
+      "p.generic": "Octreotide Acetate",
+      "p.label_setid": [
+       "01962c67-e551-47b6-a276-e1ae1860d2a4"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-02-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-569",
+      "p.name": "Leuprolide Acetate",
+      "p.generic": "Leuprolide Acetate",
+      "p.label_setid": [
+       "d6bd26bd-b8d8-4c5a-bc5c-7b8a1efaa584",
+       "d6bd26bd-b8d8-4c5a-bc5c-7b8a1efaa584"
+      ],
+      "p.label_version": [
+       1,
+       4
+      ],
+      "p.label_from": [
+       "2024-05-15",
+       "2026-06-26"
+      ],
+      "p.label_to": [
+       "2025-09-12",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-600",
+      "p.name": "Pantoprazole Sodium",
+      "p.generic": "Pantoprazole Sodium",
+      "p.label_setid": [
+       "014f9762-6948-46b7-8659-5c89f35ad8bf",
+       "c18aff31-f91e-4b6a-9713-52c9094c6082",
+       "c18aff31-f91e-4b6a-9713-52c9094c6082",
+       "c18aff31-f91e-4b6a-9713-52c9094c6082"
+      ],
+      "p.label_version": [
+       1,
+       4,
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2025-06-30",
+       "2022-09-13",
+       "2023-10-17",
+       "2025-05-14"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "2023-10-17",
+       "2025-05-14",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-700",
+      "p.name": "Rocuronium Bromide",
+      "p.generic": "Rocuronium Bromide",
+      "p.label_setid": [
+       "b23aa80e-2af2-4a66-92ed-b1c8863be704",
+       "b9abaf64-760d-43e0-8669-a9ca70feab11"
+      ],
+      "p.label_version": [
+       1,
+       6
+      ],
+      "p.label_from": [
+       "2026-01-12",
+       "2023-05-11"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-701",
+      "p.name": "Atracurium Besylate",
+      "p.generic": "Atracurium Besylate",
+      "p.label_setid": [
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12",
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2019-10-02",
+       "2024-12-06"
+      ],
+      "p.label_to": [
+       "2024-12-06",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-702",
+      "p.name": "Atracurium Besylate",
+      "p.generic": "Atracurium Besylate",
+      "p.label_setid": [
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12",
+       "efe90ee2-fe9e-421f-9e54-2961085d3b12"
+      ],
+      "p.label_version": [
+       4,
+       5
+      ],
+      "p.label_from": [
+       "2019-10-02",
+       "2024-12-06"
+      ],
+      "p.label_to": [
+       "2024-12-06",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-712",
+      "p.name": "Cisatracurium Besylate",
+      "p.generic": "Cisatracurium Besylate",
+      "p.label_setid": [
+       "1be30efe-4beb-411a-bf82-6e4ea68fd262",
+       "7c8c41b6-d07c-4740-84b7-603289104c59"
+      ],
+      "p.label_version": [
+       1,
+       6
+      ],
+      "p.label_from": [
+       "2023-06-07",
+       "2023-02-17"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-713",
+      "p.name": "Cisatracurium Besylate",
+      "p.generic": "Cisatracurium Besylate",
+      "p.label_setid": [
+       "1be30efe-4beb-411a-bf82-6e4ea68fd262",
+       "7c8c41b6-d07c-4740-84b7-603289104c59"
+      ],
+      "p.label_version": [
+       1,
+       6
+      ],
+      "p.label_from": [
+       "2023-06-07",
+       "2023-02-17"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-714",
+      "p.name": "Cisatracurium Besylate",
+      "p.generic": "Cisatracurium Besylate",
+      "p.label_setid": [
+       "1be30efe-4beb-411a-bf82-6e4ea68fd262",
+       "7c8c41b6-d07c-4740-84b7-603289104c59"
+      ],
+      "p.label_version": [
+       1,
+       6
+      ],
+      "p.label_from": [
+       "2023-06-07",
+       "2023-02-17"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-718",
+      "p.name": "Rocuronium Bromide",
+      "p.generic": "Rocuronium Bromide",
+      "p.label_setid": [
+       "b23aa80e-2af2-4a66-92ed-b1c8863be704",
+       "b9abaf64-760d-43e0-8669-a9ca70feab11"
+      ],
+      "p.label_version": [
+       1,
+       6
+      ],
+      "p.label_from": [
+       "2026-01-12",
+       "2023-05-11"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-719",
+      "p.name": "Succinylcholine Chloride",
+      "p.generic": "Succinylcholine Chloride",
+      "p.label_setid": [
+       "e21bff70-5247-4763-b984-b939eb0a1fc1",
+       "3196be9d-0759-4a20-86a5-7a7b98b97127"
+      ],
+      "p.label_version": [
+       1,
+       8
+      ],
+      "p.label_from": [
+       "2025-11-17",
+       "2023-01-20"
+      ],
+      "p.label_to": [
+       "9999-12-31",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-723",
+      "p.name": "bupivacaine hydrochloride",
+      "p.generic": "bupivacaine hydrochloride",
+      "p.label_setid": [
+       "fe340f98-a0f3-446e-b281-47fd91c1e537"
+      ],
+      "p.label_version": [
+       2
+      ],
+      "p.label_from": [
+       "2023-06-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-726",
+      "p.name": "bupivacaine hydrochloride",
+      "p.generic": "bupivacaine hydrochloride",
+      "p.label_setid": [
+       "fe340f98-a0f3-446e-b281-47fd91c1e537"
+      ],
+      "p.label_version": [
+       2
+      ],
+      "p.label_from": [
+       "2023-06-28"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-729",
+      "p.name": "propofol",
+      "p.generic": "propofol",
+      "p.label_setid": [
+       "548d5192-2e5e-4c1b-8f17-940b6e791ae5"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-15"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-730",
+      "p.name": "propofol",
+      "p.generic": "propofol",
+      "p.label_setid": [
+       "548d5192-2e5e-4c1b-8f17-940b6e791ae5"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-15"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-731",
+      "p.name": "propofol",
+      "p.generic": "propofol",
+      "p.label_setid": [
+       "548d5192-2e5e-4c1b-8f17-940b6e791ae5"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2025-12-15"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-732",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-733",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-734",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-735",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-736",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-737",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-738",
+      "p.name": "Ropivacaine Hydrochloride",
+      "p.generic": "Ropivacaine Hydrochloride",
+      "p.label_setid": [
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3",
+       "d00bfdee-d3e9-4faf-b079-43ac1add51b3"
+      ],
+      "p.label_version": [
+       3,
+       4
+      ],
+      "p.label_from": [
+       "2024-09-06",
+       "2026-11-19"
+      ],
+      "p.label_to": [
+       "2026-11-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-744",
+      "p.name": "Vecuronium Bromide",
+      "p.generic": "Vecuronium Bromide",
+      "p.label_setid": [
+       "53653418-0464-4cd2-a987-3d31be36098f"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-07-02"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-745",
+      "p.name": "Vecuronium Bromide",
+      "p.generic": "Vecuronium Bromide",
+      "p.label_setid": [
+       "53653418-0464-4cd2-a987-3d31be36098f"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2025-07-02"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-802",
+      "p.name": "Doxercalciferol",
+      "p.generic": "Doxercalciferol",
+      "p.label_setid": [
+       "81a30e4b-be74-41d6-8277-b4f0ea5c15bc",
+       "81a30e4b-be74-41d6-8277-b4f0ea5c15bc"
+      ],
+      "p.label_version": [
+       5,
+       6
+      ],
+      "p.label_from": [
+       "2022-03-25",
+       "2024-08-21"
+      ],
+      "p.label_to": [
+       "2024-08-21",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-803",
+      "p.name": "Mycophenolate Mofetil",
+      "p.generic": "Mycophenolate Mofetil",
+      "p.label_setid": [
+       "9650af9b-d36f-4a2f-9647-d0f798933402",
+       "9650af9b-d36f-4a2f-9647-d0f798933402",
+       "9650af9b-d36f-4a2f-9647-d0f798933402"
+      ],
+      "p.label_version": [
+       10,
+       12,
+       15
+      ],
+      "p.label_from": [
+       "2022-12-06",
+       "2023-09-08",
+       "2026-05-28"
+      ],
+      "p.label_to": [
+       "2023-09-08",
+       "2025-12-19",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-804",
+      "p.name": "Thiamine Hydrochloride",
+      "p.generic": "Thiamine Hydrochloride",
+      "p.label_setid": [
+       "3bfe8ac7-9294-4980-9635-90f8e6f6dd8e"
+      ],
+      "p.label_version": [
+       2
+      ],
+      "p.label_from": [
+       "2026-10-12"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-805",
+      "p.name": "Isosulfan Blue",
+      "p.generic": "Isosulfan Blue",
+      "p.label_setid": [
+       "d36ae5af-6351-497a-9151-82bcb2c62fa0"
+      ],
+      "p.label_version": [
+       4
+      ],
+      "p.label_from": [
+       "2021-11-08"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-806",
+      "p.name": "Zoledronic Acid",
+      "p.generic": "Zoledronic Acid",
+      "p.label_setid": [
+       "8aac81ae-f92c-4f0b-b480-44badf72b5f5",
+       "8aac81ae-f92c-4f0b-b480-44badf72b5f5"
+      ],
+      "p.label_version": [
+       1,
+       2
+      ],
+      "p.label_from": [
+       "2023-06-13",
+       "2026-08-25"
+      ],
+      "p.label_to": [
+       "2026-08-25",
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-807",
+      "p.name": "PHENYLEPHRINE HYDROCHLORIDE",
+      "p.generic": "PHENYLEPHRINE HYDROCHLORIDE",
+      "p.label_setid": [
+       "f2096e12-cbeb-4084-9132-17c7ef46b7b9"
+      ],
+      "p.label_version": [
+       5
+      ],
+      "p.label_from": [
+       "2023-06-23"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-808",
+      "p.name": "PHENYLEPHRINE HYDROCHLORIDE",
+      "p.generic": "PHENYLEPHRINE HYDROCHLORIDE",
+      "p.label_setid": [
+       "943638b7-527b-4724-a6b7-2018862396d4"
+      ],
+      "p.label_version": [
+       3
+      ],
+      "p.label_from": [
+       "2020-12-10"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-811",
+      "p.name": "Methylene Blue",
+      "p.generic": "Methylene Blue",
+      "p.label_setid": [
+       "2566ce72-9d19-42e5-80f9-8fc4612b1eff"
+      ],
+      "p.label_version": [
+       8
+      ],
+      "p.label_from": [
+       "2025-02-05"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-815",
+      "p.name": "YUSIMRY",
+      "p.generic": "adalimumab-aqvh",
+      "p.label_setid": [
+       "4cab600d-6950-409f-a6d8-d447da22cd95"
+      ],
+      "p.label_version": [
+       16
+      ],
+      "p.label_from": [
+       "2026-10-14"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-816",
+      "p.name": "YUSIMRY",
+      "p.generic": "adalimumab-aqvh",
+      "p.label_setid": [
+       "4cab600d-6950-409f-a6d8-d447da22cd95"
+      ],
+      "p.label_version": [
+       16
+      ],
+      "p.label_from": [
+       "2026-10-14"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-817",
+      "p.name": "YUSIMRY",
+      "p.generic": "adalimumab-aqvh",
+      "p.label_setid": [
+       "4cab600d-6950-409f-a6d8-d447da22cd95"
+      ],
+      "p.label_version": [
+       16
+      ],
+      "p.label_from": [
+       "2026-10-14"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-818",
+      "p.name": "YUSIMRY",
+      "p.generic": "adalimumab-aqvh",
+      "p.label_setid": [
+       "4cab600d-6950-409f-a6d8-d447da22cd95"
+      ],
+      "p.label_version": [
+       16
+      ],
+      "p.label_from": [
+       "2026-10-14"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-819",
+      "p.name": "CALCITONIN SALMON",
+      "p.generic": "CALCITONIN SALMON",
+      "p.label_setid": [
+       "6a331e80-ef24-4c1e-b970-0a70944c3d3c"
+      ],
+      "p.label_version": [
+       1
+      ],
+      "p.label_from": [
+       "2026-11-16"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-903",
+      "p.name": "Garzulys",
+      "p.generic": "insulin aspart-fsan",
+      "p.label_setid": [
+       "30c64769-d2f7-4604-ac9e-2a6bc09506c9"
+      ],
+      "p.label_version": [
+       9
+      ],
+      "p.label_from": [
+       "2026-08-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-904",
+      "p.name": "Garzulys",
+      "p.generic": "insulin aspart-fsan",
+      "p.label_setid": [
+       "30c64769-d2f7-4604-ac9e-2a6bc09506c9"
+      ],
+      "p.label_version": [
+       9
+      ],
+      "p.label_from": [
+       "2026-08-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     },
+     {
+      "p.id": "71288-909",
+      "p.name": "Insulin Diluting Medium for Garzulys",
+      "p.generic": "water injection",
+      "p.label_setid": [
+       "30c64769-d2f7-4604-ac9e-2a6bc09506c9"
+      ],
+      "p.label_version": [
+       9
+      ],
+      "p.label_from": [
+       "2026-08-04"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ]
+     }
+    ],
+    "rows_sha256": "d918432e6595e243f942bb8c0d7002e7834f33ff947d2e6b55b950c0ed28e99e"
+   },
+   "ms": 48.9,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe product 71288-702 has no MADE_AT links at all. Let me verify by checking all its relationships and confirm the label in force on the date.\n\n",
+   "usage": {
+    "input_tokens": 8424,
+    "output_tokens": 558,
+    "reasoning_tokens_in_output": 348,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.68,
+   "calls": [
+    {
+     "id": "060b185ff",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[r]->(n) RETURN labels(r)[0] AS rel, coalesce(labels(n)[0],'') AS node_label, coalesce(n.id, n.name) AS id, [x IN properties(r) | x] AS props"
+     }
+    },
+    {
+     "id": "3b9aef59f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[r]->(n) RETURN labels(r)[0] AS rel, coalesce(labels(n)[0],'') AS node_label, coalesce(n.id, n.name) AS id, [x IN properties(r) | x] AS props"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[r]->(n) RETURN labels(r)[0] AS rel, coalesce(labels(n)[0],'') AS node_label, coalesce(n.id, n.name) AS id, [x IN properties(r) | x] AS props",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: Type mismatch: expected Node but was Relationship",
+    "rows": []
+   },
+   "ms": 20.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "d.name",
+     "d.form_class",
+     "d.shortage_status",
+     "d.shortage_snapshot"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.id": "ATRACURIUM|INJ",
+      "d.name": "ATRACURIUM",
+      "d.form_class": "INJ",
+      "d.shortage_status": null,
+      "d.shortage_snapshot": "2026-12-09"
+     }
+    ],
+    "rows_sha256": "f71ff16dcba38cb285e739ed3448ac61f2c4312357e0d72f837845d3ed9c3dbc"
+   },
+   "ms": 4.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 9011,
+    "output_tokens": 172,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.41,
+   "calls": [
+    {
+     "id": "aa973cf95",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->() RETURN count(m) AS made_at_count"
+     }
+    },
+    {
+     "id": "fc7a7ba06",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71288-702'})-[o:OTHER_OP]->(s:Site) RETURN o.setid, o.version, o.from, o.to, s.id, s.duns, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->() RETURN count(m) AS made_at_count"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[m:MADE_AT]->() RETURN count(m) AS made_at_count",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "made_at_count"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "made_at_count": 0
+     }
+    ],
+    "rows_sha256": "d6e3c8787ea0f410b3614a9eb21c819114de815aaae03ae705a8f4d59732ef62"
+   },
+   "ms": 11.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71288-702'})-[o:OTHER_OP]->(s:Site) RETURN o.setid, o.version, o.from, o.to, s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71288-702'})-[o:OTHER_OP]->(s:Site) RETURN o.setid, o.version, o.from, o.to, s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.setid",
+     "o.version",
+     "o.from",
+     "o.to",
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI have the evidence I need. Let me confirm the analysis:\n\n- **Product A (71288-702, Meitheal Pharmaceuticals Inc., Atracurium Besylate):** Has version 4 of its label in force on 2023-07-19 (2019-10-02 \u2192 2024-12-06). It has **zero MADE_AT links** (no factory named) \u2014 verified count=0, and also no OTHER_OP links.\n- **Product B (55150-217, Eugia US LLC, Atracurium Besylate):** Has version 5 of its label in force on 2023-07-19 (2022-02-15 \u2192 9999-12-31). It names one factory: EUGIA PHARMA SPECIALITIES LIMITED (DUNS 650498244, IND).\n\nPer the backup verdict rules, the first check is: **UNKNOWN** if the label of A or of B in force on that date names no factory. Since A (71288-702) names no factory on 2023-07-19, the verdict is UNKNOWN.\n\n",
+   "usage": {
+    "input_tokens": 9518,
+    "output_tokens": 1758,
+    "reasoning_tokens_in_output": 1221,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 33.0,
+   "calls": [
+    {
+     "id": "2ce1e4c23",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 55150-217 cannot be treated as an independent backup on 2023-07-19 because the check is indeterminate: product 71288-702 (Meitheal), whose label version 4 was in force on 2023-07-19, names no factory (no MADE_AT link), so the backup verdict is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71288-702",
+       "55150-217"
+      ],
+      "unknown_reason": "The label of current product 71288-702 in force on 2023-07-19 names no factory (no MADE_AT link), so the backup verdict is UNKNOWN per the first check."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 55150-217 cannot be treated as an independent backup on 2023-07-19 because the check is indeterminate: product 71288-702 (Meitheal), whose label version 4 was in force on 2023-07-19, names no factory (no MADE_AT link), so the backup verdict is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71288-702",
+   "55150-217"
+  ],
+  "unknown_reason": "The label of current product 71288-702 in force on 2023-07-19 names no factory (no MADE_AT link), so the backup verdict is UNKNOWN per the first check."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 42968,
+  "output_tokens": 3923,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 1,
+ "qid": "test-B27",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 61.23,
+ "backoff_wait_s": 56.0,
+ "cost_usd": 0.04838359,
+ "score": {
+  "qid": "test-B27",
+  "pattern": "B_backup_verdict",
+  "cluster": "ATRACURIUM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "input_tokens": 42968,
+  "output_tokens": 3923,
+  "cost_usd": 0.04838359,
+  "wall_s": 61.23
+ }
+}

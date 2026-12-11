@@ -1,0 +1,231 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0187-5600 (Bausch Health US LLC). Would product 24208-560 (Bausch & Lomb Incorporated) be an independent backup on 2024-09-26? Give the backup verdict for current product 0187-5600 and candidate 24208-560 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:19:33+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1921,
+    "output_tokens": 1182,
+    "reasoning_tokens_in_output": 1070,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.98,
+   "calls": [
+    {
+     "id": "9faf5c95b",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0187-5600','24208-560')\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0187-5600','24208-560')\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.drug_id, p.labeler_id, l.name AS labeler_name\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0187-5600','24208-560')\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id      name          drug_id  labeler_id                labeler_name\n0  0187-5600  Visudyne  VERTEPORFIN|INJ  L831922468        Bausch Health US LLC\n1  24208-560  Visudyne  VERTEPORFIN|INJ  L196603781  Bausch & Lomb Incorporated\n"
+    ],
+    "rows_sha256": "3be3d00f74aac43b73458a041c5f45a1d0d89fdf6931f4ab11a050eb05c12a59"
+   },
+   "ms": 16.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are Visudyne (VERTEPORFIN|INJ), same drug. Now let me find the factories named on each product's label in force on 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 2327,
+    "output_tokens": 234,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "b741787b8",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\nORDER BY product_id, from_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\nORDER BY product_id, from_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0187-5600','24208-560')\nORDER BY product_id, from_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id     site_id                                 setid  version   from_date     to_date                  ops\n0  0187-5600  S808402890  952f4c80-50b1-4308-9ee6-311ffefb13df       13  2022-05-06  2025-08-25  [manufacture, pack]\n1  0187-5600  S832394733  952f4c80-50b1-4308-9ee6-311ffefb13df       13  2022-05-06  2025-08-25  [manufacture, pack]\n2  0187-5600  S832394733  952f4c80-50b1-4308-9ee6-311ffefb13df       15  2025-09-11  9999-12-31        [manufacture]\n3  24208-560  S832394733  2f0a34ce-3c57-4ac8-b28e-512be807272f        5  2023-06-05  9999-12-31  [manufacture, pack]\n"
+    ],
+    "rows_sha256": "e34c28d9ab10fa6817176211d5aeb72c1ab305312ca28c39cc0b3064235190e7"
+   },
+   "ms": 21.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nFor 2024-09-26: the label valid for 0187-5600 is version 13 (2022-05-06 \u2192 2025-08-25), and the factories are S808402890 and S832394733. The label valid for 24208-560 is version 5 (from 2023-06-05 onward, current), and the factory is S832394733. The two share S832394733. Let me try fetching the site's DUNS for reference.\n\n",
+   "usage": {
+    "input_tokens": 3062,
+    "output_tokens": 856,
+    "reasoning_tokens_in_output": 568,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "c158d8dc7",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S808402890','S832394733')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S808402890','S832394733')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S808402890','S832394733')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "           id       duns                          name country      reg_id   reg_duns                      reg_name\n0  S832394733  832394733  Alcami Carolinas Corporation     USA  R831351445  831351445  Alcami Carolinas Corporation\n1  S808402890  808402890      Par Sterile Products LLC                 NaN        NaN                           NaN\n"
+    ],
+    "rows_sha256": "c8889a89600b1caca42e6bc3aeca1b4ebfe2bbdf2b554641e3a28dbb8ee185a1"
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth labels list a factory, and the two share factory Alcami Carolinas Corporation (DUNS 832394733):\n- 0187-5600 (label v13, effective 2022-05-06 \u2192 2025-08-25): S808402890 (Par Sterile Products LLC), S832394733 (Alcami Carolinas Corporation)\n- 24208-560 (label v5, from 2023-06-05 \u2192 current): S832394733 (Alcami Carolinas Corporation)\n\nSince they share the same factory, the verdict is **SAME_PLANT**, and therefore 24208-560 **cannot** be used as an independent backup for 0187-5600 as of 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 3670,
+    "output_tokens": 723,
+    "reasoning_tokens_in_output": 217,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.83,
+   "calls": [
+    {
+     "id": "92c54af12",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 24208-560 would not be an independent backup for 0187-5600 on 2024-09-26. The verdict is SAME_PLANT: on that date (0187-5600's label v13, 2022-05-06 to 2025-08-25; 24208-560's label v5, from 2023-06-05) both labels list Alcami Carolinas Corporation (site S832394733, DUNS 832394733) as a factory, so the two products share a factory.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "832394733"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "832394733",
+       "808402890"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 24208-560 would not be an independent backup for 0187-5600 on 2024-09-26. The verdict is SAME_PLANT: on that date (0187-5600's label v13, 2022-05-06 to 2025-08-25; 24208-560's label v5, from 2023-06-05) both labels list Alcami Carolinas Corporation (site S832394733, DUNS 832394733) as a factory, so the two products share a factory.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "832394733"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "832394733",
+   "808402890"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10980,
+  "output_tokens": 2995,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.96,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.01533275,
+ "score": {
+  "qid": "test-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "VERTEPORFIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10980,
+  "output_tokens": 2995,
+  "cost_usd": 0.01533275,
+  "wall_s": 11.96
+ }
+}

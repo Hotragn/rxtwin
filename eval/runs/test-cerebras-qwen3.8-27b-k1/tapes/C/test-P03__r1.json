@@ -1,0 +1,157 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 542977621 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:21:40+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 302,
+    "reasoning_tokens_in_output": 137,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "931a90cd0",
+     "name": "run_python",
+     "args": {
+      "code": "today = '2026-12-10'\nq = f\"\"\"\nSELECT p.id, p.name, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '542977621'\n  AND m.from_date <= {today!r}\n  AND {today!r} < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "today = '2026-12-10'\nq = f\"\"\"\nSELECT p.id, p.name, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '542977621'\n  AND m.from_date <= {today!r}\n  AND {today!r} < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "today = '2026-12-10'\nq = f\"\"\"\nSELECT p.id, p.name, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nJOIN product p ON m.product_id = p.id\nWHERE s.duns = '542977621'\n  AND m.from_date <= {today!r}\n  AND {today!r} < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(len(df))\nprint(df.to_string())"
+    },
+    "rows": [
+     "4\n           id               name       duns                                         site_name  version   from_date     to_date\n0   70095-080  ERIBULIN MESYLATE  542977621  Chia Tai Tianqing Pharmaceutical Group Co., Ltd.        2  2026-11-09  9999-12-31\n1  71731-4171  Eribulin Mesylate  542977621  Chia Tai Tianqing Pharmaceutical Group Co., Ltd.        1  2025-03-17  9999-12-31\n2  71731-5111      FOSAPREPITANT  542977621  Chia Tai Tianqing Pharmaceutical Group Co., Ltd.        5  2025-12-29  9999-12-31\n3  71731-6121        Fulvestrant  542977621  Chia Tai Tianqing Pharmaceutical Group Co., Ltd.        7  2026-12-01  9999-12-31\n"
+    ],
+    "rows_sha256": "e186bf759a6219a5292a1b645dc86ff194d778c29a6432b65777a4deacf5ac4f"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nI found 4 products whose labels in force today name the plant with DUNS 542977621 (Chia Tai Tianqing Pharmaceutical Group Co., Ltd.) as a factory.\n\n",
+   "usage": {
+    "input_tokens": 2557,
+    "output_tokens": 421,
+    "reasoning_tokens_in_output": 151,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "a8347ff26",
+     "name": "submit_answer",
+     "args": {
+      "answer": "70095-080, 71731-4171, 71731-5111, 71731-6121",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "70095-080",
+       "71731-4171",
+       "71731-5111",
+       "71731-6121"
+      ],
+      "count": 4,
+      "cited_keys": [
+       "70095-080",
+       "71731-4171",
+       "71731-5111",
+       "71731-6121"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "70095-080, 71731-4171, 71731-5111, 71731-6121",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "70095-080",
+   "71731-4171",
+   "71731-5111",
+   "71731-6121"
+  ],
+  "count": 4,
+  "cited_keys": [
+   "70095-080",
+   "71731-4171",
+   "71731-5111",
+   "71731-6121"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4406,
+  "output_tokens": 723,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-P03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.03,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.005439209999999999,
+ "score": {
+  "qid": "test-P03",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S542977621",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4406,
+  "output_tokens": 723,
+  "cost_usd": 0.005439209999999999,
+  "wall_s": 1.03
+ }
+}

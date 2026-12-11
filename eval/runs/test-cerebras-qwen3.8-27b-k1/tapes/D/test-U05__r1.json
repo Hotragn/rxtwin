@@ -1,0 +1,621 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7049 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:59:07+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2440,
+    "output_tokens": 161,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.3,
+   "calls": [
+    {
+     "id": "4a8345ae3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[:MADE_AT {from: f, to: t}]->(s:Site) WHERE date('2026-12-10') >= f AND date('2026-12-10') < t RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, f AS from_date, t AS to_date ORDER BY s.id;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[:MADE_AT {from: f, to: t}]->(s:Site) WHERE date('2026-12-10') >= f AND date('2026-12-10') < t RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, f AS from_date, t AS to_date ORDER BY s.id;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[:MADE_AT {from: f, to: t}]->(s:Site) WHERE date('2026-12-10') >= f AND date('2026-12-10') < t RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, f AS from_date, t AS to_date ORDER BY s.id;",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'f' not defined",
+    "rows": []
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2756,
+    "output_tokens": 168,
+    "reasoning_tokens_in_output": 33,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.3,
+   "calls": [
+    {
+     "id": "5adf3c0c5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, r.from AS from_date, r.to AS to_date ORDER BY s.id;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, r.from AS from_date, r.to AS to_date ORDER BY s.id;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) WHERE date('2026-12-10') >= r.from AND date('2026-12-10') < r.to RETURN p.id AS ndc, p.name AS product, s.id AS site_duns, s.name AS site_name, r.from AS from_date, r.to AS to_date ORDER BY s.id;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "product",
+     "site_duns",
+     "site_name",
+     "from_date",
+     "to_date"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 20.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3144,
+    "output_tokens": 188,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "e04fe02a1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7049' AND (p.id CONTAINS '71872' OR p.id CONTAINS '72-7') RETURN p.id, p.name, p.generic LIMIT 20;"
+     }
+    },
+    {
+     "id": "8feb2a50e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.id, p.name, p.generic, p.setid;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7049' AND (p.id CONTAINS '71872' OR p.id CONTAINS '72-7') RETURN p.id, p.name, p.generic LIMIT 20;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id CONTAINS '7049' AND (p.id CONTAINS '71872' OR p.id CONTAINS '72-7') RETURN p.id, p.name, p.generic LIMIT 20;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71872-7049",
+      "p.name": "Esmolol Hydrochloride",
+      "p.generic": "Esmolol Hydrochloride"
+     }
+    ],
+    "rows_sha256": "bebd483c2ba6f6d6da8e6557a54e6e8af37850752b0d48e853aba5470565df03"
+   },
+   "ms": 82.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.id, p.name, p.generic, p.setid;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'}) RETURN p.id, p.name, p.generic, p.setid;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.setid"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "71872-7049",
+      "p.name": "Esmolol Hydrochloride",
+      "p.generic": "Esmolol Hydrochloride",
+      "p.setid": "6bb9921c-a0f9-309f-e053-2a91aa0a1e5e"
+     }
+    ],
+    "rows_sha256": "13823df0b058da69ff97db40787e2434d4c824f751b537b04fed2260e1c9ce24"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3763,
+    "output_tokens": 127,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.5,
+   "calls": [
+    {
+     "id": "c725d71f8",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name, labels(r) LIMIT 50;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name, labels(r) LIMIT 50;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name, labels(r) LIMIT 50;",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: Type mismatch: expected Node but was Relationship",
+    "rows": []
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3986,
+    "output_tokens": 124,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "abdd62973",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name LIMIT 50;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name LIMIT 50;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:MADE_AT]->(s:Site) RETURN r.setid, r.version, r.from, r.to, s.id AS duns, s.name LIMIT 50;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to",
+     "duns",
+     "s.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 12.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4279,
+    "output_tokens": 98,
+    "reasoning_tokens_in_output": 21,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "dc912543f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r]->(s) RETURN type(r) AS reltype, s.id AS target, s.name AS name LIMIT 100;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r]->(s) RETURN type(r) AS reltype, s.id AS target, s.name AS name LIMIT 100;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r]->(s) RETURN type(r) AS reltype, s.id AS target, s.name AS name LIMIT 100;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reltype",
+     "target",
+     "name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "reltype": "IS",
+      "target": "ESMOLOL|INJ",
+      "name": "ESMOLOL"
+     },
+     {
+      "reltype": "OTHER_OP",
+      "target": "S601458529",
+      "name": "Medical Purchasing Solutions, LLC"
+     }
+    ],
+    "rows_sha256": "b0a31275399133caeb47a8ee144d44a23faf39f185b69cdaca28625928be4faf"
+   },
+   "ms": 6.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4596,
+    "output_tokens": 231,
+    "reasoning_tokens_in_output": 82,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.43,
+   "calls": [
+    {
+     "id": "bc20f440a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (x)-[r]->(p:Product {id: '71872-7049'}) RETURN type(r) AS reltype, x.id AS source, x.name AS name, properties(r) LIMIT 100;"
+     }
+    },
+    {
+     "id": "5daab3c20",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7049'}) RETURN l.id, l.name, l.duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (x)-[r]->(p:Product {id: '71872-7049'}) RETURN type(r) AS reltype, x.id AS source, x.name AS name, properties(r) LIMIT 100;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (x)-[r]->(p:Product {id: '71872-7049'}) RETURN type(r) AS reltype, x.id AS source, x.name AS name, properties(r) LIMIT 100;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reltype",
+     "source",
+     "name",
+     "properties(r)"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "reltype": "LABELS",
+      "source": "L601458529",
+      "name": "Medical Purchasing Solutions, LLC",
+      "properties(r)": {}
+     }
+    ],
+    "rows_sha256": "5664b4a693bb2808a327d8374debfa1e41c30a27723c4e8f069019f529b5eedb"
+   },
+   "ms": 12.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7049'}) RETURN l.id, l.name, l.duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '71872-7049'}) RETURN l.id, l.name, l.duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L601458529",
+      "l.name": "Medical Purchasing Solutions, LLC",
+      "l.duns": "601458529"
+     }
+    ],
+    "rows_sha256": "8699372889c7dfb1aa1fa89478a38ea24d727f739ab1294e345f2a86dc00c472"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5187,
+    "output_tokens": 417,
+    "reasoning_tokens_in_output": 272,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.64,
+   "calls": [
+    {
+     "id": "61cb7f2cb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s) RETURN properties(r), s.id, s.name, s.country;"
+     }
+    },
+    {
+     "id": "5368a534c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '71872-7049'})-[:MADE_AT {from: f, to: t}]->(s:Site) WITH count(*) AS c RETURN c;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s) RETURN properties(r), s.id, s.name, s.country;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '71872-7049'})-[r:OTHER_OP]->(s) RETURN properties(r), s.id, s.name, s.country;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "properties(r)",
+     "s.id",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "properties(r)": {
+       "from": "2023-05-31",
+       "ops": [
+        "repack"
+       ],
+       "setid": "6bb9921c-a0f9-309f-e053-2a91aa0a1e5e",
+       "to": "9999-12-31",
+       "version": 3
+      },
+      "s.id": "S601458529",
+      "s.name": "Medical Purchasing Solutions, LLC",
+      "s.country": "USA"
+     }
+    ],
+    "rows_sha256": "4a3856db15c4db7a1e4965a676a917c3546afcc27b287a52ee60e0a9e892cfd2"
+   },
+   "ms": 8.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '71872-7049'})-[:MADE_AT {from: f, to: t}]->(s:Site) WITH count(*) AS c RETURN c;"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5653,
+    "output_tokens": 1020,
+    "reasoning_tokens_in_output": 794,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.89,
+   "calls": [
+    {
+     "id": "7b97942a1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today for 71872-7049 (Esmolol Hydrochloride, label v3, in force 2023-05-31 to 9999-12-31) names no factory. Its only site, Medical Purchasing Solutions, LLC (DUNS 601458529), is named only for a \"repack\" operation (OTHER_OP), which is not a manufacture operation, so no factory DUNS numbers apply.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "71872-7049",
+       "601458529"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today for 71872-7049 (Esmolol Hydrochloride, label v3, in force 2023-05-31 to 9999-12-31) names no factory. Its only site, Medical Purchasing Solutions, LLC (DUNS 601458529), is named only for a \"repack\" operation (OTHER_OP), which is not a manufacture operation, so no factory DUNS numbers apply.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "71872-7049",
+   "601458529"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 35804,
+  "output_tokens": 2534,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 2,
+ "qid": "test-U05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 33.3,
+ "backoff_wait_s": 29.0,
+ "cost_usd": 0.03922162,
+ "score": {
+  "qid": "test-U05",
+  "pattern": "U_abstain",
+  "cluster": "ESMOLOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 10,
+  "tool_errors": 2,
+  "input_tokens": 35804,
+  "output_tokens": 2534,
+  "cost_usd": 0.03922162,
+  "wall_s": 33.3
+ }
+}

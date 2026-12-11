@@ -1,0 +1,147 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 0517-6560? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:04:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 199,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "b6c794ea2",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\ndf = pd.read_sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\", con=pd.io.sql.pandasSQL_builder if False else None) if False else None\nimport duckdb\nres = duckdb.sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\").df()\nprint(res)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\ndf = pd.read_sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\", con=pd.io.sql.pandasSQL_builder if False else None) if False else None\nimport duckdb\nres = duckdb.sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\").df()\nprint(res)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\ndf = pd.read_sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\", con=pd.io.sql.pandasSQL_builder if False else None) if False else None\nimport duckdb\nres = duckdb.sql(\"SELECT p.id, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns FROM product p JOIN labeler l ON p.labeler_id = l.id WHERE p.id = '0517-6560'\").df()\nprint(res)"
+    },
+    "rows": [
+     "          id            name  labeler_id           labeler_name       duns\n0  0517-6560  Selenious Acid  L002033710  American Regent, Inc.  002033710\n"
+    ],
+    "rows_sha256": "f25d4cbba0ae634354ef8ba617fc27e5de1880ed6484e95509cfcf7fb8585518"
+   },
+   "ms": 10.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2336,
+    "output_tokens": 208,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.67,
+   "calls": [
+    {
+     "id": "546d0828e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 0517-6560 (Selenious Acid) is American Regent, Inc., with DUNS number 002033710.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "American Regent, Inc.",
+       "002033710"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "002033710"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 0517-6560 (Selenious Acid) is American Regent, Inc., with DUNS number 002033710.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "American Regent, Inc.",
+   "002033710"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "002033710"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4181,
+  "output_tokens": 407,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL10",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.15,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.00474562,
+ "score": {
+  "qid": "test-KL10",
+  "pattern": "K_lookup",
+  "cluster": "SELENIUM|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4181,
+  "output_tokens": 407,
+  "cost_usd": 0.00474562,
+  "wall_s": 10.15
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "tape_version": 1,
+ "question": "On 2018-11-21, which factories did the label of product 67184-1005 (Qilu Pharmaceutical Co., Ltd.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:02:53+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1869,
+    "output_tokens": 288,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "1be7ba1eb",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler_name, p.setid\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '67184-1005'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler_name, p.setid\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '67184-1005'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler_name, p.setid\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '67184-1005'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "           id                name             generic                   labeler_name                                 setid\n0  67184-1005  Ceftriaxone Sodium  Ceftriaxone Sodium  Qilu Pharmaceutical Co., Ltd.  4cdf0743-c62b-4969-b9c9-4c6400644f6c\n"
+    ],
+    "rows_sha256": "062dfbc5776e402432fa77891f6a3933f8af668dfb98e44779434e259fd5df9e"
+   },
+   "ms": 11.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2234,
+    "output_tokens": 193,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.4,
+   "calls": [
+    {
+     "id": "1547c3fc2",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\n  AND m.from_date <= '2018-11-21' AND m.to_date > '2018-11-21'\nORDER BY s.duns, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\n  AND m.from_date <= '2018-11-21' AND m.to_date > '2018-11-21'\nORDER BY s.duns, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\n  AND m.from_date <= '2018-11-21' AND m.to_date > '2018-11-21'\nORDER BY s.duns, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   product_id     site_id       duns                                           site_name  version   from_date     to_date                                   ops\n0  67184-1005  S421279342  421279342  Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)        2  2018-11-21  2025-11-17  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "08d15f71add7ffe04df59462c7dbbd5c865145b384246977d7cfee53d1c8f9c7"
+   },
+   "ms": 21.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2742,
+    "output_tokens": 273,
+    "reasoning_tokens_in_output": 143,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.82,
+   "calls": [
+    {
+     "id": "a073c1eb0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# sanity: list all made_at links for this product to see the history\nq = \"\"\"\nSELECT m.version, m.from_date, m.to_date, s.duns, s.name, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\nORDER BY m.from_date, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# sanity: list all made_at links for this product to see the history\nq = \"\"\"\nSELECT m.version, m.from_date, m.to_date, s.duns, s.name, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\nORDER BY m.from_date, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# sanity: list all made_at links for this product to see the history\nq = \"\"\"\nSELECT m.version, m.from_date, m.to_date, s.duns, s.name, m.ops\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id = '67184-1005'\nORDER BY m.from_date, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   version   from_date     to_date       duns                                                name                                   ops\n0        2  2018-11-21  2025-11-17  421279342  Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)  [analysis, label, manufacture, pack]\n1        4  2026-02-06  9999-12-31  421279342  Qilu Pharmaceutical Co., Ltd.(High Tech Zone Site)  [analysis, label, manufacture, pack]\n2        4  2026-02-06  9999-12-31  527271779           Qilu Antibiotics Pharmaceutical Co., Ltd.  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "222073437a659f71f74cb21af22bd35bf2dfcd1a81a9b2436ffa1870f9350b36"
+   },
+   "ms": 10.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label version effective 2018-11-21 \u2192 2025-11-17 (version 2) lists exactly one factory with a manufacturing operation:\n\n- **421279342** \u2014 Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site)\n\n",
+   "usage": {
+    "input_tokens": 3282,
+    "output_tokens": 384,
+    "reasoning_tokens_in_output": 114,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.63,
+   "calls": [
+    {
+     "id": "6be700c9b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2018-11-21 the label of product 67184-1005 (version in force 2018-11-21 to 2025-11-17) named one factory, with a manufacture operation: Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site), DUNS 421279342.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "421279342"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "421279342"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2018-11-21 the label of product 67184-1005 (version in force 2018-11-21 to 2025-11-17) named one factory, with a manufacture operation: Qilu Pharmaceutical Co., Ltd. (High Tech Zone Site), DUNS 421279342.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "421279342"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "421279342"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10127,
+  "output_tokens": 1138,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-H01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 30.47,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.011721349999999998,
+ "score": {
+  "qid": "test-H01",
+  "pattern": "H_dated_label",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10127,
+  "output_tokens": 1138,
+  "cost_usd": 0.011721349999999998,
+  "wall_s": 30.47
+ }
+}

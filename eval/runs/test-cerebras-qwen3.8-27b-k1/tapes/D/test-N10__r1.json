@@ -1,0 +1,1161 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0009-5181 (Pharmacia & Upjohn Company LLC). Today, name the nearest independent source for 0009-5181. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:41:33+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2470,
+    "output_tokens": 854,
+    "reasoning_tokens_in_output": 749,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.7,
+   "calls": [
+    {
+     "id": "3f4ab0a0e",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 100
+     }
+    },
+    {
+     "id": "3ee747b3e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0009-5181'})-[l:LABELS|IS]->(x) RETURN p.id, p.name, p.generic, labels(x), x.name, x.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 100
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 100
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 34.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0009-5181'})-[l:LABELS|IS]->(x) RETURN p.id, p.name, p.generic, labels(x), x.name, x.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0009-5181'})-[l:LABELS|IS]->(x) RETURN p.id, p.name, p.generic, labels(x), x.name, x.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "labels(x)",
+     "x.name",
+     "x.id"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0009-5181",
+      "p.name": "Caverject Impulse",
+      "p.generic": "Alprostadil",
+      "labels(x)": [
+       "Drug"
+      ],
+      "x.name": "ALPROSTADIL",
+      "x.id": "ALPROSTADIL|INJ"
+     }
+    ],
+    "rows_sha256": "fa9dca467b991b560a8a59b551119e37efb6f881001924242ad67a6e6dc6047e"
+   },
+   "ms": 6.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3764,
+    "output_tokens": 298,
+    "reasoning_tokens_in_output": 88,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.51,
+   "calls": [
+    {
+     "id": "55d9b9905",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0009-5181'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r) RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops, r.name, r.duns, r.masked"
+     }
+    },
+    {
+     "id": "bdbc1a43d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ALPROSTADIL|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN d.id, o.id, o.name, o.form_class"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0009-5181'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r) RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops, r.name, r.duns, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0009-5181'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r) RETURN s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops, r.name, r.duns, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.ops",
+     "r.name",
+     "r.duns",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S370156507",
+      "s.duns": "370156507",
+      "s.name": "Pfizer Manufacturing Belgium NV",
+      "s.country": "BEL",
+      "m.setid": "4dec1dbd-c63b-4a1b-81cb-c8d29696cc40",
+      "m.version": 16,
+      "m.ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ],
+      "r.name": "Pfizer Inc",
+      "r.duns": "113480771",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "9bc5068fb453b7de56e52538e04693d110e4389eb486ee7eb96de0214d48a073"
+   },
+   "ms": 9.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ALPROSTADIL|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN d.id, o.id, o.name, o.form_class"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ALPROSTADIL|INJ'})-[:SUBSTITUTE*1]-(o:Drug) RETURN d.id, o.id, o.name, o.form_class",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "o.id",
+     "o.name",
+     "o.form_class"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "d.id": "ALPROSTADIL|INJ",
+      "o.id": "SILDENAFIL|INJ",
+      "o.name": "SILDENAFIL",
+      "o.form_class": "INJ"
+     },
+     {
+      "d.id": "ALPROSTADIL|INJ",
+      "o.id": "PAPAVERINE|INJ",
+      "o.name": "PAPAVERINE",
+      "o.form_class": "INJ"
+     },
+     {
+      "d.id": "ALPROSTADIL|INJ",
+      "o.id": "APOMORPHINE|INJ",
+      "o.name": "APOMORPHINE",
+      "o.form_class": "INJ"
+     }
+    ],
+    "rows_sha256": "f973dfb3f290836fb8fead6ecf55a8b0855cc8c6b1c3eb22af7ee6efac1f9730"
+   },
+   "ms": 4.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4706,
+    "output_tokens": 1430,
+    "reasoning_tokens_in_output": 1252,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.18,
+   "calls": [
+    {
+     "id": "9129ca74a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event) RETURN e.id, e.name, e.date"
+     }
+    },
+    {
+     "id": "97690708a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name"
+     }
+    },
+    {
+     "id": "6988e5502",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) RETURN p.id, p.name, l.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event) RETURN e.id, e.name, e.date"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event) RETURN e.id, e.name, e.date",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19"
+     }
+    ],
+    "rows_sha256": "cc3d23230d4fa06724d69e11ce877eb295094e96019528246e7412cae0cd3fe1"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "h.from",
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26",
+      "h.from": "2024-09-26",
+      "s.id": "S059140764",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19",
+      "h.from": "2023-07-19",
+      "s.id": "S093132819",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "dd41849d0b38d5632b737904b4cd5177fa593768be58574fb2e6e79176cccc34"
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) RETURN p.id, p.name, l.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) RETURN p.id, p.name, l.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.name"
+    ],
+    "row_count": 10,
+    "rows": [
+     {
+      "p.id": "71288-206",
+      "p.name": "Alprostadil",
+      "l.name": "Meitheal Pharmaceuticals Inc."
+     },
+     {
+      "p.id": "52244-040",
+      "p.name": "Edex",
+      "l.name": "Endo USA, Inc."
+     },
+     {
+      "p.id": "52244-020",
+      "p.name": "Edex",
+      "l.name": "Endo USA, Inc."
+     },
+     {
+      "p.id": "52244-010",
+      "p.name": "Edex",
+      "l.name": "Endo USA, Inc."
+     },
+     {
+      "p.id": "0009-7686",
+      "p.name": "Caverject",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "p.id": "0009-5182",
+      "p.name": "Caverject Impulse",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "p.id": "0009-5181",
+      "p.name": "Caverject Impulse",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "p.id": "0009-3701",
+      "p.name": "Caverject",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "p.id": "0009-3169",
+      "p.name": "PROSTIN VR PEDIATRIC",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     },
+     {
+      "p.id": "0009-0215",
+      "p.name": "PROSTIN VR PEDIATRIC",
+      "l.name": "Pharmacia & Upjohn Company LLC"
+     }
+    ],
+    "rows_sha256": "f82d7142058ebd9d4ca4a86f4d78374a5d7f19f45ea5e9ae5d224d704c7f1f91"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6073,
+    "output_tokens": 1682,
+    "reasoning_tokens_in_output": 1529,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.22,
+   "calls": [
+    {
+     "id": "4337d9f97",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id <> '0009-5181' OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops ORDER BY p.id, s.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id <> '0009-5181' OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops ORDER BY p.id, s.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id <> '0009-5181' OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN p.id, s.id, s.duns, s.name, s.country, m.setid, m.version, m.ops ORDER BY p.id, s.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.ops"
+    ],
+    "row_count": 9,
+    "rows": [
+     {
+      "p.id": "0009-0215",
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "m.setid": "930f8c02-46a8-4cff-a484-660468ab23c3",
+      "m.version": 5,
+      "m.ops": [
+       "analysis",
+       "api manufacture",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "p.id": "0009-3169",
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "m.setid": "dea460fa-d05e-4191-8461-f185a711ad89",
+      "m.version": 13,
+      "m.ops": [
+       "analysis",
+       "api manufacture",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "p.id": "0009-3701",
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "m.setid": "a295fc1e-d82c-4f44-bc2d-a552bf594c98",
+      "m.version": 19,
+      "m.ops": [
+       "analysis",
+       "api manufacture",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "p.id": "0009-5182",
+      "s.id": "S370156507",
+      "s.duns": "370156507",
+      "s.name": "Pfizer Manufacturing Belgium NV",
+      "s.country": "BEL",
+      "m.setid": "4dec1dbd-c63b-4a1b-81cb-c8d29696cc40",
+      "m.version": 16,
+      "m.ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "p.id": "0009-7686",
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "m.setid": "a295fc1e-d82c-4f44-bc2d-a552bf594c98",
+      "m.version": 19,
+      "m.ops": [
+       "analysis",
+       "api manufacture",
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "p.id": "52244-010",
+      "s.id": null,
+      "s.duns": null,
+      "s.name": null,
+      "s.country": null,
+      "m.setid": null,
+      "m.version": null,
+      "m.ops": null
+     },
+     {
+      "p.id": "52244-020",
+      "s.id": null,
+      "s.duns": null,
+      "s.name": null,
+      "s.country": null,
+      "m.setid": null,
+      "m.version": null,
+      "m.ops": null
+     },
+     {
+      "p.id": "52244-040",
+      "s.id": null,
+      "s.duns": null,
+      "s.name": null,
+      "s.country": null,
+      "m.setid": null,
+      "m.version": null,
+      "m.ops": null
+     },
+     {
+      "p.id": "71288-206",
+      "s.id": null,
+      "s.duns": null,
+      "s.name": null,
+      "s.country": null,
+      "m.setid": null,
+      "m.version": null,
+      "m.ops": null
+     }
+    ],
+    "rows_sha256": "def7a5e73e318f39ddb4613a2e52567869fb9a68d5913c4f9d14a6d8f30d41a3"
+   },
+   "ms": 8.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7410,
+    "output_tokens": 2161,
+    "reasoning_tokens_in_output": 1943,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.36,
+   "calls": [
+    {
+     "id": "87f5dcbbf",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r) WHERE s.duns IN ['618054084','370156507'] RETURN s.duns, s.name, r.name, r.duns, r.masked"
+     }
+    },
+    {
+     "id": "16f0b465e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id IN ['0009-0215','0009-3169','0009-3701','0009-7686','0009-5182'] RETURN p.id, p.name, p.dosage_form, p.route, p.marketing_category ORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r) WHERE s.duns IN ['618054084','370156507'] RETURN s.duns, s.name, r.name, r.duns, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r) WHERE s.duns IN ['618054084','370156507'] RETURN s.duns, s.name, r.name, r.duns, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "r.name",
+     "r.duns",
+     "r.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "370156507",
+      "s.name": "Pfizer Manufacturing Belgium NV",
+      "r.name": "Pfizer Inc",
+      "r.duns": "113480771",
+      "r.masked": false
+     },
+     {
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "r.name": "Pfizer Inc",
+      "r.duns": "113480771",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "5c8d53ce777d18e0a255e3aec26fe3304a9060d3bb93c66b1d42cf4b4900433e"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id IN ['0009-0215','0009-3169','0009-3701','0009-7686','0009-5182'] RETURN p.id, p.name, p.dosage_form, p.route, p.marketing_category ORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ALPROSTADIL|INJ'}) WHERE p.id IN ['0009-0215','0009-3169','0009-3701','0009-7686','0009-5182'] RETURN p.id, p.name, p.dosage_form, p.route, p.marketing_category ORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.dosage_form",
+     "p.route",
+     "p.marketing_category"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "p.id": "0009-0215",
+      "p.name": "PROSTIN VR PEDIATRIC",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "INTRAVASCULAR",
+       "INTRAVENOUS"
+      ],
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0009-3169",
+      "p.name": "PROSTIN VR PEDIATRIC",
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.route": [
+       "INTRAVASCULAR",
+       "INTRAVENOUS"
+      ],
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0009-3701",
+      "p.name": "Caverject",
+      "p.dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "p.route": [
+       "INTRACAVERNOUS"
+      ],
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0009-5182",
+      "p.name": "Caverject Impulse",
+      "p.dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "p.route": [
+       "INTRACAVERNOUS"
+      ],
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0009-7686",
+      "p.name": "Caverject",
+      "p.dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "p.route": [
+       "INTRACAVERNOUS"
+      ],
+      "p.marketing_category": "NDA"
+     }
+    ],
+    "rows_sha256": "2b5d1284425ef004ec74b8f390dd7e8a907fecc6e4afc17d923aa570e491f378"
+   },
+   "ms": 2.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8541,
+    "output_tokens": 1386,
+    "reasoning_tokens_in_output": 1297,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.95,
+   "calls": [
+    {
+     "id": "1e9eeef39",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['SILDENAFIL|INJ','PAPAVERINE|INJ','APOMORPHINE|INJ'] RETURN d.id, p.id, p.name ORDER BY d.id, p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['SILDENAFIL|INJ','PAPAVERINE|INJ','APOMORPHINE|INJ'] RETURN d.id, p.id, p.name ORDER BY d.id, p.id"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI ran out of query budget before I could check the second tier (substitute drugs), so I can complete the first tier's analysis but cannot confirm the final answer:\n\n**What I established:**\n- Today's (2026-12-10) label for **0009-5181 (Caverject Impulse, ALPROSTADIL|INJ)** names exactly one factory: **S370156507 \u2013 Pfizer Manufacturing Belgium NV** (DUNS 370156507), registered by **Pfizer Inc** (DUNS 113480771).\n- Same-drug products (none qualifies as independent):\n  - **0009-5182** (Caverject Impulse): factory S370156507 \u2014 same plant as P \u2192 excluded.\n  - **0009-0215, 0009-3169, 0009-3701, 0009-7686** (Prostin VR / Caverject): all made at S618054084 (Pharmacia & Upjohn Company LLC, USA), which is registered by **Pfizer Inc** (113480771) \u2014 the registrant of P's factory \u2192 excluded.\n  - **52244-010 / 52244-020 / 52244-040 (Edex)** and **71288-206**: no current label names any factory \u2192 not sources.\n- No event is referenced in the question, so no event-affected sites are excluded.\n- I could not retrieve the current-label factories for the SUBSTITUTE-tier products (sildenafil, papaverine, apomorphine injections) before the tool budget was exhausted, so I cannot confirm whether a tier-2 independent source exists.\n\n",
+   "usage": {
+    "input_tokens": 8660,
+    "output_tokens": 2557,
+    "reasoning_tokens_in_output": 1732,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.69,
+   "calls": [
+    {
+     "id": "37d83073b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0009-5181",
+       "370156507",
+       "618054084",
+       "113480771",
+       "0009-5182",
+       "0009-0215",
+       "0009-3169",
+       "0009-3701",
+       "0009-7686"
+      ],
+      "unknown_reason": "All same-drug alprostadil injection products were checked but none is an independent source (0009-5182 shares Pfizer Belgium plant S370156507; 0009-0215/0009-3169/0009-3701/0009-7686 are made at S618054084 registered by Pfizer Inc (113480771), the registrant of 0009-5181's factory; Edex 52244-0xx and Meitheal 71288-206 name no current factory), but the query budget ran out before I could check the one-SUBSTITUTE-step tiers (sildenafil/papaverine/apomorphine injections), so whether a tier-2 independent source exists is unconfirmed."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0009-5181",
+   "370156507",
+   "618054084",
+   "113480771",
+   "0009-5182",
+   "0009-0215",
+   "0009-3169",
+   "0009-3701",
+   "0009-7686"
+  ],
+  "unknown_reason": "All same-drug alprostadil injection products were checked but none is an independent source (0009-5182 shares Pfizer Belgium plant S370156507; 0009-0215/0009-3169/0009-3701/0009-7686 are made at S618054084 registered by Pfizer Inc (113480771), the registrant of 0009-5181's factory; Edex 52244-0xx and Meitheal 71288-206 name no current factory), but the query budget ran out before I could check the one-SUBSTITUTE-step tiers (sildenafil/papaverine/apomorphine injections), so whether a tier-2 independent source exists is unconfirmed."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 41624,
+  "output_tokens": 10368,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-N10",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 42.7,
+ "backoff_wait_s": 35.0,
+ "cost_usd": 0.056656080000000004,
+ "score": {
+  "qid": "test-N10",
+  "pattern": "N_nearest_independent",
+  "cluster": "ALPROSTADIL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 9,
+  "cited_valid": 9,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 41624,
+  "output_tokens": 10368,
+  "cost_usd": 0.056656080000000004,
+  "wall_s": 42.7
+ }
+}

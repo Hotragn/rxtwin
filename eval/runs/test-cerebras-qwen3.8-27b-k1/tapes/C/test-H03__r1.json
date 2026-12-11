@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-07-31, which factories did the label of product 63323-564 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:07:17+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1870,
+    "output_tokens": 229,
+    "reasoning_tokens_in_output": 77,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "3a8a81b49",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '63323-564'\n  AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\nORDER BY s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '63323-564'\n  AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\nORDER BY s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, s.id AS site_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id = '63323-564'\n  AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\nORDER BY s.duns\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+    },
+    "rows": [
+     "  product_id     site_id       duns                  name   from_date     to_date  version                                             ops\n0  63323-564  S918601238  918601238  GLAND PHARMA LIMITED  2023-06-23  2026-04-17        2  [analysis, api manufacture, manufacture, pack]\n1  63323-564  S918601238  918601238  GLAND PHARMA LIMITED  2024-07-31  2025-06-12        8  [analysis, api manufacture, manufacture, pack]\n"
+    ],
+    "rows_sha256": "bff2d6c02398036e206fc6ab657e87bc3f92843e75fe90b1a4dc78c80661f4ad"
+   },
+   "ms": 14.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2434,
+    "output_tokens": 542,
+    "reasoning_tokens_in_output": 306,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.83,
+   "calls": [
+    {
+     "id": "f86698071",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '63323-564'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# also check version 8 label in force on 2024-07-31 lists only that factory and any other labels\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='63323-564' AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '63323-564'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# also check version 8 label in force on 2024-07-31 lists only that factory and any other labels\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='63323-564' AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '63323-564'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# also check version 8 label in force on 2024-07-31 lists only that factory and any other labels\nq2 = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='63323-564' AND m.from_date <= '2024-07-31' AND '2024-07-31' < m.to_date\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "          id               name  labeler_id                  labeler labeler_duns\n0  63323-564  Enoxaparin Sodium  L608775388  Fresenius Kabi USA, LLC    608775388\n                                  setid  version   from_date     to_date       duns                  name\n0  c3be543e-8aff-4311-bf77-e7a5a814ca6f        2  2023-06-23  2026-04-17  918601238  GLAND PHARMA LIMITED\n1  a694bbc3-4eb0-4c1e-b4ff-b8abc3e5148e        8  2024-07-31  2025-06-12  918601238  GLAND PHARMA LIMITED\n"
+    ],
+    "rows_sha256": "2ae1956d2873f90d041ff68efcfcdc7ba0d76c057d0476bbd97c2a7f9e48ad44"
+   },
+   "ms": 19.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label of product 63323-564 (Enoxaparin Sodium, Fresenius Kabi USA, LLC) in effect on 2024-07-31 is listing exactly one factory: GLAND PHARMA LIMITED (DUNS 918601238). Both sets of label rows effective on that date reference only this site as a manufacturing site.\n\n",
+   "usage": {
+    "input_tokens": 3225,
+    "output_tokens": 501,
+    "reasoning_tokens_in_output": 263,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.63,
+   "calls": [
+    {
+     "id": "01d58f242",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2024-07-31 named one factory: GLAND PHARMA LIMITED, DUNS 918601238.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2024-07-31 named one factory: GLAND PHARMA LIMITED, DUNS 918601238.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7529,
+  "output_tokens": 1272,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-H03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.03,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00934899,
+ "score": {
+  "qid": "test-H03",
+  "pattern": "H_dated_label",
+  "cluster": "ENOXAPARIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7529,
+  "output_tokens": 1272,
+  "cost_usd": 0.00934899,
+  "wall_s": 10.03
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 62064-122? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:40:43+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 102,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "edb93f72b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '62064-122'})-[l:LABELS]->(la:Labeler) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '62064-122'})-[l:LABELS]->(la:Labeler) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '62064-122'})-[l:LABELS]->(la:Labeler) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "labeler",
+     "duns"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 19.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nNo results. Let me check whether that product exists in the graph under a different id format.\n\n",
+   "usage": {
+    "input_tokens": 2690,
+    "output_tokens": 133,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.61,
+   "calls": [
+    {
+     "id": "2c26b8373",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id CONTAINS '62064' OR p.id CONTAINS '122' RETURN p.id, p.name LIMIT 20;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id CONTAINS '62064' OR p.id CONTAINS '122' RETURN p.id, p.name LIMIT 20;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id CONTAINS '62064' OR p.id CONTAINS '122' RETURN p.id, p.name LIMIT 20;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name"
+    ],
+    "row_count": 20,
+    "rows": [
+     {
+      "p.id": "0002-1220",
+      "p.name": "TAUVID"
+     },
+     {
+      "p.id": "0078-1224",
+      "p.name": "LOCAMETZ"
+     },
+     {
+      "p.id": "0338-0122",
+      "p.name": "VANCOMYCIN HYDROCHLORIDE"
+     },
+     {
+      "p.id": "0409-0122",
+      "p.name": "Daptomycin"
+     },
+     {
+      "p.id": "10122-160",
+      "p.name": "ELFABRIO"
+     },
+     {
+      "p.id": "10122-165",
+      "p.name": "ELFABRIO"
+     },
+     {
+      "p.id": "10122-180",
+      "p.name": "Lamzede"
+     },
+     {
+      "p.id": "10122-210",
+      "p.name": "Myalept"
+     },
+     {
+      "p.id": "10122-502",
+      "p.name": "Revcovi"
+     },
+     {
+      "p.id": "10122-610",
+      "p.name": "Cleviprex"
+     },
+     {
+      "p.id": "10122-611",
+      "p.name": "Cleviprex"
+     },
+     {
+      "p.id": "10122-620",
+      "p.name": "KENGREAL"
+     },
+     {
+      "p.id": "14789-122",
+      "p.name": "Fluorescein"
+     },
+     {
+      "p.id": "25021-122",
+      "p.name": "cefepime"
+     },
+     {
+      "p.id": "39822-1220",
+      "p.name": "Neomycin and Polymyxin B Sulfates"
+     },
+     {
+      "p.id": "44087-1225",
+      "p.name": "Cetrotide"
+     },
+     {
+      "p.id": "51662-1220",
+      "p.name": "DOPAMINE HCI"
+     },
+     {
+      "p.id": "51662-1222",
+      "p.name": "EPINEPHRINE"
+     },
+     {
+      "p.id": "51662-1223",
+      "p.name": "EPINEPHRINE"
+     },
+     {
+      "p.id": "51662-1224",
+      "p.name": "EPINEPHRINE"
+     }
+    ],
+    "rows_sha256": "e693ff37aae131d9f256b14c6a557ef4c93c68c3062072fcbde9dcac2e171077"
+   },
+   "ms": 40.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3469,
+    "output_tokens": 164,
+    "reasoning_tokens_in_output": 103,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "4128dc54e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '62064' RETURN p.id, p.name, p.generic LIMIT 20;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '62064' RETURN p.id, p.name, p.generic LIMIT 20;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id STARTS WITH '62064' RETURN p.id, p.name, p.generic LIMIT 20;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "p.id": "62064-122",
+      "p.name": "TROGARZO",
+      "p.generic": "ibalizumab"
+     },
+     {
+      "p.id": "62064-241",
+      "p.name": "EGRIFTA SV",
+      "p.generic": "tesamorelin"
+     },
+     {
+      "p.id": "62064-381",
+      "p.name": "EGRIFTA WR",
+      "p.generic": "tesamorelin"
+     }
+    ],
+    "rows_sha256": "e1986b2b4317ee87f40c78dd696412fb2018cb6d459589342da80a6e1ec20c8d"
+   },
+   "ms": 6.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product exists. My first query had the relationship direction wrong \u2014 LABELS goes from Labeler to Product, not the other way around.\n\n",
+   "usage": {
+    "input_tokens": 3803,
+    "output_tokens": 216,
+    "reasoning_tokens_in_output": 111,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.39,
+   "calls": [
+    {
+     "id": "f1fe5c7f4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (la:Labeler)-[:LABELS]->(p:Product {id: '62064-122'}) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (la:Labeler)-[:LABELS]->(p:Product {id: '62064-122'}) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (la:Labeler)-[:LABELS]->(p:Product {id: '62064-122'}) RETURN p.name AS product, la.name AS labeler, la.duns AS duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "labeler",
+     "duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "product": "TROGARZO",
+      "labeler": "Theratechnologies Inc.",
+      "duns": "252017520"
+     }
+    ],
+    "rows_sha256": "41f75c114070827a8bac25febb19e5151c784314d49bd522990a189fb5967e39"
+   },
+   "ms": 7.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nProduct 62064-122 is TROGARZO, which is labeled by Theratechnologies Inc. (DUNS 252017520).\n\n",
+   "usage": {
+    "input_tokens": 4125,
+    "output_tokens": 272,
+    "reasoning_tokens_in_output": 59,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.48,
+   "calls": [
+    {
+     "id": "8654fc72d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 62064-122 (TROGARZO) is Theratechnologies Inc., with DUNS number 252017520.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "Theratechnologies Inc.",
+       "252017520"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "62064-122",
+       "252017520"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 62064-122 (TROGARZO) is Theratechnologies Inc., with DUNS number 252017520.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "Theratechnologies Inc.",
+   "252017520"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "62064-122",
+   "252017520"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16516,
+  "output_tokens": 887,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-KL13",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 16.38,
+ "backoff_wait_s": 14.0,
+ "cost_usd": 0.017672470000000003,
+ "score": {
+  "qid": "test-KL13",
+  "pattern": "K_lookup",
+  "cluster": "IBALIZUMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 16516,
+  "output_tokens": 887,
+  "cost_usd": 0.017672470000000003,
+  "wall_s": 16.38
+ }
+}

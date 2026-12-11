@@ -1,0 +1,216 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 650213072 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:15:12+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 229,
+    "reasoning_tokens_in_output": 64,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.57,
+   "calls": [
+    {
+     "id": "fd1c8021f",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\nq = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN site s ON s.id = m.site_id\nJOIN made_at m ON m.product_id = p.id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\nq = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN site s ON s.id = m.site_id\nJOIN made_at m ON m.product_id = p.id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\nq = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN site s ON s.id = m.site_id\nJOIN made_at m ON m.product_id = p.id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 13, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Referenced table \"m\" not found!\nCandidate tables: \"p\"\n"
+   },
+   "ms": 17.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2547,
+    "output_tokens": 213,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "5b4ff87cb",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name AS site_name, m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"distinct NDCs:\", df['ndc'].nunique())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name AS site_name, m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"distinct NDCs:\", df['ndc'].nunique())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id AS ndc, s.duns, s.name AS site_name, m.from_date, m.to_date, m.version\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '650213072'\n  AND m.from_date <= '2026-12-10'\n  AND m.to_date > '2026-12-10'\nORDER BY p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df)\nprint(\"distinct NDCs:\", df['ndc'].nunique())"
+    },
+    "rows": [
+     "         ndc       duns                       site_name   from_date     to_date  version\n0  58458-002  650213072  Reliance Life Sciences Pvt Ltd  2025-07-31  9999-12-31        1\n1  70069-834  650213072  Reliance Life Sciences Pvt Ltd  2025-05-12  9999-12-31        1\n2  70069-835  650213072  Reliance Life Sciences Pvt Ltd  2025-05-12  9999-12-31        1\n3  70069-836  650213072  Reliance Life Sciences Pvt Ltd  2025-05-12  9999-12-31        1\n4  70069-857  650213072  Reliance Life Sciences Pvt Ltd  2025-09-01  9999-12-31        2\n5  72338-100  650213072  Reliance Life Sciences Pvt Ltd  2024-01-11  9999-12-31        4\n6  72338-101  650213072  Reliance Life Sciences Pvt Ltd  2024-01-11  9999-12-31        4\n7  72338-200  650213072  Reliance Life Sciences Pvt Ltd  2024-07-26  9999-12-31        3\ndistinct NDCs: 8\n"
+    ],
+    "rows_sha256": "2917bff900132df78fb8746abdfde50fd37b0fa7d741d1e9755e349741ee6b24"
+   },
+   "ms": 44.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe query found 8 products, all with a current label version in force today (from_date \u2264 2026-12-10 < 9999-12-31) naming site DUNS 650213072 (Reliance Life Sciences Pvt Ltd) as a factory:\n\n",
+   "usage": {
+    "input_tokens": 3470,
+    "output_tokens": 556,
+    "reasoning_tokens_in_output": 93,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.64,
+   "calls": [
+    {
+     "id": "befa8a598",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The products whose label in force today (2026-12-10) names the plant with DUNS 650213072 as a factory are: 58458-002, 70069-834, 70069-835, 70069-836, 70069-857, 72338-100, 72338-101, 72338-200.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "58458-002",
+       "70069-834",
+       "70069-835",
+       "70069-836",
+       "70069-857",
+       "72338-100",
+       "72338-101",
+       "72338-200"
+      ],
+      "count": 8,
+      "cited_keys": [
+       "58458-002",
+       "70069-834",
+       "70069-835",
+       "70069-836",
+       "70069-857",
+       "72338-100",
+       "72338-101",
+       "72338-200"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The products whose label in force today (2026-12-10) names the plant with DUNS 650213072 as a factory are: 58458-002, 70069-834, 70069-835, 70069-836, 70069-857, 72338-100, 72338-101, 72338-200.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "58458-002",
+   "70069-834",
+   "70069-835",
+   "70069-836",
+   "70069-857",
+   "72338-100",
+   "72338-101",
+   "72338-200"
+  ],
+  "count": 8,
+  "cited_keys": [
+   "58458-002",
+   "70069-834",
+   "70069-835",
+   "70069-836",
+   "70069-857",
+   "72338-100",
+   "72338-101",
+   "72338-200"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7866,
+  "output_tokens": 998,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 1,
+ "qid": "test-P01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.78,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.00927436,
+ "score": {
+  "qid": "test-P01",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S650213072",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 8,
+  "cited_valid": 8,
+  "tool_calls": 2,
+  "tool_errors": 1,
+  "input_tokens": 7866,
+  "output_tokens": 998,
+  "cost_usd": 0.00927436,
+  "wall_s": 10.78
+ }
+}

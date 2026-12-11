@@ -1,0 +1,233 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70511-161 (MAIA Pharmaceuticals, Inc.). Would product 0409-1703 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 70511-161 and candidate 0409-1703 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:07:27+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1897,
+    "output_tokens": 394,
+    "reasoning_tokens_in_output": 278,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.6,
+   "calls": [
+    {
+     "id": "05cf9d5cd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+    },
+    "rows": [
+     "          id        name     generic         drug_id                     labeler       duns\n0  0409-1703  BORTEZOMIB  BORTEZOMIB  BORTEZOMIB|INJ               Hospira, Inc.  141588017\n1  70511-161  Bortezomib  bortezomib  BORTEZOMIB|INJ  MAIA Pharmaceuticals, Inc.  079211845\n"
+    ],
+    "rows_sha256": "bb84cd74e97e2a65f167976cf8c372f579370e228eabba20e30c8dfde6d6ceee"
+   },
+   "ms": 15.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (BORTEZOMIB|INJ). Now let me find their current factories.\n\n",
+   "usage": {
+    "input_tokens": 2325,
+    "output_tokens": 278,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "4fe6abe88",
+     "name": "run_python",
+     "args": {
+      "code": "sql = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('70511-161','0409-1703')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('70511-161','0409-1703')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.id IN ('70511-161','0409-1703')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\nORDER BY p.id, m.version\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())"
+    },
+    "rows": [
+     "  product_id       duns                  name   reg_duns              reg_name  masked                                 setid  version   from_date     to_date                            ops\n0  0409-1703  650540227  Gland Pharma Limited  918601238  GLAND PHARMA LIMITED   False  9fdf6169-699f-40eb-bda1-760253062b3c        3  2023-03-08  9999-12-31  [analysis, manufacture, pack]\n1  70511-161  918601238  GLAND PHARMA LIMITED  918601238  GLAND PHARMA LIMITED   False  c40e6a28-d577-43d4-bca6-bef28da1d580        1  2022-08-12  9999-12-31                  [manufacture]\n"
+    ],
+    "rows_sha256": "195e0f32526b3e3f7b1daa463a563e5d4f77d032fa7c1f2e2054f991be4567f2"
+   },
+   "ms": 24.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products have exactly one current factory. Let me verify there are no additional current versions and confirm registrant overlap.\n\n",
+   "usage": {
+    "input_tokens": 3110,
+    "output_tokens": 794,
+    "reasoning_tokens_in_output": 552,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.74,
+   "calls": [
+    {
+     "id": "fb46c8a05",
+     "name": "run_python",
+     "args": {
+      "code": "# All made_at rows for these products (all versions), to sanity check\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id JOIN site s ON s.id=m.site_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\").df().to_string())\n\n# Registrants of each current factory\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.registrant_id, r.duns, r.name\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('650540227','918601238')\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# All made_at rows for these products (all versions), to sanity check\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id JOIN site s ON s.id=m.site_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\").df().to_string())\n\n# Registrants of each current factory\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.registrant_id, r.duns, r.name\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('650540227','918601238')\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# All made_at rows for these products (all versions), to sanity check\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id JOIN site s ON s.id=m.site_id\nWHERE p.id IN ('70511-161','0409-1703')\n\"\"\").df().to_string())\n\n# Registrants of each current factory\nprint(duckdb.sql(\"\"\"\nSELECT s.duns, s.name, s.registrant_id, r.duns, r.name\nFROM site s LEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE s.duns IN ('650540227','918601238')\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "  product_id       duns                                 setid  version   from_date     to_date\n0  0409-1703  650540227  9fdf6169-699f-40eb-bda1-760253062b3c        3  2023-03-08  9999-12-31\n1  70511-161  918601238  c40e6a28-d577-43d4-bca6-bef28da1d580        1  2022-08-12  9999-12-31\n        duns                  name registrant_id     duns_1                name_1\n0  918601238  GLAND PHARMA LIMITED    R918601238  918601238  GLAND PHARMA LIMITED\n1  650540227  Gland Pharma Limited    R918601238  918601238  GLAND PHARMA LIMITED\n"
+    ],
+    "rows_sha256": "6e6eda8f347814cecb49b31e35ee7717e82265df084d28f187a8326f5b6185af"
+   },
+   "ms": 29.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nClear result. Both current labels name exactly one factory each, and although the DUNS numbers differ (70511-161 \u2192 918601238; 0409-1703 \u2192 650540227), both sites map to the same FDA registrant R918601238 (GLAND PHARMA LIMITED). No factory DUNS is shared, but the registrants are shared \u2192 SAME_REGISTRANT.\n\n",
+   "usage": {
+    "input_tokens": 3952,
+    "output_tokens": 370,
+    "reasoning_tokens_in_output": 52,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.68,
+   "calls": [
+    {
+     "id": "c36e7b280",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 0409-1703 would not be an independent backup: it is not a common factory, but both products' current labels name factories with the same FDA registrant (Gland Pharma Limited, R918601238), so the verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "70511-161",
+       "0409-1703",
+       "918601238",
+       "650540227",
+       "GLAND PHARMA LIMITED"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 0409-1703 would not be an independent backup: it is not a common factory, but both products' current labels name factories with the same FDA registrant (Gland Pharma Limited, R918601238), so the verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "70511-161",
+   "0409-1703",
+   "918601238",
+   "650540227",
+   "GLAND PHARMA LIMITED"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11284,
+  "output_tokens": 1836,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B10",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.58,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.013906799999999999,
+ "score": {
+  "qid": "test-B10",
+  "pattern": "B_backup_verdict",
+  "cluster": "BORTEZOMIB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11284,
+  "output_tokens": 1836,
+  "cost_usd": 0.013906799999999999,
+  "wall_s": 10.58
+ }
+}

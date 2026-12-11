@@ -1,0 +1,145 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 62064-122? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:40:34+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 138,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 14.4,
+   "calls": [
+    {
+     "id": "0e11d3d05",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '62064-122'\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '62064-122'\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '62064-122'\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "         ndc      name            labeler_name       duns\n0  62064-122  TROGARZO  Theratechnologies Inc.  252017520\n"
+    ],
+    "rows_sha256": "e65c0423091cc1d8d24d271a5c6e806bd9f4f031256a017cf26a91df9a10ca41"
+   },
+   "ms": 37.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2175,
+    "output_tokens": 197,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "8643b0201",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 62064-122 (TROGARZO) is Theratechnologies Inc., and its DUNS number is 252017520.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "252017520"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "252017520"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 62064-122 (TROGARZO) is Theratechnologies Inc., and its DUNS number is 252017520.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "252017520"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "252017520"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4020,
+  "output_tokens": 335,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL13",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 14.87,
+ "backoff_wait_s": 14.0,
+ "cost_usd": 0.00447895,
+ "score": {
+  "qid": "test-KL13",
+  "pattern": "K_lookup",
+  "cluster": "IBALIZUMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4020,
+  "output_tokens": 335,
+  "cost_usd": 0.00447895,
+  "wall_s": 14.87
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0641-6142 (Hikma Pharmaceuticals USA Inc.). Would product 0781-9226 (Sandoz Inc) be an independent backup on 2023-07-19? Give the backup verdict for current product 0641-6142 and candidate 0781-9226 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:58:11+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\nI'll check the factories for both products as of 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 2503,
+    "output_tokens": 550,
+    "reasoning_tokens_in_output": 220,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.64,
+   "calls": [
+    {
+     "id": "b282710d5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'0641-6142'})-[:MADE_AT]->(s:Site) WHERE s.D = date('2023-07-19') AND from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)"
+     }
+    },
+    {
+     "id": "122f790c1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'0781-9226'})-[:MADE_AT {from:from, to:to}]->(s:Site) WHERE from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'0641-6142'})-[:MADE_AT]->(s:Site) WHERE s.D = date('2023-07-19') AND from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'0641-6142'})-[:MADE_AT]->(s:Site) WHERE s.D = date('2023-07-19') AND from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'r' not defined",
+    "rows": []
+   },
+   "ms": 1.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'0781-9226'})-[:MADE_AT {from:from, to:to}]->(s:Site) WHERE from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'0781-9226'})-[:MADE_AT {from:from, to:to}]->(s:Site) WHERE from <= date('2023-07-19') AND to > date('2023-07-19') RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'r' not defined",
+    "rows": []
+   },
+   "ms": 0.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nLet me fix the query syntax (OPTIONAL MATCH must precede the RETURN).\n\n",
+   "usage": {
+    "input_tokens": 3206,
+    "output_tokens": 347,
+    "reasoning_tokens_in_output": 43,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "385e081f3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'0641-6142'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked"
+     }
+    },
+    {
+     "id": "4d66a77ea",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'0781-9226'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'0641-6142'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'0641-6142'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "duns",
+     "factory",
+     "s.country",
+     "r_id",
+     "registrant",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0641-6142",
+      "p.name": "Phenylephrine Hydrochloride",
+      "duns": "S946499746",
+      "factory": "Hikma Pharmaceuticals USA Inc.",
+      "s.country": "USA",
+      "r_id": "R946499746",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "aa41fa5d0b42267e534e302a7e9e2ca6ccc3cb7ed34c57cb1e93fba44b033400"
+   },
+   "ms": 44.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'0781-9226'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'0781-9226'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2023-07-19') AND m.to > date('2023-07-19') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN p.id, p.name, s.id AS duns, s.name AS factory, s.country, r.id AS r_id, r.name AS registrant, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "duns",
+     "factory",
+     "s.country",
+     "r_id",
+     "registrant",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0781-9226",
+      "p.name": "Phenylephrine Hydrochloride",
+      "duns": "S242254227",
+      "factory": "Delpharm Boucherville Canada Inc.",
+      "s.country": "CAN",
+      "r_id": "R242254227",
+      "registrant": "Delpharm Boucherville Canada Inc.",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "b68c1d8b864ade40186407e722afa2ff70221859f3d5761c60fcc292bff89e04"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth queries returned exactly one factory each, and they are distinct with no shared registrant. Let me confirm my reasoning:\n\n- **0641-6142** (A): factory DUNS `S946499746` \u2014 Hikma Pharmaceuticals USA Inc. (USA), registrant `R946499746` Hikma Pharmaceuticals USA Inc.\n- **0781-9226** (B): factory DUNS `S242254227` \u2014 Delpharm Boucherville Canada Inc. (CAN), registrant `R242254227` Delpharm Boucherville Canada Inc.\n\nApplying the backup verdict order for 2023-07-19:\n1. Not UNKNOWN \u2014 both labels name a factory.\n2. Not SAME_PLANT \u2014 no shared factory (S946499746 \u2260 S242254227).\n3. Not SAME_REGISTRANT \u2014 no shared registrant (Hikma \u2260 Delpharm).\n4. Therefore **NO_SHARED_SOURCE**.\n\n",
+   "usage": {
+    "input_tokens": 4237,
+    "output_tokens": 2387,
+    "reasoning_tokens_in_output": 1859,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.46,
+   "calls": [
+    {
+     "id": "d0a05fc46",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No source is shared, so on 2023-07-19 0781-9226 (Sandoz) is an independent backup of 0641-6142 (Hikma): 0641-6142 is labeled at Hikma Pharmaceuticals USA Inc. (DUNS S946499746, registrant R946499746) and 0781-9226 at Delpharm Boucherville Canada Inc. (DUNS S242254227, registrant R242254227). No common factory and no common registrant, so the backup verdict is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "S946499746",
+       "S242254227"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No source is shared, so on 2023-07-19 0781-9226 (Sandoz) is an independent backup of 0641-6142 (Hikma): 0641-6142 is labeled at Hikma Pharmaceuticals USA Inc. (DUNS S946499746, registrant R946499746) and 0781-9226 at Delpharm Boucherville Canada Inc. (DUNS S242254227, registrant R242254227). No common factory and no common registrant, so the backup verdict is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "S946499746",
+   "S242254227"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9946,
+  "output_tokens": 3284,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 2,
+ "qid": "test-B17",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.56,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.0147397,
+ "score": {
+  "qid": "test-B17",
+  "pattern": "B_backup_verdict",
+  "cluster": "PHENYLEPHRINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 4,
+  "tool_errors": 2,
+  "input_tokens": 9946,
+  "output_tokens": 3284,
+  "cost_usd": 0.0147397,
+  "wall_s": 10.56
+ }
+}

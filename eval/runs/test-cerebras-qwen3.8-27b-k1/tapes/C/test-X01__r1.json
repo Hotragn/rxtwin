@@ -1,0 +1,273 @@
+{
+ "tape_version": 1,
+ "question": "A Pfizer Hospital US letter of Jan 17 2024 (Inventory Management Update for Pfizer Hospital Rocky Mount Products) lists products after the Jul 19 2023 tornado at Rocky Mount, NC. Of these products, 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:00:42+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2044,
+    "output_tokens": 396,
+    "reasoning_tokens_in_output": 166,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.78,
+   "calls": [
+    {
+     "id": "5ff70ec12",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(site)\n\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nprods = duckdb.sql(f\"\"\"\nSELECT id, name FROM product WHERE id IN ({','.join(repr(n) for n in ndcs)})\n\"\"\").df()\nprint(prods)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(site)\n\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nprods = duckdb.sql(f\"\"\"\nSELECT id, name FROM product WHERE id IN ({','.join(repr(n) for n in ndcs)})\n\"\"\").df()\nprint(prods)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsite = duckdb.sql(\"SELECT * FROM site WHERE duns = '093132819'\").df()\nprint(site)\n\nndcs = ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157']\nprods = duckdb.sql(f\"\"\"\nSELECT id, name FROM product WHERE id IN ({','.join(repr(n) for n in ndcs)})\n\"\"\").df()\nprint(prods)"
+    },
+    "rows": [
+     "           id       duns           name country registrant_id\n0  S093132819  093132819  Hospira, Inc.     USA    R141588017\n           id                    name\n0   0409-1141         SODIUM CHLORIDE\n1   0409-1775                Dextrose\n2   0409-2344              DOBUTAMINE\n3   0409-3294       Potassium Acetate\n4   0409-3299          Sodium Acetate\n5   0409-4092                  COPPER\n6   0409-5555      Sodium Bicarbonate\n7   0409-5820  DOPamine Hydrochloride\n8   0409-6625      SODIUM BICARBONATE\n9   0409-7391       Sodium Phosphates\n10  0409-9104  DOPamine Hydrochloride\n11  0409-9157              Vitamin K1\n"
+    ],
+    "rows_sha256": "67102bae9ca0ff1252709c4dea99e7260d97378c9630eed801b7fd9355593bbe"
+   },
+   "ms": 998.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe site with DUNS 093132819 is Hospira, Inc. Now let me check which of these products had a label in force on 2023-07-19 naming it as a factory (MADE_AT).\n\n",
+   "usage": {
+    "input_tokens": 2870,
+    "output_tokens": 415,
+    "reasoning_tokens_in_output": 78,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 22.72,
+   "calls": [
+    {
+     "id": "ca14bbd71",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nD='2023-07-19'\nq = f\"\"\"\nSELECT m.product_id, p.id AS ndc, p.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S093132819'\n  AND m.from_date <= '{D}' AND m.to_date > '{D}'\n  AND p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nD='2023-07-19'\nq = f\"\"\"\nSELECT m.product_id, p.id AS ndc, p.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S093132819'\n  AND m.from_date <= '{D}' AND m.to_date > '{D}'\n  AND p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nD='2023-07-19'\nq = f\"\"\"\nSELECT m.product_id, p.id AS ndc, p.name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S093132819'\n  AND m.from_date <= '{D}' AND m.to_date > '{D}'\n  AND p.id IN ('0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157')\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   product_id        ndc                    name   from_date     to_date                                 setid  version                                   ops\n0   0409-1141  0409-1141         SODIUM CHLORIDE  2021-07-23  2024-11-11  af6aebad-ef03-4d19-9a40-18e5a278b812        6  [analysis, label, manufacture, pack]\n1   0409-1775  0409-1775                Dextrose  2021-07-14  2024-01-12  672264e3-9709-4bba-2a9d-12bf70c7396a       21  [analysis, label, manufacture, pack]\n2   0409-2344  0409-2344              DOBUTAMINE  2019-11-29  2024-12-10  dc537761-d5f4-488d-24ab-b2bcd2b17b7a       10  [analysis, label, manufacture, pack]\n3   0409-2344  0409-2344              DOBUTAMINE  2021-12-10  2024-12-11  89becb0c-da60-4f43-0a98-29ff7a9eca58       17  [analysis, label, manufacture, pack]\n4   0409-3294  0409-3294       Potassium Acetate  2019-12-05  2024-11-18  e9772b82-1e2b-4c4b-aa47-677491dbf73c        6  [analysis, label, manufacture, pack]\n5   0409-3294  0409-3294       Potassium Acetate  2021-07-22  2024-11-13  c58f8112-d587-493a-91b7-2b48c80bb7bf        8  [analysis, label, manufacture, pack]\n6   0409-3299  0409-3299          Sodium Acetate  2019-11-29  2024-11-08  abc41ed1-9512-4bea-9295-1a9ca134b6c2       13  [analysis, label, manufacture, pack]\n7   0409-3299  0409-3299          Sodium Acetate  2021-05-12  2024-11-11  c3be2468-45e8-4ecc-a30b-e966743a563f       10  [analysis, label, manufacture, pack]\n8   0409-4092  0409-4092                  COPPER  2022-07-04  2024-12-02  a84d61a4-8e7f-4be1-aba6-f633b334aafc       22  [analysis, label, manufacture, pack]\n9   0409-5555  0409-5555      Sodium Bicarbonate  2020-06-10  2024-01-11  ea9f4498-0d43-4043-8dd1-f22537841c21        6  [analysis, label, manufacture, pack]\n10  0409-5555  0409-5555      Sodium Bicarbonate  2020-08-31  2024-01-11  0c24b592-4bc8-456f-acac-9c9525844a06        7  [analysis, label, manufacture, pack]\n11  0409-5820  0409-5820  DOPamine Hydrochloride  2020-05-21  2023-09-22  1f306ad2-3606-4525-5a8a-ce78f426c1a2       19  [analysis, label, manufacture, pack]\n12  0409-6625  0409-6625      SODIUM BICARBONATE  2021-03-05  2024-11-27  084f5572-8c1f-4802-b179-ca0cc838fc68        3  [analysis, label, manufacture, pack]\n13  0409-6625  0409-6625      SODIUM BICARBONATE  2021-11-22  2024-11-01  8664c7ce-707b-4c6c-9ce4-7160b5f877f8        2  [analysis, label, manufacture, pack]\n14  0409-7391  0409-7391       Sodium Phosphates  2020-09-16  2024-12-12  6f044d16-295e-43ff-72a3-b045c387bc5c       15  [analysis, label, manufacture, pack]\n15  0409-9104  0409-9104  DOPamine Hydrochloride  2020-05-21  2023-09-22  1f306ad2-3606-4525-5a8a-ce78f426c1a2       19  [analysis, label, manufacture, pack]\n16  0409-9157  0409-9157              Vitamin K1  2021-07-28  2024-12-09  e8808230-2c44-44c6-8cab-8f29b6b34051       19  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "044b703ec527b0b79c5f5fa120fceef41ab7072390c35b930e43bb94737c85a2"
+   },
+   "ms": 600.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAll 12 products in the list have a MADE_AT record (with `manufacture` in ops) linking DUNS 093132819 (Hospira, Inc.) to that site, and each record's in-force interval covers 2023-07-19. Let me verify that the unique set of NDCs matches the requested list.\n\n",
+   "usage": {
+    "input_tokens": 5317,
+    "output_tokens": 967,
+    "reasoning_tokens_in_output": 544,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.85,
+   "calls": [
+    {
+     "id": "7ac82e5cf",
+     "name": "run_python",
+     "args": {
+      "code": "ndcs = sorted(['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157'])\nfound = ['0409-1141','0409-1775','0409-2344','0409-2344','0409-3294','0409-3294','0409-3299','0409-3299','0409-4092','0409-5555','0409-5555','0409-5820','0409-6625','0409-6625','0409-7391','0409-9104','0409-9157']\nprint(sorted(set(found)) == ndcs, len(set(found)))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "ndcs = sorted(['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157'])\nfound = ['0409-1141','0409-1775','0409-2344','0409-2344','0409-3294','0409-3294','0409-3299','0409-3299','0409-4092','0409-5555','0409-5555','0409-5820','0409-6625','0409-6625','0409-7391','0409-9104','0409-9157']\nprint(sorted(set(found)) == ndcs, len(set(found)))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "ndcs = sorted(['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-5555','0409-5820','0409-6625','0409-7391','0409-9104','0409-9157'])\nfound = ['0409-1141','0409-1775','0409-2344','0409-2344','0409-3294','0409-3294','0409-3299','0409-3299','0409-4092','0409-5555','0409-5555','0409-5820','0409-6625','0409-6625','0409-7391','0409-9104','0409-9157']\nprint(sorted(set(found)) == ndcs, len(set(found)))"
+    },
+    "rows": [
+     "True 12\n"
+    ],
+    "rows_sha256": "4c5605b7b57ff5e31b8442991d198d149a6778958b8c56eb23d75878b86543e1"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nAll 12 products listed have, as of 2023-07-19, labels in effect that list DUNS 093132819 (Hospira, Inc.) as a manufacturing site (including the manufacture operation).\n\n",
+   "usage": {
+    "input_tokens": 6167,
+    "output_tokens": 664,
+    "reasoning_tokens_in_output": 72,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.78,
+   "calls": [
+    {
+     "id": "7661086d5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "All 12 listed products had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc.) as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "count": 12,
+      "cited_keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "All 12 listed products had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc.) as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157"
+  ],
+  "count": 12,
+  "cited_keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16398,
+  "output_tokens": 2442,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-X01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 36.74,
+ "backoff_wait_s": 16.0,
+ "cost_usd": 0.019872599999999997,
+ "score": {
+  "qid": "test-X01",
+  "pattern": "X_letter",
+  "cluster": "letter:pfizer-rocky-mount-2024-01-17-event-date",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 12,
+  "cited_valid": 12,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 16398,
+  "output_tokens": 2442,
+  "cost_usd": 0.019872599999999997,
+  "wall_s": 36.74
+ }
+}

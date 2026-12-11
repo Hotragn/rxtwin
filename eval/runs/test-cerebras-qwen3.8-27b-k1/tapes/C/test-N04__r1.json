@@ -1,0 +1,385 @@
+{
+ "tape_version": 1,
+ "question": "Event rocky-mount-2023 (Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)) hit on 2023-07-19. A buyer relies on product 70436-118 (Slate Run Pharmaceuticals, LLC). On 2023-07-19, name the nearest independent source for 70436-118, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:44:36+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1938,
+    "output_tokens": 1248,
+    "reasoning_tokens_in_output": 975,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.03,
+   "calls": [
+    {
+     "id": "ecc18aef2",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n\nP = duckdb.sql(\"SELECT * FROM product WHERE id='70436-118'\").df()\nprint(P)\nL = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='70436-118')\").df()\nprint(L)\nD = duckdb.sql(\"SELECT * FROM drug WHERE id=(SELECT drug_id FROM product WHERE id='70436-118')\").df()\nprint(D)"
+     }
+    },
+    {
+     "id": "f42b1ca3c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nE = duckdb.sql(\"\"\"\nSELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event e JOIN event_hit eh ON eh.event_id=e.id\nWHERE e.id='rocky-mount-2023'\n\"\"\").df()\nprint(E)\nprint(duckdb.sql(\"SELECT * FROM site WHERE id IN (SELECT site_id FROM event_hit WHERE event_id='rocky-mount-2023')\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n\nP = duckdb.sql(\"SELECT * FROM product WHERE id='70436-118'\").df()\nprint(P)\nL = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='70436-118')\").df()\nprint(L)\nD = duckdb.sql(\"SELECT * FROM drug WHERE id=(SELECT drug_id FROM product WHERE id='70436-118')\").df()\nprint(D)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n\nP = duckdb.sql(\"SELECT * FROM product WHERE id='70436-118'\").df()\nprint(P)\nL = duckdb.sql(\"SELECT * FROM labeler WHERE id=(SELECT labeler_id FROM product WHERE id='70436-118')\").df()\nprint(L)\nD = duckdb.sql(\"SELECT * FROM drug WHERE id=(SELECT drug_id FROM product WHERE id='70436-118')\").df()\nprint(D)"
+    },
+    "rows": [
+     "          id                name             generic                                 setid                         route                                   dosage_form marketing_category  labeler_id  \\\n0  70436-118  Leucovorin Calcium  leucovorin calcium  d8bdd60c-9a1c-4ef4-ba6b-b911849128f1  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  L039452765   \n\n          drug_id  \n0  LEUCOVORIN|INJ  \n           id                            name       duns\n0  L039452765  Slate Run Pharmaceuticals, LLC  039452765\n               id        name form_class  short shortage_status shortage_snapshot\n0  LEUCOVORIN|INJ  LEUCOVORIN        INJ  False                        2026-12-09\n"
+    ],
+    "rows_sha256": "634f1da74caeffb842a6183a61c25d2dd6ec51266c73034f4c5668e7dd4532e0"
+   },
+   "ms": 23.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nE = duckdb.sql(\"\"\"\nSELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event e JOIN event_hit eh ON eh.event_id=e.id\nWHERE e.id='rocky-mount-2023'\n\"\"\").df()\nprint(E)\nprint(duckdb.sql(\"SELECT * FROM site WHERE id IN (SELECT site_id FROM event_hit WHERE event_id='rocky-mount-2023')\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nE = duckdb.sql(\"\"\"\nSELECT e.id, e.name, e.date, eh.site_id, eh.from_date\nFROM event e JOIN event_hit eh ON eh.event_id=e.id\nWHERE e.id='rocky-mount-2023'\n\"\"\").df()\nprint(E)\nprint(duckdb.sql(\"SELECT * FROM site WHERE id IN (SELECT site_id FROM event_hit WHERE event_id='rocky-mount-2023')\").df())"
+    },
+    "rows": [
+     "                 id                                               name        date     site_id   from_date\n0  rocky-mount-2023  Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19  S093132819  2023-07-19\n           id       duns           name country registrant_id\n0  S093132819  093132819  Hospira, Inc.     USA    R141588017\n"
+    ],
+    "rows_sha256": "fbff3b76cf67a106d2427aae04f0b8c6cf15781b5008bc231ff783cfce6358d6"
+   },
+   "ms": 7.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2987,
+    "output_tokens": 442,
+    "reasoning_tokens_in_output": 242,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.65,
+   "calls": [
+    {
+     "id": "13c013a67",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql\"\"\" placeholder\"\"\") if False else None\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql\"\"\" placeholder\"\"\") if False else None\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql\"\"\" placeholder\"\"\") if False else None\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 2\n    print(duckdb.sql\"\"\" placeholder\"\"\") if False else None\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n"
+   },
+   "ms": 2.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3710,
+    "output_tokens": 204,
+    "reasoning_tokens_in_output": 18,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.46,
+   "calls": [
+    {
+     "id": "d70d911b7",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nQ = duckdb.sql(\"\"\"\n SELECT m.product_id, s.duns, s.name, s.country, r.name AS registrant_name, r.masked, m.from_date, m.to_date\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id='70436-118' AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n\"\"\").df()\nprint(Q)\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id='R141588017'\").df())"
+    },
+    "rows": [
+     "  product_id       duns                          name country               registrant_name  masked   from_date     to_date\n0  70436-118  654561638  Hainan Poly Pharm. Co., Ltd.     CHN  Hainan Poly Pharm. Co., Ltd.   False  2023-07-18  2024-12-30\n           id       duns           name  masked\n0  R141588017  141588017  Hospira, Inc.   False\n"
+    ],
+    "rows_sha256": "b24d46ace4ba102768dcc29da34530cd4ad8cef78c1378c94ffd7d10c073b2f7"
+   },
+   "ms": 11.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product 70436-118 (leucovorin calcium injection, LEUCOVORIN|INJ) factories of the day it was affected by the event: Hainan Poly Pharm. Co., Ltd. (654561638, registrant Hainan Poly). Sites affected by the event: Hospira Inc. (093132819, registrant Hospira). Now let's find candidates.\n\n",
+   "usage": {
+    "input_tokens": 4294,
+    "output_tokens": 747,
+    "reasoning_tokens_in_output": 491,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.83,
+   "calls": [
+    {
+     "id": "db59232e5",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Same-drug products for LEUCOVORIN|INJ\ncand = duckdb.sql(\"\"\"\n SELECT p.id AS ndc, p.name, p.generic, l.name AS labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.drug_id='LEUCOVORIN|INJ'\n\"\"\").df()\nprint(cand)\nprint(duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='LEUCOVORIN|INJ' OR drug_id_b='LEUCOVORIN|INJ'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Same-drug products for LEUCOVORIN|INJ\ncand = duckdb.sql(\"\"\"\n SELECT p.id AS ndc, p.name, p.generic, l.name AS labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.drug_id='LEUCOVORIN|INJ'\n\"\"\").df()\nprint(cand)\nprint(duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='LEUCOVORIN|INJ' OR drug_id_b='LEUCOVORIN|INJ'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Same-drug products for LEUCOVORIN|INJ\ncand = duckdb.sql(\"\"\"\n SELECT p.id AS ndc, p.name, p.generic, l.name AS labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.drug_id='LEUCOVORIN|INJ'\n\"\"\").df()\nprint(cand)\nprint(duckdb.sql(\"SELECT * FROM substitute WHERE drug_id_a='LEUCOVORIN|INJ' OR drug_id_b='LEUCOVORIN|INJ'\").df())"
+    },
+    "rows": [
+     "          ndc                name             generic                             labeler\n0   0143-9368  Leucovorin Calcium  Leucovorin Calcium      Hikma Pharmaceuticals USA Inc.\n1   0143-9552  Leucovorin Calcium  Leucovorin Calcium      Hikma Pharmaceuticals USA Inc.\n2   0143-9553  Leucovorin Calcium  Leucovorin Calcium      Hikma Pharmaceuticals USA Inc.\n3   0143-9554  Leucovorin Calcium  Leucovorin Calcium      Hikma Pharmaceuticals USA Inc.\n4   0143-9555  Leucovorin Calcium  Leucovorin Calcium      Hikma Pharmaceuticals USA Inc.\n5   25021-813  Leucovorin Calcium  leucovorin calcium              Sagent Pharmaceuticals\n6   25021-814  Leucovorin Calcium  leucovorin calcium              Sagent Pharmaceuticals\n7   25021-815  Leucovorin Calcium  leucovorin calcium              Sagent Pharmaceuticals\n8   25021-816  Leucovorin Calcium  leucovorin calcium              Sagent Pharmaceuticals\n9   25021-828  Leucovorin Calcium  leucovorin calcium              Sagent Pharmaceuticals\n10  63323-631  Leucovorin calcium  Leucovorin calcium             Fresenius Kabi USA, LLC\n11  63323-710  Leucovorin Calcium  LEUCOVORIN CALCIUM             Fresenius Kabi USA, LLC\n12  63323-711  Leucovorin Calcium  LEUCOVORIN CALCIUM             Fresenius Kabi USA, LLC\n13  67457-528  LEUCOVORIN CALCIUM  LEUCOVORIN CALCIUM             Mylan Institutional LLC\n14  67457-529  LEUCOVORIN CALCIUM  LEUCOVORIN CALCIUM             Mylan Institutional LLC\n15  67457-530  LEUCOVORIN CALCIUM  LEUCOVORIN CALCIUM             Mylan Institutional LLC\n16  68001-416  Leucovorin Calcium  Leucovorin Calcium              BluePoint Laboratories\n17  68001-417  Leucovorin Calcium  Leucovorin Calcium              BluePoint Laboratories\n18  68001-418  Leucovorin Calcium  Leucovorin Calcium              BluePoint Laboratories\n19  68001-648  leucovorin calcium  leucovorin calcium              BluePoint Laboratories\n20  68001-649  leucovorin calcium  leucovorin calcium              BluePoint Laboratories\n21  68001-650  leucovorin calcium  leucovorin calcium              BluePoint Laboratories\n22  68083-587  Leucovorin Calcium  Leucovorin Calcium                Gland Pharma Limited\n23  68083-668  Leucovorin Calcium  Leucovorin Calcium                Gland Pharma Limited\n24  68462-767  Leucovorin Calcium  Leucovorin Calcium  GLENMARK PHARMACEUTICALS INC., USA\n25  70436-116  Leucovorin Calcium  leucovorin calcium      Slate Run Pharmaceuticals, LLC\n26  70436-117  Leucovorin Calcium  leucovorin calcium      Slate Run Pharmaceuticals, LLC\n27  70436-118  Leucovorin Calcium  leucovorin calcium      Slate Run Pharmaceuticals, LLC\n28  70436-119  Leucovorin Calcium  leucovorin calcium      Slate Run Pharmaceuticals, LLC\n29  70436-120  Leucovorin Calcium  leucovorin calcium      Slate Run Pharmaceuticals, LLC\n30  71288-160  leucovorin calcium  leucovorin calcium       Meitheal Pharmaceuticals Inc.\n31  71288-161  leucovorin calcium  leucovorin calcium       Meitheal Pharmaceuticals Inc.\n32  71288-162  leucovorin calcium  leucovorin calcium       Meitheal Pharmaceuticals Inc.\n33  71288-163  leucovorin calcium  leucovorin calcium       Meitheal Pharmaceuticals Inc.\n34  71288-164  leucovorin calcium  leucovorin calcium       Meitheal Pharmaceuticals Inc.\n35  83831-147             VYKOURA  leucovorin calcium                   Avyxa Pharma, LLC\n36  83831-148             VYKOURA  leucovorin calcium                   Avyxa Pharma, LLC\n37  83831-149             VYKOURA  leucovorin calcium                   Avyxa Pharma, LLC\n          drug_id_a                        drug_id_b basis   atc4\n0    AMIFOSTINE|INJ                   LEUCOVORIN|INJ  ATC4  V03AF\n1   DEXRAZOXANE|INJ                   LEUCOVORIN|INJ  ATC4  V03AF\n2  GLUCARPIDASE|INJ                   LEUCOVORIN|INJ  ATC4  V03AF\n3    LEUCOVORIN|INJ                        MESNA|INJ  ATC4  V03AF\n4    LEUCOVORIN|INJ                   PALIFERMIN|INJ  ATC4  V03AF\n5    LEUCOVORIN|INJ  TRILACICLIB DIHYDROCHLORIDE|INJ  ATC4  V03AF\n"
+    ],
+    "rows_sha256": "a0b0de8c6c3e001dc823e32774dad6856a562a0e65b20638dc382a0c2ac74250"
+   },
+   "ms": 10.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6216,
+    "output_tokens": 971,
+    "reasoning_tokens_in_output": 336,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.83,
+   "calls": [
+    {
+     "id": "b37ae593b",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncands = [\"0143-9368\",\"0143-9552\",\"0143-9553\",\"0143-9554\",\"0143-9555\",\"25021-813\",\"25021-814\",\"25021-815\",\"25021-816\",\"25021-828\",\"63323-631\",\"63323-710\",\"63323-711\",\"67457-528\",\"67457-529\",\"67457-530\",\"68001-416\",\"68001-417\",\"68001-418\",\"68001-648\",\"68001-649\",\"68001-650\",\"68083-587\",\"68083-668\",\"68462-767\",\"70436-116\",\"70436-117\",\"70436-119\",\"70436-120\",\"71288-160\",\"71288-161\",\"71288-162\",\"71288-163\",\"71288-164\",\"83831-147\",\"83831-148\",\"83831-149\"]\ninlist = \",\".join(\"'\"+c+\"'\" for c in cands)\nres = duckdb.sql(f\"\"\"\n SELECT m.product_id AS ndc, s.duns, s.name, r.name AS registrant, r.id AS rid\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id IN({inlist}) AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n ORDER BY m.product_id, s.duns\n\"\"\").df()\nprint(res.to_string())\nprint(\"products with no factory on date:\", set(cands)-set(res.ndc.unique()))\n# registrants of P's factory and event site\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns IN ('654561638','093132819') OR id IN ('R141588017')\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncands = [\"0143-9368\",\"0143-9552\",\"0143-9553\",\"0143-9554\",\"0143-9555\",\"25021-813\",\"25021-814\",\"25021-815\",\"25021-816\",\"25021-828\",\"63323-631\",\"63323-710\",\"63323-711\",\"67457-528\",\"67457-529\",\"67457-530\",\"68001-416\",\"68001-417\",\"68001-418\",\"68001-648\",\"68001-649\",\"68001-650\",\"68083-587\",\"68083-668\",\"68462-767\",\"70436-116\",\"70436-117\",\"70436-119\",\"70436-120\",\"71288-160\",\"71288-161\",\"71288-162\",\"71288-163\",\"71288-164\",\"83831-147\",\"83831-148\",\"83831-149\"]\ninlist = \",\".join(\"'\"+c+\"'\" for c in cands)\nres = duckdb.sql(f\"\"\"\n SELECT m.product_id AS ndc, s.duns, s.name, r.name AS registrant, r.id AS rid\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id IN({inlist}) AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n ORDER BY m.product_id, s.duns\n\"\"\").df()\nprint(res.to_string())\nprint(\"products with no factory on date:\", set(cands)-set(res.ndc.unique()))\n# registrants of P's factory and event site\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns IN ('654561638','093132819') OR id IN ('R141588017')\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncands = [\"0143-9368\",\"0143-9552\",\"0143-9553\",\"0143-9554\",\"0143-9555\",\"25021-813\",\"25021-814\",\"25021-815\",\"25021-816\",\"25021-828\",\"63323-631\",\"63323-710\",\"63323-711\",\"67457-528\",\"67457-529\",\"67457-530\",\"68001-416\",\"68001-417\",\"68001-418\",\"68001-648\",\"68001-649\",\"68001-650\",\"68083-587\",\"68083-668\",\"68462-767\",\"70436-116\",\"70436-117\",\"70436-119\",\"70436-120\",\"71288-160\",\"71288-161\",\"71288-162\",\"71288-163\",\"71288-164\",\"83831-147\",\"83831-148\",\"83831-149\"]\ninlist = \",\".join(\"'\"+c+\"'\" for c in cands)\nres = duckdb.sql(f\"\"\"\n SELECT m.product_id AS ndc, s.duns, s.name, r.name AS registrant, r.id AS rid\n FROM made_at m JOIN site s ON s.id=m.site_id LEFT JOIN registrant r ON r.id=s.registrant_id\n WHERE m.product_id IN({inlist}) AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n ORDER BY m.product_id, s.duns\n\"\"\").df()\nprint(res.to_string())\nprint(\"products with no factory on date:\", set(cands)-set(res.ndc.unique()))\n# registrants of P's factory and event site\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE duns IN ('654561638','093132819') OR id IN ('R141588017')\").df())"
+    },
+    "rows": [
+     "         ndc       duns                                name                           registrant         rid\n0  63323-631  300206604              Fresenius Kabi Austria               Fresenius Kabi Austria  R300206604\n1  63323-710  023648251             Fresenius Kabi USA, LLC              Fresenius Kabi USA, LLC  R608775388\n2  63323-710  023648251             Fresenius Kabi USA, LLC              Fresenius Kabi USA, LLC  R608775388\n3  63323-711  023648251             Fresenius Kabi USA, LLC              Fresenius Kabi USA, LLC  R608775388\n4  68001-416  452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A  HIKMA FARMACEUTICA (PORTUGAL), S.A.  R452742943\n5  68001-417  452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A  HIKMA FARMACEUTICA (PORTUGAL), S.A.  R452742943\n6  68001-418  452742943  HIKMA FARMACEUTICA (PORTUGAL), S.A  HIKMA FARMACEUTICA (PORTUGAL), S.A.  R452742943\n7  70436-116  654561638        Hainan Poly Pharm. Co., Ltd.         Hainan Poly Pharm. Co., Ltd.  R654561638\n8  70436-117  654561638        Hainan Poly Pharm. Co., Ltd.         Hainan Poly Pharm. Co., Ltd.  R654561638\n9  70436-120  654561638        Hainan Poly Pharm. Co., Ltd.         Hainan Poly Pharm. Co., Ltd.  R654561638\nproducts with no factory on date: {'0143-9554', '68083-668', '71288-160', '68462-767', '25021-815', '83831-147', '25021-816', '0143-9553', '67457-528', '83831-148', '71288-164', '25021-813', '70436-119', '0143-9368', '67457-529', '25021-828', '25021-814', '68001-648', '68001-650', '71288-161', '71288-163', '83831-149', '0143-9552', '68083-587', '67457-530', '71288-162', '0143-9555', '68001-649'}\n           id       duns                          name  masked\n0  R141588017  141588017                 Hospira, Inc.   False\n1  R654561638  654561638  Hainan Poly Pharm. Co., Ltd.   False\n"
+    ],
+    "rows_sha256": "e14c86a99aa7ad7f889e3b42eb19fa9e01fa73462d565a144ac96e347b15ff9e"
+   },
+   "ms": 15.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nI found several same-drug candidates with independent factories. Now I'll compare the details to identify which source is closest to the product.\n\n",
+   "usage": {
+    "input_tokens": 8560,
+    "output_tokens": 1731,
+    "reasoning_tokens_in_output": 1502,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.33,
+   "calls": [
+    {
+     "id": "091668c1d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"\"\"\n SELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.id IN ('','70436-116','70436-117','70436-119','70436-120','63323-631','63323-710','63323-711','68001-416','68001-417','68001-418')\n ORDER BY p.id\n\"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"\"\"\n SELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.id IN ('','70436-116','70436-117','70436-119','70436-120','63323-631','63323-710','63323-711','68001-416','68001-417','68001-418')\n ORDER BY p.id\n\"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"\"\"\n SELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\n FROM product p JOIN labeler l ON l.id=p.labeler_id\n WHERE p.id IN ('','70436-116','70436-117','70436-119','70436-120','63323-631','63323-710','63323-711','68001-416','68001-417','68001-418')\n ORDER BY p.id\n\"\"\").df().to_string())"
+    },
+    "rows": [
+     "          id                name             generic                         route                                   dosage_form marketing_category                         labeler\n0  63323-631  Leucovorin calcium  Leucovorin calcium  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION               ANDA         Fresenius Kabi USA, LLC\n1  63323-710  Leucovorin Calcium  LEUCOVORIN CALCIUM  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA         Fresenius Kabi USA, LLC\n2  63323-711  Leucovorin Calcium  LEUCOVORIN CALCIUM  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA         Fresenius Kabi USA, LLC\n3  68001-416  Leucovorin Calcium  Leucovorin Calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA          BluePoint Laboratories\n4  68001-417  Leucovorin Calcium  Leucovorin Calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA          BluePoint Laboratories\n5  68001-418  Leucovorin Calcium  Leucovorin Calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA          BluePoint Laboratories\n6  70436-116  Leucovorin Calcium  leucovorin calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  Slate Run Pharmaceuticals, LLC\n7  70436-117  Leucovorin Calcium  leucovorin calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  Slate Run Pharmaceuticals, LLC\n8  70436-119  Leucovorin Calcium  leucovorin calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  Slate Run Pharmaceuticals, LLC\n9  70436-120  Leucovorin Calcium  leucovorin calcium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION               ANDA  Slate Run Pharmaceuticals, LLC\n"
+    ],
+    "rows_sha256": "f5384ba6fda442b68c3aadda994a032992af876b50cb36ecf3fa223a420f75b0"
+   },
+   "ms": 27.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI've identified the best independent source: 63323-710 (Fresenius Kabi's Leucovorin Calcium), which matches the reference product exactly in drug, dosage form, route, and marketing category, and is manufactured at a facility (Fresenius Kabi USA) with a different registrant than the reference product's facility, providing genuine supply independence.\n\n",
+   "usage": {
+    "input_tokens": 9709,
+    "output_tokens": 1132,
+    "reasoning_tokens_in_output": 766,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.78,
+   "calls": [
+    {
+     "id": "4da71ecfc",
+     "name": "submit_answer",
+     "args": {
+      "answer": "63323-710 (Leucovorin Calcium injection, powder, lyophilized, for solution \u2014 Fresenius Kabi USA, LLC), manufactured at Fresenius Kabi USA, LLC (DUNS 023648251), is the nearest independent source for 70436-118 on 2023-07-19: same drug and dosage form, with a factory distinct from 70436-118's factory (Hainan Poly, 654561638) and from the event-hit site (Hospira, 093132819), registered by a different registrant (Fresenius Kabi USA, LLC).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63323-710"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "63323-710",
+       "70436-118"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "63323-710 (Leucovorin Calcium injection, powder, lyophilized, for solution \u2014 Fresenius Kabi USA, LLC), manufactured at Fresenius Kabi USA, LLC (DUNS 023648251), is the nearest independent source for 70436-118 on 2023-07-19: same drug and dosage form, with a factory distinct from 70436-118's factory (Hainan Poly, 654561638) and from the event-hit site (Hospira, 093132819), registered by a different registrant (Fresenius Kabi USA, LLC).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63323-710"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "63323-710",
+   "70436-118"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 37414,
+  "output_tokens": 6475,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "test-N04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 63.01,
+ "backoff_wait_s": 54.0,
+ "cost_usd": 0.04668761,
+ "score": {
+  "qid": "test-N04",
+  "pattern": "N_nearest_independent",
+  "cluster": "LEUCOVORIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 37414,
+  "output_tokens": 6475,
+  "cost_usd": 0.04668761,
+  "wall_s": 63.01
+ }
+}

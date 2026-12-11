@@ -1,0 +1,191 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71288-179 (Meitheal Pharmaceuticals Inc.). Would product 61703-343 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 71288-179 and candidate 61703-343 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:59:51+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1897,
+    "output_tokens": 465,
+    "reasoning_tokens_in_output": 386,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "6325f64f3",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, drug_id, labeler_id FROM product WHERE id IN ('71288-179','61703-343')\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, drug_id, labeler_id FROM product WHERE id IN ('71288-179','61703-343')\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, name, generic, drug_id, labeler_id FROM product WHERE id IN ('71288-179','61703-343')\").df())"
+    },
+    "rows": [
+     "          id          name       generic           drug_id  labeler_id\n0  61703-343  Mitoxantrone  Mitoxantrone  MITOXANTRONE|INJ  L141588017\n1  71288-179  mitoXANTRONE  mitoXANTRONE  MITOXANTRONE|INJ  L080548348\n"
+    ],
+    "rows_sha256": "a81c4c0bd8a3b72fc848680344e7cfbb31335b8ffa757f2b65e618bad885e9e5"
+   },
+   "ms": 11.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2234,
+    "output_tokens": 237,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "c338dbe0e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('71288-179','61703-343')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id\n\"\"\").df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('71288-179','61703-343')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id\n\"\"\").df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.product_id, s.duns, s.name, s.country, s.registrant_id, r.name AS reg_name, r.masked, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('71288-179','61703-343')\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\nORDER BY m.product_id\n\"\"\").df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id       duns                                    name country registrant_id                                                  reg_name  masked  version   from_date     to_date\n0  61703-343  676190889  Zydus Hospira Oncology Private Limited     IND    R141588017                                             Hospira, Inc.   False       25  2025-07-17  9999-12-31\n1  71288-179  529111185        Kindos Pharmaceuticals Co., Ltd.     CHN    R420792624  Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.   False        2  2026-11-02  9999-12-31\n"
+    ],
+    "rows_sha256": "8cf7339eaa68d6bafb2aca26e794da1149dc2474b0137f0cbbcf5789d72715db"
+   },
+   "ms": 13.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth current labels name exactly one factory:\n- 71288-179 (Meitheal): DUNS 529111185, Kindos Pharmaceuticals, registered by R420792624 (Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.)\n- 61703-343 (Hospira): DUNS 676190889, Zydus Hospira Oncology, registered by R141588017 (Hospira, Inc.)\n\nNo shared factory, and the registrants are different \u2192 NO_SHARED_SOURCE. So 61703-343 would not serve as an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 2887,
+    "output_tokens": 1049,
+    "reasoning_tokens_in_output": 618,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.98,
+   "calls": [
+    {
+     "id": "fdce9e062",
+     "name": "submit_answer",
+     "args": {
+      "answer": "NO_SHARED_SOURCE. Today's labels name a single factory for each product that are different sites (71288-179: 529111185 Kindos, registrant R420792624; 61703-343: 676190889 Zydus Hospira Oncology, registrant R141588017 Hospira, Inc.), so no factory or registrant is shared and 61703-343 would not be an independent backup for 71288-179.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "71288-179",
+       "61703-343"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "71288-179",
+       "61703-343"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "NO_SHARED_SOURCE. Today's labels name a single factory for each product that are different sites (71288-179: 529111185 Kindos, registrant R420792624; 61703-343: 676190889 Zydus Hospira Oncology, registrant R141588017 Hospira, Inc.), so no factory or registrant is shared and 61703-343 would not be an independent backup for 71288-179.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "71288-179",
+   "61703-343"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "71288-179",
+   "61703-343"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7018,
+  "output_tokens": 1751,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B20",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.97,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.009556809999999999,
+ "score": {
+  "qid": "test-B20",
+  "pattern": "B_backup_verdict",
+  "cluster": "MITOXANTRONE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7018,
+  "output_tokens": 1751,
+  "cost_usd": 0.009556809999999999,
+  "wall_s": 1.97
+ }
+}

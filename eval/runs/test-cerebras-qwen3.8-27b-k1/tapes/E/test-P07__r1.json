@@ -1,0 +1,356 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 463720681 as a factory. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:00:43+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3021,
+    "output_tokens": 117,
+    "reasoning_tokens_in_output": 80,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.29,
+   "calls": [
+    {
+     "id": "be5dc3bf0",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "463720681"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "463720681"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "463720681",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "81826-001",
+      "product": "Sodium Chloride",
+      "labeler": "CODAN US CORPORATION",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "aa06e286-75c6-4d7a-959f-6008d38aa6e5",
+      "version": 4,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "76297-001",
+      "product": "Sodium Chloride",
+      "labeler": "LABORATORIOS GRIFOLS SA",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "eb811d79-fdb8-1f1a-c2ad-1cc4bfc7eadf",
+      "version": 20,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "76297-006",
+      "product": "Anticoagulant Sodium Citrate",
+      "labeler": "LABORATORIOS GRIFOLS SA",
+      "drug_id": "SODIUM CITRATE|INJ",
+      "from": "2026-04-20",
+      "to": "9999-12-31",
+      "setid": "db8334be-5b8b-4811-811a-efbe32b6d147",
+      "version": 7,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "79672-613",
+      "product": "Sodium Chloride",
+      "labeler": "Nextgen Pharmaceuticals LLC",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "28f79c75-82d2-4912-81fc-a723b5ccf4c1",
+      "version": 13,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "70512-841",
+      "product": "Sodium Chloride",
+      "labeler": "SOLA Pharmaceuticals, LLC",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "4d0bfd28-460a-48ba-bd17-cf75e56d62f4",
+      "version": 4,
+      "on_date": "2026-12-11"
+     }
+    ],
+    "rows_sha256": "6a0a565c6cae2be8ad38ed2e09633eff757513a2f20d09335e13f447aa60e197"
+   },
+   "ms": 5.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe default landed on 2026-12-11; let me re-run pinned to today (2026-12-10) to be sure.\n\n",
+   "usage": {
+    "input_tokens": 4137,
+    "output_tokens": 268,
+    "reasoning_tokens_in_output": 169,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.63,
+   "calls": [
+    {
+     "id": "97627e84b",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "463720681",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "463720681",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "463720681",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "81826-001",
+      "product": "Sodium Chloride",
+      "labeler": "CODAN US CORPORATION",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "aa06e286-75c6-4d7a-959f-6008d38aa6e5",
+      "version": 4,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "76297-001",
+      "product": "Sodium Chloride",
+      "labeler": "LABORATORIOS GRIFOLS SA",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "eb811d79-fdb8-1f1a-c2ad-1cc4bfc7eadf",
+      "version": 20,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "76297-006",
+      "product": "Anticoagulant Sodium Citrate",
+      "labeler": "LABORATORIOS GRIFOLS SA",
+      "drug_id": "SODIUM CITRATE|INJ",
+      "from": "2026-04-20",
+      "to": "9999-12-31",
+      "setid": "db8334be-5b8b-4811-811a-efbe32b6d147",
+      "version": 7,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "79672-613",
+      "product": "Sodium Chloride",
+      "labeler": "Nextgen Pharmaceuticals LLC",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "28f79c75-82d2-4912-81fc-a723b5ccf4c1",
+      "version": 13,
+      "on_date": "2026-12-10"
+     },
+     {
+      "site_duns": "463720681",
+      "site_name": "LABORATORIOS GRIFOLS SA",
+      "registrant": "Laboratorios Grifols, S.A.",
+      "ndc": "70512-841",
+      "product": "Sodium Chloride",
+      "labeler": "SOLA Pharmaceuticals, LLC",
+      "drug_id": "SODIUM CHLORIDE|INJ",
+      "from": "2026-10-15",
+      "to": "9999-12-31",
+      "setid": "4d0bfd28-460a-48ba-bd17-cf75e56d62f4",
+      "version": 4,
+      "on_date": "2026-12-10"
+     }
+    ],
+    "rows_sha256": "5dec30651dc303eec9d95cc8c3ef0807993999b0b331541a2b764f7f55e400c2"
+   },
+   "ms": 15.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI've found five products whose labels valid in effect today (2026-12-10) list LABORATORIOS GRIFOLS SA (DUNS 463720681) as a factory: 81826-001, 76297-001, 76297-006, 79672-613, and 70512-841 \u2014 all current labels (to = 9999-12-31).\n\n",
+   "usage": {
+    "input_tokens": 5316,
+    "output_tokens": 645,
+    "reasoning_tokens_in_output": 219,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.55,
+   "calls": [
+    {
+     "id": "9e574acd4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Five products' labels in force today name the plant with DUNS 463720681 (Laboratorios Grifols SA) as a factory: NDC 81826-001, 76297-001, 76297-006, 79672-613, and 70512-841.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "81826-001",
+       "76297-001",
+       "76297-006",
+       "79672-613",
+       "70512-841"
+      ],
+      "count": 5,
+      "cited_keys": [
+       "81826-001",
+       "76297-001",
+       "76297-006",
+       "79672-613",
+       "70512-841",
+       "463720681"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Five products' labels in force today name the plant with DUNS 463720681 (Laboratorios Grifols SA) as a factory: NDC 81826-001, 76297-001, 76297-006, 79672-613, and 70512-841.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "81826-001",
+   "76297-001",
+   "76297-006",
+   "79672-613",
+   "70512-841"
+  ],
+  "count": 5,
+  "cited_keys": [
+   "81826-001",
+   "76297-001",
+   "76297-006",
+   "79672-613",
+   "70512-841",
+   "463720681"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12474,
+  "output_tokens": 1030,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-P07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.49,
+ "backoff_wait_s": 21.0,
+ "cost_usd": 0.01388396,
+ "score": {
+  "qid": "test-P07",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S463720681",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 12474,
+  "output_tokens": 1030,
+  "cost_usd": 0.01388396,
+  "wall_s": 22.49
+ }
+}

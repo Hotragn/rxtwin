@@ -1,0 +1,335 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63539-252 (U.S. Pharmaceuticals). Would product 0069-2522 (Pfizer Laboratories Div Pfizer Inc) be an independent backup on 2024-09-26? Give the backup verdict for current product 63539-252 and candidate 0069-2522 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:11:13+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2503,
+    "output_tokens": 1990,
+    "reasoning_tokens_in_output": 1533,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.17,
+   "calls": [
+    {
+     "id": "3ea7b5ea3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63539-252'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;"
+     }
+    },
+    {
+     "id": "65ba1a954",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0069-2522'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;"
+     }
+    },
+    {
+     "id": "0eafe89d3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '63539-252'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;"
+     }
+    },
+    {
+     "id": "2cbf97c4d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0069-2522'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63539-252'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63539-252'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "63539-252",
+      "p.name": "Elrexfio",
+      "p.generic": "elranatamab-bcmm",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ],
+      "l.name": "U.S. Pharmaceuticals",
+      "l.duns": "829076905"
+     }
+    ],
+    "rows_sha256": "9c709ec5877042eebf7fa8ecfef133e3d56746e399a3f4a024e8bbe4afdce9f0"
+   },
+   "ms": 9.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0069-2522'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0069-2522'}) OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p) RETURN p.id, p.name, p.generic, p.route, l.name, l.duns;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0069-2522",
+      "p.name": "Elrexfio",
+      "p.generic": "elranatamab-bcmm",
+      "p.route": [
+       "SUBCUTANEOUS"
+      ],
+      "l.name": "Pfizer Laboratories Div Pfizer Inc",
+      "l.duns": "134489525"
+     }
+    ],
+    "rows_sha256": "3cbee6a6fcecfb70e79d95a03d048a94bb0c78b340be52d680bbb19797ff5d2f"
+   },
+   "ms": 3.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '63539-252'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '63539-252'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.duns",
+     "r.name",
+     "r.masked",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "r.duns": "113480771",
+      "r.name": "Pfizer Inc",
+      "r.masked": false,
+      "m.setid": "aa044060-5b4b-4692-bf0f-9a50e140b10e",
+      "m.version": 1,
+      "m.from": "2023-08-17",
+      "m.to": "2025-07-28"
+     }
+    ],
+    "rows_sha256": "0db4e3322b8cf2113db484297b3480738d97760687580a05bc90c0d3665e91a6"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0069-2522'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0069-2522'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2024-09-26') AND date('2024-09-26') < m.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN DISTINCT s.id, s.duns, s.name, s.country, r.duns, r.name, r.masked, m.setid, m.version, m.from, m.to;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.duns",
+     "r.name",
+     "r.masked",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S618054084",
+      "s.duns": "618054084",
+      "s.name": "Pharmacia & Upjohn Company LLC",
+      "s.country": "USA",
+      "r.duns": "113480771",
+      "r.name": "Pfizer Inc",
+      "r.masked": false,
+      "m.setid": "f6fea598-ff58-4a20-b5e8-8a51f37d8beb",
+      "m.version": 1,
+      "m.from": "2023-08-17",
+      "m.to": "2025-07-16"
+     }
+    ],
+    "rows_sha256": "8668265f76949639f2b8ef928622efc8d019c0fb9fd622fab40f9b0ac4748bef"
+   },
+   "ms": 2.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth labels as of 2024-09-26 are identified. Product 63539-252 (Elrexfio, U.S. Pharmaceuticals) lists one factory as of that date: site 618054084 (Pharmacia & Upjohn Company LLC, USA), registered by Pfizer Inc (DUNS 113480771). Product 0069-2522 (Elrexfio, Pfizer) lists the same factory: site 618054084. Both labels name exactly one factory each, and it is the same plant \u2014 therefore, under the backup determination, this is SAME_PLANT, and it is **not** an independent backup source for the buyer.\n\n",
+   "usage": {
+    "input_tokens": 4388,
+    "output_tokens": 736,
+    "reasoning_tokens_in_output": 318,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.8,
+   "calls": [
+    {
+     "id": "853408cdb",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 on 2024-09-26 both 63539-252 (Elrexfio) and 0069-2522 (Elrexfio) name the same factory, site 618054084 (Pharmacia & Upjohn Company LLC, registered by Pfizer Inc), so 0069-2522 is not an independent backup.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "63539-252",
+       "0069-2522",
+       "618054084"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "63539-252",
+       "0069-2522",
+       "618054084"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 on 2024-09-26 both 63539-252 (Elrexfio) and 0069-2522 (Elrexfio) name the same factory, site 618054084 (Pharmacia & Upjohn Company LLC, registered by Pfizer Inc), so 0069-2522 is not an independent backup.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "63539-252",
+   "0069-2522",
+   "618054084"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "63539-252",
+   "0069-2522",
+   "618054084"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6891,
+  "output_tokens": 2726,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-B07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.99,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.01088383,
+ "score": {
+  "qid": "test-B07",
+  "pattern": "B_backup_verdict",
+  "cluster": "ELRANATAMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 6891,
+  "output_tokens": 2726,
+  "cost_usd": 0.01088383,
+  "wall_s": 1.99
+ }
+}

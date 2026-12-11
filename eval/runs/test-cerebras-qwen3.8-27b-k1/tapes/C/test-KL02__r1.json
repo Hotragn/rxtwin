@@ -1,0 +1,189 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug RETIFANLIMAB|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:15:32+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1836,
+    "output_tokens": 182,
+    "reasoning_tokens_in_output": 33,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.45,
+   "calls": [
+    {
+     "id": "2a36e6dd6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nJOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'RETIFANLIMAB|INJ'\nORDER BY l.id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"distinct labelers:\", df['labeler_id'].nunique())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nJOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'RETIFANLIMAB|INJ'\nORDER BY l.id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"distinct labelers:\", df['labeler_id'].nunique())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.id AS labeler_id, l.name AS labeler_name, l.duns\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nJOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'RETIFANLIMAB|INJ'\nORDER BY l.id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"distinct labelers:\", df['labeler_id'].nunique())"
+    },
+    "rows": [
+     "         ndc   name  labeler_id        labeler_name       duns\n0  50881-006  ZYNYZ  L556967347  Incyte Corporation  556967347\ndistinct labelers: 1\n"
+    ],
+    "rows_sha256": "f8a13eb945ad0448c5d1d1dd06abcdc992ca80de5136e210784597cf376c0b75"
+   },
+   "ms": 18.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2283,
+    "output_tokens": 155,
+    "reasoning_tokens_in_output": 82,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.57,
+   "calls": [
+    {
+     "id": "6a0ac12cf",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# sanity: check drug name variations / case issues\nprint(duckdb.sql(\"SELECT DISTINCT id, name FROM drug WHERE lower(name) LIKE '%retifanlimab%'\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# sanity: check drug name variations / case issues\nprint(duckdb.sql(\"SELECT DISTINCT id, name FROM drug WHERE lower(name) LIKE '%retifanlimab%'\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# sanity: check drug name variations / case issues\nprint(duckdb.sql(\"SELECT DISTINCT id, name FROM drug WHERE lower(name) LIKE '%retifanlimab%'\").df().to_string())"
+    },
+    "rows": [
+     "                 id          name\n0  RETIFANLIMAB|INJ  RETIFANLIMAB\n"
+    ],
+    "rows_sha256": "27b573e181379ccf148c195a39000a66559ccbcf5c7aa6e24fc8fa8638cbd088"
+   },
+   "ms": 24.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2528,
+    "output_tokens": 236,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.99,
+   "calls": [
+    {
+     "id": "8aefd9603",
+     "name": "submit_answer",
+     "args": {
+      "answer": "1 \u2014 only Incyte Corporation (DUNS 556967347) is the labeler, selling ZYNYZ (NDC 50881-006), the sole product of drug RETIFANLIMAB|INJ.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "50881-006"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "50881-006",
+       "556967347"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "1 \u2014 only Incyte Corporation (DUNS 556967347) is the labeler, selling ZYNYZ (NDC 50881-006), the sole product of drug RETIFANLIMAB|INJ.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "50881-006"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "50881-006",
+   "556967347"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6647,
+  "output_tokens": 573,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.06,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.0074343,
+ "score": {
+  "qid": "test-KL02",
+  "pattern": "K_lookup",
+  "cluster": "RETIFANLIMAB|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6647,
+  "output_tokens": 573,
+  "cost_usd": 0.0074343,
+  "wall_s": 21.06
+ }
+}

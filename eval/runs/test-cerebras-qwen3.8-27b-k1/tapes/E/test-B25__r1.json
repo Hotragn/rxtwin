@@ -1,0 +1,308 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 84549-011 (ProPharma Distribution). Would product 69097-004 (Cipla USA Inc.) be an independent backup today? Give the backup verdict for current product 84549-011 and candidate 69097-004 today. Put the verdict in the verdict field.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:20:04+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3068,
+    "output_tokens": 205,
+    "reasoning_tokens_in_output": 138,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.38,
+   "calls": [
+    {
+     "id": "02a5a6e6a",
+     "name": "find_product",
+     "args": {
+      "text": "84549-011"
+     }
+    },
+    {
+     "id": "33d8f0f4b",
+     "name": "find_product",
+     "args": {
+      "text": "69097-004"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "84549-011"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "84549-011",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "84549-011",
+      "name": "Solu-Cortef",
+      "labeler": "ProPharma Distribution",
+      "drug_id": "HYDROCORTISONE|INJ"
+     }
+    ],
+    "rows_sha256": "c309b5feedcb80524e6103be6a3975647b1c911edd7210c2be39b6546f267ea1"
+   },
+   "ms": 90.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "69097-004"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "69097-004",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "69097-004",
+      "name": "Hydrocortisone sodium succinate",
+      "labeler": "Cipla USA Inc.",
+      "drug_id": "HYDROCORTISONE|INJ"
+     }
+    ],
+    "rows_sha256": "60e691b57a837b5a67f4914f11e0b7084440ba0b962223146a2cd0d84e05f5c4"
+   },
+   "ms": 53.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products exist and are the same drug (HYDROCORTISONE|INJ). Now let me run the backup check for today.\n\n",
+   "usage": {
+    "input_tokens": 3506,
+    "output_tokens": 157,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.36,
+   "calls": [
+    {
+     "id": "83bcba1e8",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "84549-011",
+      "candidate_ndc": "69097-004",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "84549-011",
+    "candidate_ndc": "69097-004",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "84549-011",
+     "candidate_ndc": "69097-004",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "84549-011",
+      "candidate_input": "69097-004",
+      "current_ndc": "84549-011",
+      "current_labeler": "ProPharma Distribution",
+      "candidate_ndc": "69097-004",
+      "candidate_labeler": "Cipla USA Inc.",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "69097-004",
+        "label": "Product",
+        "name": "Hydrocortisone sodium succinate"
+       },
+       {
+        "key": "S650694503",
+        "label": "Site",
+        "name": "Immacule Lifesciences Private Limited"
+       },
+       {
+        "key": "R650694503",
+        "label": "Registrant",
+        "name": "Immacule Lifesciences Private Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-11-02",
+        "setid": "451d6d04-b7d9-47d9-ba71-43cc5b9b3054",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 14
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "84549-011",
+      "candidate_input": "69097-004",
+      "current_ndc": "84549-011",
+      "current_labeler": "ProPharma Distribution",
+      "candidate_ndc": "69097-004",
+      "candidate_labeler": "Cipla USA Inc.",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "current",
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "f31b925b351b9eb4613532a10b36fe04a8afd908d2427d52e668123ffc8f67f3",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe check is conclusive: the verdict is UNKNOWN.\n\n**Findings for today (2026-12-10):**\n- Current product **84549-011** (Solu-Cortef, ProPharma Distribution, hydrocortisone injection): its label in force names **no factory** (NO_FACTORY_ON_LABEL).\n- Candidate **69097-004** (Cipla USA Inc., hydrocortisone sodium succinate): its label names a factory \u2014 Immacule Lifesciences Private Limited (DUNS 650694503).\n\nBecause the current product's label names no factory, the database cannot certify whether the backup is independent (\"the check cannot say. This is not a sign of independence\").\n\n",
+   "usage": {
+    "input_tokens": 4305,
+    "output_tokens": 557,
+    "reasoning_tokens_in_output": 144,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.63,
+   "calls": [
+    {
+     "id": "6861aea0a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No independence can be confirmed: the backup check between 84549-011 and 69097-004 today returns UNKNOWN, because the current product 84549-011's label in force today names no factory, so independence of the candidate cannot be verified.",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "84549-011",
+       "69097-004"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "84549-011",
+       "69097-004"
+      ],
+      "unknown_reason": "The current product 84549-011 has no factory named on its label in force today, so the backup independence of 69097-004 cannot be assessed (UNKNOWN)."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No independence can be confirmed: the backup check between 84549-011 and 69097-004 today returns UNKNOWN, because the current product 84549-011's label in force today names no factory, so independence of the candidate cannot be verified.",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "84549-011",
+   "69097-004"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "84549-011",
+   "69097-004"
+  ],
+  "unknown_reason": "The current product 84549-011 has no factory named on its label in force today, so the backup independence of 69097-004 cannot be assessed (UNKNOWN)."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10879,
+  "output_tokens": 919,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B25",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.52,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.012139519999999999,
+ "score": {
+  "qid": "test-B25",
+  "pattern": "B_backup_verdict",
+  "cluster": "HYDROCORTISONE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10879,
+  "output_tokens": 919,
+  "cost_usd": 0.012139519999999999,
+  "wall_s": 20.52
+ }
+}

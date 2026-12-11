@@ -1,0 +1,217 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 76045-221 (Fresenius Kabi USA, LLC). Would product 65219-065 (Fresenius Kabi USA, LLC) be an independent backup today? Give the backup verdict for current product 76045-221 and candidate 65219-065 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:42:57+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 1297,
+    "reasoning_tokens_in_output": 1018,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.81,
+   "calls": [
+    {
+     "id": "569017e8d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '76045-221'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name"
+     }
+    },
+    {
+     "id": "5c9b62225",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-065'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '76045-221'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '76045-221'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "registrant_duns",
+     "registrant_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S964475045",
+      "s.duns": "964475045",
+      "s.name": "Fresenius Kabi, USA LLC",
+      "registrant_duns": "608775388",
+      "registrant_name": "Fresenius Kabi USA, LLC"
+     }
+    ],
+    "rows_sha256": "9eb92ba63074b1c8c9a5cadba2532cf94c346761d84ccc39e8acb7b4cc55dad2"
+   },
+   "ms": 8.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-065'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-065'})-[m:MADE_AT]->(s:Site)\nWHERE date('2026-12-10') >= m.from AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN DISTINCT s.id, s.duns, s.name, r.duns AS registrant_duns, r.name AS registrant_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "registrant_duns",
+     "registrant_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S840771732",
+      "s.duns": "840771732",
+      "s.name": "Fresenius Kabi USA, LLC",
+      "registrant_duns": "608775388",
+      "registrant_name": "Fresenius Kabi USA, LLC"
+     }
+    ],
+    "rows_sha256": "4e5b3e2ec88adfda1ed9e7abe3810f63402fa41c15e29b6619bbebe9171905fb"
+   },
+   "ms": 3.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products have exactly one valid factory each as of today (2026-12-10):\n\n- **76045-221**: DUNS 964475045 (\"Fresenius Kabi, USA LLC\"), registrant DUNS 608775388 (Fresenius Kabi USA, LLC)\n- **65219-065**: DUNS 840771732 (\"Fresenius Kabi USA, LLC\"), registrant DUNS 608775388 (Fresenius Kabi USA, LLC)\n\nThe DUNS numbers of the two factories are different \u2192 not SAME_PLANT. However, both factories are registered by the same registrant (DUNS 608775388) \u2192 therefore SAME_REGISTRANT. Since the candidate's factory is registered under the same registrant as the current product's factory, it cannot be an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 3418,
+    "output_tokens": 1115,
+    "reasoning_tokens_in_output": 637,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.01,
+   "calls": [
+    {
+     "id": "559f57434",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 65219-065 is not an independent backup for 76045-221 today. The two products' current labels name different factories (DUNS 964475045 and DUNS 840771732), but both are registered by the same registrant, Fresenius Kabi USA, LLC (DUNS 608775388), so the verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "964475045",
+       "840771732",
+       "608775388"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "964475045",
+       "840771732",
+       "608775388"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 65219-065 is not an independent backup for 76045-221 today. The two products' current labels name different factories (DUNS 964475045 and DUNS 840771732), but both are registered by the same registrant, Fresenius Kabi USA, LLC (DUNS 608775388), so the verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "964475045",
+   "840771732",
+   "608775388"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "964475045",
+   "840771732",
+   "608775388"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5905,
+  "output_tokens": 2412,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B09",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 3.83,
+ "backoff_wait_s": 2.0,
+ "cost_usd": 0.00943983,
+ "score": {
+  "qid": "test-B09",
+  "pattern": "B_backup_verdict",
+  "cluster": "ROCURONIUM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 5905,
+  "output_tokens": 2412,
+  "cost_usd": 0.00943983,
+  "wall_s": 3.83
+ }
+}

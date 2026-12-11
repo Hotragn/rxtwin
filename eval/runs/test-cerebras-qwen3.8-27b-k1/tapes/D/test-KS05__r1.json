@@ -1,0 +1,200 @@
+{
+ "tape_version": 1,
+ "question": "How many labelers are in the store? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:05:42+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2410,
+    "output_tokens": 89,
+    "reasoning_tokens_in_output": 47,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.32,
+   "calls": [
+    {
+     "id": "703a3e02a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler) RETURN count(l) AS n;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler) RETURN count(l) AS n;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler) RETURN count(l) AS n;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 534
+     }
+    ],
+    "rows_sha256": "55a991f7a038eb0104e60d62b44a0a6530b8088b63db41b54055b20919143858"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2604,
+    "output_tokens": 71,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.24,
+   "calls": [
+    {
+     "id": "7cdb4545c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler) RETURN count(distinct l.id) AS n;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler) RETURN count(distinct l.id) AS n;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler) RETURN count(distinct l.id) AS n;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 534
+     }
+    ],
+    "rows_sha256": "55a991f7a038eb0104e60d62b44a0a6530b8088b63db41b54055b20919143858"
+   },
+   "ms": 10.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2804,
+    "output_tokens": 130,
+    "reasoning_tokens_in_output": 26,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.32,
+   "calls": [
+    {
+     "id": "dd086cf46",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There are 534 labelers in the store.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 534,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There are 534 labelers in the store.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 534,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 7818,
+  "output_tokens": 290,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KS05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.91,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.008171920000000001,
+ "score": {
+  "qid": "test-KS05",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 7818,
+  "output_tokens": 290,
+  "cost_usd": 0.008171920000000001,
+  "wall_s": 9.91
+ }
+}

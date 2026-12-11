@@ -1,0 +1,276 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 71347-210 (The Atlanta Dental Supply Company DBA Advanced Dental Products). Would product 0362-0898 (Septodont Inc.) be an independent backup today? Give the backup verdict for current product 71347-210 and candidate 0362-0898 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:58:38+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1900,
+    "output_tokens": 420,
+    "reasoning_tokens_in_output": 280,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.61,
+   "calls": [
+    {
+     "id": "1283ecb89",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd  # alias not needed here\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l USING (labeler_id)\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd  # alias not needed here\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l USING (labeler_id)\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd  # alias not needed here\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l USING (labeler_id)\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_uffpchvr/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_uffpchvr/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 3, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Column \"labeler_id\" does not exist on right side of join!\n"
+   },
+   "ms": 22.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2540,
+    "output_tokens": 159,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "7af9f685f",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.setid, p.route, p.dosage_form,\n       l.name AS labeler_name, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('71347-210','0362-0898')\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id       name                                             generic                                 setid         route          dosage_form  \\\n0  0362-0898  Lidocaine             Lidocaine Hydrochloride and Epinephrine  864e511b-cc50-4ed9-b122-8e1a93457332  [SUBMUCOSAL]  INJECTION, SOLUTION   \n1  71347-210  Lidocaine  Lidocaine Hydrochloride and Epinephrine Bitartrate  55030c51-250b-4fc2-ba3c-ac38dab7cc8e  [SUBMUCOSAL]  INJECTION, SOLUTION   \n\n                                                     labeler_name labeler_duns                      drug_id  \n0                                                  Septodont Inc.    627058738  EPINEPHRINE + LIDOCAINE|INJ  \n1  The Atlanta Dental Supply Company DBA Advanced Dental Products    033505389  EPINEPHRINE + LIDOCAINE|INJ  \n"
+    ],
+    "rows_sha256": "ae6c7576967f3ff796e024ad0116a44e4af545bd7587c8e7f5ba6b8742fddff0"
+   },
+   "ms": 31.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth are the same drug (`EPINEPHRINE + LIDOCAINE|INJ`), so I compare directly. Now let me find the current factories of each.\n\n",
+   "usage": {
+    "input_tokens": 3143,
+    "output_tokens": 441,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "73d678d08",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"A current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '71347-210' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())\nprint(\"B current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0362-0898' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"A current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '71347-210' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())\nprint(\"B current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0362-0898' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"A current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '71347-210' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())\nprint(\"B current made_at:\")\nprint(duckdb.sql(\"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name, s.country, r.duns AS reg_duns, r.name AS reg_name, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id LEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id = '0362-0898' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df())"
+    },
+    "rows": [
+     "A current made_at:\n  product_id                                 setid  version   from_date     to_date       duns                                    name country   reg_duns                                reg_name  \\\n0  71347-210  55030c51-250b-4fc2-ba3c-ac38dab7cc8e        4  2026-08-11  9999-12-31  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN  201719960  Novocol Pharmaceutical of Canada, Inc.   \n\n             ops  \n0  [manufacture]  \nB current made_at:\n  product_id                                 setid  version   from_date     to_date       duns                                    name country   reg_duns                                reg_name  \\\n0  0362-0898  864e511b-cc50-4ed9-b122-8e1a93457332        5  2026-08-13  9999-12-31  201719960  Novocol Pharmaceuticals of Canada, Inc     CAN  201719960  Novocol Pharmaceutical of Canada, Inc.   \n\n             ops  \n0  [manufacture]  \n"
+    ],
+    "rows_sha256": "06d6bda0a35cea348db9dd9a597da427a65a4bd2673a4f39b204cc34186e1a12"
+   },
+   "ms": 40.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth products share the only current factory \u2014 Novocol Pharmaceuticals of Canada (DUNS 201719960), each named with a [manufacture] operation. Let me just verify there are no other factory links in play at any version.\n\n",
+   "usage": {
+    "input_tokens": 4242,
+    "output_tokens": 363,
+    "reasoning_tokens_in_output": 197,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.62,
+   "calls": [
+    {
+     "id": "21780ca96",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('71347-210','0362-0898')\nORDER BY m.product_id, m.from_date\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('71347-210','0362-0898')\nORDER BY m.product_id, m.from_date\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"\"\"\nSELECT m.product_id, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('71347-210','0362-0898')\nORDER BY m.product_id, m.from_date\n\"\"\").df())"
+    },
+    "rows": [
+     "  product_id  version   from_date     to_date       duns            ops\n0  0362-0898        3  2022-08-25  2024-02-09  201719960  [manufacture]\n1  0362-0898        4  2024-02-09  2026-08-13  201719960  [manufacture]\n2  0362-0898        5  2026-08-13  9999-12-31  201719960  [manufacture]\n3  71347-210        2  2022-08-11  2024-02-09  201719960  [manufacture]\n4  71347-210        3  2024-02-09  2026-08-11  201719960  [manufacture]\n5  71347-210        4  2026-08-11  9999-12-31  201719960  [manufacture]\n"
+    ],
+    "rows_sha256": "da098e4f81044382babf2e3bf9b80a0e87cb29167bd326fae315dc764e74313e"
+   },
+   "ms": 25.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nBoth products currently name exactly one factory each \u2014 Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960), with a [manufacture] operation \u2014 every label version for both products lists the same site. Applying the ordered verdict rules: both labels name a factory (not UNKNOWN), and they share that factory \u2192 **SAME_PLANT**. So 0362-0898 would **not** be an independent backup for 71347-210 today, because they rely on the same plant.\n\n",
+   "usage": {
+    "input_tokens": 4951,
+    "output_tokens": 492,
+    "reasoning_tokens_in_output": 115,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.65,
+   "calls": [
+    {
+     "id": "feec2d440",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 0362-0898 would not be an independent backup. Both the current label of 71347-210 (v4, in force from 2026-08-11) and the current label of 0362-0898 (v5, in force from 2026-08-13) name the single shared factory Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) with a manufacture operation, so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "201719960"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "71347-210",
+       "0362-0898",
+       "201719960"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 0362-0898 would not be an independent backup. Both the current label of 71347-210 (v4, in force from 2026-08-11) and the current label of 0362-0898 (v5, in force from 2026-08-13) name the single shared factory Novocol Pharmaceuticals of Canada, Inc. (DUNS 201719960) with a manufacture operation, so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "201719960"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "71347-210",
+   "0362-0898",
+   "201719960"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16776,
+  "output_tokens": 1875,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-B02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 20.99,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.01940199,
+ "score": {
+  "qid": "test-B02",
+  "pattern": "B_backup_verdict",
+  "cluster": "EPINEPHRINE + LIDOCAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 16776,
+  "output_tokens": 1875,
+  "cost_usd": 0.01940199,
+  "wall_s": 20.99
+ }
+}

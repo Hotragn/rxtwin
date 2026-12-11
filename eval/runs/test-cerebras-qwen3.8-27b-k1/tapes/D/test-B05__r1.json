@@ -1,0 +1,233 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 87668-0100 (Orphan Therapies LLC). Would product 87233-0100 (Fondazione Telethon ETS) be an independent backup today? Give the backup verdict for current product 87668-0100 and candidate 87233-0100 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:03:10+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2488,
+    "output_tokens": 981,
+    "reasoning_tokens_in_output": 682,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "33283270b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '87668-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+     }
+    },
+    {
+     "id": "b2fc1e8b7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '87233-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '87668-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '87668-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "pname",
+     "generic",
+     "duns",
+     "site",
+     "country",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "product": "87668-0100",
+      "pname": "WASKYRA",
+      "generic": "Etuvetidigene autotemcel",
+      "duns": "428486752",
+      "site": "AGC Biologics S.p.A.",
+      "country": "ITA",
+      "from": "2026-07-24",
+      "to": "9999-12-31",
+      "setid": "106880df-7a30-4a0f-9e16-9f20fcc7d138",
+      "version": 3
+     }
+    ],
+    "rows_sha256": "4d5ec3c6c8d9180e7f3399bed94ad1cb86c5dcd0f5d74185c29245042bdaacbe"
+   },
+   "ms": 15.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '87233-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '87233-0100'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS product, p.name AS pname, p.generic AS generic, s.duns AS duns, s.name AS site, s.country AS country, m.from AS from, m.to AS to, m.setid AS setid, m.version AS version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "pname",
+     "generic",
+     "duns",
+     "site",
+     "country",
+     "from",
+     "to",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "product": "87233-0100",
+      "pname": "WASKYRA",
+      "generic": "Etuvetidigene autotemcel",
+      "duns": "428486752",
+      "site": "AGC Biologics S.p.A.",
+      "country": "ITA",
+      "from": "2026-07-24",
+      "to": "9999-12-31",
+      "setid": "45929c87-685d-b21c-e063-6394a90a3818",
+      "version": 4
+     }
+    ],
+    "rows_sha256": "d564d6c24773fd598ec4155e6638797fa3c4a6e79c25e26e21167d1096d2ca4e"
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nIn today's (2026-12-10) label, both products list the **exact same factory**:\n- 87668-0100 (WASKYRA / etuvetidigene autotemcel, Orphan Therapies LLC): factory = AGC Biologics S.p.A., China, DUNS **428486752** (effective 2026-07-24, current version 3)\n- 87233-0100 (WASKYRA / etuvetidigene autotemcel, Fondazione Telethon ETS): factory = AGC Biologics S.p.A., China, DUNS **428486752** (effective 2026-07-24, current version 4)\n\nAccording to the backup order: since neither product has no factory and the two **share a factory**, the verdict is SAME_PLANT \u2014 therefore 87233-0100 is **not** an independent backup (the source is shared).\n\n",
+   "usage": {
+    "input_tokens": 3624,
+    "output_tokens": 1226,
+    "reasoning_tokens_in_output": 775,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.92,
+   "calls": [
+    {
+     "id": "7ca1c00d6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 87233-0100 is not an independent backup for 87668-0100 today. Both products' current labels name the same single factory, AGC Biologics S.p.A., Italy (DUNS 428486752), so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "428486752"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "87668-0100",
+       "87233-0100",
+       "428486752"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 87233-0100 is not an independent backup for 87668-0100 today. Both products' current labels name the same single factory, AGC Biologics S.p.A., Italy (DUNS 428486752), so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "428486752"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "87668-0100",
+   "87233-0100",
+   "428486752"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6112,
+  "output_tokens": 2207,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-B05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.61,
+ "backoff_wait_s": 4.0,
+ "cost_usd": 0.00933931,
+ "score": {
+  "qid": "test-B05",
+  "pattern": "B_backup_verdict",
+  "cluster": "ETUVETIDIGENE AUTOTEMCEL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 6112,
+  "output_tokens": 2207,
+  "cost_usd": 0.00933931,
+  "wall_s": 5.61
+ }
+}

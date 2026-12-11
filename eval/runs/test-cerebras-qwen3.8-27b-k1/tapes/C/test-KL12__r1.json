@@ -1,0 +1,229 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:13:33+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 220,
+    "reasoning_tokens_in_output": 130,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.6,
+   "calls": [
+    {
+     "id": "985f2b04c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, name, generic, setid, route, dosage_form, labeler_id, drug_id FROM product WHERE id LIKE '%83270%' OR id LIKE '%-177%' LIMIT 50\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, name, generic, setid, route, dosage_form, labeler_id, drug_id FROM product WHERE id LIKE '%83270%' OR id LIKE '%-177%' LIMIT 50\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, name, generic, setid, route, dosage_form, labeler_id, drug_id FROM product WHERE id LIKE '%83270%' OR id LIKE '%-177%' LIMIT 50\").df()\nprint(df)"
+    },
+    "rows": [
+     "            id                              name                           generic                                 setid                         route                                   dosage_form  \\\n0    0409-1775                          Dextrose              Dextrose monohydrate  672264e3-9709-4bba-2a9d-12bf70c7396a                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n1    0409-1778               Metoprolol Tartrate               METOPROLOL TARTRATE  7c1f998a-233d-4feb-6ea2-457702abd0d2                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n2    47335-177                            ILUMYA                tildrakizumab-asmn  c6a322bb-51b9-4f0e-8642-62a9682ffcde                [SUBCUTANEOUS]                           INJECTION, SOLUTION   \n3    50242-177                     Lunsumio Velo                     Mosunetuzumab  6a2b6dc2-48bd-4da7-a611-bc6bae2893c8                [SUBCUTANEOUS]                                     INJECTION   \n4    55150-177                     Levetiracetam                     Levetiracetam  3e43c17f-7e7e-4ccd-b321-1dd5e62cdafd                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n5    65145-177  Milrinone Lactate in 5% Dextrose  Milrinone Lactate in 5% Dextrose  a2822b12-0560-49d6-ace5-2377c04425e8                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n6    67457-177                          RIMSO-50                Dimethyl Sulfoxide  58b25d79-78f2-4953-b0c6-61658dc4ef0d                [INTRAVESICAL]                                      IRRIGANT   \n7    68083-177                       Oxaliplatin                       Oxaliplatin  a6f89dc3-a594-4b5b-8728-272e20c1ecb5                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n8    69945-177                          BEXLUTRY          Lutetium Lu 177 dotatate  d7642094-9ec6-4927-8582-bbe60e5e74cc                 [INTRAVENOUS]                                     INJECTION   \n9   70771-1776                        PLERIXAFOR                        plerixafor  43df348a-d7f2-4f14-8131-c916679a98eb                [SUBCUTANEOUS]                                     INJECTION   \n10  70771-1778      Chlorpromazine Hydrochloride      Chlorpromazine Hydrochloride  d37a4c21-b503-4791-a4d0-2ccc8891d88e               [INTRAMUSCULAR]                                     INJECTION   \n11  70771-1779      Chlorpromazine Hydrochloride      Chlorpromazine Hydrochloride  d37a4c21-b503-4791-a4d0-2ccc8891d88e               [INTRAMUSCULAR]                                     INJECTION   \n12   71288-177                         Etoposide                         Etoposide  50491106-dddd-4efd-bd83-060e7947a244                 [INTRAVENOUS]              INJECTION, SOLUTION, CONCENTRATE   \n13   83270-000             mycophenolate mofetil             mycophenolate mofetil  461a252f-ff81-4e08-b256-a497b14835fa                 [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION   \n14   83270-001                    Acetylcysteine                    Acetylcysteine  3b0310d2-4e70-4b94-8d69-cb5999a32b54                 [INTRAVENOUS]                           INJECTION, SOLUTION   \n15   83270-002           Carboprost Tromethamine           Carboprost Tromethamine  461f80d0-b66c-f093-e063-6294a90a8893               [INTRAMUSCULAR]                           INJECTION, SOLUTION   \n16   83270-003               Methohexital Sodium               Methohexital Sodium  6fb09acf-4937-47a0-a9da-084ec062da6f                 [INTRAVENOUS]                                     INJECTION   \n17   83270-004            Thiamine Hydrochloride            Thiamine Hydrochloride  2e957a35-83b3-47f5-ad09-216b22cc30be  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n18   83270-005                       sumatriptan                       sumatriptan  b4240c6e-6b9e-405f-82e6-a3d5bd9e6f29                [SUBCUTANEOUS]                           INJECTION, SOLUTION   \n19   83270-006              Levothyroxine Sodium    LEVOTHYROXINE SODIUM ANHYDROUS  ae9954a5-e196-449c-abea-ebe4afbee517                 [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION   \n20   83270-007              Levothyroxine Sodium    LEVOTHYROXINE SODIUM ANHYDROUS  ae9954a5-e196-449c-abea-ebe4afbee517                 [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION   \n21   83270-008              Levothyroxine Sodium    LEVOTHYROXINE SODIUM ANHYDROUS  ae9954a5-e196-449c-abea-ebe4afbee517                 [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION   \n22   83270-151                       sumatriptan                       sumatriptan  587e6bb5-a665-4396-814e-ce893a20290b                [SUBCUTANEOUS]                           INJECTION, SOLUTION   \n23   83270-152                       sumatriptan                       sumatriptan  587e6bb5-a665-4396-814e-ce893a20290b                [SUBCUTANEOUS]                           INJECTION, SOLUTION   \n24   83270-153            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  45966992-5af6-bf10-e063-6294a90af25b  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n25   83270-154            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  45966992-5af6-bf10-e063-6294a90af25b  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n26   83270-155            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  45966992-5af6-bf10-e063-6294a90af25b               [INTRAMUSCULAR]                                     INJECTION   \n27   83270-156                       sumatriptan                       sumatriptan  4996682c-cd85-6e39-e063-6294a90a90ae                [SUBCUTANEOUS]                           INJECTION, SOLUTION   \n28   83270-157            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  4596483b-990b-eaa4-e063-6394a90ac08f  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n29   83270-158            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  4596483b-990b-eaa4-e063-6394a90ac08f  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n30   83270-159            KETOROLAC TROMETHAMINE            KETOROLAC TROMETHAMINE  4596483b-990b-eaa4-e063-6394a90ac08f               [INTRAMUSCULAR]                                     INJECTION   \n31   83270-160         ondansetron hydrochloride         ondansetron hydrochloride  438c3d28-8bed-50f0-e063-6394a90a18e4  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n32   83270-161         ondansetron hydrochloride         ondansetron hydrochloride  a5fe05bc-a7a5-4131-8c4d-2edd113441ec  [INTRAMUSCULAR, INTRAVENOUS]                                     INJECTION   \n33   83270-162         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823      [EPIDURAL, INFILTRATION]                           INJECTION, SOLUTION   \n34   83270-163         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823                    [EPIDURAL]                           INJECTION, SOLUTION   \n35   83270-164         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823       [EPIDURAL, RETROBULBAR]                           INJECTION, SOLUTION   \n36   83270-165         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823      [EPIDURAL, INFILTRATION]                           INJECTION, SOLUTION   \n37   83270-166         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823                    [EPIDURAL]                           INJECTION, SOLUTION   \n38   83270-167         Bupivacaine Hydrochloride         Bupivacaine Hydrochloride  5c10e3a1-7806-40c7-afd2-4c420e141823       [EPIDURAL, RETROBULBAR]                           INJECTION, SOLUTION   \n39   83270-168         Bupivacaine Hydrochloride         bupivacaine hydrochloride  02d0e5f1-5fab-4420-b673-785fd81d7ae2                [INFILTRATION]                           INJECTION, SOLUTION   \n40   83270-169         Bupivacaine Hydrochloride         bupivacaine hydrochloride  02d0e5f1-5fab-4420-b673-785fd81d7ae2                [INFILTRATION]                           INJECTION, SOLUTION   \n41   83270-170                         Midazolam           midazolam hydrochloride  54ed43b2-bad1-4b45-e063-6294a90a793a  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n42   83270-171                         Midazolam           midazolam hydrochloride  54ed43b2-bad1-4b45-e063-6294a90a793a  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n43   83270-172                         Midazolam           midazolam hydrochloride  54ed43b2-bad1-4b45-e063-6294a90a793a  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n44   83270-173                         Midazolam           midazolam hydrochloride  54ed43b2-bad1-4b45-e063-6294a90a793a  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n45   83270-174                         Midazolam           midazolam hydrochloride  a0e9a149-7a4c-4f66-91af-91695ee2e40c  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n46   83270-175                         Midazolam           midazolam hydrochloride  a0e9a149-7a4c-4f66-91af-91695ee2e40c  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n47   83270-176                         Midazolam           midazolam hydrochloride  a0e9a149-7a4c-4f66-91af-91695ee2e40c  [INTRAMUSCULAR, INTRAVENOUS]                           INJECTION, SOLUTION   \n48   83270-177                        METOPROLOL     Metoprolol Tartrate Injection  05946833-9d66-4832-a0d8-b91b1ff01b8b                 [INTRAVENOUS]                                     INJECTION   \n49   83270-178           LABETALOL HYDROCHLORIDE           LABETALOL HYDROCHLORIDE  6cb2c117-584c-4440-acfb-e4b1af4dc509                 [INTRAVENOUS]                                     INJECTION   \n\n    labeler_id                            drug_id  \n0   L141588017                       DEXTROSE|INJ  \n1   L141588017                     METOPROLOL|INJ  \n2   L146974886                  TILDRAKIZUMAB|INJ  \n3   L080129000                  MOSUNETUZUMAB|INJ  \n4   L968961354                  LEVETIRACETAM|INJ  \n5   L650744670                      MILRINONE|INJ  \n6   L790384502             DIMETHYL SULFOXIDE|INJ  \n7   L918601238                    OXALIPLATIN|INJ  \n8   L079875617  LUTETIUM OXODOTREOTIDE LU 177|INJ  \n9   L918596198                     PLERIXAFOR|INJ  \n10  L918596198                 CHLORPROMAZINE|INJ  \n11  L918596198                 CHLORPROMAZINE|INJ  \n12  L080548348                      ETOPOSIDE|INJ  \n13  L867530307          MYCOPHENOLATE MOFETIL|INJ  \n14  L867530307                 ACETYLCYSTEINE|INJ  \n15  L867530307                     CARBOPROST|INJ  \n16  L867530307                   METHOHEXITAL|INJ  \n17  L867530307                       THIAMINE|INJ  \n18  L867530307                    SUMATRIPTAN|INJ  \n19  L867530307                  LEVOTHYROXINE|INJ  \n20  L867530307                  LEVOTHYROXINE|INJ  \n21  L867530307                  LEVOTHYROXINE|INJ  \n22  L867530307                    SUMATRIPTAN|INJ  \n23  L867530307                    SUMATRIPTAN|INJ  \n24  L867530307                      KETOROLAC|INJ  \n25  L867530307                      KETOROLAC|INJ  \n26  L867530307                      KETOROLAC|INJ  \n27  L867530307                    SUMATRIPTAN|INJ  \n28  L867530307                      KETOROLAC|INJ  \n29  L867530307                      KETOROLAC|INJ  \n30  L867530307                      KETOROLAC|INJ  \n31  L867530307                    ONDANSETRON|INJ  \n32  L867530307                    ONDANSETRON|INJ  \n33  L867530307                    BUPIVACAINE|INJ  \n34  L867530307                    BUPIVACAINE|INJ  \n35  L867530307                    BUPIVACAINE|INJ  \n36  L867530307                    BUPIVACAINE|INJ  \n37  L867530307                    BUPIVACAINE|INJ  \n38  L867530307                    BUPIVACAINE|INJ  \n39  L867530307                    BUPIVACAINE|INJ  \n40  L867530307                    BUPIVACAINE|INJ  \n41  L867530307                      MIDAZOLAM|INJ  \n42  L867530307                      MIDAZOLAM|INJ  \n43  L867530307                      MIDAZOLAM|INJ  \n44  L867530307                      MIDAZOLAM|INJ  \n45  L867530307                      MIDAZOLAM|INJ  \n46  L867530307                      MIDAZOLAM|INJ  \n47  L867530307                      MIDAZOLAM|INJ  \n48  L867530307                     METOPROLOL|INJ  \n49  L867530307                      LABETALOL|INJ  \n"
+    ],
+    "rows_sha256": "f1e5da702a89b51afd05bfeceaa610ccb7d512e516bf05bcd64f46b27cadfa3f"
+   },
+   "ms": 16.1,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3835,
+    "output_tokens": 138,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.58,
+   "calls": [
+    {
+     "id": "be4049ef0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '83270-177'\").df()\nprint(df)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '83270-177' ORDER BY from_date\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '83270-177'\").df()\nprint(df)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '83270-177' ORDER BY from_date\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"SELECT * FROM product WHERE id = '83270-177'\").df()\nprint(df)\nprint(duckdb.sql(\"SELECT * FROM made_at WHERE product_id = '83270-177' ORDER BY from_date\").df())"
+    },
+    "rows": [
+     "          id        name                        generic                                 setid          route dosage_form marketing_category  labeler_id         drug_id\n0  83270-177  METOPROLOL  Metoprolol Tartrate Injection  05946833-9d66-4832-a0d8-b91b1ff01b8b  [INTRAVENOUS]   INJECTION               ANDA  L867530307  METOPROLOL|INJ\n  product_id     site_id   from_date     to_date                                 setid  version                                              ops\n0  83270-177  S676199117  2026-07-23  9999-12-31  05946833-9d66-4832-a0d8-b91b1ff01b8b        1  [analysis, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "14723a4a499c93235c93e57bb198ac33fd12ccc8355c56b4f4ce105678b30493"
+   },
+   "ms": 16.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4342,
+    "output_tokens": 149,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "8034a1d41",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S676199117'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S676199117'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id = 'S676199117'\").df())"
+    },
+    "rows": [
+     "           id       duns                                name country registrant_id\n0  S676199117  676199117  Onesource Specialty Pharma Limited     IND    R867530307\n"
+    ],
+    "rows_sha256": "dd80b84e18b8862ccd74ad92851d795890e98049268a440f0fe3bcd4ba9ca950"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label in force today (from 2026-07-23 onward) of product 83270-177 names exactly one factory with a manufacture operation:\n\n- **S676199117 \u2014 Onesource Specialty Pharma Limited** (India), DUNS **676199117**, operations: analysis, label, manufacture, pack, sterilize.\n\nNo other made_at links exist for this product at today's date.\n\n",
+   "usage": {
+    "input_tokens": 4610,
+    "output_tokens": 466,
+    "reasoning_tokens_in_output": 208,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.66,
+   "calls": [
+    {
+     "id": "921fef1e6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 83270-177 names one factory: Onesource Specialty Pharma Limited (IND), DUNS 676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "676199117"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 83270-177 names one factory: Onesource Specialty Pharma Limited (IND), DUNS 676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "676199117"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14632,
+  "output_tokens": 973,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.37,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.01593545,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 14632,
+  "output_tokens": 973,
+  "cost_usd": 0.01593545,
+  "wall_s": 7.37
+ }
+}

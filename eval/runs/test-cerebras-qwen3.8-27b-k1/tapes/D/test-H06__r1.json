@@ -1,0 +1,520 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-09, which factories did the label of product 65219-153 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:22:21+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2454,
+    "output_tokens": 258,
+    "reasoning_tokens_in_output": 93,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.87,
+   "calls": [
+    {
+     "id": "b9aceae5e",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 10
+     }
+    },
+    {
+     "id": "989244c14",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-153'})-[:MADE_AT {from: from, to: to, setid: setid, version: version}]->(s:Site)\nWHERE from <= date('2023-01-09') AND date('2023-01-09') < to\nRETURN s.id AS duns, s.name AS site_name, setid, version, from, to\nORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 10
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 10
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 293.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-153'})-[:MADE_AT {from: from, to: to, setid: setid, version: version}]->(s:Site)\nWHERE from <= date('2023-01-09') AND date('2023-01-09') < to\nRETURN s.id AS duns, s.name AS site_name, setid, version, from, to\nORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-153'})-[:MADE_AT {from: from, to: to, setid: setid, version: version}]->(s:Site)\nWHERE from <= date('2023-01-09') AND date('2023-01-09') < to\nRETURN s.id AS duns, s.name AS site_name, setid, version, from, to\nORDER BY duns",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'setid' not defined",
+    "rows": []
+   },
+   "ms": 6.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3583,
+    "output_tokens": 165,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "418888f41",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS duns, s.name AS site_name, s.country AS country, m.from AS from_date, m.to AS to_date, m.setid AS setid, m.version AS version\nORDER BY duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS duns, s.name AS site_name, s.country AS country, m.from AS from_date, m.to AS to_date, m.setid AS setid, m.version AS version\nORDER BY duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS duns, s.name AS site_name, s.country AS country, m.from AS from_date, m.to AS to_date, m.setid AS setid, m.version AS version\nORDER BY duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "duns",
+     "site_name",
+     "country",
+     "from_date",
+     "to_date",
+     "setid",
+     "version"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "duns": "S731170932",
+      "site_name": "Fresenius Kabi Norge AS",
+      "country": null,
+      "from_date": "2023-01-09",
+      "to_date": "2024-06-25",
+      "setid": "f0cc6713-4d47-49be-8116-901c99002b6b",
+      "version": 3
+     }
+    ],
+    "rows_sha256": "cb0815a3a5929841b26926eef3516c376d77b59c8b37e24a8ade96602f8f92cc"
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4099,
+    "output_tokens": 176,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "e76cf40ca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS site_id, s.duns AS duns, s.name AS site_name\nORDER BY site_id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS site_id, s.duns AS duns, s.name AS site_name\nORDER BY site_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '65219-153'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-09') AND date('2023-01-09') < m.to\nRETURN s.id AS site_id, s.duns AS duns, s.name AS site_name\nORDER BY site_id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "duns",
+     "site_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S731170932",
+      "duns": "731170932",
+      "site_name": "Fresenius Kabi Norge AS"
+     }
+    ],
+    "rows_sha256": "11ba5c1f53d70ad4c9bf7f8cf1c37fda720824d9a2db3e80d3dff1b9e7c33486"
+   },
+   "ms": 9.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label of product 65219-153 in force on 2023-01-09 (setid f0cc6713-4d47-49be-8116-901c99002b6b, version 3, effective 2023-01-09 to 2024-06-25) designated exactly one factory: **Fresenius Kabi Norge AS** with DUNS **731170932**.\n\n",
+   "usage": {
+    "input_tokens": 4487,
+    "output_tokens": 365,
+    "reasoning_tokens_in_output": 91,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.53,
+   "calls": [
+    {
+     "id": "b910d1990",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force on 2023-01-09 named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "731170932"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force on 2023-01-09 named one factory: Fresenius Kabi Norge AS, DUNS 731170932.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "731170932"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14623,
+  "output_tokens": 964,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "test-H06",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.4,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.01591313,
+ "score": {
+  "qid": "test-H06",
+  "pattern": "H_dated_label",
+  "cluster": "DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 14623,
+  "output_tokens": 964,
+  "cost_usd": 0.01591313,
+  "wall_s": 21.4
+ }
+}

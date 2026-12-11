@@ -1,0 +1,347 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0781-3209 (Sandoz Inc) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:52:09+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2437,
+    "output_tokens": 169,
+    "reasoning_tokens_in_output": 58,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "fe16f528e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id AS ndc, s.id AS duns, s.name AS site_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id AS ndc, s.id AS duns, s.name AS site_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to RETURN p.id AS ndc, s.id AS duns, s.name AS site_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "duns",
+     "site_name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 104.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2765,
+    "output_tokens": 183,
+    "reasoning_tokens_in_output": 22,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "4994a567f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) RETURN p.id AS ndc, r.from AS from, r.to AS to, s.id AS duns, s.name AS site_name"
+     }
+    },
+    {
+     "id": "e4c222173",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0781-3209'}) RETURN l.name AS labeler, p.id AS ndc, p.name AS product_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) RETURN p.id AS ndc, r.from AS from, r.to AS to, s.id AS duns, s.name AS site_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0781-3209'})-[r:MADE_AT]->(s:Site) RETURN p.id AS ndc, r.from AS from, r.to AS to, s.id AS duns, s.name AS site_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "from",
+     "to",
+     "duns",
+     "site_name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0781-3209'}) RETURN l.name AS labeler, p.id AS ndc, p.name AS product_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0781-3209'}) RETURN l.name AS labeler, p.id AS ndc, p.name AS product_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler",
+     "ndc",
+     "product_name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "labeler": "Sandoz Inc",
+      "ndc": "0781-3209",
+      "product_name": "Ceftriaxone Sodium"
+     }
+    ],
+    "rows_sha256": "f237f8ffd7541eb1c0fb0221c6325e6ee5b5ff5f8e23c9d29ec2ad0151ad074a"
+   },
+   "ms": 4.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3331,
+    "output_tokens": 220,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.42,
+   "calls": [
+    {
+     "id": "694f3a993",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0781-3209'})-[r]->(s:Site) RETURN r AS rel, labels(r), s.id AS duns, s.name AS site_name, type(r) AS reltype"
+     }
+    },
+    {
+     "id": "a51526276",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0781-3209'})-[r]-(s) RETURN type(r) AS reltype, elementId(s) AS other, properties(s) AS props LIMIT 50"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0781-3209'})-[r]->(s:Site) RETURN r AS rel, labels(r), s.id AS duns, s.name AS site_name, type(r) AS reltype"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0781-3209'})-[r]->(s:Site) RETURN r AS rel, labels(r), s.id AS duns, s.name AS site_name, type(r) AS reltype",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: Type mismatch: expected Node but was Relationship",
+    "rows": []
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0781-3209'})-[r]-(s) RETURN type(r) AS reltype, elementId(s) AS other, properties(s) AS props LIMIT 50"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0781-3209'})-[r]-(s) RETURN type(r) AS reltype, elementId(s) AS other, properties(s) AS props LIMIT 50",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "reltype",
+     "other",
+     "props"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "reltype": "IS",
+      "other": "4:rl-id:n9564",
+      "props": {
+       "atc4": [
+        "J01DD"
+       ],
+       "form_class": "INJ",
+       "id": "CEFTRIAXONE|INJ",
+       "name": "CEFTRIAXONE",
+       "short": false,
+       "shortage_snapshot": "2026-12-09",
+       "shortage_status": "To Be Discontinued"
+      }
+     },
+     {
+      "reltype": "OTHER_OP",
+      "other": "4:rl-id:n10933",
+      "props": {
+       "country": "CHN",
+       "duns": "554518058",
+       "id": "S554518058",
+       "name": "Shandong Anxin Pharmaceutical Co., Ltd."
+      }
+     },
+     {
+      "reltype": "LABELS",
+      "other": "4:rl-id:n10",
+      "props": {
+       "duns": "005387188",
+       "id": "L005387188",
+       "name": "Sandoz Inc"
+      }
+     }
+    ],
+    "rows_sha256": "bdbb1ad810518ebfc901e64a9cd41775da0e07efeddfe605d16462a0a598191f"
+   },
+   "ms": 49.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe question is unambiguous from the data: product 0781-3209 (Ceftriaxone Sodium, Sandoz Inc) has no MADE_AT links to any site at all. Let me confirm this is definitive:\n\nThe only site relationship on this product is an `OTHER_OP` link to Shandong Anxin Pharmaceutical Co., Ltd. (DUNS 554518058, CHN) \u2014 a site named for other operations only, which per the rules is **not** a factory.\n\n",
+   "usage": {
+    "input_tokens": 4013,
+    "output_tokens": 682,
+    "reasoning_tokens_in_output": 391,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.69,
+   "calls": [
+    {
+     "id": "4118024ae",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of product 0781-3209 (Ceftriaxone Sodium, Sandoz Inc) in force today names no factories \u2014 it has no manufacture-site (MADE_AT) entries. Its label only names Shandong Anxin Pharmaceutical Co., Ltd. (DUNS 554518058) as an other-operations site, which does not count as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of product 0781-3209 (Ceftriaxone Sodium, Sandoz Inc) in force today names no factories \u2014 it has no manufacture-site (MADE_AT) entries. Its label only names Shandong Anxin Pharmaceutical Co., Ltd. (DUNS 554518058) as an other-operations site, which does not count as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12546,
+  "output_tokens": 1254,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 1,
+ "qid": "test-U01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.12,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.014289,
+ "score": {
+  "qid": "test-U01",
+  "pattern": "U_abstain",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 5,
+  "tool_errors": 1,
+  "input_tokens": 12546,
+  "output_tokens": 1254,
+  "cost_usd": 0.014289,
+  "wall_s": 9.12
+ }
+}

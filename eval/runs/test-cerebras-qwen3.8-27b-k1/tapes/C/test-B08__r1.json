@@ -1,0 +1,240 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 43598-666 (Dr.Reddy's Laboratories Inc). Would product 68083-450 (Gland Pharma Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 43598-666 and candidate 68083-450 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:00:03+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1919,
+    "output_tokens": 1179,
+    "reasoning_tokens_in_output": 1002,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.98,
+   "calls": [
+    {
+     "id": "e74ea5b4f",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd_tables = duckdb.sql(\"\"\"\nSELECT id, name, generic, route, dosage_form, labeler_id, drug_id, setid\nFROM product WHERE id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(pd_tables.to_string())\n\nlab = duckdb.sql(\"\"\"\nSELECT l.id, l.name, l.duns, p.id AS ndc\nFROM labeler l JOIN product p ON p.labeler_id = l.id\nWHERE p.id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(lab.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd_tables = duckdb.sql(\"\"\"\nSELECT id, name, generic, route, dosage_form, labeler_id, drug_id, setid\nFROM product WHERE id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(pd_tables.to_string())\n\nlab = duckdb.sql(\"\"\"\nSELECT l.id, l.name, l.duns, p.id AS ndc\nFROM labeler l JOIN product p ON p.labeler_id = l.id\nWHERE p.id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(lab.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd_tables = duckdb.sql(\"\"\"\nSELECT id, name, generic, route, dosage_form, labeler_id, drug_id, setid\nFROM product WHERE id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(pd_tables.to_string())\n\nlab = duckdb.sql(\"\"\"\nSELECT l.id, l.name, l.duns, p.id AS ndc\nFROM labeler l JOIN product p ON p.labeler_id = l.id\nWHERE p.id IN ('43598-666','68083-450')\n\"\"\").df()\nprint(lab.to_string())"
+    },
+    "rows": [
+     "          id                      name                   generic                         route          dosage_form  labeler_id              drug_id                                 setid\n0  43598-666           Succinylcholine           Succinylcholine  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION  L802315887  SUCCINYLCHOLINE|INJ  f55dd1c0-c259-219a-5bca-f139e9515d07\n1  68083-450  Succinylcholine Chloride  Succinylcholine Chloride  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION  L918601238  SUCCINYLCHOLINE|INJ  0fa91665-16c4-40aa-98e6-6a624b102b8f\n           id                         name       duns        ndc\n0  L802315887  Dr.Reddy's Laboratories Inc  802315887  43598-666\n1  L918601238         Gland Pharma Limited  918601238  68083-450\n"
+    ],
+    "rows_sha256": "fd5a594a40f28e0375cbeadcff4b5092f936e29302bf3aa3bb09d138790bd362"
+   },
+   "ms": 24.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (SUCCINYLCHOLINE|INJ). Now let me get the factories named on each label in force on 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 2676,
+    "output_tokens": 305,
+    "reasoning_tokens_in_output": 59,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.5,
+   "calls": [
+    {
+     "id": "f08803115",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).to_string())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    q = \"\"\"\n      ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 11, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 3011, in guarded\n    return function(*args, **kwargs)\nAttributeError: This relation does not contain a column by the name of 'to_string'\n"
+   },
+   "ms": 8.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3480,
+    "output_tokens": 233,
+    "reasoning_tokens_in_output": 29,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "00a505a8e",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, s.duns, s.name AS site_name,\n       r.id AS reg_id, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('43598-666','68083-450')\n  AND '2023-07-19' >= m.from_date AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "  product_id                                 setid  version   from_date     to_date       duns                          site_name      reg_id   reg_duns                          reg_name  masked\n0  43598-666  f55dd1c0-c259-219a-5bca-f139e9515d07       10  2022-12-30  2024-09-30  650446243  Dr.Reddy's Laboratories Ltd-FTO 7  R650562841  650562841  Dr. Reddy's Laboratories Limited   False\n1  43598-666  f55dd1c0-c259-219a-5bca-f139e9515d07       10  2022-12-30  2024-09-30  858971074               GLAND PHARMA LIMITED  R918601238  918601238              GLAND PHARMA LIMITED   False\n2  68083-450  0fa91665-16c4-40aa-98e6-6a624b102b8f        6  2022-11-25  9999-12-31  918601238               GLAND PHARMA LIMITED  R918601238  918601238              GLAND PHARMA LIMITED   False\n"
+    ],
+    "rows_sha256": "8199d6ee711631fc6673b2e19a67e5eb639ef8d19b06b36c57098c409aaaf8bc"
+   },
+   "ms": 16.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth labels in force on 2023-07-19 name factories, so it's not UNKNOWN.\n\n**Product 43598-666 (Dr. Reddy's, succinylcholine)** \u2014 factories on the label in force from 2022-12-30 to 2024-09-30:\n- DUNS 650446243 (Dr.Reddy's Laboratories Ltd-FTO 7), registrant Dr. Reddy's Laboratories Limited (R650562841)\n- DUNS 858971074 (GLAND PHARMA LIMITED), registrant GLAND PHARMA LIMITED (R918601238)\n\n**Product 68083-450 (Gland Pharma, succinylcholine)** \u2014 factory on the label in force from 2022-11-25 to 9999-12-31:\n- DUNS 918601238 (GLAND PHARMA LIMITED), registrant GLAND PHARMA LIMITED (R918601238)\n\nChecking the verdict order:\n1. Not UNKNOWN \u2014 both labels name at least one factory.\n2. Not SAME_PLANT \u2014 the shared DUNS sets are {650446243, 858971074} vs {918601238}; no factory DUNS is shared (sites are identified by DUNS, and 858971074 \u2260 918601238).\n3. SAME_REGISTRANT \u2014 factory 858971074 of 43598-666 and factory 918601238 of 68083-450 have the same registrant, R918601238 (GLAND PHARMA LIMITED).\n\nSo 68083-450 is *not* an independent backup: it stops at the registrant level (Gland Pharma's other Gland site 858971074 supplies the Reddy's product, and both Gland sites are registered by Gland Pharma Limited).\n\n",
+   "usage": {
+    "input_tokens": 4378,
+    "output_tokens": 1577,
+    "reasoning_tokens_in_output": 694,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.22,
+   "calls": [
+    {
+     "id": "5563dacfe",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-07-19, product 43598-666's label names factories 650446243 (Dr. Reddy's) and 858971074 (Gland Pharma), while 68083-450's label names factory 918601238 (Gland Pharma). The two labels share no factory DUNS, but factory 858971074 of 43598-666 and factory 918601238 of 68083-450 share the same registrant (GLAND PHARMA LIMITED, R918601238), so the verdict is SAME_REGISTRANT; 68083-450 is not an independent backup.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "43598-666",
+       "68083-450"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "650446243",
+       "858971074",
+       "918601238",
+       "R650562841",
+       "R918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-07-19, product 43598-666's label names factories 650446243 (Dr. Reddy's) and 858971074 (Gland Pharma), while 68083-450's label names factory 918601238 (Gland Pharma). The two labels share no factory DUNS, but factory 858971074 of 43598-666 and factory 918601238 of 68083-450 share the same registrant (GLAND PHARMA LIMITED, R918601238), so the verdict is SAME_REGISTRANT; 68083-450 is not an independent backup.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "43598-666",
+   "68083-450"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "650446243",
+   "858971074",
+   "918601238",
+   "R650562841",
+   "R918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12453,
+  "output_tokens": 3294,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-B08",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 30.23,
+ "backoff_wait_s": 27.0,
+ "cost_usd": 0.01723653,
+ "score": {
+  "qid": "test-B08",
+  "pattern": "B_backup_verdict",
+  "cluster": "SUCCINYLCHOLINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 12453,
+  "output_tokens": 3294,
+  "cost_usd": 0.01723653,
+  "wall_s": 30.23
+ }
+}

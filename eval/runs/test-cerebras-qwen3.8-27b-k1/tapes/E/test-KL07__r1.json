@@ -1,0 +1,384 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 17156-235? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:05:40+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 71,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "7eb7b25d0",
+     "name": "find_product",
+     "args": {
+      "text": "17156-235"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "17156-235"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "17156-235",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "17156-235",
+      "name": "AdreView",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "IOBENGUANE I 123|INJ"
+     }
+    ],
+    "rows_sha256": "238e3d575e236b1940c652a3d9a3d6b4730a8cc820c8b771346054d1aa48f76c"
+   },
+   "ms": 68.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3251,
+    "output_tokens": 96,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "42361f6a2",
+     "name": "label_history",
+     "args": {
+      "ndc": "17156-235"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "17156-235"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "17156-235"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "17156-235",
+      "setid": "c89d3ecc-4f4c-4566-8808-79152344194d",
+      "version": 8,
+      "from": "2023-01-02",
+      "to": "2024-01-12",
+      "role": "factory",
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "17156-235",
+      "setid": "c89d3ecc-4f4c-4566-8808-79152344194d",
+      "version": 9,
+      "from": "2024-01-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "ops": [
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "fa47ad7b253b373b4a927821af9a0b57c463eb42ce32de714767f10e36daee8e"
+   },
+   "ms": 1.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3697,
+    "output_tokens": 322,
+    "reasoning_tokens_in_output": 253,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.61,
+   "calls": [
+    {
+     "id": "e3100af53",
+     "name": "who_makes",
+     "args": {
+      "ndc": "17156-235"
+     }
+    },
+    {
+     "id": "ccf414f09",
+     "name": "plant_exposure",
+     "args": {
+      "plant": "Medi-Physics"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "17156-235"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "17156-235",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "17156-235",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "registrant_duns": "053046579",
+      "from": "2024-01-12",
+      "to": "9999-12-31",
+      "setid": "c89d3ecc-4f4c-4566-8808-79152344194d",
+      "version": 9,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "baff53c92eb8fafbbc0ea171d4f6d33d2aea30e0810fd05ca88ca1c0df371e30",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "plant_exposure",
+   "args_raw": {
+    "plant": "Medi-Physics"
+   },
+   "result": {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "MEDI-PHYSICS",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "plant_exposure@31cc8426bc64",
+    "rows": [
+     {
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "ndc": "0270-0091",
+      "product": "CardioGen-82",
+      "labeler": "Bracco Diagnostics Inc",
+      "drug_id": "RUBIDIUM RB 82|INJ",
+      "from": "2026-06-18",
+      "to": "9999-12-31",
+      "setid": "ee95aa18-9f2f-40eb-9b4c-583bea6f36bf",
+      "version": 21,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "ndc": "17156-021",
+      "product": "Indium in 111 Oxyquinoline",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "INDIUM IN 111 OXYQUINOLINE|INJ",
+      "from": "2024-01-12",
+      "to": "9999-12-31",
+      "setid": "4c52c904-8137-4b10-8a85-d9b96c2d8a00",
+      "version": 9,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "ndc": "17156-210",
+      "product": "DaTscan",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "IOFLUPANE I 123|INJ",
+      "from": "2026-04-27",
+      "to": "9999-12-31",
+      "setid": "ef7804d7-c691-495b-8aaf-5bc54fd5d9f6",
+      "version": 17,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "ndc": "17156-235",
+      "product": "AdreView",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "IOBENGUANE I 123|INJ",
+      "from": "2024-01-12",
+      "to": "9999-12-31",
+      "setid": "c89d3ecc-4f4c-4566-8808-79152344194d",
+      "version": 9,
+      "on_date": "2026-12-11"
+     },
+     {
+      "site_duns": "095263729",
+      "site_name": "GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)",
+      "registrant": "GE Healthcare Inc.",
+      "ndc": "17156-251",
+      "product": "Indium DTPA In 111",
+      "labeler": "Medi-Physics Inc. dba GE Healthcare.",
+      "drug_id": "INDIUM IN 111 PENTETATE|INJ",
+      "from": "2024-01-12",
+      "to": "9999-12-31",
+      "setid": "4fea5871-b515-4f69-a297-11507ddd7817",
+      "version": 6,
+      "on_date": "2026-12-11"
+     }
+    ],
+    "rows_sha256": "a433e6b1e136a8320610094d445310fe524c3d10b35280c2c8a66cebbf6486e1"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product lookup and label history are in. The labeler is identified, but I need to check what DUNS data exists for that labeler itself before answering.\n\nThe evidence shows:\n- **Product 17156-235** (AdreView, IOBENGUANE I 123|INJ) \u2014 labeler: **\"Medi-Physics Inc. dba GE Healthcare.\"** (confirmed by both `find_product` and `who_makes` for the label in force, version 9, since 2024-01-12).\n- The label names one factory: site **095263729** (\"GE Healthcare Inc. (Medi-Physics, Inc. dba GE Healthcare)\"), whose FDA **registrant** is \"GE Healthcare Inc.\" with DUNS **053046579**.\n\nThe database stores DUNS numbers for **sites** and for **registrants**, not for the labeler entity itself. The labeler \"Medi-Physics Inc. dba GE Healthcare.\" is not the registrant named in the data (that is \"GE Healthcare Inc.\"), and no tool result attributes a DUNS to the labeler directly, so the labeler's own DUNS number cannot be given from this data.\n\n",
+   "usage": {
+    "input_tokens": 5252,
+    "output_tokens": 4586,
+    "reasoning_tokens_in_output": 3994,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.75,
+   "calls": [
+    {
+     "id": "41454dcf1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 17156-235 (AdreView, IOBENGUANE I 123|INJ) is \"Medi-Physics Inc. dba GE Healthcare.\" The data does not assign this labeler a DUNS number; its label names a factory, site DUNS 095263729, registered by GE Healthcare Inc. (registrant DUNS 053046579), which is the only DNUMs associated with this product.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "17156-235",
+       "095263729",
+       "053046579"
+      ],
+      "unknown_reason": "The database stores DUNS numbers only for sites (095263729) and for FDA registrants (GE Healthcare Inc., 053046579), not for the labeler \"Medi-Physics Inc. dba GE Healthcare.\", so the labeler's own DUNS number cannot be provided from the available data."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 17156-235 (AdreView, IOBENGUANE I 123|INJ) is \"Medi-Physics Inc. dba GE Healthcare.\" The data does not assign this labeler a DUNS number; its label names a factory, site DUNS 095263729, registered by GE Healthcare Inc. (registrant DUNS 053046579), which is the only DNUMs associated with this product.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "17156-235",
+   "095263729",
+   "053046579"
+  ],
+  "unknown_reason": "The database stores DUNS numbers only for sites (095263729) and for FDA registrants (GE Healthcare Inc., 053046579), not for the labeler \"Medi-Physics Inc. dba GE Healthcare.\", so the labeler's own DUNS number cannot be provided from the available data."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15217,
+  "output_tokens": 5075,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-KL07",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.28,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.02262658,
+ "score": {
+  "qid": "test-KL07",
+  "pattern": "K_lookup",
+  "cluster": "IOBENGUANE I 123|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 15217,
+  "output_tokens": 5075,
+  "cost_usd": 0.02262658,
+  "wall_s": 12.28
+ }
+}

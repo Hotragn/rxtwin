@@ -1,0 +1,46 @@
+{
+ "title": "Three agents, one model, the same frozen questions",
+ "summary": "On 90 frozen questions, one model (cerebras/qwen-3.8-27b) answered 84 correctly with a pandas sandbox, 82 with Relate's Cypher tool and 73 with typed graph tools. Typed tools minus sandbox: -12.2 points (-26.7 to -1.1), sandbox wins. Cypher minus sandbox: -2.2 points (-9.0 to +3.6), tie.",
+ "preregistered": "eval/PREREGISTRATION.md, frozen in commit 3b0af13 before any test run",
+ "table": {
+  "columns": [
+   "Arm",
+   "Correct",
+   "Accuracy",
+   "Confidently wrong",
+   "Abstained correctly",
+   "Tool calls per question"
+  ],
+  "rows": [
+   [
+    "C, sandbox (pandas and DuckDB)",
+    "84 of 90",
+    "93%",
+    "1",
+    "6 of 6",
+    "3.6"
+   ],
+   [
+    "D, Relate MCP server (read_cypher)",
+    "82 of 90",
+    "91%",
+    "0",
+    "6 of 6",
+    "4.4"
+   ],
+   [
+    "E, typed graph tools",
+    "73 of 90",
+    "81%",
+    "0",
+    "6 of 6",
+    "3.8"
+   ]
+  ]
+ },
+ "notes": [
+  "Run once per question (k = 1); the pre-registered pass^3 rule needs three runs and was not tested.",
+  "Intervals are 95% paired bootstrap intervals clustered by drug. Details and every pattern: docs/results.md.",
+  "Model cerebras/qwen-3.8-27b; run test-cerebras-qwen3.8-27b-k1."
+ ]
+}

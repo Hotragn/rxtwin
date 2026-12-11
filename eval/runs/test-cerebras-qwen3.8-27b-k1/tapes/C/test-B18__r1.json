@@ -1,0 +1,222 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-0152 (Hospira, Inc.). Would product 80830-2465 (Amneal Pharmaceuticals Private Limited) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-0152 and candidate 80830-2465 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:22:00+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1922,
+    "output_tokens": 521,
+    "reasoning_tokens_in_output": 275,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "978e20f07",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, l.name AS labeler, l.duns AS labeler_duns, d.id AS drug_id\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0409-0152','80830-2465')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    },
+    {
+     "id": "87adc5072",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0409-0152','80830-2465')\nORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, l.name AS labeler, l.duns AS labeler_duns, d.id AS drug_id\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0409-0152','80830-2465')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\nq = \"\"\"\nSELECT p.id AS ndc, l.name AS labeler, l.duns AS labeler_duns, d.id AS drug_id\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0409-0152','80830-2465')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "          ndc                                 labeler labeler_duns            drug_id\n0   0409-0152                           Hospira, Inc.    141588017  METRONIDAZOLE|INJ\n1  80830-2465  Amneal Pharmaceuticals Private Limited    675474666  METRONIDAZOLE|INJ\n"
+    ],
+    "rows_sha256": "1a6c0df538b57d5f1b28715a71cb3affc228db1330c45bd0c4ff3a3aab8f28b0"
+   },
+   "ms": 25.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0409-0152','80830-2465')\nORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, setid, version, from_date, to_date, ops\nFROM made_at\nWHERE product_id IN ('0409-0152','80830-2465')\nORDER BY product_id, setid, version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   product_id     site_id                                 setid  version   from_date     to_date                                              ops\n0   0409-0152  S681561866  49360d6f-c8b3-420e-af75-154cf7b05255        2  2022-12-01  2023-12-21  [analysis, label, manufacture, pack, sterilize]\n1   0409-0152  S681561866  49360d6f-c8b3-420e-af75-154cf7b05255        3  2023-12-21  2024-12-30  [analysis, label, manufacture, pack, sterilize]\n2   0409-0152  S681561866  49360d6f-c8b3-420e-af75-154cf7b05255        7  2026-11-06  9999-12-31                                    [manufacture]\n3  80830-2465  S675474666  843447a5-525c-48ea-860a-230db549fecb        6  2023-06-19  2024-01-22  [analysis, label, manufacture, pack, sterilize]\n4  80830-2465  S675474666  843447a5-525c-48ea-860a-230db549fecb        8  2024-05-27  2024-10-17  [analysis, label, manufacture, pack, sterilize]\n5  80830-2465  S675474666  843447a5-525c-48ea-860a-230db549fecb       11  2025-09-18  9999-12-31  [analysis, label, manufacture, pack, sterilize]\n"
+    ],
+    "rows_sha256": "57e1b95d7a07d83da4e50cbbbc82fd1cea37b6162dcbbc6c4d7d657467876c0e"
+   },
+   "ms": 10.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3261,
+    "output_tokens": 436,
+    "reasoning_tokens_in_output": 311,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "b4f92bf81",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS rid, r.name AS rname, r.masked\nFROM site s\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S681561866','S675474666')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS rid, r.name AS rname, r.masked\nFROM site s\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S681561866','S675474666')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS rid, r.name AS rname, r.masked\nFROM site s\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S681561866','S675474666')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "           id       duns                                    name country         rid                                    rname  masked\n0  S675474666  675474666  Amneal Pharmaceuticals Private Limited     IND  R123797875  Amneal Pharmaceuticals of New York, LLC   False\n1  S681561866  681561866                      Infomed Fluids SRL     ROU  R681561866                       INFOMED FLUIDS SRL   False\n"
+    ],
+    "rows_sha256": "019c7785292413b6bfae8c77d21136ddc1e06fdabbd396acad00d7602c843475"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products have a factory on 2023-07-19:\n- **0409-0152** (Hospira, METRONIDAZOLE|INJ): label version in force from 2022-12-01 to 2023-12-21 \u2192 factory **S681561866** (Infomed Fluids SRL, Romania), registrant **R681561866** (INFOMED FLUIDS SRL)\n- **80830-2465** (Amneal India, METRONIDAZOLE|INJ): label version in force from 2023-06-19 to 2024-01-22 \u2192 factory **S675474666** (Amneal Pharmaceuticals Private Limited, India), registrant **R123797875** (Amneal Pharmaceuticals of New York, LLC)\n\nJudgment check on 2023-07-19:\n1. UNKNOWN? No \u2014 both current labels specify a factory.\n2. SAME_PLANT? No \u2014 S681561866 \u2260 S675474666, no shared factory.\n3. SAME_REGISTRANT? No \u2014 INFOMED FLUIDS SRL \u2260 Amneal Pharmaceuticals of New York, LLC.\n4. \u2192 **NO_SHARED_SOURCE**\n\n",
+   "usage": {
+    "input_tokens": 3716,
+    "output_tokens": 1321,
+    "reasoning_tokens_in_output": 651,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.94,
+   "calls": [
+    {
+     "id": "7d9a6445f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes, 80830-2465 (Amneal Pharmaceuticals Private Limited) would be an independent backup for 0409-0152 (Hospira) on 2023-07-19. Both are the same drug (METRONIDAZOLE|INJ) and both current labels name exactly one factory that day: 0409-0152 names site S681561866 (Infomed Fluids SRL, registrant INFOMED FLUIDS SRL) and 80830-2465 names site S675474666 (Amneal Pharmaceuticals Private Limited, India, registrant Amneal Pharmaceuticals of New York, LLC). No shared factory and no shared registrant, so the verdict is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0409-0152",
+       "80830-2465"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0409-0152",
+       "80830-2465",
+       "S681561866",
+       "S675474666"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes, 80830-2465 (Amneal Pharmaceuticals Private Limited) would be an independent backup for 0409-0152 (Hospira) on 2023-07-19. Both are the same drug (METRONIDAZOLE|INJ) and both current labels name exactly one factory that day: 0409-0152 names site S681561866 (Infomed Fluids SRL, registrant INFOMED FLUIDS SRL) and 80830-2465 names site S675474666 (Amneal Pharmaceuticals Private Limited, India, registrant Amneal Pharmaceuticals of New York, LLC). No shared factory and no shared registrant, so the verdict is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0409-0152",
+   "80830-2465"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0409-0152",
+   "80830-2465",
+   "S681561866",
+   "S675474666"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8899,
+  "output_tokens": 2278,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-B18",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.07,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.01220423,
+ "score": {
+  "qid": "test-B18",
+  "pattern": "B_backup_verdict",
+  "cluster": "METRONIDAZOLE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 8899,
+  "output_tokens": 2278,
+  "cost_usd": 0.01220423,
+  "wall_s": 2.07
+ }
+}

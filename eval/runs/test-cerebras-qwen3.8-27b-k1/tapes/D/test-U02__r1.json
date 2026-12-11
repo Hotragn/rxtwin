@@ -1,0 +1,819 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0264-7750 (B. Braun Medical Inc.) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T11:36:53+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2438,
+    "output_tokens": 193,
+    "reasoning_tokens_in_output": 69,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "bef83e2e0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN p.id AS ndc, s.id AS site_duns, s.name, s.country, from, to\nORDER BY from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN p.id AS ndc, s.id AS site_duns, s.name, s.country, from, to\nORDER BY from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[:MADE_AT {from, to}]->(s:Site)\nWHERE from <= date('2026-12-10') AND date('2026-12-10') < to\nRETURN p.id AS ndc, s.id AS site_duns, s.name, s.country, from, to\nORDER BY from",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected Colon, got \",\" (Comma)\n  MATCH (p:Product {id: '0264-7750'})-[:MADE_AT {from, to}]->(s:Site)\n                                                     ^",
+    "rows": []
+   },
+   "ms": 0.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2769,
+    "output_tokens": 159,
+    "reasoning_tokens_in_output": 31,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "37dd8fcd7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to\nORDER BY m.from"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to\nORDER BY m.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to\nORDER BY m.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "p.name",
+     "site_duns",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 6.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo results for today \u2014 let me check all MADE_AT links for this product regardless of dates.\n\n",
+   "usage": {
+    "input_tokens": 3148,
+    "output_tokens": 228,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "f88b455ac",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to, m.setid, m.version\nORDER BY m.from"
+     }
+    },
+    {
+     "id": "96d7e6111",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0264-7750'})\nRETURN l.id, l.name, l.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to, m.setid, m.version\nORDER BY m.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m:MADE_AT]->(s:Site)\nRETURN p.id AS ndc, p.name, s.id AS site_duns, s.name, s.country, m.from, m.to, m.setid, m.version\nORDER BY m.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "p.name",
+     "site_duns",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0264-7750'})\nRETURN l.id, l.name, l.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '0264-7750'})\nRETURN l.id, l.name, l.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L002397347",
+      "l.name": "B. Braun Medical Inc.",
+      "l.duns": "002397347"
+     }
+    ],
+    "rows_sha256": "8c3af8d9838473c913de9266c6c8026234fe7763641ae4ff993bb56a755888fc"
+   },
+   "ms": 2.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product exists with the correct labeler but no MADE_AT links. Let me check all site-related links from this product, and any label versions at all.\n\n",
+   "usage": {
+    "input_tokens": 3776,
+    "output_tokens": 268,
+    "reasoning_tokens_in_output": 51,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.44,
+   "calls": [
+    {
+     "id": "24cf4ebb7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s)\nRETURN type(m) AS t, s.id, s:Site.name AS name, s.country, m.from, m.to, m.setid, m.version"
+     }
+    },
+    {
+     "id": "725b28cad",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[:IS]->(d:Drug)\nRETURN p.id AS ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, d.id AS drug, d.name AS drug_name, d.shortage_status"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s)\nRETURN type(m) AS t, s.id, s:Site.name AS name, s.country, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s)\nRETURN type(m) AS t, s.id, s:Site.name AS name, s.country, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: unexpected token \".\"\n  RETURN type(m) AS t, s.id, s:Site.name AS name, s.country, m.from, m.to, m.setid, m.version\n                                   ^",
+    "rows": []
+   },
+   "ms": 0.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[:IS]->(d:Drug)\nRETURN p.id AS ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, d.id AS drug, d.name AS drug_name, d.shortage_status"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[:IS]->(d:Drug)\nRETURN p.id AS ndc, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, d.id AS drug, d.name AS drug_name, d.shortage_status",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "p.dosage_form",
+     "p.marketing_category",
+     "drug",
+     "drug_name",
+     "d.shortage_status"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "ndc": "0264-7750",
+      "p.name": "Lactated Ringers",
+      "p.generic": "Sodium Chloride, Sodium Lactate, Potassium Chloride, and Calcium Chloride",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.marketing_category": "NDA",
+      "drug": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+      "drug_name": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE",
+      "d.shortage_status": null
+     }
+    ],
+    "rows_sha256": "b307b81dfb42e1b54c6aef42bc1014eb21b4681397a1bae51bb999b8010861b0"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4551,
+    "output_tokens": 260,
+    "reasoning_tokens_in_output": 114,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.39,
+   "calls": [
+    {
+     "id": "fd87fb38e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s:Site)\nRETURN type(m) AS t, s.id, s.name, s.country, m.from, m.to, m.setid, m.version"
+     }
+    },
+    {
+     "id": "a123ef896",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->()\nRETURN type(m) AS t, count(*) AS c"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s:Site)\nRETURN type(m) AS t, s.id, s.name, s.country, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->(s:Site)\nRETURN type(m) AS t, s.id, s.name, s.country, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "t",
+     "s.id",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 4.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->()\nRETURN type(m) AS t, count(*) AS c"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m]->()\nRETURN type(m) AS t, count(*) AS c",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "t",
+     "c"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "t": "IS",
+      "c": 1
+     }
+    ],
+    "rows_sha256": "36319d267d436c81fb917252a781eea3c891d070cc2ad199db36ee0b60963c7a"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe product only has an `IS` relationship. Let me be thorough and check relationships in both directions and the full schema.\n\n",
+   "usage": {
+    "input_tokens": 5072,
+    "output_tokens": 410,
+    "reasoning_tokens_in_output": 277,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.48,
+   "calls": [
+    {
+     "id": "4bdff93e9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})-[m-]-(x)\nRETURN type(m) AS t, startNode(m).id AS start_id, endNode(m).id AS end_id"
+     }
+    },
+    {
+     "id": "e9e976e46",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})-[m-]-(x)\nRETURN type(m) AS t, startNode(m).id AS start_id, endNode(m).id AS end_id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0264-7750'})-[m-]-(x)\nRETURN type(m) AS t, startNode(m).id AS start_id, endNode(m).id AS end_id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidRelationshipPattern: parse error: expected RightBracket, got \"-\" (Dash)\n  MATCH (p:Product {id: '0264-7750'})-[m-]-(x)\n                                        ^",
+    "rows": []
+   },
+   "ms": 0.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 22.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nThe product node appears to have list-type label properties. Let me examine the full node and check MADE_AT usage across the graph.\n\n",
+   "usage": {
+    "input_tokens": 6150,
+    "output_tokens": 537,
+    "reasoning_tokens_in_output": 410,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 40.99,
+   "calls": [
+    {
+     "id": "983e72211",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0264-7750'})\nRETURN properties(p) AS props"
+     }
+    },
+    {
+     "id": "274c996c5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH ()-[m:MADE_AT]->()\nRETURN count(m) AS made_at_total"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0264-7750'})\nRETURN properties(p) AS props"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH ()-[m:MADE_AT]->()\nRETURN count(m) AS made_at_total"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nBased on my queries, I have sufficient evidence to answer.\n\nProduct `0264-7750` is confirmed real: it's \"Lactated Ringers\" (Sodium Chloride/Sodium Lactate/Potassium Chloride/Calcium Chloride, INJECTION/SOLUTION, NDA), labeled by B. Braun Medical Inc. (DUNS 002397347). However, the product node has exactly one relationship \u2014 `IS` to its Drug \u2014 and **no** `MADE_AT` (or `OTHER_OP`) links to any Site at all, whether or not date-filtered to today (2026-12-10).\n\nThat means the label in force today names no factory, so there are no factory DUNS numbers to list.\n\n",
+   "usage": {
+    "input_tokens": 6326,
+    "output_tokens": 831,
+    "reasoning_tokens_in_output": 501,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.72,
+   "calls": [
+    {
+     "id": "0f21d898f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) of product 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) names no factory \u2014 the product has no MADE_AT relationship to any site.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0264-7750"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) of product 0264-7750 (Lactated Ringers, B. Braun Medical Inc.) names no factory \u2014 the product has no MADE_AT relationship to any site.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0264-7750"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 34230,
+  "output_tokens": 2886,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 3,
+ "qid": "test-U02",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 64.07,
+ "backoff_wait_s": 60.0,
+ "cost_usd": 0.038187839999999994,
+ "score": {
+  "qid": "test-U02",
+  "pattern": "U_abstain",
+  "cluster": "CALCIUM CHLORIDE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 10,
+  "tool_errors": 3,
+  "input_tokens": 34230,
+  "output_tokens": 2886,
+  "cost_usd": 0.038187839999999994,
+  "wall_s": 64.07
+ }
+}

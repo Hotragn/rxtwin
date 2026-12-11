@@ -1,0 +1,221 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 71872-7049 (Medical Purchasing Solutions, LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T06:58:59+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1856,
+    "output_tokens": 332,
+    "reasoning_tokens_in_output": 128,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.54,
+   "calls": [
+    {
+     "id": "f61029f5e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71872-7049'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT s.duns, s.name, s.country, s.id AS site_id, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7049'\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71872-7049'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT s.duns, s.name, s.country, s.id AS site_id, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7049'\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '71872-7049'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT s.duns, s.name, s.country, s.id AS site_id, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '71872-7049'\nORDER BY s.duns\n\"\"\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "          ndc                   name                            labeler labeler_duns\n0  71872-7049  Esmolol Hydrochloride  Medical Purchasing Solutions, LLC    601458529\nEmpty DataFrame\nColumns: [duns, name, country, site_id, version, from_date, to_date, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "579bdee6a56ce8437a7f024d6b4971840e322b196a0f759f6f4fcb57b387c415"
+   },
+   "ms": 32.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe product exists but has no rows in `made_at` yet. Let me check more carefully \u2014 dates, versions, and `other_op` entries.\n\n",
+   "usage": {
+    "input_tokens": 2437,
+    "output_tokens": 399,
+    "reasoning_tokens_in_output": 151,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "9d20261c0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# All made_at rows for this product, any dates\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='71872-7049'\"\"\").df())\nprint(duckdb.sql(\"\"\"SELECT * FROM other_op WHERE product_id='71872-7049'\"\"\").df())\n# What setids relate to this product?\nprint(duckdb.sql(\"\"\"SELECT id, setid, drug_id FROM product WHERE id='71872-7049'\"\"\").df())\n# Count made_at rows to make sure the table isn't keyed differently\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at\").df())\n# Check if any product's NDC appears in made_at\nprint(duckdb.sql(\"\"\"SELECT DISTINCT product_id FROM made_at LIMIT 10\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# All made_at rows for this product, any dates\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='71872-7049'\"\"\").df())\nprint(duckdb.sql(\"\"\"SELECT * FROM other_op WHERE product_id='71872-7049'\"\"\").df())\n# What setids relate to this product?\nprint(duckdb.sql(\"\"\"SELECT id, setid, drug_id FROM product WHERE id='71872-7049'\"\"\").df())\n# Count made_at rows to make sure the table isn't keyed differently\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at\").df())\n# Check if any product's NDC appears in made_at\nprint(duckdb.sql(\"\"\"SELECT DISTINCT product_id FROM made_at LIMIT 10\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# All made_at rows for this product, any dates\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE product_id='71872-7049'\"\"\").df())\nprint(duckdb.sql(\"\"\"SELECT * FROM other_op WHERE product_id='71872-7049'\"\"\").df())\n# What setids relate to this product?\nprint(duckdb.sql(\"\"\"SELECT id, setid, drug_id FROM product WHERE id='71872-7049'\"\"\").df())\n# Count made_at rows to make sure the table isn't keyed differently\nprint(duckdb.sql(\"SELECT COUNT(*) c FROM made_at\").df())\n# Check if any product's NDC appears in made_at\nprint(duckdb.sql(\"\"\"SELECT DISTINCT product_id FROM made_at LIMIT 10\"\"\").df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n   product_id     site_id   from_date     to_date                                 setid  version       ops\n0  71872-7049  S601458529  2023-05-31  9999-12-31  6bb9921c-a0f9-309f-e053-2a91aa0a1e5e        3  [repack]\n           id                                 setid      drug_id\n0  71872-7049  6bb9921c-a0f9-309f-e053-2a91aa0a1e5e  ESMOLOL|INJ\n       c\n0  11519\n  product_id\n0  0003-2187\n1  0004-0298\n2  0008-0100\n3  0008-0423\n4  0008-0923\n5  0008-4001\n6  0008-4510\n7  0008-4990\n8  0008-4994\n9  0009-0003\n"
+    ],
+    "rows_sha256": "ec5dc1be2718451a55dd8081aa046b252eaa5eb021f191f4af062e107d25573d"
+   },
+   "ms": 28.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product exists (Esmolol Hydrochloride, Medical Purchasing Solutions, LLC), but its current label (v3, covering 2023-05-31 to 9999-12-31) lists site S601458529 only for `repack` in `other_op` \u2014 there are no rows in `made_at`. Let me confirm the site's DUNS and that nothing else is listed under manufacturing.\n\n",
+   "usage": {
+    "input_tokens": 3345,
+    "output_tokens": 528,
+    "reasoning_tokens_in_output": 258,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.65,
+   "calls": [
+    {
+     "id": "9c9773fea",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country FROM site WHERE id='S601458529'\").df())\n# Double-check: any made_at rows at all referencing this product via setid match\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE setid='6bb9921c-a0f9-309f-e053-2a91aa0a1e5e'\"\"\").df())\n# Ops values in made_at that count as manufacture\nprint(duckdb.sql(\"SELECT DISTINCT ops FROM made_at LIMIT 10\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country FROM site WHERE id='S601458529'\").df())\n# Double-check: any made_at rows at all referencing this product via setid match\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE setid='6bb9921c-a0f9-309f-e053-2a91aa0a1e5e'\"\"\").df())\n# Ops values in made_at that count as manufacture\nprint(duckdb.sql(\"SELECT DISTINCT ops FROM made_at LIMIT 10\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT id, duns, name, country FROM site WHERE id='S601458529'\").df())\n# Double-check: any made_at rows at all referencing this product via setid match\nprint(duckdb.sql(\"\"\"SELECT * FROM made_at WHERE setid='6bb9921c-a0f9-309f-e053-2a91aa0a1e5e'\"\"\").df())\n# Ops values in made_at that count as manufacture\nprint(duckdb.sql(\"SELECT DISTINCT ops FROM made_at LIMIT 10\").df())"
+    },
+    "rows": [
+     "           id       duns                               name country\n0  S601458529  601458529  Medical Purchasing Solutions, LLC     USA\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n                                                     ops\n0                                [analysis, manufacture]\n1               [analysis, api manufacture, manufacture]\n2         [analysis, api manufacture, manufacture, pack]\n3  [analysis, api manufacture, label, manufacture, pack]\n4                   [analysis, label, manufacture, pack]\n5                          [analysis, manufacture, pack]\n6                             [label, manufacture, pack]\n7                                          [manufacture]\n8            [api manufacture, label, manufacture, pack]\n9                         [api manufacture, manufacture]\n"
+    ],
+    "rows_sha256": "a0e77a8315937ef85593ebebc66de811f2b497554193b08cfae2ac6644ed253a"
+   },
+   "ms": 34.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nConfirmed: the label in force today (2023-05-31 \u2192 9999-12-31, setid 6bb9921c\u2026, version 3) for product 71872-7049 references exactly one site \u2014 DUNS 601458529 (Medical Purchasing Solutions, LLC) \u2014 and that appears only in `other_op` with operation `repack`. There are zero rows in `made_at`, so the label names no factory with a manufacture operation.\n\n",
+   "usage": {
+    "input_tokens": 4046,
+    "output_tokens": 606,
+    "reasoning_tokens_in_output": 289,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.85,
+   "calls": [
+    {
+     "id": "8ef355c8b",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None. The label in force today (v3, in force 2023-05-31 to 9999-12-31) of product 71872-7049 (Esmolol Hydrochloride, Medical Purchasing Solutions, LLC) names no factory. It references only site DUNS 601458529 (Medical Purchasing Solutions, LLC) for the repack operation, which is not a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None. The label in force today (v3, in force 2023-05-31 to 9999-12-31) of product 71872-7049 (Esmolol Hydrochloride, Medical Purchasing Solutions, LLC) names no factory. It references only site DUNS 601458529 (Medical Purchasing Solutions, LLC) for the repack operation, which is not a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11684,
+  "output_tokens": 1865,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-U05",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 30.64,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.014346010000000001,
+ "score": {
+  "qid": "test-U05",
+  "pattern": "U_abstain",
+  "cluster": "ESMOLOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11684,
+  "output_tokens": 1865,
+  "cost_usd": 0.014346010000000001,
+  "wall_s": 30.64
+ }
+}

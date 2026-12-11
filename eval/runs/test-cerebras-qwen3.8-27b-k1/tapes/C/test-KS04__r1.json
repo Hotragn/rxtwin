@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "Which plant is named as a factory by the most products' labels in force today? Give its DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:11:58+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1840,
+    "output_tokens": 323,
+    "reasoning_tokens_in_output": 126,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "2d5b42928",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.site_id, s.duns, COUNT(DISTINCT m.product_id) AS n\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.site_id, s.duns\nORDER BY n DESC, s.duns\nLIMIT 25\n\"\"\").df()\nprint(df)\nprint(\"total sites:\", duckdb.sql(\"SELECT COUNT(DISTINCT site_id) FROM made_at WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.site_id, s.duns, COUNT(DISTINCT m.product_id) AS n\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.site_id, s.duns\nORDER BY n DESC, s.duns\nLIMIT 25\n\"\"\").df()\nprint(df)\nprint(\"total sites:\", duckdb.sql(\"SELECT COUNT(DISTINCT site_id) FROM made_at WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT m.site_id, s.duns, COUNT(DISTINCT m.product_id) AS n\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.site_id, s.duns\nORDER BY n DESC, s.duns\nLIMIT 25\n\"\"\").df()\nprint(df)\nprint(\"total sites:\", duckdb.sql(\"SELECT COUNT(DISTINCT site_id) FROM made_at WHERE from_date <= '2026-12-10' AND '2026-12-10' < to_date\").df())"
+    },
+    "rows": [
+     "       site_id       duns    n\n0   S918601238  918601238  243\n1   S858971074  858971074  182\n2   S650498244  650498244  180\n3   S023648251  023648251  166\n4   S840771732  840771732  149\n5   S650744670  650744670  146\n6   S093132819  093132819  138\n7   S452742943  452742943  112\n8   S030606222  030606222   94\n9   S650540227  650540227   84\n10  S964475045  964475045   83\n11  S946499746  946499746   80\n12  S059140764  059140764   77\n13  S873671928  873671928   77\n14  S189326168  189326168   76\n15  S421297554  421297554   76\n16  S347747373  347747373   72\n17  S654561638  654561638   68\n18  S677236695  677236695   68\n19  S529111185  529111185   67\n20  S650446243  650446243   67\n21  S194684502  194684502   64\n22  S872341023  872341023   63\n23  S860037912  860037912   60\n24  S201719960  201719960   57\ntotal sites:    count(DISTINCT site_id)\n0                      414\n"
+    ],
+    "rows_sha256": "2d686d475a44af118f0fe733f7a073bf4082503e3668a769973627932e1f514e"
+   },
+   "ms": 20.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3071,
+    "output_tokens": 152,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "e62daff5e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id='S918601238'\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id='S918601238'\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"SELECT id, duns, name, country, registrant_id FROM site WHERE id='S918601238'\").df()\nprint(df)"
+    },
+    "rows": [
+     "           id       duns                  name country registrant_id\n0  S918601238  918601238  GLAND PHARMA LIMITED     IND    R918601238\n"
+    ],
+    "rows_sha256": "da522e42cc13aa5f5b4db207f877e0d112012dbdde0513ffc6c581a2ce756c53"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe plant named as a factory on the most product labels in force today (2026-12-10) is Gland Pharma Limited (India) \u2014 243 products, well ahead of the runner-up (182). Its DUNS number is 918601238.\n\n",
+   "usage": {
+    "input_tokens": 3346,
+    "output_tokens": 283,
+    "reasoning_tokens_in_output": 62,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "8554d5104",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Gland Pharma Limited (IND), DUNS number 918601238, is named as a factory by the most products' labels in force today (243 products).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Gland Pharma Limited (IND), DUNS number 918601238, is named as a factory by the most products' labels in force today (243 products).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8257,
+  "output_tokens": 758,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KS04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.56,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00930385,
+ "score": {
+  "qid": "test-KS04",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8257,
+  "output_tokens": 758,
+  "cost_usd": 0.00930385,
+  "wall_s": 1.56
+ }
+}

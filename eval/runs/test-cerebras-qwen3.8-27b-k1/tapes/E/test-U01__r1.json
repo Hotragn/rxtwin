@@ -1,0 +1,271 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 0781-3209 (Sandoz Inc) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "E",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "find_product",
+   "label_history",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:52:19+00:00",
+ "system_sha256": "7f0f5c6c46a415fd45ef69059c6639a11df7c029a521d1f0690b01b9c3a94903",
+ "tools_sha256": "c55cadd2de47de3165d5b9c1f835373e796aeb26d8b491d020fc25cc14bf93ee",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3025,
+    "output_tokens": 104,
+    "reasoning_tokens_in_output": 70,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.33,
+   "calls": [
+    {
+     "id": "d5831ddd0",
+     "name": "find_product",
+     "args": {
+      "text": "0781-3209"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0781-3209"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0781-3209",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0781-3209",
+      "name": "Ceftriaxone Sodium",
+      "labeler": "Sandoz Inc",
+      "drug_id": "CEFTRIAXONE|INJ"
+     }
+    ],
+    "rows_sha256": "bd4f152e5a0fbd656dbffa636d4c081b210f79f05673255d0f559d3910052212"
+   },
+   "ms": 156.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3247,
+    "output_tokens": 122,
+    "reasoning_tokens_in_output": 62,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "5e3c6ccda",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0781-3209",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0781-3209",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0781-3209",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0781-3209",
+      "labeler": "Sandoz Inc",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-10",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "f9d141269577000d5bc9d40d51fc084959f99a3773ad70a1e98ba305d80ad4e2",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3581,
+    "output_tokens": 72,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "cb97eaaaa",
+     "name": "label_history",
+     "args": {
+      "ndc": "0781-3209"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "0781-3209"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "0781-3209"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "0781-3209",
+      "setid": "de028434-46cf-44f6-8ac6-889c7c6943b3",
+      "version": 20,
+      "from": "2022-05-09",
+      "to": "2024-12-16",
+      "role": "other",
+      "site_duns": "554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "ops": [
+       "api manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "c3c0e4fdb47c85ab196fa0c04c232657dd799e82e29ca01d90b68f6f96cd8fe0"
+   },
+   "ms": 28.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3877,
+    "output_tokens": 742,
+    "reasoning_tokens_in_output": 521,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.8,
+   "calls": [
+    {
+     "id": "cc3bb468a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None. The label of 0781-3209 (Ceftriaxone Sodium, Sandoz Inc) in force on 2026-12-10 names no factory (manufacture) site. Its label history shows only an earlier version, in force 2022-05-09 to 2024-12-16, naming Shandong Anxin Pharmaceutical Co., Ltd. (DUNS 554518058) solely for API manufacture, which is not a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "554518058"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None. The label of 0781-3209 (Ceftriaxone Sodium, Sandoz Inc) in force on 2026-12-10 names no factory (manufacture) site. Its label history shows only an earlier version, in force 2022-05-09 to 2024-12-16, naming Shandong Anxin Pharmaceutical Co., Ltd. (DUNS 554518058) solely for API manufacture, which is not a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "554518058"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13730,
+  "output_tokens": 1040,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-U01",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.91,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.015142300000000001,
+ "score": {
+  "qid": "test-U01",
+  "pattern": "U_abstain",
+  "cluster": "CEFTRIAXONE|INJ",
+  "arm": "E",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13730,
+  "output_tokens": 1040,
+  "cost_usd": 0.015142300000000001,
+  "wall_s": 9.91
+ }
+}

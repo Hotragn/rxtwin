@@ -1,0 +1,240 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0409-7517 (Hospira, Inc.). Would product 63323-824 (Fresenius Kabi USA, LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 0409-7517 and candidate 63323-824 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T12:54:18+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1922,
+    "output_tokens": 456,
+    "reasoning_tokens_in_output": 209,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "e52711a3e",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\n\n# The two products\nq = duckdb.sql(\"\"\"\nselect p.id, p.name, p.generic, p.setid, p.route, p.marketing_category, l.name as labeler, l.duns, p.drug_id\nfrom product p join labeler l on p.labeler_id = l.id\nwhere p.id in ('0409-7517','63323-824')\n\"\"\").df()\nprint(q)\nq2 = duckdb.sql(\"\"\"\nselect d.*, \n (select count(*) from made_at m where m.product_id = (select id from product p where p.drug_id = d.id)) as made_at_count\nfrom drug d \nwhere d.id in ((select drug_id from product where id='0409-7517'),\n               (select drug_id from product where id='63323-824'))\n\"\"\").df()\nprint(q2)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\n\n# The two products\nq = duckdb.sql(\"\"\"\nselect p.id, p.name, p.generic, p.setid, p.route, p.marketing_category, l.name as labeler, l.duns, p.drug_id\nfrom product p join labeler l on p.labeler_id = l.id\nwhere p.id in ('0409-7517','63323-824')\n\"\"\").df()\nprint(q)\nq2 = duckdb.sql(\"\"\"\nselect d.*, \n (select count(*) from made_at m where m.product_id = (select id from product p where p.drug_id = d.id)) as made_at_count\nfrom drug d \nwhere d.id in ((select drug_id from product where id='0409-7517'),\n               (select drug_id from product where id='63323-824'))\n\"\"\").df()\nprint(q2)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\n\n# The two products\nq = duckdb.sql(\"\"\"\nselect p.id, p.name, p.generic, p.setid, p.route, p.marketing_category, l.name as labeler, l.duns, p.drug_id\nfrom product p join labeler l on p.labeler_id = l.id\nwhere p.id in ('0409-7517','63323-824')\n\"\"\").df()\nprint(q)\nq2 = duckdb.sql(\"\"\"\nselect d.*, \n (select count(*) from made_at m where m.product_id = (select id from product p where p.drug_id = d.id)) as made_at_count\nfrom drug d \nwhere d.id in ((select drug_id from product where id='0409-7517'),\n               (select drug_id from product where id='63323-824'))\n\"\"\").df()\nprint(q2)"
+    },
+    "rows": [
+     "          id      name               generic                                 setid          route marketing_category                  labeler       duns       drug_id\n0  0409-7517  Dextrose  DEXTROSE MONOHYDRATE  4ed365da-4e62-4329-c1b9-c197ab4fb6e1  [INTRAVENOUS]                NDA            Hospira, Inc.  141588017  DEXTROSE|INJ\n1  63323-824  Dextrose  Dextrose Monohydrate  3b8f2692-4371-4f1a-95af-b41842131fdd  [INTRAVENOUS]               ANDA  Fresenius Kabi USA, LLC  608775388  DEXTROSE|INJ\n"
+    ],
+    "rows_sha256": "adb558d5078bb83474bed982b2d1c72080190908c74c89e8c70cb83a157efc3e",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ttfz6_0e/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 17, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 3018, in guarded\n    raise _trimmed(error) from error.__cause__\n_duckdb.InvalidInputException: Invalid Input Error: More than one row returned by a subquery used as an expression - scalar subqueries can only return a single row.\n\nUse \"SET scalar_subquery_error_on_multiple_rows=false\" to revert to previous behavior of returning a random row.\n"
+   },
+   "ms": 29.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (DEXTROSE|INJ). Now let me find the factories named by each label in force on 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 2924,
+    "output_tokens": 856,
+    "reasoning_tokens_in_output": 450,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "a9facd9f0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\nfor pid in ['0409-7517','63323-824']:\n    print(\"=== PRODUCT\", pid, \"===\")\n    print(duckdb.sql(f\"\"\"\n    select m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name as site_name, r.duns as reg_duns, r.name as reg_name, r.masked\n    from made_at m\n    join site s on m.site_id = s.id\n    left join registrant r on s.registrant_id = r.id\n    where m.product_id = '{pid}'\n      and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    order by m.version\n    \"\"\").df().to_string())\n    print(duckdb.sql(f\"\"\"\n    select count(*) \n    from made_at m where m.product_id='{pid}'\n    and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    \"\"\").df().to_string())\n    # also list all made_at history for awareness\n    print(duckdb.sql(f\"\"\"\n    select m.version, m.from_date, m.to_date, s.duns\n    from made_at m join site s on m.site_id=s.id\n    where m.product_id='{pid}' order by m.version\n    \"\"\").df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\nfor pid in ['0409-7517','63323-824']:\n    print(\"=== PRODUCT\", pid, \"===\")\n    print(duckdb.sql(f\"\"\"\n    select m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name as site_name, r.duns as reg_duns, r.name as reg_name, r.masked\n    from made_at m\n    join site s on m.site_id = s.id\n    left join registrant r on s.registrant_id = r.id\n    where m.product_id = '{pid}'\n      and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    order by m.version\n    \"\"\").df().to_string())\n    print(duckdb.sql(f\"\"\"\n    select count(*) \n    from made_at m where m.product_id='{pid}'\n    and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    \"\"\").df().to_string())\n    # also list all made_at history for awareness\n    print(duckdb.sql(f\"\"\"\n    select m.version, m.from_date, m.to_date, s.duns\n    from made_at m join site s on m.site_id=s.id\n    where m.product_id='{pid}' order by m.version\n    \"\"\").df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\nfor pid in ['0409-7517','63323-824']:\n    print(\"=== PRODUCT\", pid, \"===\")\n    print(duckdb.sql(f\"\"\"\n    select m.setid, m.version, m.from_date, m.to_date, m.ops, s.duns, s.name as site_name, r.duns as reg_duns, r.name as reg_name, r.masked\n    from made_at m\n    join site s on m.site_id = s.id\n    left join registrant r on s.registrant_id = r.id\n    where m.product_id = '{pid}'\n      and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    order by m.version\n    \"\"\").df().to_string())\n    print(duckdb.sql(f\"\"\"\n    select count(*) \n    from made_at m where m.product_id='{pid}'\n    and m.from_date <= '2023-07-19' and m.to_date > '2023-07-19'\n    \"\"\").df().to_string())\n    # also list all made_at history for awareness\n    print(duckdb.sql(f\"\"\"\n    select m.version, m.from_date, m.to_date, s.duns\n    from made_at m join site s on m.site_id=s.id\n    where m.product_id='{pid}' order by m.version\n    \"\"\").df().to_string())"
+    },
+    "rows": [
+     "=== PRODUCT 0409-7517 ===\n                                  setid  version   from_date     to_date                                   ops       duns      site_name   reg_duns       reg_name  masked\n0  4ed365da-4e62-4329-c1b9-c197ab4fb6e1       24  2023-04-28  2024-04-15  [analysis, label, manufacture, pack]  093132819  Hospira, Inc.  141588017  Hospira, Inc.   False\n   count_star()\n0             1\n   version   from_date     to_date       duns\n0       24  2023-04-28  2024-04-15  093132819\n1       26  2024-07-25  2024-11-05  093132819\n2       34  2026-07-15  9999-12-31  093132819\n=== PRODUCT 63323-824 ===\n                                  setid  version   from_date     to_date                      ops       duns                        site_name   reg_duns                         reg_name  masked\n0  3b8f2692-4371-4f1a-95af-b41842131fdd        4  2022-02-24  2026-03-18  [analysis, manufacture]  506719546  Fresenius Kabi Deutschland GmbH  506719546  Fresenius Kabi Deutschland GmbH   False\n   count_star()\n0             1\n   version   from_date     to_date       duns\n0        4  2022-02-24  2026-03-18  506719546\n1        5  2026-03-18  9999-12-31  506719546\n2        5  2026-03-18  9999-12-31  964475045\n"
+    ],
+    "rows_sha256": "d034c7e4427d3b383533ee4f845bbf0f45f6bf26eac7ed6d8b12619fc9d23fdd"
+   },
+   "ms": 47.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI now have all the evidence needed.\n\n",
+   "usage": {
+    "input_tokens": 4378,
+    "output_tokens": 673,
+    "reasoning_tokens_in_output": 193,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.72,
+   "calls": [
+    {
+     "id": "992402169",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n\n# Verdict logic for 2023-07-19:\n# A = 0409-7517: factory in force = DUNS 093132819 (Hospira, Inc.), registrant Hospira, Inc. (141588017)\n# B = 63323-824: factory in force = DUNS 506719546 (Fresenius Kabi Deutschland GmbH), registrant itself (506719546)\n\nA_factories = {('093132819')}\nB_factories = {'506719546'}\n\n# Not UNKNOWN (both labels in force name exactly one factory)\n# SAME_PLANT?\nprint(\"shared factory:\", A_factories & B_factories)\n\n# Regs of the factories\nregA = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='0409-7517' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nregB = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='63323-824' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nprint(\"registrants A:\", regA, \"registrants B:\", regB)\nprint(\"shared registrant:\", regA & regB)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n\n# Verdict logic for 2023-07-19:\n# A = 0409-7517: factory in force = DUNS 093132819 (Hospira, Inc.), registrant Hospira, Inc. (141588017)\n# B = 63323-824: factory in force = DUNS 506719546 (Fresenius Kabi Deutschland GmbH), registrant itself (506719546)\n\nA_factories = {('093132819')}\nB_factories = {'506719546'}\n\n# Not UNKNOWN (both labels in force name exactly one factory)\n# SAME_PLANT?\nprint(\"shared factory:\", A_factories & B_factories)\n\n# Regs of the factories\nregA = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='0409-7517' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nregB = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='63323-824' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nprint(\"registrants A:\", regA, \"registrants B:\", regB)\nprint(\"shared registrant:\", regA & regB)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n\n# Verdict logic for 2023-07-19:\n# A = 0409-7517: factory in force = DUNS 093132819 (Hospira, Inc.), registrant Hospira, Inc. (141588017)\n# B = 63323-824: factory in force = DUNS 506719546 (Fresenius Kabi Deutschland GmbH), registrant itself (506719546)\n\nA_factories = {('093132819')}\nB_factories = {'506719546'}\n\n# Not UNKNOWN (both labels in force name exactly one factory)\n# SAME_PLANT?\nprint(\"shared factory:\", A_factories & B_factories)\n\n# Regs of the factories\nregA = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='0409-7517' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nregB = {r[0] for r in duckdb.sql(\"\"\"\nselect distinct r.duns from made_at m\njoin site s on m.site_id=s.id left join registrant r on s.registrant_id=r.id\nwhere m.product_id='63323-824' and m.from_date<='2023-07-19' and m.to_date>'2023-07-19'\n\"\"\").fetchall()}\nprint(\"registrants A:\", regA, \"registrants B:\", regB)\nprint(\"shared registrant:\", regA & regB)"
+    },
+    "rows": [
+     "shared factory: set()\nregistrants A: {'141588017'} registrants B: {'506719546'}\nshared registrant: set()\n"
+    ],
+    "rows_sha256": "868b49a2c93454635aab65ba3ad16bfc963c43018b8ecef4cf5da900844c969c"
+   },
+   "ms": 13.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe evidence is complete. Let me verify the interpretation of the verdict logic one more time before submitting:\n\n**Product A (0409-7517, Hospira Dextrose, drug DEXTROSE|INJ):**\n- Label in force on 2023-07-19 = setid 4ed365da, version 24 (2023-04-28 \u2192 2024-04-15)\n- Factory named: DUNS **093132819** (Hospira, Inc.), registered by Hospira, Inc. (DUNS 141588017)\n\n**Product B (63323-824, Fresenius Kabi Dextrose, same drug DEXTROSE|INJ):**\n- Label in force on 2023-07-19 = setid 3b8f2692, version 4 (2022-02-24 \u2192 2026-03-18)\n- Factory named: DUNS **506719546** (Fresenius Kabi Deutschland GmbH), registered by itself (DUNS 506719546)\n\n**Verdict check (in order):**\n1. UNKNOWN? No \u2014 both labels in force name a factory (one each).\n2. SAME_PLANT? No \u2014 093132819 \u2260 506719546; no shared factory.\n3. SAME_REGISTRANT? No \u2014 Hospira, Inc. (141588017) \u2260 Fresenius Kabi Deutschland GmbH (506719546).\n4. \u2192 **NO_SHARED_SOURCE** \u2014 the products' sources are fully distinct, so 63323-824 is not shared-sourced with 0409-7517.\n\nFor the buyer's question: yes, 63323-824 would be an independent backup \u2014 its only factory is a different plant registered by a different company than Hospira's factory.\n\n",
+   "usage": {
+    "input_tokens": 5465,
+    "output_tokens": 1230,
+    "reasoning_tokens_in_output": 446,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.91,
+   "calls": [
+    {
+     "id": "7c02047b9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes. On 2023-07-19, product 0409-7517 (Hospira) names factory 093132819 (Hospira, Inc., registrant DUNS 141588017), and candidate 63323-824 (Fresenius Kabi) names factory 506719546 (Fresenius Kabi Deutschland GmbH, registrant DUNS 506719546). They share no factory and no registrant, so the verdict is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0409-7517",
+       "63323-824"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0409-7517",
+       "63323-824",
+       "093132819",
+       "506719546",
+       "141588017"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes. On 2023-07-19, product 0409-7517 (Hospira) names factory 093132819 (Hospira, Inc., registrant DUNS 141588017), and candidate 63323-824 (Fresenius Kabi) names factory 506719546 (Fresenius Kabi Deutschland GmbH, registrant DUNS 506719546). They share no factory and no registrant, so the verdict is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0409-7517",
+   "63323-824"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0409-7517",
+   "63323-824",
+   "093132819",
+   "506719546",
+   "141588017"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14689,
+  "output_tokens": 3215,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "test-B21",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.0,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.01933246,
+ "score": {
+  "qid": "test-B21",
+  "pattern": "B_backup_verdict",
+  "cluster": "DEXTROSE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 14689,
+  "output_tokens": 3215,
+  "cost_usd": 0.01933246,
+  "wall_s": 10.0
+ }
+}

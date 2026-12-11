@@ -1,0 +1,1017 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 43498-816 (Burkhart Dental Supply Co., Inc). On 2024-09-26, name the nearest independent source for 43498-816, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:05:08+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\nI'll start by exploring the schema and looking up the product and event.\n\n",
+   "usage": {
+    "input_tokens": 2525,
+    "output_tokens": 606,
+    "reasoning_tokens_in_output": 488,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "c639a1bdc",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    },
+    {
+     "id": "28c57fda5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43498-816'}) RETURN p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, p.setid"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 371.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43498-816'}) RETURN p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, p.setid"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43498-816'}) RETURN p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, p.setid",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "p.dosage_form",
+     "p.marketing_category",
+     "p.setid"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "43498-816",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.generic": "ARTICAINE HYDROCHLORIDE, EPINEPHRINE BITARTRATE",
+      "p.route": [
+       "SUBMUCOSAL"
+      ],
+      "p.dosage_form": "INJECTION, SOLUTION",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC",
+      "p.setid": "4f11bb06-c71b-4d96-9baa-2a17ad473a05"
+     }
+    ],
+    "rows_sha256": "a5a415b534d9e5a0c5375a5ba05019bb58a6d51a94dd76c5d955207c7c8281b0"
+   },
+   "ms": 7.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nLet me find the drug for this product, the sites hit by the event, and the product's factories.\n\n",
+   "usage": {
+    "input_tokens": 3906,
+    "output_tokens": 289,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 19.46,
+   "calls": [
+    {
+     "id": "e359e8d57",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43498-816'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.short, d.atc4"
+     }
+    },
+    {
+     "id": "b4e63df01",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name, s.country"
+     }
+    },
+    {
+     "id": "e7fa31724",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '43498-816'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43498-816'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.short, d.atc4"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43498-816'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.short, d.atc4",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "d.name",
+     "d.short",
+     "d.atc4"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.id": "ARTICAINE + EPINEPHRINE|INJ",
+      "d.name": "ARTICAINE + EPINEPHRINE",
+      "d.short": false,
+      "d.atc4": null
+     }
+    ],
+    "rows_sha256": "5ff34b790089dadb8b4b3c010fe9e505ee3deae2573492ffda8f6b5e905cfa7d"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event {id: 'helene-2024'})-[h:HIT]->(s:Site) RETURN e.id, e.name, e.date, h.from, s.id, s.duns, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "h.from",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26",
+      "h.from": "2024-09-26",
+      "s.id": "S059140764",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "s.country": "USA"
+     }
+    ],
+    "rows_sha256": "c3a642c74703b8f976f0c4939a5e81748a3d8170826360b9619e079522cd5f36"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '43498-816'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '43498-816'})-[m:MADE_AT]->(s:Site) RETURN m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "m.ops",
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "m.setid": "4f11bb06-c71b-4d96-9baa-2a17ad473a05",
+      "m.version": 4,
+      "m.from": "2024-11-20",
+      "m.to": "9999-12-31",
+      "m.ops": [
+       "manufacture"
+      ],
+      "s.id": "S458463044",
+      "s.duns": "458463044",
+      "s.name": "PIERREL SPA"
+     },
+     {
+      "m.setid": "4f11bb06-c71b-4d96-9baa-2a17ad473a05",
+      "m.version": 2,
+      "m.from": "2024-04-03",
+      "m.to": "2024-11-01",
+      "m.ops": [
+       "manufacture"
+      ],
+      "s.id": "S458463044",
+      "s.duns": "458463044",
+      "s.name": "PIERREL SPA"
+     }
+    ],
+    "rows_sha256": "028eb636ea198dc4126e9e31f8931fa69fa26a761365d115819b57fa40845a8d"
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product is ARTICAINE + EPINEPHRINE|INJ, factory on 2024-09-26 is PIERREL SPA (458463044, version 2 labels in force). Now let me get registrants and find candidate products.\n\n",
+   "usage": {
+    "input_tokens": 5162,
+    "output_tokens": 1270,
+    "reasoning_tokens_in_output": 816,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.06,
+   "calls": [
+    {
+     "id": "0ae9ff199",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S458463044'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+     }
+    },
+    {
+     "id": "fa28ea249",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {id: 'S059140764'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+     }
+    },
+    {
+     "id": "e3238657e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'}) WHERE p.id <> '43498-816' RETURN p.id, p.name, p.marketing_category"
+     }
+    },
+    {
+     "id": "1ebe761a4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})-[s:SUBSTITUTE]->(o:Drug) RETURN d.id, o.id, o.name, s.atc4, s.basis"
+     }
+    },
+    {
+     "id": "695aedee5",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})<-[:SUBSTITUTE]-(o:Drug) RETURN d.id, o.id, o.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S458463044'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S458463044'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name",
+     "reg.id",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S458463044",
+      "s.name": "PIERREL SPA",
+      "reg.id": "R458463044",
+      "reg.duns": "458463044",
+      "reg.name": "PIERREL SPA",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "90cd55a23f3b9b372828c7ee1e95fa9a05394b6b5aba0cb4712a6d22f2e1eefc"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {id: 'S059140764'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {id: 'S059140764'})-[r:REGISTERED_BY]->(reg:Registrant) RETURN s.id, s.name, reg.id, reg.duns, reg.name, reg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.name",
+     "reg.id",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "reg.id": "R005083209",
+      "reg.duns": "005083209",
+      "reg.name": "Baxter Healthcare Corporation",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "173391fc60dc700dbf8e046fe710221b03876252ff4da9f81ca48a61e5232b2c"
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'}) WHERE p.id <> '43498-816' RETURN p.id, p.name, p.marketing_category"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'}) WHERE p.id <> '43498-816' RETURN p.id, p.name, p.marketing_category",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.marketing_category"
+    ],
+    "row_count": 27,
+    "rows": [
+     {
+      "p.id": "87566-112",
+      "p.name": "Articaine HCL and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "87566-110",
+      "p.name": "Articaine HCL and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "67239-0210",
+      "p.name": "Articaine HCl and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "67239-0209",
+      "p.name": "Articaine HCl and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "66975-418",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "66975-417",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "66312-602",
+      "p.name": "Articadent",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "66312-601",
+      "p.name": "Articadent",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-6625",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-6620",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-4185",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-4175",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-1040",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-1010",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "51004-0102",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "50227-1050",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "50227-1040",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "45146-120",
+      "p.name": "Orabloc",
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "45146-110",
+      "p.name": "Orabloc",
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "43498-993",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "43128-102",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "43128-101",
+      "p.name": "ARTICAINE",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "0404-6625",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "0404-6620",
+      "p.name": "Articaine Hydrochloride and Epinephrine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     },
+     {
+      "p.id": "0362-9049",
+      "p.name": "Septocaine and Epinephrine",
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0362-9048",
+      "p.name": "Septocaine and Epinephrine",
+      "p.marketing_category": "NDA"
+     },
+     {
+      "p.id": "0362-0830",
+      "p.name": "Zorcaine",
+      "p.marketing_category": "NDA AUTHORIZED GENERIC"
+     }
+    ],
+    "rows_sha256": "4db664ebd857e03eebad38d08591c83f2f2d27abbac2ea1871c50c21d9a6af75"
+   },
+   "ms": 2.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})-[s:SUBSTITUTE]->(o:Drug) RETURN d.id, o.id, o.name, s.atc4, s.basis"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})-[s:SUBSTITUTE]->(o:Drug) RETURN d.id, o.id, o.name, s.atc4, s.basis",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "o.id",
+     "o.name",
+     "s.atc4",
+     "s.basis"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 2.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})<-[:SUBSTITUTE]-(o:Drug) RETURN d.id, o.id, o.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})<-[:SUBSTITUTE]-(o:Drug) RETURN d.id, o.id, o.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "o.id",
+     "o.name"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 12.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThere's no SUBSTITUTE link, so candidates come only from products of the same medication. The factory for 43498-816 on 2024-09-26 is PIERREL SPA (458463044), its registrant is PIERREL SPA, and the registrant of the hit Baxter site is Baxter Healthcare (DUNS 005083209). Next, check for the 27 products of the same medication whether the valid factory as of 2024-09-26 avoids P's factory, the hit site, and their registrants.\n\n",
+   "usage": {
+    "input_tokens": 7766,
+    "output_tokens": 1234,
+    "reasoning_tokens_in_output": 900,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 31.12,
+   "calls": [
+    {
+     "id": "768681a30",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (q:Product)-[:IS]->(d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})\nWHERE q.id <> '43498-816'\nOPTIONAL MATCH (q)-[m:MADE_AT]->(f:Site)\nWHERE m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(r:Registrant)\nWITH q,\n     collect(DISTINCT {site: f.duns, name: f.name, reg: r.duns, regname: r.name}) AS facts\nRETURN q.id, q.name, facts\nORDER BY q.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (q:Product)-[:IS]->(d:Drug {id: 'ARTICAINE + EPINEPHRINE|INJ'})\nWHERE q.id <> '43498-816'\nOPTIONAL MATCH (q)-[m:MADE_AT]->(f:Site)\nWHERE m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(r:Registrant)\nWITH q,\n     collect(DISTINCT {site: f.duns, name: f.name, reg: r.duns, regname: r.name}) AS facts\nRETURN q.id, q.name, facts\nORDER BY q.id"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nI have strong evidence about the exclusion criteria, and my query to check the 27 same-drug candidates' in-force factories as of 2024-09-26 did not complete before the tool budget ran out. I cannot name a specific NDC without that evidence, and guessing one is not allowed.\n\n",
+   "usage": {
+    "input_tokens": 8130,
+    "output_tokens": 2719,
+    "reasoning_tokens_in_output": 2365,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.84,
+   "calls": [
+    {
+     "id": "c986f820e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "43498-816",
+       "458463044",
+       "059140764",
+       "005083209"
+      ],
+      "unknown_reason": "I confirmed P's in-force factory on 2024-09-26 is PIERREL SPA (DUNS 458463044, registrant PIERREL SPA), the event hit Baxter site DUNS 059140764 (registrant DUNS 005083209), that the drug has no SUBSTITUTE-linked drugs, and that 27 same-drug candidate products exist, but the tool budget was exhausted before their in-force factories on 2024-09-26 were queried, so I cannot name which candidate's factories avoid P's factory, the hit site, and their registrants without guessing an NDC."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "43498-816",
+   "458463044",
+   "059140764",
+   "005083209"
+  ],
+  "unknown_reason": "I confirmed P's in-force factory on 2024-09-26 is PIERREL SPA (DUNS 458463044, registrant PIERREL SPA), the event hit Baxter site DUNS 059140764 (registrant DUNS 005083209), that the drug has no SUBSTITUTE-linked drugs, and that 27 same-drug candidate products exist, but the tool budget was exhausted before their in-force factories on 2024-09-26 were queried, so I cannot name which candidate's factories avoid P's factory, the hit site, and their registrants without guessing an NDC."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 27489,
+  "output_tokens": 6118,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "test-N03",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 66.45,
+ "backoff_wait_s": 60.0,
+ "cost_usd": 0.03632993,
+ "score": {
+  "qid": "test-N03",
+  "pattern": "N_nearest_independent",
+  "cluster": "ARTICAINE + EPINEPHRINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 27489,
+  "output_tokens": 6118,
+  "cost_usd": 0.03632993,
+  "wall_s": 66.45
+ }
+}

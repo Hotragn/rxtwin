@@ -1,0 +1,918 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 11994-011 (Lantheus Medical Imaging, Inc.). Today, name the nearest independent source for 11994-011. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:02:17+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2470,
+    "output_tokens": 1043,
+    "reasoning_tokens_in_output": 909,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.02,
+   "calls": [
+    {
+     "id": "e801f88f7",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 100
+     }
+    },
+    {
+     "id": "a5d00fa1d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '11994-011'})-[:LABELS<-]-(l:Labeler), (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 100
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 100
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 17.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '11994-011'})-[:LABELS<-]-(l:Labeler), (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '11994-011'})-[:LABELS<-]-(l:Labeler), (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidRelationshipPattern: parse error: expected RightBracket, got \"<-\" (ArrowLeft)\n  MATCH (p:Product {id: '11994-011'})-[:LABELS<-]-(l:Labeler), (p)-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id,\u2026\n                                              ^",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3761,
+    "output_tokens": 110,
+    "reasoning_tokens_in_output": 9,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "b1fb1c00e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '11994-011'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '11994-011'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '11994-011'})-[:IS]->(d:Drug) RETURN p.id, p.name, p.generic, p.route, p.marketing_category, l.name, l.duns, d.id, d.short, d.shortage_status",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.route",
+     "p.marketing_category",
+     "l.name",
+     "l.duns",
+     "d.id",
+     "d.short",
+     "d.shortage_status"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "11994-011",
+      "p.name": "Definity",
+      "p.generic": "perflutren",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.marketing_category": "NDA",
+      "l.name": "Lantheus Medical Imaging, Inc.",
+      "l.duns": "176786812",
+      "d.id": "PERFLUTREN|INJ",
+      "d.short": false,
+      "d.shortage_status": null
+     }
+    ],
+    "rows_sha256": "0267a9174ad9a45706127fc9a7a8877f287da1d1d71ff73c0d60081d69d63be2"
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4215,
+    "output_tokens": 818,
+    "reasoning_tokens_in_output": 611,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.71,
+   "calls": [
+    {
+     "id": "29bb3821d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'11994-011'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN s.duns, s.name, s.country, m.setid, m.version, toString(m.from), toString(m.to), r.name, r.duns, r.masked"
+     }
+    },
+    {
+     "id": "b8610637b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, toString(e.date), toString(h.from), s.duns, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'11994-011'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN s.duns, s.name, s.country, m.setid, m.version, toString(m.from), toString(m.to), r.name, r.duns, r.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'11994-011'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) RETURN s.duns, s.name, s.country, m.setid, m.version, toString(m.from), toString(m.to), r.name, r.duns, r.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "toString(m.from)",
+     "toString(m.to)",
+     "r.name",
+     "r.duns",
+     "r.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "176786812",
+      "s.name": "Lantheus Medical Imaging, Inc.",
+      "s.country": "USA",
+      "m.setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "m.version": 32,
+      "toString(m.from)": "2024-03-18",
+      "toString(m.to)": "9999-12-31",
+      "r.name": "Lantheus Medical Imaging, Inc.",
+      "r.duns": "176786812",
+      "r.masked": false
+     },
+     {
+      "s.duns": "069263643",
+      "s.name": "Jubilant HollisterStier",
+      "s.country": "USA",
+      "m.setid": "8ab9c79c-1b5c-4e86-899c-cc74686f070a",
+      "m.version": 32,
+      "toString(m.from)": "2024-03-18",
+      "toString(m.to)": "9999-12-31",
+      "r.name": "Jubilant HollisterStier LLC",
+      "r.duns": "069263643",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "3066c1cc11438de56689d68ed25cdeb455be947663c3cb38ee78a5c9af51d5b2"
+   },
+   "ms": 4.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, toString(e.date), toString(h.from), s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[h:HIT]->(s:Site) RETURN e.id, e.name, toString(e.date), toString(h.from), s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "toString(e.date)",
+     "toString(h.from)",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "toString(e.date)": "2024-09-26",
+      "toString(h.from)": "2024-09-26",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "toString(e.date)": "2023-07-19",
+      "toString(h.from)": "2023-07-19",
+      "s.duns": "093132819",
+      "s.name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "172b79473769602eee14ef1229d249ba275349391edaa415b8f6ec0634c654f9"
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nNow let me find products of the same drug (PERFLUTREN|INJ) and substitute drugs.\n\n",
+   "usage": {
+    "input_tokens": 5378,
+    "output_tokens": 1474,
+    "reasoning_tokens_in_output": 1275,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.08,
+   "calls": [
+    {
+     "id": "57787c548",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) WHERE p.id <> '11994-011' RETURN p.id, p.name, l.name, p.marketing_category"
+     }
+    },
+    {
+     "id": "cd085c2aa",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short, size(d.atc4) HAS o.atc4, [x IN o.atc4 | x]"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) WHERE p.id <> '11994-011' RETURN p.id, p.name, l.name, p.marketing_category"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) WHERE p.id <> '11994-011' RETURN p.id, p.name, l.name, p.marketing_category",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "l.name",
+     "p.marketing_category"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "11994-017",
+      "p.name": "DEFINITY RT",
+      "l.name": "Lantheus Medical Imaging, Inc.",
+      "p.marketing_category": "NDA"
+     }
+    ],
+    "rows_sha256": "218942aadfe405fe7490b61f46f222678ea18796824e320a0b3744b6a21796ed"
+   },
+   "ms": 7.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short, size(d.atc4) HAS o.atc4, [x IN o.atc4 | x]"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short, size(d.atc4) HAS o.atc4, [x IN o.atc4 | x]",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: unexpected token \"HAS\"\n  MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short, size(d.atc4) HAS o.atc4, [x IN o.atc4 | x]\n                                                                                                         ^",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6007,
+    "output_tokens": 270,
+    "reasoning_tokens_in_output": 45,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 18.43,
+   "calls": [
+    {
+     "id": "3a4ddf097",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short"
+     }
+    },
+    {
+     "id": "e5055d69a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'11994-017'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (e:Event)-[h:HIT]->(s) WHERE h.from <= date('2026-12-10') RETURN s.duns, s.name, m.setid, m.version, r.name, r.duns, e.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id:'PERFLUTREN|INJ'})-[:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, o.short",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.id",
+     "o.name",
+     "o.short"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 13.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'11994-017'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (e:Event)-[h:HIT]->(s) WHERE h.from <= date('2026-12-10') RETURN s.duns, s.name, m.setid, m.version, r.name, r.duns, e.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'11994-017'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND m.to > date('2026-12-10') OPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (e:Event)-[h:HIT]->(s) WHERE h.from <= date('2026-12-10') RETURN s.duns, s.name, m.setid, m.version, r.name, r.duns, e.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "m.setid",
+     "m.version",
+     "r.name",
+     "r.duns",
+     "e.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "557810567",
+      "s.name": "Samsung Biologics Co., Ltd.",
+      "m.setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "m.version": 9,
+      "r.name": "Samsung Biologics Co., Ltd.",
+      "r.duns": "557810567",
+      "e.name": null
+     },
+     {
+      "s.duns": "176786812",
+      "s.name": "Lantheus Medical Imaging, Inc.",
+      "m.setid": "7b9de6ab-a3ac-40c9-8103-139dc7a464a2",
+      "m.version": 9,
+      "r.name": "Lantheus Medical Imaging, Inc.",
+      "r.duns": "176786812",
+      "e.name": null
+     }
+    ],
+    "rows_sha256": "f3c52a11bc541a25b985dfc8213bc754383d49e59c0ff751fb9d439ccd7bdc86"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nLet me verify there are no other products for PERFLUTREN|INJ and no substitute links from either direction.\n\n",
+   "usage": {
+    "input_tokens": 6899,
+    "output_tokens": 848,
+    "reasoning_tokens_in_output": 703,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.97,
+   "calls": [
+    {
+     "id": "54f8d3b80",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) RETURN p.id, p.name ORDER BY p.id"
+     }
+    },
+    {
+     "id": "e0d65446e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (o:Drug)-[:SUBSTITUTE]->(d:Drug {id:'PERFLUTREN|INJ'}) RETURN o.id, o.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) RETURN p.id, p.name ORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id:'PERFLUTREN|INJ'}) RETURN p.id, p.name ORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "11994-011",
+      "p.name": "Definity"
+     },
+     {
+      "p.id": "11994-017",
+      "p.name": "DEFINITY RT"
+     }
+    ],
+    "rows_sha256": "0e1772b1d09671090c96501ea3a4a3d68f2b8ff1a4cb894197f33f632aa10c45"
+   },
+   "ms": 5.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (o:Drug)-[:SUBSTITUTE]->(d:Drug {id:'PERFLUTREN|INJ'}) RETURN o.id, o.name"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nAll evidence is in. Analysis:\n\n**Product 11994-011 (Definity, PERFLUTREN|INJ)** \u2014 current label (setid 8ab\u2026v32, in effect 2024-03-18\u21929999-12-31) names these factories:\n- 176786812 \u2014 Lantheus Medical Imaging, Inc. (registrant: Lantheus Medical Imaging, Inc., DUNS 176786812)\n- 069263643 \u2014 Jubilant HollisterStier (registrant: Jubilant HollisterStier LLC, DUNS 069263643)\n\nEvent-hit sites (Baxter 059140764, Pfizer Rocky Mount 093132819) are not P's factories, so no additional sites are excluded.\n\n**Same-drug candidates:** Only 11994-017 (DEFINITY RT) besides P. Its current label (setid 7b9\u2026v9) names factories 557810567 (Samsung Biologics) and 176786812 (Lantheus). Site 176786812 is a factory of P \u2014 and Samsung Biologics' site is registered by a registrant distinct from P's registrants, but the shared Lantheus factory disqualifies the product.\n\n**Substitute-level candidates:** PERFLUTREN|INJ has no SUBSTITUTE links in either direction (undirected match returned 0 rows), so the fallback tier is empty.\n\nTherefore no independent source exists today.\n\n",
+   "usage": {
+    "input_tokens": 7279,
+    "output_tokens": 1359,
+    "reasoning_tokens_in_output": 665,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.13,
+   "calls": [
+    {
+     "id": "4fac4f602",
+     "name": "submit_answer",
+     "args": {
+      "answer": "There is no independent source for 11994-011 today. Its only same-drug candidate, 11994-017 (DEFINITY RT), shares a factory with it (Lantheus Medical Imaging, Inc., DUNS 176786812), and the drug PERFLUTREN|INJ has no SUBSTITUTE links, so no substitute-level candidates exist either.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "11994-011",
+       "11994-017",
+       "176786812",
+       "069263643",
+       "557810567"
+      ],
+      "unknown_reason": "No independent source exists: the only other product of PERFLUTREN|INJ (11994-017) shares the Lantheus factory (DUNS 176786812) with 11994-011, and the drug has no SUBSTITUTE-linked drugs to search as a fallback."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "There is no independent source for 11994-011 today. Its only same-drug candidate, 11994-017 (DEFINITY RT), shares a factory with it (Lantheus Medical Imaging, Inc., DUNS 176786812), and the drug PERFLUTREN|INJ has no SUBSTITUTE links, so no substitute-level candidates exist either.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "11994-011",
+   "11994-017",
+   "176786812",
+   "069263643",
+   "557810567"
+  ],
+  "unknown_reason": "No independent source exists: the only other product of PERFLUTREN|INJ (11994-017) shares the Lantheus factory (DUNS 176786812) with 11994-011, and the drug has no SUBSTITUTE-linked drugs to search as a fallback."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 36009,
+  "output_tokens": 5922,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 2,
+ "qid": "test-N11",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 56.18,
+ "backoff_wait_s": 48.0,
+ "cost_usd": 0.044472689999999995,
+ "score": {
+  "qid": "test-N11",
+  "pattern": "N_nearest_independent",
+  "cluster": "PERFLUTREN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 10,
+  "tool_errors": 2,
+  "input_tokens": 36009,
+  "output_tokens": 5922,
+  "cost_usd": 0.044472689999999995,
+  "wall_s": 56.18
+ }
+}

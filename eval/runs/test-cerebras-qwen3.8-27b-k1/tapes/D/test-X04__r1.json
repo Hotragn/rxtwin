@@ -1,0 +1,323 @@
+{
+ "tape_version": 1,
+ "question": "US products labeled ACD Formula A (anticoagulant citrate dextrose solution A), found by a DailyMed search. Of these products, 0942-0641, 0942-9001, 14537-820, 43203-852, 23731-6051, which had a label in force on 2024-09-26 that named the plant with DUNS 059140764 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:06:24+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2533,
+    "output_tokens": 240,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.23,
+   "calls": [
+    {
+     "id": "18d6f67dd",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '059140764'})\nWHERE m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\n  AND p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nRETURN p.id AS ndc, s.id AS site, s.name AS site_name, m.from, m.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '059140764'})\nWHERE m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\n  AND p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nRETURN p.id AS ndc, s.id AS site, s.name AS site_name, m.from, m.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '059140764'})\nWHERE m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\n  AND p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\nRETURN p.id AS ndc, s.id AS site, s.name AS site_name, m.from, m.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site",
+     "site_name",
+     "m.from",
+     "m.to"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "site": "S059140764",
+      "site_name": "Baxter Healthcare Corporation",
+      "m.from": "2022-02-14",
+      "m.to": "9999-12-31"
+     },
+     {
+      "ndc": "0942-0641",
+      "site": "S059140764",
+      "site_name": "Baxter Healthcare Corporation",
+      "m.from": "2022-02-14",
+      "m.to": "2025-11-26"
+     }
+    ],
+    "rows_sha256": "6a17ac83adf21444511c7dfaed50c762aa8edc122e7f2052ee3acd43604e964a",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 7.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nOne product is already indicated. I'll check the other candidate NDCs to confirm that they exist (including the possibility of variants with zero padding) and inspect which factory they list as of 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 3249,
+    "output_tokens": 512,
+    "reasoning_tokens_in_output": 156,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.53,
+   "calls": [
+    {
+     "id": "d15ae7a31",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051','014537-820','145378-820','014537-820-','14537-0820']\nRETURN p.id, p.name, p.generic"
+     }
+    },
+    {
+     "id": "fad11d4a2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n  AND m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\nRETURN p.id AS ndc, s.duns AS site_duns, s.name AS site_name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051','014537-820','145378-820','014537-820-','14537-0820']\nRETURN p.id, p.name, p.generic"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051','014537-820','145378-820','014537-820-','14537-0820']\nRETURN p.id, p.name, p.generic",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "p.id": "0942-0641",
+      "p.name": "ACD-A",
+      "p.generic": "Anticoagulant Citrate Dextrose Solution Formula A"
+     },
+     {
+      "p.id": "0942-9001",
+      "p.name": "ACD Blood-Pack Units (PL 146 PLASTIC)",
+      "p.generic": "Anticoagulant Citrate Dextrose (ACD)"
+     },
+     {
+      "p.id": "14537-820",
+      "p.name": "Anticoagulant Citrate Dextrose (ACD-A)",
+      "p.generic": "Dextrose Monohydrate, sodium citrate, unspecified form, and Citric Acid Monohydrate"
+     },
+     {
+      "p.id": "23731-6051",
+      "p.name": "Anticoagulant Citrate Dextrose A",
+      "p.generic": "Anhydrous Citric Acid, Dextrose Monohydrate, and Trisodium Citrate Dihydrate"
+     },
+     {
+      "p.id": "43203-852",
+      "p.name": "Anticoagulant Citrate Dextrose A ACD-A",
+      "p.generic": "Anticoagulant Citrate Dextrose A ACD-A"
+     }
+    ],
+    "rows_sha256": "446ff0427dbafad61ee1426c0c05fdb80033f904e5f80dcef075b8a660d6c4f8"
+   },
+   "ms": 5.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n  AND m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\nRETURN p.id AS ndc, s.duns AS site_duns, s.name AS site_name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['0942-0641','0942-9001','14537-820','43203-852','23731-6051']\n  AND m.from <= date('2024-09-26') AND m.to > date('2024-09-26')\nRETURN p.id AS ndc, s.duns AS site_duns, s.name AS site_name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site_duns",
+     "site_name"
+    ],
+    "row_count": 6,
+    "rows": [
+     {
+      "ndc": "0942-0641",
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation"
+     },
+     {
+      "ndc": "0942-0641",
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation"
+     },
+     {
+      "ndc": "0942-9001",
+      "site_duns": "091164590",
+      "site_name": "Fenwal International, Inc."
+     },
+     {
+      "ndc": "14537-820",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd."
+     },
+     {
+      "ndc": "23731-6051",
+      "site_duns": "962863838",
+      "site_name": "Citra Labs, LLC"
+     },
+     {
+      "ndc": "43203-852",
+      "site_duns": "233649834",
+      "site_name": "Terumo BCT, Ltd."
+     }
+    ],
+    "rows_sha256": "349152abf91fe0be640aa04bc372ae5f571e9d90b64b81ca795194ef543d3838"
+   },
+   "ms": 3.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAcross the entire candidate set, on 2024-09-26, the only product showing DUNS 059140764 (Baxter Healthcare Corporation) as the manufacturing facility in the effective FDA label is 0942-0641. Names on the 2024-09-26 effective labels for the other products: 0942-9001 \u2192 Fenwal International (091164590); 14537-820 \u2192 Terumo BCT (233649834); 43203-852 \u2192 Terumo BCT (233649834); 23731-6051 \u2192 Citra Labs (962863838).\n\n",
+   "usage": {
+    "input_tokens": 4650,
+    "output_tokens": 671,
+    "reasoning_tokens_in_output": 310,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.6,
+   "calls": [
+    {
+     "id": "b59030de4",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Only 0942-0641 (ACD-A, labeled by Baxter) had a label in force on 2024-09-26 naming the plant with DUNS 059140764 (Baxter Healthcare Corporation) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0942-0641"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0942-0641"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Only 0942-0641 (ACD-A, labeled by Baxter) had a label in force on 2024-09-26 naming the plant with DUNS 059140764 (Baxter Healthcare Corporation) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0942-0641"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0942-0641"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10432,
+  "output_tokens": 1423,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "test-X04",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 17.38,
+ "backoff_wait_s": 15.0,
+ "cost_usd": 0.012447950000000001,
+ "score": {
+  "qid": "test-X04",
+  "pattern": "X_letter",
+  "cluster": "letter:acd-a-labels-helene",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 10432,
+  "output_tokens": 1423,
+  "cost_usd": 0.012447950000000001,
+  "wall_s": 17.38
+ }
+}

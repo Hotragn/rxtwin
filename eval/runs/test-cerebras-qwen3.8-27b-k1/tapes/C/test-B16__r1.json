@@ -1,0 +1,334 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 55150-928 (Eugia US LLC). Would product 71288-129 (Meitheal Pharmaceuticals Inc.) be an independent backup today? Give the backup verdict for current product 55150-928 and candidate 71288-129 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T07:04:25+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1896,
+    "output_tokens": 627,
+    "reasoning_tokens_in_output": 420,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.67,
+   "calls": [
+    {
+     "id": "5d45287fd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\nsql = '''\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l USING (id=labeler_id)\nWHERE p.id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql).df())\n# list distinct product ids for the drug(s) involved\nsql2 = '''\nSELECT * FROM product WHERE id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql2).df().to_dict('records'))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\nsql = '''\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l USING (id=labeler_id)\nWHERE p.id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql).df())\n# list distinct product ids for the drug(s) involved\nsql2 = '''\nSELECT * FROM product WHERE id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql2).df().to_dict('records'))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\nsql = '''\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l USING (id=labeler_id)\nWHERE p.id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql).df())\n# list distinct product ids for the drug(s) involved\nsql2 = '''\nSELECT * FROM product WHERE id IN ('55150-928','71288-129')\n'''\nprint(duckdb.sql(sql2).df().to_dict('records'))"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb, pandas as pd\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bx6zdq7j/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 8, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.ParserException: Parser Error: syntax error at or near \"=\"\n\nLINE 3: FROM product p JOIN labeler l USING (id=labeler_id)\n                                               ^\n"
+   },
+   "ms": 9.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2698,
+    "output_tokens": 164,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "b82852921",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\n\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('55150-928','71288-129')\n\"\"\").df()\nprint(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\n\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('55150-928','71288-129')\n\"\"\").df()\nprint(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\npd.set_option('display.max_colwidth', 200)\n\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.labeler_id, l.name AS labeler_name, p.drug_id, p.setid, p.route, p.dosage_form\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('55150-928','71288-129')\n\"\"\").df()\nprint(df)"
+    },
+    "rows": [
+     "          id          name  labeler_id                   labeler_name           drug_id                                 setid          route                                   dosage_form\n0  55150-928  DACTINOMYCIN  L968961354                   Eugia US LLC  DACTINOMYCIN|INJ  5da55538-2602-4704-a9da-603c9f7ff7dc  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION\n1  71288-129  Dactinomycin  L080548348  Meitheal Pharmaceuticals Inc.  DACTINOMYCIN|INJ  2aaca42a-3b79-4151-a727-83253556a540  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION\n"
+    ],
+    "rows_sha256": "4163fd5fe9be1e6b433fcf96489b6711d39c61f212db98e7ae19ef009cf1fa7d"
+   },
+   "ms": 19.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products are the same drug: DACTINOMYCIN|INJ. Now let me find their current label factories.\n\n",
+   "usage": {
+    "input_tokens": 3293,
+    "output_tokens": 374,
+    "reasoning_tokens_in_output": 71,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.56,
+   "calls": [
+    {
+     "id": "68b25353c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsql = \"\"\"\nWITH cur_A AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '55150-928' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n),\ncur_B AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '71288-129' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n)\nSELECT 'A:55150-928' AS prod, site_id, version, from_date, to_date, ops FROM cur_A\nUNION ALL\nSELECT 'B:71288-129' AS prod, site_id, version, from_date, to_date, ops FROM cur_B\nORDER BY prod, site_id\n\"\"\"\nprint(duckdb.sql(sql).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsql = \"\"\"\nWITH cur_A AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '55150-928' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n),\ncur_B AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '71288-129' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n)\nSELECT 'A:55150-928' AS prod, site_id, version, from_date, to_date, ops FROM cur_A\nUNION ALL\nSELECT 'B:71288-129' AS prod, site_id, version, from_date, to_date, ops FROM cur_B\nORDER BY prod, site_id\n\"\"\"\nprint(duckdb.sql(sql).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsql = \"\"\"\nWITH cur_A AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '55150-928' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n),\ncur_B AS (\n  SELECT site_id, version, from_date, to_date, ops\n  FROM made_at\n  WHERE product_id = '71288-129' AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n)\nSELECT 'A:55150-928' AS prod, site_id, version, from_date, to_date, ops FROM cur_A\nUNION ALL\nSELECT 'B:71288-129' AS prod, site_id, version, from_date, to_date, ops FROM cur_B\nORDER BY prod, site_id\n\"\"\"\nprint(duckdb.sql(sql).df())"
+    },
+    "rows": [
+     "          prod     site_id  version   from_date     to_date                                              ops\n0  A:55150-928  S676159830        2  2024-06-19  9999-12-31  [analysis, label, manufacture, pack, sterilize]\n1  A:55150-928  S872201704        2  2024-06-19  9999-12-31                    [analysis, manufacture, pack]\n2  B:71288-129  S529111185        3  2020-11-19  9999-12-31                                    [manufacture]\n"
+    ],
+    "rows_sha256": "96c20cc78ec9961798abcf02c32e7724077763b67fd1672c6e815dd8ee5264ea"
+   },
+   "ms": 18.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nFactories of A (55150-928): S676159830, S872201704. Factory of B (71288-129): S529111185. No shared factory. Now I'll check whether any registrants overlap.\n\n",
+   "usage": {
+    "input_tokens": 4149,
+    "output_tokens": 732,
+    "reasoning_tokens_in_output": 399,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.81,
+   "calls": [
+    {
+     "id": "7dfd1d45b",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsql = \"\"\"\nSELECT s.id AS site_id, s.duns, s.name AS site_name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ('S676159830','S872201704','S529111185')\nORDER BY s.id\n\"\"\"\nprint(duckdb.sql(sql).df())\n\n# Also check other_op entries for B on today, for completeness (not factories, but info)\nsql2 = \"\"\"\nSELECT product_id, site_id, ops FROM other_op\nWHERE product_id IN ('55150-928','71288-129') AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsql = \"\"\"\nSELECT s.id AS site_id, s.duns, s.name AS site_name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ('S676159830','S872201704','S529111185')\nORDER BY s.id\n\"\"\"\nprint(duckdb.sql(sql).df())\n\n# Also check other_op entries for B on today, for completeness (not factories, but info)\nsql2 = \"\"\"\nSELECT product_id, site_id, ops FROM other_op\nWHERE product_id IN ('55150-928','71288-129') AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsql = \"\"\"\nSELECT s.id AS site_id, s.duns, s.name AS site_name, s.country, r.duns AS reg_duns, r.name AS reg_name, r.masked\nFROM site s\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE s.id IN ('S676159830','S872201704','S529111185')\nORDER BY s.id\n\"\"\"\nprint(duckdb.sql(sql).df())\n\n# Also check other_op entries for B on today, for completeness (not factories, but info)\nsql2 = \"\"\"\nSELECT product_id, site_id, ops FROM other_op\nWHERE product_id IN ('55150-928','71288-129') AND '2026-12-10' >= from_date AND '2026-12-10' < to_date\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+    },
+    "rows": [
+     "      site_id       duns                          site_name country   reg_duns                                                  reg_name  masked\n0  S529111185  529111185   Kindos Pharmaceuticals Co., Ltd.     CHN  420792624  Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.   False\n1  S676159830  676159830         Mylan Laboratories Limited     IND  117542494                                              Viatris Inc.   False\n2  S872201704  872201704  EUGIA Pharma Specialities Limited     IND  650804896                         EUGIA Pharma Specialities Limited   False\nEmpty DataFrame\nColumns: [product_id, site_id, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "eec7d773a943c0519c62ee9aaca6d3fbd84bf546d09ed86b500e16675577fa14"
+   },
+   "ms": 21.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nI have all the evidence I need. Let me verify the analysis clearly.\n\n",
+   "usage": {
+    "input_tokens": 5028,
+    "output_tokens": 3447,
+    "reasoning_tokens_in_output": 2964,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.13,
+   "calls": [
+    {
+     "id": "f6de5afe3",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Build the two factory sets and registrant sets, then evaluate the verdict.\nqA = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='55150-928' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nqB = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='71288-129' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(\"A factories+registrants:\"); print(qA)\nprint(\"B factories+registrants:\"); print(qB)\nA_sites=set(qA['site_duns']); B_sites=set(qB['site_duns'])\nA_reg=set(qA['reg_duns'].dropna()); B_reg=set(qB['reg_duns'].dropna())\nprint(\"A sites:\",A_sites); print(\"B sites:\",B_sites)\nprint(\"shared factory:\", A_sites & B_sites)\nprint(\"A regs:\",A_reg); print(\"B regs:\",B_reg)\nprint(\"shared registrant:\", A_reg & B_reg)\nprint(\"VERDICT:\", \"NO_SHARED_SOURCE\" if (not (A_sites&B_sites)) and not (A_reg&B_reg) else (\"SAME_PLANT\" if (A_sites&B_sites) else \"SAME_REGISTRANT\"))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Build the two factory sets and registrant sets, then evaluate the verdict.\nqA = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='55150-928' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nqB = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='71288-129' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(\"A factories+registrants:\"); print(qA)\nprint(\"B factories+registrants:\"); print(qB)\nA_sites=set(qA['site_duns']); B_sites=set(qB['site_duns'])\nA_reg=set(qA['reg_duns'].dropna()); B_reg=set(qB['reg_duns'].dropna())\nprint(\"A sites:\",A_sites); print(\"B sites:\",B_sites)\nprint(\"shared factory:\", A_sites & B_sites)\nprint(\"A regs:\",A_reg); print(\"B regs:\",B_reg)\nprint(\"shared registrant:\", A_reg & B_reg)\nprint(\"VERDICT:\", \"NO_SHARED_SOURCE\" if (not (A_sites&B_sites)) and not (A_reg&B_reg) else (\"SAME_PLANT\" if (A_sites&B_sites) else \"SAME_REGISTRANT\"))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Build the two factory sets and registrant sets, then evaluate the verdict.\nqA = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='55150-928' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nqB = duckdb.sql(\"\"\"\nSELECT DISTINCT s.duns AS site_duns, r.duns AS reg_duns, r.name AS reg_name\nFROM made_at m\nJOIN site s ON m.site_id = s.id\nLEFT JOIN registrant r ON s.registrant_id = r.id\nWHERE m.product_id='71288-129' AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(\"A factories+registrants:\"); print(qA)\nprint(\"B factories+registrants:\"); print(qB)\nA_sites=set(qA['site_duns']); B_sites=set(qB['site_duns'])\nA_reg=set(qA['reg_duns'].dropna()); B_reg=set(qB['reg_duns'].dropna())\nprint(\"A sites:\",A_sites); print(\"B sites:\",B_sites)\nprint(\"shared factory:\", A_sites & B_sites)\nprint(\"A regs:\",A_reg); print(\"B regs:\",B_reg)\nprint(\"shared registrant:\", A_reg & B_reg)\nprint(\"VERDICT:\", \"NO_SHARED_SOURCE\" if (not (A_sites&B_sites)) and not (A_reg&B_reg) else (\"SAME_PLANT\" if (A_sites&B_sites) else \"SAME_REGISTRANT\"))"
+    },
+    "rows": [
+     "A factories+registrants:\n   site_duns   reg_duns                           reg_name\n0  676159830  117542494                       Viatris Inc.\n1  872201704  650804896  EUGIA Pharma Specialities Limited\nB factories+registrants:\n   site_duns   reg_duns                                                  reg_name\n0  529111185  420792624  Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd.\nA sites: {'872201704', '676159830'}\nB sites: {'529111185'}\nshared factory: set()\nA regs: {'650804896', '117542494'}\nB regs: {'420792624'}\nshared registrant: set()\nVERDICT: NO_SHARED_SOURCE\n"
+    ],
+    "rows_sha256": "9c8646b0e7ab2e74308bc851caadd364b2487fbc42f26cf04e1dbe81ef56f555"
+   },
+   "ms": 27.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nAll evidence has been confirmed. Both labels name a factory today (so it's not UNKNOWN), and:\n\n- **55150-928** (label v2, in effect 2024-06-19 \u2192 present): factories are **676159830** (Mylan Laboratories Limited, India; registrant: Viatris Inc., 117542494) and **872201704** (EUGIA Pharma Specialities Limited, India; registrant: EUGIA Pharma Specialities Limited, 650804896)\n- **71288-129** (label v3, in effect 2020-11-19 \u2192 present): factory **529111185** (Kindos Pharmaceuticals Co., Ltd., China; registrant: Nanjing King-Friend Biochemical Pharmaceutical Co., Ltd., 420792624)\n\nNo shared factory, no shared registrant either \u2192 **NO_SHARED_SOURCE**. Since the two products share neither a factory nor a plant registrant, 71288-129 is an independent backup as of today.\n\n",
+   "usage": {
+    "input_tokens": 6311,
+    "output_tokens": 854,
+    "reasoning_tokens_in_output": 304,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.79,
+   "calls": [
+    {
+     "id": "a04c4a23f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes, 71288-129 (Meitheal Pharmaceuticals) is an independent backup for 55150-928 today: both labels name factories on the current dates, but they share no factory and no registrant \u2014 verdict NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "117542494",
+       "650804896",
+       "420792624",
+       "676159830",
+       "872201704",
+       "529111185"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "117542494",
+       "650804896",
+       "420792624",
+       "676159830",
+       "872201704",
+       "529111185"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes, 71288-129 (Meitheal Pharmaceuticals) is an independent backup for 55150-928 today: both labels name factories on the current dates, but they share no factory and no registrant \u2014 verdict NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "117542494",
+   "650804896",
+   "420792624",
+   "676159830",
+   "872201704",
+   "529111185"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "117542494",
+   "650804896",
+   "420792624",
+   "676159830",
+   "872201704",
+   "529111185"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 23375,
+  "output_tokens": 6198,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 1,
+ "qid": "test-B16",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.48,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.03237627,
+ "score": {
+  "qid": "test-B16",
+  "pattern": "B_backup_verdict",
+  "cluster": "DACTINOMYCIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 5,
+  "tool_errors": 1,
+  "input_tokens": 23375,
+  "output_tokens": 6198,
+  "cost_usd": 0.03237627,
+  "wall_s": 12.48
+ }
+}

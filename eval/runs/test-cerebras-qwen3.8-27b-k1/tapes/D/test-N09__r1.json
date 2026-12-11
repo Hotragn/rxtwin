@@ -1,0 +1,1343 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0597-0197 (Boehringer Ingelheim Pharmaceuticals, Inc.). Today, name the nearest independent source for 0597-0197. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T13:09:33+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2471,
+    "output_tokens": 1187,
+    "reasoning_tokens_in_output": 1039,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.89,
+   "calls": [
+    {
+     "id": "0d2ce8752",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    },
+    {
+     "id": "d81e15703",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0597-0197'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)\nRETURN p.id AS ndc, p.name AS product_name, p.generic AS generic, d.id AS drug_id, d.name AS drug_name, d.short AS drug_short, l.name AS labeler ORDER BY ndc;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 27.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0597-0197'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)\nRETURN p.id AS ndc, p.name AS product_name, p.generic AS generic, d.id AS drug_id, d.name AS drug_name, d.short AS drug_short, l.name AS labeler ORDER BY ndc;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0597-0197'})-[:IS]->(d:Drug)\nOPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)\nRETURN p.id AS ndc, p.name AS product_name, p.generic AS generic, d.id AS drug_id, d.name AS drug_name, d.short AS drug_short, l.name AS labeler ORDER BY ndc;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "product_name",
+     "generic",
+     "drug_id",
+     "drug_name",
+     "drug_short",
+     "labeler"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "ndc": "0597-0197",
+      "product_name": "Praxbind",
+      "generic": "idarucizumab",
+      "drug_id": "IDARUCIZUMAB|INJ",
+      "drug_name": "IDARUCIZUMAB",
+      "drug_short": false,
+      "labeler": "Boehringer Ingelheim Pharmaceuticals, Inc."
+     }
+    ],
+    "rows_sha256": "baabf3cad5dd0095ee9ad7d00ae27453181184b680f6536d69cdce4848b77c36"
+   },
+   "ms": 7.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3728,
+    "output_tokens": 826,
+    "reasoning_tokens_in_output": 501,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.7,
+   "calls": [
+    {
+     "id": "9a8da1e0c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0597-0197'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site_id, s.duns AS site_duns, s.name AS site_name, s.country, m.setid, m.version, m.from, m.to, r.name AS registrant, r.duns AS registrant_duns, r.masked ORDER BY site_id;"
+     }
+    },
+    {
+     "id": "7fae1546c",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE*0..1]-(o:Drug)\nRETURN d.id, s.basis, s.atc4, o.id AS other, o.name AS other_name;"
+     }
+    },
+    {
+     "id": "bc1c82806",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)-[:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, s.duns AS site_duns, s.name AS site_name;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0597-0197'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site_id, s.duns AS site_duns, s.name AS site_name, s.country, m.setid, m.version, m.from, m.to, r.name AS registrant, r.duns AS registrant_duns, r.masked ORDER BY site_id;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0597-0197'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site_id, s.duns AS site_duns, s.name AS site_name, s.country, m.setid, m.version, m.from, m.to, r.name AS registrant, r.duns AS registrant_duns, r.masked ORDER BY site_id;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_id",
+     "site_duns",
+     "site_name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "registrant",
+     "registrant_duns",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_id": "S340700520",
+      "site_duns": "340700520",
+      "site_name": "Boehringer Ingelheim Pharma GmbH & Co. KG",
+      "s.country": "DEU",
+      "m.setid": "c7400f8a-dcf4-a6df-6d07-983081b1bf34",
+      "m.version": 8,
+      "m.from": "2024-02-08",
+      "m.to": "9999-12-31",
+      "registrant": "Boehringer Ingelheim Pharma GmbH and Co. KG",
+      "registrant_duns": "340700520",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "ad5d2fb1f04c5e6738f0bd77edaead9e0cc8e334bae7d99cc5d1225df02bf8ec"
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE*0..1]-(o:Drug)\nRETURN d.id, s.basis, s.atc4, o.id AS other, o.name AS other_name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE*0..1]-(o:Drug)\nRETURN d.id, s.basis, s.atc4, o.id AS other, o.name AS other_name;",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: InvalidArgumentType: property access on a non-map value",
+    "rows": []
+   },
+   "ms": 0.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)-[:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, s.duns AS site_duns, s.name AS site_name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)-[:HIT]->(s:Site)\nRETURN e.id, e.name, e.date, s.duns AS site_duns, s.name AS site_name;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.id",
+     "e.name",
+     "e.date",
+     "site_duns",
+     "site_name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "e.id": "helene-2024",
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "e.date": "2024-09-26",
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation"
+     },
+     {
+      "e.id": "rocky-mount-2023",
+      "e.name": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "e.date": "2023-07-19",
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc."
+     }
+    ],
+    "rows_sha256": "85fd65baaedfe43faf1b469ebf116b0f565debca126a35c5818547c948440432"
+   },
+   "ms": 2.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4974,
+    "output_tokens": 266,
+    "reasoning_tokens_in_output": 120,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.48,
+   "calls": [
+    {
+     "id": "5ae62ff40",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE]-(o:Drug)\nRETURN DISTINCT o.id AS other, o.name AS other_name, s.basis, s.atc4;"
+     }
+    },
+    {
+     "id": "a10f2b544",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nRETURN p.id, p.name, p.generic;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE]-(o:Drug)\nRETURN DISTINCT o.id AS other, o.name AS other_name, s.basis, s.atc4;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[s:SUBSTITUTE]-(o:Drug)\nRETURN DISTINCT o.id AS other, o.name AS other_name, s.basis, s.atc4;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "other",
+     "other_name",
+     "s.basis",
+     "s.atc4"
+    ],
+    "row_count": 15,
+    "rows": [
+     {
+      "other": "THIOSULFATE|INJ",
+      "other_name": "THIOSULFATE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "SUGAMMADEX|INJ",
+      "other_name": "SUGAMMADEX",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "PROTAMINE|INJ",
+      "other_name": "PROTAMINE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "PRALIDOXIME|INJ",
+      "other_name": "PRALIDOXIME",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "PHYSOSTIGMINE|INJ",
+      "other_name": "PHYSOSTIGMINE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "PHENTOLAMINE|INJ",
+      "other_name": "PHENTOLAMINE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "NALOXONE|INJ",
+      "other_name": "NALOXONE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "METHYLENE BLUE|INJ",
+      "other_name": "METHYLENE BLUE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "HYDROXOCOBALAMIN|INJ",
+      "other_name": "HYDROXOCOBALAMIN",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "FOMEPIZOLE|INJ",
+      "other_name": "FOMEPIZOLE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "FLUMAZENIL|INJ",
+      "other_name": "FLUMAZENIL",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "DEHYDRATED ALCOHOL|INJ",
+      "other_name": "DEHYDRATED ALCOHOL",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "ATROPINE|INJ",
+      "other_name": "ATROPINE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "ANDEXANET ALFA|INJ",
+      "other_name": "ANDEXANET ALFA",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     },
+     {
+      "other": "ACETYLCYSTEINE|INJ",
+      "other_name": "ACETYLCYSTEINE",
+      "s.basis": "ATC4",
+      "s.atc4": "V03AB"
+     }
+    ],
+    "rows_sha256": "1e1181918c5d664d0286af3a16a8528fd452a554c5d912b48c7cdd0e41d606d9"
+   },
+   "ms": 6.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nRETURN p.id, p.name, p.generic;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nRETURN p.id, p.name, p.generic;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0597-0197",
+      "p.name": "Praxbind",
+      "p.generic": "idarucizumab"
+     }
+    ],
+    "rows_sha256": "c17d5ceb758ea072269a33f615b93f0ab1eda4b3386cb759bc58e85288fef6f6"
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6214,
+    "output_tokens": 1104,
+    "reasoning_tokens_in_output": 897,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.9,
+   "calls": [
+    {
+     "id": "2c8f87154",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (other:Drug)-[:SUBSTITUTE]-(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nOPTIONAL MATCH (cand:Product)-[:IS]->(other)\nOPTIONAL MATCH (cand)-[m:MADE_AT]->(f:Site)\n  WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN other.id AS other_drug,\n       COUNT(cand) AS cand_products,\n       COUNT(DISTINCT CASE WHEN f.id IS NOT NULL AND f.duns <> '340700520' THEN cand END) AS cands_with_factory,\n       collect(DISTINCT cand.id) AS all_cand_ndcs\nORDER BY other.id;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (other:Drug)-[:SUBSTITUTE]-(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nOPTIONAL MATCH (cand:Product)-[:IS]->(other)\nOPTIONAL MATCH (cand)-[m:MADE_AT]->(f:Site)\n  WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN other.id AS other_drug,\n       COUNT(cand) AS cand_products,\n       COUNT(DISTINCT CASE WHEN f.id IS NOT NULL AND f.duns <> '340700520' THEN cand END) AS cands_with_factory,\n       collect(DISTINCT cand.id) AS all_cand_ndcs\nORDER BY other.id;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (other:Drug)-[:SUBSTITUTE]-(d:Drug {id: 'IDARUCIZUMAB|INJ'})\nOPTIONAL MATCH (cand:Product)-[:IS]->(other)\nOPTIONAL MATCH (cand)-[m:MADE_AT]->(f:Site)\n  WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN other.id AS other_drug,\n       COUNT(cand) AS cand_products,\n       COUNT(DISTINCT CASE WHEN f.id IS NOT NULL AND f.duns <> '340700520' THEN cand END) AS cands_with_factory,\n       collect(DISTINCT cand.id) AS all_cand_ndcs\nORDER BY other.id;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "other_drug",
+     "cand_products",
+     "cands_with_factory",
+     "all_cand_ndcs"
+    ],
+    "row_count": 15,
+    "rows": [
+     {
+      "other_drug": "ACETYLCYSTEINE|INJ",
+      "cand_products": 11,
+      "cands_with_factory": 6,
+      "all_cand_ndcs": [
+       "83270-001",
+       "70594-111",
+       "70069-788",
+       "68462-946",
+       "66220-207",
+       "63323-963",
+       "55150-259",
+       "25021-812",
+       "14445-412",
+       "0574-0805"
+      ]
+     },
+     {
+      "other_drug": "ANDEXANET ALFA|INJ",
+      "cand_products": 1,
+      "cands_with_factory": 0,
+      "all_cand_ndcs": [
+       "0310-3200"
+      ]
+     },
+     {
+      "other_drug": "ATROPINE|INJ",
+      "cand_products": 57,
+      "cands_with_factory": 24,
+      "all_cand_ndcs": [
+       "84549-631",
+       "84549-580",
+       "84549-400",
+       "84549-340",
+       "84549-001",
+       "76329-3340",
+       "71872-7355",
+       "71872-7341",
+       "71872-7340",
+       "71872-7316",
+       "71872-7312",
+       "71872-7298",
+       "71872-7252",
+       "71872-7037",
+       "71872-7002",
+       "71053-592",
+       "71053-591",
+       "71053-590",
+       "70518-4329",
+       "70518-4188",
+       "70518-3120",
+       "70121-1706",
+       "70121-1705",
+       "70069-641",
+       "70069-631",
+       "70069-481",
+       "64253-400",
+       "63323-580",
+       "51662-1627",
+       "51662-1626",
+       "51662-1619",
+       "51662-1527",
+       "51662-1311",
+       "51662-1289",
+       "50090-5924",
+       "16729-525",
+       "16729-512",
+       "16729-484",
+       "16729-483",
+       "11704-107",
+       "11704-106",
+       "11704-105",
+       "11704-104",
+       "11704-101",
+       "0641-6275",
+       "0641-6274",
+       "0641-6251",
+       "0517-1004",
+       "0517-1001",
+       "0409-9630",
+       "0409-1630",
+       "0404-9823",
+       "0404-9804",
+       "0404-9802",
+       "0404-9784"
+      ]
+     },
+     {
+      "other_drug": "DEHYDRATED ALCOHOL|INJ",
+      "cand_products": 1,
+      "cands_with_factory": 0,
+      "all_cand_ndcs": [
+       "50742-539"
+      ]
+     },
+     {
+      "other_drug": "FLUMAZENIL|INJ",
+      "cand_products": 21,
+      "cands_with_factory": 7,
+      "all_cand_ndcs": [
+       "84549-784",
+       "84549-783",
+       "71872-7375",
+       "71872-7321",
+       "71872-7206",
+       "71872-7038",
+       "71872-7008",
+       "63323-424",
+       "51662-1699",
+       "51662-1579",
+       "51662-1254",
+       "51662-1253",
+       "50090-1337",
+       "36000-149",
+       "36000-148",
+       "0404-9794",
+       "0404-9793",
+       "0143-9784",
+       "0143-9783",
+       "0143-9684",
+       "0143-9683"
+      ]
+     },
+     {
+      "other_drug": "FOMEPIZOLE|INJ",
+      "cand_products": 7,
+      "cands_with_factory": 2,
+      "all_cand_ndcs": [
+       "70710-1478",
+       "68475-510",
+       "68083-510",
+       "67457-211",
+       "25021-829",
+       "0517-0710"
+      ]
+     },
+     {
+      "other_drug": "HYDROXOCOBALAMIN|INJ",
+      "cand_products": 3,
+      "cands_with_factory": 2,
+      "all_cand_ndcs": [
+       "85551-125",
+       "50633-310",
+       "0591-2888"
+      ]
+     },
+     {
+      "other_drug": "METHYLENE BLUE|INJ",
+      "cand_products": 19,
+      "cands_with_factory": 16,
+      "all_cand_ndcs": [
+       "82449-003",
+       "82449-002",
+       "82432-104",
+       "71288-811",
+       "70771-1963",
+       "70771-1768",
+       "70771-1767",
+       "70710-2083",
+       "70710-1838",
+       "70710-1837",
+       "70700-328",
+       "70121-2716",
+       "70121-2715",
+       "68462-698",
+       "54288-159",
+       "54288-147",
+       "15243-344",
+       "14789-119",
+       "0143-9094"
+      ]
+     },
+     {
+      "other_drug": "NALOXONE|INJ",
+      "cand_products": 62,
+      "cands_with_factory": 23,
+      "all_cand_ndcs": [
+       "84571-140",
+       "84549-072",
+       "84549-071",
+       "76329-3469",
+       "76329-3369",
+       "76329-1469",
+       "76045-114",
+       "76045-112",
+       "72603-590",
+       "72572-450",
+       "71872-7326",
+       "71872-7299",
+       "71872-7297",
+       "71872-7294",
+       "71872-7219",
+       "71872-7215",
+       "71872-7198",
+       "71872-7177",
+       "71872-7009",
+       "70756-850",
+       "70756-658",
+       "70518-4785",
+       "70518-2725",
+       "70385-2033",
+       "70069-072",
+       "70069-071",
+       "67457-992",
+       "67457-299",
+       "67457-292",
+       "60842-002",
+       "55150-345",
+       "55150-328",
+       "55150-327",
+       "54288-124",
+       "51662-1690",
+       "51662-1673",
+       "51662-1671",
+       "51662-1586",
+       "51662-1544",
+       "51662-1529",
+       "51662-1426",
+       "51662-1385",
+       "51662-1242",
+       "51662-1239",
+       "51662-1238",
+       "50090-6491",
+       "50090-5427",
+       "43598-750",
+       "43066-142",
+       "42023-224",
+       "36000-310",
+       "36000-308",
+       "0641-6260",
+       "0641-6205",
+       "0641-6193",
+       "0641-6132",
+       "0409-1782",
+       "0409-1219",
+       "0409-1215",
+       "0404-9922",
+       "0404-9920",
+       "0404-9773"
+      ]
+     },
+     {
+      "other_drug": "PHENTOLAMINE|INJ",
+      "cand_products": 3,
+      "cands_with_factory": 2,
+      "all_cand_ndcs": [
+       "68094-101",
+       "0362-0101",
+       "0143-9564"
+      ]
+     },
+     {
+      "other_drug": "PHYSOSTIGMINE|INJ",
+      "cand_products": 1,
+      "cands_with_factory": 0,
+      "all_cand_ndcs": [
+       "51662-1439"
+      ]
+     },
+     {
+      "other_drug": "PRALIDOXIME|INJ",
+      "cand_products": 1,
+      "cands_with_factory": 0,
+      "all_cand_ndcs": [
+       "60977-141"
+      ]
+     },
+     {
+      "other_drug": "PROTAMINE|INJ",
+      "cand_products": 5,
+      "cands_with_factory": 2,
+      "all_cand_ndcs": [
+       "65219-646",
+       "63323-229",
+       "51662-1414"
+      ]
+     },
+     {
+      "other_drug": "SUGAMMADEX|INJ",
+      "cand_products": 48,
+      "cands_with_factory": 32,
+      "all_cand_ndcs": [
+       "84549-423",
+       "83301-0078",
+       "83301-0077",
+       "82449-242",
+       "82449-241",
+       "76045-219",
+       "75907-461",
+       "75907-460",
+       "72266-269",
+       "72266-268",
+       "72205-479",
+       "72205-478",
+       "71872-7382",
+       "71872-7187",
+       "70771-1857",
+       "70771-1856",
+       "70748-371",
+       "70748-370",
+       "70710-1651",
+       "70710-1650",
+       "70069-893",
+       "70069-892",
+       "68462-696",
+       "68462-695",
+       "68083-442",
+       "68083-441",
+       "67457-970",
+       "67457-969",
+       "62756-079",
+       "55579-893",
+       "55579-892",
+       "43598-925",
+       "43598-924",
+       "42677-312",
+       "42677-311",
+       "42023-935",
+       "42023-830",
+       "31722-255",
+       "31722-254",
+       "25021-619",
+       "16729-727",
+       "16729-726",
+       "0781-3469",
+       "0781-3468",
+       "0641-6270",
+       "0264-8200",
+       "0006-5425",
+       "0006-5423"
+      ]
+     },
+     {
+      "other_drug": "THIOSULFATE|INJ",
+      "cand_products": 3,
+      "cands_with_factory": 2,
+      "all_cand_ndcs": [
+       "73077-010",
+       "60267-705"
+      ]
+     }
+    ],
+    "rows_sha256": "af06ac03239397d42053f1882dc997a645f87bad3afc6ad4287ea1b92165e0a1"
+   },
+   "ms": 10.5,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 9772,
+    "output_tokens": 1206,
+    "reasoning_tokens_in_output": 981,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.0,
+   "calls": [
+    {
+     "id": "9729e59bc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+      "parameters": {
+       "duns": "059140764"
+      }
+     }
+    },
+    {
+     "id": "f366c0b0e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+      "parameters": {
+       "duns": "093132819"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+    "parameters": {
+     "duns": "059140764"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+     "parameters": {
+      "duns": "059140764"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "site_duns",
+     "site_name",
+     "r_duns",
+     "r_name",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_duns": "059140764",
+      "site_name": "Baxter Healthcare Corporation",
+      "r_duns": "005083209",
+      "r_name": "Baxter Healthcare Corporation",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "880b5950bb29fb2dd7f6d223e5ae0c2c8e3a664e07e35f47cedcc9d99ae94397",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 8.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+    "parameters": {
+     "duns": "093132819"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {duns: $duns})-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.duns AS site_duns, s.name AS site_name, r.duns AS r_duns, r.name AS r_name, r.masked;",
+     "parameters": {
+      "duns": "093132819"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "site_duns",
+     "site_name",
+     "r_duns",
+     "r_name",
+     "r.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_duns": "093132819",
+      "site_name": "Hospira, Inc.",
+      "r_duns": "141588017",
+      "r_name": "Hospira, Inc.",
+      "r.masked": false
+     }
+    ],
+    "rows_sha256": "d7e824be3d0e42031a8a96c7b5c7039e38843b46fc218f392454b75f5872cb85",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nConfirmed the registrants of the event-hit sites (Baxter 005083209, Hospira 141588017). Next, search for candidate products for drugs that can be replaced via a single SUBSTITUTE, whose current label explicitly states a factory:\n\n",
+   "usage": {
+    "input_tokens": 10757,
+    "output_tokens": 3638,
+    "reasoning_tokens_in_output": 3012,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 22.35,
+   "calls": [
+    {
+     "id": "9f3354359",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[:SUBSTITUTE]-(od:Drug)\nMATCH (cand:Product)-[:IS]->(od)\nWHERE cand.id <> '0597-0197'\nMATCH (cand)-[cm:MADE_AT]->(f:Site)\nWHERE cm.from <= date('2026-12-10') AND date('2026-12-10') < cm.to\n  AND NOT f.duns IN $pf\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(fr:Registrant)\nWITH cand, od,\n     collect(DISTINCT f.duns) AS cf,\n     collect(DISTINCT CASE WHEN fr.duns IS NOT NULL THEN fr.duns END) AS cres,\n     collect(DISTINCT CASE WHEN fr.name IS NOT NULL THEN fr.name END) AS crcn\nWHERE NOT ANY(r IN cres WHERE r IN $preg)\nRETURN cand.id AS ndc, cand.name, od.id AS other_drug, cf, cres, crcn\nORDER BY ndc;",
+      "parameters": {
+       "pf": [
+        "340700520"
+       ],
+       "preg": [
+        "340700520"
+       ]
+      }
+     }
+    },
+    {
+     "id": "e06b23ceb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[:SUBSTITUTE]-(od:Drug)\nMATCH (cand:Product)-[:IS]->(od)\nWHERE cand.id <> '0597-0197'\nMATCH (cand)-[cm:MADE_AT]->(f:Site)\nWHERE cm.from <= date('2026-12-10') AND date('2026-12-10') < cm.to\n  AND (f.duns IN ['059140764','093132819']\n       OR EXISTS { MATCH (f)-[:REGISTERED_BY]->(r:Registrant) WHERE r.duns IN ['005083209','141588017'] })\nRETURN cand.id AS ndc, cand.name, od.id AS other_drug, collect(DISTINCT f.duns) AS event_related_sites\nORDER BY ndc;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[:SUBSTITUTE]-(od:Drug)\nMATCH (cand:Product)-[:IS]->(od)\nWHERE cand.id <> '0597-0197'\nMATCH (cand)-[cm:MADE_AT]->(f:Site)\nWHERE cm.from <= date('2026-12-10') AND date('2026-12-10') < cm.to\n  AND NOT f.duns IN $pf\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(fr:Registrant)\nWITH cand, od,\n     collect(DISTINCT f.duns) AS cf,\n     collect(DISTINCT CASE WHEN fr.duns IS NOT NULL THEN fr.duns END) AS cres,\n     collect(DISTINCT CASE WHEN fr.name IS NOT NULL THEN fr.name END) AS crcn\nWHERE NOT ANY(r IN cres WHERE r IN $preg)\nRETURN cand.id AS ndc, cand.name, od.id AS other_drug, cf, cres, crcn\nORDER BY ndc;",
+    "parameters": {
+     "pf": [
+      "340700520"
+     ],
+     "preg": [
+      "340700520"
+     ]
+    }
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'IDARUCIZUMAB|INJ'})-[:SUBSTITUTE]-(od:Drug)\nMATCH (cand:Product)-[:IS]->(od)\nWHERE cand.id <> '0597-0197'\nMATCH (cand)-[cm:MADE_AT]->(f:Site)\nWHERE cm.from <= date('2026-12-10') AND date('2026-12-10') < cm.to\n  AND (f.duns IN ['059140764','093132819']\n       OR EXISTS { MATCH (f)-[:REGISTERED_BY]->(r:Registrant) WHERE r.duns IN ['005083209','141588017'] })\nRETURN cand.id AS ndc, cand.name, od.id AS other_drug, collect(DISTINCT f.duns) AS event_related_sites\nORDER BY ndc;"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI reached my tool budget before the final verification query could run. I have solid evidence on product 0597-0197 (Praxbind, IDARUCIZUMAB|INJ): its only current factory (label v8, in force 2024-02-08 onward) is the site with DUNS 340700520 (Boehringer Ingelheim Pharma GmbH & Co. KG, DEU), registered by Boehringer Ingelheim Pharma GmbH and Co. KG (340700520). It is the only product of its drug, so the nearest independent source must come from one SUBSTITUTE step away (ATC4 V03AB: sugammadex, naloxone, protamine, atropine, flumazenil, methylene blue, fomepizole, etc.), none of whose current factories is 340700520, a hit site from Hurricane Helene (Baxter 059140764 / Baxter 005083209) or the tornado site (Hospira 093132819 / Hospira 141588017), and none registered by those registrants. I identified the candidate pools but could not run the last check that pins down a specific qualifying NDC, and I will not guess an NDC.\n\n",
+   "usage": {
+    "input_tokens": 11432,
+    "output_tokens": 2096,
+    "reasoning_tokens_in_output": 1516,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.56,
+   "calls": [
+    {
+     "id": "243338af9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0597-0197",
+       "340700520"
+      ],
+      "unknown_reason": "Tool budget was exhausted before the final per-candidate check could run: 0597-0197 is the only IDARUCIZUMAB|INJ product (its only current factory is DUNS 340700520, Boehringer Ingelheim Pharma GmbH & Co. KG), and its nearest independent source would have to be a product of a drug one SUBSTITUTE step away (e.g., sugammadex, naloxone, protamine, atropine), which I had not yet verified against the event-hit sites (Baxter 059140764, Hospira 093132819) and their registrants, so I cannot name a specific NDC without guessing."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0597-0197",
+   "340700520"
+  ],
+  "unknown_reason": "Tool budget was exhausted before the final per-candidate check could run: 0597-0197 is the only IDARUCIZUMAB|INJ product (its only current factory is DUNS 340700520, Boehringer Ingelheim Pharma GmbH & Co. KG), and its nearest independent source would have to be a product of a drug one SUBSTITUTE step away (e.g., sugammadex, naloxone, protamine, atropine), which I had not yet verified against the event-hit sites (Baxter 059140764, Hospira 093132819) and their registrants, so I cannot name a specific NDC without guessing."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 49348,
+  "output_tokens": 10323,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 1,
+ "qid": "test-N09",
+ "run": 1,
+ "run_id": "test-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 57.96,
+ "backoff_wait_s": 50.0,
+ "cost_usd": 0.06423578999999999,
+ "score": {
+  "qid": "test-N09",
+  "pattern": "N_nearest_independent",
+  "cluster": "IDARUCIZUMAB|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "input_tokens": 49348,
+  "output_tokens": 10323,
+  "cost_usd": 0.06423578999999999,
+  "wall_s": 57.96
+ }
+}
