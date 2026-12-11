@@ -30,8 +30,9 @@ EXCLUDE_FILES = {"web/data/graph.json", "web/data/results.json", "web/data/manif
 # eval ends, so their findings are reported as frozen, not as failures.
 FROZEN = {"eval/PREREGISTRATION.md"}
 
-DASHES = {"‐": "hyphen (U+2010)", "‑": "non-breaking hyphen", "‒": "figure dash",
-          "–": "en dash", "—": "em dash", "―": "horizontal bar", "−": "minus sign"}
+DASHES = {"\u2010": "hyphen (U+2010)", "\u2011": "non-breaking hyphen", "\u2012": "figure dash",
+          "\u2013": "en dash", "\u2014": "em dash", "\u2015": "horizontal bar"}
+# U+2212 (minus sign) is a symbol, not a dash: the explorer's zoom-out button is labelled with it.
 
 # Hype and self-praise (Hotragn, CTO Fri 02:00 ET) and AI filler (CLAUDE.md). Whole words, any case.
 BANNED = [
