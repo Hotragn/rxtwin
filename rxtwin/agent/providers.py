@@ -73,6 +73,21 @@ def cost_usd(model: str, usage: dict) -> float | None:
 
 RETRY_LOG: list = []   # (time, url host, status or error), for the run log; never holds keys
 
+import threading as _threading
+
+_WAIT = _threading.local()
+
+
+def backoff_wait_s() -> float:
+    """Seconds this thread has slept in provider backoff (rate limits, 5xx). The agent loop leaves this
+    out of its wall-time limit, so a provider's throttling does not count against the agent."""
+    return getattr(_WAIT, "s", 0.0)
+
+
+def _backoff(seconds: float):
+    _WAIT.s = backoff_wait_s() + seconds
+    time.sleep(seconds)
+
 
 def _post(url, headers, body, timeout=180, tries=10):
     """POST JSON with retries on 429 and 5xx. A 400 'tool_use_failed' (the model wrote a tool call the API
@@ -104,7 +119,7 @@ def _post(url, headers, body, timeout=180, tries=10):
             ra = float(r.headers.get("retry-after", "")) if r is not None else None
         except ValueError:
             ra = None
-        time.sleep(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
+        _backoff(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
     raise ProviderError(last or "request failed")
 
 
@@ -355,7 +370,7 @@ class LiteLLMSession:
                     ra = float(resp.headers.get("retry-after", "")) if resp is not None else None
                 except (ValueError, AttributeError):
                     ra = None
-                time.sleep(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
+                _backoff(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
         raise ProviderError(last or "request failed")
 
     def step(self) -> Turn:

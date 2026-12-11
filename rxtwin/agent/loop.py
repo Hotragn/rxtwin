@@ -10,7 +10,7 @@ import hashlib
 import json
 import time
 
-from .providers import ModelSpec, ProviderError, cost_usd, open_session
+from .providers import ModelSpec, ProviderError, backoff_wait_s, cost_usd, open_session
 
 VERDICTS = ["SAME_PLANT", "SAME_REGISTRANT", "NO_SHARED_SOURCE", "UNKNOWN", "NOT_APPLICABLE"]
 
@@ -84,6 +84,7 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
         **(meta or {}),
     }
     t0 = time.monotonic()
+    w0 = backoff_wait_s()          # provider backoff sleeps are not the agent's time
     try:
         sess = open_session(spec, system, question, tools)
     except ProviderError as e:
@@ -91,7 +92,7 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
         return tape
     nudged = False
     for turn_no in range(max_turns):
-        if time.monotonic() - t0 > wall_limit_s:
+        if time.monotonic() - t0 - (backoff_wait_s() - w0) > wall_limit_s:
             tape["outcome"] = "capped_time"
             break
         try:
@@ -149,5 +150,6 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
     else:
         tape["outcome"] = "capped_budget" if tape["tool_calls"] >= tool_budget else "capped_turns"
     tape["wall_s"] = round(time.monotonic() - t0, 2)
+    tape["backoff_wait_s"] = round(backoff_wait_s() - w0, 2)
     tape["cost_usd"] = cost_usd(spec.model, tape["usage"])
     return tape
