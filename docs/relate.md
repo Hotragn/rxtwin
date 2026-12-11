@@ -212,7 +212,7 @@ Questions no tool covers go through `rxtwin/guard.py` (the MCP tool `read_cypher
 
 1. `Connection.classify(statement, params)` asks Relate what the statement would do without running it. Anything but `r` is refused with the query type and a reason.
 2. The store is opened with `read_only=True`, so a write that got past step 1 would still fail.
-3. `Connection.statement_timeout` bounds each statement (5 s by default), and results are capped at 200 rows with `truncated` set.
+3. `Connection.statement_timeout` bounds each statement (5 s by default), and results are capped at 200 rows with `truncated` set. Relate checks the timeout between steps of the plan, so a read can run a little past it: five runaway reads on store v2 stopped after 5.0 to 6.2 s. The error says both numbers ("reads here stop after 5 s, and this one stopped after 5.4 s") and the reply carries `elapsed_ms`.
 
 What Relate 1.6.0 classifies, as the tests check it: `CREATE` and `DETACH DELETE` are `w`; `SET`, `MERGE`, `LOAD CSV`, a writing `CALL` subquery and `FOREACH (... | SET ...)` are `rw`; `FOREACH (... | CREATE ...)` and `CALL db.createLabel` are `w`; `CREATE INDEX` and `DROP CONSTRAINT` are `s`; a read-only `CALL` subquery is `r`. Two statements in one string fail to parse. The store file's SHA-256 is unchanged after the refused statements.
 
@@ -294,7 +294,7 @@ In Node WASM on store v2 the what-if takes 2,620 ms, nearly all of it the `outag
 | `POST /api/what-if` | take a plant offline on an in-memory copy, run up to 6 probes, roll back |
 | `/api/docs` | the OpenAPI page |
 
-The store is opened read-only on one thread; what-if runs on a separate in-memory copy rebuilt from the export, inside a transaction that is always rolled back. Every response, static files included, carries `X-RxTwin-API: 1`, so the page can tell this server from a static host with one HEAD request before it asks for /api/health. Each IP gets 600 requests a minute (30 for what-if), a body is at most 256 KB, and CORS is off unless `RXTWIN_SITE_ORIGIN` names the site's origin. An optional `?today=YYYY-MM-DD` makes the server answer for the caller's date, so the page and the server agree when their clocks are on different days.
+Tool calls run on one read-only connection. Free-form Cypher gets two more, and a Cypher call never waits in line: when both are busy with other reads, it gets 503 with `Retry-After: 5` at once, so no caller waits longer than their own read's timeout (three runaway reads sent together used to take 5, 10 and 15 s; tests/test_api.py checks the new behavior). What-if runs on a separate in-memory copy rebuilt from the export, inside a transaction that is always rolled back. Every response, static files included, carries `X-RxTwin-API: 1`, so the page can tell this server from a static host with one HEAD request before it asks for /api/health. Each IP gets 600 requests a minute (30 for what-if), a body is at most 256 KB, and CORS is off unless `RXTWIN_SITE_ORIGIN` names the site's origin. An optional `?today=YYYY-MM-DD` makes the server answer for the caller's date, so the page and the server agree when their clocks are on different days.
 
 ```
 $ curl -s -X POST localhost:8000/api/tools/check_against_event -H 'content-type: application/json' \
