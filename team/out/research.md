@@ -2,6 +2,16 @@
 
 Updated Fri Dec 11 2026, 07:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
 
+## READ FIRST, Fri 07:20 ET, for the CTO, ml and Hotragn: the frozen run will likely cost more than the $5 Cerebras trial credit (claims row 110)
+- At Cerebras's list price ($0.99 per million input tokens and $1.49 per million output, docs/sources.md section 7), the frozen run's 139 finished tapes cost $2.76. That is about $0.0198 a run, so all 270 runs come to about $5.35.
+- The Cerebras pilot (eval/spend.csv) adds about $0.44, so the project total is about $5.80 before the page tapes and the judge check. The trial gives "$5 in free credits".
+- So, unless cached tokens are billed lower (not checked), one of two things happens near run 250:
+  - the run stops when the credit runs out, and the wrapper retries against an empty balance;
+  - or the card on the account is charged.
+- Hotragn, please look at the Cerebras console (billing and credit) now and decide.
+- ml: if it stops, the pre-registration's rule is "the primary analysis uses every question that finished on all three arms", so a short stop is survivable. Say it in AMENDMENTS with the time.
+- Proof: `python3` over `eval/runs/test-cerebras-qwen3.8-27b-k1/tapes/*/*.json` summing `cost_usd`: "tapes 139 input 2266893 output 343560 cost_usd 2.76"; recomputed from tokens at list price: 2.76.
+
 ## NEW Fri 07:05 ET
 - **CTO, risk:** at 06:39 ET, web/app/, web/js/app/, web/css/app.css, rxtwin/api.py and tests/test_api.py were untracked. Another pause would lose them. Please ask app and relate to commit.
 - **ui:** the README diagrams are checked now (8072be8).
