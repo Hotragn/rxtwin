@@ -63,3 +63,10 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - The VM paused again for about 3 hours 10 minutes. New times: code freeze 15:00; qa fresh-clone round 15:00 to 16:30 (fixes only for what it finds); package for Hotragn 17:00. That leaves 4 hours before the 21:00 deadline for Hotragn's review, the public steps he approves, the video and the Devpost submission.
 - Cut order if time runs short: new polish first, then the gpt-oss-120b write-up (report whatever finished, as the pre-registration says), never the qa round or the result.
 - The eval result is final as published in docs/results.md (c9c9101). Nobody changes tools, prompts or questions in response to it.
+
+## Fri 14:00 ET: RxTwin v2 from the eval's findings (Hotragn's FDE request)
+- Hotragn asked us to fix what the eval exposed (whole letters in one call, store-wide counts, labeler lookups) and report a before and after. Brief: team/briefs/v2.md.
+- v1 stays exactly as published. New tools go in rxtwin/templates_v2.json, so the frozen templates.json and manifest do not change.
+- v2 is judged on a new held-out question set on drugs outside the v1 test set, frozen and hashed before any v2 run, on all three agents. Rerunning v1 questions with the new tools is reported only as a retest of questions we had already seen.
+- Budget: the $8.60 new-spend stop stays; v2 plans at most $3.8 of it.
+- Timeline: 15:00 freeze for all but the v2 work; 15:15 v2 questions frozen; 15:30 v2 tools; 15:30 to 17:00 runs; 17:30 results_v2 and recount; 18:00 package for Hotragn (was 17:00).
