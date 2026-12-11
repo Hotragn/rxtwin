@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import hashlib
 import http.server
 import json
 import os
@@ -31,6 +32,8 @@ FENWAL = "0942-0641"          # 4-4 product NDC, Fenwal ACD-A
 BREVIBLOC = "10019-055"       # 5-3 product NDC
 HALDOL_D = "10147-0921"       # 5-4 product NDC
 EV = "helene-2024"
+LIST8 = [FENWAL, "14537-820", BREVIBLOC, HALDOL_D, "17156-067", "0002-0800", "0942-6305", "31722-994"]
+LIST8_FORMS = ["0942-0641-02", " 14537-820 ", "10019005501", "10147-0921-1", "17156-067", "00002-0800", "0942-6305", "31722-994"]
 
 
 def tool(cid, what, name, args, equal=None, expect="clean"):
@@ -85,6 +88,28 @@ CASES = [
     tool("g.duns-zero", "plant DUNS with its leading zero, 059140764 (North Cove)", "plant_exposure", {"plant": "059140764"}),
     tool("g.duns-nozero", "the same DUNS without the leading zero, 59140764", "plant_exposure", {"plant": "59140764"}, "g.duns-zero"),
     tool("g.duns-dashes", "the same DUNS with dashes, 05-914-0764", "plant_exposure", {"plant": "05-914-0764"}, "g.duns-zero"),
+    # v2 tools (rxtwin/templates_v2.json), when the checkout has them.
+    tool("v2.list", "check_list: 8 products against the Helene plant", "check_list", {"ndcs": LIST8, "event": EV}),
+    tool("v2.list-forms", "check_list: the same 8 in mixed forms (package NDCs, 11 digits, spaces)", "check_list", {"ndcs": LIST8_FORMS, "event": EV}, "v2.list"),
+    tool("v2.list-dupes", "check_list: the same NDC three times", "check_list", {"ndcs": [FENWAL, FENWAL, "00942-0641"], "event": EV}),
+    tool("v2.list-bad", "check_list: a list holding nonsense, an empty item and an NDC not in the store", "check_list", {"ndcs": [FENWAL, "hello", "", "12345-6789"], "event": EV}),
+    tool("v2.list-over", "check_list: 51 NDCs (the limit is 50)", "check_list", {"ndcs": [FENWAL] * 51, "event": EV}, expect="error"),
+    tool("v2.list-empty", "check_list: an empty list", "check_list", {"ndcs": [], "event": EV}, expect="error"),
+    tool("v2.list-date", "check_list: 8 products on a date, no event", "check_list", {"ndcs": LIST8, "on_date": "2024-09-26"}),
+    tool("v2.list-plant0", "check_list: against a plant DUNS without its leading zero", "check_list", {"ndcs": LIST8, "plant": "59140764"}),
+    tool("v2.summary-totals", "store_summary totals", "store_summary", {"measure": "totals"}),
+    tool("v2.summary-noplant", "store_summary products_naming_no_plant", "store_summary", {"measure": "products_naming_no_plant"}),
+    tool("v2.summary-top", "store_summary top_plants on 2024-09-26", "store_summary", {"measure": "top_plants", "on_date": "2024-09-26"}),
+    tool("v2.summary-future", "store_summary totals on 2030-01-01", "store_summary", {"measure": "totals", "on_date": "2030-01-01"}),
+    tool("v2.summary-bad", "store_summary with a measure that does not exist", "store_summary", {"measure": "everything"}, expect="error"),
+    tool("v2.summary-limit", "store_summary top_labelers with limit 0", "store_summary", {"measure": "top_labelers", "limit": 0}, expect="error|clean"),
+    tool("v2.labelers", "drug_labelers heparin", "drug_labelers", {"drug": "heparin"}),
+    tool("v2.labelers-case", "drug_labelers HEPARIN in capitals", "drug_labelers", {"drug": "HEPARIN"}, "v2.labelers"),
+    tool("v2.labelers-none", "drug_labelers for a drug not in the store", "drug_labelers", {"drug": "zzqx"}),
+    tool("v2.labelers-empty", "drug_labelers with an empty drug", "drug_labelers", {"drug": ""}, expect="error"),
+    tool("v2.lookup", "lookup_product 0942-0641", "lookup_product", {"text": FENWAL}),
+    tool("v2.lookup-comma", "lookup_product '0942-0641,'", "lookup_product", {"text": "0942-0641,"}, "v2.lookup"),
+    tool("v2.lookup-name", "lookup_product by name, 'fenwal'", "lookup_product", {"text": "fenwal"}),
     # Free-form Cypher: every write must be refused by Relate's classifier, every runaway stopped.
     cy("cy.create", "CREATE", "CREATE (:X {qa: 1})"),
     cy("cy.merge", "MERGE", "MERGE (:X {qa: 1})"),
@@ -102,6 +127,10 @@ CASES = [
 ]
 
 CLI = {
+    "check_list": lambda a: ["list", *a["ndcs"]] + (["--event", a["event"]] if a.get("event") else []) + (["--plant", a["plant"]] if a.get("plant") else []) + (["--date", a["on_date"]] if a.get("on_date") else []),
+    "store_summary": lambda a: ["summary", a["measure"]] + (["--date", a["on_date"]] if a.get("on_date") else []) + (["--limit", str(a["limit"])] if "limit" in a else []),
+    "drug_labelers": lambda a: ["labelers", a["drug"]] + (["--date", a["on_date"]] if a.get("on_date") else []),
+    "lookup_product": lambda a: ["lookup", a["text"]] + (["--date", a["on_date"]] if a.get("on_date") else []),
     "check_against_event": lambda a: ["check", a["ndc"], "--against-event", a["event"]] + (["--date", a["on_date"]] if a.get("on_date") else []),
     "check_backup": lambda a: ["check", a["current_ndc"], "--against", a["candidate_ndc"]] + (["--date", a["on_date"]] if a.get("on_date") else []),
     "who_makes": lambda a: ["who", a["ndc"]] + (["--date", a["on_date"]] if a.get("on_date") else []),
@@ -117,6 +146,9 @@ def summary(r) -> dict:
         return {"error": str(r["error"])[:300], "kind": r.get("kind")}
     out = {"verdict": r.get("verdict"), "rows_sha256": r.get("rows_sha256"), "n_rows": len(r.get("rows") or []),
            "note": (r.get("note") or "")[:200]}
+    if isinstance(r.get("rows"), list):  # the rows without the columns that echo what was typed
+        core = [{k: v for k, v in row.items() if "input" not in k} for row in r["rows"] if isinstance(row, dict)]
+        out["core_sha"] = hashlib.sha256(json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     for k in ("refused", "query_type", "reason", "timed_out", "truncated"):
         if k in r:
             out[k] = r[k] if not isinstance(r[k], str) else r[k][:300]
@@ -127,6 +159,11 @@ def run_py(repo: Path, cases):
     sys.path.insert(0, str(repo))
     from rxtwin.guard import Guard
     from rxtwin.tools import Tools
+    try:  # the v2 tools and NDC cleaning, installed the way the CLI does (rxtwin/cli.py)
+        from rxtwin import templates_v2
+        templates_v2.install()
+    except ImportError:
+        pass
     t, g = Tools(str(repo / "store/rxtwin.rl")), Guard(str(repo / "store/rxtwin.rl"))
     res = {}
     for c in cases:
@@ -223,7 +260,7 @@ def run_mcp(repo: Path, cases):
                     try:
                         sm = summary(json.loads(text))
                     except json.JSONDecodeError:
-                        sm = {"error": text[:300], "kind": "isError" if out.isError else "text"}
+                        sm = {"error": text[:300], "kind": "isError" if getattr(out, "isError", getattr(out, "is_error", False)) else "text"}
                     sm["traceback"] = "Traceback" in text
                 except Exception as e:  # noqa: BLE001
                     sm = {"error": str(e)[:300], "kind": type(e).__name__, "traceback": "Traceback" in str(e)}
@@ -260,7 +297,6 @@ def main():
     repo, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
     surfaces = sys.argv[sys.argv.index("--surfaces") + 1].split(",") if "--surfaces" in sys.argv else ["py", "cli", "api", "mcp", "page"]
     store = repo / "store/rxtwin.rl"
-    import hashlib
     before = hashlib.sha256(store.read_bytes()).hexdigest()
     result = {"cases": CASES, "surfaces": {}, "store_sha256_before": before, "started": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
     runners = {"py": run_py, "cli": run_cli, "api": run_api, "mcp": run_mcp, "page": run_page,

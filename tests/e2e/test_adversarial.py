@@ -70,7 +70,10 @@ def test_case(sweep, case):
     got = next(iter(seen.values()))
     exp = case["expect"].split("|")
     if case.get("equal"):
-        want = comparable(sweep["surfaces"]["py"][case["equal"]])
+        py, other = sweep["surfaces"]["py"][case["id"]], sweep["surfaces"]["py"][case["equal"]]
+        if py.get("core_sha") and py.get("core_sha") == other.get("core_sha"):
+            return  # the same rows; only the column that echoes the typed input differs
+        want = comparable(other)
         assert got == want, f"{case['what']}: {got} but {case['equal']} gives {want}"
     elif exp != ["clean"]:
         kinds = {"refused": got[0] == "refused", "error": got[0] == "error", "timeout": got[0] == "timeout",
