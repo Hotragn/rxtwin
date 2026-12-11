@@ -89,32 +89,49 @@ async function mountScale(engineP) {
   } catch { /* the template is not in this engine build: the file's numbers stand */ }
 }
 
-// ---- 2. Two disruptions
-const EVENTS = {
-  nc: { exposure: { plant: '059140764', on_date: '2024-09-26' }, out: '#ev-nc-exposure', plantLine: '#ev-nc-plant' },
-  rm: { exposure: { plant: '093132819', on_date: '2023-07-19' }, out: '#ev-rm-exposure', plantLine: '#ev-rm-plant' },
-};
+// ---- 2. Two disruptions, the same parts on each card: the labels naming the plant that day, and one
+// buyer's backup check with its verdict and path. Each part paints at once from a recorded answer
+// (web/data/recorded/, from the Python command line), then runs again live and compares the hash.
+const getRecorded = (path) => fetch(site(path), { cache: 'no-cache' }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
 
-async function mountExposure(ev) {
-  try {
-    const r = await runTool('plant_exposure', ev.exposure);
-    const labelers = new Map();
-    for (const row of r.rows) labelers.set(row.labeler, (labelers.get(row.labeler) ?? 0) + 1);
-    const site0 = r.rows[0];
-    if (site0) $(ev.plantLine).replaceChildren(`${String(site0.site_name).replace(/\.$/, '')}. DUNS `, h('code', {}, site0.site_duns));
-    const top = [...labelers].sort((a, b) => b[1] - a[1]);
-    $(ev.out).replaceChildren(
-      h('dl', { class: 'event-stats' },
-        h('div', {}, h('dt', {}, 'labels named this plant that day'), h('dd', {}, String(r.rows.length))),
-        h('div', {}, h('dt', {}, labelers.size === 1 ? 'labeler sold them' : 'labelers sold them'), h('dd', {}, String(labelers.size)))),
-      h('p', { class: 'event-labelers' }, top.map(([name, n]) => `${name} ${n}`).join(', '), '.'),
-      h('div', { class: 'event-proof', 'data-qa': 'result' }, ...proof(r)));
-  } catch (err) {
-    $(ev.out).replaceChildren(h('p', { class: 'unknown-note' }, `The count did not run in this tab: ${err.message}`));
-  }
+const EVENTS = [
+  {
+    exposure: { args: { plant: '059140764', on_date: '2024-09-26' }, recorded: 'data/recorded/north-cove-exposure.json', out: '#ev-nc-exposure', plantLine: '#ev-nc-plant' },
+    check: { tool: 'check_against_event', args: { ndc: '0942-0641', event: 'helene-2024', on_date: '2024-09-26' }, recorded: 'data/recorded/north-cove.json', out: '#hero-result', plant: '059140764' },
+  },
+  {
+    exposure: { args: { plant: '093132819', on_date: '2023-07-19' }, recorded: 'data/recorded/rocky-mount-exposure.json', out: '#ev-rm-exposure', plantLine: '#ev-rm-plant' },
+    check: { tool: 'check_backup', args: { current_ndc: '62225-600', candidate_ndc: '82604-600', on_date: '2023-07-19' }, recorded: 'data/recorded/rocky-mount-check.json', out: '#rm-result', plant: '093132819' },
+  },
+];
+
+// One line under each part: recorded, then confirmed live (or not).
+function liveLine(r, recorded) {
+  if (r._page?.mode === 'recorded') return h('p', { class: 'event-recorded', 'data-state': 'recorded' }, 'Recorded from the command line. Relate is starting in this tab to run it again.');
+  if (!recorded) return '';
+  const same = recorded.rows_sha256 === r.rows_sha256;
+  return h('p', { class: 'event-recorded', 'data-state': same ? 'match' : 'differs' },
+    same ? 'Run again live in this tab: the same rows and the same hash.' : 'Run again live in this tab with a different hash from the recording. See How this was answered.');
 }
 
-// The buyer's check on each card: verdict, one sentence, the path. Fenwal shows its recorded answer first.
+function renderExposure(ev, r, recorded) {
+  const labelers = new Map();
+  for (const row of r.rows) labelers.set(row.labeler, (labelers.get(row.labeler) ?? 0) + 1);
+  const site0 = r.rows[0];
+  if (site0) $(ev.plantLine).replaceChildren(`${String(site0.site_name).replace(/\.$/, '')}. DUNS `, h('code', {}, site0.site_duns));
+  const top = [...labelers].sort((x, y) => y[1] - x[1]);
+  const slot = $(ev.out);
+  slot.replaceChildren(
+    h('dl', { class: 'event-stats' },
+      h('div', {}, h('dt', {}, 'labels named this plant that day'), h('dd', {}, String(r.rows.length))),
+      h('div', {}, h('dt', {}, labelers.size === 1 ? 'labeler sold them' : 'labelers sold them'), h('dd', {}, String(labelers.size)))),
+    h('p', { class: 'event-labelers' }, top.map(([name, n]) => `${name} ${n}`).join(', '), '.'),
+    liveLine(r, recorded),
+    h('div', { class: 'event-proof', 'data-qa': 'result' }, ...proof(r)));
+  if (r._page?.mode !== 'recorded') slot.dataset.state = 'live';
+}
+
+// The buyer's check on each card: verdict, one sentence, the path.
 function sentence(r) {
   const row = r.rows?.[0];
   if (r.tool === 'check_against_event' && r.verdict === 'SAME_PLANT') {
@@ -122,42 +139,46 @@ function sentence(r) {
     return `Fenwal's label names ${site0?.name ?? 'the plant'} at DUNS ${site0?.key?.slice(1) ?? r.rows[0]?.site_duns ?? ''}, the plant the hurricane hit. The backup goes down with it.`;
   }
   if (r.tool === 'check_backup' && r.verdict === 'SAME_PLANT' && row) {
-    return `${row.current_labeler} and ${row.candidate_labeler} are different labelers, and both labels in force that day name the same plant.`;
+    return `${row.current_labeler} and ${row.candidate_labeler} are different labelers, and both labels in force that day name the same plant. The backup goes down with it.`;
   }
   return r.note ?? VERDICTS[r.verdict]?.says ?? '';
 }
-function verdictBlock(slot, r, { plant } = {}) {
+function verdictBlock(slot, r, { plant, recorded } = {}) {
   const g = toChains(r);
   // One path per card: the one through the plant that went down, so the two cards weigh the same.
   const through = plant ? g.chains.filter((c) => c.nodes.some((n) => n.key === `S${plant}`)) : [];
   if (through.length) { g.chains = through.slice(0, 1); g.total = 1; } // every row stays in How this was answered
-  const recorded = r._page?.mode === 'recorded';
   slot.replaceChildren(
     h('div', { class: 'verdict-line' }, qaVerdict(r.verdict, { big: true }), h('p', { class: 'event-says' }, sentence(r))),
     g.chains.length ? pathFigure(g, { label: `Path: ${sentence(r)}` }) : '',
-    recorded ? h('p', { class: 'event-recorded', 'data-state': 'recorded' }, 'Recorded from the command line. Relate is starting in this tab to run it live.') : '',
+    liveLine(r, recorded),
     ...proof(r));
-  if (!recorded) slot.dataset.state = 'live';
+  if (r._page?.mode !== 'recorded') slot.dataset.state = 'live';
 }
 
-async function mountChecks(engineP) {
-  const nc = $('#hero-result');
-  const rm = $('#rm-result');
-  rm.dataset.qa = 'result';
-  const recP = fetch(site('data/recorded/north-cove.json'), { cache: 'no-cache' }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
-  recP.then((rec) => { if (rec?.rows && nc.dataset.state !== 'live') verdictBlock(nc, { ...rec, _page: { mode: 'recorded' } }); });
+async function mountEvents(engineP) {
+  const parts = EVENTS.flatMap((ev) => [
+    { kind: 'exposure', ev: ev.exposure, draw: (r, rec) => renderExposure(ev.exposure, r, rec), tool: 'plant_exposure', args: ev.exposure.args },
+    { kind: 'check', ev: ev.check, draw: (r, rec) => verdictBlock($(ev.check.out), r, { plant: ev.check.plant, recorded: rec }), tool: ev.check.tool, args: ev.check.args },
+  ]);
+  $('#rm-result').dataset.qa = 'result';
+  // Recorded first, all four at once.
+  const recs = await Promise.all(parts.map(async (p) => {
+    const rec = await getRecorded(p.ev.recorded);
+    if (rec?.rows && $(p.ev.out).dataset.state !== 'live') p.draw({ ...rec, _page: { mode: 'recorded' } });
+    return rec;
+  }));
   try { await engineP; } catch {
-    const wait = $('.event-recorded');
-    if (wait) wait.textContent = 'Recorded from the command line. Relate did not start in this tab, so it could not be checked live.';
-    rm.replaceChildren(h('p', { class: 'unknown-note' }, 'Relate did not start in this tab.'));
+    for (const el of document.querySelectorAll('.event-recorded[data-state="recorded"]')) el.textContent = 'Recorded from the command line. Relate did not start in this tab, so it could not be run again here.';
     return;
   }
-  const run = async (slot, tool, args, plant) => {
-    try { verdictBlock(slot, await runTool(tool, args), { plant }); } catch (err) { slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check did not run: ${err.message}`)); }
-  };
-  await run(nc, 'check_against_event', { ndc: '0942-0641', event: 'helene-2024', on_date: '2024-09-26' });
-  run(rm, 'check_backup', { current_ndc: '62225-600', candidate_ndc: '82604-600', on_date: '2023-07-19' }, '093132819');
-  for (const ev of Object.values(EVENTS)) mountExposure(ev);
+  // Fenwal first (the first screen's answer), then the rest.
+  for (const i of [1, 3, 0, 2]) {
+    const p = parts[i];
+    try { p.draw(await runTool(p.tool, p.args), recs[i]); } catch (err) {
+      $(p.ev.out).append(h('p', { class: 'unknown-note' }, `It did not run again in this tab: ${err.message}`));
+    }
+  }
 }
 
 // ---- 3. One search box: products by name, labeler or NDC; plants by DUNS.
@@ -239,7 +260,7 @@ async function boot() {
   const engineP = connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
   engineP.then((info) => engineChip(info), (err) => engineChip(null, err));
   mountScale(engineP);
-  mountChecks(engineP);
+  mountEvents(engineP);
   mountSearch(engineP);
   mountPresets($('#presets'), $('#preset-out'), { ready: engineP });
   mountEvalSummary($('#results-out'));
