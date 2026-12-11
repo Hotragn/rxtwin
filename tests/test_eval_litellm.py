@@ -42,3 +42,19 @@ def test_one_real_tool_call_through_litellm():
     t2 = s.step()
     assert "5" in t2.text
     assert t.usage["input_tokens"] > 0
+
+
+def test_daily_cap_wait_parsed_and_minute_cap_ignored():
+    from rxtwin.agent.providers import _daily_cap_wait_s
+    msg = ("Rate limit reached for model `qwen/qwen3.8-27b` on tokens per day (TPD): Limit 200000, Used 199000, "
+           "Requested 3000. Please try again in 7m12.5s.")
+    assert _daily_cap_wait_s(msg) == pytest.approx(7 * 60 + 12.5 + 5)
+    assert _daily_cap_wait_s("tokens per minute (TPM): Limit 8000. Please try again in 2s") is None
+    assert _daily_cap_wait_s("requests per day (RPD): Limit 1000. Please try again in 9h") == 3 * 3600
+
+
+def test_order_seed_is_independent_of_file_order():
+    import hashlib
+    ids = [f"test-B{i:02d}" for i in range(20)]
+    key = lambda i: hashlib.sha256(f"seed|{i}".encode()).hexdigest()
+    assert sorted(ids, key=key) == sorted(reversed(ids), key=key)

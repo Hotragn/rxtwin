@@ -98,7 +98,10 @@ def run_agent(question: str, toolset, spec: ModelSpec, system: str, *, tool_budg
         try:
             turn = sess.step()
         except ProviderError as e:
-            tape["outcome"], tape["error"] = "error", str(e)
+            # provider_limit: a request above the provider's per-request cap. It is a finished, failed run
+            # (saved and scored), unlike a plain error, which is retried on the next invocation.
+            tape["outcome"] = "provider_limit" if str(e).startswith("provider_limit") else "error"
+            tape["error"] = str(e)
             break
         for k in tape["usage"]:
             tape["usage"][k] += turn.usage.get(k, 0) or 0

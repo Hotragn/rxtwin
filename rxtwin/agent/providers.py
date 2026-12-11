@@ -321,6 +321,20 @@ def _litellm_error_body(e):
     return None
 
 
+def _daily_cap_wait_s(text: str):
+    """Seconds to wait if the error says a per-day quota is used up (Groq: 'tokens per day (TPD) ...
+    Please try again in 7m12.5s'). None if it is not a daily cap. Capped at 3 hours a wait."""
+    import re
+    low = text.lower()
+    if not ("per day" in low or "(tpd)" in low or "(rpd)" in low):
+        return None
+    m = re.search(r"try again in\s*(?:(\d+)h)?\s*(?:(\d+)m)?\s*(?:([\d.]+)s)?", text)
+    if not m or not any(m.groups()):
+        return 600.0
+    h, mi, se = (float(x) if x else 0.0 for x in m.groups())
+    return min(3 * 3600.0, h * 3600 + mi * 60 + se + 5)
+
+
 class LiteLLMSession:
     """One session for Groq, Cerebras, OpenRouter, NVIDIA NIM, a local llama.cpp server or a vLLM endpoint,
     all through litellm.completion. The model string is LiteLLM's own, for example
@@ -353,16 +367,31 @@ class LiteLLMSession:
             kw["tools"] = self.tools
             kw["tool_choice"] = "auto"
         last = None
-        for i in range(self.tries):
+        i = 0
+        daily_waits = 0
+        while i < self.tries:
             try:
                 return self.litellm.completion(model=self.model, messages=self.messages, **kw), i
             except Exception as e:                      # noqa: BLE001 - sorted by class name below
                 name = type(e).__name__
-                last = f"{name}: {str(e)[:500]}"
-                if name == "BadRequestError" and "tool_use_failed" in str(e):
+                text = str(e)
+                last = f"{name}: {text[:500]}"
+                if name == "BadRequestError" and "tool_use_failed" in text:
                     raise ProviderError(last, body=_litellm_error_body(e)) from e
+                if "Request too large" in text or "request_too_large" in text:
+                    # one request above the provider's per-request cap (Groq free: 8,000 tokens a minute)
+                    raise ProviderError("provider_limit: " + last) from e
+                wait = _daily_cap_wait_s(text)
+                if wait is not None and daily_waits < 6:
+                    # a daily quota is used up: wait for it to refill instead of failing every remaining run
+                    daily_waits += 1
+                    RETRY_LOG.append((time.time(), self.model.split("/")[0], f"daily cap, waiting {wait:.0f} s"))
+                    print(f"[provider] daily cap on {self.model}, waiting {wait:.0f} s", flush=True)
+                    _backoff(wait)
+                    continue
                 if name not in LITELLM_TRANSIENT:
                     raise ProviderError(last) from e
+                i += 1
                 RETRY_LOG.append((time.time(), self.model.split("/")[0], last[:120]))
                 ra = None
                 resp = getattr(e, "response", None)

@@ -21,7 +21,7 @@ from collections import Counter
 
 from .data import csv_dir_sha256, load_tables
 from .keys_cypher import CypherKeys
-from .truth import TODAY, Truth
+from .truth import TODAY, Truth, norm_ndc
 
 # pattern: (test size, dev size, expectation for typed tools vs sandbox)
 PLAN = {
@@ -98,6 +98,18 @@ class Gen:
                 a, b = r.choice(labs[la]), r.choice(labs[lb])
                 date = r.choice(self.dates)
                 pools[self.T.verdict(a, b, date)].append((d, a, b, date))
+        # SAME_REGISTRANT is rare in random pairs (10 of 1,500 on store v1.1), so search it exhaustively:
+        # every cross-labeler product pair of each drug, on every question date, capped per drug.
+        # This depends only on the data, never on model answers.
+        if len({x[0] for x in pools["SAME_REGISTRANT"]}) < per["SAME_REGISTRANT"] * 2:
+            for d in self.drugs:
+                ps = sorted(self.T.drug_products[d])
+                pairs = [(a, b) for a in ps for b in ps
+                         if a != b and self.T.labeler_of.get(a) != self.T.labeler_of.get(b)][:5000]
+                for a, b in pairs:
+                    for date in self.dates:
+                        if self.T.verdict(a, b, date) == "SAME_REGISTRANT":
+                            pools["SAME_REGISTRANT"].append((d, a, b, date))
         used = set()
         for v, k in per.items():
             cands = sorted(set(pools[v]))
@@ -249,9 +261,9 @@ class Gen:
         if self.split != "test":
             return
         for item in self.letters.get("items", []):
-            ndcs = [self.T.by_norm_ndc.get(x) for x in item["ndcs"]]
+            ndcs = [self.T.by_norm_ndc.get(norm_ndc(x)) for x in item["ndcs"]]
             present = [p for p in ndcs if p]
-            site = self.T.site_by_duns.get(item["duns"])
+            site = self.T.site_by_duns.get(str(item["duns"]).zfill(9))
             if not present or not site:
                 self.log["X_skipped_missing"] += 1
                 continue
@@ -342,6 +354,24 @@ class Gen:
                 break
 
 
+def check_ids(qs, seed, n=10):
+    """The judge's 10-question check: in a seeded order, the first question of each pattern, then the next
+    ones in that order until there are n. Chosen from the data and the seed only, before any run."""
+    import hashlib
+    order = sorted(qs, key=lambda q: hashlib.sha256(f"{seed}|check|{q['id']}".encode()).hexdigest())
+    picked, seen = [], set()
+    for q in order:
+        if q["pattern"] not in seen:
+            picked.append(q["id"])
+            seen.add(q["pattern"])
+    for q in order:
+        if len(picked) >= n:
+            break
+        if q["id"] not in picked:
+            picked.append(q["id"])
+    return picked[:n]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="data/csv")
@@ -364,6 +394,10 @@ def main(argv=None):
         report["splits"][split] = {"n": len(g.qs), "by_pattern": Counter(q["pattern"] for q in g.qs),
                                    "log": dict(g.log), "clusters": len({q["cluster"] for q in g.qs})}
         print(split, len(g.qs), dict(Counter(q["pattern"] for q in g.qs)), dict(g.log))
+        if split == "test":
+            ids = check_ids(g.qs, a.seed)
+            json.dump(ids, open(os.path.join(a.out, "check_ids.json"), "w"), indent=1)
+            report["check_ids"] = ids
     json.dump(report, open(os.path.join(a.out, "generation_log.json"), "w"), indent=1, sort_keys=True, default=dict)
 
 

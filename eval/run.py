@@ -114,6 +114,9 @@ def main(argv=None):
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--billed-note", default="")
+    ap.add_argument("--order-seed", default=None,
+                    help="run questions in a fixed random order from this seed (sha256 of seed and id), so a cut-off "
+                         "run is a random subset; the seed is pre-registered")
     a = ap.parse_args(argv)
 
     spec = parse_model(a.model)
@@ -133,14 +136,27 @@ def main(argv=None):
             qs = [q for q in qs if q["id"] in want]
         arms = (a.arms or "C,D,E").split(",")
         run_id = a.run_id or f"{a.set}-{spec.model.replace('/', '_')}"
+    if a.order_seed:
+        qs = sorted(qs, key=lambda q: hashlib.sha256(f"{a.order_seed}|{q['id']}".encode()).hexdigest())
     run_dir = os.path.join("eval", "runs", run_id)
     os.makedirs(run_dir, exist_ok=True)
     store_sha = sha256_file(a.store)
     factory = ArmFactory(a.store, a.csv)
     meta = {"run_id": run_id, "set": "check" if a.check else a.set, "store": a.store, "store_sha256": store_sha,
             "model": spec.label, "options": spec.options, "arms": arms, "k": a.k, "questions": [q["id"] for q in qs],
-            "budgets": {x: BUDGET[x] for x in arms}, "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    json.dump(meta, open(os.path.join(run_dir, "meta.json"), "w"), indent=1)
+            "budgets": {x: BUDGET[x] for x in arms}, "order_seed": a.order_seed,
+            "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    mpath = os.path.join(run_dir, "meta.json")
+    if os.path.exists(mpath):                  # a resumed run keeps its first start and logs each invocation
+        old = json.load(open(mpath))
+        meta["started_utc"] = old.get("started_utc", meta["started_utc"])
+        meta["invocations"] = old.get("invocations", []) + [{"utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                                                             "model": spec.label}]
+        if old.get("store_sha256") and old["store_sha256"] != store_sha:
+            raise SystemExit(f"{run_id}: the store changed since this run started ({old['store_sha256'][:12]} vs {store_sha[:12]})")
+    else:
+        meta["invocations"] = [{"utc": meta["started_utc"], "model": spec.label}]
+    json.dump(meta, open(mpath, "w"), indent=1)
 
     jobs = queue.Queue()
     for k in range(1, a.k + 1):                 # run 1 of every question first, so a cut-off run still has run 1
