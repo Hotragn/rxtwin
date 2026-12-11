@@ -1,0 +1,300 @@
+# How RxTwin uses Relate 1.6.0
+
+RxTwin answers one question for a hospital buyer or their agent: if I buy this product as a backup, does it come from the same plant as what I buy now? The answer comes from one Relate graph of FDA labels, the factories they name, the companies that registered those factories, and plant events. This page lists each Relate 1.6.0 feature we use, why, and the command that shows it working. Every number here comes from a command on this page. The store measured is store v1.1 (11,689 nodes, 29,775 relationships, file SHA-256 starting `e857b5c0a777`).
+
+Versions, checked on this machine:
+
+```
+$ relate --version
+Relate v1.6.0
+$ .venv/bin/pip show relate-db | head -2
+Name: relate-db
+Version: 1.6.0
+$ grep '"version"' web/wasm/vendor/relate-wasm/package.json
+  "version": "1.6.0",
+```
+
+The browser engine reports the same version: `CALL dbms.components()` returns `Relate ["1.6.0"]` in Node and in headless Chrome (tests/test_tools_wasm_features.py).
+
+## 1. One store file, nine typed tools, three surfaces
+
+The graph lives in one file, `store/rxtwin.rl`, built by `relate import --graph-type` from the CSVs in data/csv (kg owns the build; `make store`). Every question is a Cypher template in one file, `rxtwin/templates.json`. The same template text runs:
+
+- from Python on the .rl file (relate-db), behind the CLI `python -m rxtwin` and our MCP server;
+- in the browser, in Relate WASM, on a graph rebuilt from a JSON export (section 8).
+
+The tools: `find_product`, `who_makes`, `check_backup_list` (and its one-pair alias `check_backup`), `check_against_event`, `plant_exposure`, `label_history`, `nearest_independent_source`, `outage_impact`, `plants_you_cant_lose`.
+
+Each result carries the template id (tool name plus the first 12 hex digits of the SHA-256 of its Cypher) and a hash of its rows, so a recorded answer can be rerun and compared.
+
+```
+$ make demo
+.venv/bin/python -m rxtwin check 0942-0641 --against-event helene-2024
+Verdict: SAME_PLANT
+This label names a plant the event hit. If you buy it as a backup, it goes down with that plant.
+On date: 2024-09-26
+  SHARED_SITE (both): (Product 0942-0641, ACD-A) -[MADE_AT label 22805f0d-ba58-41ea-b245-19980abcda22 v6, 2022-02-14 to now]-> (Site DUNS 059140764, Baxter Healthcare Corporation) <-[HIT]- (Event helene-2024, Hurricane Helene floods Baxter North Cove (Marion, NC))
+rows_sha256: 34e2d21f3633a61dab5156dcfabccf88af29c95af9549b5fcec9e94997232e9d  (check_against_event@e72b7a8d2664)
+real	0m0.287s
+```
+
+## 2. Verdicts come from Cypher, and a second implementation checks them
+
+The model never decides a verdict. Each template computes it (SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN, NOT_FOUND; FOUND or NONE_FOUND for the nearest source) and returns the path that justifies it.
+
+`rxtwin/reference.py` computes the same verdicts in plain Python straight from the CSVs, with no Relate involved. The tests compare the two:
+
+- On the 42-node fixture: every ordered pair of products on four dates, and every product for each other tool (tests/test_tools_fixture.py).
+- On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the factory status and event check for all 8,844 products, the exposure of all 842 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
+- A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` turns it on in the test): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 152.6 s.
+
+This cross-check found two real problems, both fixed: a product checked against itself returned NO_SHARED_SOURCE (one relationship cannot bind twice in a pattern, so the a = b case now has its own branch), and the Relate filter issue in section 4.
+
+```
+$ .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_real_store.py -q
+```
+
+## 3. Dated label edges
+
+A label names its factories, and labels change. Each `MADE_AT` edge is one label version naming one site, with `from` and `to` dates (the current version has `to = 9999-12-31`). A tool asks for the edges in force on a day `d` with `m.from <= d AND m.to > d`. The date defaults to the event's date when an event is named, else today.
+
+That is how the demo above picks label version 6 of set id 22805f0d for 2024-09-26: the same NDC sits on two set ids, and the store's edge for version 7 of ab19b011 starts on 2025-11-26.
+
+```
+$ .venv/bin/python -m rxtwin history 0942-0641
+```
+
+## 4. nearest_independent_source: a filtered shortest path
+
+The question: where else can I get this drug, from a factory that shares neither a site nor a registrant with mine, and is not a plant the event hit? We walk from the product to its drug, optionally one hop to a substitute drug (same ATC level 4 code), down to another product, and to a factory in force on the date. `ALL SHORTEST` keeps every shortest such path to each factory, so the same drug (3 hops) wins over a substitute (4 hops) for any given factory.
+
+The exact query, from rxtwin/templates.json (template id `nearest_independent_source@30c23962013f`):
+
+```cypher
+OPTIONAL MATCH (x:Product) WHERE x.id IN $ndc
+WITH collect(x.id) AS found
+WITH [c IN $ndc WHERE c IN found][0] AS pid
+OPTIONAL MATCH (start:Product {id: pid})
+OPTIONAL MATCH (e:Event {id: $avoid_event})
+WITH start, e, CASE WHEN $on_date IS NOT NULL THEN date($on_date) WHEN e IS NOT NULL THEN e.date ELSE date($today) END AS d
+CALL (start, d) {
+  OPTIONAL MATCH (start)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d
+  RETURN collect(DISTINCT s.id) AS own_sites
+}
+CALL (e) {
+  OPTIONAL MATCH (e)-[:HIT]->(s:Site)
+  RETURN collect(DISTINCT s.id) AS event_sites
+}
+WITH start, e, d, own_sites, event_sites, own_sites + [x IN event_sites WHERE NOT x IN own_sites] AS avoid_sites
+CALL (avoid_sites) {
+  OPTIONAL MATCH (s:Site)-[:REGISTERED_BY]->(g:Registrant) WHERE s.id IN avoid_sites
+  RETURN collect(DISTINCT g.id) AS avoid_regs
+}
+CALL (d, avoid_sites, avoid_regs) {
+  OPTIONAL MATCH (bs:Site) WHERE bs.id IN avoid_sites
+  WITH d, avoid_regs, collect(bs) AS by_site
+  OPTIONAL MATCH (g:Registrant)<-[:REGISTERED_BY]-(bs:Site) WHERE g.id IN avoid_regs
+  WITH d, by_site, collect(bs) AS by_reg
+  UNWIND by_site + by_reg AS bs
+  MATCH (bs)<-[mb:MADE_AT]-(b:Product) WHERE mb.from <= d AND mb.to > d
+  RETURN collect(DISTINCT b.id) AS blocked
+}
+OPTIONAL MATCH path = ALL SHORTEST (start)-[:IS]->(:Drug)-[:SUBSTITUTE]-{0,1}(:Drug)<-[:IS]-(q:Product WHERE q <> start AND NOT q.id IN blocked)-[m:MADE_AT WHERE m.from <= d AND m.to > d]->(s:Site)
+WITH start, e, d, avoid_sites, avoid_regs, own_sites, path, q, m, s
+ORDER BY q.id, s.id, m.from DESC, m.setid
+WITH start, e, d, avoid_sites, avoid_regs, own_sites, q, s, collect(path)[0] AS path
+OPTIONAL MATCH (lq:Labeler)-[:LABELS]->(q)
+OPTIONAL MATCH (s)-[:REGISTERED_BY]->(gs:Registrant)
+WITH start, e, d, avoid_sites, avoid_regs, own_sites, path, q, s, lq, gs,
+     CASE WHEN start IS NULL OR ($avoid_event IS NOT NULL AND e IS NULL) THEN 'NOT_FOUND' WHEN size(own_sites) = 0 THEN 'UNKNOWN' END AS early
+WITH start, e, d, avoid_sites, avoid_regs, early, collect(CASE WHEN early IS NULL AND path IS NOT NULL THEN {path: path, q: q, s: s, lq: lq, gs: gs} END) AS found
+WITH start, e, d, avoid_sites, avoid_regs, coalesce(early, CASE WHEN size(found) > 0 THEN 'FOUND' ELSE 'NONE_FOUND' END) AS verdict, found
+UNWIND CASE WHEN verdict = 'FOUND' THEN found ELSE [null] END AS f
+WITH start, e, d, avoid_sites, avoid_regs, verdict, f
+ORDER BY length(f.path), f.q.id, f.s.id
+LIMIT $limit
+RETURN start.id AS ndc, toString(d) AS on_date, e.id AS avoid_event, avoid_sites, avoid_regs AS avoid_registrants, verdict,
+       f.q.id AS candidate_ndc, f.q.name AS candidate_name, f.lq.name AS candidate_labeler,
+       f.s.duns AS site_duns, f.s.name AS site_name, f.gs.name AS registrant,
+       CASE WHEN f IS NULL THEN null ELSE length(f.path) END AS hops,
+       CASE WHEN f IS NULL THEN null ELSE length(f.path) = 3 END AS same_drug,
+       CASE WHEN f IS NULL THEN [] ELSE [n IN nodes(f.path) | {label: labels(n)[0], key: n.id, name: n.name}] END AS nodes,
+       CASE WHEN f IS NULL THEN [] ELSE [r IN relationships(f.path) | {type: type(r), from: toString(r.from), to: toString(r.to), setid: r.setid, version: r.version}] END AS rels
+```
+
+Both filters sit inside the pattern, so they apply during the search: the date test on the `MADE_AT` edge, and the blocked list on `q`. A path to a blocked product never wins, so a longer path to an allowed one comes back instead. One row comes back per candidate and factory, with the newest label in force as the evidence; without that step, a product on three set ids that name the same factory filled three rows and pushed real candidates past the row limit.
+
+On the opening case:
+
+```
+$ .venv/bin/python -m rxtwin nearest 0942-0641 --avoid-event helene-2024
+Verdict: FOUND
+On date: 2024-09-26. Avoided plants: S059140764. Avoided registrants: R005083209.
+  3 hops: (Product 0942-0641, ACD-A) -[IS]-> (Drug CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ, ...) <-[IS]- (Product 0942-9001, ACD Blood-Pack Units (PL 146 PLASTIC)) -[MADE_AT label ba894daa-688e-4a9e-bd74-e71797f951bb v9, 2022-04-28 to now]-> (Site DUNS 091164590, Fenwal International, Inc.)  [Fenwal, Inc.]
+  3 hops: (Product 0942-0641, ACD-A) -[IS]-> (Drug ...) <-[IS]- (Product 14537-820, Anticoagulant Citrate Dextrose (ACD-A)) -[MADE_AT label 0130d7c8-d067-4528-beb7-166559c33be9 v1, 2023-08-02 to 2025-01-24]-> (Site DUNS 233649834, Terumo BCT, Ltd.)  [Terumo BCT, Ltd]
+rows_sha256: 62396fc96375805f50deb50ef37264616d8c994ffdb0075f4d44494f667497ce  (nearest_independent_source@30c23962013f)
+```
+
+(Drug names shortened here; the command prints them in full.)
+
+### PROFILE and timings
+
+`python -m rxtwin.profile` runs the template once under `PROFILE`, prints Relate's operator tree, then times 50 plain runs through the same `Tools.run` the CLI and MCP server use:
+
+```
+$ .venv/bin/python -m rxtwin.profile nearest_independent_source '{"ndc": "0942-0641", "avoid_event": "helene-2024"}' --today 2026-12-10
+PROFILE nearest_independent_source {"ndc": "0942-0641", "avoid_event": "helene-2024"}: 2 rows, 5.38 ms under PROFILE
+operator                                        rows  own ms  details
+ProduceResults                                     2   0.141  16 item(s)
+ Projection                                        2   0.044  7 item(s), ordered, limit
+  Unwind                                           2   0.004  AS f
+   Projection                                      1   0.019  7 item(s)
+    EagerAggregation                               1    0.02  7 item(s), keys: start, e, d, avoid_sites, avoid_regs, early, aggregation
+     Projection                                    2   0.071  12 item(s)
+      Optional(Expand)                             2   0.016  (s)-[:REGISTERED_BY]->(gs:Registrant), optional, strategy: Walker
+       Optional(Expand)                            2   0.037  (q)<-[:LABELS]-(lq:Labeler), optional, strategy: Walker
+        EagerAggregation                           2   0.057  9 item(s), keys: start, e, d, avoid_sites, avoid_regs, own_sites, q, s, aggregat
+         Projection                                2   0.017  10 item(s), ordered
+          Optional(Expand)                         2    0.17  path = (start)-[:IS]->(:Drug)-[:SUBSTITUTE*0..1]-(:Drug)<-[:IS]-(q:Product)-[m:M
+           CallSubquery                            1   0.869
+            CallSubquery                           1    0.55
+             Projection                            1   0.043  6 item(s)
+              CallSubquery                         1   0.026
+               CallSubquery                        1   0.131
+                Projection                         1   0.004  3 item(s)
+                 Optional(NodeIndexSeek)           1   0.017  RANGE INDEX e:Event(id) WHERE id = $avoid_event, optional, strategy: Walker
+                  Optional(NodeByLabelSeek)        1   0.048  RANGE INDEX start:Product(id), optional, strategy: Walker
+                   Projection                      1   0.013  1 item(s)
+                    EagerAggregation               1   0.021  1 item(s), aggregation
+                     Optional(NodeByLabelSeek)     1   0.159  RANGE INDEX x:Product(id), optional, WHERE filter, strategy: Walker
+notifications: EstimationMiss, UnknownPropertyKeyWarning x5
+50 runs through Tools.run: median 3.6 ms, p95 4.08 ms, max 4.45 ms
+```
+
+Timings change from run to run; the CTO's rerun of the same command measured a 3.76 ms median. The first version of the `blocked` step (commit 077b25e) read every `MADE_AT` edge. Timed on the same store v1.1, plain runs, that version had a median of 11.01 ms for this call (50 runs) and 269 ms for `outage_impact` on Helene (10 runs); the current one, which seeks the avoided sites through the id index, 3.39 ms and 159 ms.
+
+About the notifications. `UnknownPropertyKeyWarning` (five of them, for `gs`, `lq`, `path`, `q` and `s`) appears under `EXPLAIN` and `PROFILE` only; a plain run returns no notifications. These are keys of the map `f`, read as `f.q`, `f.s` and so on, not store properties: the planner cannot tell a map key from a property at plan time. They change nothing in the result. `EstimationMiss` says the planner's row estimate was ten times or more above the actual rows on one operator; it is a planner note, not an error.
+
+### A Relate 1.6.0 issue we found and work around
+
+Relate's patterns reference says a condition inside the pattern is applied "during the search, under every selector". In 1.6.0 that holds for a plain predicate on a node, but not when the node predicate holds a subquery with its own `WHERE` (`EXISTS { ... WHERE ... }`, `COUNT { ... WHERE ... }`, or a pattern comprehension with `WHERE`). Then the shortest path is selected first and the predicate drops it afterwards, so a valid longer path is lost. Our first version wrote the "not made at an avoided plant" test as such a subquery, and the cross-check caught it on product 43598-392: the nearest product at one factory was itself blocked, and the four-hop alternatives at that factory disappeared.
+
+The fix is the `blocked` list computed in its own `CALL` and tested with the plain `NOT q.id IN blocked`. The same behaviour shows in Relate WASM 1.6.0. A 6-node repro is in docs/upstream/relate_shortest_subquery_predicate.py, a draft issue in docs/upstream/relate-shortest-subquery-predicate.md (not filed: filing is public and waits for Hotragn's approval), and tests/test_relate_engine_shortest.py pins the behaviour, so a Relate upgrade that fixes it shows up as a failing test.
+
+```
+$ .venv/bin/python docs/upstream/relate_shortest_subquery_predicate.py
+plain list test      [['a', 'h', 'far', 't']]
+pattern predicate    [['a', 'h', 'far', 't']]
+EXISTS with WHERE    []
+COUNT with WHERE     []
+```
+
+## 5. The canonical row hash
+
+`rows_sha256` is the SHA-256 of the rows serialised as `json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")`, as CONTRACT section 8 sets. `rxtwin/tools.py` (`canonical_json`, `rows_sha256`) and `web/wasm/tools.js` (`canonicalJson`, `sha256Hex`) implement it; tests/test_tools_fixture.py recomputes it from the rows with exactly that call, and the parity tests in section 8 compare the Python and JavaScript hashes on every call.
+
+## 6. Free-form Cypher behind a guard
+
+Questions no tool covers go through `rxtwin/guard.py` (the MCP tool `read_cypher`):
+
+1. `Connection.classify(statement, params)` asks Relate what the statement would do without running it. Anything but `r` is refused with the query type and a reason.
+2. The store is opened with `read_only=True`, so a write that got past step 1 would still fail.
+3. `Connection.statement_timeout` bounds each statement (5 s by default), and results are capped at 200 rows with `truncated` set.
+
+What Relate 1.6.0 classifies, as the tests check it: `CREATE` and `DETACH DELETE` are `w`; `SET`, `MERGE`, `LOAD CSV`, a writing `CALL` subquery and `FOREACH (... | SET ...)` are `rw`; `FOREACH (... | CREATE ...)` and `CALL db.createLabel` are `w`; `CREATE INDEX` and `DROP CONSTRAINT` are `s`; a read-only `CALL` subquery is `r`. Two statements in one string fail to parse. The store file's SHA-256 is unchanged after the refused statements.
+
+```
+$ .venv/bin/python -m pytest tests/test_tools_guard.py -q
+```
+
+## 7. Two MCP surfaces
+
+**Typed tools** (`rxtwin/mcp_server.py`, built on the official `mcp` Python SDK): 11 tools, all marked read-only: the nine typed tools, the `check_backup` alias, and `read_cypher` through the guard. After `make setup` (which installs rxtwin editable), from the repo root:
+
+```
+claude mcp add rxtwin -- "$PWD/.venv/bin/python" -m rxtwin serve-mcp --store "$PWD/store/rxtwin.rl"
+```
+
+tests/test_tools_mcp.py starts that exact command from another folder with no `PYTHONPATH`, lists the tools over a real stdio client, checks the rows equal the Python tools' rows, and checks the server exits with no panic when stdin closes. `claude mcp get` on it printed `Status: ✔ Connected` (registered in a scratch folder, then removed).
+
+relate-db 1.6.0 panics at interpreter exit if a connection opened on a worker thread is left open. The server closes its connection on its owner thread before exit. Repro and draft issue: docs/upstream/relate-db-teardown-panic.md (not filed).
+
+**Relate's own server**, for free-form reads: `relate serve --read-only` with `--mcp stdio` or `--mcp PORT`. It offers `read_cypher` and `get_schema`, reports `relate-mcp 1.6.0`, and has no `write_cypher` when read-only.
+
+```
+claude mcp add rxtwin-cypher -- relate serve --database "$PWD/store/rxtwin.rl" --read-only --mcp stdio
+```
+
+Over HTTP, with basic auth:
+
+```
+relate serve --database store/rxtwin.rl --read-only --mcp 8766 --auth judge:check
+claude mcp add --transport http rxtwin-cypher-http http://127.0.0.1:8766/ --header "Authorization: Basic $(printf 'judge:check' | base64)"
+```
+
+`claude mcp get` printed `Status: ✔ Connected` for the HTTP line with the header, and `Failed to connect` without it. tests/test_tools_relate_serve.py runs both transports with a real client: tool list, a read, a `CREATE` refused, and HTTP 401 without credentials. (Pick a free port: 8766 is an example.)
+
+## 8. The browser: Relate WASM
+
+The judge page runs the same templates in Relate WASM in a module worker (`web/wasm/worker.js`, page API `web/wasm/rxtwin.js`: `init`, `runTool`, `whatIf`, `readCypher`). WASM cannot open a .rl file, so `python -m rxtwin export-json web/data/graph.json` (`make web-data`) writes the graph as build steps: one Cypher statement per batch of up to 2,000 rows, dates as ISO strings turned back into dates by the statement. Python rebuilds the same steps in memory, and a test checks the rebuild equals the store node for node and edge for edge.
+
+On store v1.1:
+
+| Measure | Value | Command |
+| --- | --- | --- |
+| Export size | 6,879,709 bytes (763,985 gzipped) | `python -m rxtwin export-json OUT; gzip -9 -c OUT \| wc -c` |
+| Build steps | 40 | same |
+| Rebuild in headless Chrome (module worker) | 4,263 ms build, 149 ms download from localhost | `pytest tests/test_tools_real_store.py -s` (line `REAL_STORE_BROWSER`) |
+| Rebuild in Node | 4,454 ms | `node tests/wasm/run_tools.mjs OUT empty.json` |
+| Rebuild in Python, in memory | 2.9 s | `rebuild_in_memory(OUT)` |
+
+**Parity.** tests/test_tools_wasm.py (fixture) and tests/test_tools_real_store.py (real store, 257 calls: every tool, both events, 2,000 pair checks) run each call in Python on the .rl file, in Node WASM and in a headless Chrome module worker, and require the same envelope and the same `rows_sha256`. They also check the what-if result equals the Python version and that the guard refuses the same statements.
+
+**Features the docs list as missing.** The WebAssembly API reference has a "Not in this build" table that says there is no statement timeout ("None; a page that runs the engine in a worker ends a statement with `worker.terminate()`"), no explicit transactions ("Each statement commits on its own"), and gives the version as `1.2.0`. In @relate/relate-wasm 1.6.0 all of these work. tests/test_tools_wasm_features.py checks, in Node and in headless Chrome 156:
+
+- `execute(q, null, {readOnly: true})` refuses a `CREATE` with `semantic error: AccessMode: Writing in read access mode not allowed` and writes nothing. The refusal comes back as an error envelope, not an exception, so the code checks `error` on every envelope.
+- `setStatementTimeout(200)` cancels a read that runs about 32 s without it, with `query timed out after 200ms`, about 0.3 s in; `setStatementTimeout(0)` clears it.
+- `begin()` then `rollback()` leaves no trace; `begin()` then `commit()` keeps the write.
+- `classify(q)` returns `queryType` `r`, `w`, `rw` or `s` and runs nothing.
+- `dbms.components()` reports `Relate ["1.6.0"]`.
+
+**What-if outage.** `whatIf` takes a plant offline on a date inside a transaction (create an `Event`, add a `HIT` edge), reruns `outage_impact`, `plants_you_cant_lose` and `nearest_independent_source`, then rolls back. In Python the same runs on a throwaway in-memory copy, so the committed store is never opened for writing:
+
+```
+$ .venv/bin/python -m rxtwin whatif 059140764 --date 2024-09-26
+What if plant 059140764 went offline on 2024-09-26 (rolled back afterwards):
+14 products name it as a factory. 0 have no independent source.
+```
+
+## 9. Agent features of the Relate CLI
+
+**Agent mode.** For an agent that runs `relate` directly, `--agent-mode` (on by default under a detected agent harness) prints TOON and caps rows:
+
+```
+$ relate --database store/rxtwin.rl --read-only --agent-mode "MATCH (p:Product) RETURN p.id AS ndc ORDER BY ndc"
+warning: result truncated to 100 rows (the statement returned 8844); pass --max-rows 0 for all rows, or page with SKIP/LIMIT
+rows[100]{ndc}:
+...
+rowCap:
+  {"kept":100,"total":8844}
+```
+
+Our own CLI does not imitate it: an agent should call the typed tools (MCP, or `python -m rxtwin ... --json`), whose results are already small and carry their own limits (`limit`, at most 500 pairs per call).
+
+**relate skill.** `relate skill install --agent claude-code` copies Relate's general skill bundle into `~/.claude/skills/relate`. Installed into a scratch `HOME` (so the real one is untouched), the 1.6.0 binary wrote `SKILL.md`, 18 reference files and a marker file. It is about Relate in general. For this store we ship a project skill, `rxtwin/skill/SKILL.md`: which tool answers which question, the graph's shape, the date rule, and six read-only Cypher examples. tests/test_tools_skill.py runs every example through the guard on the store (each must classify `r` and return rows) and checks every tool it names exists. To use it in Claude Code, copy it to `.claude/skills/rxtwin-store/SKILL.md`. We have not measured whether either skill improves an agent's answers; that needs an eval run (not checked).
+
+**relate run and extensions.** `relate run <name>` runs an installed command-kind extension that emits rows for the host to import into a store. That is an ingest path. Our ingest is a Python pipeline that writes CSVs for `relate import --graph-type`, and every RxTwin read opens the store read-only, so we did not build an extension. (Decision from the 1.6.0 help text; we did not build one to test.)
+
+## 10. Reproduce
+
+```
+make setup
+make demo
+make verify          # live openFDA and DailyMed recheck of the Fenwal path; responses go to a temp folder unless --save
+.venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_guard.py tests/test_tools_mcp.py \
+  tests/test_tools_wasm.py tests/test_tools_wasm_features.py tests/test_tools_real_store.py \
+  tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_relate_engine_shortest.py -q
+RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -k nearest   # the full sweep, a few minutes
+```
+
+The Node and Chrome tests need `npm install` in tests/wasm and a Chrome binary; they skip without them.

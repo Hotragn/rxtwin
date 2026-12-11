@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import atexit
+import threading
 import concurrent.futures
 import json
 from pathlib import Path
@@ -60,7 +61,14 @@ def build_server(store: str | Path | None = None) -> MCPServer:
             owner.shutdown(wait=True)
 
     owner.submit(_open).result()
-    atexit.register(shutdown)
+    # Close before concurrent.futures stops its worker threads at exit. Plain atexit callbacks run after
+    # that, when the owner thread can no longer take work. threading._register_atexit callbacks run in
+    # reverse order of registration, so this one runs before the executor's own.
+    register = getattr(threading, "_register_atexit", None)
+    if register is not None:
+        register(shutdown)
+    else:
+        atexit.register(shutdown)
 
     async def on_owner(fn, *args):
         def call():

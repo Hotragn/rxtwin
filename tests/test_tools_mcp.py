@@ -80,3 +80,16 @@ def test_server_exits_cleanly_when_stdin_closes(store, tmp_path):
     assert "panicked" not in proc.stderr
     assert "Traceback" not in proc.stderr
     assert proc.returncode == 0
+
+
+def test_library_use_exits_cleanly(store, tmp_path):
+    """build_server used from other code, never served: the connection still closes before exit."""
+    import subprocess
+    code = ("import anyio\nfrom rxtwin.mcp_server import build_server\n"
+            f"s = build_server({str(store)!r})\n"
+            "async def m():\n    print(len(await s.list_tools()))\n"
+            "anyio.run(m)\n")
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, cwd=tmp_path)
+    assert proc.stdout.strip() == "11"
+    assert "panicked" not in proc.stderr and "Traceback" not in proc.stderr, proc.stderr
+    assert proc.returncode == 0
