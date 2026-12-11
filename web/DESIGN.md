@@ -44,3 +44,17 @@ No build step and no framework. Pages are plain HTML with ES modules, so `python
 - **No CDN, no trackers, no remote fonts.** Everything the page needs is in `web/`.
 - **Copy.** Follow `docs/STYLE.md`: plain sentences, the plant named by DUNS, dates in full, no em or en dashes. Research checks every line in `docs/site_copy.md`.
 - **Responsive.** Every page works at 390 px with no sideways scroll. Grids fall to one column, and the path diagram turns vertical.
+
+## Component libraries (Friday redesign)
+
+Hotragn asked us to use an established library where it helps. On the site pages it doesn't yet: the controls on `/` are one search field, buttons, links and the native `<details>` disclosure, and `<dialog>` covers the one drawer on /case/. Open Props would duplicate `css/tokens.css`, and a web component library would add a runtime for controls the browser already provides, each with its own keyboard and screen reader behaviour. If /app/ vendors one (for example Web Awesome for its segmented control), it goes in `web/vendor/<name>/` with the version pinned, its licence beside it and a line in THIRD_PARTY_NOTICES.md, the way Lenis is vendored.
+
+## The story page, `/` (Friday redesign)
+
+Four screens, separated by space (`--section`, 64 px on phones to 128 px on desktop), not by rules:
+1. The problem at scale: the display line, one sentence, the idea drawn once, and four numbers from `web/data/scale.json`, computed again in the tab with `shared_plant_scale`.
+2. Two disruptions with equal weight: North Cove and Rocky Mount, each a raised card with the labels naming the plant that day and one buyer's check (verdict, one sentence, one path).
+3. One search box for any drug, NDC or plant DUNS, with the three presets as chips.
+4. How it works in three steps, the results from `results.json`, and three links for judges.
+
+Proof stays on demand: every hash, template id and command sits behind "How this was answered". The long worked example (the label close-up, the agent run, the buyer tools, Rocky Mount in detail) is on `/case/`, unchanged, driven by `js/main.js`.
