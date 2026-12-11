@@ -1,0 +1,13 @@
+# docker compose up   then open http://localhost:8000
+services:
+  rxtwin:
+    build: .
+    image: rxtwin:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true          # the container filesystem is read-only; only /tmp is writable
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

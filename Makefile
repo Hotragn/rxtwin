@@ -2,7 +2,10 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: setup demo test store data verify mcp web web-data eval-check replay numbers
+.PHONY: relate setup demo test store data verify mcp web web-data eval-check replay numbers
+
+relate:           ## install Relate 1.6.0 to ~/.local/bin, after checking its signature and SHA-256
+	bash scripts/install-relate.sh
 
 setup:            ## create the venv and install pinned Python packages
 	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && .venv/bin/pip install -q --no-deps -e .
