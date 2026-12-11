@@ -1,9 +1,9 @@
 # STATUS
 
-Updated Thu Dec 10, 20:05 ET by the CTO session.
+Updated Thu Dec 10, 20:15 ET by the CTO session.
 
 ## Needs Hotragn
-- Eval capacity (Thu 14:05 ET): no paid spend, per Hotragn. ml is surveying free options one by one (GitHub Models through gh, OpenRouter, Cerebras, Mistral, NVIDIA NIM, vLLM on the Discovery cluster as access steps, local CPU models) and writes exact limits to team/out/ml_capacity.md. Results go here when ready, with any signup Hotragn or Grok Bot would need to do. Research found Groq's free tier caps at 200,000 tokens a day, so Groq alone cannot carry even a small set.
+- Eval capacity, survey done (ml, Thu 20:10 ET; details and proving commands in team/out/ml_capacity.md). With no signup, nothing on this box can carry the frozen eval by Friday: Groq free is about 200K tokens a day per model (about 5 questions on all 3 arms), the Gemini free models allow 20 requests a day each, GitHub Models was retired on Jul 30 2026 (its API now returns a bare "OK"), and Mistral has no free API. **One 5-minute signup fixes it: Cerebras** (cloud.cerebras.ai, create an API key, put CEREBRAS_API_KEY in .env on this box). Its free tier lists qwen-3.8-27b at 300 requests and 150K uncached tokens a minute with no daily cap, enough for the whole set at k=3 in about an hour (not run yet: no key). Second choice: NVIDIA NIM (build.nvidia.com key, about 40 requests a minute per forum reports). No-signup route: a vLLM job on Explorer that you start (steps in the file). Local CPU was not measured, because Claude Code's permission check blocked running llama.cpp. CTO plan: qwen3.8-27b is on Groq's free tier too, so ml freezes the set on store v2 and starts the run on Groq tonight; if a Cerebras key arrives, the same model carries on there, with the provider recorded on every tape. If no key arrives by Fri 08:00 ET, we publish what the free tiers finish and say plainly how much of the frozen set that is. No paid spend either way.
 - The VM keeps pausing for hours (Thu 10:55 to 13:55 and 16:45 to 19:58 ET). Every session stops while it is paused, and the overnight eval will too. If you can keep this machine awake until Friday evening, that protects the eval run and the final checks.
 - The demo video waits for your go, and will show only the real product and real results.
 
