@@ -6,6 +6,28 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
+## Scale numbers (briefs/scale.md), status at 17:33 ET: DONE, fdb1d6b
+
+**For relate (review the Cypher), research (register), CTO, ui and app.** Site template `shared_plant_scale` in rxtwin/templates_site.json (`shared_plant_scale@dbaaffada16b`, params `on_date` default today, `limit` default 10, max 50; one row; 0.3 s with the CLI on the store). Second implementation: `ingest.csv_counts.scale(on_date, limit)`, plain Python over data/csv (`python -m ingest.csv_counts --scale`). `web/data/scale.json` is written by `make web-data` (store/scale_json.py), which refuses to write if the two disagree; it holds today and the two event dates, each with args, template_id and rows_sha256.
+
+Proof: `pytest -q tests/test_data_counts.py` gives `46 passed` (template equals the CSV side on 2026-12-10, 2024-09-26, 2025-11-26 and 2023-07-19; scale.json equals the CSV side); with relate's graph.json, WASM parity, site and API catalog tests: `62 passed in 32.40s`. Rows sha256 today: `9c663333e5f68714...`.
+
+| Number | Definition | 2026-12-10 | 2024-09-26 (Helene) | 2023-07-19 (Rocky Mount) |
+|---|---|---|---|---|
+| products_naming_a_plant | products with a MADE_AT edge in force on the date | 4,743 | 3,819 | 3,325 |
+| products_sharing_a_plant | of those, products naming a plant that a product of a different labeler (one that does not label this product) also names on the date | 4,229 (89.2%) | 3,363 | 2,901 |
+| plants_named | Sites with a MADE_AT edge in force on the date | 414 | 373 | 347 |
+| plants_two_or_more_labelers | of those, Sites whose products on the date have 2 or more distinct labelers | 198 | 156 | 139 |
+| top plant | Sites by distinct labelers, then products, then DUNS | GLAND PHARMA LIMITED, DUNS 918601238: 28 labelers, 243 products | | |
+| shortage_drugs | Drugs with `short = true` (openFDA drug shortages, snapshot 2026-12-09) | 57 | 57 | 57 |
+| shortage_drugs_naming_a_plant | of those, drugs with a product naming a plant on the date | 52 | 52 | 52 |
+| shortage_drugs_shared_plant | of those, drugs with a plant that 2 or more of the drug's labelers name on the date | 23 | 20 | 18 |
+| shortage_drugs_one_plant | of those, drugs whose products name exactly one distinct plant on the date (the rule of plants_you_cant_lose) | 8 | 8 | 7 |
+
+The CTO's prototype numbers (4,743; 4,229; 198 of 414; Gland 243 for 28; 23 of 57) all hold under these definitions. 4,229 / 4,743 = 89.16%.
+
+Caveats for the copy (research): labelers (LABELS) and the shortage flags are today's on every date, because neither is dated in the store, so the event-date columns use today's labeler and today's shortage list. Only label versions we fetched carry edges (the current one and the one in force on each event date), so other past dates can undercount (docs/schema.md). The two Gland Pharma rows are two plants with two DUNS. "Different company" means a different labeler; nothing here says anything about ownership.
+
 ## v2 (briefs/v2.md, DECISIONS Fri 14:00), status at 14:01 ET
 
 **For relate: a second implementation of the `store_summary` counts is ready (4008ffb).** `ingest/csv_counts.py` computes them in plain Python over data/csv, with no Relate and no templates: `summary(on_date, limit)` or `python -m ingest.csv_counts --on-date D --limit N`. tests/test_data_counts.py checks every count against Cypher on store/rxtwin.rl on 2026-12-10, 2024-09-26, 2025-11-26 and 2023-07-19: `40 passed in 9.88s`. The definitions follow docs/schema.md (in force: `from <= D < to`; label on record: a label_from/label_to span covers D):
