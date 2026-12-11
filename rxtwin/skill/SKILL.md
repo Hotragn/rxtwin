@@ -1,6 +1,6 @@
 ---
 name: rxtwin-store
-description: Answer backup-source questions about US injectable drugs from the RxTwin Relate store (store/rxtwin.rl): which factory a product's label names on a date, whether two products share a plant, what a plant outage takes down, and the nearest independent source. Use it with the rxtwin MCP tools or with read-only Cypher against the store.
+description: Answer backup-source questions about US injectable drugs from the RxTwin Relate store (store/rxtwin.rl): which plant a product's label names on a date, whether two products share a plant, what a plant outage takes down, and the nearest independent source. Use it with the rxtwin MCP tools or with read-only Cypher against the store.
 ---
 
 # RxTwin store
@@ -9,13 +9,13 @@ The store is one Relate 1.6.0 file, `store/rxtwin.rl`, built from FDA labels (op
 
 ## Use the typed tools first
 
-The rxtwin MCP server (`python -m rxtwin serve-mcp --store store/rxtwin.rl`) has one tool per question. The verdicts (SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN, NOT_FOUND) are computed by Cypher in the tool. Never compute a verdict yourself from rows; call the tool and quote its verdict, its path and its rows_sha256.
+The rxtwin MCP server (`python -m rxtwin serve-mcp --store store/rxtwin.rl`) has one tool per question. The verdicts (`SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN`, `NOT_FOUND`) are computed by Cypher in the tool. Never compute a verdict yourself from rows; call the tool and quote its verdict, its path and its `rows_sha256`.
 
 | Question | Tool |
 | --- | --- |
 | Is this backup made at the same plant as what I buy now? | `check_backup` or `check_backup_list` |
 | Does this product depend on the plant an event hit? | `check_against_event` |
-| Which factory does the label name, on a date? | `who_makes` |
+| Which plant does the label name, on a date? | `who_makes` |
 | What else does this plant make? | `plant_exposure` |
 | Where else can I get this drug, from a plant that is not mine and not down? | `nearest_independent_source` |
 | What does an outage take down, and what is each product's nearest source? | `outage_impact` |
@@ -37,14 +37,14 @@ Use `read_cypher` (or `relate --database store/rxtwin.rl --read-only`) only for 
 
 - Product `id` is the NDC product code as the label prints it, such as `0942-0641`. `ndc54` holds the 5-4 form.
 - Site `id` is `S` plus the 9-digit DUNS (`S059140764`); `duns` holds the digits as a string, leading zeros kept. Registrant `id` is `R` plus the DUNS.
-- A `MADE_AT` edge is one label version naming a site with a manufacture operation. It is in force on day `d` when `m.from <= d AND m.to > d`. The current version has `to = date('9999-12-31')`. `OTHER_OP` edges are sites the label names for other operations, mostly analysis, API manufacture, relabeling and repacking. No tool treats them as the factory.
+- A `MADE_AT` edge is one label version naming a site with a manufacture operation. It is in force on day `d` when `m.from <= d AND m.to > d`. The current version has `to = date('9999-12-31')`. `OTHER_OP` edges are sites the label names for other operations, mostly analysis, API manufacture, relabeling and repacking. No tool treats them as the plant that makes the product.
 - Drug `id` is the active ingredients plus form, such as `CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ` for ACD-A. `SUBSTITUTE` links drugs that share an ATC level 4 code (`basis: 'ATC4'`, the code in `atc4`); it is a lead for a pharmacist, not a clinical equivalence.
 - Event ids: `helene-2024` (Baxter North Cove, 2024-09-26) and `rocky-mount-2023` (Pfizer Rocky Mount, 2023-07-19).
 - Registrant names that look like private people are masked (`masked: true`).
 
 ## Read-only Cypher that works on this store
 
-Which factory the label in force names, on a date:
+Which plant the label in force names, on a date:
 
 ```cypher
 MATCH (p:Product {id: '0942-0641'})-[m:MADE_AT]->(s:Site)
@@ -70,7 +70,7 @@ WHERE m.to = date('9999-12-31')
 RETURN l.name AS labeler, count(DISTINCT p) AS products ORDER BY products DESC
 ```
 
-Drugs whose current labels name exactly one factory:
+Drugs whose labels in force today name exactly one plant:
 
 ```cypher
 MATCH (d:Drug)<-[:IS]-(p:Product)-[m:MADE_AT]->(s:Site)
@@ -101,5 +101,5 @@ RETURN src.publisher AS publisher, src.date AS date, src.title AS title, src.url
 ## Rules
 
 - Always put the date in the query. A label edge with no date filter mixes label versions from different years.
-- A product with no `MADE_AT` edge in force has a label that names no factory for that date. Say UNKNOWN; never guess.
+- A product with no `MADE_AT` edge in force has a label that names no plant for that date. Say `UNKNOWN`; never guess.
 - Quote NDCs, DUNS numbers and set ids exactly as the rows give them.
