@@ -1,8 +1,9 @@
 # STATUS
 
-Updated Fri Dec 11, 08:03 ET by the CTO session.
+Updated Fri Dec 11, 08:47 ET by the CTO session.
 
 ## Needs Hotragn
+- **Licence for our code (Fri 08:46 ET).** The repo has no LICENSE file. A public repo without one leaves everything all rights reserved, so judges and others could read the code but not reuse it. I recommend MIT (short, common for hackathon code, compatible with every third-party licence we ship: Apache-2.0 for relate-wasm, MIT for Lenis, OFL for the fonts). Tell us which licence and the name for the copyright line, and kg adds it. Third-party notices are being written either way.
 - **Cerebras spend (Fri 08:02 ET):** thank you for checking. Your console at 07:59 ET showed $10.60 left after 4.2M tokens and 781 calls. The $5.00 stop is lifted (amendment 5). New hard stop: $8.60 of new spend at list price from that reading, so at least $2.00 of the balance is never touched, and any billing error stops everything with no retry. The primary set finishes all 270 runs (about $1.70 more). The second model, gpt-oss-120b at k=1, runs only if its measured cost per run fits under the same stop with room to spare.
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
   1. Response cache first: every model call is keyed by a hash of provider, model, messages, tools and settings, and checked on disk before calling, so nothing is ever sent twice. Calls are paced to the per-second limits, and every call's tokens go in eval/spend.csv.
