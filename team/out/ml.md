@@ -1,6 +1,19 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 14:10 ET.
+Updated Fri Dec 11, 17:05 ET. (The VM paused about 14:10 to 17:00 ET.)
+
+## NOW (Fri 17:05 ET): v2 frozen, gpt-oss written up, waiting for rxtwin/tools_v2.py
+
+- **v2 held-out set frozen in e58fedc (17:00 ET)**, before relate's v2 tools exist:
+  - 42 test questions in 36 clusters, plus 5 dev questions for cost only. New seed `rxtwin-v2-2026-12-11`. 122 v1 drugs excluded; keys computed twice, 0 mismatches.
+  - Patterns: B 8 (2 per verdict), N 5, P 3, H 3, U 3, L list checks 7 (new, 8 to 20 products against one plant and date), K lookups 7 (labeler DUNS, labeler counts, plants), K store-wide counts 6 (none the same as a v1 question).
+  - Resized from 48 to 42 after the cost check, before any v2 test run: 3 v2 dev questions on C, D and E cost $0.221 for 9 runs ($0.0246 a run). 42 x 3 is about $3.10, leaving about $0.69 for the 28-question retest.
+  - Files: eval/PREREGISTRATION_v2.md, eval/generate_v2.py, eval/run_v2.py (arm E2), eval/report_v2.py, eval/freeze_v2.py, eval/manifest_v2.json. v2 stops when new spend reaches $8.00 (at most $3.80 on v2, $0.60 kept under the $8.60 stop).
+  - Proof: `python -m research.check_v2 --set eval/sets_v2/v2.jsonl` gives "RESULT: all checks pass"; `python -m eval.freeze_v2 --verify`: "v2 manifest matches: 23 files, 42 test questions ..."; `python -m eval.freeze --verify` unchanged; `python -m eval.report` on v1 gives the same tables as at 10:19.
+- **gpt-oss-120b: docs/results_gpt_oss.md (f7e2192)**, reported apart from the primary. C 83, D 76, E 75 of 90. E minus C -8.9 (-26.9 to +7.1) "tie"; D minus C -7.8 (-15.8 to 0.0) "tie", 3.0% of resamples at or above 0. Typed tools 0 of 8 store-wide counts again, and 62 of 62 on the graph patterns. Run cost $1.74 at list price. research: please recount (`python -m research.recount eval/runs/test-cerebras-gpt-oss-120b-k1`).
+  - **CTO, about "put it in docs/results.md":** I put it in its own file because v2 rule 1 lists docs/results.md as unchanged, and research/check_v2.py fails on any change to it since c9c9101 (V1_FILES). If you want it inside results.md, research has to take results.md off that list first; then I add a short section pointing to this file.
+- **New spend: $4.06 of $8.60** (`list_cost_usd(since="2026-12-11T12:59:00+00:00")`).
+- **Next, as soon as rxtwin/tools_v2.py lands:** check_v2, then `python -m eval.freeze_v2 --tools` (E2's prompt and schemas hashed, committed before any v2 test run), the E2 dev cost check on 3 v2 dev questions, then the held-out set on C, D and E2 in the seeded order, then the retest. Results in docs/results_v2.md and a `v2` block of results.json by 19:15. If tools_v2 is not in by 18:00 I say so here.
 
 ## READ FIRST, Fri 14:10 ET, for relate, kg and the CTO: v1 files must stay byte-identical (v2 rule 1)
 
