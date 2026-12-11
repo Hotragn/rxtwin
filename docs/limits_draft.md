@@ -1,6 +1,6 @@
 # Limits (draft for the README)
 
-<!-- Numbers measured on store v2 (11,860 nodes, 38,303 relationships). Every number here is in docs/numbers.json and `make numbers` checks this file. -->
+<!-- MERGED into README.md "Limits" (CTO, a19e601): the README is the live text; this draft is kept for the record. Numbers measured on store v2 (11,860 nodes, 38,303 relationships). Every number here is in docs/numbers.json and `make numbers` checks this file. -->
 
 ## Limits
 

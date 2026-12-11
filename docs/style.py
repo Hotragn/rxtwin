@@ -1,0 +1,172 @@
+"""The writing check for every shipped file (docs/STYLE.md).
+
+    python -m docs.style            # list every finding; exit 1 on a dash, a banned word or a wrong spelling
+    python -m docs.style --strict   # also exit 1 on terminology findings (TERM: plant, label in force, dates)
+    python -m docs.style --summary  # counts per file
+
+It looks for three things a script can see: dash characters (em, en and the other Unicode dashes),
+the banned words in docs/STYLE.md, and spellings the sheet replaces (for example "Rx Twin").
+Text inside quotation marks is skipped, because a quote from an outside document stays word for word,
+and so are code blocks and inline code, which show real commands and output.
+Owner: research.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Shipped text: what a judge, a buyer or a reader of the repo sees.
+INCLUDE = ["README.md", "docs/*.md", "docs/upstream/*.md", "eval/*.md", "data/SOURCES.md",
+           "rxtwin/skill/*.md", "web/*.md", "web/**/*.html", "web/data/*.json", "web/data/sample/tape-*.json",
+           "web/js/**/*.js", "web/wasm/*.js", "web/css/**/*.css", "rxtwin/**/*.py"]
+EXCLUDE_DIRS = ("web/vendor/", "web/wasm/vendor/", "node_modules/")
+EXCLUDE_FILES = {"web/data/graph.json", "web/data/results.json", "web/data/manifest.json"}
+# Files hashed into the eval's frozen manifest (eval/manifest.json). They cannot change until the
+# eval ends, so their findings are reported as frozen, not as failures.
+FROZEN = {"eval/PREREGISTRATION.md"}
+
+DASHES = {"‐": "hyphen (U+2010)", "‑": "non-breaking hyphen", "‒": "figure dash",
+          "–": "en dash", "—": "em dash", "―": "horizontal bar", "−": "minus sign"}
+
+# Hype and self-praise (Hotragn, CTO Fri 02:00 ET) and AI filler (CLAUDE.md). Whole words, any case.
+BANNED = [
+    "powerful", "seamless", "seamlessly", "robust", "robustly", "cutting-edge", "cutting edge",
+    "revolutionary", "revolutionize", "revolutionizes", "blazing", "blazingly", "effortless", "effortlessly",
+    "game-changing", "game changer", "game-changer", "unlock", "unlocks", "unlocking", "leverage",
+    "leverages", "leveraging", "we're proud", "we are proud", "proud to", "delve", "delves", "crucial",
+    "showcase", "showcases", "state-of-the-art", "state of the art", "best-in-class", "world-class",
+    "next-generation", "next-gen", "groundbreaking", "unparalleled", "unmatched", "supercharge",
+    "elevate", "elevates", "empower", "empowers", "innovative", "lightning-fast", "magical", "stunning",
+    "incredible", "amazing", "tapestry", "synergy", "holistic", "streamline", "streamlines",
+    "effortlessly", "a testament to",
+]
+# One spelling per thing (docs/STYLE.md). Pattern, then what to write instead.
+SPELLINGS = [
+    (r"\bRx ?twin\b(?<!RxTwin)", "RxTwin"),
+    (r"\bRX[Tt]win\b", "RxTwin"),
+    (r"\bset[-_]?ID\b|\bsetID\b|\bSet ID\b|\bset-id\b", "set id (in prose)"),
+    (r"\bin-force\b", "in force"),
+]
+
+# Words and dates in prose (Markdown, HTML text, JSON copy), not in code. Pattern, then the fix.
+TERMS = [
+    (r"(?i)\bfactor(?:y|ies)\b(?! line)", "plant (STYLE: one word per thing)"),
+    (r"(?i)\bfacilit(?:y|ies)\b", "plant"),
+    (r"(?i)\bcurrent labels?\b", "the label in force today"),
+    (r"\bsetids?\b", "set id"),
+    (r"\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? \d{1,2}, \d{4}\b", "the month in full (September 26, 2024)"),
+]
+# Verdict codes outside code font, in Markdown only (the page styles its stamps itself).
+VERDICT = re.compile(r"(?<![`\w])(SAME_PLANT|SAME_REGISTRANT|NO_SHARED_SOURCE|NOT_FOUND|NONE_FOUND)(?![`\w])")
+PROSE = (".md", ".html", ".json")
+# Proper names that contain a banned word, and the files that define the rules.
+ALLOW = ["#288 UNLOCK"]
+RULE_FILES = {"docs/STYLE.md"}
+
+WORD = re.compile(r"(?i)(?<![\w-])(" + "|".join(re.escape(w) for w in sorted(BANNED, key=len, reverse=True))
+                  + r")(?![\w-])")
+
+
+def files() -> list[Path]:
+    seen: dict[str, Path] = {}
+    for pat in INCLUDE:
+        for p in sorted(ROOT.glob(pat)):
+            rel = p.relative_to(ROOT).as_posix()
+            if p.is_file() and not rel.startswith(EXCLUDE_DIRS) and "/node_modules/" not in rel \
+                    and rel not in EXCLUDE_FILES and "__pycache__" not in rel:
+                seen[rel] = p
+    return [seen[k] for k in sorted(seen)]
+
+
+def strip_quotes_and_code(text: str, suffix: str) -> str:
+    """Blank out what is not our own prose, keeping line numbers."""
+    def blank(m: re.Match) -> str:
+        return re.sub(r"[^\n]", " ", m.group(0))
+    if suffix == ".md":
+        text = re.sub(r"(?ms)^```.*?^```", blank, text)
+        text = re.sub(r"`[^`\n]*`", blank, text)
+        text = re.sub(r"(?s)<!--.*?-->", blank, text)
+    if suffix == ".html":
+        text = re.sub(r"(?is)<(code|pre|kbd|samp)[^>]*>.*?</\1>", blank, text)
+    # Quotes from outside documents stay word for word.
+    text = re.sub(r"“[^”\n]*”", blank, text)
+    text = re.sub(r'(?<![\w=])"[^"\n]{3,}?"', blank, text) if suffix in (".md", ".html") else text
+    return text
+
+
+def json_copy(raw: str) -> str:
+    # Reuse the copy reader of the numbers check: only reader-facing strings, one per line.
+    from docs.numbers import json_strings
+    return "\n".join(json_strings(json.loads(raw)))
+
+
+def check_file(p: Path) -> list[tuple[str, int, str, str]]:
+    rel = p.relative_to(ROOT).as_posix()
+    raw = p.read_text(encoding="utf-8", errors="replace")
+    if p.suffix == ".json":
+        raw = json_copy(raw)
+    text = strip_quotes_and_code(raw, p.suffix)
+    if p.suffix == ".html":
+        text = re.sub(r"(?s)<[^>]*>", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    for name in ALLOW:
+        text = text.replace(name, " " * len(name))
+    prose = p.suffix in PROSE and rel not in RULE_FILES
+    out = []
+    for n, line in enumerate(text.split("\n"), 1):
+        show = line.strip()[:120]
+        for ch, name in DASHES.items():
+            if ch in line:
+                out.append((rel, n, name, show))
+        if rel in RULE_FILES:
+            continue
+        for m in WORD.finditer(line):
+            out.append((rel, n, f'banned word "{m.group(1)}"', show))
+        for pat, want in SPELLINGS:
+            for m in re.finditer(pat, line):
+                out.append((rel, n, f'spelling "{m.group(0)}", write {want}', show))
+        if prose:
+            for pat, want in TERMS:
+                for m in re.finditer(pat, line):
+                    out.append((rel, n, f'TERM "{m.group(0)}", write {want}', show))
+            if p.suffix == ".md":
+                for m in VERDICT.finditer(line):
+                    out.append((rel, n, f"TERM {m.group(1)} outside code font", show))
+    return out
+
+
+def findings() -> tuple[list, list]:
+    live, frozen = [], []
+    for p in files():
+        for f in check_file(p):
+            (frozen if f[0] in FROZEN else live).append(f)
+    return live, frozen
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="also fail on terminology (TERM) findings")
+    a = ap.parse_args(argv)
+    live, frozen = findings()
+    hard = [f for f in live if not f[2].startswith("TERM")]
+    if a.summary:
+        from collections import Counter
+        for rel, n in Counter(f[0] for f in live).most_common():
+            print(f"{n:5d}  {rel}")
+    else:
+        for rel, n, what, line in live:
+            print(f"{rel}:{n}: {what}: {line}")
+    for rel, n, what, line in frozen:
+        print(f"FROZEN {rel}:{n}: {what} (fix after the eval ends)")
+    print(f"STYLE: {len(files())} files, {len(hard)} rule findings (dashes, banned words, spellings), "
+          f"{len(live) - len(hard)} terminology findings, {len(frozen)} in frozen files")
+    return 1 if (live if a.strict else hard) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

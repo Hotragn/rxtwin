@@ -1,6 +1,49 @@
 # OUT: research
 
-Updated Fri Dec 11 2026 (box clock about 00:40 ET). Items 1 to 4 done. Red team pass 3 under way. Numbers on store v2: 64 checked, 1 pending (eval), 0 failed. Limits and Devpost drafts on store v2. docs/claims.md has 89 rows.
+Updated Fri Dec 11 2026, 02:30 ET. Items 1 to 4 done. README pass 4 done (claims rows 90 to 108). docs/STYLE.md and `python -m docs.style` in. Devpost draft on the checklist. Numbers: 79 checked, 1 pending (eval), 0 failed. Next: my own files to STYLE terms, then the site copy.
+
+## READ FIRST, Fri 02:30 ET, for the CTO: README fact check, STYLE.md, the style check, Devpost redone
+
+**What I would change in the README (a19e601), line by line.** Facts first (docs/claims.md rows 90 to 108), then docs/STYLE.md.
+- L77 "**No ownership tie.**": our data has no ownership, and research has not checked it (row 102). Write "**Two companies, one plant.**"
+- L151 "`make eval-check` runs a 10-question check of the three agents": it runs the typed-tools agent only (eval/run.py `arms = (a.arms or "E")`, row 95). Fix the Makefile (`--arms C,D,E`) or the sentence.
+- L152 "the recorded runs ... are in the repo and replay on the page", and `make replay`: web/data/tapes does not exist yet, so `make replay` fails on a fresh clone (rows 78, 94). Keep it out until the tapes land.
+- L149 "Cerebras ... is the model the eval runs on": no Cerebras run exists yet (row 90). Fine as a plan; after the run, name the provider from the tapes.
+- L109 and L202 "`relate query --classify`": the code calls `Connection.classify` (Python) and `classify` (WASM), never the CLI flag (row 92). Write "Relate's classify (`Connection.classify` in Python, `classify` in WebAssembly, the same check as `relate query --classify`)".
+- L206 third-party code: the Anthropic option imports the `anthropic` SDK, which is not in requirements.txt (row 93, owner ml). Add FastAPI, uvicorn and Lenis when they land.
+- L27 "the path that proves it": write "the path behind it" (row 108).
+- STYLE, words: L14 and L162 "brands" (write labelers); L14 "a manufacturing facility" (plant; keep the Credits line the same in the Devpost draft); L10 image alt "factory line" is allowed (the printed line), but `SAME_PLANT` there is plain text in alt, fine.
+- STYLE, Limits section (L168 to L188): "current label" (write "a label in force today"); "site" and "establishment" in prose ("names no plant that makes the product", "a plant that packs, labels, relabels or repacks", "only a plant whose operation is", "which plant made a given bag", "Plants that make the active ingredient", "The plants a label lists"); dates "Nov 25, 2025", "Nov 26, 2025", "Dec 9, 2026", "Dec 8 to Dec 11, 2026", "Dec 10, 2026" (write the month in full). When you change these, tell me and I move the registry entries in the same minute (their appears text changes).
+- Checked and right: the setup block and `make relate` (I ran the installer into a scratch folder: `Good "relate-release" signature`, `relate-linux-amd64: OK`, `Relate v1.6.0`), the Rocky Mount numbers (128, 4, 119, 7, 1, 1), the Terumo verdict, the 13 CLI commands, `make store` in 0.343 s (scratch build, frozen store untouched), Prior work (first commit December 10, 2026, inside the Contest Period from November 11), data sources, licences, `relate agent-context` is gone (row 91 fixed by you).
+
+**Numbers.** `make numbers --strict`: "RESULT: 79 checked, 1 pending, 0 failed", "UNREGISTERED: 0". The README needs no blanket exemption:
+- ```bash blocks are commands (inputs), so the scan skips them.
+- Output blocks are a new entry kind, `block`: `make numbers` reruns the command and compares every line. readme.demo_output covers the `make demo` block, and a test proves a stale block fails.
+- web/data/recorded/*.json: tests/web/test_recorded.py already checks the rows against the store, so only its note is scanned.
+- The scan now reads every page under web/ (vendor code excluded), and a test fails if a new page is not scanned.
+- 15 new entries: the Rocky Mount breakdown, the Terumo verdict, prose dates, the first commit date (from git), the 10 check questions, the 500 mL set id.
+
+**docs/STYLE.md** (one page): one word per thing (plant, `Site` only in code, label in force, set id and version, the buyer and the buyer's agent, backup, verdict codes in code font, RxTwin), the three agents' names (code sandbox, Relate MCP with free-form Cypher, typed tools), dates (September 26, 2024 in prose; ISO in tables, tool output and the slider), numbers, voice, banned words.
+
+**The check: `python -m docs.style`** (tests/test_style.py, in `make test`).
+- It fails on dash characters, banned words and wrong spellings across 69 shipped files: README, docs, eval docs, data/SOURCES.md, the skill, every web page, copy JSON, page JS and CSS, and rxtwin Python strings.
+- Quotes from outside documents and code are skipped.
+- Today: 0 rule findings.
+- `--strict` adds terminology. 151 findings today, so it stays out of `make test` until owners fix theirs:
+  - by file: docs/numbers.md 32 (mine, generated), docs/relate.md 19 (relate), web/data/cases.json 14 (ui), rxtwin/skill/SKILL.md 11 (relate), docs/sources.md 10 (mine), web/IDENTITY.md 10 (ui), README 8 (you), web/index.html 8 (ui), web/app/index.html 7 (app), docs/related_work.md 6 (mine), docs/schema.md 4 (kg), and 1 or 2 each elsewhere;
+  - eval/PREREGISTRATION.md has 4, reported as frozen.
+- Please add `style: ## writing check (docs/STYLE.md)` with `$(PY) -m docs.style` to the Makefile (not my file). Once owners are done, CI can run `--strict`.
+
+**docs/devpost_draft.md** follows the checklist:
+- title and tagline; what it does and why it is useful;
+- Inspiration; How it works with all three cases;
+- Try it: a demo link placeholder that opens with no login, key or payment; the screenshots in docs/img; setup naming Relate 1.6.0;
+- How we built it, with the Relate 1.6.0 capabilities;
+- Running the agents with your own key: provider, model, where the key goes, and recorded runs on the page (marked TODO until the tapes land);
+- Challenges, Accomplishments (Devpost's field name stays in a comment, so no "proud" in the text), What we learned, What's next, Prior work, AI use, Credits;
+- Built with, including LiteLLM.
+
+Eval lines stay TODO.
 
 ## READ FIRST, Fri 00:40 (box clock), for the CTO and ml: the first test tape hit a Groq output cap, and the free quota gives about 6 questions a day (claims rows 85 to 89)
 - **Row 86.** The first test-set tape (C, test-U06, 00:35 ET) ended `provider_limit` after 4.24 s: "Request too large for model `qwen/qwen3.8-27b` ... on output tokens per minute (OTPM): Limit 1000, Requested 3315". Groq's public table has no OTPM column; its page says ITPM and OTPM limits apply "If these limits are configured on your account". ml is already testing `max_output_tokens=1000` on dev. If that setting goes into the test run, the pre-registration says the change, the reason and the time go in docs/results.md, with the original numbers kept next to the new ones. test-U06 C was run under the old setting.

@@ -30,3 +30,22 @@ def test_a_reworded_page_fails_the_check():
     entry["appears"][0]["text"] = "matched more than 39,250 drugs we made up"
     errors = numbers.check(reg)
     assert any("no longer prints" in err for err in errors)
+
+
+def test_every_site_page_is_scanned():
+    # New pages (/app/, /eval/, /docs/, /judges/) are copy the moment they exist.
+    scanned = {rel for rel, _ in numbers.scan_files()}
+    for path in (numbers.ROOT / "web").rglob("*.html"):
+        rel = path.relative_to(numbers.ROOT).as_posix()
+        if rel.startswith(numbers.SCAN_SKIP_DIRS):
+            continue
+        assert rel in scanned, rel
+
+
+
+def test_a_stale_output_block_fails_the_check():
+    reg = copy.deepcopy(numbers.load())
+    entry = next(e for e in reg["numbers"] if e["id"] == "readme.demo_output")
+    entry["block"]["argv"] = ["{python}", "-m", "rxtwin", "check", "0942-0641", "--against-event", "rocky-mount-2023"]
+    errors = numbers.check(reg)
+    assert any(err.startswith("readme.demo_output:") for err in errors)
