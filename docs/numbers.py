@@ -59,6 +59,9 @@ def scan_files() -> list[tuple[str, str]]:
         if rel.startswith(SCAN_SKIP_DIRS) or "/tapes/" in rel or path.stat().st_size > SCAN_MAX_BYTES:
             continue
         out.append((rel, path.suffix.lstrip(".")))
+    # Diagrams the README shows: their text is copy too (read like HTML).
+    for path in sorted((ROOT / "docs" / "img").glob("*.svg")):
+        out.append((path.relative_to(ROOT).as_posix(), "html"))
     return out
 # JSON keys whose values are not reader-facing copy.
 SKIP_KEYS = {"url", "src", "source", "href", "tape", "arms", "points", "note_x", "note_y", "x", "y",
@@ -238,6 +241,18 @@ def compute(e: dict, ctx: Ctx, sources_text: str):
                         f"block has {len(want)} lines, output {len(got)}")
             raise ValueError(f"the block after {b['after']!r} in {b['file']} differs from the output: {diff}")
         return got[0]
+    if kind == "diagram":
+        # Every number in the diagram's text must be in the result of the tool call it depicts.
+        d = e["diagram"]
+        t = d["tool"]
+        res = ctx.tools.run(t["name"], t.get("args", {}))
+        blob = json.dumps(res, default=str)
+        text = copy_text(d["file"], "html")
+        missing = sorted({m.group() for m in NUM.finditer(text)
+                          if m.group().rstrip(".") not in blob and m.group() not in d.get("also", [])})
+        if missing:
+            raise ValueError(f"{d['file']} shows numbers the tool result does not have: {', '.join(missing)}")
+        return measure(res, t["measure"])
     if kind == "command":
         c = e["command"]
         out = run_cmd(c["argv"])
@@ -335,8 +350,9 @@ def scan(reg: dict) -> list[str]:
                 covered.setdefault(a["file"], []).append(norm(a["text"]))
     ignore = [(x.get("file"), re.compile(x["pattern"])) for x in reg.get("ignore", [])]
     found = []
+    diagrams = {e["diagram"]["file"] for e in reg["numbers"] if e["kind"] == "diagram"}
     for rel, how in scan_files():
-        if not (ROOT / rel).exists():
+        if not (ROOT / rel).exists() or rel in diagrams:  # checked number by number by its diagram entry
             continue
         text = copy_text(rel, how)
         spans = []
@@ -373,6 +389,10 @@ def how_text(e: dict) -> str:
     if k == "block":
         b = e["block"]
         return f"the block after \"{b['after']}\" in {b['file']} must equal the output of `{' '.join(b['argv'])}`, line for line"
+    if k == "diagram":
+        d = e["diagram"]
+        return (f"every number in the text of {d['file']} is in the result of tool `{d['tool']['name']}` "
+                f"{json.dumps(d['tool'].get('args', {}), sort_keys=True)}" + (f" (also allowed: {', '.join(d['also'])})" if d.get("also") else ""))
     if k == "command":
         c = e["command"]
         return f"`{' '.join(c['argv'])}`" + (f", the part matching `{c['regex']}`" if "regex" in c else ", first line")

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Shipped text: what a judge, a buyer or a reader of the repo sees.
 INCLUDE = ["README.md", "docs/*.md", "docs/upstream/*.md", "eval/*.md", "data/SOURCES.md",
            "rxtwin/skill/*.md", "web/*.md", "web/**/*.html", "web/data/*.json", "web/data/sample/tape-*.json",
-           "web/js/**/*.js", "web/wasm/*.js", "web/css/**/*.css", "rxtwin/**/*.py"]
+           "web/js/**/*.js", "web/wasm/*.js", "web/css/**/*.css", "rxtwin/**/*.py", "docs/img/*.svg"]
 EXCLUDE_DIRS = ("web/vendor/", "web/wasm/vendor/", "node_modules/")
 EXCLUDE_FILES = {"web/data/graph.json", "web/data/results.json", "web/data/manifest.json"}
 # Files hashed into the eval's frozen manifest (eval/manifest.json). They cannot change until the
@@ -64,7 +64,7 @@ TERMS = [
 ]
 # Verdict codes outside code font, in Markdown only (the page styles its stamps itself).
 VERDICT = re.compile(r"(?<![`\w])(SAME_PLANT|SAME_REGISTRANT|NO_SHARED_SOURCE|NOT_FOUND|NONE_FOUND)(?![`\w])")
-PROSE = (".md", ".html", ".json")
+PROSE = (".md", ".html", ".json", ".svg")
 # Proper names that contain a banned word, and the files that define the rules.
 ALLOW = ["#288 UNLOCK"]
 RULE_FILES = {"docs/STYLE.md"}
@@ -115,7 +115,7 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
     if p.suffix == ".json":
         raw = json_copy(raw)
     text = strip_quotes_and_code(raw, p.suffix)
-    if p.suffix == ".html":
+    if p.suffix in (".html", ".svg"):
         text = re.sub(r"(?s)<[^>]*>", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
     for name in ALLOW:
         text = text.replace(name, " " * len(name))
@@ -135,6 +135,8 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
                 out.append((rel, n, f'spelling "{m.group(0)}", write {want}', show))
         if prose:
             for pat, want in TERMS:
+                if p.suffix == ".svg" and "setid" in pat:
+                    continue  # the schema diagram shows property names, which are code
                 for m in re.finditer(pat, line):
                     out.append((rel, n, f'TERM "{m.group(0)}", write {want}', show))
             if p.suffix == ".md":

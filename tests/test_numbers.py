@@ -49,3 +49,11 @@ def test_a_stale_output_block_fails_the_check():
     entry["block"]["argv"] = ["{python}", "-m", "rxtwin", "check", "0942-0641", "--against-event", "rocky-mount-2023"]
     errors = numbers.check(reg)
     assert any(err.startswith("readme.demo_output:") for err in errors)
+
+
+def test_a_diagram_that_disagrees_with_its_tool_fails_the_check():
+    reg = copy.deepcopy(numbers.load())
+    entry = next(e for e in reg["numbers"] if e["id"] == "diagram.fenwal_path")
+    entry["diagram"]["tool"]["args"] = {"ndc": "0942-0641", "event": "rocky-mount-2023"}
+    errors = numbers.check(reg)
+    assert any(err.startswith("diagram.fenwal_path:") for err in errors)
