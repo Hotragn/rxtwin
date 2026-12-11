@@ -81,3 +81,8 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - After the redesign, v2 and the fresh-clone checks: the CTO's pass against the official submission checklist and a harsh judge-panel review on every criterion, 19:15 to 19:35.
 - If it passes, the video is made 19:35 to 20:30 (brief team/briefs/video.md): real recordings of the running product, open-source TTS, HyperFrames or FFmpeg, a plain script with registered numbers only. Toolchain, script and shot list are prepared before 18:45.
 - Hand-off to Hotragn moves to 20:30 with the video. Repo, Pages and Devpost stay private and unsubmitted until he approves.
+
+## Fri 18:26 ET: timeline after the 17:28 to 18:21 pause; v2 time stop moved by amendment
+- The VM paused again (about 17:28 to 18:21). New times: design freeze 18:50; qa final round 18:50 to 19:20; v2 runs stop at 19:20 and docs/results_v2.md by 19:35; the CTO's checklist and judge-panel review 19:20 to 19:40; video 19:40 to 20:20; hand-off to Hotragn 20:20 (40 minutes before 21:00).
+- v2's pre-registered time stop (17:30) was set before the pause. ml moves it to 19:20 in a dated v2 amendment written now, before any v2 score is looked at, giving the VM pause as the reason. The budget stop ($8.00 of new spend) does not move. The analysis still uses every held-out question that finished on all three agents, with N printed next to every number.
+- Cut order if late: the v2 retest; then v2 metrics rows; then video polish (a plain cut over a styled one). Never the qa round or the honest v1 and v2 reporting.
