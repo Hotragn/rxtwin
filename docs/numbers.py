@@ -230,7 +230,7 @@ def recount_value(d: dict, get: str) -> str:
     if kind == "arm":
         a, field = rest
         r = arms[a]
-        return {"of": f"{r['correct']} of {r['n']}", "pct": f"{r['accuracy'] * 100:.1f}%",
+        return {"of": f"{r['correct']} of {r['n']}", "correct": str(r["correct"]), "pct": f"{r['accuracy'] * 100:.1f}%",
                 "wilson": f"{r['wilson95'][0] * 100:.1f}% to {r['wilson95'][1] * 100:.1f}%",
                 "cw": str(r["confidently_wrong"])}[field]
     if kind == "row":  # questions | C | D | E for one pattern
