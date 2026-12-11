@@ -36,6 +36,6 @@ def test_amber_line_passes_non_text_contrast():
 
 
 def test_palette_matches_stylesheet():
-    css = open("web/css/site.css").read().lower()
+    css = open("web/css/tokens.css").read().lower()  # the palette lives in the tokens file
     for hex_colour in ["#f6f4ee", "#17191c", "#c9c1af", "#b42318", "#5b3a86", "#33594a", "#f2b833"]:
         assert hex_colour in css, hex_colour
