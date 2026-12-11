@@ -192,6 +192,8 @@ Only the agent comparison calls a model. Everything above runs with no key.
 | Documentation and reproducibility (15) | Every number in this README and on the page is recomputed from the store or its quoted source. Every outside quote is hashed. `make verify` rechecks the Fenwal path live against openFDA and DailyMed. | `make numbers`, `make verify`, [docs/sources.md](docs/sources.md), [docs/numbers.md](docs/numbers.md) |
 | Creativity (10) | The check runs at the moment a buyer picks a backup. It compares labels by plant, not by brand, and the page lets you take a plant offline and roll it back. | The opening case on the page |
 
+**Questions a judge will ask** (why a graph, which Relate features and where, how to check nothing was tuned) are answered in [docs/faq.md](docs/faq.md), each with a command or a file.
+
 **To check the agent comparison:** `python -m eval.report eval/runs/test-cerebras-qwen3.8-27b-k1` recomputes every number in [Results](#results) from the recorded runs, `python -m eval.freeze --verify` checks the frozen files against their hashes, and `make replay` reruns the page's recorded tool calls against the store.
 
 ## Limits
