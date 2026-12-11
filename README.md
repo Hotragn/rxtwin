@@ -283,6 +283,23 @@ The code, tests and write-up were built with Claude Code (Claude Opus 5.5), run 
 
 The eval's agents ran on `qwen-3.8-27b` on Cerebras through LiteLLM, the pre-registered primary model, and on `gpt-oss-120b` on Cerebras as a second model reported apart. Earlier harness tests used the Groq and Gemini free tiers; none of those runs is scored.
 
+## Repository layout
+
+| Folder | What it holds |
+|---|---|
+| `ingest/` | Fetches the public sources and writes the typed CSVs in `data/csv/` (`make data`). |
+| `store/` | `build.sh` and the committed Relate store, `rxtwin.rl` (`make store`). |
+| `rxtwin/` | The product: the Cypher templates, the tool runner, the read-only guard, the CLI, the MCP server, the HTTP API, the agent loop and its toolsets. |
+| `web/` | The static site and the in-browser app, with Relate WebAssembly vendored under `web/wasm/`. No build step. |
+| `eval/` | The frozen agent comparison: question generator, answer keys, runner, scorer, statistics, pre-registrations, manifests and every recorded run. |
+| `research/` | Independent checks: the recount of every eval run, source quote checks, the v2 honesty checks. |
+| `tests/` | Python, Node and headless-browser tests (`make test`). |
+| `docs/` | Method, schema, Relate usage, results, sources, the numbers registry and the FAQ. |
+| `scripts/` | Install, smoke test and deployment helpers. |
+| `team/` | How the work was split between Claude Code sessions: briefs, decisions and each session's notes. Kept as a record of the AI-assisted process. |
+
+<!-- METRICS: an "Engineering metrics" section goes above this one once docs/metrics.md lands (team/briefs/metrics.md): Relate query p50 and p95 in Python, the CLI and WASM; store size and cold open; agent latency, tool calls, tokens, cost per question, confidently wrong and abstention per arm; CI tests and runtime; fresh-clone times; the deterministic graph hash; the static deployment. -->
+
 ## Docs
 
 | Document | What it covers |
