@@ -150,6 +150,9 @@ SOURCES = [
      "html", "c9308b7fbabba8399c996aa39dbf275b93dd1ab6726ea92a63550214506eea29", [
          "These limits apply while you use the $5 in Free Trial credits",
          "qwen-3.8-27b 1 300 150K 750K 2 N/A N/A",
+         "gpt-oss-120b 5 30K 90K 1M 1M",
+         "gpt-oss-120b 500K 1.5M 1K",
+         "Hourly and daily restrictions don't apply to Developer (Pay as You Go) tier users.",
          "No hourly or daily token caps apply to Qwen 3.8 27B on either tier.",
          "New accounts receive $5 in free credits after adding a verified payment method.",
          "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.",
@@ -161,6 +164,12 @@ SOURCES = [
      ], []),
     ("cerebras_qwen", "https://inference-docs.cerebras.ai/models/qwen-3.8-27b",
      "raw", "", ["pricing:{inputPrice:`$0.99 / M tokens`,outputPrice:`$1.49 / M tokens`}"], []),
+    # gpt-oss-120b, the second model in amendment 3: its model page and Cerebras's pricing page.
+    ("cerebras_gptoss", "https://inference-docs.cerebras.ai/models/openai-oss",
+     "raw", "", ["pricing:{inputPrice:`$0.35 / M tokens`,outputPrice:`$0.75 / M tokens`}"], []),
+    ("cerebras_pricing", "https://www.cerebras.ai/pricing",
+     "raw", "", ['GPT OSS 120B\\",\\"~3000 tokens/s\\",\\"$$0.35/M tokens\\",\\"$$0.75/M tokens\\"',
+                 'Qwen 3.8 27B\\",\\"~1,850 tokens/s\\",\\"$$0.99/M tokens\\",\\"$$1.49/M tokens\\"'], []),
     # Google keeps the price table as page source inside a script, so this one is read raw
     # and cut to the gemini-3.8-flash section (see run_source).
     ("gemini_price", "https://ai.google.dev/gemini-api/docs/pricing",
@@ -272,7 +281,8 @@ DECRS_ROWS = {  # DUNS -> (FEI, firm, address, registrant DUNS)
                   "Highway 301 North, Rocky Mount, North Carolina (NC) 27801, United States (USA)", "141588017"),
 }
 
-RAW_ANCHORS = {"gemini_price": 'id="gemini-3.8-flash"', "cerebras_qwen": "pricing:{inputPrice:"}
+RAW_ANCHORS = {"gemini_price": 'id="gemini-3.8-flash"', "cerebras_qwen": "pricing:{inputPrice:",
+               "cerebras_gptoss": "pricing:{inputPrice:", "cerebras_pricing": "GPT OSS 120B"}
 
 FAILS = []
 

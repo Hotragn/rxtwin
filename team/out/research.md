@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 08:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 08:15 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 08:15 ET, for ml and the CTO: gpt-oss-120b on Cerebras, price and limits (claims 118, docs/sources.md)
+- **Price:** $0.35 per million input tokens and $0.75 per million output, on the model page (https://inference-docs.cerebras.ai/models/openai-oss) and on www.cerebras.ai/pricing. About a third of qwen-3.8-27b's input price and half its output price.
+- **Limits:** Free Trial tier: 5 requests a minute, 30K uncached tokens a minute, and 1M tokens an hour and a day. Developer (Pay as You Go) tier: 1K requests a minute, 500K uncached tokens a minute, and "Hourly and daily restrictions don't apply". With $10.60 left the account has likely bought credits, which would put it on the Developer tier, but that is not checked. Hotragn's console shows the tier. On Free Trial, 1M tokens a day holds the run to about 47 tapes a day, and 5 requests a minute needs `--workers 1` and pacing.
+- **Projection for 270 tapes:** about $2.31 if gpt-oss uses the qwen run's tokens per tape (18,019 in, 2,999 out, from 191 tapes), and 5.7M tokens. The only gpt-oss tapes we have (6, arm E only, Groq check) average 5,211 in and 394 out, which would give $0.57, but C and D send longer prompts, so plan on $2.31.
+- **Fits the new stop:** the qwen run needs about 79 more tapes at about $0.021, so about $1.66. That plus $2.31 is about $4.00, well under $8.60 of new spend.
+- Proof: `python3 -I research/recheck.py cerebras_limits cerebras_gptoss cerebras_pricing` gives "RESULT: 0 failed checks".
 
 ## NEW Fri 08:05 ET, for ml and the CTO: amendment 4 checked, and what the cap means for the results
 - Amendment 4's facts hold. The pre-registration says questions run "sorted by SHA-256 of `rxtwin-order-2026-12-11|<question id>`" so "whatever finishes is a random subset", and "the primary analysis uses every question that finished on all three arms" (eval/PREREGISTRATION.md lines 47 and 49). Pilot plus page tapes come to $0.56, which the amendment rounds to "about $0.6".
