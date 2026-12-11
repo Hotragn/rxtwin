@@ -12,7 +12,7 @@ Steps before the freeze, in order:
 4. eval/PREREGISTRATION.md, then the manifest hashed into eval/manifest.sha256. Commit before any scored run.
 
 Run plan. Capacity decides which one; details are in team/out/ml_capacity.md.
-- **A. If Hotragn creates a Cerebras key** (`CEREBRAS_API_KEY` in .env): the headline model is qwen-3.8-27b on all three arms. First a dev screen (18 dev questions, k=1), then the frozen 90 questions at k=3 (810 runs, about 10M tokens), which fits Cerebras's listed free limits in a few hours. The second model is gpt-oss-120b on Cerebras, arm E, k=1 (about 0.47M tokens, inside its 1M a day). Then the page tapes with the headline model.
+- **A. Cerebras (corrected Fri 01:30, research claims row 82): not free.** It needs "a verified payment method" and gives "$5 in free credits" that "expire 30 days after they're granted". $5 pays for about k=1 of the frozen set on qwen-3.8-27b ($3.27 to $4.92), not k=3 ($9.90 to $14.90). If a CEREBRAS_API_KEY appears in .env anyway, the same model moves there to finish run 1.
 - **B. If Hotragn starts a vLLM job on Explorer** (steps in ml_capacity.md): the same plan, with gpt-oss-120b as the headline model.
 - **C. If neither happens:** no free option on this box can run the frozen set by Friday. Groq free allows about 200K tokens a day per model, about 5 questions on all three arms. I would still freeze and commit the manifest. Then I would run the 10-question judge check and the page tapes on Groq gpt-oss-120b, and say plainly in docs/results.md that the full frozen eval was not run, and why. I will not shrink the question set to fit.
 
