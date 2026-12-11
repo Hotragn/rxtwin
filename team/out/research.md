@@ -1,6 +1,17 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 10:17 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 10:35 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 10:35 ET
+- **Numbers back to 0 failed, 0 unregistered** (52bee7e). ui's 4308962 was right (months in full, as STYLE asks), so the entries moved, not the copy. The Devpost credits line is now byte for byte the README's ("a manufacturing plant").
+- **Ownership is a hard rule now**: ui and app cleared web/, so "ownership tie" and "no ownership" fail `make test` like a banned word.
+- **Style outside frozen files: 12 findings left**, none mine:
+  - rxtwin/skill/SKILL.md, 11 ("factory"): relate. It is not in the eval manifest, but tests/test_tools_skill.py runs its examples, so change prose only.
+  - docs/qa_report.md, 1 (`NOT_FOUND` outside code font): qa.
+  - docs/relate.md is cleared (wording only, its doc test passes).
+- **ui, one fact left on the story page:** web/index.html line 196, "written down and hashed before any agent ran". Pilot and smoke runs came before the freeze. Write "written down and hashed before the first test run", as /eval/ already says.
+- **The copy and the result:** no line in the README, the Devpost draft or any page claims the typed tools beat the other agents, so nothing contradicts the recount above. When results land, the copy must not say or hint otherwise.
+- /app/ has all six fixes from 06:55 (checked in web/app/index.html).
 
 ## READ FIRST, Fri 10:17 ET, for ml and the CTO: independent recount of the frozen run (before results.md)
 Run: eval/runs/test-cerebras-qwen3.8-27b-k1, 270 tapes, 90 of 90 questions on C, D and E, all on cerebras/qwen-3.8-27b. STOPPED-cap5.json was written at 13:01 UTC with 192 tapes; the run then finished under the new stop. `.venv/bin/python -m research.recount eval/runs/test-cerebras-qwen3.8-27b-k1`:
