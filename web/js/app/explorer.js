@@ -202,6 +202,14 @@ function border(n, tx, ty) {
 
 // ---------- The panel
 
+// The neighbours record behind a box. It sits inside the answer's card, so it carries no data-qa hooks:
+// the card's hooks (tests/e2e/HOOKS.md) must point at the answer, not at this lookup.
+function quietHow(rec) {
+  const how = howAnswered(rec, { rowsLimit: 30 });
+  for (const el of [how, ...how.querySelectorAll('[data-qa]')]) el.removeAttribute('data-qa');
+  return how;
+}
+
 export function mountExplorer(root) {
   const g = new Graph();
   let date = today();
@@ -422,7 +430,7 @@ export function mountExplorer(root) {
       groups,
       lines.length ? h('h4', { class: 'mini-head' }, 'Lines in view') : '', lines.length ? edgesList : '',
       Object.keys(props).length ? h('h4', { class: 'mini-head' }, 'Properties') : '', dl,
-      rec ? howAnswered(rec, { rowsLimit: 30 }) : '');
+      rec ? quietHow(rec) : '');
   }
 
   // A box drawn from an answer's path has no properties yet: one small neighbours call brings them,
