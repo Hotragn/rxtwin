@@ -22,7 +22,7 @@ import sys
 from collections import Counter, defaultdict
 
 from .score import score_tape
-from .stats import cluster_bootstrap_diff, mcnemar_exact, wilson
+from .stats import by_question, cluster_bootstrap_diff, mcnemar_exact, wilson
 
 ARMS = ["C", "D", "E"]
 NAMES = {"C": "C, sandbox (pandas and DuckDB)", "D": "D, Relate MCP server (read_cypher)", "E": "E, typed graph tools"}
@@ -82,7 +82,8 @@ def compare(scores, qs, qids, label):
     for g in ("E", "D"):
         ci = cluster_bootstrap_diff(sub, g, "C", clusters)
         m = mcnemar_exact(sub, g, "C", run=1)
-        out["comparisons"][f"{g}-C"] = {**ci, "mcnemar": m, "words": verdict_words(ci)}
+        out["comparisons"][f"{g}-C"] = {**ci, "mcnemar": m, "words": verdict_words(ci),
+                                        "share_at_or_above_0": share_at_or_above_zero(sub, g, "C", clusters)}
         mc[g] = m.get("p")
     adj = holm([mc["E"], mc["D"]])
     out["comparisons"]["E-C"]["mcnemar"]["p_holm"] = adj[0]
@@ -160,6 +161,39 @@ def markdown(rep):
     return "\n".join(lines)
 
 
+EXPECTED = {  # the "What we expect" column of eval/PREREGISTRATION.md, word for word
+    "B_backup_verdict": "graph should win or tie", "N_nearest_independent": "graph should win",
+    "P_plant_exposure": "graph should win or tie", "H_dated_label": "graph should win or tie",
+    "U_abstain": "graph should win or tie", "X_letter": "tie", "K_lookup": "tie", "K_store_stat": "sandbox should win",
+}
+PAGE_NAMES = {"C": "Code sandbox (pandas and DuckDB)", "D": "Relate MCP with free-form Cypher", "E": "Typed tools"}
+DECISION_RULE = ("Before the run we fixed four outcomes for each graph agent against the code sandbox: it wins if the difference "
+                 "is at least 10 points and the 95% interval's lower end is above 0, wins modestly if the difference is under "
+                 "10 points and the lower end is above 0, ties if the interval contains 0, and the sandbox wins if the upper end "
+                 "is below 0.")
+
+
+def share_at_or_above_zero(scores, arm_a, arm_b, clusters, reps=10000, seed=20261210):
+    """Share of bootstrap resamples with mean(a) - mean(b) >= 0, drawn exactly as stats.cluster_bootstrap_diff draws them."""
+    import random
+    qa, qb = by_question(scores, arm_a), by_question(scores, arm_b)
+    qids = sorted(set(qa) & set(qb))
+    groups = defaultdict(list)
+    for q in qids:
+        groups[clusters[q]].append(sum(qa[q]) / len(qa[q]) - sum(qb[q]) / len(qb[q]))
+    keys = sorted(groups)
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(reps):
+        tot = n = 0
+        for _ in keys:
+            g = groups[keys[rng.randrange(len(keys))]]
+            tot += sum(g)
+            n += len(g)
+        hits += tot / n >= 0
+    return hits / reps
+
+
 def page_json(rep, meta):
     p = rep["primary"]
     e, d = p["comparisons"]["E-C"], p["comparisons"]["D-C"]
@@ -168,26 +202,61 @@ def page_json(rep, meta):
              f"before the run reached its spending cap. " if rep.get("stopped") else "")
     lead = f"On these {p['n_questions']} questions" if cover else f"On {p['n_questions']} frozen questions"
     summary = (cover + f"{lead}, one model ({meta['model']}) answered "
-               f"{a['C']['correct']} correctly with a pandas sandbox, {a['D']['correct']} with Relate's Cypher tool and "
-               f"{a['E']['correct']} with typed graph tools. Typed tools minus sandbox: {pts(e['diff'])} points "
-               f"({pts(e['lo'])} to {pts(e['hi'])}), {e['words']}. Cypher minus sandbox: {pts(d['diff'])} points "
+               f"{a['C']['correct']} correctly with a code sandbox, {a['D']['correct']} with Relate MCP and free-form Cypher, and "
+               f"{a['E']['correct']} with typed tools. Typed tools minus code sandbox: {pts(e['diff'])} points "
+               f"({pts(e['lo'])} to {pts(e['hi'])}), {e['words']}. Relate MCP minus code sandbox: {pts(d['diff'])} points "
                f"({pts(d['lo'])} to {pts(d['hi'])}), {d['words']}.")
-    rows = []
+    rows, arms = [], []
     for arm in ARMS:
         x, s = a[arm], rep["secondary"][arm]
         rows.append([NAMES[arm], f"{x['correct']} of {x['n']}", pct(x["accuracy"]), str(s["confidently_wrong"]),
                      f"{s['abstain_correct']} of {s['abstain_n']}", f"{s['tool_calls_mean']:.1f}"])
+        arms.append({"id": arm, "name": PAGE_NAMES[arm], "correct": x["correct"], "n": x["n"],
+                     "accuracy": round(x["accuracy"], 4), "wilson_lo": round(x["wilson_lo"], 4), "wilson_hi": round(x["wilson_hi"], 4),
+                     "confidently_wrong": s["confidently_wrong"], "abstain_correct": s["abstain_correct"], "abstain_n": s["abstain_n"],
+                     "cited": s["cited"], "cited_valid": s["cited_valid"], "tool_calls_mean": round(s["tool_calls_mean"], 2),
+                     "tokens_in": s["tokens_in"], "tokens_out": s["tokens_out"], "wall_s_median": round(s["wall_s_median"], 1),
+                     "outcomes": s["outcomes"]})
+    labels = {"E-C": ("Typed tools minus code sandbox", "E"), "D-C": ("Relate MCP minus code sandbox", "D")}
+    comparisons = []
+    for k, c in p["comparisons"].items():
+        m = c["mcnemar"]
+        comparisons.append({"label": labels[k][0], "a": labels[k][1], "b": "C", "diff": round(c["diff"], 4),
+                            "lo": round(c["lo"], 4), "hi": round(c["hi"], 4), "words": c["words"],
+                            "share_resamples_at_or_above_0": c.get("share_at_or_above_0"),
+                            "graph_right_sandbox_wrong": m.get("b"), "sandbox_right_graph_wrong": m.get("c"),
+                            "mcnemar_p": round(m["p"], 4), "mcnemar_p_holm": round(m["p_holm"], 4),
+                            "n_questions": c["n_questions"], "n_clusters": c["n_clusters"]})
+    patterns = []
+    for pid, v in rep["by_pattern"].items():
+        patterns.append({"id": pid, "name": PATTERN_NAMES[pid].replace(" (sandbox should win)", ""), "n": v["C"][1],
+                         **{arm: v[arm][0] for arm in ARMS}, "expected": EXPECTED[pid]})
+    share = e.get("share_at_or_above_0")
+    notes = [
+        "Run once per question (k = 1); the pre-registered pass^3 rule needs three runs and was not tested.",
+        "Intervals are 95% paired bootstrap intervals clustered by drug (10,000 resamples, seed 20261210). Details and every pattern: docs/results.md.",
+    ]
+    if share is not None and e["words"] == "sandbox wins":
+        notes.append(f"The typed tools interval's upper end is close to 0: {100 * share:.1f}% of the bootstrap resamples are at or "
+                     f"above 0. The McNemar test agrees (Holm p {e['mcnemar']['p_holm']:.4f}).")
+    notes.append(f"Model {meta['model']}; run {meta['run_id']}.")
     return {
         "title": "Three agents, one model, the same frozen questions",
+        "headline": summary,
         "summary": summary,
         "preregistered": f"eval/PREREGISTRATION.md, frozen in commit {meta['freeze_commit']} before any test run",
-        "table": {"columns": ["Arm", "Correct", "Accuracy", "Confidently wrong", "Abstained correctly", "Tool calls per question"],
+        "run": {"model": meta["model"], "run_id": meta["run_id"], "n_questions": p["n_questions"],
+                "questions_in_set": rep["questions_in_set"], "k": 1},
+        "arms": arms,
+        "comparisons": comparisons,
+        "patterns": patterns,
+        "decision_rule": DECISION_RULE,
+        "links": {"preregistration": "eval/PREREGISTRATION.md", "amendments": "eval/AMENDMENTS.md",
+                  "results": "docs/results.md", "method": "docs/method.md",
+                  "tapes": f"eval/runs/{meta['run_id']}/tapes"},
+        "table": {"columns": ["Agent", "Correct", "Accuracy", "Confidently wrong", "Abstained correctly", "Tool calls per question"],
                   "rows": rows},
-        "notes": [
-            f"Run once per question (k = 1); the pre-registered pass^3 rule needs three runs and was not tested.",
-            f"Intervals are 95% paired bootstrap intervals clustered by drug. Details and every pattern: docs/results.md.",
-            f"Model {meta['model']}; run {meta['run_id']}.",
-        ],
+        "notes": notes,
     }
 
 

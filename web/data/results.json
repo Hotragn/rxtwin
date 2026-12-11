@@ -1,10 +1,200 @@
 {
  "title": "Three agents, one model, the same frozen questions",
- "summary": "On 90 frozen questions, one model (cerebras/qwen-3.8-27b) answered 84 correctly with a pandas sandbox, 82 with Relate's Cypher tool and 73 with typed graph tools. Typed tools minus sandbox: -12.2 points (-26.7 to -1.1), sandbox wins. Cypher minus sandbox: -2.2 points (-9.0 to +3.6), tie.",
+ "headline": "On 90 frozen questions, one model (cerebras/qwen-3.8-27b) answered 84 correctly with a code sandbox, 82 with Relate MCP and free-form Cypher, and 73 with typed tools. Typed tools minus code sandbox: -12.2 points (-26.7 to -1.1), sandbox wins. Relate MCP minus code sandbox: -2.2 points (-9.0 to +3.6), tie.",
+ "summary": "On 90 frozen questions, one model (cerebras/qwen-3.8-27b) answered 84 correctly with a code sandbox, 82 with Relate MCP and free-form Cypher, and 73 with typed tools. Typed tools minus code sandbox: -12.2 points (-26.7 to -1.1), sandbox wins. Relate MCP minus code sandbox: -2.2 points (-9.0 to +3.6), tie.",
  "preregistered": "eval/PREREGISTRATION.md, frozen in commit 3b0af13 before any test run",
+ "run": {
+  "model": "cerebras/qwen-3.8-27b",
+  "run_id": "test-cerebras-qwen3.8-27b-k1",
+  "n_questions": 90,
+  "questions_in_set": 90,
+  "k": 1
+ },
+ "arms": [
+  {
+   "id": "C",
+   "name": "Code sandbox (pandas and DuckDB)",
+   "correct": 84,
+   "n": 90,
+   "accuracy": 0.9333,
+   "wilson_lo": 0.8621,
+   "wilson_hi": 0.9691,
+   "confidently_wrong": 1,
+   "abstain_correct": 6,
+   "abstain_n": 6,
+   "cited": 243,
+   "cited_valid": 243,
+   "tool_calls_mean": 3.59,
+   "tokens_in": 1841209,
+   "tokens_out": 284907,
+   "wall_s_median": 11.1,
+   "outcomes": {
+    "answered": 90
+   }
+  },
+  {
+   "id": "D",
+   "name": "Relate MCP with free-form Cypher",
+   "correct": 82,
+   "n": 90,
+   "accuracy": 0.9111,
+   "wilson_lo": 0.8343,
+   "wilson_hi": 0.9543,
+   "confidently_wrong": 0,
+   "abstain_correct": 6,
+   "abstain_n": 6,
+   "cited": 257,
+   "cited_valid": 246,
+   "tool_calls_mean": 4.44,
+   "tokens_in": 1480051,
+   "tokens_out": 257540,
+   "wall_s_median": 10.9,
+   "outcomes": {
+    "answered": 90
+   }
+  },
+  {
+   "id": "E",
+   "name": "Typed tools",
+   "correct": 73,
+   "n": 90,
+   "accuracy": 0.8111,
+   "wilson_lo": 0.7182,
+   "wilson_hi": 0.8786,
+   "confidently_wrong": 0,
+   "abstain_correct": 6,
+   "abstain_n": 6,
+   "cited": 294,
+   "cited_valid": 293,
+   "tool_calls_mean": 3.79,
+   "tokens_in": 1589540,
+   "tokens_out": 253064,
+   "wall_s_median": 10.8,
+   "outcomes": {
+    "answered": 89,
+    "no_submit": 1
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "label": "Typed tools minus code sandbox",
+   "a": "E",
+   "b": "C",
+   "diff": -0.1222,
+   "lo": -0.2667,
+   "hi": -0.0112,
+   "words": "sandbox wins",
+   "share_resamples_at_or_above_0": 0.0244,
+   "graph_right_sandbox_wrong": 1,
+   "sandbox_right_graph_wrong": 12,
+   "mcnemar_p": 0.0034,
+   "mcnemar_p_holm": 0.0068,
+   "n_questions": 90,
+   "n_clusters": 76
+  },
+  {
+   "label": "Relate MCP minus code sandbox",
+   "a": "D",
+   "b": "C",
+   "diff": -0.0222,
+   "lo": -0.0899,
+   "hi": 0.0364,
+   "words": "tie",
+   "share_resamples_at_or_above_0": 0.298,
+   "graph_right_sandbox_wrong": 3,
+   "sandbox_right_graph_wrong": 5,
+   "mcnemar_p": 0.7266,
+   "mcnemar_p_holm": 0.7266,
+   "n_questions": 90,
+   "n_clusters": 76
+  }
+ ],
+ "patterns": [
+  {
+   "id": "B_backup_verdict",
+   "name": "Backup verdict",
+   "n": 28,
+   "C": 28,
+   "D": 28,
+   "E": 28,
+   "expected": "graph should win or tie"
+  },
+  {
+   "id": "N_nearest_independent",
+   "name": "Nearest independent source",
+   "n": 12,
+   "C": 11,
+   "D": 9,
+   "E": 12,
+   "expected": "graph should win"
+  },
+  {
+   "id": "P_plant_exposure",
+   "name": "Plant exposure",
+   "n": 8,
+   "C": 8,
+   "D": 8,
+   "E": 8,
+   "expected": "graph should win or tie"
+  },
+  {
+   "id": "H_dated_label",
+   "name": "Label in force on a date",
+   "n": 8,
+   "C": 8,
+   "D": 8,
+   "E": 8,
+   "expected": "graph should win or tie"
+  },
+  {
+   "id": "U_abstain",
+   "name": "Data cannot answer (abstain)",
+   "n": 6,
+   "C": 6,
+   "D": 6,
+   "E": 6,
+   "expected": "graph should win or tie"
+  },
+  {
+   "id": "X_letter",
+   "name": "Company letter items",
+   "n": 4,
+   "C": 4,
+   "D": 4,
+   "E": 2,
+   "expected": "tie"
+  },
+  {
+   "id": "K_lookup",
+   "name": "Lookups",
+   "n": 16,
+   "C": 12,
+   "D": 11,
+   "E": 9,
+   "expected": "tie"
+  },
+  {
+   "id": "K_store_stat",
+   "name": "Store-wide counts",
+   "n": 8,
+   "C": 7,
+   "D": 8,
+   "E": 0,
+   "expected": "sandbox should win"
+  }
+ ],
+ "decision_rule": "Before the run we fixed four outcomes for each graph agent against the code sandbox: it wins if the difference is at least 10 points and the 95% interval's lower end is above 0, wins modestly if the difference is under 10 points and the lower end is above 0, ties if the interval contains 0, and the sandbox wins if the upper end is below 0.",
+ "links": {
+  "preregistration": "eval/PREREGISTRATION.md",
+  "amendments": "eval/AMENDMENTS.md",
+  "results": "docs/results.md",
+  "method": "docs/method.md",
+  "tapes": "eval/runs/test-cerebras-qwen3.8-27b-k1/tapes"
+ },
  "table": {
   "columns": [
-   "Arm",
+   "Agent",
    "Correct",
    "Accuracy",
    "Confidently wrong",
@@ -40,7 +230,8 @@
  },
  "notes": [
   "Run once per question (k = 1); the pre-registered pass^3 rule needs three runs and was not tested.",
-  "Intervals are 95% paired bootstrap intervals clustered by drug. Details and every pattern: docs/results.md.",
+  "Intervals are 95% paired bootstrap intervals clustered by drug (10,000 resamples, seed 20261210). Details and every pattern: docs/results.md.",
+  "The typed tools interval's upper end is close to 0: 2.4% of the bootstrap resamples are at or above 0. The McNemar test agrees (Holm p 0.0068).",
   "Model cerebras/qwen-3.8-27b; run test-cerebras-qwen3.8-27b-k1."
  ]
 }
