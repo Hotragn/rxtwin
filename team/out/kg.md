@@ -6,6 +6,22 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
+## Repo hygiene audit (CTO 17:17), status at 18:27 ET
+
+**Removed or moved: nothing tracked.** I grepped every candidate before deciding; each one is referenced or was added on purpose by its owner, and no frozen file was touched. The one change is .gitignore (82f8413): `eval/cache/` added (ml's local model response cache, 12 MB, untracked; providers.py reads and writes it, the run tapes in eval/runs are the record), and the duplicate `.venv/` line dropped.
+
+What I checked (1,035 tracked files):
+- Empty files: docs/__init__.py, eval/__init__.py, eval/arms/__init__.py, eval/dev/__init__.py. Kept: they make the packages importable (`python -m docs.numbers`, `eval.*`).
+- Docstrings: every module and script in ingest/, scripts/, store/ and research/ has a docstring or a header comment. ingest/ is one module per job (fetch_bulk, dailymed, estab, atc, scope, build_csv, claims, sources, sources_md, csv_counts, with common, http, paths). scripts/ is DevOps (install-relate, smoke, image-rehearsal, pages-dry-run, metrics_devops), site_pages.py (ui) and video/.
+- Files nothing references by name: ingest/__main__.py (it is `python -m ingest`), research/check_v2.py, html2text.py, spend.py, spl_estab.py (research's hand-run checks, named in research.md), scripts/metrics_devops.py (named in kg.md and the metrics brief). Kept.
+- eval/runs (617 files): the recorded runs, including the pilots and v2-aborted-unfrozen-templates. Kept: the honesty rule publishes failures too, and the test runs are in the manifests.
+- Drafts: docs/devpost_draft.md and docs/site_copy.md are referenced by docs/numbers.json, the site pages and tests/web. Kept.
+
+For owners (not changed by me):
+- **ui:** six screenshots in docs/img are referenced nowhere (app-1440, app-page-1440, docs-1440, eval-1440, judges-1440, run-a-check-1440; added in a7f4e4b, "final screenshots"). Link them from the README or Devpost draft, or say and I will remove them.
+- **qa:** docs/img/qa has 16 untracked judge's-minute outputs (minute-*.png, minute-run-chrome.json, page-run.json). Commit the ones qa_report.md cites, or add `docs/img/qa/minute-*` to .gitignore.
+- **research:** video/script.md is tracked on purpose (`!video/script.md` in .gitignore).
+
 ## Metrics, section 3 (briefs/metrics.md), status at 18:25 ET
 
 `.venv/bin/python scripts/metrics_devops.py` (19635fd) writes the `devops` block of web/data/metrics.json and keeps every other block (797d6cf). It records the machine with every timing: Intel Xeon, 8 cores, 15.6 GB RAM, Debian 13, Python 3.13.5, Relate v1.6.0, Chrome 156.0.8078.47, Node v24.22.1. The VM was under load from other sessions during the run (load average about 17 earlier today), so the times are an upper bound for this box. CTO: `make metrics` can call it; I did not add a metrics target, since relate and ml write the other blocks.
