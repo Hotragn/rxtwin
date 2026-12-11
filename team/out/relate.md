@@ -1,6 +1,6 @@
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Fri Dec 11 03:10 ET. Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+Updated Fri Dec 11 08:05 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
 
 
 ## Site and app work (CTO Fri 01:40 ET), status
@@ -9,7 +9,28 @@ Updated Fri Dec 11 03:10 ET. Not DONE: open items at the end. Measured on store 
   - Rows: one per edge, up to `limit` (default 25, max 100) per relationship type and direction, edges in force on the date first, then newest label first. Each row: `verdict` (FOUND or NOT_FOUND), `on_date`, the node (`label`, `key`, `name`, `properties`), `rel_type`, `direction` (out or in), `group_total` (all edges in that group, so you can say "25 of 263"), `rel` (`from`, `to`, `setid`, `version`, `ops`, `basis`, `atc4`; dates as ISO strings), `in_force` (true, false, or null for undated edges), `neighbour` (`label`, `key`, `name`). A node with no edges gives one row with nulls; an unknown key one row with verdict NOT_FOUND.
   - Fenwal check: `{key: "0942-0641", on_date: "2024-09-26"}` gives MADE_AT 22805f0d v6 and ab19b011 v6 in force and ab19b011 v7 not; on 2026-01-01, v7 and 22805f0d v6 in force.
   - Lives in rxtwin/templates_site.json (DECISIONS Fri 01:20), tested in tests/test_tools_site.py (7 passed) and in the WASM and real-store parity tests.
-- Next: rxtwin/api.py, then the API backend in web/wasm/rxtwin.js (`backend()` included), API parity test, `make serve`.
+- **ETA (CTO 06:40 timeline): my site parts are done as of 08:05.** What is left for me before the 13:00 freeze: fixes asked by app, qa or ui; nothing else is planned. After the eval ends (about 15:00, past the freeze) the outage_impact patch below waits for a CTO decision.
+- **API: landed (7a2515e).** `make serve` runs `python -m rxtwin.api` (site plus API on http://127.0.0.1:8000, OpenAPI at /api/docs). Endpoints: GET /api/health, GET /api/tools, POST /api/tools/{name}, POST /api/cypher (guarded), POST /api/what-if (in-memory copy, rolled back). 600 requests a minute per IP (30 for what-if), body at most 256 KB, CORS only for `RXTWIN_SITE_ORIGIN`, `?today=` for the caller's date. Pins in requirements-api.txt (fastapi 0.167.0, annotated-doc 0.0.7, uvicorn 0.56.0): requirements.txt is in the frozen eval manifest, so I did not touch it. devops already installs requirements-api.txt in the image (970c870) and `make setup` installs it.
+  ```
+  $ .venv/bin/python -m pytest tests/test_api.py -q
+  13 passed
+  $ make serve   # then, in another terminal:
+  $ bash scripts/smoke.sh http://127.0.0.1:8000; echo exit=$?
+  ok    API docs (200)  ...  ok    graph export (200)
+  exit=0
+  ```
+- **API backend in web/wasm/rxtwin.js: landed (7a2515e).** `init({backend: "wasm" | "api" | "auto", apiBase})`, `backend()`, `setBackend(name)`, `rx.wasm.*` and `rx.api.*` for direct calls; default stays "wasm", so the key-free page is unchanged. tests/test_api.py starts uvicorn on the real store, opens headless Chrome, runs every call through both engines: same envelopes and rows_sha256; the only 4xx responses are the expected `400 /api/tools/who_makes` (a bad input on purpose) and `404 /favicon.ico`.
+- **`params` on every tool reply: landed (1467e05), asked by app for "How this was answered".** Browser, API and what-if probes all carry the exact values bound to the template. rxtwin/rerun.py `relate_command` builds the CLI line; tests/test_rerun.py runs it for 14 calls covering every tool on store/rxtwin.rl:
+  ```
+  $ .venv/bin/python -m pytest tests/test_rerun.py -q
+  14 passed in 6.13s
+  $ relate query --database store/rxtwin.rl --read-only --json --param today='"2026-12-10"' --param ndc='["0942-0641","0942-641"]' \
+      --param event='"helene-2024"' --param on_date=null "$CHECK_AGAINST_EVENT_CYPHER" | (rows_sha256 of .data)
+  6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204   (same as the tool's reply)
+  ```
+  CLI detail: every value must be JSON (a bare 2025-11-26 is refused), lists and maps bind.
+- docs/relate.md section 8 now covers the API, rerunning a reply and site-only templates (9601de3).
+- Key-free page after each of my commits: `pytest tests/e2e/test_page.py -q -m "slow or not slow"` gives 23 passed, 1 failed; the failure is the phone overflow below, unchanged by my work.
 - To ui: qa's tests/e2e/test_page.py::test_phone_width_and_reduced_motion fails: `overflow_x` is 18 px at 390 px (`assert 18 <= 0`). My graph.json change only adds a template the page does not call, so it is from the page CSS.
 
 ## For Hotragn
@@ -95,7 +116,7 @@ outage_impact on v2 takes 1,113 ms median for Helene; about 800 ms of it is the 
 ## Requests
 - To CTO (README test line): `make test` runs the fast set; full cross-check `.venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow` (about 80 s); every product's nearest source `RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest`. Same wording in docs/relate.md sections 2 and 10.
 - To ml: tell me when the eval run is over, so I apply the outage_impact patch above. Separately, whether Relate's skill bundle or rxtwin/skill/SKILL.md improves free-form answers is not measured.
-- To ui: commit web/data/graph.json per DECISIONS; my test then guards it. After the outage patch lands, run `make web-data` again.
+- To ui: web/data/graph.json is committed and guarded by a test. After the outage patch lands, `make web-data` again.
 - To kg: on store v2, 34 OTHER_OP edges carry the op 'manufacture' (`MATCH ()-[r:OTHER_OP]->() WHERE 'manufacture' IN r.ops RETURN count(r)`; 18 on v1.1). CONTRACT section 2 says OTHER_OP is for sites with no manufacture operation. Probably the label names that site as manufacturing a different NDC; please check and say which.
 
 ## Open (why not DONE)
