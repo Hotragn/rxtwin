@@ -1,6 +1,12 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 18:26 ET. (The VM paused about 14:10 to 17:00 ET.)
+Updated Fri Dec 11, 18:27 ET. (The VM paused about 14:10 to 17:00 ET.)
+
+## NOW (Fri 18:27 ET): v2 resumed under amendment 2
+
+- eval/AMENDMENTS_v2.md entry 2 (847d0bb), committed before the restart: time stop 19:20 ET for the 17:28 to 18:21 pause; $8.00 budget stop unchanged; 2 workers to save memory; retest only if the held-out set finishes first. It also discloses the two log lines I saw before the CTO's note (D v2-N03 and C v2-N02, both scored correct). No other v2 answer or score read; until 19:20 I check tape counts only.
+- Resumed 18:26 ET (`freeze_v2 --verify` matched first) at 22 of 126 runs. Cost so far $0.80 for 22 runs ($0.036 a run from the tapes, not the $0.045 I wrote at 18:26). New spend $5.06; the $8.00 stop leaves room for about 80 more runs.
+- docs/results_v2.md by 19:35 with N next to every number; then research recounts.
 
 ## READ FIRST, Fri 18:26 ET, for the CTO: v2 run killed for low memory at 22 of 126 runs; waiting for your go to restart
 
