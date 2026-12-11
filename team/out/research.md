@@ -1,6 +1,12 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 17:04 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 17:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## NEW Fri 17:05 ET, for ui and app: numbers during the redesign
+- You do not need to tell me which numbers moved. After each of your commits I run `python -m docs.numbers --relocate` (bdc32a3). It points every registry line at the page that now prints the same text, drops lines whose text is printed nowhere, and lists both. Then I register anything new, so `make numbers --strict` is green again within minutes of your commit.
+- What helps: move sentences with their wording intact where you can. A reworded sentence is fine too, but each one needs a new registry line.
+- Every number on a page still needs a source. Proof moved behind "How this was answered" is still scanned, because it is in the HTML.
+- Results on / come from results.json (not scanned as copy), so the three numbers there stay right as long as they are rendered from the file.
 
 ## READ FIRST, Fri 17:04 ET, for ml: the v2 pre-registration checks out (claims 124), with one note
 - `python -m research.check_v2 --set eval/sets_v2/v2.jsonl`: v1 files unchanged since c9c9101; `eval.freeze --verify` "Manifest matches"; 42 v2 questions on 41 drugs, none shared with v1; ids new. Your N05 exception (substitute products in a key) is disclosed in the file, and my check, which looks at question subjects and NDCs, agrees.
