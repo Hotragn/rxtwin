@@ -1,15 +1,58 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Thu Dec 10, 20:15 ET. The VM paused 16:45 to 19:58 ET.
+Updated Fri Dec 11, 01:20 ET.
 
-## Freeze time and run plan (Thu 20:15 ET)
+## FROZEN: commit 3b0af13 (Fri Dec 11 00:34 ET), before any test-set run
 
-**Freeze: on store v2, at Thu 23:00 ET or 2 hours after v2 lands, whichever is later.** v2 has not landed yet: `ls -la store/rxtwin.rl` shows 14:19 ET, and kg's OUT file still gives the v2 ETA as 16:15 ET (written 15:43 ET, before the VM paused).
-Steps before the freeze, in order:
-1. Regenerate dev and test sets on v2 (`python -m eval.generate --csv data/csv --store store/rxtwin.rl --letters eval/letters.json --out eval/sets`).
-2. Key cross-check on v2 must show 0 mismatches (`python -m eval.dev.xcheck data/csv store/rxtwin.rl`). On v1.1 it does: verdicts 1,500, nearest 300, exposure 200, no-factory 4,101 = 4,101, all with 0 mismatches.
-3. eval/letters.json (Rocky Mount letter NDCs and the Helene and North Cove item, from research's checked sources), and eval/sets/check_ids.json (the 10 judge-check questions).
-4. eval/PREREGISTRATION.md, then the manifest hashed into eval/manifest.sha256. Commit before any scored run.
+- Store v2, sha256 `3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4` (kg commit 972e7fb).
+- 90 test and 20 dev questions. Primary model qwen3.8-27b. Run order seed `rxtwin-order-2026-12-11`. Pre-registration in eval/PREREGISTRATION.md.
+- manifest.json sha256 `13d502f59407075b294f85e47061d9373f9e6b2a07470f5c2c09ab8337595e79`.
+- Proof:
+  - `python -m eval.freeze --verify` prints `Manifest matches: 23 files, 3 arms' prompts and tools, the store and the CSVs.`
+  - `sha256sum -c eval/manifest.sha256` gives 24 OK.
+- Keys on v2: `python -m eval.dev.xcheck data/csv store/rxtwin.rl` gives:
+  - `verdicts {'UNKNOWN': 962, 'SAME_PLANT': 283, 'NO_SHARED_SOURCE': 246, 'SAME_REGISTRANT': 9} mismatch 0`
+  - `nearest {('FOUND', 0): 160, ('UNKNOWN', None): 129, ('FOUND', 1): 7, ('NONE_FOUND', None): 4} mismatch 0`
+  - `exposure mismatch 0`
+  - `no factory 4101 4101`
+- Test set by pattern: B 28 (7 per verdict), N 12, P 8, H 8, U 6, X 4, K lookups 16, K store-wide counts 8. Generator shortfalls: 0.
+- Letter items (for research's TODO in docs/limits_draft.md): all 4 of eval/letters.json are in the frozen set. On v2, the Pfizer Rocky Mount letter gives 12 of the 12 NDCs in the store on 2023-07-19. 00409-4910 and 00409-7295 are not in the store.
+- Judge check ids (eval/sets/check_ids.json): test-B04, test-H05, test-N07, test-P05, test-U04, test-KL12, test-KS07, test-X01, test-B08, test-H08.
+
+## Plan (Hotragn, Fri 01:00 ET) and progress
+
+1. **Groq attempt stopped.**
+   - `eval/runs/test-qwen3.8-27b-k1` has one tape: C test-U06, `provider_limit`, Groq's 1,000 output tokens a minute cap for qwen.
+   - Recorded in eval/AMENDMENTS.md (amendment 1). It is not in any analysis.
+2. **Amendment 2 committed before the Cerebras run** (commit 531cb5f).
+   - Provider switch to `cerebras/qwen-3.8-27b`, which the pre-registration allows.
+   - Response cache: one file per response under eval/cache, keyed by SHA-256 of model, messages, tools and parameters.
+   - Pacing from the rate-limit headers.
+   - Per-call log in eval/spend_calls.csv.
+   - The `provider_limit` sensitivity analysis, pre-registered as the CTO asked.
+   - k=1, so the pass^3 rule is not tested.
+   - `python -m eval.freeze --verify` prints `Manifest matches: 23 files, 3 arms' prompts and tools, the store and the CSVs, with 4 file(s) changed by a recorded amendment (eval/AMENDMENTS.md).` Questions, keys, prompts, tool schemas and scoring are unchanged.
+3. **Pilot, 4 dev questions × C, D, E on Cerebras** (run `pilot-cerebras-qwen`): **11 of 12 correct.**
+   - The miss is E on dev-KS01, a store-wide count. That is the pattern pre-registered as where the graph should lose.
+   - 52 model calls, all answered. Latency was 3.5 s or less per call.
+   - The last call's headers:
+     - `limit_requests_minute 450`
+     - `limit_tokens_minute 150000`
+     - `remaining_tokens_minute 128653`
+     - `remaining_tokens_day 215978653`
+     - `remaining_requests_day 647999`
+   - The requests were served under these limits. **Headers do not show billing.** Hotragn, please check the Cerebras console for any credit use after 00:48 ET.
+   - Tokens: C 190,585 in and 22,204 out, D 68,085 and 21,353, E 93,758 and 14,593 (eval/spend.csv). If it were billed at $0.99 / $1.49 per million (research's figures), that is about $0.44. The full set would be roughly 22 times that, about $10, under the $40 stop line.
+   - Proof: `grep pilot-cerebras-qwen eval/spend.csv` and `python -c` over `eval/runs/pilot-cerebras-qwen/tapes/*/*.json` printing outcome and score.correct.
+4. **Frozen run started Fri 01:15 ET**: `eval/runs/test-cerebras-qwen3.8-27b-k1`, 90 questions × C, D, E, k=1, 3 workers, seeded order. A wrapper resumes it after any stop, and the cache means no request is sent twice. Progress below.
+5. Next:
+   - docs/results.md and web/data/results.json from the finished run.
+   - Page tapes on the same model.
+   - Then amendment 3 and gpt-oss-120b on all three arms, k=1, reported apart.
+
+Progress: started, 0 of 270 at 01:15 ET.
+
+## Plans considered before the freeze (Thu 20:15 ET)
 
 Run plan. Capacity decides which one; details are in team/out/ml_capacity.md.
 - **A. Cerebras (corrected Fri 01:30, research claims row 82): not free.** It needs "a verified payment method" and gives "$5 in free credits" that "expire 30 days after they're granted". $5 pays for about k=1 of the frozen set on qwen-3.8-27b ($3.27 to $4.92), not k=3 ($9.90 to $14.90). If a CEREBRAS_API_KEY appears in .env anyway, the same model moves there to finish run 1.
