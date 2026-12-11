@@ -167,6 +167,11 @@ class Classifier:
         with self.lock:
             return self.conn.classify(statement).query_type
 
+    def close(self):
+        # relate-db panics at interpreter exit if a connection is left open, so close it explicitly
+        with self.lock:
+            self.conn.close()
+
 
 class RelateMCPToolset:
     arm = "D"
@@ -241,6 +246,7 @@ class RelateMCPToolset:
 
     def close(self):
         self.client.close()
+        self.classifier.close()
 
 
 # ---------------------------------------------------------------- arm A: no tools

@@ -63,6 +63,8 @@ PRICES = {
 
 def cost_usd(model: str, usage: dict) -> float | None:
     p = PRICES.get(model)
+    if p is None and model.startswith(("groq/", "litellm/")):   # LiteLLM names carry the provider in front
+        p = PRICES.get(model.split("/", 1)[1])
     if not p:
         return None
     out = usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0)
@@ -279,6 +281,124 @@ def _recover_tool_call(body):
     return ToolCall("", name, {"code": raw})
 
 
+# ---------------------------------------------------------------- LiteLLM (every OpenAI-shaped provider)
+
+LITELLM_TRANSIENT = ("RateLimitError", "ServiceUnavailableError", "InternalServerError", "APIConnectionError",
+                     "Timeout", "BadGatewayError")
+
+
+def _litellm_error_body(e):
+    """LiteLLM puts the provider's JSON error inside the exception text. Pull it out so a Groq
+    tool_use_failed can still be recovered from failed_generation."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict) and body:
+        return body if "error" in body else {"error": body}
+    msg = str(getattr(e, "message", "") or e)
+    i = msg.find("{")
+    while i != -1:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(msg[i:])
+            if isinstance(obj, dict):
+                return obj if "error" in obj else {"error": obj}
+        except ValueError:
+            pass
+        i = msg.find("{", i + 1)
+    return None
+
+
+class LiteLLMSession:
+    """One session for Groq, Cerebras, OpenRouter, NVIDIA NIM, a local llama.cpp server or a vLLM endpoint,
+    all through litellm.completion. The model string is LiteLLM's own, for example
+    groq/openai/gpt-oss-120b, cerebras/gpt-oss-120b, openrouter/google/gemma-4-31b-it:free,
+    nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b, or hosted_vllm/<served name> with api_base."""
+
+    def __init__(self, model, system, user, tools, api_base=None, api_key=None, reasoning_effort=None,
+                 max_output_tokens=8192, temperature=None, tries=10):
+        os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")   # no network fetch at import
+        import litellm
+        litellm.drop_params = False
+        self.litellm = litellm
+        self.model = model
+        self.messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        self.tools = [{"type": "function", "function": t} for t in tools] if tools else None
+        self.kw = {"max_tokens": max_output_tokens, "num_retries": 0}
+        if api_base:
+            self.kw["api_base"] = api_base
+        if api_key:
+            self.kw["api_key"] = os.environ.get(api_key, api_key) if api_key.isupper() else api_key
+        if reasoning_effort:
+            self.kw["reasoning_effort"] = reasoning_effort
+        if temperature is not None:
+            self.kw["temperature"] = temperature
+        self.tries = tries
+
+    def _call(self):
+        kw = dict(self.kw)
+        if self.tools:
+            kw["tools"] = self.tools
+            kw["tool_choice"] = "auto"
+        last = None
+        for i in range(self.tries):
+            try:
+                return self.litellm.completion(model=self.model, messages=self.messages, **kw), i
+            except Exception as e:                      # noqa: BLE001 - sorted by class name below
+                name = type(e).__name__
+                last = f"{name}: {str(e)[:500]}"
+                if name == "BadRequestError" and "tool_use_failed" in str(e):
+                    raise ProviderError(last, body=_litellm_error_body(e)) from e
+                if name not in LITELLM_TRANSIENT:
+                    raise ProviderError(last) from e
+                RETRY_LOG.append((time.time(), self.model.split("/")[0], last[:120]))
+                ra = None
+                resp = getattr(e, "response", None)
+                try:
+                    ra = float(resp.headers.get("retry-after", "")) if resp is not None else None
+                except (ValueError, AttributeError):
+                    ra = None
+                time.sleep(ra if ra and ra < 120 else min(90, 3 * 2 ** i) * (0.5 + random.random()))
+        raise ProviderError(last or "request failed")
+
+    def step(self) -> Turn:
+        t0 = time.monotonic()
+        for attempt in range(3):
+            try:
+                r, retries = self._call()
+                break
+            except ProviderError as e:
+                rec = _recover_tool_call(e.body)
+                if rec is not None:
+                    return self._recovered(rec, time.monotonic() - t0)
+                if e.body is None or attempt == 2:
+                    raise
+        dt = time.monotonic() - t0
+        ch = r.choices[0]
+        m = ch.message
+        tcs = [{"id": tc.id, "type": "function",
+                "function": {"name": tc.function.name, "arguments": tc.function.arguments or "{}"}}
+               for tc in (m.tool_calls or [])]
+        keep = {"role": "assistant", "content": m.content or ""}
+        if tcs:
+            keep["tool_calls"] = tcs
+        self.messages.append(keep)
+        calls = []
+        for tc in tcs:
+            raw = tc["function"]["arguments"]
+            try:
+                args = json.loads(raw) if isinstance(raw, str) else raw
+            except json.JSONDecodeError:
+                args = {"_unparsed": raw}
+            calls.append(ToolCall(tc["id"], tc["function"]["name"], args if isinstance(args, dict) else {"_value": args}))
+        u = r.usage
+        det = getattr(u, "completion_tokens_details", None)
+        usage = {"input_tokens": getattr(u, "prompt_tokens", 0) or 0, "output_tokens": getattr(u, "completion_tokens", 0) or 0,
+                 "reasoning_tokens_in_output": (getattr(det, "reasoning_tokens", 0) or 0) if det else 0, "retries": retries}
+        return Turn(m.content or "", calls, usage, ch.finish_reason or "", dt)
+
+    _recovered = OpenAICompatSession._recovered
+    add_tool_results = OpenAICompatSession.add_tool_results
+    add_user = OpenAICompatSession.add_user
+
+
 # ---------------------------------------------------------------- Anthropic (official SDK)
 
 class AnthropicSession:
@@ -326,7 +446,7 @@ class AnthropicSession:
 
 @dataclass
 class ModelSpec:
-    provider: str            # gemini | groq | openai | anthropic
+    provider: str            # litellm | gemini | anthropic | groq | openai (groq and openai go through LiteLLM)
     model: str
     options: dict = field(default_factory=dict)
 
@@ -339,7 +459,12 @@ DEFAULTS = {
     "anthropic": "claude-opus-5-5",
     "gemini": "gemini-3.8-flash",
     "groq": "openai/gpt-oss-120b",
+    "litellm": "groq/openai/gpt-oss-120b",
 }
+
+# Key each LiteLLM provider prefix reads, for the "no key" message and auto-pick. LiteLLM reads them itself.
+LITELLM_KEYS = {"groq": "GROQ_API_KEY", "cerebras": "CEREBRAS_API_KEY", "openrouter": "OPENROUTER_API_KEY",
+                "nvidia_nim": "NVIDIA_NIM_API_KEY", "hosted_vllm": None, "openai": "OPENAI_API_KEY"}
 
 
 def parse_model(s: str | None) -> ModelSpec:
@@ -351,7 +476,7 @@ def parse_model(s: str | None) -> ModelSpec:
                 return ModelSpec(prov, DEFAULTS[prov])
         raise ProviderError("No model key found. Set ANTHROPIC_API_KEY, GEMINI_API_KEY or GROQ_API_KEY (see .env.example).")
     prov, _, model = s.partition(":")
-    if prov not in ("gemini", "groq", "openai", "anthropic"):
+    if prov not in ("gemini", "groq", "openai", "anthropic", "litellm"):
         raise ProviderError(f"unknown provider {prov!r}")
     return ModelSpec(prov, model or DEFAULTS.get(prov, ""))
 
@@ -361,12 +486,19 @@ def open_session(spec: ModelSpec, system: str, user: str, tools: list[dict]):
     if spec.provider == "gemini":
         return GeminiSession(spec.model, system, user, tools, thinking_level=o.get("thinking_level"),
                              max_output_tokens=o.get("max_output_tokens", 8192))
-    if spec.provider == "groq":
-        return OpenAICompatSession(spec.model, system, user, tools, "https://api.groq.com/openai/v1", "GROQ_API_KEY",
-                                   reasoning_effort=o.get("reasoning_effort"), temperature=o.get("temperature"))
-    if spec.provider == "openai":
-        return OpenAICompatSession(spec.model, system, user, tools, os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"),
-                                   "OPENAI_API_KEY", reasoning_effort=o.get("reasoning_effort"))
+    if spec.provider in ("groq", "litellm", "openai"):
+        # 'groq:openai/gpt-oss-120b' is kept as a short form of 'litellm:groq/openai/gpt-oss-120b'.
+        # 'openai:<model>' with OPENAI_BASE_URL is any OpenAI-compatible server (vLLM, llama.cpp).
+        model = spec.model
+        base = o.get("api_base")
+        if spec.provider == "groq":
+            model = "groq/" + model
+        elif spec.provider == "openai":
+            model = "openai/" + model
+            base = base or os.environ.get("OPENAI_BASE_URL")
+        return LiteLLMSession(model, system, user, tools, api_base=base, api_key=o.get("api_key"),
+                              reasoning_effort=o.get("reasoning_effort"), temperature=o.get("temperature"),
+                              max_output_tokens=o.get("max_output_tokens", 8192))
     if spec.provider == "anthropic":
         return AnthropicSession(spec.model, system, user, tools, effort=o.get("effort", "medium"))
     raise ProviderError(spec.provider)
