@@ -296,7 +296,18 @@ async function mountRockyMount(cases) {
       h('p', {}, `Labels in force today${r.args?.on_date ? ` (${r.args.on_date})` : ''} that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler. These are today's labels, not the ones in force on the day of the tornado. Counts for that day wait for the next store build.`),
       tally,
       h('p', {}, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
+      h('div', { id: 'rm-others' }),
       h('details', { class: 'rows-details' }, h('summary', {}, `All ${r.rows.length} rows`), rowsTable(r.rows, { caption: 'plant_exposure rows', columns: ['labeler', 'ndc', 'product'], limit: 200 })));
+    // For each labeler other than the largest, one of its products: every factory its label names.
+    const others = [...byLab].sort((a, b) => b[1] - a[1]).slice(1, 5).map(([lab]) => r.rows.find((x) => x.labeler === lab));
+    const found = [];
+    for (const row of others) {
+      const w = await runTool('who_makes', { ndc: row.ndc, on_date: r.args?.on_date });
+      const sites = w.rows.filter((x) => x.site_duns);
+      if (sites.length) found.push(h('li', {}, `${row.labeler}'s ${row.product} (NDC ${row.ndc}) names ${sites.length === 1 ? 'one factory' : `${sites.length} factories`}: `,
+        sites.map((x) => `${x.site_name} (DUNS ${x.site_duns})`).join(' and '), '.'));
+    }
+    if (found.length) $('#rm-others').replaceChildren(h('p', {}, 'The other labelers, read with who_makes:'), h('ul', { class: 'plain' }, found));
   } catch (err) {
     root.replaceChildren(h('p', { class: 'unknown-note' }, `The check failed: ${err.message}`));
   }
