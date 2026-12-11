@@ -420,10 +420,6 @@
           "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
         },
         {
-          "file": "docs/limits_draft.md",
-          "text": "Fresenius Kabi Canada's letter of October 18, 2024"
-        },
-        {
           "file": "docs/devpost_draft.md",
           "text": "On October 18, 2024, Fresenius Kabi Canada told its customers"
         },
@@ -593,10 +589,6 @@
           "text": "1000 mL bag"
         },
         {
-          "file": "docs/limits_draft.md",
-          "text": "Version 7 of the 1000 mL bag's label"
-        },
-        {
           "file": "docs/devpost_draft.md",
           "text": "the printed label on Fenwal's 1000 mL bag"
         },
@@ -681,10 +673,6 @@
         {
           "file": "web/data/cases.json",
           "text": "Its effective date is Nov 25, 2025"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "Its effective date in the label file is Nov 25, 2025"
         }
       ]
     },
@@ -746,10 +734,6 @@
         {
           "file": "web/data/cases.json",
           "text": "Its own print reads LABEL ISSUE DATE 07/2023"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "prints \"LABEL ISSUE DATE 07/2023\""
         },
         {
           "file": "docs/devpost_draft.md",
@@ -895,10 +879,6 @@
         {
           "file": "README.md",
           "text": "the 1000 mL bag (version 6, in force from"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "Version 6, in force on the Helene date"
         },
         {
           "file": "README.md",
@@ -1135,10 +1115,6 @@
         {
           "file": "web/data/cases.json",
           "text": "DailyMed published it on Nov 26, 2025"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "DailyMed published it on Nov 26, 2025, which is the date the store uses"
         }
       ]
     },
@@ -1171,14 +1147,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) RETURN count(p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "The store holds 8,809 in-scope injectable products with a current label"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "That is 11.1% of the 8,809"
-        },
-        {
           "file": "docs/devpost_draft.md",
           "text": "on store v2, 4,080 of 8,809 in-scope injectable products (46.3%)"
         },
@@ -1205,14 +1173,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "For 4,080 of them (46.3%)"
-        },
-        {
-          "file": "docs/limits_draft.md",
-          "text": "Of those 4,080"
-        },
-        {
           "file": "docs/devpost_draft.md",
           "text": "on store v2, 4,080 of 8,809 in-scope injectable products (46.3%)"
         },
@@ -1235,10 +1195,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) WITH count(p) AS n, sum(CASE WHEN NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } THEN 1 ELSE 0 END) AS u RETURN 100.0 * u / n AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "For 4,080 of them (46.3%)"
-        },
-        {
           "file": "docs/devpost_draft.md",
           "text": "on store v2, 4,080 of 8,809 in-scope injectable products (46.3%)"
         },
@@ -1256,10 +1212,6 @@
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND ANY(x IN o.ops WHERE x IN ['pack','label','relabel','repack']) } RETURN count(p) AS v",
       "appears": [
-        {
-          "file": "docs/limits_draft.md",
-          "text": "979 name a site that packs, labels, relabels or repacks the product"
-        },
         {
           "file": "docs/devpost_draft.md",
           "text": "979 name a plant that packs or labels the product but none that makes it"
@@ -1279,10 +1231,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) WITH count(p) AS n, sum(CASE WHEN NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND ANY(x IN o.ops WHERE x IN ['pack','label','relabel','repack']) } THEN 1 ELSE 0 END) AS u RETURN 100.0 * u / n AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "That is 11.1% of the 8,809"
-        },
-        {
           "file": "README.md",
           "text": "That is 11.1% of the 8,809"
         }
@@ -1296,10 +1244,6 @@
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND 'positron emission tomography drug production' IN o.ops } RETURN count(p) AS v",
       "appears": [
-        {
-          "file": "docs/limits_draft.md",
-          "text": "53 name only a site whose operation is"
-        },
         {
           "file": "docs/devpost_draft.md",
           "text": "The current rule leaves 53 of them `UNKNOWN`"
@@ -1319,10 +1263,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND NOT EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "2,948 name no establishment for the product at all"
-        },
-        {
           "file": "README.md",
           "text": "2,948 name no plant for the product at all"
         }
@@ -1336,10 +1276,6 @@
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
-        {
-          "file": "docs/limits_draft.md",
-          "text": "602 of the 4,729 products that name a factory"
-        },
         {
           "file": "README.md",
           "text": "602 of the 4,729 products that name a plant name more than one"
@@ -1359,10 +1295,6 @@
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.to = date('9999-12-31') WITH p, count(DISTINCT s) AS k WHERE k > 1 RETURN count(p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "602 of the 4,729 products that name a factory"
-        },
-        {
           "file": "README.md",
           "text": "602 of the 4,729 products that name a plant name more than one"
         },
@@ -1381,10 +1313,6 @@
       "cypher": "MATCH (p:Product) WHERE p.label_to IS NULL RETURN count(p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "Another 4 products in scope have no label on record"
-        },
-        {
           "file": "README.md",
           "text": "Another 4 products in scope have no label on record"
         }
@@ -1396,10 +1324,6 @@
       "what": "Date of Baxter's allocation letter after Helene",
       "kind": "literal",
       "appears": [
-        {
-          "file": "docs/limits_draft.md",
-          "text": "Baxter's letter of October 1, 2024"
-        },
         {
           "file": "README.md",
           "text": "Baxter's letter of October 1, 2024"
@@ -1501,10 +1425,6 @@
       },
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "two from Pfizer's January 2024 letter listing Rocky Mount products"
-        },
-        {
           "file": "README.md",
           "text": "two from Pfizer's January 2024 letter listing Rocky Mount products"
         }
@@ -1543,10 +1463,6 @@
       },
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "Four of the 90 test questions start from an outside list"
-        },
-        {
           "file": "README.md",
           "text": "Four of the 90 test questions start from an outside list"
         },
@@ -1571,10 +1487,6 @@
       },
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "of the 14 it lists"
-        },
-        {
           "file": "README.md",
           "text": "of the 14 it lists"
         }
@@ -1589,10 +1501,6 @@
       "cypher": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns:'093132819'}) WHERE p.id IN ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-4910','0409-5555','0409-5820','0409-6625','0409-7295','0409-7391','0409-9104','0409-9157'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN count(DISTINCT p) AS v",
       "appears": [
         {
-          "file": "docs/limits_draft.md",
-          "text": "the graph names the same 12 products as the letter"
-        },
-        {
           "file": "README.md",
           "text": "the graph names the same 12 products as the letter"
         }
@@ -1606,10 +1514,6 @@
       "kind": "cypher",
       "cypher": "UNWIND ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-4910','0409-5555','0409-5820','0409-6625','0409-7295','0409-7391','0409-9104','0409-9157'] AS n OPTIONAL MATCH (p:Product {id:n}) WITH n, p WHERE p IS NULL RETURN count(n) AS v",
       "appears": [
-        {
-          "file": "docs/limits_draft.md",
-          "text": "the other 2 are not in our data"
-        },
         {
           "file": "README.md",
           "text": "the other 2 are not in our data"

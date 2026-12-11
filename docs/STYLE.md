@@ -11,6 +11,7 @@ Every session follows this for the README, docs, page and app copy, the Devpost 
 | What the label file lists | "the plants the label lists" | establishment list | "establishment" only when quoting the label or FDA. |
 | FDA's registration file (DECRS) | FDA's registration list | DECRS, the registry | DECRS only in docs/sources.md, data/SOURCES.md and code. |
 | The firm that registered a plant | registrant | owner, parent company | We do not know ownership. Say only what the registration list says. |
+| Two firms whose links we did not check | two labelers, two companies | "no ownership tie", "no ownership", "unrelated" | We never checked who owns whom. `python -m docs.style` flags "ownership tie" and "no ownership". |
 | The company on the label | labeler | brand, manufacturer, vendor | |
 | One NDC product code | product | SKU, item | "product 0942-0641", NDC as openFDA writes it. |
 | Ingredients plus form class (`Drug`) | drug | medicine, medication | |

@@ -121,7 +121,7 @@ The running product needs no model and no key: the demo, the MCP server and the 
 
 ## Credits
 
-ProPublica's Rx Inspector matched more than 39,250 generic drug products to a manufacturing facility, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
 ## Built with
 

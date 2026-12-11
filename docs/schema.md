@@ -4,7 +4,7 @@
 
 Scope: every Rx human prescription label (SPL set id) in the openFDA NDC directory with a product whose route or dosage form is parenteral, extracorporeal or irrigation. Oral and topical products are not in the store.
 
-"Factory" always means a `MADE_AT` edge: the label lists that establishment with a manufacture operation for that product. Nothing else counts as a factory.
+The plant that makes a product always means a `MADE_AT` edge: the label lists that establishment with a manufacture operation for that product. Nothing else counts as making it.
 
 ## Nodes
 
@@ -31,7 +31,7 @@ Scope: every Rx human prescription label (SPL set id) in the openFDA NDC directo
 
 ## Relationships
 
-**`(Labeler)-[:LABELS]->(Product)`**. The labeler of the current label.
+**`(Labeler)-[:LABELS]->(Product)`**. The labeler of the label in force today.
 
 **`(Product)-[:IS]->(Drug)`**. One per product.
 
@@ -48,8 +48,8 @@ Scope: every Rx human prescription label (SPL set id) in the openFDA NDC directo
 **`(Source)-[:ABOUT]->(Event|Site|Product)`**. What a source is about. A letter that lists product NDCs is linked to each listed product that is in the store. The Fresenius Kabi Canada letter names no US NDC and does not mention Fenwal, so it is linked only to the event and the site.
 
 ## What the graph cannot say
-- About half of current injectable labels name no factory (see the counts below). For those, the honest answer is UNKNOWN.
-- Only label versions we fetched carry edges: the current version, and the version in force on each event date. Other dates may fall between fetched versions. Use the Product coverage lists to tell "no label on record" from "names no factory".
+- About half of the injectable labels in force today name no plant (see the counts below). For those, the answer is `UNKNOWN`.
+- Only label versions we fetched carry edges: the current version, and the version in force on each event date. Other dates may fall between fetched versions. Use the Product coverage lists to tell "no label on record" from "names no plant".
 - A label names where a product was made. It does not say how much, or whether a line was running on a given day.
 - DECRS is today's registration file. A site's registrant on an event date may have been different.
 
@@ -84,4 +84,4 @@ From `store/import_report.json`, written by `bash store/build.sh`.
 
 Inputs (`data/csv/build_report.json`): openFDA NDC last_updated 2026-12-09, 9,518 NDC rows in scope (305 with no label, left out), 309 products on more than one label, 913 of 976 sites found in DECRS, shortage snapshot 2026-12-09.
 
-Current injectable labels that name no factory: 2,981 of 5,933 (50.2%), from `python -m ingest.claims` (claim `injectable_labels_naming_no_factory`, results in `data/csv/claims.json`).
+Injectable labels in force today that name no plant: 2,981 of 5,933 (50.2%), from `python -m ingest.claims` (claim `injectable_labels_naming_no_factory`, results in `data/csv/claims.json`).

@@ -30,7 +30,7 @@ The store belongs to root and the server user cannot write to it. That is delibe
 ## Check a running server: `make smoke`
 `scripts/smoke.sh [url]` checks a server started by `make serve`, `make docker` or `docker compose up`:
 - `/api/health` and `/api/tools` answer.
-- The Fenwal check (`0942-0641` against `helene-2024` on 2024-09-26) returns SAME_PLANT.
+- The Fenwal check (`0942-0641` against `helene-2024` on 2024-09-26) returns `SAME_PLANT`.
 - A `CREATE` sent to `/api/cypher` is refused: the reply has `"refused":true` and Relate's query type `w`, and nothing is written.
 - `/api/docs`, the story page, the workspace and the graph export are served.
 
@@ -50,7 +50,7 @@ These are the same commands a judge runs. The headless browser tests skip when t
 ## What has been proven, and where
 This box has no Docker, so the image has not been built here. Each step it runs has been run on this box without Docker:
 - `make relate`, in a fresh HOME with a clean PATH: all three checks pass and it installs v1.6.0. A second run skips. A copy pinned to a wrong key prints "Could not verify signature." and installs nothing. (Output in `team/out/kg.md`.)
-- The store answers from a file and a folder the server user cannot write: the CLI and the Python tools both returned the Fenwal SAME_PLANT verdict.
+- The store answers from a file and a folder the server user cannot write: the CLI and the Python tools both returned the Fenwal `SAME_PLANT` verdict.
 - The CI steps, run in order in a fresh clone (results in `team/out/kg.md`).
 
 `scripts/image-rehearsal.sh` runs the image's steps without Docker:

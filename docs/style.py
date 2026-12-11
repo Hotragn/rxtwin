@@ -46,6 +46,15 @@ BANNED = [
     "incredible", "amazing", "tapestry", "synergy", "holistic", "streamline", "streamlines",
     "effortlessly", "a testament to",
 ]
+# Claims we never checked (CTO Fri 08:30 ET): nothing in the store says who owns a firm, only who
+# registered a plant (docs/STYLE.md, registrant). CLAIMS_HARD is False until ui and app clear the
+# five places in web/ (research OUT, Fri 08:40 ET), so `make test` stays green meanwhile; until then
+# these findings fail only with --strict, like the terminology findings.
+CLAIMS = [
+    (r"(?i)\b(?:no ownership(?: ties?)?|ownership ties?)\b",
+     "we never checked ownership; say what the labels and the registration list show (two labelers, one plant)"),
+]
+CLAIMS_HARD = False
 # One spelling per thing (docs/STYLE.md). Pattern, then what to write instead.
 SPELLINGS = [
     (r"\bRx ?twin\b(?<!RxTwin)", "RxTwin"),
@@ -130,6 +139,10 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
             continue
         for m in WORD.finditer(line):
             out.append((rel, n, f'banned word "{m.group(1)}"', show))
+        for pat, want in CLAIMS:
+            for m in re.finditer(pat, line):
+                kind = "unchecked claim" if CLAIMS_HARD else "TERM unchecked claim"
+                out.append((rel, n, f'{kind} "{m.group(0)}": {want}', show))
         for pat, want in SPELLINGS:
             for m in re.finditer(pat, line):
                 out.append((rel, n, f'spelling "{m.group(0)}", write {want}', show))
@@ -140,7 +153,8 @@ def check_file(p: Path) -> list[tuple[str, int, str, str]]:
                 for m in re.finditer(pat, line):
                     out.append((rel, n, f'TERM "{m.group(0)}", write {want}', show))
             if p.suffix == ".md":
-                for m in VERDICT.finditer(line):
+                # Image alt text cannot hold code font, so verdicts there are left alone.
+                for m in VERDICT.finditer(re.sub(r"!\[[^\]]*\]", lambda x: " " * len(x.group(0)), line)):
                     out.append((rel, n, f"TERM {m.group(1)} outside code font", show))
     return out
 

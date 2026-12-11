@@ -4,7 +4,7 @@ This page explains how we tested whether a buying agent does better with a graph
 
 ## The question
 
-A hospital buyer asks an agent for a backup drug source. The agent has to find out whether the backup is made in a different factory, owned by a different company, from the product it replaces. That fact sits in FDA labels: each label names its factories by DUNS number, and FDA registration ties each factory to a registrant.
+A hospital buyer asks an agent for a backup drug source. The agent has to find out whether the backup is made in a different plant, registered to a different firm, from the product it replaces. That fact sits in FDA labels: each label names its plants by DUNS number, and FDA's registration list ties each plant to a registrant.
 
 We gave one model the same data three ways and asked it the same questions:
 
@@ -16,7 +16,7 @@ We gave one model the same data three ways and asked it the same questions:
 
 All three arms share:
 - the same prompt skeleton
-- the same data notes, word for word: what a factory link means, how dates work, the verdict rules
+- the same data notes, word for word: what a plant link means, how dates work, the verdict rules
 - the same answer tool (`submit_answer`, with fields answer, verdict, keys, count, cited_keys and unknown_reason)
 - a 300-second wall limit
 - the same cut of every tool result to 5,000 characters
@@ -45,9 +45,9 @@ A question whose two keys disagree is dropped. On the final store, a separate cr
 
 | Pattern | Items | Expected before running |
 |---|---|---|
-| Backup verdict: SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN (7 each) | 28 | graph wins or ties |
+| Backup verdict: `SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN` (7 each) | 28 | graph wins or ties |
 | Nearest independent source | 12 | graph wins |
-| Plant exposure (which products name a factory on a date) | 8 | graph wins or ties |
+| Plant exposure (which products name a plant on a date) | 8 | graph wins or ties |
 | Label in force on a date | 8 | graph wins or ties |
 | The data cannot answer (correct answer: abstain) | 6 | graph wins or ties |
 | Company letter items | 4 | tie |
@@ -132,7 +132,7 @@ eval/score.py grades the final answer:
 
 **Not correct.** A run that ends without an answer counts as not correct. That covers time, budget, turns, or a request the provider refused as too large. The report counts each kind.
 
-**Confidently wrong.** A wrong answer that claims independence: NO_SHARED_SOURCE when the products share a plant or registrant, or a backup pick that is not independent.
+**Confidently wrong.** A wrong answer that claims independence: `NO_SHARED_SOURCE` when the products share a plant or registrant, or a backup pick that is not independent.
 
 **Citation validity.** The share of an answer's cited keys that appear in that arm's own tool output. It is a simple check in the spirit of citation grading for language models (Gao et al. 2023, arXiv:2305.14627).
 
