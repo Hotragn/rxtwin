@@ -16,7 +16,11 @@ const MOUNT = {
     app.explorer = mountExplorer($('#explore'));
     return mountCheck({ presetsEl: $('#presets'), formEl: $('#check-form'), outEl: $('#check-out') });
   },
-  list: async () => (await import('./lists.js')).mountBackupList($('#list')),
+  list: async () => {
+    const m = await import('./lists.js');
+    m.mountWholeList?.($('#whole'));
+    return m.mountBackupList($('#list'));
+  },
   plants: async () => (await import('./lists.js')).mountPlants($('#plants')),
   offline: async () => (await import('./lists.js')).mountOffline($('#offline')),
   lookup: async () => (await import('./lookup.js')).mountLookup($('#lookup')),
@@ -51,12 +55,11 @@ function select(name, { focus = false, updateUrl = true } = {}) {
     if (t.left < r.left) rail.scrollLeft += t.left - r.left - 16;
     else if (t.right > r.right) rail.scrollLeft += t.right - r.right + 16;
   }
-  // Coming from far down a long panel, start the new one at its top, below the sticky bar,
-  // so its first controls are not hidden under the bar.
-  const panelsTop = $('.ws-panels').getBoundingClientRect().top;
-  let bar = $('.masthead')?.getBoundingClientRect().bottom ?? 0;
-  if (row) bar = Math.max(bar, rail.getBoundingClientRect().bottom);
-  if (panelsTop < bar) window.scrollBy({ top: panelsTop - bar - 16, behavior: 'instant' });
+  // Coming from far down a long panel, bring the tools back into view below the sticky bar,
+  // so the new panel's first controls are not hidden under the bar.
+  const railTop = rail.getBoundingClientRect().top;
+  const bar = $('.masthead')?.getBoundingClientRect().bottom ?? 0;
+  if (railTop < bar) window.scrollBy({ top: railTop - bar - 16, behavior: 'instant' });
   if (updateUrl) history.replaceState(null, '', `#${tab.dataset.panel}`);
   return mount(tab.dataset.panel);
 }
@@ -86,18 +89,21 @@ rail.addEventListener('keydown', (e) => {
   tabs[j].focus();
 });
 
-// Every answer is drawn in the explorer under it. Other tools hand their answer over with this.
+// Other tools hand an answer to the check panel with this: drawn there once, with the explorer open.
 app.openExplorer = async (result, { scroll = true } = {}) => {
   app.setLast(result);
-  await select('check');
-  app.explorer?.seed(result);
-  if (scroll) $('#explore-title').scrollIntoView({ block: 'start' });
+  const checks = await select('check');
+  checks.show(result, { open: true });
+  if (scroll) $('#check-out').scrollIntoView({ block: 'start' });
 };
 
 // ---------- Engine
 
-function setStrip(state, text) {
+// The engine chip: a short state in the header, the full sentence and the switch in its menu.
+const SHORT = { loading: 'Starting Relate', live: 'Running in your browser', api: 'Running on the server API', sample: 'Sample data', error: 'Relate did not start' };
+function setStrip(state, text, short = SHORT[state]) {
   $('#engine-strip').dataset.mode = state;  // data-mode: loading, live, sample, error (qa hook)
+  $('#engine-short').textContent = short;
   $('#engine-text').textContent = text;
 }
 
@@ -122,9 +128,9 @@ async function boot() {
     const liveText = $('#engine-text').textContent;
     mountEngineSwitch({
       fieldset: $('#engine-switch'), why: $('#api-why'),
-      onSwitch: (backend, health) => setStrip('live', backend === 'api'
-        ? `Answers now come from the RxTwin API on this server: Relate ${health.relate_version ?? ''} on store/rxtwin.rl (store sha256 ${String(health.store_sha256 ?? '').slice(0, 10)}...). Same templates, same hashes.`
-        : liveText),
+      onSwitch: (backend, health) => (backend === 'api'
+        ? setStrip('live', `Answers now come from the RxTwin API on this server: Relate ${health.relate_version ?? ''} on store/rxtwin.rl (store sha256 ${String(health.store_sha256 ?? '').slice(0, 10)}...). Same templates, same hashes.`, SHORT.api)
+        : setStrip('live', liveText)),
     }).catch(() => {});
     // A first answer is already on screen when the workspace opens on the check panel.
     const checks = await mount('check');

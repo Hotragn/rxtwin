@@ -52,16 +52,9 @@ function rng(seed) {
   for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return (s / 2 ** 32 - 0.5) * 2; };
 }
-function wobblyRect(x, y, w, hh, seed, amt = 0.9) {
-  const r = rng(seed);
-  const j = () => r() * amt;
-  const p = [[x + j(), y + j()], [x + w + j(), y + j()], [x + w + j(), y + hh + j()], [x + j(), y + hh + j()]];
-  let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
-  for (let i = 0; i < 4; i++) {
-    const a = p[i]; const b = p[(i + 1) % 4];
-    d += ` Q${((a[0] + b[0]) / 2 + j() * 1.4).toFixed(1)},${((a[1] + b[1]) / 2 + j() * 1.4).toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
-  }
-  return `${d} Z`;
+// A box with soft corners.
+function wobblyRect(x, y, w, hh, _seed, r = 10) {
+  return `M${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + hh - r} Q${x + w},${y + hh} ${x + w - r},${y + hh} H${x + r} Q${x},${y + hh} ${x},${y + hh - r} V${y + r} Q${x},${y} ${x + r},${y} Z`;
 }
 // The name on up to `lines` lines; the last line is cut at a word if the name is longer.
 function wrapName(text, max, lines) {
@@ -259,17 +252,27 @@ export function mountExplorer(root) {
   const status = h('p', { class: 'small muted ex-status', 'aria-live': 'polite' });
 
   root.dataset.qa = 'explorer';
+  root.classList.add('explorer');
+  // Closed, the explorer is just the answer's path. Open, it adds the date, the details and the legend.
   root.replaceChildren(
-    h('div', { class: 'ex-top' }, verdictSlot,
+    h('div', { class: 'ex-stage' }, canvas, details),
+    h('div', { class: 'ex-more' },
       h('div', { class: 'ex-date' },
         h('label', { for: 'ex-date-range' }, 'Labels in force on'),
         h('div', { class: 'ex-date-row' }, slider, ticks, h('label', { class: 'sr-only', for: 'ex-date' }, 'Date, typed'), dateBox),
-        h('div', { class: 'row-actions ex-date-btns' }, prevBtn, nextBtn, resetBtn),
-        dateSaid)),
-    changeNote,
-    h('div', { class: 'ex-stage' }, canvas, details),
-    legend, status,
-    h('details', { class: 'ex-astext' }, h('summary', {}, 'The graph in view, as text'), asText));
+        dateSaid,
+        h('div', { class: 'row-actions ex-date-btns' }, prevBtn, nextBtn, resetBtn)),
+      changeNote,
+      h('div', { class: 'ex-foot' }, legend, status),
+      h('details', { class: 'ex-astext' }, h('summary', {}, 'The graph in view, as text'), asText)));
+
+  let opened = false;
+  function setOpen(on) {
+    opened = on;
+    root.classList.toggle('is-open', on);
+    root.dispatchEvent(new CustomEvent('ex-open', { detail: on }));
+    requestAnimationFrame(() => fit());
+  }
 
   // ---------- Drawing
 
@@ -318,7 +321,7 @@ export function mountExplorer(root) {
     for (const n of g.nodes.values()) {
       // One <text> with spaced tspans, so the accessible name is exactly the words on the box
       // (separate <text> elements read as one run-on word to assistive tech and to axe).
-      const kicker = (KICKER[n.label] ?? n.label).toUpperCase();
+      const kicker = KICKER[n.label] ?? n.label;
       const lines = wrapName(n.name, 21, 2);
       const code = codeOf(n);
       const words = [kicker, n.expanded ? 'open' : null, ...lines, code || null].filter(Boolean);
@@ -328,7 +331,7 @@ export function mountExplorer(root) {
         'aria-label': words.join(' '),
         'aria-pressed': String(n.key === selected), 'data-node': n.key, 'data-qa': 'node', 'data-key': qaKey(n), 'data-label': n.label,
       });
-      if (n.key === selected) gn.append(svgEl('rect', { x: -5, y: -5, width: W + 10, height: H + 10, rx: 3, class: 'ex-sel' }));
+      if (n.key === selected) gn.append(svgEl('rect', { x: -5, y: -5, width: W + 10, height: H + 10, rx: 14, class: 'ex-sel' }));
       gn.append(svgEl('path', { d: wobblyRect(0, 0, W, H, n.key), class: 'ex-box' }));
       const t = svgEl('text', {});
       const span = (x, y, cls, text, anchor) => svgEl('tspan', { x, y, class: cls, 'text-anchor': anchor }, text);
@@ -412,7 +415,7 @@ export function mountExplorer(root) {
     more?.addEventListener('click', () => expand(key, 100));
     const rec = records.get(key);
     details.replaceChildren(
-      h('p', { class: 'ex-d-kicker' }, (KICKER[n.label] ?? n.label).toUpperCase()),
+      h('p', { class: 'ex-d-kicker' }, KICKER[n.label] ?? n.label),
       h('h3', { class: 'ex-d-name' }, n.name),
       codeOf(n) ? h('p', { class: 'mono ex-d-code' }, codeOf(n)) : '',
       h('div', { class: 'row-actions' }, open, more),
@@ -436,7 +439,8 @@ export function mountExplorer(root) {
     } catch { /* the details just show no properties */ }
   }
 
-  function select(key, { focus = false } = {}) {
+  function select(key, { focus = false, open = true } = {}) {
+    if (open && !opened) setOpen(true);
     selected = key;
     draw();
     showDetails(key);
@@ -515,7 +519,7 @@ export function mountExplorer(root) {
       for (const k of first) await expand(k);
     } else {
       const firstProduct = [...g.nodes.values()].find((n) => n.label === 'Product') ?? [...g.nodes.values()][0];
-      select(firstProduct.key);
+      select(firstProduct.key, { open: false });
     }
   }
 
@@ -685,5 +689,5 @@ export function mountExplorer(root) {
   zoomOut.addEventListener('click', () => zoomAt(1 / 1.2, ...centre()));
   fitBtn.addEventListener('click', fit);
 
-  return { seed: (r) => seed(r), setDate, get date() { return date; }, graph: g };
+  return { el: root, seed: (r) => seed(r), setDate, open: setOpen, get isOpen() { return opened; }, fit, get date() { return date; }, graph: g };
 }

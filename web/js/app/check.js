@@ -1,8 +1,7 @@
 // Panel 1: check a backup. Three real cases as presets, and your own pair with autocomplete.
 
-import { h, verdictChip, hashBadge, hashStateFor, rowsTable, VERDICTS } from '../ui.js';
-import { runTool, liveHashOf } from '../engine.js';
-import { pathFigure, toChains } from '../path-diagram.js';
+import { h, verdictChip, rowsTable, VERDICTS } from '../ui.js';
+import { runTool } from '../engine.js';
 import { productCombo } from './combo.js';
 import { howAnswered } from './answered.js';
 import { cypher } from './cypher-door.js';
@@ -12,21 +11,21 @@ import { tidy, sameProduct, badDate, dateNote, explain, notFoundNote } from './i
 export const PRESETS = [
   {
     id: 'fenwal-helene',
-    title: 'Fenwal ACD-A and Hurricane Helene',
+    title: 'Fenwal and Hurricane Helene',
     sub: 'North Cove is flooded. Is Fenwal\'s ACD-A, NDC 0942-0641, a safe backup? Labels in force on September 26, 2024.',
     tool: 'check_against_event',
     args: { ndc: '0942-0641', event: 'helene-2024', on_date: '2024-09-26' },
   },
   {
     id: 'arteriocyte-terumo',
-    title: 'Terumo BCT and Arteriocyte ACD-A',
+    title: 'Terumo and Arteriocyte',
     sub: 'Two different labelers. Does Arteriocyte\'s 43203-852 back up Terumo\'s 14537-820? Labels in force today.',
     tool: 'check_backup',
     args: { current_ndc: '14537-820', candidate_ndc: '43203-852' },
   },
   {
     id: 'rocky-mount',
-    title: 'Pfizer Rocky Mount on the tornado date',
+    title: 'Rocky Mount, July 2023',
     sub: 'Every product whose label named Hospira\'s Rocky Mount plant (DUNS 093132819) as making it on July 19, 2023.',
     tool: 'plant_exposure',
     args: { plant: '093132819', on_date: '2023-07-19' },
@@ -47,11 +46,9 @@ export function qaVerdict(v, opts) {
   chip.dataset.verdict = v;
   return chip;
 }
+// The hash itself is shown under "How this was answered"; this hook only carries it for the test.
 export function qaHash(result) {
-  const badge = hashBadge(hashStateFor(result, null), { live: liveHashOf(result), ms: result._page?.ms });
-  badge.dataset.qa = 'rows-sha256';
-  badge.dataset.hash = result.rows_sha256 ?? '';
-  return badge;
+  return h('span', { hidden: true, 'data-qa': 'rows-sha256', 'data-hash': result.rows_sha256 ?? '' });
 }
 export function qaCall(result) {
   return h('span', { hidden: true, 'data-qa': 'tool-call', 'data-tool': result.tool, 'data-args': JSON.stringify(result.args ?? {}) });
@@ -78,22 +75,27 @@ function exposureBlock(result) {
     rowsTable(result.rows, { caption: 'Products whose label names the plant', columns: ['ndc', 'product', 'labeler', 'drug_id', 'from', 'to', 'version'], limit: 40 }));
 }
 
-export function renderResult(out, result, { title, notes = [] } = {}) {
-  const head = h('div', { class: 'ws-result-head' },
-    title ? h('h3', { class: 'ws-result-title' }, title) : '',
-    qaHash(result), qaCall(result));
-  const parts = [head];
+// One answer, drawn once: the verdict, one sentence, the path (the explorer, closed), and the proof on demand.
+const DRAWN = new Set(['check_backup', 'check_against_event', 'plant_exposure', 'nearest_independent_source']);
+export function renderResult(out, result, { title, question, notes = [] } = {}) {
+  const parts = [h('div', { class: 'result-head' },
+    title ? h('h3', { class: 'result-title' }, title) : '',
+    question ? h('p', { class: 'result-q' }, question) : '',
+    qaHash(result), qaCall(result))];
   if (result.verdict) parts.push(verdictBlock(result));
   if (result.verdict === 'NOT_FOUND') parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, notFoundNote(result)));
   for (const n of notes) if (n) parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, n));
   if (result.tool === 'plant_exposure') parts.push(exposureBlock(result));
   if (result.tool === 'nearest_independent_source') parts.push(nearestBlock(result));
-  if (['check_backup', 'check_against_event'].includes(result.tool) && result.rows?.length) {
-    const g = toChains(result);
-    if (g.chains.length) parts.push(pathFigure(g, { label: `Path returned by ${result.tool}` }));
+  const ex = app.explorer;
+  if (ex && DRAWN.has(result.tool) && result.verdict !== 'NOT_FOUND' && result.rows?.length) {
+    ex.el.hidden = false;
+    const toggle = h('button', { type: 'button', class: 'btn-secondary ex-toggle', 'aria-expanded': String(ex.isOpen), 'aria-controls': ex.el.id }, ex.isOpen ? 'Close the explorer' : 'Explore this path');
+    toggle.addEventListener('click', () => ex.open(!ex.isOpen));
+    parts.push(h('div', { class: 'result-path' }, ex.el), h('div', { class: 'result-actions' }, toggle));
   }
   parts.push(howAnswered(result));
-  out.replaceChildren(h('article', { class: 'ws-result', 'data-qa': 'result' }, ...parts));
+  out.replaceChildren(h('article', { class: 'result surface', 'data-qa': 'result' }, ...parts));
 }
 
 function nearestBlock(result) {
@@ -105,12 +107,12 @@ function nearestBlock(result) {
     rows.length ? rowsTable(rows, { caption: 'Independent sources, nearest first', columns: ['candidate_ndc', 'candidate_name', 'candidate_labeler', 'site_name', 'site_duns', 'hops', 'same_drug'], limit: 12 }) : '');
 }
 
-export async function runAndShow(out, tool, args, { title } = {}) {
-  out.replaceChildren(h('p', { class: 'muted working' }, `Running ${tool} in your browser...`));
+export async function runAndShow(out, tool, args, { title, question } = {}) {
+  out.replaceChildren(h('p', { class: 'muted working' }, 'Checking the labels...'));
   try {
     const result = await runTool(tool, args);
     app.setLast(result);
-    renderResult(out, result, { title, notes: [await dateNote(result.args?.on_date)] });
+    renderResult(out, result, { title, question, notes: [await dateNote(result.args?.on_date)] });
     app.explorer?.seed(result);
     return result;
   } catch (err) {
@@ -122,33 +124,35 @@ export async function runAndShow(out, tool, args, { title } = {}) {
 export async function mountCheck({ presetsEl, formEl, outEl }) {
   const run = (p) => {
     for (const b of presetsEl.querySelectorAll('.preset')) b.setAttribute('aria-pressed', String(b.dataset.id === p.id));
-    return runAndShow(outEl, p.tool, p.args, { title: p.title });
+    return runAndShow(outEl, p.tool, p.args, { title: p.title, question: p.sub });
   };
-  presetsEl.replaceChildren(...PRESETS.map((p) => {
-    const b = h('button', { type: 'button', class: 'preset', 'data-id': p.id, 'data-qa': 'preset', 'data-preset': p.id, 'aria-pressed': 'false' },
-      h('span', { class: 'preset-title' }, p.title), h('span', { class: 'preset-sub' }, p.sub),
-      h('code', { class: 'preset-call' }, p.tool));
+  presetsEl.replaceChildren(h('span', { class: 'presets-label', 'aria-hidden': 'true' }, 'Try a real case'), ...PRESETS.map((p) => {
+    const b = h('button', { type: 'button', class: 'preset', 'data-id': p.id, 'data-qa': 'preset', 'data-preset': p.id, 'aria-pressed': 'false', title: p.sub }, p.title);
     b.addEventListener('click', () => run(p));
     return b;
   }));
+  // The toggle under the path follows the explorer, whichever way it was opened.
+  app.explorer?.el.addEventListener('ex-open', (e) => {
+    const b = outEl.querySelector('.ex-toggle');
+    if (b) { b.setAttribute('aria-expanded', String(e.detail)); b.textContent = e.detail ? 'Close the explorer' : 'Explore this path'; }
+  });
 
   // Your own check: against a backup product, or against an event in the graph.
-  const mode = h('fieldset', { class: 'seg' }, h('legend', {}, 'Check against'),
+  const mode = h('fieldset', { class: 'seg' }, h('legend', { class: 'sr-only' }, 'Check against'),
     h('label', {}, h('input', { type: 'radio', name: 'check-mode', value: 'pair', checked: true }), ' A backup product'),
     h('label', {}, h('input', { type: 'radio', name: 'check-mode', value: 'event' }), ' A plant that went down'));
-  const cur = productCombo({ id: 'cur-ndc', label: 'The product you buy now', hint: 'Type a drug name, a labeler or an NDC.' });
-  const cand = productCombo({ id: 'cand-ndc', label: 'The backup you would switch to (optional)', hint: 'Leave it empty to find the nearest independent source instead.' });
+  const cur = productCombo({ id: 'cur-ndc', label: 'The product you buy now', hint: 'A drug name, a labeler or an NDC.' });
+  const cand = productCombo({ id: 'cand-ndc', label: 'The backup you would switch to', hint: 'Optional. Empty finds the nearest independent source.' });
   cur.input.dataset.qa = 'own-input';
   const eventSel = h('select', { id: 'check-event' }, h('option', { value: 'helene-2024' }, 'Hurricane Helene, Baxter North Cove, 2024-09-26'));
   const eventField = h('div', { class: 'field', hidden: true }, h('label', { for: 'check-event' }, 'Event in the graph'), eventSel);
   const date = h('input', { type: 'date', id: 'check-date', 'aria-describedby': 'check-date-hint' });
   const dateField = h('div', { class: 'field field-date' }, h('label', { for: 'check-date' }, 'Labels in force on'), date,
-    h('span', { class: 'hint', id: 'check-date-hint' }, 'Empty means today, or the event\'s own date.'));
-  const go = h('button', { type: 'submit', class: 'btn', 'data-qa': 'own-run' }, 'Run the check');
+    h('span', { class: 'hint', id: 'check-date-hint' }, 'Empty means today.'));
+  const go = h('button', { type: 'submit', class: 'btn', 'data-qa': 'own-run' }, 'Check');
   const err = h('p', { class: 'form-err', 'aria-live': 'polite' });
-  const form = h('form', { class: 'check-form', id: 'check-own', novalidate: true },
-    h('h3', { class: 'mini-head' }, 'Check your own'), mode,
-    h('div', { class: 'check-grid' }, cur.el, cand.el, eventField, dateField), h('div', { class: 'row-actions' }, go), err);
+  const form = h('form', { class: 'check-form', id: 'check-own', novalidate: true, 'aria-label': 'Check your own' }, mode,
+    h('div', { class: 'check-grid' }, cur.el, cand.el, eventField, dateField, h('div', { class: 'check-go' }, go)), err);
   formEl.replaceChildren(form);
 
   const modeVal = () => form.querySelector('input[name="check-mode"]:checked').value;
@@ -191,5 +195,10 @@ export async function mountCheck({ presetsEl, formEl, outEl }) {
     } catch { /* keep the one option written above */ }
   });
 
-  return { run, presets: PRESETS };
+  const show = (result, { open = false } = {}) => {
+    renderResult(outEl, result, { title: 'From your list' });
+    app.explorer?.seed(result);
+    if (open) app.explorer?.open(true);
+  };
+  return { run, show, presets: PRESETS };
 }
