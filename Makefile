@@ -50,5 +50,8 @@ docker:           ## build the image and serve the site and API at http://localh
 serve:            ## the site and the read-only API at http://127.0.0.1:8000 (API docs at /api/docs)
 	$(PY) -m rxtwin.api --port 8000
 
+serve:            ## the site and the read-only API at http://127.0.0.1:8000 (API docs at /api/docs)
+	$(PY) -m rxtwin.api --port 8000
+
 smoke:            ## check a running server (make serve or make docker in another terminal)
 	bash scripts/smoke.sh http://127.0.0.1:8000
