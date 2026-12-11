@@ -17,7 +17,7 @@ import { EVENT_SAYS } from './check.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const W = 156;
-const H = 58;
+const H = 70;
 const MAX_NODES = 220;
 const KICKER = { Product: 'Product', Site: 'Factory', Registrant: 'FDA registrant', Labeler: 'Labeler', Drug: 'Drug', Event: 'Event', Source: 'Outside record' };
 const START = { LABELS: 'Labeler', IS: 'Product', MADE_AT: 'Product', OTHER_OP: 'Product', REGISTERED_BY: 'Site', HIT: 'Event', SUBSTITUTE: 'Drug', ABOUT: 'Source' };
@@ -62,9 +62,17 @@ function wobblyRect(x, y, w, hh, seed, amt = 0.9) {
   }
   return `${d} Z`;
 }
-function clip(text, max) {
-  const s = String(text ?? '');
-  return s.length > max ? s.slice(0, max - 1) : s; // the ellipsis is drawn apart, hidden from the accessible name
+// The name on up to `lines` lines; the last line is cut at a word if the name is longer.
+function wrapName(text, max, lines) {
+  const words = String(text ?? '').split(/\s+/).filter(Boolean);
+  const out = [];
+  let cur = '';
+  for (const w of words) {
+    if (cur && `${cur} ${w}`.length > max) { out.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w;
+  }
+  if (cur) out.push(cur);
+  if (out.length > lines) out.length = lines;
+  return out.map((l) => (l.length > max ? l.slice(0, max) : l));
 }
 
 // ---------- The graph model
@@ -306,22 +314,27 @@ export function mountExplorer(root) {
       edgeLayer.append(ge);
     }
     for (const n of g.nodes.values()) {
+      // One <text> with spaced tspans, so the accessible name is exactly the words on the box
+      // (separate <text> elements read as one run-on word to assistive tech and to axe).
+      const kicker = (KICKER[n.label] ?? n.label).toUpperCase();
+      const lines = wrapName(n.name, 21, 2);
+      const code = codeOf(n);
+      const words = [kicker, n.expanded ? 'open' : null, ...lines, code || null].filter(Boolean);
       const gn = svgEl('g', {
         class: `ex-node n-${n.label.toLowerCase()}${n.key === selected ? ' is-selected' : ''}${shared.has(n.key) ? ' is-shared' : ''}${n.expanded ? ' is-open' : ''}`,
         transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`, tabindex: '0', role: 'button',
-        // The accessible name holds the visible text in the same order (axe label-content-name-mismatch).
-        'aria-label': `${(KICKER[n.label] ?? n.label).toUpperCase()}${n.expanded ? ' open' : ''} ${n.name}${codeOf(n) ? ` ${codeOf(n)}` : ''}`,
+        'aria-label': words.join(' '),
         'aria-pressed': String(n.key === selected), 'data-node': n.key, 'data-qa': 'node', 'data-key': qaKey(n), 'data-label': n.label,
       });
       if (n.key === selected) gn.append(svgEl('rect', { x: -5, y: -5, width: W + 10, height: H + 10, rx: 3, class: 'ex-sel' }));
       gn.append(svgEl('path', { d: wobblyRect(0, 0, W, H, n.key), class: 'ex-box' }));
-      gn.append(svgEl('text', { x: 9, y: 15, class: 'ex-kicker' }, (KICKER[n.label] ?? n.label).toUpperCase()));
-      if (n.expanded) gn.append(svgEl('text', { x: W - 9, y: 15, class: 'ex-open', 'text-anchor': 'end' }, 'open'));
-      const nameText = svgEl('text', { x: 9, y: 33, class: 'ex-name' }, clip(n.name, 22));
-      if (String(n.name).length > 22) nameText.append(svgEl('tspan', { 'aria-hidden': 'true' }, '…'));
-      gn.append(nameText);
-      const code = codeOf(n);
-      if (code) gn.append(svgEl('text', { x: 9, y: 50, class: 'ex-code' }, code));
+      const t = svgEl('text', {});
+      const span = (x, y, cls, text, anchor) => svgEl('tspan', { x, y, class: cls, 'text-anchor': anchor }, text);
+      t.append(span(9, 15, 'ex-kicker', kicker));
+      if (n.expanded) t.append(' ', span(W - 9, 15, 'ex-open', 'open', 'end'));
+      lines.forEach((line, i) => t.append(' ', span(9, 32 + i * 15, 'ex-name', line)));
+      if (code) t.append(' ', span(9, H - 9, 'ex-code', code));
+      gn.append(t);
       nodeLayer.append(gn);
     }
     // As text, for screen readers and for copying.
@@ -342,7 +355,7 @@ export function mountExplorer(root) {
     const minX = Math.min(...ns.map((n) => n.x)) - 40; const maxX = Math.max(...ns.map((n) => n.x + W)) + 40;
     const minY = Math.min(...ns.map((n) => n.y)) - 40; const maxY = Math.max(...ns.map((n) => n.y + H)) + 40;
     const k = Math.min(1.15, box.width / (maxX - minX), box.height / (maxY - minY));
-    if (k >= 0.72) {
+    if (k >= 0.6) {
       view = { k, x: (box.width - (maxX - minX) * k) / 2 - minX * k, y: (box.height - (maxY - minY) * k) / 2 - minY * k };
     } else {
       // Too much to fit and stay readable: keep the text legible and centre on the selected box.

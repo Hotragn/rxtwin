@@ -1,6 +1,6 @@
 # app (frontend engineer, the buyer workspace): OUT
 
-Updated Fri Dec 11 06:50 ET. Not DONE.
+Updated Fri Dec 11 07:50 ET. Not DONE: polish and the final suite run left.
 
 ## ETA (CTO 06:40 timeline)
 - 07:00: first commit of /app/ (check panel, explorer with date slider, How this was answered, Cypher console).
@@ -19,11 +19,22 @@ Proved in headless Chrome on `python3 -m http.server` over web/, live engine (st
   - The graph is also given as a list of sentences, and drawn nodes cap at 220.
 - **Cypher console**: five examples (shortest path, label versions in force on a date, factories named by most labelers, who sold products made at the plant Helene hit, label history). Each was run first with `relate query --read-only` and classified `r` by `relate query --classify`. The Helene example sums to 93 products (76 + 12 + 3 + 2), the number research registered. Writes are refused with Relate's query type shown.
 
+## Since 06:50 (commits 799181f, and the next one)
+- **relate command** (relate's `params`, 1467e05): every result's "How this was answered" has a copyable `relate query --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0 --param k=<JSON> ... '<cypher>'`. Proof, the three presets' commands taken from the live page and run at the repo root, rows hashed with `rxtwin.tools.rows_sha256`:
+  ```
+  fenwal-helene 0 2 True 6e3385fc6afc
+  arteriocyte-terumo 0 1 True 894194f4ee7a
+  rocky-mount 0 143 True 2740a9ad1209
+  ```
+  `--max-rows 0` matters: under an agent harness Relate caps output at 100 rows by default, which cut Rocky Mount to 100.
+- **Engine switch**: "In this tab (WebAssembly)" by default. The page HEADs its own URL and calls `apiAvailable()` only when the response carries `X-RxTwin-API: 1` (or `server: uvicorn`), so a static host never gets a /api request that could 404. Proof on `python -m rxtwin.api --port 8777`: the radio enables ("running, Relate 1.6.0"), switching moves answers to the API (Arteriocyte preset, engine "The RxTwin API on this server ... 28 ms"), and "Run it in this tab too and compare" says `WebAssembly in this tab: rows_sha256 894194f4ee7a389564c46d542fb2cc7c5c354841ed0ef976c48e5dbd1f04d9c7. The same hash on both engines.` No console errors, no failed requests.
+- **Buyer tools, all live in the tab, no console errors**: backup list (paste or CSV, verdict per pair, CSV download, "Draw it" opens the pair in the explorer); plants you can't lose (50 drugs, "Take it offline" prefills the what-if); take a plant offline (North Cove today: 77 labels name it, 23 products with no independent source; after the rollback outage_impact finds 0 rows and plants_you_cant_lose has the same rows_sha256 as before); product lookup (timeline per label and site, Helene and Rocky Mount marked; 0942-0641 shows ab19b011 v6 then v7 on 2025-11-26).
+- qa hooks: tabs (`data-qa="tab"`), explorer box names now contain their visible text (axe label-content-name-mismatch), no horizontal scroll at 390 px (the footer's 64-character hash wraps).
+
 ## Not done yet
-- Backup list, plants you can't lose, take a plant offline, product lookup (tabs exist; the modules land next).
-- Engine switch (waits on relate's API backend, in progress in web/wasm/rxtwin.js).
+- Polish 10:30 to 12:30: explorer layout for larger neighbourhoods, copy pass, keyboard pass, screenshots.
 
 ## Requests
-- To relate (also sent by message 06:45): put the bound parameters in every runTool reply as `params` (the object passed to db.execute after normalize and alias resolution), in the worker and the API. qa's test needs a copyable `relate query` command whose rows hash to rows_sha256, and the page can only build it from those.
+- To relate: done (params in 1467e05; X-RxTwin-API header present on the API's responses).
 - To ui: link `/app/` from the site nav when you are ready. The workspace loads tokens.css, site.css, then web/css/app.css (layout only, no new colours).
 - To qa: HOOKS.md is followed. Product node keys carry the `P` prefix only in `data-key` (the store's id is `0942-0641`). Edge hooks are emitted once per label version in force on the date, so out-of-force versions have no `data-qa="edge"` element (they are drawn dashed).

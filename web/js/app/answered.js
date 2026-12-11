@@ -3,6 +3,8 @@
 
 import { h, rowsTable } from '../ui.js';
 import { liveHashOf, engineInfo } from '../engine.js';
+import { app } from './state.js';
+import { apiOn, rerunOnOther } from './engine-switch.js';
 
 const q = (s) => (/^[A-Za-z0-9._:/@-]+$/.test(String(s)) ? String(s) : `'${String(s).replace(/'/g, `'\\''`)}'`);
 const opt = (flag, v) => (v === null || v === undefined || v === '' ? '' : ` ${flag} ${q(v)}`);
@@ -86,7 +88,8 @@ export function howAnswered(result, { open = false, rowsLimit = 25 } = {}) {
   const cypher = isRead ? result.args?.statement : result.cypher;
   const engine = info.mode === 'sample'
     ? 'Sample engine (?engine=sample): not the real graph'
-    : `Relate ${info.relate_version ?? ''} compiled to WebAssembly, in this tab`;
+    : app.backend === 'api' ? `The RxTwin API on this server (Relate ${app.apiHealth?.relate_version ?? ''}, store/rxtwin.rl)`
+      : `Relate ${info.relate_version ?? ''} compiled to WebAssembly, in this tab`;
 
   const summary = h('summary', {},
     h('span', { class: 'how-title' }, 'How this was answered'),
@@ -105,6 +108,25 @@ export function howAnswered(result, { open = false, rowsLimit = 25 } = {}) {
         : live ? ` The page's own hash differs: ${live}.` : '')));
 
   const body = h('div', { class: 'how-body' }, facts);
+  if (apiOn() && !isRead && result.tool) {
+    const btn = h('button', { type: 'button', class: 'btn-quiet' }, app.backend === 'api' ? 'Run it in this tab too and compare' : 'Run it on the server API too and compare');
+    const said = h('p', { class: 'how-note', 'aria-live': 'polite' });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      said.textContent = 'Running...';
+      try {
+        const { engine: other, result: r2 } = await rerunOnOther(result);
+        const same = r2.rows_sha256 === result.rows_sha256;
+        said.replaceChildren(h('span', { class: `how-check ${same ? 'ok' : 'bad'}` },
+          `${other === 'api' ? 'Server API' : 'WebAssembly in this tab'}: rows_sha256 ${r2.rows_sha256}. ${same ? 'The same hash on both engines.' : 'Different from this answer.'}`));
+      } catch (err) {
+        said.textContent = `The other engine did not answer: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    body.append(h('div', { class: 'row-actions' }, btn), said);
+  }
   if (cypher) body.append(codeBlock(isRead ? 'Your statement' : 'The Cypher that ran', cypher, 'Copy Cypher', 'cypher'));
   const rq = isRead ? null : relateCommand(result);
   if (rq) {

@@ -3,6 +3,7 @@
 import { connect } from '../engine.js';
 import { app } from './state.js';
 import { mountCheck } from './check.js';
+import { mountEngineSwitch } from './engine-switch.js';
 
 const $ = (s) => document.querySelector(s);
 const tabs = [...document.querySelectorAll('#ws-tabs [role="tab"]')];
@@ -104,6 +105,13 @@ async function boot() {
       $('#build-info').textContent = `Graph sha256 ${meta.graph_sha256}. Templates sha256 ${meta.templates_sha256}.`;
     }
     app.markReady(meta);
+    const liveText = $('#engine-text').textContent;
+    mountEngineSwitch({
+      fieldset: $('#engine-switch'), why: $('#api-why'),
+      onSwitch: (backend, health) => setStrip('live', backend === 'api'
+        ? `Answers now come from the RxTwin API on this server: Relate ${health.relate_version ?? ''} on store/rxtwin.rl (store sha256 ${String(health.store_sha256 ?? '').slice(0, 10)}...). Same templates, same hashes.`
+        : liveText),
+    }).catch(() => {});
     // A first answer is already on screen when the workspace opens on the check panel.
     const checks = await mount('check');
     if (first === 'check' && !app.last) {
