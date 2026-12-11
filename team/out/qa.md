@@ -1,6 +1,13 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 17:23 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 18:27 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+
+## Pre-freeze dry run, fresh clone of d12212e (17:23 to about 18:20; stopped by the machine running low on memory during the adversarial step)
+| # | Case | What came back | Owner | Status |
+|---|---|---|---|---|
+| N1 | `make numbers` | `RESULT: 153 checked, 0 pending, 1 failed`: `pfizer.letter_not_in_store: web/docs/index.html no longer prints 'the other 2 are not in our data'` (the /docs/ regeneration, 8f648ed, changed the sentence). `make test` fails on the same check: `1 failed, 313 passed, 1 skipped`. Either the page or the registry entry needs to match. | research, ui | open at d12212e |
+| N2 | `make numbers` | `UNREGISTERED: 1` number in README.md or web/ copy. | research | open at d12212e |
+Passed in the same run: `make setup` 38 s, `make` with 0 warnings, `make verify`, `make replay`, `make eval-check` (plain line, exit 2).
 
 ## Adversarial sweep (v2 brief, second stream), 17:03 ET
 Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test per case; ec6917b). Each case goes through the Python tools, the CLI, the API, the MCP server and the page's own engine in headless Chrome, and every surface must give the same answer and `rows_sha256`. Run on a clone of 57a47a9 (14:06, finished after the pause): `6 failed, 45 passed`. 4 of the 6 were my harness (the CLI's "error: " prefix), fixed. The store sha256 is the same before and after.
