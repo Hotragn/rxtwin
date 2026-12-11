@@ -174,6 +174,15 @@ class Ctx:
             self._tools = Tools(STORE, conn=self.conn)
         return self._tools
 
+    def recount(self, run: str) -> dict:
+        # research/recount.py rescores every tape with the frozen scorer and recomputes the statistics
+        # with its own code (not eval/report.py), so a published result is checked independently.
+        if not hasattr(self, "_recount"):
+            self._recount = {}
+        if run not in self._recount:
+            self._recount[run] = json.loads(run_cmd(["{python}", "-m", "research.recount", run, "--json"]))
+        return self._recount[run]
+
     def close(self):
         if self._conn is not None:
             self._conn.close()
@@ -206,8 +215,50 @@ def csv_rows(name: str):
         yield from r
 
 
+def _pts(x: float, sign: bool = False) -> str:
+    return f"{x * 100:+.1f}" if sign and x > 0 else f"{x * 100:.1f}"
+
+
+def recount_value(d: dict, get: str) -> str:
+    """One published eval number from research/recount.py --json, written the way the copy prints it."""
+    kind, *rest = get.split(":")
+    arms = d["arms"]
+    if kind == "runs":  # "270 of 270": tapes on disk out of questions x 3 arms
+        return f"{d['tapes']} of {3 * d['of']}"
+    if kind == "tapes":
+        return str(d["tapes"])
+    if kind == "arm":
+        a, field = rest
+        r = arms[a]
+        return {"of": f"{r['correct']} of {r['n']}", "pct": f"{r['accuracy'] * 100:.1f}%",
+                "wilson": f"{r['wilson95'][0] * 100:.1f}% to {r['wilson95'][1] * 100:.1f}%",
+                "cw": str(r["confidently_wrong"])}[field]
+    if kind == "row":  # questions | C | D | E for one pattern
+        (pat,) = rest
+        n = arms["C"]["by_pattern"][pat].split(" of ")[1]
+        return " | ".join([n] + [arms[a]["by_pattern"][pat].split(" of ")[0] for a in "CDE"])
+    if kind == "pat":  # one arm's correct count on one pattern, or "n" for the pattern's size
+        a, pat = rest
+        x = arms["C" if a == "n" else a]["by_pattern"][pat].split(" of ")
+        return x[1] if a == "n" else x[0]
+    if kind == "subset":  # one arm's correct count summed over several patterns
+        a, pats = rest
+        return str(sum(int(arms[a]["by_pattern"][p].split(" of ")[0]) for p in pats.split(",")))
+    if kind == "cmp":
+        key, field = rest
+        c = d["comparisons"][key]
+        lo, hi = c["prereg_bootstrap95"]
+        return {"diff": _pts(c["diff"], True), "ci": f"{_pts(lo, True)} to {_pts(hi, True)}",
+                "holm": f"{c['holm_p']:.4f}", "share": f"{c['prereg_share_at_or_above_0'] * 100:.1f}%",
+                "disc": " / ".join(str(v) for v in c["discordant"].values())}[field]
+    raise ValueError(f"unknown recount measure {get!r}")
+
+
 def compute(e: dict, ctx: Ctx, sources_text: str):
     kind = e["kind"]
+    if kind == "recount":
+        r = e["recount"]
+        return recount_value(ctx.recount(r["run"]), r["get"])
     if kind == "cypher":
         rows = ctx.conn.execute(e["cypher"]).fetchall()
         return dict(rows[0])["v"]
@@ -342,6 +393,9 @@ def check(reg: dict) -> list[str]:
 NUM = re.compile(r"(?<![\w.#/-])\d[\w]*(?:[-/.,:]\d[\w]*)*")
 
 
+URL = re.compile(r"https?://[^\s)\]>\"'`|]+|\b(?:localhost|\d{1,3}(?:\.\d{1,3}){3}):\d{2,5}\b")
+
+
 def scan(reg: dict) -> list[str]:
     covered: dict[str, list[str]] = {}
     for e in reg["numbers"]:
@@ -364,6 +418,8 @@ def scan(reg: dict) -> list[str]:
         for f, pat in ignore:
             if f in (None, rel):
                 spans += [m.span() for m in pat.finditer(text)]
+        # A URL, or a host with its port, is an address, not a claim (qa, Fri 13:45 ET).
+        spans += [m.span() for m in URL.finditer(text)]
         for m in NUM.finditer(text):
             if any(a <= m.start() and m.end() <= b for a, b in spans):
                 continue

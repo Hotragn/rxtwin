@@ -11,6 +11,9 @@ What it does, without using eval/report.py or eval/stats.py:
 4. E minus C and D minus C: the paired difference, an exact two-sided McNemar p on the discordant pairs,
    Holm-adjusted over the two, and a 95% bootstrap interval that resamples clusters (drugs), 10,000 times.
    The seed is ours (20261211), so the bootstrap ends can differ from ml's in the last digit.
+5. The same bootstrap run the pre-registered way (seed 20261210, clusters in sorted order, as
+   PREREGISTRATION.md fixes it), the share of resamples at or above 0, and with --seeds N how many of
+   seeds 0 to N-1 would give an interval that contains 0. Written here, not imported from eval/stats.py.
 Owner: research.
 """
 from __future__ import annotations
@@ -73,11 +76,29 @@ def cluster_bootstrap(diffs_by_cluster: dict[str, list[int]], reps: int = 10_000
     return stats[int(0.025 * reps)], stats[int(0.975 * reps) - 1]
 
 
+def prereg_bootstrap(diffs_by_cluster: dict[str, list[int]], seed: int = 20261210, reps: int = 10_000):
+    """Clusters in sorted order, one randrange draw per cluster, percentile ends: the procedure
+    PREREGISTRATION.md fixes. Returns (lo, hi, share of resamples at or above 0)."""
+    keys = sorted(diffs_by_cluster)
+    rng = random.Random(seed)
+    stats = []
+    for _ in range(reps):
+        tot = n = 0
+        for _ in keys:
+            d = diffs_by_cluster[keys[rng.randrange(len(keys))]]
+            tot += sum(d)
+            n += len(d)
+        stats.append(tot / n)
+    stats.sort()
+    return stats[int(0.025 * reps)], stats[int(0.975 * reps) - 1], sum(1 for x in stats if x >= 0) / reps
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run_dir")
     ap.add_argument("--set", default=os.path.join(ROOT, "eval", "sets", "test.jsonl"))
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--seeds", type=int, default=0, help="also count, over seeds 0 to N-1, how often the interval contains 0")
     a = ap.parse_args(argv)
 
     from eval import score as S
@@ -132,10 +153,15 @@ def main(argv=None) -> int:
         lo, hi = cluster_bootstrap(by_cluster) if done else (None, None)
         p = mcnemar_exact(b, c)
         ps.append(p)
+        plo, phi, ge0 = prereg_bootstrap(by_cluster) if done else (None, None, None)
+        ties = sum(1 for sd in range(a.seeds) if prereg_bootstrap(by_cluster, seed=sd)[1] >= 0) if done else 0
         out["comparisons"][f"{g}-C"] = {"diff": round(diff, 4) if diff is not None else None,
                                          "bootstrap95": [round(lo, 4), round(hi, 4)] if done else None,
                                          "discordant": {f"{g} right, C wrong": b, f"C right, {g} wrong": c},
-                                         "mcnemar_p": round(p, 4), "clusters": len(by_cluster)}
+                                         "mcnemar_p": round(p, 4), "clusters": len(by_cluster),
+                                         "prereg_bootstrap95": [round(plo, 4), round(phi, 4)] if done else None,
+                                         "prereg_share_at_or_above_0": ge0,
+                                         "seeds_tried": a.seeds, "seeds_giving_tie": ties}
     for (key, _), ph in zip(out["comparisons"].items(), holm(ps)):
         out["comparisons"][key]["holm_p"] = round(ph, 4)
 
@@ -151,6 +177,9 @@ def main(argv=None) -> int:
     for key, r in out["comparisons"].items():
         print(f"  {key}: {r['diff']:+.1%}, bootstrap 95% {r['bootstrap95']} over {r['clusters']} clusters, "
               f"discordant {r['discordant']}, McNemar p {r['mcnemar_p']}, Holm p {r['holm_p']}")
+        print(f"     pre-registered bootstrap (seed 20261210): {r['prereg_bootstrap95']}, "
+              f"share at or above 0 {r['prereg_share_at_or_above_0']}"
+              + (f", tie for {r['seeds_giving_tie']} of {r['seeds_tried']} seeds" if r['seeds_tried'] else ""))
     return 0
 
 

@@ -57,3 +57,11 @@ def test_a_diagram_that_disagrees_with_its_tool_fails_the_check():
     entry["diagram"]["tool"]["args"] = {"ndc": "0942-0641", "event": "rocky-mount-2023"}
     errors = numbers.check(reg)
     assert any(err.startswith("diagram.fenwal_path:") for err in errors)
+
+
+def test_a_port_in_a_url_is_not_a_claim():
+    from docs import numbers as N
+    text = "serves it at http://127.0.0.1:8000 and localhost:8766, with 93 products"
+    spans = [m.span() for m in N.URL.finditer(text)]
+    flagged = [m.group() for m in N.NUM.finditer(text) if not any(a <= m.start() and m.end() <= b for a, b in spans)]
+    assert flagged == ["93"]

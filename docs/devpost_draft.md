@@ -75,13 +75,23 @@ make web        # the page at http://localhost:8000
 
 Everything above runs with no key. Only the comparison of three agents calls a model.
 
-- **Provider and model:** the open-weight model `qwen-3.8-27b`, on Cerebras or Groq (`qwen/qwen3.8-27b`). <!-- TODO ml: name the provider the frozen run used, from the tapes. --> Gemini, OpenRouter, NVIDIA NIM and any OpenAI-compatible server also work. `.env.example` lists each with its model id.
-- **Where the key goes:** copy `.env.example` to `.env` and fill in one key, for example `CEREBRAS_API_KEY=...`. Git ignores `.env`, and the values are never printed. Then `make eval-check` runs the 10 check questions on the typed-tools agent. <!-- TODO ml/CTO: claims row 95. If the Makefile passes all three arms, say "on all three agents". -->
-- **In the demo, with no key:** the recorded agent runs behind the results replay on the page, and `make replay` reruns every recorded tool call against the store and checks its hash. <!-- TODO: true once the frozen run's tapes are in web/data/tapes (claims rows 78 and 94). -->
+- **Provider and model:** the frozen run used the open-weight model `qwen-3.8-27b` on Cerebras (`cerebras/qwen-3.8-27b`, called through LiteLLM). The same model is on Groq (`qwen/qwen3.8-27b`). Gemini, OpenRouter, NVIDIA NIM and any OpenAI-compatible server also work. `.env.example` lists each with its model id.
+- **Where the key goes:** copy `.env.example` to `.env` and fill in one key, for example `CEREBRAS_API_KEY=...`. Git ignores `.env`, and the values are never printed. Then `make eval-check` runs a 10-question check of the three agents and scores it.
+- **In the demo, with no key:** the 270 recorded runs behind the results are in the repo (eval/runs), and `python -m eval.report` recomputes every number from them. The page plays back the recorded runs of the opening question, and `make replay` reruns their tool calls against the store and checks each hash.
 
 ## Three agents, one question set
 
-<!-- TODO ml: results of the frozen eval (code sandbox, Relate MCP with free-form Cypher, typed tools): model, provider, how many of the 90 questions finished on all three agents, accuracy with intervals, confidently wrong. Publish whatever it shows, ties and losses included. -->
+We asked one model, `qwen-3.8-27b` on Cerebras, the same 90 test questions three ways: a code sandbox (pandas and DuckDB over the same tables), Relate's MCP server with free-form Cypher, and our nine typed tools. The questions, answer keys, prompts, tools and decision rules were frozen and hashed before the first test run. Each question ran once on each agent, and all 270 runs finished.
+
+| Agent | Correct | 95% interval | Confidently wrong |
+|---|---|---|---|
+| Code sandbox | 84 of 90 (93.3%) | 86.2% to 96.9% | 1 |
+| Relate MCP with free-form Cypher | 82 of 90 (91.1%) | 83.4% to 95.4% | 0 |
+| Typed tools | 73 of 90 (81.1%) | 71.8% to 87.9% | 0 |
+
+Under the rule we wrote before the run, Relate MCP against the code sandbox is a tie (-2.2 points, interval -9.0 to +3.6). The typed tools against the code sandbox read "Sandbox wins" (-12.2 points, interval -26.7 to -1.1). That upper end is close to 0, and 8 of 200 other bootstrap seeds would have called it a tie, but the rule fixed the seed in advance.
+
+Most of the gap is the 8 store-wide count questions, the one pattern the pre-registration said the sandbox should win. No typed tool counts over the whole store, so the typed tools got none of them. Two letter questions were lost to the 10-call tool budget. On the 62 questions about backup verdicts, the nearest independent source, plant exposure, the label in force on a date and abstention, the typed tools got all 62 and the code sandbox 61. That split is a description, not a test we planned. We changed no tool, prompt or question after seeing the answers. The full write-up, with every miss explained, is docs/results.md.
 
 ## Challenges we ran into
 
@@ -99,6 +109,7 @@ Everything above runs with no key. Only the comparison of three agents calls a m
 
 ## What we learned
 
+- A code sandbox is hard to beat on questions about a whole table. Our typed tools answer one product, drug or plant at a time, and an agent with only those tools could not count across the store.
 - The label already tells you the plant, but in its structured data, not always in its print.
 - Many labels do not tell you at all. Of the 8,809 injectable products with a label in force today, 979 name a plant that packs or labels the product but none that makes it.
 - One shared plant is enough for `SAME_PLANT`. 602 of the 4,729 products that name a plant name more than one, and a label does not say how supply splits between them.
