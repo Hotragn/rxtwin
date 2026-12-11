@@ -41,6 +41,27 @@ echo "artifact.tar: $(du -h "$WORK/artifact.tar" | cut -f1), $(tar -tf "$WORK/ar
 tar -tf "$WORK/artifact.tar" | grep -E '^\./(index\.html|app/index\.html|eval/index\.html|docs/index\.html|judges/index\.html|data/graph\.json|wasm/vendor/relate-wasm/(relate_bg\.wasm|LICENSE))$' | sort
 BIG="$(tar -tvf "$WORK/artifact.tar" | awk '$3 > 50*1024*1024 {print $6, $3}')"
 [ -z "$BIG" ] || { echo "files over 50 MB: $BIG"; exit 1; }
+# The page runs the templates embedded in data/graph.json: every tool in every rxtwin/templates*.json
+# (templates.json, templates_site.json, templates_v2.json when it exists) must be in the artifact's copy.
+mkdir -p "$WORK/check" && tar -xf "$WORK/artifact.tar" -C "$WORK/check" ./data/graph.json
+"$PY" - "$WORK/check/data/graph.json" "$WORK/repo"/rxtwin/templates*.json <<'PY'
+import json, sys
+from pathlib import Path
+have = set(json.load(open(sys.argv[1]))["templates"]["tools"])
+missing = []
+for f in sys.argv[2:]:
+    tools = set(json.load(open(f)).get("tools", {}))
+    print(f"{Path(f).name}: {len(tools)} tools, {len(tools - have)} missing from the artifact's data/graph.json")
+    missing += sorted(tools - have)
+sys.exit(f"not in the artifact: {missing}" if missing else 0)
+PY
+# Files under web/ that exist here but are not committed are not in the artifact (the workflow checks out git).
+NEW="$(git -C "$ROOT" ls-files --others --exclude-standard -- web)"
+if [ -n "$NEW" ]; then
+  echo "not committed, so not in the artifact (commit them for Pages):"; printf '  %s\n' $NEW
+else
+  echo "every file under web/ in the working tree is committed"
+fi
 
 step "4. unpack under /rxtwin/ and serve"
 mkdir -p "$WORK/site/rxtwin" "$WORK/root"
