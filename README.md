@@ -2,7 +2,7 @@
 
 **Different company. Same plant.**
 
-When a drug plant goes down, a hospital buyer looks for the same drug from a different company. RxTwin checks whether that backup is made in the same plant. It joins FDA labels, the plants they name and FDA's registration list into one [Relate](https://relatedb.ai) graph, and gives the buyer, or the buyer's AI agent, tools that answer with a verdict and the graph path behind it.
+When a drug plant goes down, hospital buyers switch to the same drug from a different company. Often that backup comes from the same plant, because many companies sell products made in one shared plant, and the box does not say so. RxTwin makes that visible across the whole US injectable market. It joins FDA labels (DailyMed), FDA's establishment registration list and FDA's drug shortage list into one [Relate](https://relatedb.ai) graph, and gives a buyer, or the buyer's AI agent, tools that answer "does this backup share a plant with what I buy now?" with a verdict and the graph path behind it. Every number below can be recomputed from the graph, in your browser or from the command line.
 
 <!-- TODO before publishing: live page link, video link. -->
 **[Live page](#try-it)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
@@ -12,6 +12,24 @@ When a drug plant goes down, a hospital buyer looks for the same drug from a dif
 Relate 1.6.0, pinned. The graph is one file, `store/rxtwin.rl`, committed in this repo.
 
 **Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not our discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+
+## The problem, at scale
+
+<!-- SCALE: kg's shared_plant_scale numbers go here once verified and registered (team/briefs/scale.md): products whose plant is shared with another labeler, plants making for two or more labelers, the busiest plants, and drugs on FDA's shortage list whose labelers share a plant. Each with its definition, its date and the command that recomputes it. -->
+
+Two real disruptions show what that means for a buyer. Both plants are in the graph, and both answers come from the labels in force on the day:
+
+| | Hurricane Helene, Baxter North Cove | Tornado, Pfizer Rocky Mount |
+|---|---|---|
+| Date | September 26, 2024 | July 19, 2023 |
+| Where | Marion, North Carolina (DUNS 059140764) | Rocky Mount, North Carolina (DUNS 093132819) |
+| Products whose label in force named the plant | 93 | 128 |
+| Labelers selling them | 4 | 4 |
+| Recompute | `python -m rxtwin exposure 059140764 --date 2024-09-26` | `python -m rxtwin exposure 093132819 --date 2023-07-19` |
+
+At Rocky Mount the 128 products came from Hospira (119), ICU Medical (7), Omeros (1) and Rayner (1). A buyer who switched from one of those labelers to another on that day would have switched to the same plant. At North Cove, one of the products was Fenwal's ACD-A, sold under a name that had not been Baxter's since 2007; the worked example below follows it step by step.
+
+**Check any drug or plant yourself.** On the [page](#try-it), type a drug, an NDC, a plant name or a DUNS. From the command line, `python -m rxtwin find "<drug or labeler>"` finds products, `python -m rxtwin who <NDC>` lists the plants a product's label names, and `python -m rxtwin exposure <DUNS>` lists every product whose label names a plant, with a count of products and labelers.
 
 ## What it answers
 
@@ -60,7 +78,7 @@ make web        # the page at http://localhost:8000, with Relate running in the 
 
 No `make`? Each target is one line in the `Makefile`. For example, `make demo` runs `.venv/bin/python -m rxtwin check 0942-0641 --against-event helene-2024`.
 
-## The case: Hurricane Helene and North Cove
+## A worked example: Fenwal ACD-A at North Cove
 
 In late September 2024, Hurricane Helene flooded Baxter's North Cove plant in Marion, North Carolina. The storm made landfall late on September 26. In Baxter's own words: "Opened in 1972, North Cove is Baxter's largest manufacturing facility".
 
@@ -74,10 +92,9 @@ On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A "is
 
 In the `make demo` output above, the two lines are the two bags. The 500 mL bag's label (set 22805f0d) is still in force. The 1000 mL bag's version 6 (set ab19b011) was in force on the event date and was replaced by version 7 on November 26, 2025. Both name the same plant.
 
-**Two more cases, both in the store:**
+**Another case in the store:**
 
 - **Two companies, one plant.** Arteriocyte's ACD-A (43203-852) and Terumo BCT's own ACD-A (14537-820) are sold by two companies, and both labels name Terumo BCT's plant, DUNS 233649834. `python -m rxtwin check 14537-820 --against 43203-852` answers `SAME_PLANT`.
-- **One plant, many products.** A tornado hit Pfizer's plant in Rocky Mount, North Carolina, on July 19, 2023. On that date, the labels in force for 128 products from 4 labelers named that plant (DUNS 093132819): 119 from Hospira, 7 from ICU Medical, and 1 each from Omeros and Rayner. `python -m rxtwin exposure 093132819 --date 2023-07-19` lists them.
 
 ## How it works
 
