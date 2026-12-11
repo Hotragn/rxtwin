@@ -70,7 +70,7 @@ export function relateCommand(result) {
   if (!result.params || !result.cypher) return null;
   const sq = (t) => `'${String(t).replace(/'/g, `'\\''`)}'`;
   const flags = Object.keys(result.params).sort().map((k) => ` --param ${sq(`${k}=${JSON.stringify(result.params[k])}`)}`).join('');
-  return `relate query --database store/rxtwin.rl --read-only --mode jsonl${flags} ${sq(result.cypher)}`;
+  return `relate query --database store/rxtwin.rl --read-only --mode jsonl --max-rows 0${flags} ${sq(result.cypher)}`;
 }
 
 const SITE_ONLY = new Set(['neighbours']);
