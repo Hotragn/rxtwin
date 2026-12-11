@@ -198,7 +198,7 @@ def eval_page(copy: str) -> str:
     out.append('<section class="doc-sec" id="results" aria-labelledby="results-h">\n  <h2 id="results-h">Results</h2>\n'
                '  <div id="results-out"><p class="muted">Loading...</p></div>\n</section>')
     out.append('<section class="doc-sec" id="recorded" aria-labelledby="recorded-h">\n  <h2 id="recorded-h">The recorded runs</h2>\n'
-               '<p>On the story page, <a href="../#run">the agent run</a> plays back one recorded run of the opening question, and each tool call in it runs again in your tab against the hash saved in the recording. <a href="../#three">The same question, three agents</a> shows what each agent answered.</p>\n</section>')
+               '<p>In the worked example, <a href="../case/#run">the agent run</a> plays back one recorded run of the opening question, and each tool call in it runs again in your tab against the hash saved in the recording. <a href="../case/#three">The same question, three agents</a> shows what each agent answered.</p>\n</section>')
     script = "\n  import { mountEvalResults } from '../js/eval-results.js';\n  mountEvalResults(document.getElementById('results-out'));"
     return page("eval/", "RxTwin: three agents, one question set",
                 "One model asked the same questions three ways, graded by a script: a code sandbox, Relate's MCP server with free-form Cypher, and RxTwin's typed tools.",
