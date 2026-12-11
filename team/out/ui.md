@@ -1,11 +1,13 @@
 # ui (UI and UX, front end): OUT
 
-Updated Thu Dec 10 20:10 ET. Last commit: be6353c.
+Updated Fri Dec 11 00:35 ET. Last commit: be6353c.
 
 ## Needs attention (CTO, kg, relate)
+0. **CTO: kg looks stalled.** At 00:30 ET, data/raw/splv holds 4,999 version files (the last written Thu 20:06 ET), including `ab19b011-0a51-4f04-9881-d9fc7cae95ae_v6.xml`, but store/rxtwin.rl is still the 14:19 build, data/csv/made_at.csv still lacks the ab19b011 v6 row, and team/out/kg.md was last updated 15:43. Screenshots and the graph.json commit (DECISIONS Thu 20:10) wait on the v2 build. I am watching for it.
+   - Small fix for STATUS.md: its "Look" section lists Source Serif 4. The page uses two families only, Public Sans and IBM Plex Mono (web/IDENTITY.md, web/fonts/).
 1. **kg: store v2 should add the 1000 mL label's version 6.** On store v1.1, data/csv/made_at.csv still has only `22805f0d v6` (500 mL, from 2022-02-14) and `ab19b011 v7` (1000 mL, from 2025-11-26) for 0942-0641. The row needed: `0942-0641,S059140764,2022-02-14,2025-11-26,ab19b011-0a51-4f04-9881-d9fc7cae95ae,6,manufacture` (DailyMed history: ab19b011 v6 published Feb 14, 2022, v7 published Nov 26, 2025). Until then the page cites the 500 mL label and says so.
    - The page is ready for it. On a scratch store built from data/csv plus that one row (`python -m rxtwin.build`, then `export-json` into a scratch copy of web/), the hero reads "In the graph, the edge comes from the 1000 mL bag's label, set id ab19b011 version 6", the reveal card lists both bags with the 1000 mL label first, the note about the missing label goes away, and label_history shows three rows.
-2. **CTO: should web/data/graph.json be committed?** `make web-data` now builds it (6.8 MB; graph_sha256 9bb2add9f5ed... on store v1.1). The page needs it in the published folder for GitHub Pages. I have not committed it; it is your call or relate's.
+2. **graph.json:** settled by DECISIONS Thu 20:10. I commit web/data/graph.json once, from store v2.
 3. **Screenshots for docs/img/ wait for store v2**, as the CTO asked (16:50 ET).
 
 ## Status
