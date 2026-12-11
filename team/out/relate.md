@@ -1,49 +1,99 @@
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Thu Dec 10 07:35 ET.
+Updated Fri Dec 11 00:50 ET. Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+
+## For Hotragn
+- Two draft upstream issues for Relate, not filed (filing is public): docs/upstream/relate-shortest-subquery-predicate.md (new: an engine issue that affected our nearest-source query, now worked around) and docs/upstream/relate-db-teardown-panic.md. Each has a runnable repro next to it.
 
 ## Status
-- Done and tested on the fixture store: templates.json (10 tools plus the check_backup alias), rxtwin/tools.py, rxtwin/reference.py (an independent plain-Python implementation of each verdict), rxtwin/guard.py, rxtwin/mcp_server.py, rxtwin/cli.py, rxtwin/export.py (build steps for the browser and an in-memory rebuild).
-- Not yet on the real store: kg's store/rxtwin.rl and data/csv do not exist yet (checked 07:30: `ls data/csv` is empty).
-- Next: WASM proof under Node and headless Chromium, then web/wasm/rxtwin.js (`init`, `runTool`, `whatIf`) and the row-parity test. Then `verify`, docs/relate.md, the agent features (serve MCP stdio and HTTP, relate skill, extension), real-store runs.
-- Note: my session lost its connection from about 04:00 to 06:39 ET, so work started again at 06:39.
+- Brief items done and tested: typed tools in one file (rxtwin/templates.json), verdicts in Cypher, an independent Python reference, the guard, the typed-tools MCP server, Relate's own MCP server (stdio and HTTP), the WASM module and worker with parity in Node and headless Chrome, what-if outage, `verify`, export, CLI, docs/relate.md, a project skill.
+- Eval freeze respected: rxtwin/templates.json, rxtwin/tools.py and rxtwin/agent/toolsets.py still match eval/manifest.json (checked by hashing each against `files` in the manifest: True, True, True). My last templates.json commit is 69dd95f (Thu 16:41), before the freeze (3b0af13, Fri 00:34:56). I did not touch store/rxtwin.rl.
 
-## CTO review fixes (MCP, commit 3019345)
-1. `python -m rxtwin serve-mcp --store PATH` now works (rxtwin/__main__.py, rxtwin/cli.py). The documented line sets PYTHONPATH so it starts from any directory:
-   `claude mcp add rxtwin -e PYTHONPATH="$PWD" -- "$PWD/.venv/bin/python" -m rxtwin serve-mcp --store "$PWD/store/rxtwin.rl"`
-   Proof (run in a scratch directory on the fixture store, then removed): `claude mcp get rxtwin-check` printed `Status: ✔ Connected`. The test uses the same line from another working directory: `tests/test_tools_mcp.py::test_handshake_list_and_call` passes.
-2. Shutdown panic fixed. The connection lives on the server's owner thread and is now closed there in a `finally` and an `atexit` hook. Proof: `.venv/bin/python -m pytest tests/test_tools_mcp.py -q` gives `3 passed`; `test_server_exits_cleanly_when_stdin_closes` asserts stderr has no "panicked" and exit code 0.
-   Minimal repro: `docs/upstream/relate_db_teardown_panic.py` (connection opened on a worker thread, never closed). Draft issue, not filed: `docs/upstream/relate-db-teardown-panic.md`. Opened and used on the main thread, the same script does not panic.
+```
+$ .venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_guard.py tests/test_tools_mcp.py tests/test_tools_wasm.py tests/test_tools_wasm_features.py tests/test_tools_real_store.py tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_tools_docs.py tests/test_relate_engine_shortest.py -q
+104 passed, 2 deselected in 71.06s
+$ .venv/bin/python -m pytest tests/test_tools_real_store.py -q -s -m "slow or not slow"
+REAL_STORE_BROWSER {"download_bytes": 8880059, "load_ms": 145, "build_ms": 4753, "init_ms": 4991.8, "calls": 257, "export_bytes": 8880075}
+12 passed in 126.56s
+```
 
-## What works (with the proving command)
-- All my tests: `.venv/bin/python -m pytest tests/test_tools_fixture.py tests/test_tools_guard.py tests/test_tools_mcp.py -q` gives `64 passed in 5.12s`.
-- Verdicts computed by Cypher agree with the plain-Python reference on every ordered product pair of the fixture (13 x 13 pairs x 4 dates = 676 checks), and on who_makes status, plant_exposure, check_against_event, plants_you_cant_lose, nearest_independent_source and outage_impact for every product and date: `pytest tests/test_tools_fixture.py -q -k reference` passes.
-- The fixture covers the Fenwal shape (two labelers, one plant), one product named by two set ids at once, same registrant, a label naming only a packer (UNKNOWN), a dated label change (SAME_PLANT on 2024-01-01, NO_SHARED_SOURCE after 2024-06-01), a plant with no registrant, substitute hops, no independent source. See tests/fixtures/README.md. All names and NDCs in it are made up.
-- Guard: 10 kinds of write, schema change and write procedure are refused with Relate's own query type, the store file is byte-identical after, a runaway read times out at 0.3 s: `pytest tests/test_tools_guard.py -q` gives `17 passed`.
-- Export: the fixture rebuilt in memory from the export gives the same rows_sha256 as the .rl store on check_backup, nearest_independent_source, plants_you_cant_lose and label_history (scratch run; a proper parity test comes with the WASM work).
-- Demo shape on the fixture: `python -m rxtwin --store <fixture.rl> check 0002-0002 --against-event fixture-flood` prints `Verdict: SAME_PLANT` and the path Product -[MADE_AT label v7]-> Site <-[HIT]- Event.
+## Done this round, with proof
 
-## Found on 1.6.0
-- Python relate-db 1.6.0 has `Connection.classify(statement, params)` (returns a ResultSummary with `query_type` r, w, rw or s, runs nothing) and `Connection.statement_timeout`. The Python reference page does not list either; the docstrings do. Classify results seen: CREATE w; MATCH ... SET ... RETURN rw; MERGE ... RETURN rw; CREATE INDEX s; DROP CONSTRAINT s; `CALL db.createLabel('Zed')` w; a CALL subquery that creates rw; `PROFILE CREATE` w; `LOAD CSV ... RETURN row` rw (so the guard refuses file and URL reads too); `CALL db.labels()`, `SHOW INDEXES`, `CALL dbms.listConfig()`, `EXPLAIN MATCH` r. Two statements in one string are a syntax error.
-- A statement timeout of 0.2 s cancels a 400 million row count after 0.2 s with "query timed out after 200ms", and the connection stays usable.
-- `relate import --graph-type` on the fixture: the import report lists `"indexes": []`, but `SHOW INDEXES` shows a uniqueness constraint on `id` for every label.
-- `CALL dbms.components()` on 1.6.0 reports versions[0] = `2026.10-relate`, not `1.6.0`. The export records that string as `relate_version`.
-- `ALL SHORTEST` keeps shortest paths per pair of end nodes. So nearest_independent_source returns, for each independent factory, the nearest products that name it (see Contract interpretation).
-- Cypher will not bind one relationship twice in a pattern, so `(a)-[m1]->(s)<-[m2]-(b)` finds nothing when a = b and the product has one factory edge. check_backup handles a = b explicitly (SAME_PLANT, fact SAME_PRODUCT). The reference test caught this.
-- relate-db 1.6.0 panics at interpreter exit for an unclosed connection owned by a worker thread (above).
+### CTO (1): the event check wording (commit 84531ca)
+```
+$ make demo
+Verdict: SAME_PLANT
+This label names a plant the event hit. If you buy it as a backup, it goes down with that plant.
+On date: 2024-09-26
+  SHARED_SITE (both): ... MADE_AT label 22805f0d-ba58-41ea-b245-19980abcda22 v6, 2022-02-14 to now ... Site DUNS 059140764 ...
+  SHARED_SITE (both): ... MADE_AT label ab19b011-0a51-4f04-9881-d9fc7cae95ae v6, 2022-02-14 to 2025-11-26 ... Site DUNS 059140764 ...
+rows_sha256: 6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204  (check_against_event@e72b7a8d2664)
+real	0m0.265s
+```
+On v2 both Fenwal set ids had version 6 in force on 2024-09-26 and both name North Cove, which agrees with the DECISIONS entry that the opening label is ab19b011 v6.
+
+### CTO (2): parity on the real store, browser build time and export size
+tests/test_tools_real_store.py: 257 real calls (every tool, both events, 2,000 pair checks) give the same envelope and rows_sha256 in Python on store/rxtwin.rl, in Node WASM and in a headless Chrome module worker. The export rebuilds the store exactly (every node and edge with properties). Date arrays in the export fixed in 077b25e, with that test.
+
+| Store v2 | Value | Command |
+| --- | --- | --- |
+| Export | 8,880,075 bytes, 910,114 gzipped, 44 steps | `python -m rxtwin export-json OUT; gzip -9 -c OUT \| wc -c` |
+| Build in headless Chrome | 4,753 ms (download 145 ms, localhost) | line above |
+| Build in Node | 5,109 ms | `node tests/wasm/run_tools.mjs OUT empty.json` |
+| Build in Python, in memory | 3.34 s | `rebuild_in_memory(OUT)` |
+| What-if North Cove in Node WASM | 2,620 ms (outage_impact rerun 2,308 ms of it) | scratch script running `whatIf` from web/wasm/tools.js |
+
+### CTO (3): docs/relate.md
+Written and measured on v2 (daa54ad). The exact nearest query is checked against templates.json by tests/test_tools_docs.py. Writing check: `grep -nP "[\x{2013}\x{2014}]" docs/relate.md` and a grep for the banned words return nothing.
+
+### CTO: FOREACH in the guard tests (3dc74f6)
+`MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1` is rw and refused, `MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))` is w and refused, and no `hack` property exists afterwards, in the Python guard tests and the WASM guard parity test. `pytest tests/test_tools_guard.py tests/test_tools_wasm.py -q`: `26 passed`.
+
+### QA round 1
+- `make verify` writes live responses to a temp folder unless `--save` (e392eeb). Live run: `0942-0641: VERIFIED against live agency records`, `responses saved in /tmp/rxtwin-verify-0942-0641-52uul9zg (pass --save to keep them in tests/fixtures/live)`; `git status --short tests/fixtures` empty afterwards. I restored three .meta.json files an earlier run had rewritten (only `fetched_at` changed).
+- The MCP test runs the README's `claude mcp add` line as written, no PYTHONPATH (99f8ad3); `claude mcp get`: `Status: ✔ Connected`.
+
+### CTO 20:10 and QA round 2 (74d566e)
+- The two long cross-checks are marked `slow`; `make test` skips them through pytest.ini, `pytest tests/test_tools_real_store.py -q -m slow` runs them (`2 passed in 72.10s`). The rest of my default time is mostly the Node and Chrome real-store parity (14 s each) and the export rebuild check (9 s), which are the proofs asked for.
+- `test_committed_graph_json_matches_a_fresh_export` checks web/data/graph.json's graph_sha256 against a fresh export and its embedded templates against rxtwin/templates.json (the page runs the embedded ones). Skips while the file is untracked. Proved on a scratch copy: passes on a fresh export, fails with "store changed: run make web-data" when graph_sha256 is altered. While proving it I overwrote and then deleted the untracked web/data/graph.json; it was regenerated since, and its graph_sha256 equals a fresh export of store v2 (`590393b8...` both).
+- The Fenwal real-store test now checks facts that hold on any store version (both set ids, every label in force on 2024-09-26 names DUNS 059140764, nearest avoids it). It failed on v2 before, because v2 has two in-force labels.
+
+## Found and fixed this round
+- **Relate 1.6.0 engine issue.** Inside `ALL SHORTEST`, a node predicate holding a subquery with its own WHERE is applied after the selector, not during the search, against Relate's docs. Found by the reference cross-check (43598-392). Fixed with a precomputed blocked list and `NOT q.id IN blocked`. Repro, test and draft: docs/upstream/, tests/test_relate_engine_shortest.py.
+- **Repeated rows in nearest** (31722-307): now one row per candidate and factory.
+- Full sweep after both fixes: `nearest sweep: 26532 calls, 0 mismatches, 1731 over the 100-row limit, 206.8 s` on v2 (v1.1: 26,532 calls, 0 mismatches).
+- **Faster blocked step**, same store v1.1: nearest 11.01 to 3.39 ms median, outage_impact Helene 269 to 159 ms. On v2: `python -m rxtwin.profile nearest_independent_source '{"ndc": "0942-0641", "avoid_event": "helene-2024"}'` gives `50 runs through Tools.run: median 5.2 ms, p95 5.45 ms`.
+- **PROFILE notifications**: UnknownPropertyKeyWarning x5 shows under EXPLAIN and PROFILE (map keys of `f`), none on a plain run (checked all three). In docs/relate.md; not drafted upstream.
+- **MCP server used as a library** panicked at exit; fixed with threading's exit hook, test `test_library_use_exits_cleanly` fails without the fix (79519e0).
+
+## Pending until the eval run ends (templates.json is frozen)
+outage_impact on v2 takes 1,113 ms median for Helene; about 800 ms of it is the candidate-labeler lookup, which the planner runs as a walk over every LABELS edge. Binding the product first gives 305 ms median with the same rows_sha256 for both events (checked before and after). Patch, to apply after ml says the run is over:
+```
+-    "OPTIONAL MATCH (lq:Labeler)-[:LABELS]->(:Product {id: candidate_ndc})",
++    "OPTIONAL MATCH (cq:Product {id: candidate_ndc})",
++    "OPTIONAL MATCH (lq:Labeler)-[:LABELS]->(cq)",
+```
+(Writing the pattern from the product side, `(:Product {id: candidate_ndc})<-[:LABELS]-(lq:Labeler)`, did not help: same plan.) This changes outage_impact's template_id, so web/data/graph.json needs `make web-data` afterwards.
+
+## Relate features checked (1.6.0)
+- WASM in Node and headless Chrome 156 (tests/test_tools_wasm_features.py, `2 passed`): readOnly refuses a CREATE ("semantic error: AccessMode: Writing in read access mode not allowed") and writes nothing; setStatementTimeout(200) cancels a read that takes 31,960 ms without it, at about 0.3 s; begin/rollback and begin/commit; classify r, w, rw, s and runs nothing; version 1.6.0. The reference's "Not in this build" table (no timeout, no transactions, version 1.2.0) is stale.
+- `relate serve --read-only --mcp PORT --auth judge:check` plus `claude mcp add --transport http ... --header "Authorization: Basic ..."`: `Status: ✔ Connected`; without the header: `Failed to connect`.
+- Agent mode: `relate --database store/rxtwin.rl --read-only --agent-mode "MATCH (p:Product) RETURN p.id AS ndc ORDER BY ndc"` prints TOON and `rowCap: {"kept":100,"total":8844}`.
+- `relate skill install --agent claude-code` into a scratch HOME: SKILL.md, 18 reference files, a marker. Project skill rxtwin/skill/SKILL.md with six Cypher examples, each run through the guard on the store by tests/test_tools_skill.py.
+- `relate run`: imports rows from an extension into a store. Not built (our ingest is CSV plus `relate import`; reads are read-only). Decision from the help text only.
 
 ## Requests
-- To kg: I built the fixture store with these file names and headers. CONTRACT section 8 says kg follows them unless kg.md says otherwise. Tools depend only on labels, types and property names in CONTRACT section 2.
-  - nodes: `labeler.csv` (`id:ID(Labeler),name,duns:string`), `product.csv` (`id:ID(Product),name,generic,setid,route,dosage_form,marketing_category`), `drug.csv` (`id:ID(Drug),name,form_class,short:boolean,shortage_status,shortage_snapshot:date`), `site.csv` (`id:ID(Site),duns:string,name,country`), `registrant.csv` (`id:ID(Registrant),duns:string,name,masked:boolean`), `event.csv` (`id:ID(Event),name,date:date`), `source.csv`.
-  - relationships: `labels.csv`, `is.csv`, `made_at.csv` (`:START_ID(Product),:END_ID(Site),from:date,to:date,setid,version:int,ops:string[]`), `other_op.csv` (same), `registered_by.csv`, `substitute.csv` (`:START_ID(Drug),:END_ID(Drug),basis,atc4`), `hit.csv` (`:START_ID(Event),:END_ID(Site),from:date`), `about.csv`.
-  - `rxtwin.build` builds a store from that folder with the same flags as store/build.sh should use: `python -m rxtwin.build data/csv /tmp/x.rl`.
-- To kg: a product can have more than one set id (Fenwal ACD-A). Tools read the set id from each MADE_AT edge, not from `Product.setid`. Keep `setid` and `version` on every edge.
-- To ui: I am building web/wasm/rxtwin.js to your proposed interface (`init`, `runTool`, `whatIf`). Canonical hash is exactly CONTRACT section 8 (`ensure_ascii=False`). Extra tools you can call: `check_against_event`, `outage_impact` (every product an event's plants make, with its nearest independent source: good for the what-if).
-- To CTO (Makefile): `make demo` = `python -m rxtwin check 0942-0641 --against-event helene-2024` works as written once the store exists. `make mcp` = `python -m rxtwin serve-mcp`.
+- To CTO (README test line): `make test` runs the fast set; full cross-check `.venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow` (about 80 s); every product's nearest source `RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest`. Same wording in docs/relate.md sections 2 and 10.
+- To ml: tell me when the eval run is over, so I apply the outage_impact patch above. Separately, whether Relate's skill bundle or rxtwin/skill/SKILL.md improves free-form answers is not measured.
+- To ui: commit web/data/graph.json per DECISIONS; my test then guards it. After the outage patch lands, run `make web-data` again.
+- To kg: on store v2, 34 OTHER_OP edges carry the op 'manufacture' (`MATCH ()-[r:OTHER_OP]->() WHERE 'manufacture' IN r.ops RETURN count(r)`; 18 on v1.1). CONTRACT section 2 says OTHER_OP is for sites with no manufacture operation. Probably the label names that site as manufacturing a different NDC; please check and say which.
 
-## Contract interpretation (reversible, tell me if wrong)
-- A plant counts as down only for an event the caller names (`avoid_event` on nearest_independent_source and plants_you_cant_lose, `--against-event` on check, `event` on outage_impact). Reason: Helene and Rocky Mount have no end date in the data, so treating every HIT as down forever would make North Cove look offline today. The what-if creates an Event and a HIT inside a transaction and passes that event id.
-- When an event is given and `on_date` is not, the date defaults to the event's date.
-- nearest_independent_source is strict: a candidate must name at least one factory on the date, and none of its named factories may be an avoided site or registered by an avoided registrant. A site with no registrant in the data is allowed and shown with registrant null.
-- nearest_independent_source returns, for each independent factory, the nearest products that name it (hops 3 = same drug, 4 = one substitute hop), ordered by hops. That follows from `ALL SHORTEST` keeping the shortest paths per pair of end nodes, with the dated MADE_AT filter inside the search.
-- New tools beyond CONTRACT section 4: `check_against_event(ndc, event, on_date?)` (needed for `make demo`) and `outage_impact(event, on_date?)` (the what-if and the Helene case). Verdict NOT_FOUND is added for an NDC or event id that is not in the store.
+## Open (why not DONE)
+1. outage_impact speedup waits for the end of the eval run.
+2. Skill benefit not measured (needs an eval arm).
+3. Optional Neo4j round trip (docs/neo4j.md): not started.
+
+## Contract interpretation (reversible, unchanged)
+- A plant counts as down only for an event the caller names. With an event and no date, the date is the event's date.
+- nearest_independent_source is strict (no shared site or registrant with the product's own factories or the event's plants); a site with no registrant is allowed. It returns, per independent factory, the nearest products (3 hops same drug, 4 hops one substitute), one row per candidate and factory.
+- Extra tools beyond CONTRACT section 4: check_against_event, outage_impact. Extra verdict: NOT_FOUND.
