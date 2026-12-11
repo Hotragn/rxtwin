@@ -162,7 +162,8 @@
       "cypher": [
         "WITH date($on_date) AS d",
         "OPTIONAL MATCH (dr:Drug) WHERE dr.id = $drug OR toUpper(dr.name) CONTAINS $drug OR dr.id CONTAINS $drug",
-        "WITH d, collect(dr) AS drugs",
+        "WITH d, collect(dr) AS found",
+        "WITH d, CASE WHEN any(x IN found WHERE x.id = $drug) THEN [x IN found WHERE x.id = $drug] ELSE found END AS drugs",
         "UNWIND CASE WHEN size(drugs) = 0 THEN [null] ELSE drugs END AS dr",
         "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(dr) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d)",
         "WITH d, dr, l, p ORDER BY p.id",

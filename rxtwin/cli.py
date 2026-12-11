@@ -87,6 +87,17 @@ def show(result: dict) -> None:
         _print_rows(rows, ["drug_id", "site_duns", "site_name", "labelers", "products", "products_no_factory", "substitutes", "plant_drugs", "down"])
     elif tool == "outage_impact":
         _print_rows(rows, ["ndc", "product", "labeler", "verdict", "candidate_ndc", "candidate_labeler", "hops"])
+    elif tool == "check_list":
+        if rows:
+            print(f"On date: {rows[0]['on_date']}")
+        _print_rows([{**r, "plants": ", ".join(p["duns"] for p in r["plants"])} for r in rows],
+                    ["line", "input", "ndc", "labeler", "status", "plants"] + (["exposure"] if any(r["exposure"] for r in rows) else []))
+    elif tool == "store_summary":
+        _print_rows(rows, ["measure", "on_date", "key", "name", "value"])
+    elif tool == "drug_labelers":
+        _print_rows(rows, ["drug_id", "labelers", "labeler", "labeler_duns", "products"])
+    elif tool == "lookup_product":
+        _print_rows(rows, ["ndc", "name", "labeler", "labeler_duns", "drug_id", "label_in_force", "plants"])
     print(f"rows_sha256: {result['rows_sha256']}  ({result['template_id']})")
 
 
@@ -96,6 +107,13 @@ def read_pairs(path: str) -> list[list[str]]:
     if rows and not any(ch.isdigit() for ch in rows[0][0]):
         rows = rows[1:]
     return [[r[0], r[1]] for r in rows]
+
+
+def read_ndcs(items: list[str]) -> list[str]:
+    """NDCs from the command line, or from one file holding them (one a line, commas also split)."""
+    if len(items) == 1 and Path(items[0]).is_file():
+        return [x for x in Path(items[0]).read_text(encoding="utf-8").replace(",", "\n").splitlines() if x.strip()]
+    return items
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -136,6 +154,24 @@ def build_parser() -> argparse.ArgumentParser:
     o = sub.add_parser("outage", help="every product an event's plants make, and its nearest independent source")
     o.add_argument("event")
     o.add_argument("--date")
+    ls = sub.add_parser("list", help="check up to 50 NDCs at once, against a date, an event or a plant (v2)")
+    ls.add_argument("ndcs", nargs="+", help="NDCs, or one file with one NDC per line (commas also split)")
+    ls.add_argument("--date")
+    ls.add_argument("--event")
+    ls.add_argument("--plant", help="a plant's DUNS")
+    sm = sub.add_parser("summary", help="counts over the whole store on a date (v2)")
+    sm.add_argument("measure", help="totals, products_in_force, products_naming_a_plant, products_naming_no_plant, "
+                                    "top_plants, top_labelers, top_drugs or plants_by_country")
+    sm.add_argument("--date")
+    sm.add_argument("--limit", type=int, default=10)
+    dl = sub.add_parser("labelers", help="labelers selling a drug, with product counts and DUNS (v2)")
+    dl.add_argument("drug", help="a drug id such as HEPARIN|INJ, or part of an ingredient name")
+    dl.add_argument("--date")
+    dl.add_argument("--limit", type=int, default=50)
+    lk = sub.add_parser("lookup", help="find products, with the labeler's DUNS and the drug id (v2)")
+    lk.add_argument("text")
+    lk.add_argument("--date")
+    lk.add_argument("--limit", type=int, default=10)
     s = sub.add_parser("serve-mcp", help="run the stdio MCP server")
     s.add_argument("--store", dest="serve_store", help="the Relate store (absolute path when an agent host starts it)")
     v = sub.add_parser("verify", help="recheck a product's labeler and factories live at openFDA and DailyMed")
@@ -152,6 +188,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from . import templates_v2
+    templates_v2.install()  # the site and v2 tools, and the NDC cleaning, for every command
     args = build_parser().parse_args(argv)
     if args.cmd == "serve-mcp":
         from .mcp_server import main as serve
@@ -230,6 +268,14 @@ def main(argv: list[str] | None = None) -> int:
             result = tools.plants_you_cant_lose(args.date, args.limit, args.avoid_event)
         elif args.cmd == "outage":
             result = tools.outage_impact(args.event, args.date)
+        elif args.cmd == "list":
+            result = tools.run("check_list", {"ndcs": read_ndcs(args.ndcs), "on_date": args.date, "event": args.event, "plant": args.plant})
+        elif args.cmd == "summary":
+            result = tools.run("store_summary", {"measure": args.measure, "on_date": args.date, "limit": args.limit})
+        elif args.cmd == "labelers":
+            result = tools.run("drug_labelers", {"drug": args.drug, "on_date": args.date, "limit": args.limit})
+        elif args.cmd == "lookup":
+            result = tools.run("lookup_product", {"text": args.text, "on_date": args.date, "limit": args.limit})
         else:
             raise AssertionError(args.cmd)
     except ToolInputError as e:

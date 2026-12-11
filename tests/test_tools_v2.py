@@ -71,6 +71,7 @@ def test_drug_labelers_matches_the_csv_count(tools, ref):
 def test_drug_labelers_by_name_and_unknown(tools):
     r = tools.run("drug_labelers", {"drug": "heparin"})
     assert "HEPARIN|INJ" in {x["drug_id"] for x in r["rows"]}
+    assert {x["drug_id"] for x in tools.run("drug_labelers", {"drug": "HEPARIN|INJ"})["rows"]} == {"HEPARIN|INJ"}
     r = tools.run("drug_labelers", {"drug": "no such drug at all"})
     assert r["verdict"] == "NOT_FOUND" and len(r["rows"]) == 1
 
@@ -127,6 +128,13 @@ def test_every_pasted_form_finds_the_product(tools, text):
     assert tools.run("who_makes", {"ndc": text})["rows"][0]["ndc"] == "0942-0641", text
     assert tools.run("check_list", {"ndcs": [text]})["rows"][0]["ndc"] == "0942-0641", text
     assert tools.run("lookup_product", {"text": text})["rows"][0]["ndc"] == "0942-0641", text
+
+
+def test_a_product_with_two_labelers_is_one_row(tools):
+    r = tools.run("check_list", {"ndcs": ["25021-826", "0942-0641"]})
+    assert len(r["rows"]) == 2 and [x["duns"] for x in r["rows"][0]["labelers"]] == ["080579617", "796852890"]
+    r = tools.run("lookup_product", {"text": "25021-826"})
+    assert len(r["rows"]) == 1 and len(r["rows"][0]["labelers"]) == 2
 
 
 def test_check_list_input_rules(tools):
