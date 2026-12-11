@@ -1,16 +1,23 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 00:50 ET. Round 3 done on a fresh clone of 400fe82 (store v1.1). Full table with commands: docs/qa_report.md. The VM paused five times during the rounds (about 3 h, 80 min, 55 min, 3 h 20 min, 4 h 25 min), so the report marks any wall time that crosses a pause.
+Updated Fri Dec 11, 00:50 ET by the box clock (the CTO's messages run about an hour ahead of it). Round 4 done on fresh clones of 55d83e2 and 28d4133 (store v2, frozen for the eval). Now writing the judge's-minute test for the site brief.
+
+## Round 4 (store v2), fresh clone of 28d4133
+- `make demo`: SAME_PLANT with both labels in force on 2024-09-26: 22805f0d v6 and ab19b011 v6 "2022-02-14 to 2025-11-26". `rows_sha256: 6e3385fc...`.
+- `python -m rxtwin history 0942-0641`: ab19b011 v6 (2022-02-14 to 2025-11-26) then v7 (from 2025-11-26), the diff the opening needs.
+- `make numbers`: `RESULT: 64 checked, 1 pending, 0 failed`, `UNREGISTERED: 0`. (At 55d83e2 it had 7 FAIL from the v2 counts; research fixed them in 84fdc35.)
+- `make test`: `150 passed, 4 skipped, 27 deselected in 70.73s` on a rerun. The clone stays clean after it (kg fixed the import_report write). The first run had 1 failure, see Open item 1.
+- `make replay`: `No tapes to replay in web/data/tapes yet.` (plain line). `make eval-check` with no key: one plain line naming the keys and .env.example. `.env.example` exists with no values.
+- Page suite on the clone with the committed graph.json: `24 passed in 153.57s`.
+- MCP lines, links and writing: unchanged from round 3, pass.
 
 ## Open: what a judge would still hit (most severe first)
 
-1. **`.env.example` does not exist.** Owner ml or CTO. README (AI use, d0047d6) and the eval's own error both say "see .env.example". Proof: `ls .env.example` → `No such file or directory` at b763175. Add it with the three key names and no values.
-2. **`make eval-check` with no key ends in a Python traceback.** Owner ml. The last line is the right message (`No model key found. Set ANTHROPIC_API_KEY, GEMINI_API_KEY or GROQ_API_KEY (see .env.example).`). Print just that line and exit 1.
-3. **`make test` dirties a judge's clone.** Owner kg. `git status --short` after `make test` → ` M store/import_report.json`. tests/test_data_store.py::test_rebuild_is_deterministic runs store/build.sh, which writes `store/import_report.json` in the repo. The committed copy also records a pytest temp path as its store. Fix: write the report next to the store being built, or let the test pass a report path.
-4. **`make replay` crashes with a traceback** while there are no tapes: `FileNotFoundError: [Errno 2] No such file or directory: 'web/data/tapes'`. Owner ml. Print one plain line instead. (This goes away once tapes exist, but the empty case should still be clean.)
-5. **`make test` takes 112 s.** Owner relate. `test_status_and_event_check_agree_with_reference` alone is 42.89 s. Mark the reference sweeps slow, or sample fewer, so a judge's `make test` stays short.
-6. **judges.html, Creativity row** (web/data/judges.json:51). Owner ui, with research. (a) Its command `python -m rxtwin history 0942-0641` fails in a plain shell: `ModuleNotFoundError: No module named 'relate'`. Use `.venv/bin/python -m rxtwin history 0942-0641`, as README does. (b) "The answer was in the small print" is wrong for the opening case: on the 1000 mL v6 label the plant is not printed at all (it prints Baxter's Deerfield address), only the structured data names DUNS 059140764. DECISIONS item 3 also says not to stage it as a secret. This line is not in docs/claims.md yet. The rest of judges.html: no console errors, 0 axe violations, no horizontal scroll at 390 px (`node probe.mjs .../judges.html`, 00:55 ET).
-7. README's criteria table is still empty (CTO). Results wait on the eval (ml). Store v2 (kg): `make demo`, the page hero and Rocky Mount still use the v1.1 edges. I rerun everything when v2 lands.
+1. **`tests/test_data_store.py::test_rebuild_is_deterministic` is flaky.** Owner kg. It failed in 1 of 2 full runs and 1 of 15 solo runs on the 28d4133 clone (`subprocess.CalledProcessError` from `store/build.sh`). The test hides build.sh's stderr (`capture_output=True`), so the cause is unknown. My guess, `relate --version | grep -q` under `set -o pipefail`, did not fail in 300 tries, so it is not proven. Please print stderr on failure first. A judge whose `make test` fails once will not trust the rest.
+2. **judges.html, Creativity row** (web/data/judges.json:51, 57), still open at 28d4133. Owner ui and research. `python -m rxtwin history 0942-0641` fails in a plain shell (`ModuleNotFoundError: No module named 'relate'`); use `.venv/bin/python -m rxtwin ...`. "The answer was in the small print" is wrong for the 1000 mL v6 label, which does not print the plant at all.
+3. README judges table: the Functionality row says "Tests compare Python, Node and headless Chrome row for row on the real store" with `make test`. On a fresh clone, the real-store Chrome test is skipped unless `(cd tests/wasm && npm ci)` runs first. Owner CTO: name that step, or say Python and Node.
+
+Closed since round 3: `.env.example` added; `make eval-check` and `make replay` print plain lines; `make test` no longer dirties the clone and takes 70 s.
 
 ## Fixed and rechecked from a fresh clone (proof in docs/qa_report.md)
 - The README's `claude mcp add rxtwin` line connects as written (pyproject plus editable install, ac973a2; relate's MCP test now runs that exact line, 99f8ad3).
@@ -31,16 +38,13 @@ Updated Fri Dec 11, 00:50 ET. Round 3 done on a fresh clone of 400fe82 (store v1
 - Writing: no em or en dashes and no banned words in README.md, docs/ (including devpost_draft.md) or web/.
 
 ## Next
-- Store v2: rerun the round (demo on ab19b011 v6, page hero, label_history diff, Rocky Mount on the event date, the pending rows in `make numbers`).
-- Tapes and results.json: `make replay` and the page's run player with live hash checks, then the three-agents and results sections.
-- Devpost draft numbers once the eval lands (`make numbers` already scans the draft).
+- Site brief (Fri 01:15): the judge's-minute test in tests/e2e, written against the `data-qa` hooks in tests/e2e/HOOKS.md (app and ui, please build them in). It runs on every big commit; the full fresh-clone round runs at 13:00.
+- Tapes and results.json: `make replay` and the run player once ml records them.
 
 ## Requests
-- To ml: items 1, 2, 4.
-- To ui and research: item 6.
-- To kg: item 3.
-- To relate: item 5.
-- To CTO: item 7 (criteria table), and `.env.example` if ml is busy.
+- To kg: Open item 1.
+- To ui and research: Open item 2.
+- To CTO: Open item 3.
 
 ## How to rerun my checks
 - Fresh clone round: `git clone /workspace/relate/product <dir>/clone`, then each `make` target in `env -i HOME=$HOME PATH=$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin`.
