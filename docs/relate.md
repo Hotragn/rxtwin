@@ -1,6 +1,6 @@
 # How RxTwin uses Relate 1.6.0
 
-RxTwin answers one question for a hospital buyer or their agent: if I buy this product as a backup, does it come from the same plant as what I buy now? The answer comes from one Relate graph of FDA labels, the factories they name, the companies that registered those factories, and plant events. This page lists each Relate 1.6.0 feature we use, why, and the command that shows it working. Every number here comes from a command on this page. The store measured is store v1.1 (11,689 nodes, 29,775 relationships, file SHA-256 starting `e857b5c0a777`).
+RxTwin answers one question for a hospital buyer or their agent: if I buy this product as a backup, does it come from the same plant as what I buy now? The answer comes from one Relate graph of FDA labels, the factories they name, the companies that registered those factories, and plant events. This page lists each Relate 1.6.0 feature we use, why, and the command that shows it working. Every number here comes from a command on this page. The store measured is store v2, the one the eval is frozen on (11,860 nodes, 38,303 relationships, file SHA-256 starting `3ffcbf8762f6`). A few comparisons were measured on the earlier store v1.1 and say so.
 
 Versions, checked on this machine:
 
@@ -34,8 +34,9 @@ Verdict: SAME_PLANT
 This label names a plant the event hit. If you buy it as a backup, it goes down with that plant.
 On date: 2024-09-26
   SHARED_SITE (both): (Product 0942-0641, ACD-A) -[MADE_AT label 22805f0d-ba58-41ea-b245-19980abcda22 v6, 2022-02-14 to now]-> (Site DUNS 059140764, Baxter Healthcare Corporation) <-[HIT]- (Event helene-2024, Hurricane Helene floods Baxter North Cove (Marion, NC))
-rows_sha256: 34e2d21f3633a61dab5156dcfabccf88af29c95af9549b5fcec9e94997232e9d  (check_against_event@e72b7a8d2664)
-real	0m0.287s
+  SHARED_SITE (both): (Product 0942-0641, ACD-A) -[MADE_AT label ab19b011-0a51-4f04-9881-d9fc7cae95ae v6, 2022-02-14 to 2025-11-26]-> (Site DUNS 059140764, Baxter Healthcare Corporation) <-[HIT]- (Event helene-2024, Hurricane Helene floods Baxter North Cove (Marion, NC))
+rows_sha256: 6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204  (check_against_event@e72b7a8d2664)
+real	0m0.265s
 ```
 
 ## 2. Verdicts come from Cypher, and a second implementation checks them
@@ -45,8 +46,8 @@ The model never decides a verdict. Each template computes it (SAME_PLANT, SAME_R
 `rxtwin/reference.py` computes the same verdicts in plain Python straight from the CSVs, with no Relate involved. The tests compare the two:
 
 - On the 42-node fixture: every ordered pair of products on four dates, and every product for each other tool (tests/test_tools_fixture.py).
-- On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the factory status and event check for all 8,844 products, the exposure of all 842 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
-- A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` with `-m slow`): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 152.6 s.
+- On the real data (tests/test_tools_real_store.py), on three dates (2023-07-19, 2024-09-26, 2026-12-10): 13,744 same-drug pairs per date (up to 6 products per drug), the factory status and event check for all 8,844 products, the exposure of all 976 sites, `plants_you_cant_lose`, both outages, and `nearest_independent_source` on every tenth product under three conditions.
+- A full sweep of `nearest_independent_source` on every product (`RXTWIN_FULL=1` with `-m slow`): 26,532 calls (8,844 products, each for today, for Helene and for Rocky Mount), 0 disagreements, 206.8 s on store v2 (the same sweep on v1.1: 26,532 calls, 0 disagreements).
 
 This cross-check found two real problems, both fixed: a product checked against itself returned NO_SHARED_SOURCE (one relationship cannot bind twice in a pattern, so the a = b case now has its own branch), and the Relate filter issue in section 4.
 
@@ -62,10 +63,14 @@ $ RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m 
 
 A label names its factories, and labels change. Each `MADE_AT` edge is one label version naming one site, with `from` and `to` dates (the current version has `to = 9999-12-31`). A tool asks for the edges in force on a day `d` with `m.from <= d AND m.to > d`. The date defaults to the event's date when an event is named, else today.
 
-That is how the demo above picks label version 6 of set id 22805f0d for 2024-09-26: the same NDC sits on two set ids, and the store's edge for version 7 of ab19b011 starts on 2025-11-26.
+That is how the demo above finds the labels in force on 2024-09-26. The NDC sits on two set ids. On that date version 6 of each was in force, and both name North Cove; version 7 of ab19b011 replaced its version 6 on 2025-11-26:
 
 ```
 $ .venv/bin/python -m rxtwin history 0942-0641
+  setid                                 version  from        to          role     site_duns  site_name
+  22805f0d-ba58-41ea-b245-19980abcda22  6        2022-02-14  9999-12-31  factory  059140764  Baxter Healthcare Corporation
+  ab19b011-0a51-4f04-9881-d9fc7cae95ae  6        2022-02-14  2025-11-26  factory  059140764  Baxter Healthcare Corporation
+  ab19b011-0a51-4f04-9881-d9fc7cae95ae  7        2025-11-26  9999-12-31  factory  059140764  Baxter Healthcare Corporation
 ```
 
 ## 4. nearest_independent_source: a filtered shortest path
@@ -134,12 +139,16 @@ On the opening case:
 $ .venv/bin/python -m rxtwin nearest 0942-0641 --avoid-event helene-2024
 Verdict: FOUND
 On date: 2024-09-26. Avoided plants: S059140764. Avoided registrants: R005083209.
-  3 hops: (Product 0942-0641, ACD-A) -[IS]-> (Drug CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ, ...) <-[IS]- (Product 0942-9001, ACD Blood-Pack Units (PL 146 PLASTIC)) -[MADE_AT label ba894daa-688e-4a9e-bd74-e71797f951bb v9, 2022-04-28 to now]-> (Site DUNS 091164590, Fenwal International, Inc.)  [Fenwal, Inc.]
-  3 hops: (Product 0942-0641, ACD-A) -[IS]-> (Drug ...) <-[IS]- (Product 14537-820, Anticoagulant Citrate Dextrose (ACD-A)) -[MADE_AT label 0130d7c8-d067-4528-beb7-166559c33be9 v1, 2023-08-02 to 2025-01-24]-> (Site DUNS 233649834, Terumo BCT, Ltd.)  [Terumo BCT, Ltd]
-rows_sha256: 62396fc96375805f50deb50ef37264616d8c994ffdb0075f4d44494f667497ce  (nearest_independent_source@30c23962013f)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 0942-9001, ACD Blood-Pack Units (PL 146 PLASTIC)) -[MADE_AT label ba894daa-688e-4a9e-bd74-e71797f951bb v9, 2022-04-28 to now]-> (Site DUNS 091164590, Fenwal International, Inc.)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 14537-817, ACD A) -[MADE_AT label 395aec48-198a-4aed-8e38-7accfb3232f9 v4, 2019-02-01 to 2025-01-24]-> (Site DUNS 233649834, Terumo BCT, Ltd.)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 14537-820, Anticoagulant Citrate Dextrose (ACD-A)) -[MADE_AT label 0130d7c8-d067-4528-beb7-166559c33be9 v1, 2023-08-02 to 2025-01-24]-> (Site DUNS 233649834, Terumo BCT, Ltd.)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 14537-967, ACD A) -[MADE_AT label 570770de-9b48-4fc1-a1ee-06002ca9504f v4, 2019-01-16 to 2025-01-24]-> (Site DUNS 233649834, Terumo BCT, Ltd.)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 23731-6051, Anticoagulant Citrate Dextrose A) -[MADE_AT label 5bcd261e-ebba-4ecb-af22-e5aaeb04499b v5, 2023-02-15 to now]-> (Site DUNS 962863838, Citra Labs, LLC)
+  3 hops: (Product 0942-0641) -[IS]-> (Drug ...) <-[IS]- (Product 43203-852, Anticoagulant Citrate Dextrose A ACD-A) -[MADE_AT label b850deac-161f-4bb0-ac7f-bceac2a230c0 v3, 2019-02-01 to 2025-01-27]-> (Site DUNS 233649834, Terumo BCT, Ltd.)
+rows_sha256: fb4c7f183a6077caecc1f3aeafeb867d58ae312d0008e805aa792149dfbf9c22  (nearest_independent_source@30c23962013f)
 ```
 
-(Drug names shortened here; the command prints them in full.)
+(Shortened here: the command prints every node of the path in full, with each candidate's labeler.) On store v2 there are six candidate products of the same drug, at three independent factories (Fenwal International, Terumo BCT, Citra Labs), all at 3 hops.
 
 ### PROFILE and timings
 
@@ -147,35 +156,35 @@ rows_sha256: 62396fc96375805f50deb50ef37264616d8c994ffdb0075f4d44494f667497ce  (
 
 ```
 $ .venv/bin/python -m rxtwin.profile nearest_independent_source '{"ndc": "0942-0641", "avoid_event": "helene-2024"}' --today 2026-12-10
-PROFILE nearest_independent_source {"ndc": "0942-0641", "avoid_event": "helene-2024"}: 2 rows, 5.38 ms under PROFILE
+PROFILE nearest_independent_source {"ndc": "0942-0641", "avoid_event": "helene-2024"}: 6 rows, 6.00 ms under PROFILE
 operator                                        rows  own ms  details
-ProduceResults                                     2   0.141  16 item(s)
- Projection                                        2   0.044  7 item(s), ordered, limit
-  Unwind                                           2   0.004  AS f
-   Projection                                      1   0.019  7 item(s)
-    EagerAggregation                               1    0.02  7 item(s), keys: start, e, d, avoid_sites, avoid_regs, early, aggregation
-     Projection                                    2   0.071  12 item(s)
-      Optional(Expand)                             2   0.016  (s)-[:REGISTERED_BY]->(gs:Registrant), optional, strategy: Walker
-       Optional(Expand)                            2   0.037  (q)<-[:LABELS]-(lq:Labeler), optional, strategy: Walker
-        EagerAggregation                           2   0.057  9 item(s), keys: start, e, d, avoid_sites, avoid_regs, own_sites, q, s, aggregat
-         Projection                                2   0.017  10 item(s), ordered
-          Optional(Expand)                         2    0.17  path = (start)-[:IS]->(:Drug)-[:SUBSTITUTE*0..1]-(:Drug)<-[:IS]-(q:Product)-[m:M
-           CallSubquery                            1   0.869
-            CallSubquery                           1    0.55
-             Projection                            1   0.043  6 item(s)
-              CallSubquery                         1   0.026
-               CallSubquery                        1   0.131
+ProduceResults                                     6    0.21  16 item(s)
+ Projection                                        6   0.057  7 item(s), ordered, limit
+  Unwind                                           6   0.006  AS f
+   Projection                                      1   0.022  7 item(s)
+    EagerAggregation                               1    0.03  7 item(s), keys: start, e, d, avoid_sites, avoid_regs, early, aggregation
+     Projection                                    6   0.103  12 item(s)
+      Optional(Expand)                             6   0.027  (s)-[:REGISTERED_BY]->(gs:Registrant), optional, strategy: Walker
+       Optional(Expand)                            6   0.052  (q)<-[:LABELS]-(lq:Labeler), optional, strategy: Walker
+        EagerAggregation                           6   0.091  9 item(s), keys: start, e, d, avoid_sites, avoid_regs, own_sites, q, s, aggregat
+         Projection                                6   0.026  10 item(s), ordered
+          Optional(Expand)                         6   0.233  path = (start)-[:IS]->(:Drug)-[:SUBSTITUTE*0..1]-(:Drug)<-[:IS]-(q:Product)-[m:M
+           CallSubquery                            1   2.062
+            CallSubquery                           1   0.553
+             Projection                            1   0.038  6 item(s)
+              CallSubquery                         1   0.022
+               CallSubquery                        1   0.092
                 Projection                         1   0.004  3 item(s)
-                 Optional(NodeIndexSeek)           1   0.017  RANGE INDEX e:Event(id) WHERE id = $avoid_event, optional, strategy: Walker
-                  Optional(NodeByLabelSeek)        1   0.048  RANGE INDEX start:Product(id), optional, strategy: Walker
+                 Optional(NodeIndexSeek)           1   0.016  RANGE INDEX e:Event(id) WHERE id = $avoid_event, optional, strategy: Walker
+                  Optional(NodeByLabelSeek)        1   0.046  RANGE INDEX start:Product(id), optional, strategy: Walker
                    Projection                      1   0.013  1 item(s)
-                    EagerAggregation               1   0.021  1 item(s), aggregation
-                     Optional(NodeByLabelSeek)     1   0.159  RANGE INDEX x:Product(id), optional, WHERE filter, strategy: Walker
+                    EagerAggregation               1   0.018  1 item(s), aggregation
+                     Optional(NodeByLabelSeek)     1   0.136  RANGE INDEX x:Product(id), optional, WHERE filter, strategy: Walker
 notifications: EstimationMiss, UnknownPropertyKeyWarning x5
-50 runs through Tools.run: median 3.6 ms, p95 4.08 ms, max 4.45 ms
+50 runs through Tools.run: median 5.2 ms, p95 5.45 ms, max 5.51 ms
 ```
 
-Timings change from run to run; the CTO's rerun of the same command measured a 3.76 ms median. The first version of the `blocked` step (commit 077b25e) read every `MADE_AT` edge. Timed on the same store v1.1, plain runs, that version had a median of 11.01 ms for this call (50 runs) and 269 ms for `outage_impact` on Helene (10 runs); the current one, which seeks the avoided sites through the id index, 3.39 ms and 159 ms.
+Timings change from run to run (on store v1.1 the same call had a 3.6 ms median, 3.76 ms in the CTO's rerun). The first version of the `blocked` step (commit 077b25e) read every `MADE_AT` edge. Timed on store v1.1, plain runs, that version had a median of 11.01 ms for this call (50 runs) and 269 ms for `outage_impact` on Helene (10 runs); the current one, which seeks the avoided sites through the id index, 3.39 ms and 159 ms. On store v2, where 93 products name North Cove on the Helene date (14 on v1.1), `outage_impact` for Helene takes 1,113 ms median. Most of that (about 800 ms) is one `OPTIONAL MATCH` for the candidate's labeler, which the planner turns into a walk over every `LABELS` edge; binding the candidate product first brings it to 305 ms with the same rows_sha256 on both events. That change waits until the eval run ends, because rxtwin/templates.json is in the eval's frozen manifest.
 
 About the notifications. `UnknownPropertyKeyWarning` (five of them, for `gs`, `lq`, `path`, `q` and `s`) appears under `EXPLAIN` and `PROFILE` only; a plain run returns no notifications. These are keys of the map `f`, read as `f.q`, `f.s` and so on, not store properties: the planner cannot tell a map key from a property at plan time. They change nothing in the result. `EstimationMiss` says the planner's row estimate was ten times or more above the actual rows on one operator; it is a planner note, not an error.
 
@@ -242,15 +251,15 @@ claude mcp add --transport http rxtwin-cypher-http http://127.0.0.1:8766/ --head
 
 The judge page runs the same templates in Relate WASM in a module worker (`web/wasm/worker.js`, page API `web/wasm/rxtwin.js`: `init`, `runTool`, `whatIf`, `readCypher`). WASM cannot open a .rl file, so `python -m rxtwin export-json web/data/graph.json` (`make web-data`) writes the graph as build steps: one Cypher statement per batch of up to 2,000 rows, dates as ISO strings turned back into dates by the statement. Python rebuilds the same steps in memory, and a test checks the rebuild equals the store node for node and edge for edge. Once web/data/graph.json is committed (after store v2, team/DECISIONS.md), a test checks its `graph_sha256` equals a fresh export of store/rxtwin.rl and its embedded templates equal rxtwin/templates.json, so a store or template change without `make web-data` fails the tests.
 
-On store v1.1:
+On store v2:
 
 | Measure | Value | Command |
 | --- | --- | --- |
-| Export size | 6,879,709 bytes (763,985 gzipped) | `python -m rxtwin export-json OUT; gzip -9 -c OUT \| wc -c` |
-| Build steps | 40 | same |
-| Rebuild in headless Chrome (module worker) | 4,263 ms build, 149 ms download from localhost | `pytest tests/test_tools_real_store.py -s` (line `REAL_STORE_BROWSER`) |
-| Rebuild in Node | 4,454 ms | `node tests/wasm/run_tools.mjs OUT empty.json` |
-| Rebuild in Python, in memory | 2.9 s | `rebuild_in_memory(OUT)` |
+| Export size | 8,880,075 bytes (910,114 gzipped) | `python -m rxtwin export-json OUT; gzip -9 -c OUT \| wc -c` |
+| Build steps | 44 | same |
+| Rebuild in headless Chrome (module worker) | 4,753 ms build, 145 ms download from localhost | `pytest tests/test_tools_real_store.py -s` (line `REAL_STORE_BROWSER`) |
+| Rebuild in Node | 5,109 ms | `node tests/wasm/run_tools.mjs OUT empty.json` |
+| Rebuild in Python, in memory | 3.34 s | `rebuild_in_memory(OUT)` |
 
 **Parity.** tests/test_tools_wasm.py (fixture) and tests/test_tools_real_store.py (real store, 257 calls: every tool, both events, 2,000 pair checks) run each call in Python on the .rl file, in Node WASM and in a headless Chrome module worker, and require the same envelope and the same `rows_sha256`. They also check the what-if result equals the Python version and that the guard refuses the same statements.
 
@@ -267,8 +276,10 @@ On store v1.1:
 ```
 $ .venv/bin/python -m rxtwin whatif 059140764 --date 2024-09-26
 What if plant 059140764 went offline on 2024-09-26 (rolled back afterwards):
-14 products name it as a factory. 0 have no independent source.
+93 products name it as a factory. 23 have no independent source.
 ```
+
+In Node WASM on store v2 the what-if takes 2,620 ms, nearly all of it the `outage_impact` rerun (2,308 ms for the 93 products); see the pending speedup in section 4.
 
 ## 9. Agent features of the Relate CLI
 
