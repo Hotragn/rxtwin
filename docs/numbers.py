@@ -36,7 +36,8 @@ STORE = ROOT / "store" / "rxtwin.rl"
 CSV = ROOT / "data" / "csv"
 
 # Copy the scan reads for numbers: (file, how to read it).
-SCAN_FIXED = [("README.md", "md"), ("docs/limits_draft.md", "md"), ("docs/devpost_draft.md", "md"),
+# docs/limits_draft.md is merged into the README (a19e601) and no longer scanned.
+SCAN_FIXED = [("README.md", "md"), ("docs/devpost_draft.md", "md"),
               ("docs/site_copy.md", "md")]
 # Every page of the site is copy, wherever it lives under web/. Vendored code is not ours.
 SCAN_SKIP_DIRS = ("web/vendor/", "web/wasm/vendor/", "web/node_modules/")
