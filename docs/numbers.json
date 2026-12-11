@@ -3373,6 +3373,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "On December 10, 2026, the labels in force for 4,743 injectable and irrigation products name the plant that makes them."
         }
       ],
       "format": "comma"
@@ -3393,6 +3397,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "4,229 of those products (89.2%) are made at a plant that also makes products for another labeler."
         }
       ],
       "format": "comma"
@@ -3413,6 +3421,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "Of 414 plants named, 198 make products for two or more labelers."
         }
       ],
       "format": "int"
@@ -3433,6 +3445,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "Of 414 plants named, 198 make products for two or more labelers."
         }
       ],
       "format": "int"
@@ -3453,6 +3469,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers."
         }
       ]
     },
@@ -3472,6 +3492,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers."
         }
       ],
       "format": "int"
@@ -3492,6 +3516,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers."
         }
       ],
       "format": "int"
@@ -3512,6 +3540,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "Of the 57 drugs in the store that FDA lists as in shortage (openFDA's drug shortage file, December 9, 2026), 23 have two labelers sharing a plant."
         }
       ],
       "format": "int"
@@ -3552,6 +3584,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "Of the 57 drugs in the store that FDA lists as in shortage (openFDA's drug shortage file, December 9, 2026), 23 have two labelers sharing a plant."
         }
       ],
       "format": "int"
@@ -3572,6 +3608,10 @@
         {
           "file": "web/index.html",
           "live": true
+        },
+        {
+          "file": "README.md",
+          "text": "For 8 more, every label that names a plant names the same one"
         }
       ],
       "format": "int"
@@ -3592,6 +3632,125 @@
         {
           "file": "web/index.html",
           "live": true
+        }
+      ]
+    },
+    {
+      "id": "scale.on_date",
+      "value": "December 10, 2026",
+      "format": "longdate",
+      "what": "The date the scale numbers are counted on (the store's today, as in store/scale_json.py)",
+      "kind": "tool",
+      "tool": {
+        "name": "shared_plant_scale",
+        "args": {
+          "on_date": "2026-12-10"
+        },
+        "measure": "first:on_date"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "On December 10, 2026, the labels in force for 4,743 injectable and irrigation products name the plant that makes them."
+        }
+      ]
+    },
+    {
+      "id": "scale.on_date_iso",
+      "value": "2026-12-10",
+      "what": "The same date in the recompute command",
+      "kind": "tool",
+      "tool": {
+        "name": "shared_plant_scale",
+        "args": {
+          "on_date": "2026-12-10"
+        },
+        "measure": "first:on_date"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "`.venv/bin/python -m research.scale --on-date 2026-12-10`"
+        }
+      ]
+    },
+    {
+      "id": "scale.share_pct",
+      "value": "89.2",
+      "what": "4,229 as a share of 4,743, one decimal (research.scale share_pct)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-m",
+          "research.scale",
+          "--on-date",
+          "2026-12-10"
+        ],
+        "regex": "\"share_pct\": ([\\d.]+)"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "4,229 of those products (89.2%) are made at a plant that also makes products for another labeler."
+        }
+      ]
+    },
+    {
+      "id": "scale.drugs_two_or_more_labelers",
+      "value": "430",
+      "what": "Drugs whose products have two or more labelers (LABELS; any product of the drug, whether or not its label names a plant). Date: 2026-12-10. Also counted by research/scale.py and ingest/csv_counts.py.",
+      "kind": "tool",
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Of the 430 drugs sold by two or more labelers, 184 have two labelers whose labels name the same plant."
+        }
+      ],
+      "tool": {
+        "name": "shared_plant_scale",
+        "args": {
+          "on_date": "2026-12-10"
+        },
+        "measure": "first:drugs_two_or_more_labelers"
+      }
+    },
+    {
+      "id": "scale.drugs_shared_plant",
+      "value": "184",
+      "what": "Of those, drugs where products from two or more labelers have labels in force on 2026-12-10 naming the same plant. Also counted by research/scale.py and ingest/csv_counts.py.",
+      "kind": "tool",
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Of the 430 drugs sold by two or more labelers, 184 have two labelers whose labels name the same plant."
+        }
+      ],
+      "tool": {
+        "name": "shared_plant_scale",
+        "args": {
+          "on_date": "2026-12-10"
+        },
+        "measure": "first:drugs_shared_plant"
+      }
+    },
+    {
+      "id": "scale.shortage_snapshot_prose",
+      "value": "December 9, 2026",
+      "format": "longdate",
+      "what": "Date of openFDA's drug shortage file (last_updated), as prose",
+      "kind": "tool",
+      "tool": {
+        "name": "shared_plant_scale",
+        "args": {
+          "on_date": "2026-12-10"
+        },
+        "measure": "first:shortage_snapshot"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Of the 57 drugs in the store that FDA lists as in shortage (openFDA's drug shortage file, December 9, 2026), 23 have two labelers sharing a plant."
         }
       ]
     }
