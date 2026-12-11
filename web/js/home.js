@@ -1,0 +1,214 @@
+// The story page, /: the problem at scale, two real disruptions side by side, one search box,
+// then how it works, results and for judges. Every answer is a live call in this tab; the recorded
+// Fenwal answer (from the Python command line) shows first so the page never opens empty.
+// The long worked example lives on /case/ (main.js).
+
+import { connect, runTool } from './engine.js';
+import { h, rowsTable, VERDICTS } from './ui.js';
+import { optionalJson, site, siteHref } from './data.js';
+import { pathFigure, toChains } from './path-diagram.js';
+import { howAnswered } from './answer.js';
+import { mountPresets, resultCard, qaVerdict, qaHash, qaCall } from './presets.js';
+import { mountEvalSummary } from './eval-results.js';
+
+const $ = (sel) => document.querySelector(sel);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const fmtDay = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+// ---- Engine chip
+function progressText(msg) {
+  if (typeof msg === 'string') return msg;
+  if (msg?.stage === 'build') return `Building the graph in this tab, step ${msg.done} of ${msg.total}`;
+  return 'Starting Relate in this tab';
+}
+function engineChip(info, err) {
+  const chip = $('#engine-strip');
+  const text = $('#engine-text');
+  if (err) {
+    chip.dataset.mode = 'error';
+    text.textContent = `Relate did not start in this tab (${err.message}). The recorded answer below is from the command line.`;
+    return;
+  }
+  chip.dataset.mode = info.mode;
+  text.textContent = info.mode === 'live'
+    ? `Relate ${info.relate_version} running in this tab: ${Number(info.nodes).toLocaleString('en-US')} nodes, ${Number(info.relationships).toLocaleString('en-US')} relationships`
+    : 'Sample data (?engine=sample), not the real graph';
+}
+
+// The hash, the call and "How this was answered" for any result card: the proof, out of the way.
+const proof = (r) => [h('span', { hidden: true }, qaHash(r), qaCall(r)), howAnswered(r)];
+
+// ---- 1. The problem at scale (web/data/scale.json, written by make web-data)
+// Shape: { as_of, numbers: [{ value, label, definition }], tool?, args?, rows_sha256? }.
+async function mountScale(engineP) {
+  const data = await optionalJson('data/scale.json');
+  const items = data?.numbers ?? data?.items ?? [];
+  if (!items.length) return;
+  const fmt = (v) => (typeof v === 'number' ? v.toLocaleString('en-US') : String(v));
+  $('#scale-out').replaceChildren(...items.map((n) => h('div', { class: 'scale-item' },
+    h('dt', {}, n.label), h('dd', { class: 'scale-value' }, fmt(n.value)),
+    n.definition ? h('dd', { class: 'scale-def' }, n.definition) : '')));
+  const note = $('#scale-note');
+  note.textContent = data.as_of ? `Labels in force on ${fmtDay(data.as_of)}, from FDA labels and FDA's registration list.` : '';
+  $('#scale').hidden = false;
+  if (!data.tool) return;
+  try {
+    await engineP;
+    const r = await runTool(data.tool, data.args ?? {});
+    const same = data.rows_sha256 && r.rows_sha256 === data.rows_sha256;
+    note.append(' ', same ? 'Computed again in this tab just now: the same rows, the same hash.' : 'Computed again in this tab just now.');
+    note.after(h('div', { class: 'scale-how' }, ...proof(r)));
+  } catch { /* the template is not in this build yet: the file's numbers stand on their own */ }
+}
+
+// ---- 2. Two disruptions
+const EVENTS = {
+  nc: { exposure: { plant: '059140764', on_date: '2024-09-26' }, out: '#ev-nc-exposure', plantLine: '#ev-nc-plant' },
+  rm: { exposure: { plant: '093132819', on_date: '2023-07-19' }, out: '#ev-rm-exposure', plantLine: '#ev-rm-plant' },
+};
+
+async function mountExposure(ev) {
+  try {
+    const r = await runTool('plant_exposure', ev.exposure);
+    const labelers = new Map();
+    for (const row of r.rows) labelers.set(row.labeler, (labelers.get(row.labeler) ?? 0) + 1);
+    const site0 = r.rows[0];
+    if (site0) $(ev.plantLine).replaceChildren(`${String(site0.site_name).replace(/\.$/, '')}. DUNS `, h('code', {}, site0.site_duns));
+    const top = [...labelers].sort((a, b) => b[1] - a[1]);
+    $(ev.out).replaceChildren(
+      h('dl', { class: 'event-stats' },
+        h('div', {}, h('dt', {}, 'labels named this plant that day'), h('dd', {}, String(r.rows.length))),
+        h('div', {}, h('dt', {}, labelers.size === 1 ? 'labeler sold them' : 'labelers sold them'), h('dd', {}, String(labelers.size)))),
+      h('p', { class: 'event-labelers' }, top.map(([name, n]) => `${name} ${n}`).join(', '), '.'),
+      h('div', { class: 'event-proof', 'data-qa': 'result' }, ...proof(r)));
+  } catch (err) {
+    $(ev.out).replaceChildren(h('p', { class: 'unknown-note' }, `The count did not run in this tab: ${err.message}`));
+  }
+}
+
+// The buyer's check on each card: verdict, one sentence, the path. Fenwal shows its recorded answer first.
+function sentence(r) {
+  const row = r.rows?.[0];
+  if (r.tool === 'check_against_event' && r.verdict === 'SAME_PLANT') {
+    const site0 = r.rows.flatMap((x) => x.nodes ?? []).find((n) => n.label === 'Site');
+    return `Fenwal's label names ${site0?.name ?? 'the plant'} at DUNS ${site0?.key?.slice(1) ?? r.rows[0]?.site_duns ?? ''}, the plant the hurricane hit. The backup goes down with it.`;
+  }
+  if (r.tool === 'check_backup' && r.verdict === 'SAME_PLANT' && row) {
+    return `${row.current_labeler} and ${row.candidate_labeler} are different labelers, and both labels in force that day name the same plant.`;
+  }
+  return r.note ?? VERDICTS[r.verdict]?.says ?? '';
+}
+function verdictBlock(slot, r, { plant } = {}) {
+  const g = toChains(r);
+  // One path per card: the one through the plant that went down, so the two cards weigh the same.
+  const through = plant ? g.chains.filter((c) => c.nodes.some((n) => n.key === `S${plant}`)) : [];
+  if (through.length) g.chains = through.slice(0, 1);
+  const recorded = r._page?.mode === 'recorded';
+  slot.replaceChildren(
+    h('div', { class: 'verdict-line' }, qaVerdict(r.verdict, { big: true }), h('p', { class: 'event-says' }, sentence(r))),
+    g.chains.length ? pathFigure(g, { label: `Path: ${sentence(r)}` }) : '',
+    recorded ? h('p', { class: 'event-recorded', 'data-state': 'recorded' }, 'Recorded from the command line. Relate is starting in this tab to run it live.') : '',
+    ...proof(r));
+  if (!recorded) slot.dataset.state = 'live';
+}
+
+async function mountChecks(engineP) {
+  const nc = $('#hero-result');
+  const rm = $('#rm-result');
+  rm.dataset.qa = 'result';
+  const recP = fetch(site('data/recorded/north-cove.json'), { cache: 'no-cache' }).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+  recP.then((rec) => { if (rec?.rows && nc.dataset.state !== 'live') verdictBlock(nc, { ...rec, _page: { mode: 'recorded' } }); });
+  try { await engineP; } catch {
+    const wait = $('.event-recorded');
+    if (wait) wait.textContent = 'Recorded from the command line. Relate did not start in this tab, so it could not be checked live.';
+    rm.replaceChildren(h('p', { class: 'unknown-note' }, 'Relate did not start in this tab.'));
+    return;
+  }
+  const run = async (slot, tool, args, plant) => {
+    try { verdictBlock(slot, await runTool(tool, args), { plant }); } catch (err) { slot.replaceChildren(h('p', { class: 'unknown-note' }, `The check did not run: ${err.message}`)); }
+  };
+  await run(nc, 'check_against_event', { ndc: '0942-0641', event: 'helene-2024', on_date: '2024-09-26' });
+  run(rm, 'check_backup', { current_ndc: '62225-600', candidate_ndc: '82604-600', on_date: '2023-07-19' }, '093132819');
+  for (const ev of Object.values(EVENTS)) mountExposure(ev);
+}
+
+// ---- 3. One search box: products by name, labeler or NDC; plants by DUNS.
+function mountSearch(engineP) {
+  const form = $('#search-form');
+  const input = $('#q');
+  const list = $('#q-list');
+  const out = $('#preset-out');
+  let timer = null;
+  let seq = 0;
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+  const show = (r, title) => out.replaceChildren(resultCard(r, { title }));
+  const working = (what) => out.replaceChildren(h('p', { class: 'muted working' }, `Running ${what} in this tab...`));
+  const fail = (err) => out.replaceChildren(h('p', { class: 'unknown-note' }, err.message));
+
+  const plant = async (duns) => {
+    working('plant_exposure'); close();
+    try { await engineP; const r = await runTool('plant_exposure', { plant: duns }); show(r, `Labels in force today that name DUNS ${duns}`); } catch (e) { fail(e); }
+  };
+  const product = async (ndc, name) => {
+    working('who_makes'); close();
+    try {
+      await engineP;
+      const r = await runTool('who_makes', { ndc });
+      show(r, `${name ?? `NDC ${ndc}`}: the plants its label names today`);
+      out.querySelector('.preset-result')?.append(h('p', { class: 'preset-next' },
+        h('a', { href: siteHref('app/#check') }, 'Check a backup for it in the workspace'), '.'));
+    } catch (e) { fail(e); }
+  };
+  const suggest = async () => {
+    const q = input.value.trim();
+    const mine = ++seq;
+    if (q.length < 2 || /^\d{9}$/.test(q)) { close(); return; }
+    try {
+      await engineP;
+      const r = await runTool('find_product', { text: q, limit: 8 });
+      if (mine !== seq) return;
+      list.replaceChildren(...r.rows.map((row, i) => {
+        const li = h('li', { role: 'option', id: `q-opt-${i}`, tabindex: '-1', 'data-ndc': row.ndc },
+          h('span', { class: 'opt-name' }, row.name), h('span', { class: 'opt-meta' }, `${row.labeler}, NDC `, h('code', {}, row.ndc)));
+        li.addEventListener('click', () => { input.value = row.ndc; product(row.ndc, `${row.labeler}'s ${row.name}`); });
+        li.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); }
+          if (e.key === 'ArrowDown') { e.preventDefault(); li.nextElementSibling?.focus(); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling ?? input).focus(); }
+          if (e.key === 'Escape') { close(); input.focus(); }
+        });
+        return li;
+      }));
+      if (!r.rows.length) list.replaceChildren(h('li', { class: 'opt-none' }, 'No product matches. Try a shorter name, an NDC, or a 9-digit DUNS.'));
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    } catch { close(); }
+  };
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(suggest, 180); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && !list.hidden) { e.preventDefault(); list.querySelector('[role="option"]')?.focus(); }
+    if (e.key === 'Escape') close();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    const digits = q.replace(/\D/g, '');
+    if (/^\d{9}$/.test(q.replace(/[\s-]/g, ''))) return plant(digits);
+    if (/^[\d\s-]+$/.test(q) && digits.length >= 8) return product(q.replace(/\s/g, ''));
+    const first = list.querySelector('[role="option"]');
+    if (first) first.click();
+    else if (q) suggest();
+  });
+}
+
+async function boot() {
+  const engineP = connect({ onProgress: (msg) => { $('#engine-text').textContent = progressText(msg); } });
+  engineP.then((info) => engineChip(info), (err) => engineChip(null, err));
+  mountScale(engineP);
+  mountChecks(engineP);
+  mountSearch(engineP);
+  mountPresets($('#presets'), $('#preset-out'), { ready: engineP });
+  mountEvalSummary($('#results-out'));
+}
+
+boot();

@@ -249,3 +249,40 @@ export async function mountEvalResults(root, { compact = false } = {}) {
   root.replaceChildren(...out);
   return r;
 }
+
+// The story page's short version: the three scores, the pre-registered words, where the gap is,
+// and the v2 line when it exists. Every number comes from results.json.
+export async function mountEvalSummary(root) {
+  const r = await optionalJson('data/results.json');
+  if (!r) {
+    root.replaceChildren(h('p', { class: 'muted' }, 'The results appear here when the frozen run is scored.'));
+    return null;
+  }
+  const arms = cleanArms(r);
+  const comps = cleanComps(r);
+  const out = [];
+  if (arms.length) {
+    out.push(h('dl', { class: 'score-row' }, ...arms.map((a) => h('div', { class: 'score' },
+      h('dt', {}, short(a.name)),
+      h('dd', { class: 'score-value' }, `${a.correct}`, h('span', { class: 'score-of' }, ` of ${a.n}`)),
+      Number.isFinite(a.wilson_lo) ? h('dd', { class: 'score-ci' }, `95% interval ${pct(a.wilson_lo)} to ${pct(a.wilson_hi)}`) : ''))));
+  }
+  out.push(wordsLine(comps));
+  // Where the gap is: the pattern with the widest distance between the best and the worst agent.
+  const pats = (r.patterns ?? []).filter((p) => arms.every((a) => Number.isFinite(p[a.id])));
+  if (arms.length > 1 && pats.length) {
+    const spread = (p) => Math.max(...arms.map((a) => p[a.id])) - Math.min(...arms.map((a) => p[a.id]));
+    const p = [...pats].sort((x, y) => spread(y) - spread(x))[0];
+    if (spread(p) > 0) {
+      out.push(h('p', { class: 'res-gap' }, `The widest gap is on ${String(p.name ?? p.id).replace(/^./, (c) => c.toLowerCase())}: `,
+        arms.map((a) => `${short(a.name)} ${p[a.id]} of ${p.n}`).join(', '), '.'));
+    }
+  }
+  const v2 = v2Parts(r);
+  if (v2?.heldout) {
+    out.push(h('p', { class: 'res-v2' }, h('strong', {}, 'v2, on new held-out questions: '), v2.heldout.headline ?? v2.heldout.summary ?? ''));
+  }
+  out.push(h('p', { class: 'screen-more' }, h('a', { href: new URL('../eval/', import.meta.url).href }, 'Every interval, the decision rule and the recorded runs'), '.'));
+  root.replaceChildren(...out);
+  return r;
+}

@@ -9,7 +9,7 @@ import { mountBench } from './bench.js';
 import { mountCantLose, mountBackupList, mountOffline } from './buyer.js';
 import { mountJudges } from './results.js';
 import { mountEvalResults } from './eval-results.js';
-import { has, optionalJson } from './data.js';
+import { has, optionalJson, site } from './data.js';
 import { howAnswered } from './answer.js';
 import { mountPresets, qaVerdict, qaHash, qaCall } from './presets.js';
 
@@ -18,7 +18,7 @@ const params = new URLSearchParams(location.search);
 const caseId = ['north-cove', 'rocky-mount'].includes(params.get('case')) ? params.get('case') : 'north-cove';
 
 async function getJson(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
+  const res = await fetch(site(url), { cache: 'no-cache' });
   if (!res.ok) return null;
   return res.json();
 }
@@ -73,7 +73,7 @@ function renderCaseText(c) {
 function showImage(im) {
   const img = $('#label-img');
   if (!img.src.endsWith(im.src)) {
-    img.src = im.src;
+    img.src = site(im.src);
     img.width = im.width;
     img.height = im.height;
   }

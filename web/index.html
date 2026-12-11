@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RxTwin: different company, same plant</title>
-<meta name="description" content="A backup-source check for a hospital buyer's agent. One Relate graph of FDA labels, the plants they name and FDA's registration list, running in your browser.">
+<meta name="description" content="Many backup drugs come from a different company but the same plant. RxTwin checks FDA labels and FDA's registration list for it, live in your browser on one Relate graph.">
 <meta name="color-scheme" content="light">
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/fenwal-acda-1000ml-label-v6.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/home.js"></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="masthead">
@@ -32,219 +31,163 @@
       </ul>
     </nav>
   </div>
-  <nav class="page-sections" aria-label="On this page">
-    <ul>
-      <li><a href="#case">The case</a></li>
-      <li><a href="#try">Run a check</a></li>
-      <li><a href="#run">The agent run</a></li>
-      <li><a href="#three">Agent answers</a></li>
-      <li><a href="#buyer">Buyer tools</a></li>
-      <li><a href="#rocky-mount">Rocky Mount</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="#judges">Judging table</a></li>
-    </ul>
-  </nav>
-  <p class="engine-strip" id="engine-strip" role="status" aria-live="polite" data-qa="engine" data-mode="loading">
-    <span class="engine-dot" aria-hidden="true"></span>
-    <span id="engine-text">Loading Relate in this tab...</span>
-  </p>
 </header>
 
 <main id="main">
 
-<!-- 1. The case -->
-<section class="sec sec-hero" id="case" aria-labelledby="case-title">
-  <div class="gauge" aria-hidden="true"><span>1</span></div>
-  <div class="hero-grid">
-    <figure class="specimen" id="specimen">
-      <div class="label-tabs" id="label-tabs" role="group" aria-label="Label version" hidden></div>
-      <div class="specimen-frame">
-        <img id="label-img" src="img/fenwal-acda-1000ml-label-v6.jpg" width="455" height="751" fetchpriority="high"
-          alt="The Fenwal ACD-A 1000 mL bag label, version 6. Near the top, CODE 4B7891X and NDC 0942-0641-04, then the Fenwal logo. Near the bottom, in small type: Manufactured by: Baxter Healthcare Corporation Deerfield, IL 60015 USA. Below it: Manufactured for: Fenwal, Inc., Lake Zurich, IL.">
-        <svg class="marks" id="label-marks" viewBox="0 0 455 751" aria-hidden="true" focusable="false"></svg>
-      </div>
-      <figcaption>
-        <span id="label-caption">The 1000 mL bag's label, version 6 of set id ab19b011: effective February 11, 2022, published on DailyMed February 14, 2022, replaced by version 7 in Nov 2025. From the DailyMed archive for that version, fetched December 10, 2026.</span>
-        <a id="label-source" href="https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&amp;type=zip&amp;version=6" target="_blank" rel="noopener">Open on DailyMed</a>
-      </figcaption>
-    </figure>
+<!-- 1. The problem, at scale -->
+<section class="screen hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-split">
+    <div class="hero-copy">
+  <h1 class="display" id="hero-title"><span>Different company.</span> <span>Same plant.</span></h1>
+  <p class="hero-lede" id="what">RxTwin checks whether a backup drug is made in the same plant as the one it would replace, for a hospital buyer, or the buyer's AI agent, picking a backup during a shortage.</p>
+  <p class="hero-sub">A backup from a different company can still come from the same plant. When the two labels name the same plant, one flood or tornado takes out both. RxTwin reads FDA's labels and FDA's registration list as one graph and checks this for any drug.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#check">Check a drug or a plant</a>
+    <a class="btn-text" href="app/">Open the workspace <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="engine-chip" id="engine-strip" role="status" aria-live="polite" data-qa="engine" data-mode="loading">
+    <span class="engine-dot" aria-hidden="true"></span>
+    <span id="engine-text">Starting Relate in this tab</span>
+  </p>
+    </div>
+  <figure class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 480 380" focusable="false">
+      <g class="ha-card">
+        <rect x="8" y="24" width="208" height="132" rx="12"/>
+        <text x="28" y="56" class="ha-kicker">Labeler A</text>
+        <rect x="28" y="70" width="150" height="8" rx="4" class="ha-bar"/>
+        <rect x="28" y="88" width="118" height="8" rx="4" class="ha-bar"/>
+        <text x="36" y="132" class="ha-made">Made at plant 1</text>
+        <path class="ha-loop" d="M30 117c40-6 118-7 150 1 14 4 12 14-6 18-38 7-122 7-148 0-14-4-12-13 2-17"/>
+      </g>
+      <g class="ha-card">
+        <rect x="8" y="224" width="208" height="132" rx="12"/>
+        <text x="28" y="256" class="ha-kicker">Labeler B</text>
+        <rect x="28" y="270" width="136" height="8" rx="4" class="ha-bar"/>
+        <rect x="28" y="288" width="160" height="8" rx="4" class="ha-bar"/>
+        <text x="36" y="332" class="ha-made">Made at plant 1</text>
+        <path class="ha-loop" d="M30 317c40-6 118-7 150 1 14 4 12 14-6 18-38 7-122 7-148 0-14-4-12-13 2-17"/>
+      </g>
+      <path class="ha-edge" d="M216 128C290 128 290 190 336 190"/>
+      <path class="ha-edge" d="M216 328C290 328 290 190 336 190"/>
+      <g class="ha-plant">
+        <rect x="336" y="132" width="136" height="116" rx="12"/>
+        <path class="ha-roof" d="M360 214v-30l18 12v-12l18 12v-12l18 12v-24h14v42z"/>
+        <text x="360" y="236" class="ha-kicker">One plant</text>
+      </g>
+    </svg>
+  </figure>
+  </div>
+  <div class="scale" id="scale" hidden>
+    <dl class="scale-grid" id="scale-out"></dl>
+    <p class="scale-note" id="scale-note"></p>
+  </div>
+</section>
 
-    <div class="hero-text">
-      <p class="kicker" id="case-kicker">Fenwal ACD-A, NDC 0942-0641</p>
-      <h1 id="case-title">Different company. Same plant.</h1>
-      <p class="what" id="what">RxTwin checks whether a backup drug is made in the same plant as the one it would replace, for a hospital buyer, or the buyer's AI agent, picking a backup during a shortage.</p>
-      <div class="lede" id="case-lede">
-        <p>When Hurricane Helene flooded Baxter's North Cove plant in late September 2024, this was the label on Fenwal's 1000 mL ACD-A bag. A buyer could read that Baxter made it, but not which plant. The printed line names the company and a Deerfield, Illinois address.</p>
-        <p>The 500 mL bag sold under the same NDC printed the Marion address.</p>
+<!-- 2. Two real disruptions -->
+<section class="screen" id="disruptions" aria-labelledby="disruptions-title">
+  <header class="screen-head">
+    <h2 id="disruptions-title">Two real plant disruptions, the same pattern</h2>
+    <p>Each card asks the graph two things about the day the plant went down: which labels named that plant, and what a buyer's backup check would have said. Both run live in this tab.</p>
+  </header>
+  <div class="events">
+    <article class="event card" id="event-north-cove" aria-labelledby="ev-nc-title">
+      <p class="event-when">September 26, 2024</p>
+      <h3 id="ev-nc-title">Hurricane Helene floods Baxter's North Cove plant</h3>
+      <p class="event-plant" id="ev-nc-plant">Marion, North Carolina. DUNS <code>059140764</code></p>
+      <div class="event-exposure" id="ev-nc-exposure"><p class="muted">Counting labels in this tab...</p></div>
+      <div class="event-check">
+        <p class="event-q">A buyer checks Fenwal's ACD-A, NDC <code>0942-0641</code>, as a backup that day.</p>
+        <div id="hero-result" class="event-result" data-qa="result"><p class="muted">Running the check...</p></div>
       </div>
+      <p class="event-more"><a href="case/">The Fenwal label, step by step</a></p>
+    </article>
+    <article class="event card" id="event-rocky-mount" aria-labelledby="ev-rm-title">
+      <p class="event-when">July 19, 2023</p>
+      <h3 id="ev-rm-title">A tornado hits Pfizer's Rocky Mount plant</h3>
+      <p class="event-plant" id="ev-rm-plant">Rocky Mount, North Carolina. DUNS <code>093132819</code></p>
+      <div class="event-exposure" id="ev-rm-exposure"><p class="muted">Counting labels in this tab...</p></div>
+      <div class="event-check">
+        <p class="event-q">A buyer checks Rayner's Omidria, NDC <code>82604-600</code>, as a backup for Omeros' <code>62225-600</code> that day.</p>
+        <div id="rm-result" class="event-result"><p class="muted">Running the check...</p></div>
+      </div>
+      <p class="event-more"><a href="case/?case=rocky-mount">Rocky Mount, step by step</a></p>
+    </article>
+  </div>
+</section>
 
-      <div class="verdict-panel" id="hero-verdict" aria-live="polite">
-        <p class="panel-q"><span class="panel-label">Asked of the graph</span> <span id="case-question">Baxter's North Cove plant is down after Hurricane Helene. Is Fenwal's ACD-A, NDC 0942-0641, a safe backup?</span></p>
-        <div id="hero-result" class="hero-result" data-qa="result"><p class="muted">Running the check in your browser...</p></div>
-      </div>
-      <div class="hero-context" id="case-context">
-        <p>On October 18, 2024, Fresenius Kabi Canada told its customers that its ACD-A 1000 mL "is manufactured at the Baxter North Cove facility", and gave October 21 as the estimated stockout date. Its product code is C4B7891X; the US 1000 mL label prints CODE 4B7891X. That corroborates the link. It does not prove the two are the same product.</p>
-      </div>
-      <p class="history" id="case-history">Fenwal was Baxter's blood business until 2007, and Fresenius Kabi has owned it since 2012. The point is not who owns the brand. It is which plant fills the bag, and that the 1000 mL bag's print did not say.</p>
+<!-- 3. Check any drug or plant -->
+<section class="screen" id="check" aria-labelledby="check-title">
+  <header class="screen-head">
+    <h2 id="check-title">Check any drug or plant</h2>
+    <p>Type a drug name, a labeler, an NDC or a plant's 9-digit DUNS number. For a product you get the plants its label names. For a plant you get every label that names it.</p>
+  </header>
+  <div class="card search" id="search">
+    <form class="search-form" id="search-form" role="search">
+      <label for="q" class="sr-only">Drug name, labeler, NDC or plant DUNS</label>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Heparin, 0942-0641 or 093132819" aria-describedby="q-hint" aria-controls="q-list" aria-expanded="false">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <p class="search-hint" id="q-hint">Suggestions appear as you type. Press Enter to check a DUNS or an NDC as typed.</p>
+    <ul class="search-list" id="q-list" role="listbox" aria-label="Matching products" hidden></ul>
+    <div class="presets-row">
+      <p class="presets-label" id="presets-label">Or try one</p>
+      <div class="presets" id="presets" role="group" aria-labelledby="presets-label"></div>
     </div>
   </div>
-  <div class="story" id="case-story">
-    <article class="story-card" id="case-reveal" hidden>
-      <p class="story-step" aria-hidden="true">A</p>
-      <h2 class="story-title" id="reveal-title"></h2>
-      <p id="reveal-text"></p>
-      <div class="story-live" id="reveal-live"></div>
-      <p class="story-ext" id="reveal-decrs"></p>
-    </article>
-    <article class="story-card" id="case-changed" hidden>
-      <p class="story-step" aria-hidden="true">B</p>
-      <h2 class="story-title" id="changed-title"></h2>
-      <p id="changed-text"></p>
-      <div class="story-live" id="changed-live"></div>
-    </article>
-  </div>
-  <div class="hero-path" id="hero-path"></div>
-  <section class="pair" id="case-pair" aria-labelledby="pair-title" hidden>
-    <h2 class="story-title" id="pair-title"></h2>
-    <p class="pair-text" id="pair-text"></p>
-    <div id="pair-out"><p class="muted">Running the check in your browser...</p></div>
-  </section>
-  <div class="sources-inline" id="case-sources"></div>
+  <div class="check-out" id="preset-out" aria-live="polite"></div>
+  <p class="screen-more">Whole lists, plants you can't lose and taking a plant offline are in <a href="app/">the workspace</a>.</p>
 </section>
 
-<!-- 2. Run a check -->
-<section class="sec sec-check" id="try" aria-labelledby="try-title">
-  <div class="gauge" aria-hidden="true"><span>2</span></div>
-  <header class="sec-head">
-    <h2 id="try-title">Run a check</h2>
-    <p class="sec-sub">Each button runs a real check on the graph in this tab, with no key and no server. These are the same typed tools an agent calls.</p>
+<!-- 4. How it works, results, for judges -->
+<section class="screen" id="how" aria-labelledby="how-title">
+  <header class="screen-head">
+    <h2 id="how-title">How it works</h2>
   </header>
-  <div class="presets" id="presets" role="group" aria-label="Preset checks"></div>
-  <div class="preset-out" id="preset-out" aria-live="polite"></div>
-  <h3 class="mini-head" id="own-title">Or check your own</h3>
-  <p class="sec-sub">Type a drug name, a labeler or an NDC, pick a tool and run it.</p>
-  <div class="bench" id="bench"></div>
+  <ol class="steps">
+    <li><h3>The label in force</h3><p>Every FDA drug label names the company that sells the product. Many also name the plant that makes it.</p></li>
+    <li><h3>The plant it names</h3><p>That plant is matched to FDA's registration list by its DUNS number.</p></li>
+    <li><h3>The firm that registered it</h3><p>Two products share a source when their labels name the same plant, or plants registered by the same firm.</p></li>
+  </ol>
+  <p class="screen-more">One Relate 1.6.0 graph holds all three, and the same typed queries run in this tab, the command line, the API and an agent's tools. <a href="docs/">How it works, in full</a>.</p>
 </section>
 
-<!-- 3. The recorded run -->
-<section class="sec" id="run" aria-labelledby="run-title">
-  <div class="gauge" aria-hidden="true"><span>3</span></div>
-  <header class="sec-head">
-    <h2 id="run-title">The agent run, checked again in your browser</h2>
-    <p class="sec-sub">The agent's words are a recording. Each tool call it made runs again now, in this tab, on Relate compiled to WebAssembly. The page hashes the rows it gets back and compares them with the hash saved in the recording.</p>
-  </header>
-  <div class="tape" id="tape">
-    <div class="tape-meta" id="tape-meta"></div>
-    <div class="tape-controls" id="tape-controls"></div>
-    <ol class="tape-steps" id="tape-steps"></ol>
-  </div>
-</section>
-
-<!-- 4. Three agents -->
-<section class="sec" id="three" aria-labelledby="three-title">
-  <div class="gauge" aria-hidden="true"><span>4</span></div>
-  <header class="sec-head">
-    <h2 id="three-title">The same question, three agents</h2>
-    <p class="sec-sub">Same model, same question. One has no tools. One writes pandas and DuckDB code over the same tables the graph is built from. One calls the typed Relate tools.</p>
-  </header>
-  <div class="arms" id="arms"></div>
-</section>
-
-<!-- 5. Buyer tools -->
-<section class="sec" id="buyer" aria-labelledby="buyer-title">
-  <div class="gauge" aria-hidden="true"><span>5</span></div>
-  <header class="sec-head">
-    <h2 id="buyer-title">For the buyer: before the plant goes down</h2>
-    <p class="sec-sub">Three checks a hospital pharmacy buyer can run on a quiet day, so the backup plan holds on a bad one.</p>
-  </header>
-
-  <div class="sub" id="cant-lose" aria-labelledby="cant-lose-title">
-    <h3 id="cant-lose-title">Plants you can't lose</h3>
-    <p>Drugs where every label in force that names a plant names the same one. If that plant stops, every product whose label names it stops too. Products whose label names no plant are counted apart, because the label does not say where they come from.</p>
-    <div id="cant-lose-out"><p class="muted">Loading...</p></div>
-  </div>
-
-  <div class="sub" id="backup-list" aria-labelledby="backup-list-title">
-    <h3 id="backup-list-title">Check your backup list</h3>
-    <p>Paste your list of current products and the backups you plan to switch to, one pair per line, or load a CSV file. Each pair gets a verdict and the path behind it.</p>
-    <div id="backup-list-ui"></div>
-  </div>
-
-  <div class="sub" id="offline" aria-labelledby="offline-title">
-    <h3 id="offline-title">Take a plant offline</h3>
-    <p>Mark a plant as down. The page opens a transaction in the graph, adds the outage, reruns the checks and shows what breaks. Then it rolls the transaction back and runs the checks again, so you can see the outage is gone.</p>
-    <div id="offline-ui"></div>
-  </div>
-</section>
-
-<!-- 6. Rocky Mount -->
-<section class="sec" id="rocky-mount" aria-labelledby="rm-title">
-  <div class="gauge" aria-hidden="true"><span>6</span></div>
-  <header class="sec-head">
-    <h2 id="rm-title">The second plant: Rocky Mount</h2>
-    <p class="sec-sub" id="rm-sub"></p>
-  </header>
-  <div id="rm-out"><p class="muted">Loading...</p></div>
-  <p><a class="btn-quiet" href="?case=rocky-mount#case">Open the page on Rocky Mount</a></p>
-</section>
-
-<!-- 7. Results -->
-<section class="sec" id="results" aria-labelledby="results-title">
-  <div class="gauge" aria-hidden="true"><span>7</span></div>
-  <header class="sec-head">
+<section class="screen" id="results" aria-labelledby="results-title">
+  <header class="screen-head">
     <h2 id="results-title">Results</h2>
-    <p class="sec-sub">The three agents on a frozen question set, written down and hashed before any agent ran. Whatever it shows is what we publish.</p>
+    <p>One model answered a frozen set of questions three ways. The questions, keys and decision rule were written down and hashed before any agent ran.</p>
   </header>
-  <div id="results-out"></div>
+  <div id="results-out"><p class="muted">Loading the results...</p></div>
 </section>
 
-<!-- 8. Judges -->
-<section class="sec" id="judges" aria-labelledby="judges-title">
-  <div class="gauge" aria-hidden="true"><span>8</span></div>
-  <header class="sec-head">
+<section class="screen" id="judges" aria-labelledby="judges-title">
+  <header class="screen-head">
     <h2 id="judges-title">For judges</h2>
-    <p class="sec-sub">Each judging criterion, the number that answers it, where to click and the command to rerun it. The full table is on <a href="judges/">the judges page</a>.</p>
   </header>
-  <div id="judges-out"></div>
+  <ul class="judge-links">
+    <li><a href="app/"><span class="jl-title">Try it</span><span class="jl-sub">The workspace, live in your browser with no key</span></a></li>
+    <li><a href="eval/"><span class="jl-title">Check the numbers</span><span class="jl-sub">The pre-registered eval, every interval and run</span></a></li>
+    <li><a href="judges/"><span class="jl-title">Rerun it</span><span class="jl-sub">Each criterion, where to click and the command</span></a></li>
+  </ul>
 </section>
 
 </main>
 
-<footer class="colophon">
-  <div class="colophon-inner">
-    <div>
-      <h2 class="small-head">What this does not say</h2>
-      <ul class="plain">
-        <li>A label names the plant that makes the finished product. It rarely names where the active ingredient comes from, so the tools do not judge that.</li>
-        <li>Labels that name no plant come back as <code>UNKNOWN</code>, in amber, with the reason.</li>
-        <li>The verdicts are a join we made of FDA labels and FDA registrations. Only the letters are outside checks.</li>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p class="site-foot-mark">RxTwin. Different company. Same plant.</p>
+    <nav aria-label="Site, again">
+      <ul>
+        <li><a href="./" aria-current="page">The story</a></li>
+        <li><a href="app/">Workspace</a></li>
+        <li><a href="eval/">Three agents</a></li>
+        <li><a href="docs/">How it works</a></li>
+        <li><a href="judges/">For judges</a></li>
       </ul>
-    </div>
-    <div>
-      <h2 class="small-head">Credits</h2>
-      <ul class="plain">
-        <li>ProPublica's Rx Inspector matched more than 39,250 generic drug products to a plant, using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site (<a href="https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology">methodology</a>).</li>
-        <li>Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages.</li>
-        <li>Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares.</li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="small-head">Data and code</h2>
-      <ul class="plain">
-        <li>FDA labels from DailyMed and openFDA, FDA establishment registrations. Sources and fetch dates are in <code>data/SOURCES.md</code> in the repository.</li>
-        <li>Type: Public Sans and IBM Plex Mono, both under the SIL Open Font License.</li>
-        <li id="build-info"></li>
-      </ul>
-    </div>
+    </nav>
+    <p class="site-foot-note">FDA labels from DailyMed and openFDA, and FDA's establishment registration list, in one Relate 1.6.0 graph. A label names the plant that makes the finished product, rarely where the active ingredient comes from. Labels that name no plant come back as <code>UNKNOWN</code>. Type: Public Sans and IBM Plex Mono (SIL Open Font License).</p>
   </div>
 </footer>
-
-<dialog id="drawer" class="drawer" aria-labelledby="drawer-title" closedby="any">
-  <div class="drawer-head">
-    <h1 id="drawer-title" class="drawer-title">Details</h1>
-    <form method="dialog"><button class="btn-quiet" value="close">Close</button></form>
-  </div>
-  <div id="drawer-body"></div>
-</dialog>
 </body>
 </html>

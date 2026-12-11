@@ -6,6 +6,7 @@ import { runTool, liveHashOf } from './engine.js';
 import { h, verdictChip, hashBadge, hashStateFor, rowsTable, VERDICTS } from './ui.js';
 import { pathFigure, toChains } from './path-diagram.js';
 import { howAnswered } from './answer.js';
+import { siteHref } from './data.js';
 
 export const PRESETS = [
   {
@@ -89,7 +90,7 @@ export function resultCard(result, { title, preset } = {}) {
   parts.push(howAnswered(result));
   if (preset) {
     parts.push(h('p', { class: 'preset-next' },
-      h('a', { href: `app/?preset=${encodeURIComponent(preset)}#check` }, 'Open this answer in the graph explorer'),
+      h('a', { href: siteHref(`app/?preset=${encodeURIComponent(preset)}#check`) }, 'Open this answer in the graph explorer'),
       ', where you can expand any node and move the date.'));
   }
   return h('article', { class: 'preset-result', 'data-qa': 'result', 'aria-label': title ? `Result: ${title}` : `Result of ${result.tool}` }, ...parts);

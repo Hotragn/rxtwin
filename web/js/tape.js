@@ -17,7 +17,7 @@ function paragraphs(text) {
 }
 
 export async function loadTape(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
+  const res = await fetch(new URL(url, new URL('../', import.meta.url)), { cache: 'no-cache' });
   if (!res.ok) return null;
   return res.json();
 }
