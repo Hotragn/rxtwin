@@ -1,0 +1,385 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 0409-9094 (Hospira, Inc.). On 2024-09-26, name the nearest independent source for 0409-9094, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:11:45+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1938,
+    "output_tokens": 1533,
+    "reasoning_tokens_in_output": 1354,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.48,
+   "calls": [
+    {
+     "id": "7eed0eb86",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+     }
+    },
+    {
+     "id": "97745c498",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+    },
+    "rows": [
+     "                 id                                                    name        date\n0       helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n1  rocky-mount-2023       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19\n          id              name           generic                                 setid                         route          dosage_form marketing_category  labeler_id       drug_id\n0  0409-9094  Fentanyl Citrate  FENTANYL CITRATE  bfa8018a-4cbc-434b-e09e-782872b0340a  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION                NDA  L141588017  FENTANYL|INJ\n            id       duns                                               name  masked\n0   R001213487  001213487                 Avantor Performance Materials, LLC   False\n1   R001213784  001213784                                 Siegfried USA, LLC   False\n2   R001910777  001910777                       The Johns Hopkins University   False\n3   R002033710  002033710                              American Regent, Inc.   False\n4   R002147023  002147023               Novartis Pharmaceuticals Corporation   False\n5   R002330983  002330983                 West Pharmaceutical Services, Inc.   False\n6   R002346625  002346625                      Sharp Packaging Services, LLC   False\n7   R005083209  005083209                      Baxter Healthcare Corporation   False\n8   R005593490  005593490             Grand River Aseptic Manufacturing Inc.   False\n9   R006421325  006421325                              Eli Lilly and Company   False\n10  R006453670  006453670         Labcorp Early Development Laboratories Inc   False\n11  R007922888  007922888                       Oakwood Laboratories, L.L.C.   False\n12  R008018525  008018525                            Alcon Laboratories, Inc   False\n13  R010632300  010632300                        NuCare Pharmaceuticals,Inc.   False\n14  R010861487  010861487                              Kreitchman PET Center   False\n15  R012177531  012177531                                  Novo Nordisk Inc.   False\n16  R014167995  014167995                 Pace Analytical Life Sciences, LLC   False\n17  R015223951  015223951                             PETNET Solutions, Inc.   False\n18  R016448669  016448669                                       Medefil, LLC   False\n19  R016568851  016568851  The University of Texas MD Anderson Cancer Center   False\n"
+    ],
+    "rows_sha256": "20ce539492624aea2f63f364f02da8e16da257dc6f1068f05110d86ef9bff770"
+   },
+   "ms": 34.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+    },
+    "rows": [
+     "     c\n0  534\n           id           name       duns\n0  L141588017  Hospira, Inc.  141588017\n"
+    ],
+    "rows_sha256": "d597de5bef35a7453bfd4a71db810564abc552038685f2e87670a7f7c719208b"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3363,
+    "output_tokens": 440,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.64,
+   "calls": [
+    {
+     "id": "8a4a1a511",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "  product_id              name       duns           site registrant_id         name_1  version   from_date     to_date                                   ops\n0  0409-9094  Fentanyl Citrate  093132819  Hospira, Inc.    R141588017  Hospira, Inc.       29  2023-12-25  2024-11-25  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "e2f65e6fc774fa9b0975ee5579b8598bbb3a3d4ed109e62a7c418fdf34d7afff",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ywsncg1s/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_ywsncg1s/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 13, in <module>\n  File \"<cell>\", line 2, in <lambda>\n_duckdb.BinderException: Binder Error: Values list \"r\" does not have a column named \"rname\"\n"
+   },
+   "ms": 31.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4454,
+    "output_tokens": 195,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.67,
+   "calls": [
+    {
+     "id": "0f632cc61",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT e.id AS event, eh.from_date, s.duns, s.name AS site, s.registrant_id, r.name AS rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT e.id AS event, eh.from_date, s.duns, s.name AS site, s.registrant_id, r.name AS rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT e.id AS event, eh.from_date, s.duns, s.name AS site, s.registrant_id, r.name AS rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "         event   from_date       duns                           site registrant_id                          rname\n0  helene-2024  2024-09-26  059140764  Baxter Healthcare Corporation    R005083209  Baxter Healthcare Corporation\n"
+    ],
+    "rows_sha256": "e6653093dcea31995353666259071f0100b88705ed0aae06b878123114a6ef2e"
+   },
+   "ms": 6.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nP = 0409-9094's only factory on 2024-09-26: DUNS 093132819 (Hospira, Inc.), registrant R141588017. The event struck 059140764 (Baxter), the registrant is R005083209. Alright, let's check the products of the same drug (FENTANYL|INJ) that have alternative sources.\n\n",
+   "usage": {
+    "input_tokens": 4881,
+    "output_tokens": 662,
+    "reasoning_tokens_in_output": 430,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.73,
+   "calls": [
+    {
+     "id": "5959a9d16",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# All products of drug FENTANYL|INJ\nprint(q(\"\"\"\nSELECT p.id, p.name, p.setid, l.name labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# All products of drug FENTANYL|INJ\nprint(q(\"\"\"\nSELECT p.id, p.name, p.setid, l.name labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# All products of drug FENTANYL|INJ\nprint(q(\"\"\"\nSELECT p.id, p.name, p.setid, l.name labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "           id              name                                 setid                         labeler\n0   0409-9093  FENTANYL CITRATE  1ed25b2c-334e-4021-ada1-3396f07630dc                   Hospira, Inc.\n1   0409-9094  Fentanyl Citrate  bfa8018a-4cbc-434b-e09e-782872b0340a                   Hospira, Inc.\n2   0641-6027  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n3   0641-6028  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n4   0641-6029  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n5   0641-6030  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n6   0641-6247  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n7   0641-6248  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e  Hikma Pharmaceuticals USA Inc.\n8   0641-6289  Fentanyl Citrate  c5fcdcbd-1dd1-4ebf-aa0d-edfe845414b7  Hikma Pharmaceuticals USA Inc.\n9   0641-6290  Fentanyl Citrate  c5fcdcbd-1dd1-4ebf-aa0d-edfe845414b7  Hikma Pharmaceuticals USA Inc.\n10  63323-806  Fentanyl Citrate  38d0c14a-a0c1-44cc-a939-0304eb8037d6         Fresenius Kabi USA, LLC\n11  63323-808  Fentanyl Citrate  0c10e465-4117-48ba-a454-23ccb7a3fcc7         Fresenius Kabi USA, LLC\n12  63323-810  Fentanyl Citrate  0c10e465-4117-48ba-a454-23ccb7a3fcc7         Fresenius Kabi USA, LLC\n13  72572-170  Fentanyl Citrate  aacf276b-e133-4199-ad3f-67b894744c04                    Civica, Inc.\n14  72572-171  Fentanyl Citrate  aacf276b-e133-4199-ad3f-67b894744c04                    Civica, Inc.\n15  72572-172  Fentanyl Citrate  aacf276b-e133-4199-ad3f-67b894744c04                    Civica, Inc.\n16  81565-205  Fentanyl Citrate  58dcd3f7-e3d8-4929-a186-8f680a51ff11               Phlow Corporation\n"
+    ],
+    "rows_sha256": "9c67062fea9e5456e3c838932bbc68a64ee8e1fbcc85a2ed1a76c36363e65e3a"
+   },
+   "ms": 12.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6275,
+    "output_tokens": 742,
+    "reasoning_tokens_in_output": 552,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.88,
+   "calls": [
+    {
+     "id": "2ffc10ca0",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, s.registrant_id, r.name AS regname, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, s.registrant_id, r.name AS regname, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT m.product_id, s.duns, s.name AS site, s.registrant_id, r.name AS regname, m.version, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE p.drug_id = 'FENTANYL|INJ'\n  AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nORDER BY m.product_id\n\"\"\").to_string())"
+    },
+    "rows": [
+     "   product_id       duns                            site registrant_id                         regname  version   from_date     to_date\n0   0409-9093  093132819                   Hospira, Inc.    R141588017                   Hospira, Inc.       15  2024-01-22  2024-11-25\n1   0409-9094  093132819                   Hospira, Inc.    R141588017                   Hospira, Inc.       29  2023-12-25  2024-11-25\n2   0641-6027  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n3   0641-6028  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n4   0641-6029  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n5   0641-6030  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n6   0641-6247  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n7   0641-6248  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.       14  2024-04-10  2025-04-02\n8   63323-806  840771732         Fresenius Kabi USA, LLC    R608775388         Fresenius Kabi USA, LLC        8  2023-10-09  2024-10-30\n9   63323-808  964475045         Fresenius Kabi, USA LLC    R608775388         Fresenius Kabi USA, LLC        4  2024-01-17  2025-08-13\n10  63323-810  964475045         Fresenius Kabi, USA LLC    R608775388         Fresenius Kabi USA, LLC        4  2024-01-17  2025-08-13\n11  81565-205  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.        5  2024-06-14  2025-10-03\n"
+    ],
+    "rows_sha256": "480d8611f44ea8e34de64044f213b0370434840cabf084b74a7ca55463171e94"
+   },
+   "ms": 23.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nSame-drug candidates exist. Now let me verify the full picture (dosage/route match, multiple factories per label, registrants) before choosing.\n\n",
+   "usage": {
+    "input_tokens": 7682,
+    "output_tokens": 3453,
+    "reasoning_tokens_in_output": 3045,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 21.38,
+   "calls": [
+    {
+     "id": "7319155dd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT p.id, p.route, p.dosage_form, l.name\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id IN ('0409-9093','0409-9094','0641-6027','0641-6028','0641-6029','0641-6030','0641-6247','0641-6248',\n'0641-6289','0641-6290','63323-806','63323-808','63323-810','72572-170','72572-171','72572-172','81565-205')\nORDER BY p.id\n\"\"\").to_string())\n# any made_at rows for the no-factory sets that were in force? (0641-6289/6290 set c5fcdcbd; 72572 set aacf276b)\nprint(q(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT p.id, p.route, p.dosage_form, l.name\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id IN ('0409-9093','0409-9094','0641-6027','0641-6028','0641-6029','0641-6030','0641-6247','0641-6248',\n'0641-6289','0641-6290','63323-806','63323-808','63323-810','72572-170','72572-171','72572-172','81565-205')\nORDER BY p.id\n\"\"\").to_string())\n# any made_at rows for the no-factory sets that were in force? (0641-6289/6290 set c5fcdcbd; 72572 set aacf276b)\nprint(q(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT p.id, p.route, p.dosage_form, l.name\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.id IN ('0409-9093','0409-9094','0641-6027','0641-6028','0641-6029','0641-6030','0641-6247','0641-6248',\n'0641-6289','0641-6290','63323-806','63323-808','63323-810','72572-170','72572-171','72572-172','81565-205')\nORDER BY p.id\n\"\"\").to_string())\n# any made_at rows for the no-factory sets that were in force? (0641-6289/6290 set c5fcdcbd; 72572 set aacf276b)\nprint(q(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date\nFROM made_at m JOIN product p ON p.id=m.product_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "           id                         route          dosage_form                            name\n0   0409-9093  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION                   Hospira, Inc.\n1   0409-9094  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION                   Hospira, Inc.\n2   0641-6027  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n3   0641-6028  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n4   0641-6029                 [INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n5   0641-6030                 [INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n6   0641-6247  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n7   0641-6248  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n8   0641-6289  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n9   0641-6290                 [INTRAVENOUS]            INJECTION  Hikma Pharmaceuticals USA Inc.\n10  63323-806  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION         Fresenius Kabi USA, LLC\n11  63323-808  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION         Fresenius Kabi USA, LLC\n12  63323-810  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION         Fresenius Kabi USA, LLC\n13  72572-170  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION                    Civica, Inc.\n14  72572-171  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION                    Civica, Inc.\n15  72572-172                 [INTRAVENOUS]            INJECTION                    Civica, Inc.\n16  81565-205  [INTRAMUSCULAR, INTRAVENOUS]            INJECTION               Phlow Corporation\n                                   setid  version   from_date     to_date\n0   bfa8018a-4cbc-434b-e09e-782872b0340a       35  2026-08-25  9999-12-31\n1   0c10e465-4117-48ba-a454-23ccb7a3fcc7        3  2023-03-01  2024-01-17\n2   0c10e465-4117-48ba-a454-23ccb7a3fcc7        6  2025-11-21  9999-12-31\n3   58dcd3f7-e3d8-4929-a186-8f680a51ff11        4  2023-01-19  2024-06-14\n4   1ed25b2c-334e-4021-ada1-3396f07630dc       15  2024-01-22  2024-11-25\n5   0c10e465-4117-48ba-a454-23ccb7a3fcc7        4  2024-01-17  2025-08-13\n6   ce5db1c2-feb1-4ad2-847a-d02e865bd47e       20  2026-10-26  9999-12-31\n7   38d0c14a-a0c1-44cc-a939-0304eb8037d6        8  2023-10-09  2024-10-30\n8   1ed25b2c-334e-4021-ada1-3396f07630dc       14  2022-12-06  2024-01-22\n9   1ed25b2c-334e-4021-ada1-3396f07630dc       17  2026-04-10  9999-12-31\n10  bfa8018a-4cbc-434b-e09e-782872b0340a       29  2023-12-25  2024-11-25\n11  ce5db1c2-feb1-4ad2-847a-d02e865bd47e        7  2023-02-09  2023-09-13\n12  38d0c14a-a0c1-44cc-a939-0304eb8037d6        7  2023-06-05  2023-10-09\n13  58dcd3f7-e3d8-4929-a186-8f680a51ff11        5  2024-06-14  2025-10-03\n14  58dcd3f7-e3d8-4929-a186-8f680a51ff11       11  2026-10-26  9999-12-31\n15  bfa8018a-4cbc-434b-e09e-782872b0340a       28  2022-12-06  2023-12-25\n16  c5fcdcbd-1dd1-4ebf-aa0d-edfe845414b7        3  2026-02-23  9999-12-31\n17  38d0c14a-a0c1-44cc-a939-0304eb8037d6       10  2025-02-03  9999-12-31\n18  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02\n"
+    ],
+    "rows_sha256": "086f789faef38c56291c1ed5b6c7288749d454296016d88ad204e1f1911d2673"
+   },
+   "ms": 41.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nAll confirmed. Evaluation on 2024-09-26:\n\n- **P = 0409-9094** (Fentanyl Citrate, IM/IV, injection, solution, Hospira) \u2014 Factory: DUNS **093132819** (Hospira, Inc.), registrant **R141588017**. Note: 0409-9093, a product of the same drug, shares that very factory, so it cannot be treated as an independent source.\n- **Event-affected site:** DUNS **059140764** (Baxter), registrant **R005083209** \u2014 either factory must avoid these.\n- Independent sources for the **same drug** (a tier that takes priority; substitutes are unnecessary) whose valid labels list factories as of 2024-09-26: Hikma 0641-6027/6028/6029/6030/6247/6248 & Phlow 81565-205 (all DUNS 946499746), Fresenius Kabi 63323-806 (840771732) and 63323-808/810 (964475045, registrant R608775388). None of these factories is Hospira's, none is a Baxter site, and none is registered by Hospira or Baxter.\n- The **closest** match to 0409-9094's dosage form / route (INJECTION, SOLUTION; IM+IV) is the Fresenius Kabi group; among them, **63323-808** has the longest validity period (2024-01-17 \u2192 2025-08-13), listing DUNS 964475045 as the factory, which is completely distinct from the affected site.\n\n",
+   "usage": {
+    "input_tokens": 10377,
+    "output_tokens": 1760,
+    "reasoning_tokens_in_output": 1016,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 30.94,
+   "calls": [
+    {
+     "id": "04a7ef4c5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 0409-9094 (Hospira Fentanyl Citrate) on 2024-09-26, avoiding the Helene-hit Baxter site (059140764) and Hospira's own factory, is 63323-808 (Fresenius Kabi Fentanyl Citrate, IM/IV injection solution), manufactured at DUNS 964475045 (Fresenius Kabi, USA LLC; registrant R608775388) \u2014 a same-drug product with identical dosage form and no shared factory or registrant with the affected sites.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63323-808"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "63323-808",
+       "0409-9094"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 0409-9094 (Hospira Fentanyl Citrate) on 2024-09-26, avoiding the Helene-hit Baxter site (059140764) and Hospira's own factory, is 63323-808 (Fresenius Kabi Fentanyl Citrate, IM/IV injection solution), manufactured at DUNS 964475045 (Fresenius Kabi, USA LLC; registrant R608775388) \u2014 a same-drug product with identical dosage form and no shared factory or registrant with the affected sites.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63323-808"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "63323-808",
+   "0409-9094"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 38970,
+  "output_tokens": 8785,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "v2-N01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 98.67,
+ "backoff_wait_s": 87.0,
+ "cost_usd": 0.051669950000000006,
+ "score": {
+  "qid": "v2-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "FENTANYL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 38970,
+  "output_tokens": 8785,
+  "cost_usd": 0.051669950000000006,
+  "wall_s": 98.67
+ }
+}
