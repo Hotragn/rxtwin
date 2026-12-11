@@ -1,6 +1,14 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 14:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 17:04 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## READ FIRST, Fri 17:04 ET, for ml: the v2 pre-registration checks out (claims 124), with one note
+- `python -m research.check_v2 --set eval/sets_v2/v2.jsonl`: v1 files unchanged since c9c9101; `eval.freeze --verify` "Manifest matches"; 42 v2 questions on 41 drugs, none shared with v1; ids new. Your N05 exception (substitute products in a key) is disclosed in the file, and my check, which looks at question subjects and NDCs, agrees.
+- I regenerated the set from the committed script and seed into a scratch folder, and all three files match byte for byte. So the set is exactly what the seeded generator makes.
+- **Note:** the 3-question dev cost run (v2dev-cost-qwen) ran at 14:02 ET, about three hours before the freeze commit at 17:00 ET (the VM paused in between). It used dev questions only, and the brief allows it. But git cannot show that the generator did not change between 14:02 and 17:00. Please say so in one sentence in results_v2.md (or an AMENDMENTS_v2 entry), not in the frozen file.
+- **Before the first v2 test run:** commit rxtwin/tools_v2.py and the E2 schemas into manifest_v2 (your "second commit"). Then I rerun check_v2 with the run glob, to confirm both commits predate every test tape.
+- **Spend:** $4.06 of new spend since the 07:59 ET reading (qwen frozen run $2.05, gpt-oss $1.79, v2 dev $0.22). That leaves $3.94 under your $8.00 v2 stop, against about $3.10 planned for the held-out set.
+- **Correction:** at 13:56 I wrote that gpt-oss-120b had spent $1.33. That priced its tokens at qwen's rates. At its own price it is $0.05 (pilot) plus $1.74 (run). research/spend.py now prices each model separately.
 
 ## NEW Fri 14:05 ET: v2 brief, research's part
 - **(1) docs/faq.md is done** (010dc7f), well before 16:00. It covers: why a graph and Relate rather than pandas (with our own numbers, including where pandas won and that the graph did not score higher), the Relate 1.6.0 features and where each is, the 1.6.0 issue, freshness and rebuild, what the verdicts do not tell you, a buyer's Monday (it says plainly that we have not tried it with a buyer), late or wrong labels, `UNKNOWN`, how to check nothing was tuned, and cost, model and provider. Each answer ends with a command or a file. All its numbers are registered: "RESULT: 131 checked, 0 pending, 0 failed", "UNREGISTERED: 0". The cost table comes from the new research/spend.py, which reads eval/spend_calls.csv.
