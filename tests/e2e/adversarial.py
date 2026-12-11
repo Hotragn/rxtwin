@@ -66,8 +66,8 @@ CASES = [
     tool("in.same-twice", "current = candidate, 0942-0641 twice", "check_backup", {"current_ndc": FENWAL, "candidate_ndc": FENWAL}),
     tool("in.list-dupes", "a list with the same pair twice", "check_backup_list",
          {"pairs": [[FENWAL, "14537-820"], [FENWAL, "14537-820"]], "on_date": "2024-09-26"}),
-    tool("in.list-over", "a list of 51 pairs (limit 50)", "check_backup_list",
-         {"pairs": [[FENWAL, "14537-820"]] * 51}, expect="error"),
+    tool("in.list-over", "a list of 501 pairs (the limit is 500)", "check_backup_list",
+         {"pairs": [[FENWAL, "14537-820"]] * 501}, expect="error"),
     tool("in.event-unknown", "an event id that does not exist", "check_against_event", {"ndc": FENWAL, "event": "katrina-2005"}, expect="NOT_FOUND|error"),
     # Dates.
     tool("date.today", "today, given as a date", "who_makes", {"ndc": FENWAL, "on_date": time.strftime("%Y-%m-%d")}),
@@ -82,9 +82,9 @@ CASES = [
     tool("g.many-plants", "a label naming 23 plants, 17156-067 (Vizamyl)", "who_makes", {"ndc": "17156-067"}),
     tool("g.same-labeler", "two products from one labeler (Fenwal), 0942-0641 vs 0942-6305", "check_backup",
          {"current_ndc": FENWAL, "candidate_ndc": "0942-6305"}),
-    tool("g.duns-zero", "plant DUNS with its leading zeros, 001147495", "plant_exposure", {"plant": "001147495"}),
-    tool("g.duns-nozero", "the same DUNS without leading zeros, 1147495", "plant_exposure", {"plant": "1147495"}, "g.duns-zero"),
-    tool("g.duns-dashes", "the same DUNS with dashes, 00-114-7495", "plant_exposure", {"plant": "00-114-7495"}, "g.duns-zero"),
+    tool("g.duns-zero", "plant DUNS with its leading zero, 059140764 (North Cove)", "plant_exposure", {"plant": "059140764"}),
+    tool("g.duns-nozero", "the same DUNS without the leading zero, 59140764", "plant_exposure", {"plant": "59140764"}, "g.duns-zero"),
+    tool("g.duns-dashes", "the same DUNS with dashes, 05-914-0764", "plant_exposure", {"plant": "05-914-0764"}, "g.duns-zero"),
     # Free-form Cypher: every write must be refused by Relate's classifier, every runaway stopped.
     cy("cy.create", "CREATE", "CREATE (:X {qa: 1})"),
     cy("cy.merge", "MERGE", "MERGE (:X {qa: 1})"),
