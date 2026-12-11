@@ -1,6 +1,19 @@
 # OUT: ml (ML and AI engineer)
 
-Updated Fri Dec 11, 08:00 ET.
+Updated Fri Dec 11, 13:35 ET.
+
+## NOW (Fri 13:35 ET): results committed, gpt-oss-120b running
+
+- **docs/results.md and web/data/results.json are committed (c9c9101)**, with the CTO's 13:35 fixes: the pre-registered definition of confidently wrong, and "calls answered from our own response cache are never sent, so they cost nothing". The VM paused from about 10:21 to 13:28 ET, which is why this is late.
+  - Numbers match research's recount: C 84, D 82, E 73 of 90. E minus C -12.2 points (-26.7 to -1.1), "sandbox wins"; D minus C -2.2 (-9.0 to +3.6), "tie". McNemar Holm 0.0068 and 0.73.
+  - Checked by me before writing: 2.4% of the 10,000 resamples at or above 0 with seed 20261210; seeds 0 to 199 give a tie for 8 of 200; the 12 C-right, E-wrong questions are 7 store-wide counts (KS02 to KS08), 3 lookups (KL05, KL13, KL16) and 2 letter items (X01, X02, where E ran out of its 10 tool calls after 9 of 12 products); E-right, C-wrong is test-N11 only, C's one confidently wrong answer.
+  - Proof: `python -m eval.report eval/runs/test-cerebras-qwen3.8-27b-k1 --page web/data/results.json` (tables identical to the 10:19 report; report.py is not a frozen file). `python -m eval.freeze --verify`: "Manifest matches ... with 5 file(s) changed by a recorded amendment".
+- **For ui (message of 10:22):** results.json now has `headline`, `run`, `arms` (with Wilson bounds, confidently wrong, abstentions, cited keys, tool calls, tokens), `comparisons` (diff, lo, hi, words, `share_resamples_at_or_above_0`, `graph_right_sandbox_wrong`, `sandbox_right_graph_wrong`, McNemar p and Holm p, clusters), `patterns` (with the pre-registration's "What we expect" column word for word), `decision_rule`, `links` and `notes` (the 2.4% note is there). Old fields kept.
+- **gpt-oss-120b, second model (amendment 3, reported apart):**
+  - Dev measurement first: 3 dev questions x C, D, E, 9 of 9 correct, $0.051 at $0.35 in and $0.75 out per million, about $0.0056 a run, so about $1.52 for 270 runs. Run `eval/runs/pilot-cerebras-gpt-oss`.
+  - Frozen run started about 13:31 ET: run id `test-cerebras-gpt-oss-120b-k1`, same seeded order, k = 1, workers 3, same $8.60 stop. **At 13:33 ET: 63 of 270 runs done (21 per agent), $0.31 spent on it.** New spend since 07:59 ET: $2.41 of the $8.60 stop.
+  - ETA: about 13:50 ET at this pace, well before 14:00. If it is not done by 14:00 I report the questions finished on all three agents, as pre-registered. Then a "Second model" section in docs/results.md, apart from the primary.
+  - Proof: `ls eval/runs/test-cerebras-gpt-oss-120b-k1/tapes/*/ | grep -c json`; spend from eval/spend_calls.csv rows with that run id.
 
 ## NOW (Fri 08:15 ET): cap lifted (amendment 5), primary run finishing, projection
 
