@@ -22,6 +22,17 @@ Updated Fri Dec 11 01:17 ET.
 
 Hotragn's conditional go (DECISIONS Fri 17:10) covers preparing the toolchain; the real video waits for the final review. scripts/video/ (cb8c512, ee6d52d): `record.mjs` records the real page over CDP, one H.264 clip per shot at 1920x1080 and a constant 30 fps in real time (puppeteer's own screencast reads frames at 25 fps and drops idle time, so it is not used); `tts.py` voices a line or a script with Kokoro-82M (Apache-2.0 weights) through kokoro-onnx 0.4.9, locally; `compose.sh` makes a title card in Public Sans and joins clips and voice with FFmpeg 7.1.5. Versions, licences and setup: scripts/video/README.md, THIRD_PARTY_NOTICES.md, team/STACK.md. The GPL pieces (espeak-ng inside espeakng-loader, phonemizer-fork, FFmpeg's libx264) run locally only and ship nowhere.
 
+**Commands for 19:40 (proven at 18:22 on the 15-second test; run from the repo root):**
+```
+C=$(mktemp -d) && git clone -q . $C/r && (cd $C/r/web && python3 -m http.server 8765 --bind 127.0.0.1) &   # the page from a clean checkout
+node scripts/video/record.mjs http://127.0.0.1:8765/ video/shots.json video/clips                        # qa's shot list; one clip per shot
+video/.venv/bin/python scripts/video/tts.py --script video/script.md --out video/voice/                   # one WAV per paragraph
+ffmpeg -f concat -safe 0 -i <(for f in video/voice/*.wav; do echo "file '$PWD/$f'"; done) -c copy video/voice.wav   # join the voice
+bash scripts/video/compose.sh video/rxtwin.mp4 video/voice.wav "RxTwin" "Different company. Same plant." video/clips/01-....mp4:<s> ...
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact=p=0 video/rxtwin.mp4
+```
+The venv, the model files and FFmpeg are already on this box (video/.venv, video/models, /usr/bin/ffmpeg 7.1.5). Recording takes the shots' own time plus about 1 s a shot to encode; the voice renders faster than real time (10.7 s of audio in about 5 s).
+
 15-second test from a clean clone of 14979bd (local only, video/test/toolchain-test.mp4, git-ignored): `codec_name=h264|width=1920|height=1080|r_frame_rate=30/1`, `codec_name=aac|sample_rate=48000`, `duration=15.000000`. I looked at frames at 1 s, 8 s and 14 s: the title card, the story page with the live scale numbers (89%, 198, 28, 23 of 57) and the workspace. The test recorded from page load, so the first screen still showed "Building the graph in this tab"; shots now take a `ready` selector (for example the live engine) so recording starts when the page is ready. **For qa (shot list as code):** the shot format is in the header of record.mjs: `name`, `url`, `ready`, and steps `wait`, `click`, `type`, `scroll`, `hold`. For research: tts.py `--script video/script.md` writes one WAV per paragraph.
 
 ## Scale numbers (briefs/scale.md), status at 17:28 ET: DONE, fdb1d6b and 692d83f
