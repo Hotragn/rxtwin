@@ -112,11 +112,22 @@ async function boot() {
   // The home page's search lands here as /app/?q=...
   const first = MOUNT[want] ? want : new URLSearchParams(location.search).has('q') ? 'lookup' : 'check';
   select(first, { updateUrl: false });
+  // A judge never meets a blank page: the Fenwal answer, recorded from the command line, paints first,
+  // and the live run in this tab replaces it as soon as Relate is up.
+  const wantPreset = new URLSearchParams(location.search).get('preset');
+  let recorded = null;
+  if (first === 'check' && (!wantPreset || wantPreset === 'fenwal-helene')) {
+    recorded = Promise.all([
+      mount('check'),
+      fetch(new URL('../../data/recorded/north-cove.json', import.meta.url), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([checks, rec]) => (rec?.rows && !app.last ? checks.showRecorded(rec) : null)).catch(() => null);
+  }
+  setStrip('loading', 'Loading the graph into Relate in this tab...', 'Loading the graph...');
   try {
     const meta = await connect({
       onProgress: (p) => {
-        if (p.stage === 'fetch') setStrip('loading', 'Loading the graph into Relate in this tab...');
-        else if (p.stage === 'build') setStrip('loading', `Building the graph in this tab: step ${p.done} of ${p.total}`);
+        if (p.stage === 'fetch') setStrip('loading', 'Loading the graph into Relate in this tab...', 'Loading the graph...');
+        else if (p.stage === 'build') setStrip('loading', `Building the graph in this tab: step ${p.done} of ${p.total}.`, `Building the graph, ${Math.round((100 * p.done) / Math.max(1, p.total))}%`);
       },
     });
     if (meta.mode === 'sample') {
@@ -142,6 +153,8 @@ async function boot() {
     }
   } catch (err) {
     setStrip('error', `Relate did not start in this tab: ${err.message}. Reload the page; if it fails again, the browser may block WebAssembly in workers.`);
+    const state = document.querySelector('#check-out .result-state');
+    if (state) state.textContent = 'Recorded from the command line. Relate did not start in this tab, so this answer was not checked live.';
   }
 }
 

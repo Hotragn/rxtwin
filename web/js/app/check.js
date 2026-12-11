@@ -77,11 +77,12 @@ function exposureBlock(result) {
 
 // One answer, drawn once: the verdict, one sentence, the path (the explorer, closed), and the proof on demand.
 const DRAWN = new Set(['check_backup', 'check_against_event', 'plant_exposure', 'nearest_independent_source']);
-export function renderResult(out, result, { title, question, notes = [] } = {}) {
+export function renderResult(out, result, { title, question, notes = [], recorded = false } = {}) {
   const parts = [h('div', { class: 'result-head' },
     title ? h('h2', { class: 'result-title' }, title) : '',
     question ? h('p', { class: 'result-q' }, question) : '',
-    qaHash(result), qaCall(result))];
+    recorded ? h('p', { class: 'result-state', role: 'status' }, 'Recorded from the command line. Checking it live in your browser...') : '',
+    recorded ? '' : qaHash(result), recorded ? '' : qaCall(result))];
   if (result.verdict) parts.push(verdictBlock(result));
   if (result.verdict === 'NOT_FOUND') parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, notFoundNote(result)));
   for (const n of notes) if (n) parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, n));
@@ -94,8 +95,8 @@ export function renderResult(out, result, { title, question, notes = [] } = {}) 
     toggle.addEventListener('click', () => ex.open(!ex.isOpen));
     parts.push(h('div', { class: 'result-path' }, ex.el), h('div', { class: 'result-actions' }, toggle));
   }
-  parts.push(howAnswered(result));
-  out.replaceChildren(h('article', { class: 'result surface', 'data-qa': 'result' }, ...parts));
+  if (!recorded) parts.push(howAnswered(result));
+  out.replaceChildren(h('article', recorded ? { class: 'result surface', 'data-state': 'recorded' } : { class: 'result surface', 'data-qa': 'result' }, ...parts));
 }
 
 function nearestBlock(result) {
@@ -200,5 +201,13 @@ export async function mountCheck({ presetsEl, formEl, outEl }) {
     app.explorer?.seed(result);
     if (open) app.explorer?.open(true);
   };
-  return { run, show, presets: PRESETS };
+  // The recorded Fenwal answer, shown until the live one replaces it. It carries no qa hooks: only live answers do.
+  const showRecorded = (rec) => {
+    const p = PRESETS[0];
+    for (const b of presetsEl.querySelectorAll('.preset')) b.setAttribute('aria-pressed', String(b.dataset.id === p.id));
+    const result = { ...rec, args: p.args };
+    renderResult(outEl, result, { title: p.title, question: p.sub, recorded: true });
+    app.explorer?.seed(result);
+  };
+  return { run, show, showRecorded, presets: PRESETS };
 }
