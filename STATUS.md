@@ -1,9 +1,8 @@
 # STATUS
 
-Updated Fri Dec 11, 01:16 ET by the CTO session.
+Updated Fri Dec 11, 01:20 ET by the CTO session.
 
 ## Needs Hotragn
-- **Pushes to the private repo are paused (Fri 01:10 ET).** kg added a CI workflow (.github/workflows/ci.yml), and GitHub refuses any push that adds a workflow file unless the login has the `workflow` scope. The gh login on this box does not. To allow it, run `! gh auth refresh -h github.com -s workflow` in this session (it opens a browser login). Until then every commit stays local and safe, and the monitor pushes them all once the scope is there.
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
   1. Response cache first: every model call is keyed by a hash of provider, model, messages, tools and settings, and checked on disk before calling, so nothing is ever sent twice. Calls are paced to the per-second limits, and every call's tokens go in eval/spend.csv.
   2. Pilot: 4 dev questions on all three agents (code sandbox, Relate's MCP server, typed tools), on cerebras/qwen-3.8-27b, checked against the free quota before going on.
@@ -42,6 +41,7 @@ Updated Fri Dec 11, 01:16 ET by the CTO session.
 - The opening says it plainly: the brand on the box changed twice, and the label's factory line still names Baxter North Cove. We sell the check an agent can run at the moment of choice, not a hidden discovery. Rocky Mount stays the second case, pending research's check of its other labelers' history.
 
 ## Done
+- Pushing works again (Fri 01:20 ET): the gh login now has the workflow scope, and every local commit is on the private remote. CI runs on GitHub Actions in the private repo; the static deploy workflow runs only by hand and waits for your approval.
 - Verified by the CTO (Thu 09:20 ET), store v1 (current labels; 11,670 nodes, 29,534 relationships, builds in 0.25 s): `make demo` prints SAME_PLANT for Fenwal ACD-A 0942-0641 against Hurricane Helene in 0.39 s, choosing label version 6, the one in force on 2024-09-26, and the store file is unchanged after the read. `make verify` rechecks the path live: openFDA gives labeler Fenwal, Inc., and DailyMed's current XML for both Fenwal set ids names DUNS 059140764. 97 of 97 tests pass. Store v2 with dated label spans for the event dates: kg's ETA is about 11:30 ET.
 - Verified by the CTO (Thu 08:30 ET, fixture store): the browser module on relate-wasm 1.6.0. tests/test_tools_wasm.py, 7 of 7 pass: every template gives the same rows and rows_sha256 in Python, Node WASM and a headless Chrome module worker; the what-if outage runs in a WASM transaction and rolls back (the event is gone afterwards); the guarded Cypher refuses the same statements in both. To repeat on the real store once it exists.
 - Verified by the CTO: the typed-tools MCP server. `python -m rxtwin serve-mcp --store PATH` answers a real stdio handshake with 11 tools, refuses a CREATE through read_cypher as rw, returns check_backup rows, and exits cleanly with no relate-db teardown panic (relate closes connections explicitly; repro and draft upstream issue in docs/upstream/, not filed). 64 of 64 tests pass.
