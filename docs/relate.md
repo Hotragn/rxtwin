@@ -324,6 +324,29 @@ tests/test_rerun.py builds that command for 15 calls covering every tool (rxtwin
 
 The explorer on /app/ needs a query the eval does not use, and rxtwin/templates.json is frozen with the eval. Site queries live in rxtwin/templates_site.json, with the same id and hash rules, merged into the tool list at load (a name clash fails). The first is `neighbours`: one node by any id (NDC in any spelling, `S`/`R` plus DUNS, labeler, drug, event or source id), its edges up to `limit` per type and direction (default 25, at most 100), each edge marked in force or not on a date, and `group_total` so the page can say "25 of 263". It looks the node up through one index seek per label joined with UNION ALL, because a dynamic label (`MATCH (n:$($label))`) scans every node. web/data/graph.json embeds the merged templates, and tests check its `site_sha256` against the file.
 
+### The v2 tools (rxtwin/templates_v2.json)
+
+The eval showed where the nine tools fall short of a buyer's day: a supplier letter with a dozen products, store-wide counts, and who sells a drug (docs/results.md). Four tools answer those jobs. They live in rxtwin/templates_v2.json, with the same rules as templates.json (fixed, parameterized, read-only Cypher; rows and `rows_sha256`), because templates.json and rxtwin/tools.py are frozen with v1. `rxtwin.templates_v2.install()` loads them next to the site templates for the CLI, the MCP server, the API and the browser export; `rxtwin.tools_v2.Tools` gives them to the v2 eval's agent without changing what a v1 call returns.
+
+| Tool | What a buyer gets |
+| --- | --- |
+| `check_list` | Up to 50 NDCs in one call, against a date, an event or a plant DUNS: per product, the label in force, the plants it names, every labeler, and the exposure verdict (`SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN`, `NOT_FOUND`), one row each in the order given |
+| `store_summary` | One named count over the whole store on a date: `totals`, `products_in_force`, `products_naming_a_plant`, `products_naming_no_plant`, `top_plants`, `top_labelers`, `top_drugs`, `plants_by_country` |
+| `drug_labelers` | Every labeler with a product of a drug whose label is in force, with the product count, DUNS and up to 20 NDCs |
+| `lookup_product` | `find_product` plus the labeler's DUNS (all labelers when there are two), drug id, form, route, category, label in force and plant count |
+
+Definitions, the same as the v1 tools: a label is in force on day `d` when one of the product's label versions has `from <= d < to`; a plant is a `MADE_AT` edge in force on `d`. "In force" and "names a plant" are separate, so `products_naming_a_plant + products_naming_no_plant = products_in_force` (a test checks it).
+
+Second implementation: rxtwin/reference_v2.py recomputes the counts and statuses in plain Python over data/csv. tests/test_tools_v2.py compares every `store_summary` measure on 3 dates, `drug_labelers` for 82 drugs on 3 dates, and `check_list` statuses and verdicts for 50 products against 6 targets; all agree. The check found one product with two labelers (25021-826), which is why `check_list` and `lookup_product` list `labelers` and stay one row per product. `check_list` gives the same verdict as `check_against_event` product by product.
+
+Input cleaning: `rxtwin.templates_v2.clean_ndc` (and `cleanNdc` in web/wasm/tools.js) turns what a buyer pastes into an NDC: Unicode dashes, an "NDC" or "NDC:" prefix, spaces between digit groups, quotes, brackets and a trailing comma or full stop. Then the frozen `ndc_candidates` tries the 4-4, 5-3 and 5-4 readings. Fourteen pasted forms of 0942-0641 all find it (tests/test_tools_v2.py), and the WASM parity calls include seven of these shapes, where the browser returns the same envelope as Python. A list is split on new lines, commas and semicolons, repeats are checked once, and more than 50 gives "at most 50 NDCs in one call, got 51; split the list".
+
+Parity: the WASM tests run every v2 tool on the fixture store in Node and headless Chrome and compare the whole envelope with Python; tests/test_rerun.py reruns each through the `relate query` CLI on the real store and gets the same `rows_sha256`.
+
+### Speed (make bench)
+
+`make bench` (rxtwin/bench.py) runs every tool with the page's preset arguments in Python, in the relate CLI and in Relate WASM in headless Chrome: 5 warm-up runs, then 50 timed runs each, p50 and p95. All three engines must return the same `rows_sha256` for every call or the run fails. It also records the store size, cold start to the first answer, the browser's load time and download sizes, and the machine, under `relate` in web/data/metrics.json.
+
 ## 9. Agent features of the Relate CLI
 
 **Agent mode.** For an agent that runs `relate` directly, `--agent-mode` (on by default under a detected agent harness) prints TOON and caps rows:
@@ -354,6 +377,7 @@ make verify          # live openFDA and DailyMed recheck of the Fenwal path; res
   tests/test_tools_relate_serve.py tests/test_tools_verify.py tests/test_tools_skill.py tests/test_tools_docs.py \
   tests/test_relate_engine_shortest.py tests/test_tools_site.py tests/test_api.py tests/test_rerun.py -q
 make serve           # the site and the API at http://127.0.0.1:8000; then: make smoke
+make bench           # p50 and p95 per tool in Python, the CLI and WASM; into web/data/metrics.json
 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow                            # slow cross-checks, about 80 s
 RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest   # every product, a few minutes
 ```
