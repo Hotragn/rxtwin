@@ -20,6 +20,12 @@ def q(cypher, store=STORE):
     return [json.loads(x) for x in r.stdout.splitlines() if x.strip()]
 
 
+def build(store):
+    """Run store/build.sh into a temp path; on failure show its stdout and stderr (qa asked for this)."""
+    r = subprocess.run(["bash", os.path.join(ROOT, "store", "build.sh"), str(store)], capture_output=True, text=True)
+    assert r.returncode == 0, f"store/build.sh exit {r.returncode}\nstdout:\n{r.stdout}\nstderr:\n{r.stderr}"
+
+
 def csv_count(name):
     with open(os.path.join(ROOT, "data", "csv", name + ".csv")) as f:
         return sum(1 for _ in csv.reader(f)) - 1
@@ -48,7 +54,7 @@ def test_every_span_has_from_before_to():
 
 def test_graph_type_refuses_a_duplicate_key_and_a_mistyped_duns(tmp_path):
     store = str(tmp_path / "copy.rl")
-    subprocess.run(["bash", os.path.join(ROOT, "store", "build.sh"), store], check=True, capture_output=True)
+    build(store)
     dup = subprocess.run(["relate", "--database", store, "CREATE (:Site {id:'S023648251', duns:'023648251'})"],
                          capture_output=True, text=True)
     assert dup.returncode != 0
@@ -65,7 +71,7 @@ def test_rebuild_is_deterministic(tmp_path):
     out = []
     for i in range(2):
         store = str(tmp_path / f"b{i}.rl")
-        subprocess.run(["bash", os.path.join(ROOT, "store", "build.sh"), store], check=True, capture_output=True)
+        build(store)
         out.append((q("MATCH (n) RETURN labels(n)[0] AS l, count(*) AS n ORDER BY l", store),
                     q("MATCH ()-[r]->() RETURN type(r) AS t, count(*) AS n ORDER BY t", store),
                     q("MATCH (p:Product)-[m:MADE_AT]->(s:Site) RETURN p.id AS p, s.duns AS d, toString(m.from) AS f "

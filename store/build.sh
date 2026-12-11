@@ -5,7 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="${1:-store/rxtwin.rl}"
 C=data/csv
-relate --version | grep -q 'v1.6.0' || { echo "need Relate 1.6.0, found: $(relate --version | head -1)" >&2; exit 1; }
+# capture first: relate panics when a reader such as grep -q closes the pipe early, and pipefail turns that into a failure
+RV="$(relate --version 2>/dev/null || true)"
+case "$RV" in *"Relate v1.6.0"*) ;; *) echo "need Relate 1.6.0, found: ${RV%%$'\n'*}" >&2; exit 1 ;; esac
 
 args=()
 add() {  # add FLAG TAG FILE, skipping header-only files (relate import refuses them)

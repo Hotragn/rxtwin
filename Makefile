@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 STORE := store/rxtwin.rl
 
-.PHONY: relate setup demo test store data verify mcp web web-data eval-check replay numbers
+.PHONY: relate docker smoke setup demo test store data verify mcp web web-data eval-check replay numbers
 
 relate:           ## install Relate 1.6.0 to ~/.local/bin, after checking its signature and SHA-256
 	bash scripts/install-relate.sh
@@ -42,3 +42,10 @@ eval-check:       ## a 10-question check of the three agents with your own key (
 
 numbers:          ## recompute every number in docs/numbers.md
 	$(PY) -m docs.numbers --check
+
+docker:           ## build the image and serve the site and API at http://localhost:8000 (needs Docker)
+	@command -v docker >/dev/null || { echo "make docker needs Docker. Without it: make serve"; exit 1; }
+	docker build -t rxtwin:local . && docker run --rm -p 127.0.0.1:8000:8000 rxtwin:local
+
+smoke:            ## check a running server (make serve or make docker in another terminal)
+	bash scripts/smoke.sh http://127.0.0.1:8000
