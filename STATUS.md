@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Thu Dec 10, 16:45 ET by the CTO session.
+Updated Thu Dec 10, 20:05 ET by the CTO session.
 
 ## Needs Hotragn
 - Eval capacity (Thu 14:05 ET): no paid spend, per Hotragn. ml is surveying free options one by one (GitHub Models through gh, OpenRouter, Cerebras, Mistral, NVIDIA NIM, vLLM on the Discovery cluster as access steps, local CPU models) and writes exact limits to team/out/ml_capacity.md. Results go here when ready, with any signup Hotragn or Grok Bot would need to do. Research found Groq's free tier caps at 200,000 tokens a day, so Groq alone cannot carry even a small set.
@@ -32,6 +32,7 @@ Updated Thu Dec 10, 16:45 ET by the CTO session.
 
 - Verified by the CTO (Thu 16:40 ET): relate found that Relate 1.6.0 applies a node predicate containing a subquery with its own WHERE (EXISTS { ... WHERE ... }, COUNT { ... WHERE ... }) after the ALL SHORTEST selector, not during the search, which the docs' path selector table says it should. I reran the repro (docs/upstream/relate_shortest_subquery_predicate.py): the plain list test and the bare pattern predicate return the 3-hop path, and the two subquery forms return nothing. Our templates work around it by computing the blocked products first and testing `NOT q.id IN blocked` inside the pattern, which is applied during the search. The draft upstream issue is in docs/upstream/ and is not filed, because filing is public (Hotragn's call).
 - Verified by the CTO (Thu 16:35 ET): tests/test_tools_real_store.py, 11 of 11 pass on store v1.1 (reference cross-check on every same-drug pair per date, and Python, Node WASM and headless Chrome return the same rows on 257 real calls). An earlier run had 2 failures because kg rebuilt the store during the run. The rerun on the finished store passed.
+- Judge page, qa round 1 fixes (ui, Thu 19:58 ET, commit cfbb5b1): the console stays clean (optional files load only when web/data/manifest.json lists them), the tool form uses what you type, path dates are readable, the Rocky Mount section says it shows today's labels, and the engine banner shows the export's graph_sha256, which stays the same across store rebuilds. ui reports qa's page test 24 of 24 and tests/web 20 of 20.
 - Store v1.1 (kg, Thu 15:40 ET): full DailyMed history dates, Source nodes, drug key fix. Store v2, which adds the label versions in force on the event dates, is fetching: 1,651 of about 4,263 versions at 16:37 ET, about 2.7 a second.
 
 ## In progress (sessions)
@@ -43,7 +44,7 @@ Updated Thu Dec 10, 16:45 ET by the CTO session.
 - qa: started Thu 10:50 ET (fresh clone, README commands, tests, MCP, page).
 
 ## Risks
-- This VM paused for about 4 hours overnight and about 1 hour this morning (wall-clock timers jumped while process clocks did not). Build time can vanish without warning. Long jobs must be resumable, and the plan keeps buffer for it.
+- This VM paused again Thu 10:55 to 13:55 and 16:45 to 19:58 ET, on top of about 4 hours overnight and about 1 hour Thu morning (wall-clock timers jumped while process clocks did not). Build time can vanish without warning. Long jobs must be resumable, and the plan keeps buffer for it.
 - Store v1 is late: kg's DailyMed refresh was too slow (2.3 s per set id). kg is switching to the Dec 8 cache plus a parallel history refresh.
 
 ## Deadline
