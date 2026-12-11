@@ -114,6 +114,8 @@ def scale(on_date: str = TODAY, limit: int = 10) -> dict:
       plants_named               Sites with a MADE_AT edge in force on D
       plants_two_or_more_labelers  of those, Sites whose products on D have 2 or more distinct labelers
       top_plants                 Sites by distinct labelers of their products on D, then by products, then DUNS
+      drugs_two_or_more_labelers Drugs whose products have 2 or more distinct labelers (LABELS is not dated)
+      drugs_shared_plant         Drugs with a plant that 2 or more of the drug's labelers name on D
       shortage_drugs             Drugs flagged on FDA's shortage list (Drug.short, openFDA drug shortages snapshot)
       shortage_drugs_naming_a_plant  of those, drugs with a product that names a plant on D
       shortage_drugs_shared_plant    of those, drugs with a plant that 2 or more of the drug's labelers name on D
@@ -144,6 +146,10 @@ def scale(on_date: str = TODAY, limit: int = 10) -> dict:
         for dr in drug_of[p]:
             for s in ss:
                 dsites[dr][s] |= labs[p]
+    drug_labs = defaultdict(set)
+    for p in products:
+        for dr in drug_of[p]:
+            drug_labs[dr] |= labs[p]
     snap = sorted({snapdate for _, snapdate in drugs.values() if snapdate})
     return {
         "on_date": d,
@@ -153,6 +159,8 @@ def scale(on_date: str = TODAY, limit: int = 10) -> dict:
         "plants_two_or_more_labelers": sum(1 for s in at if len(site_labs[s]) >= 2),
         "top_plants": [{"duns": sites[s][0], "name": sites[s][1], "labelers": len(site_labs[s]), "products": len(at[s])}
                        for s in top],
+        "drugs_two_or_more_labelers": sum(1 for ls in drug_labs.values() if len(ls) >= 2),
+        "drugs_shared_plant": sum(1 for dr in dsites if any(len(ls) >= 2 for ls in dsites[dr].values())),
         "shortage_drugs": len(short),
         "shortage_drugs_naming_a_plant": sum(1 for dr in short if dsites[dr]),
         "shortage_drugs_shared_plant": sum(1 for dr in short if any(len(ls) >= 2 for ls in dsites[dr].values())),

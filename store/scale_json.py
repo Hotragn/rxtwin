@@ -5,6 +5,11 @@ and shows the hash; both must match. The same numbers computed in plain Python o
 (ingest.csv_counts.scale) are checked here too, and the file says so. Run by `make web-data`:
 
     python store/scale_json.py web/data/scale.json
+
+To recompute and print the numbers without writing anything (store and data/csv must agree, and the result is compared
+with the committed web/data/scale.json):
+
+    .venv/bin/python store/scale_json.py --check
 """
 from __future__ import annotations
 
@@ -32,7 +37,7 @@ def run(tools: Tools, on_date: str) -> dict:
     return {"args": r["args"], "template_id": r["template_id"], "rows_sha256": r["rows_sha256"], "row": row}
 
 
-def main(out: str) -> None:
+def main(out: str, check: bool = False) -> None:
     site_templates.install()
     tools = Tools(str(ROOT / "store" / "rxtwin.rl"), today=TODAY)
     try:
@@ -48,11 +53,19 @@ def main(out: str) -> None:
         }
     finally:
         tools.close()
-    Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     t = doc["today"]["row"]
+    if check:
+        print(json.dumps({"today": t, "template_id": doc["today"]["template_id"], "rows_sha256": doc["today"]["rows_sha256"],
+                          "events": {ev: v["row"] for ev, v in doc["events"].items()}}, indent=1))
+        committed = json.loads(Path(out).read_text()) if Path(out).exists() else None
+        same = committed is not None and {k: committed.get(k) for k in ("today", "events")} == {k: doc[k] for k in ("today", "events")}
+        print(f"store and data/csv agree; {out} {'matches' if same else 'is stale: run make web-data'}")
+        sys.exit(0 if same else 1)
+    Path(out).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
     print(f"{out}: {t['products_sharing_a_plant']} of {t['products_naming_a_plant']} products share a plant with another "
           f"labeler on {t['on_date']}; rows_sha256 {doc['today']['rows_sha256'][:16]}; data/csv agrees")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "web" / "data" / "scale.json"))
+    args = [a for a in sys.argv[1:] if a != "--check"]
+    main(args[0] if args else str(ROOT / "web" / "data" / "scale.json"), check="--check" in sys.argv[1:])
