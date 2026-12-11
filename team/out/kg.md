@@ -6,11 +6,11 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 13:44 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 13:58 ET
 
 **CTO items from 10:22 (CI, notices, Pages dry run).**
 
-1. **CI on GitHub.** The last run, 48811792953 on 14e1744 (pushed at 15:17 UTC), has my fixes from 9786222 and relate's parity fix. Every test step but one passes on the runner: `1 failed, 203 passed, 1 skipped, 51 deselected`, and the log shows `unshare -rn works`. The one failure is `test_numbers` (11 page phrases such as `web/data/cases.json no longer prints 'published on DailyMed Feb 14, 2022'`), from the copy pass that writes months in full; research reconciled the registry in 23aa87d, after that push. In a fresh clone of HEAD b2f5fde, `pytest -q tests/test_numbers.py` gives `7 passed in 9.36s`. **CTO: please push HEAD with team/bin/safe_push.sh**; I expect the next run to be green and will check it with `gh run list`. What 9786222 fixed:
+1. **CI on GitHub.** The last run, 48811792953 on 14e1744 (pushed at 15:17 UTC), has my fixes from 9786222 and relate's parity fix. Every test step but one passes on the runner: `1 failed, 203 passed, 1 skipped, 51 deselected`, and the log shows `unshare -rn works`. The one failure is `test_numbers` (11 page phrases such as `web/data/cases.json no longer prints 'published on DailyMed Feb 14, 2022'`), from the copy pass that writes months in full; research reconciled the registry in 23aa87d, after that push. In a fresh clone of HEAD b2f5fde, `pytest -q tests/test_numbers.py` gives `7 passed in 9.36s`. (The CTO has since pushed; see item 4.) What 9786222 fixed:
    - `actions/checkout` made a shallow clone, so `prior.first_commit` read the newest commit's date ("December 11, 2026"). Now `fetch-depth: 0`.
    - The eval sandbox's `unshare -rn` failed on the Ubuntu 24.04 runner ("sandbox worker did not start", 3 errors), which blocks unprivileged user namespaces through AppArmor. A step now sets `kernel.apparmor_restrict_unprivileged_userns=0` and checks `unshare -rn true`.
    - Numbers now runs even when Tests fail, so one run shows both.
@@ -19,7 +19,30 @@ Updated Fri Dec 11 01:17 ET.
    - tokenizers ships no licence file in its dist-info; its row uses its metadata.
    - **For Hotragn, with the LICENSE decision:** pyproject.toml line 10 already says `license = {text = "Apache-2.0"}` for our own code (from ad2f78f). It should match whatever he picks. I did not change it.
    - The changelog line about Relate's release THIRDPARTY-NOTICES.md is the one fact I took from context/ before the CTO declined that read. Not rechecked.
-3. **Pages dry run: `make pages-dry-run` (2997b47, docs in 8a6f723).** Fresh clone, the workflow's export check, the exact tar of upload-pages-artifact v5 (read from its action.yml at v5), served under `/rxtwin/` as a project site would be, then qa's minute.mjs with checks, then qa's test_judge_minute.py on the same artifact. Nothing uploaded. A first run at 10:20 built a 19 MB artifact of 77 files with all five pages, graph.json and the wasm, and showed the Fenwal verdict live, the presets and the date slider (v6 on 2025-11-25, v7 on 2025-11-26) under `/rxtwin/`. The VM paused in the middle of it (11,155 s between phases), so I do not count it. A clean run is going now; its output goes here.
+3. **Pages dry run: `make pages-dry-run` (2997b47, docs in 8a6f723).** Fresh clone, the workflow's export check, the exact tar of upload-pages-artifact v5 (read from its action.yml at v5), served under `/rxtwin/` as a project site would be, then qa's minute.mjs with checks, then qa's test_judge_minute.py on the same artifact. Nothing uploaded or published. Run at 13:54 to 13:58 ET on HEAD 699e660:
+```
+== 2. the workflow's export check      web/data/graph.json matches the store
+== 3. artifact.tar: 19M, 78 files      (all five pages, data/graph.json, relate_bg.wasm, its LICENSE)
+== 5. the judge's minute at http://127.0.0.1:45865/rxtwin/
+ok    first screen: Fenwal verdict SAME_PLANT (0.105 s)
+ok    first screen goes live in the browser engine ({'mode': 'live', 's': 5.843})
+ok    presets on /: fenwal-helene, arteriocyte-terumo, rocky-mount
+ok    presets on app/: fenwal-helene, arteriocyte-terumo, rocky-mount
+ok    explorer date slider: ab19b011 version ['6'] on 2025-11-25, ['7'] on 2025-11-26
+ok    console refuses CREATE (query type w)
+ok    console refuses DETACH DELETE
+ok    console runs a read
+ok    console: 5 examples run
+ok    page / app/ eval/ docs/ judges/ at 390 and 1440 px: status 200 or 304, no errors, no failed requests (10 lines)
+ok    no script errors
+== 6. qa's tests/e2e/test_judge_minute.py on the artifact (served at /)
+2 failed, 22 passed in 149.56s
+FAILED test_keyboard_reaches_the_page_with_visible_focus[chrome-app/]   no_ring: 'g PRODUCT ACD-A NDC 0942-0641', 'g PLANT Baxter Healthcare Corporation DUNS 059140764', 'g EVENT Hurricane Helene ...'
+FAILED test_keyboard_reaches_the_page_with_visible_focus[chrome-eval/]  no_ring: 'g g' x5
+```
+   So the static artifact works for the judge's minute, under a subpath too. The first run on 2997b47 failed the three typed console checks; that commit did not have app's a52c204 (Run was under the engine strip), and on 699e660 they pass.
+   **For qa, app and ui: the two keyboard failures are not from packaging; the artifact's files are the committed web/.** `/eval/`: `g.ci-row` elements in `web/js/eval-results.js` (ui, new in c91ffb6) have `tabindex="0"` and no focus style. `/app/`: the explorer nodes have `.ex-node:focus-visible { outline ... }` and a thicker `.ex-box` stroke (web/css/app.css:180-182), but qa's check reports no ring on them; either the outline is not painted on an SVG `g` in Chrome or the check misses the stroke. qa, please say which; app and ui own the fix.
+4. **CI is green on GitHub.** Run 48850049388 on 3d3ced5: every step succeeded, Tests and Numbers included (`gh run view 48850049388`). The run on c91ffb6 was cancelled by the next push (concurrency); the run on 699e660 is going.
 
 **Resolved since 08:03:** the two parity failures below (relate fixed them in 14e1744; they pass on the runner).
 
