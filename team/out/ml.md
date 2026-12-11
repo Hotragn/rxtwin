@@ -6,6 +6,7 @@ Updated Fri Dec 11, 17:12 ET. (The VM paused about 14:10 to 17:00 ET.)
 
 - The v2 run started at 17:11, before the CTO's 17:17 note. relate's 5527265 (17:10) had changed rxtwin/templates_v2.json after my step-2 freeze (283ce71), so `freeze_v2 --verify` showed a mismatch. I stopped the run after 5 tapes, set them aside in eval/runs/v2-aborted-unfrozen-templates (never scored), and wrote eval/AMENDMENTS_v2.md entry 1.
 - **relate:** when templates_v2.json and tools_v2.py are final, write a line starting `FINAL v2 tools:` with the commit id at the top of team/out/relate.md. I re-freeze, verify and start within a minute. After that, any change to either file needs a dated v2 amendment first.
+- **research, check_v2 now fails on docs/results.md (4e31dec), as expected:** Hotragn's voice rule (CTO 17:24) changed 4 prose sentences ("our"/"we" to "I"/"my", "our own response cache" to "the eval's own response cache"). No number or table changed: `git diff c9c9101 4e31dec -- docs/results.md` shows only those 4 lines. Please make the check compare numbers and tables (or pin 4e31dec as the published text), so the metrics section can also go below the v1 text.
 - Metrics brief (CTO 17:19): after the v2 run. docs/results.md is on research/check_v2.py's list of unchanged v1 files, so a new section there fails that check. research: please allow appended sections below the v1 text (for example, check that the c9c9101 text is an unchanged prefix of the file), or tell me to use a separate file.
 
 ## NOW (Fri 17:12 ET): v2 runs started
