@@ -1,0 +1,224 @@
+{
+  "note": "RxTwin v2 tools (team/briefs/v2.md). Same format and rules as templates.json: fixed, parameterized, read-only Cypher. Loaded with templates.json by rxtwin.templates_v2.install().",
+  "tools": {
+    "check_list": {
+      "description": "Check a list of up to 50 products in one call, such as the products in a supplier letter or a shortage list. For each NDC: whether its label is in force on the date, the plants the label in force names, and, when you give an event id or a plant DUNS, whether the product depends on that plant (SAME_PLANT, SAME_REGISTRANT, NO_SHARED_SOURCE, UNKNOWN, NOT_FOUND). One row per product, in the order given; duplicates are checked once. With an event and no date, the date is the event's date.",
+      "params": {
+        "ndcs": {
+          "kind": "ndc_list",
+          "required": true,
+          "max": 50
+        },
+        "on_date": {
+          "kind": "date",
+          "default": null
+        },
+        "event": {
+          "kind": "event"
+        },
+        "plant": {
+          "kind": "duns"
+        }
+      },
+      "cypher": [
+        "OPTIONAL MATCH (e:Event {id: $event})",
+        "WITH e, CASE WHEN $on_date IS NOT NULL THEN date($on_date) WHEN e IS NOT NULL THEN e.date ELSE date($today) END AS d",
+        "CALL (e) {",
+        "  OPTIONAL MATCH (e)-[:HIT]->(hs:Site)",
+        "  RETURN collect(DISTINCT hs.duns) AS event_duns",
+        "}",
+        "CALL () {",
+        "  OPTIONAL MATCH (ps:Site {duns: $plant})",
+        "  RETURN collect(ps.duns) AS plant_duns",
+        "}",
+        "WITH e, d, event_duns + [x IN plant_duns WHERE NOT x IN event_duns] AS target_duns",
+        "CALL (target_duns) {",
+        "  OPTIONAL MATCH (ts:Site)-[:REGISTERED_BY]->(tg:Registrant) WHERE ts.duns IN target_duns",
+        "  RETURN collect(DISTINCT tg.id) AS target_regs",
+        "}",
+        "UNWIND range(0, size($items) - 1) AS i",
+        "WITH e, d, target_duns, target_regs, i, $items[i] AS item",
+        "CALL (item) {",
+        "  OPTIONAL MATCH (x:Product) WHERE x.id IN item.candidates",
+        "  RETURN collect(x.id) AS found",
+        "}",
+        "WITH e, d, target_duns, target_regs, i, item, [c IN item.candidates WHERE c IN found][0] AS pid",
+        "OPTIONAL MATCH (p:Product {id: pid})",
+        "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+        "CALL (p, d) {",
+        "  OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+        "  OPTIONAL MATCH (s)-[:REGISTERED_BY]->(g:Registrant)",
+        "  WITH s, g ORDER BY s.duns",
+        "  RETURN collect(DISTINCT CASE WHEN s IS NULL THEN null ELSE {duns: s.duns, name: s.name, registrant: g.name, registrant_id: g.id} END) AS plants",
+        "}",
+        "WITH e, d, target_duns, target_regs, i, item, p, l, plants,",
+        "     CASE WHEN p IS NULL THEN null ELSE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d) END AS label_in_force",
+        "WITH e, d, target_duns, target_regs, i, item, p, l, plants, label_in_force,",
+        "     CASE WHEN p IS NULL THEN 'NOT_FOUND' WHEN size(plants) > 0 THEN 'NAMED'",
+        "          WHEN NOT label_in_force THEN 'NO_LABEL_IN_FORCE' ELSE 'NO_PLANT_NAMED' END AS status",
+        "RETURN i + 1 AS line, item.input AS input, p.id AS ndc, p.name AS name, l.name AS labeler, l.duns AS labeler_duns, toString(d) AS on_date,",
+        "       label_in_force, status, plants, e.id AS event, $plant AS plant,",
+        "       CASE WHEN $event IS NULL AND $plant IS NULL THEN null",
+        "            WHEN p IS NULL OR size(target_duns) = 0 THEN 'NOT_FOUND'",
+        "            WHEN size(plants) = 0 THEN 'UNKNOWN'",
+        "            WHEN any(x IN plants WHERE x.duns IN target_duns) THEN 'SAME_PLANT'",
+        "            WHEN any(x IN plants WHERE x.registrant_id IN target_regs) THEN 'SAME_REGISTRANT'",
+        "            ELSE 'NO_SHARED_SOURCE' END AS exposure",
+        "ORDER BY line"
+      ]
+    },
+    "store_summary": {
+      "description": "Counts over the whole store on a date. measure is one of: totals (nodes by kind), products_in_force (products with a label in force), products_naming_a_plant (products whose label in force names at least one plant), products_naming_no_plant (label in force, no plant named), top_plants (plants by products whose label in force names them), top_labelers (labelers by products with a label in force), top_drugs (drugs by products with a label in force), plants_by_country (plants named by a label in force, by country). Lists are cut to `limit` rows, largest first.",
+      "params": {
+        "measure": {
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "totals",
+            "products_in_force",
+            "products_naming_a_plant",
+            "products_naming_no_plant",
+            "top_plants",
+            "top_labelers",
+            "top_drugs",
+            "plants_by_country"
+          ]
+        },
+        "on_date": {
+          "kind": "date",
+          "default": "today"
+        },
+        "limit": {
+          "kind": "limit",
+          "default": 10,
+          "max": 100
+        }
+      },
+      "cypher": [
+        "WITH date($on_date) AS d WHERE $measure = 'totals'",
+        "CALL () { MATCH (n:Product) RETURN 'Product' AS key, count(n) AS value",
+        "  UNION ALL MATCH (n:Drug) RETURN 'Drug' AS key, count(n) AS value",
+        "  UNION ALL MATCH (n:Labeler) RETURN 'Labeler' AS key, count(n) AS value",
+        "  UNION ALL MATCH (n:Site) RETURN 'Site' AS key, count(n) AS value",
+        "  UNION ALL MATCH (n:Registrant) RETURN 'Registrant' AS key, count(n) AS value",
+        "  UNION ALL MATCH (n:Event) RETURN 'Event' AS key, count(n) AS value }",
+        "RETURN $measure AS measure, toString(d) AS on_date, key, null AS name, value ORDER BY key",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'products_in_force'",
+        "MATCH (p:Product) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d)",
+        "RETURN $measure AS measure, toString(d) AS on_date, null AS key, null AS name, count(p) AS value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'products_naming_a_plant'",
+        "MATCH (p:Product) WHERE EXISTS { MATCH (p)-[m:MADE_AT]->(:Site) WHERE m.from <= d AND m.to > d }",
+        "RETURN $measure AS measure, toString(d) AS on_date, null AS key, null AS name, count(p) AS value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'products_naming_no_plant'",
+        "MATCH (p:Product) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->(:Site) WHERE m.from <= d AND m.to > d }",
+        "RETURN $measure AS measure, toString(d) AS on_date, null AS key, null AS name, count(p) AS value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'top_plants'",
+        "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+        "WITH d, s, count(DISTINCT p) AS value ORDER BY value DESC, s.duns LIMIT $limit",
+        "RETURN $measure AS measure, toString(d) AS on_date, s.duns AS key, s.name AS name, value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'top_labelers'",
+        "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d)",
+        "WITH d, l, count(DISTINCT p) AS value ORDER BY value DESC, l.id LIMIT $limit",
+        "RETURN $measure AS measure, toString(d) AS on_date, l.id AS key, l.name AS name, value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'top_drugs'",
+        "MATCH (p:Product)-[:IS]->(dr:Drug) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d)",
+        "WITH d, dr, count(DISTINCT p) AS value ORDER BY value DESC, dr.id LIMIT $limit",
+        "RETURN $measure AS measure, toString(d) AS on_date, dr.id AS key, dr.name AS name, value",
+        "UNION ALL",
+        "WITH date($on_date) AS d WHERE $measure = 'plants_by_country'",
+        "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+        "WITH d, coalesce(s.country, '') AS country, count(DISTINCT s) AS value ORDER BY value DESC, country LIMIT $limit",
+        "RETURN $measure AS measure, toString(d) AS on_date, country AS key, null AS name, value"
+      ]
+    },
+    "drug_labelers": {
+      "description": "Who sells a drug: every labeler with a product of the drug whose label is in force on the date, with the number of products, the labeler's DUNS and up to 20 NDCs. drug is a drug id (such as HEPARIN SODIUM|INJ) or part of an ingredient name. One row per drug and labeler, most products first; `labelers` is the drug's labeler count before `limit`.",
+      "params": {
+        "drug": {
+          "kind": "text",
+          "required": true
+        },
+        "on_date": {
+          "kind": "date",
+          "default": "today"
+        },
+        "limit": {
+          "kind": "limit",
+          "default": 50,
+          "max": 200
+        }
+      },
+      "cypher": [
+        "WITH date($on_date) AS d",
+        "OPTIONAL MATCH (dr:Drug) WHERE dr.id = $drug OR toUpper(dr.name) CONTAINS $drug OR dr.id CONTAINS $drug",
+        "WITH d, collect(dr) AS drugs",
+        "UNWIND CASE WHEN size(drugs) = 0 THEN [null] ELSE drugs END AS dr",
+        "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(dr) WHERE any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d)",
+        "WITH d, dr, l, p ORDER BY p.id",
+        "WITH d, dr, l, collect(DISTINCT p.id) AS ndcs",
+        "WITH d, dr, collect(CASE WHEN l IS NULL THEN null ELSE {l: l, ndcs: ndcs} END) AS per",
+        "UNWIND CASE WHEN size(per) = 0 THEN [null] ELSE per END AS x",
+        "WITH d, dr, size(per) AS labelers, x ORDER BY dr.id, size(x.ndcs) DESC, x.l.name, x.l.id",
+        "WITH d, dr, labelers, collect(x)[0..$limit] AS shown",
+        "UNWIND CASE WHEN size(shown) = 0 THEN [null] ELSE shown END AS x",
+        "RETURN CASE WHEN dr IS NULL THEN 'NOT_FOUND' WHEN labelers = 0 THEN 'NONE_FOUND' ELSE 'FOUND' END AS verdict,",
+        "       toString(d) AS on_date, dr.id AS drug_id, dr.name AS drug, labelers,",
+        "       x.l.id AS labeler_id, x.l.name AS labeler, x.l.duns AS labeler_duns, size(x.ndcs) AS products,",
+        "       [n IN x.ndcs | n][0..20] AS ndcs",
+        "ORDER BY drug_id, products DESC, labeler, labeler_id"
+      ]
+    },
+    "lookup_product": {
+      "description": "Find products by NDC (any common form), product name, generic name, labeler name, labeler DUNS or drug id, with the labeler's DUNS, the drug id, dosage form, route, marketing category, whether the label is in force on the date and how many plants it names. Exact NDC matches first.",
+      "params": {
+        "text": {
+          "kind": "text",
+          "required": true
+        },
+        "on_date": {
+          "kind": "date",
+          "default": "today"
+        },
+        "limit": {
+          "kind": "limit",
+          "default": 10,
+          "max": 50
+        }
+      },
+      "derived": {
+        "ndcs": "ndc_candidates(text)"
+      },
+      "cypher": [
+        "WITH date($on_date) AS d",
+        "MATCH (p:Product)",
+        "OPTIONAL MATCH (l:Labeler)-[:LABELS]->(p)",
+        "OPTIONAL MATCH (p)-[:IS]->(dr:Drug)",
+        "WITH d, p, l, dr",
+        "WHERE p.id IN $ndcs OR toUpper(p.name) CONTAINS $text OR toUpper(p.generic) CONTAINS $text OR toUpper(l.name) CONTAINS $text OR dr.id CONTAINS $text OR l.duns = $text",
+        "WITH d, p, l, dr, CASE WHEN p.id IN $ndcs THEN 0 ELSE 1 END AS rank",
+        "ORDER BY rank, p.name, p.id",
+        "LIMIT $limit",
+        "CALL (p, d) {",
+        "  OPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.from <= d AND m.to > d",
+        "  RETURN count(DISTINCT s) AS plants",
+        "}",
+        "RETURN p.id AS ndc, p.name AS name, p.generic AS generic, p.dosage_form AS dosage_form, p.route AS route,",
+        "       p.marketing_category AS marketing_category, l.id AS labeler_id, l.name AS labeler, l.duns AS labeler_duns,",
+        "       dr.id AS drug_id, toString(d) AS on_date, any(k IN range(0, size(coalesce(p.label_from, [])) - 1) WHERE p.label_from[k] <= d AND p.label_to[k] > d) AS label_in_force, plants"
+      ]
+    }
+  },
+  "notes_by_tool": {
+    "drug_labelers": {
+      "FOUND": "Labelers with a product of this drug whose label is in force on the date.",
+      "NONE_FOUND": "The drug is in the store, but no product of it has a label in force on that date.",
+      "NOT_FOUND": "No drug in the store matches that id or name."
+    }
+  }
+}

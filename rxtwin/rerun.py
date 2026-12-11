@@ -13,11 +13,12 @@ from __future__ import annotations
 import json
 import shlex
 
-from .tools import Tools, _plain, _resolve_alias, normalize
+from . import tools as _tools
+from .tools import Tools, _plain, _resolve_alias
 
 def bound_params(name: str, args: dict, today: str | None) -> tuple[str, dict]:
     """The template `name` runs and the parameters Tools.run binds to it."""
-    shown, params = normalize(name, args or {}, today)
+    shown, params = _tools.normalize(name, args or {}, today)  # looked up at call time: install() may wrap it
     target, bound = _resolve_alias(name, shown, params)
     return target, _plain(bound)
 
