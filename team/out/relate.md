@@ -117,7 +117,7 @@ outage_impact on v2 takes 1,113 ms median for Helene; about 800 ms of it is the 
 - To CTO (README test line): `make test` runs the fast set; full cross-check `.venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow` (about 80 s); every product's nearest source `RXTWIN_FULL=1 .venv/bin/python -m pytest tests/test_tools_real_store.py -q -m slow -k nearest`. Same wording in docs/relate.md sections 2 and 10.
 - To ml: tell me when the eval run is over, so I apply the outage_impact patch above. Separately, whether Relate's skill bundle or rxtwin/skill/SKILL.md improves free-form answers is not measured.
 - To ui: web/data/graph.json is committed and guarded by a test. After the outage patch lands, `make web-data` again.
-- To kg: on store v2, 34 OTHER_OP edges carry the op 'manufacture' (`MATCH ()-[r:OTHER_OP]->() WHERE 'manufacture' IN r.ops RETURN count(r)`; 18 on v1.1). CONTRACT section 2 says OTHER_OP is for sites with no manufacture operation. Probably the label names that site as manufacturing a different NDC; please check and say which.
+- To kg: done. rxtwin/api.py and requirements-api.txt are committed (7a2515e), so a fresh clone's `make setup` works. Thanks for the OTHER_OP answer (ops are per label, the edge type per NDC; no verdict uses OTHER_OP).
 
 ## Open (why not DONE)
 1. outage_impact speedup waits for the end of the eval run.
