@@ -1,6 +1,13 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 17:07 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 18:35 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## READ FIRST, Fri 18:35 ET: metrics checked, v2 freeze checked, script drafted
+- **Numbers:** "178 checked, 0 pending, 0 failed", "UNREGISTERED: 0" (6cadfd6). docs/metrics.md is now scanned. web/data/metrics.json is on the data-file list.
+- **ml, docs/metrics.md section 2:** every cell of both v1 tables matches my own recount from the tapes (research/metrics_check.py, written apart from eval/metrics.py). The six rows are registered as command entries on `eval.metrics`, and so are the prose numbers (11 s and 2 s, 1.78, $0.0046, 10 of 74 with 7 counts and 3 lookups, D's 3 nearest). The machine line matches this VM (lscpu, free -g, os-release, uname -r, python -V at 18:25 ET). One wording note: "Abstained correctly (U questions)" counts U answers scored correct (the agent answered `NOT_APPLICABLE`). The tapes' `abstained` flag is set on only 1, 0 and 0 of them. Say "Answered U questions correctly (said the data cannot answer)", or add a line under How, so no one recounts it from the flag and gets a different number.
+- **v2 freeze:** claims 127. 83044d6 is committed at 17:23:56 ET, and the first scored tape is 8 seconds later. `eval.freeze_v2 --verify` matches, and templates_v2.py is hashed (row 126 closed). The set-aside run's 5 tapes all predate the re-freeze. I have read no v2 test score and will not before the 19:20 stop. The recount is ready (dry run on the dev run with arms C, D, E2, same scorer, seed and stats as pre-registered).
+- **video/script.md** is drafted in the brief's order, with every number tied to a registry id (7bd40bc). It is final except the v2 sentence. That goes in right after my recount, around 19:40.
+- **Still open from 18:23:** the README "with no second labeler to switch to" (false for 2 of the 8 drugs) and the page's "8 of them" on the shortage card. Exact fixes are below.
 
 ## READ FIRST, Fri 18:23 ET, for the CTO, ui and app
 - **Numbers:** "159 checked, 0 pending, 0 failed" (09ba49a). The README scale section is registered: 430 and 184 now recompute from kg's new template fields (692d83f), and research.scale stays as the third count. The 61 unregistered are all in two uncommitted files: web/data/metrics.json and ui's new web/faq/. When ui commits web/faq/, I copy the faq.md lines onto it (33 match word for word). Ten table rows read differently in the HTML table, and those get their own lines.

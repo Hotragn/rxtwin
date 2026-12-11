@@ -35,7 +35,7 @@ I tested whether this helps an AI agent. One model answered 90 frozen questions 
 The repo has the store, every run and every source. Open the page, or run make demo.
 
 ## Notes for the final version
-- The word count is about 265 with the v2 sentence left out. Leave room for about 25 words of v2.
+- Spoken words now: about 270 without the v2 sentence. When v2 goes in, cut section 4 to its first sentence to stay near 280.
 - Section 3 names no drug, because the judge picks one on screen. If qa's shot types a specific drug, name that drug and register its result.
 - "One plant makes 243 products for 28 labelers" is Gland Pharma, DUNS 918601238. Say the name only if the shot shows it.
 - Do not say "nearly 90%" or round any number; read them as registered.
