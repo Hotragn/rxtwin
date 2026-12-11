@@ -7,6 +7,7 @@ import { productCombo } from './combo.js';
 import { howAnswered } from './answered.js';
 import { cypher } from './cypher-door.js';
 import { app } from './state.js';
+import { tidy, sameProduct, badDate, dateNote, explain, notFoundNote } from './inputs.js';
 
 export const PRESETS = [
   {
@@ -77,12 +78,14 @@ function exposureBlock(result) {
     rowsTable(result.rows, { caption: 'Products whose label names the plant', columns: ['ndc', 'product', 'labeler', 'drug_id', 'from', 'to', 'version'], limit: 40 }));
 }
 
-export function renderResult(out, result, { title } = {}) {
+export function renderResult(out, result, { title, notes = [] } = {}) {
   const head = h('div', { class: 'ws-result-head' },
     title ? h('h3', { class: 'ws-result-title' }, title) : '',
     qaHash(result), qaCall(result));
   const parts = [head];
   if (result.verdict) parts.push(verdictBlock(result));
+  if (result.verdict === 'NOT_FOUND') parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, notFoundNote(result)));
+  for (const n of notes) if (n) parts.push(h('p', { class: 'input-note', 'data-qa': 'input-note' }, n));
   if (result.tool === 'plant_exposure') parts.push(exposureBlock(result));
   if (result.tool === 'nearest_independent_source') parts.push(nearestBlock(result));
   if (['check_backup', 'check_against_event'].includes(result.tool) && result.rows?.length) {
@@ -107,11 +110,11 @@ export async function runAndShow(out, tool, args, { title } = {}) {
   try {
     const result = await runTool(tool, args);
     app.setLast(result);
-    renderResult(out, result, { title });
+    renderResult(out, result, { title, notes: [await dateNote(result.args?.on_date)] });
     app.explorer?.seed(result);
     return result;
   } catch (err) {
-    out.replaceChildren(h('p', { class: 'unknown-note' }, `The check did not run: ${err.message}`));
+    out.replaceChildren(h('p', { class: 'unknown-note', 'data-qa': 'input-note' }, explain(err)));
     return null;
   }
 }
@@ -158,16 +161,25 @@ export async function mountCheck({ presetsEl, formEl, outEl }) {
     e.preventDefault();
     err.textContent = '';
     for (const b of presetsEl.querySelectorAll('.preset')) b.setAttribute('aria-pressed', 'false');
+    const bad = badDate(date);
+    if (bad) { err.textContent = bad; date.focus(); return; }
     const on = date.value || null;
-    if (!cur.value) { err.textContent = 'Pick the product you buy now.'; cur.input.focus(); return; }
+    const now = tidy(cur.value);
+    const backup = tidy(cand.value);
+    if (!now) { err.textContent = 'Pick the product you buy now: type a drug name, a labeler or an NDC.'; cur.input.focus(); return; }
     if (modeVal() === 'event') {
-      runAndShow(outEl, 'check_against_event', { ndc: cur.value, event: eventSel.value, on_date: on }, { title: 'Your check' });
+      runAndShow(outEl, 'check_against_event', { ndc: now, event: eventSel.value, on_date: on }, { title: 'Your check' });
     } else {
-      if (!cand.value) {
-        runAndShow(outEl, 'nearest_independent_source', { ndc: cur.value, on_date: on }, { title: 'Your product: the nearest independent source' });
+      if (!backup) {
+        runAndShow(outEl, 'nearest_independent_source', { ndc: now, on_date: on }, { title: 'Your product: the nearest independent source' });
         return;
       }
-      runAndShow(outEl, 'check_backup', { current_ndc: cur.value, candidate_ndc: cand.value, on_date: on }, { title: 'Your check' });
+      if (sameProduct(now, backup)) {
+        err.textContent = 'That is the same product twice. Pick a different backup, or leave the backup empty to find the nearest independent source.';
+        cand.input.focus();
+        return;
+      }
+      runAndShow(outEl, 'check_backup', { current_ndc: now, candidate_ndc: backup, on_date: on }, { title: 'Your check' });
     }
   });
 

@@ -9,6 +9,7 @@
 // Drawn by hand in the RxTwin look: boxes with a small seeded wobble, relationship names on the lines,
 // out-of-force label versions dashed. Every box is a keyboard stop, and the graph is also given as text.
 
+import { badDate, longDate, labelSpan } from './inputs.js';
 import { h, verdictChip, VERDICTS } from '../ui.js';
 import { runTool } from '../engine.js';
 import { howAnswered } from './answered.js';
@@ -620,7 +621,17 @@ export function mountExplorer(root) {
   }
 
   slider.addEventListener('input', () => setDate(fromDay(Number(slider.value))));
-  dateBox.addEventListener('change', () => { if (/^\d{4}-\d{2}-\d{2}$/.test(dateBox.value)) setDate(dateBox.value); });
+  dateBox.addEventListener('change', async () => {
+    const v = dateBox.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { dateSaid.textContent = badDate(dateBox) ?? 'Type a date as YYYY-MM-DD, or move the slider.'; return; }
+    if (v > today()) { dateSaid.textContent = `${longDate(v)} is in the future. The graph holds labels up to today, so the explorer stops at today.`; return; }
+    if (v < dateBox.min) {
+      const s = await labelSpan();
+      dateSaid.textContent = `The explorer starts on ${longDate(dateBox.min)}.${s?.first ? ` The earliest label version in the store took effect on ${longDate(s.first)}.` : ''}`;
+      return;
+    }
+    setDate(v);
+  });
   prevBtn.addEventListener('click', () => { const b = boundaries().filter((d) => d < date); if (b.length) setDate(b[b.length - 1]); });
   nextBtn.addEventListener('click', () => { const b = boundaries().filter((d) => d > date && d <= today()); if (b.length) setDate(b[0]); });
   resetBtn.addEventListener('click', () => seedResult && seed(app.last ?? seedResult, { keepDate: true }));

@@ -68,7 +68,12 @@ export function mountConsole(root) {
         return;
       }
       if (r.error) {
-        out.replaceChildren(h('p', { class: 'unknown-note' }, `Relate answered with an error: ${r.error}`));
+        const timedOut = /timed out/.test(r.error);
+        const multi = /;\s*\S/.test(statement);
+        out.replaceChildren(h('div', { class: 'input-note', 'data-qa': 'input-note', 'data-error': timedOut ? 'timeout' : 'error' },
+          h('p', {}, timedOut ? r.error
+            : `Relate could not run this statement.${multi ? ' It holds more than one statement, and the console runs one at a time: remove everything after the semicolon.' : ' Check the spelling against the labels and relationships listed under the box.'} Relate said:`),
+          timedOut ? '' : h('pre', { class: 'cy-err' }, r.error)));
         return;
       }
       const card = h('article', { class: 'ws-result', 'data-qa': 'result' },

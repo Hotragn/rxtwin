@@ -1,6 +1,7 @@
 // Panel 5: product lookup. Find a product, then see every label version we hold for it on a timeline:
 // which plant each version named, and the dates it was in force. Events in the graph are marked.
 
+import { tidy, explain, notFoundNote } from './inputs.js';
 import { h, rowsTable } from '../ui.js';
 import { runTool } from '../engine.js';
 import { productCombo } from './combo.js';
@@ -87,8 +88,8 @@ export function mountLookup(root) {
   let events = null;
 
   async function run() {
-    const ndc = combo.value;
-    if (!ndc) { combo.input.focus(); return; }
+    const ndc = tidy(combo.value);
+    if (!ndc) { out.replaceChildren(h('p', { class: 'input-note', 'data-qa': 'input-note' }, 'Type a drug name, a labeler or an NDC, then pick a product from the list.')); combo.input.focus(); return; }
     go.disabled = true;
     out.replaceChildren(h('p', { class: 'muted working' }, 'Running label_history and who_makes in your browser...'));
     try {
@@ -97,7 +98,10 @@ export function mountLookup(root) {
       const hist = await runTool('label_history', { ndc });
       const who = await runTool('who_makes', { ndc });
       if (!hist.rows.length) {
-        out.replaceChildren(h('p', { class: 'note' }, `No label versions for ${hist.args.ndc} in the store.`), howAnswered(hist));
+        const say = who.status === 'NOT_FOUND' || who.verdict === 'NOT_FOUND'
+          ? notFoundNote({ ...who, rows: [{ side: 'product' }] })
+          : `${hist.args.ndc} is in the store, but no label version for it is on record, so there is no history to draw.`;
+        out.replaceChildren(h('p', { class: 'input-note', 'data-qa': 'input-note' }, say), howAnswered(hist));
         return;
       }
       const first = who.rows[0] ?? {};
@@ -118,7 +122,7 @@ export function mountLookup(root) {
           rowsTable(who.rows, { caption: 'who_makes', columns: ['site_name', 'site_duns', 'registrant', 'setid', 'version', 'from', 'to'] }),
           howAnswered(who)));
     } catch (err) {
-      out.replaceChildren(h('p', { class: 'unknown-note' }, `The lookup did not run: ${err.message}`));
+      out.replaceChildren(h('p', { class: 'input-note', 'data-qa': 'input-note' }, explain(err)));
     } finally {
       go.disabled = false;
     }

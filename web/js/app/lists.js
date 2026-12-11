@@ -3,12 +3,37 @@
 
 import { h, rowsTable, verdictChip, VERDICTS } from '../ui.js';
 import { runTool, whatIf } from '../engine.js';
-import { parsePairs } from '../buyer.js';
+import { tidy, sameProduct, badDate, dateNote, explain } from './inputs.js';
 import { howAnswered } from './answered.js';
 import { qaHash, qaCall } from './check.js';
 import { app } from './state.js';
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const note = (text) => h('p', { class: 'input-note', 'data-qa': 'input-note' }, text);
+
+// Pairs from pasted text or a CSV: one pair per line. NDCs in any form a buyer pastes (10 or 11 digits,
+// with or without hyphens, package NDCs) go to the engine as typed; its normaliser decides.
+const NDCISH = /^(?=(?:\D*\d){8})[\d-]{8,14}$/;
+export function readPairs(text) {
+  const pairs = []; const skipped = []; const seen = new Map();
+  let headerDone = false;
+  String(text ?? '').split(/\r?\n/).forEach((line, i) => {
+    const cells = line.split(/[,\t;|]+|\s+/).map(tidy).filter(Boolean);
+    if (!cells.length) return;
+    const ndcs = cells.filter((c) => NDCISH.test(c));
+    if (!headerDone && !ndcs.length && pairs.length === 0 && skipped.length === 0) { headerDone = true; return; }
+    headerDone = true;
+    const n = i + 1;
+    const odd = cells.find((c) => !NDCISH.test(c));
+    if (ndcs.length < 2) { skipped.push(`line ${n}: ${odd ? `"${odd}" is not an NDC` : 'only one NDC'}`); return; }
+    if (sameProduct(ndcs[0], ndcs[1])) { skipped.push(`line ${n}: the same product on both sides`); return; }
+    const twin = [...seen.entries()].find(([[c, b]]) => sameProduct(c, ndcs[0]) && sameProduct(b, ndcs[1]));
+    if (twin) { skipped.push(`line ${n}: repeats line ${twin[1]}`); return; }
+    seen.set([ndcs[0], ndcs[1]], n);
+    pairs.push([ndcs[0], ndcs[1]]);
+  });
+  return { pairs, skipped };
+}
 
 function resultCard(result, ...parts) {
   return h('article', { class: 'ws-result', 'data-qa': 'result' },
@@ -47,8 +72,14 @@ export function mountBackupList(root) {
     out);
   file.addEventListener('change', async () => { if (file.files[0]) ta.value = await file.files[0].text(); });
   run.addEventListener('click', async () => {
-    const { pairs, bad } = parsePairs(ta.value);
-    if (!pairs.length) { out.replaceChildren(h('p', { class: 'note' }, 'No pairs found. Each line needs two NDCs, like 14537-820,43203-852.')); return; }
+    const { pairs, skipped } = readPairs(ta.value);
+    const badD = badDate(date.input);
+    if (badD) { out.replaceChildren(note(badD)); return; }
+    if (!pairs.length) {
+      out.replaceChildren(note(`No pairs to check. Each line needs two NDCs, the product you buy now and its backup, like 14537-820,43203-852.${skipped.length ? ` Skipped ${skipped.join('; ')}.` : ''}`));
+      return;
+    }
+    if (pairs.length > 500) { out.replaceChildren(note(`That is ${pairs.length} pairs. One check takes up to 500; split the list and run it in parts.`)); return; }
     run.disabled = true;
     out.replaceChildren(h('p', { class: 'muted working' }, `Checking ${plural(pairs.length, 'pair')} in your browser...`));
     try {
@@ -66,6 +97,8 @@ export function mountBackupList(root) {
           shared: mid ? `${mid.name}${/^[SR]\d{9}$/.test(mid.key) ? ` (DUNS ${mid.key.slice(1)})` : ''}` : '',
         };
       });
+      const missing = [...new Set(r.rows.filter((x) => x.fact === 'NOT_FOUND').map((x) => (x.side === 'candidate' ? x.candidate_input : x.current_input)))];
+      const dn = await dateNote(r.args.on_date);
       const counts = {};
       for (const s of summary) counts[s.verdict] = (counts[s.verdict] ?? 0) + 1;
       const risky = (counts.SAME_PLANT ?? 0) + (counts.SAME_REGISTRANT ?? 0);
@@ -96,11 +129,13 @@ export function mountBackupList(root) {
           ? `${plural(risky, 'backup')} of ${summary.length} would go down with the product it backs up: the two labels share a plant or a registrant.`
           : `None of the ${summary.length} backups shares a plant or a registrant with the product it backs up.`),
         h('div', { class: 'tally' }, ...Object.keys(VERDICTS).filter((v) => counts[v]).map((v) => h('span', {}, h('b', {}, String(counts[v])), verdictChip(v)))),
-        bad.length ? h('p', { class: 'note' }, `Skipped line${bad.length === 1 ? '' : 's'} ${bad.join(', ')}: not two NDCs.`) : '',
+        skipped.length ? note(`Skipped ${skipped.join('; ')}.`) : '',
+        missing.length ? note(`Not in the store: ${missing.join(', ')}. The store holds injectable products only; check those numbers.`) : '',
+        dn ? note(dn) : '',
         h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Verdict for each pair' }, table),
         h('div', { class: 'row-actions' }, dl)));
     } catch (err) {
-      out.replaceChildren(h('p', { class: 'unknown-note' }, `The check did not run: ${err.message}`));
+      out.replaceChildren(note(explain(err)));
     } finally {
       run.disabled = false;
     }
@@ -115,10 +150,13 @@ export async function mountPlants(root) {
   const out = h('div', { class: 'out', 'aria-live': 'polite' });
   root.replaceChildren(h('div', { class: 'inline-form' }, date.el, run), out);
   async function go() {
+    const badD = badDate(date.input);
+    if (badD) { out.replaceChildren(note(badD)); return; }
     run.disabled = true;
     out.replaceChildren(h('p', { class: 'muted working' }, 'Running plants_you_cant_lose in your browser...'));
     try {
       const r = await runTool('plants_you_cant_lose', { on_date: date.input.value || null, limit: 50 });
+      const dn = await dateNote(r.args.on_date);
       const top = r.rows[0];
       const table = h('table', { class: 'rows' },
         h('caption', {}, 'Drugs with one named plant, most labelers first'),
@@ -139,9 +177,10 @@ export async function mountPlants(root) {
         })));
       out.replaceChildren(resultCard(r,
         top ? h('p', { class: 'lead-fact' }, `Top of the list on ${r.args.on_date}: ${top.drug}. ${plural(top.labelers, 'labeler')} and ${plural(top.products, 'product')}, and every label that names a plant names ${top.site_name} (DUNS ${top.site_duns}).`) : h('p', {}, 'No drug on that date has a single named plant.'),
+        dn ? note(dn) : '',
         h('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Plants you can\'t lose' }, table)));
     } catch (err) {
-      out.replaceChildren(h('p', { class: 'unknown-note' }, `The list did not run: ${err.message}`));
+      out.replaceChildren(note(explain(err)));
     } finally {
       run.disabled = false;
     }
@@ -166,8 +205,12 @@ export function mountOffline(root) {
     out);
 
   async function go() {
-    const duns = plant.value.replace(/[\s-]/g, '');
-    if (!/^\d{9}$/.test(duns)) { out.replaceChildren(h('p', { class: 'note' }, 'A DUNS number has nine digits, leading zeros included.')); return; }
+    const typed = tidy(plant.value).replace(/[\s-]/g, '');
+    if (!typed) { out.replaceChildren(note('Type a plant\'s DUNS number, for example 059140764 for Baxter\'s North Cove plant.')); return; }
+    if (!/^\d{1,9}$/.test(typed)) { out.replaceChildren(note(`"${tidy(plant.value)}" is not a DUNS number. A DUNS number is up to nine digits, for example 059140764.`)); return; }
+    const duns = typed.padStart(9, '0');
+    const badD = badDate(date.input);
+    if (badD) { out.replaceChildren(note(badD)); return; }
     const on = date.input.value || null;
     run.disabled = true;
     out.replaceChildren(h('p', { class: 'muted working' }, 'Opening a transaction, marking the plant down, rerunning the checks...'));
@@ -206,7 +249,7 @@ export function mountOffline(root) {
               : `After the rollback the rows differ from before the outage (before ${before.rows_sha256.slice(0, 12)}..., after ${plantsAfter.rows_sha256.slice(0, 12)}..., ${impactAfter.rows.length} rows still hit). That is a bug, and the page says so instead of hiding it.`)),
           howAnswered(impact)));
     } catch (err) {
-      out.replaceChildren(h('p', { class: 'unknown-note' }, `The what-if did not run: ${err.message}`));
+      out.replaceChildren(note(explain(err)));
     } finally {
       run.disabled = false;
     }
