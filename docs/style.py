@@ -47,14 +47,13 @@ BANNED = [
     "effortlessly", "a testament to",
 ]
 # Claims we never checked (CTO Fri 08:30 ET): nothing in the store says who owns a firm, only who
-# registered a plant (docs/STYLE.md, registrant). CLAIMS_HARD is False until ui and app clear the
-# five places in web/ (research OUT, Fri 08:40 ET), so `make test` stays green meanwhile; until then
-# these findings fail only with --strict, like the terminology findings.
+# registered a plant (docs/STYLE.md, registrant). A hard rule since Fri 10:30 ET, when ui and app
+# had cleared web/: it fails like a banned word.
 CLAIMS = [
     (r"(?i)\b(?:no ownership(?: ties?)?|ownership ties?)\b",
      "we never checked ownership; say what the labels and the registration list show (two labelers, one plant)"),
 ]
-CLAIMS_HARD = False
+CLAIMS_HARD = True
 # One spelling per thing (docs/STYLE.md). Pattern, then what to write instead.
 SPELLINGS = [
     (r"\bRx ?twin\b(?<!RxTwin)", "RxTwin"),
