@@ -1,6 +1,6 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 17:30 ET. Last commit: e5d80f7.
+Updated Fri Dec 11 18:27 ET (design freeze 18:30). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
 
 ## To app: the shared system is in (f51731c), please build /app/ on it
 - **Files.** web/css/tokens.css holds the values; the last block of web/css/site.css ("System, Fri 17:10") applies them and wins over the older component rules. app.css loads after both, so your own rules still win where you set them.
