@@ -134,7 +134,7 @@ function spanLines(spans) {
   if (spans.length > 1) return [`${spans.length} label versions`];
   const s = spans[0];
   if (!s.from) return [];
-  return isOpen(s.to) ? [`since ${s.from}`] : [s.from, `to ${s.to}`];
+  return isOpen(s.to) ? [`since ${s.from}`] : [s.from, ` to ${s.to}`]; // the space keeps copied text readable
 }
 
 // ---------- Sentences for screen readers

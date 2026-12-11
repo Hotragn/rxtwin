@@ -2,7 +2,7 @@
 //
 // Live mode: web/wasm/rxtwin.js (built by the relate session) runs Relate 1.6.0
 // compiled to WebAssembly in a worker, over the same graph as store/rxtwin.rl.
-// Sample mode: only while the live engine is missing (or with ?engine=sample).
+// Sample mode: only with ?engine=sample, for working on the page without the graph.
 // The page then says so in a banner on every screen, and no hash badge claims a match.
 
 import { rowsHash } from './canon.js';
@@ -13,17 +13,8 @@ let info = null;
 export async function connect({ onProgress } = {}) {
   const want = new URLSearchParams(location.search).get('engine');
   const liveUrl = new URL('../wasm/rxtwin.js', import.meta.url);
-  let liveExists = false;
   if (want !== 'sample') {
-    try {
-      const head = await fetch(liveUrl, { method: 'HEAD', cache: 'no-store' });
-      liveExists = head.ok;
-    } catch {
-      liveExists = false;
-    }
-  }
-  if (liveExists) {
-    // If the live module exists but fails, show the failure. Never fall back quietly.
+    // The live engine ships with the page. If it fails, show the failure. Never fall back quietly.
     impl = await import(liveUrl.href);
     const meta = await impl.init({ onProgress });
     info = { mode: 'live', ...meta };

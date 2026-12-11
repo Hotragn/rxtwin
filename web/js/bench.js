@@ -13,10 +13,11 @@ const TOOLS = [
 ];
 
 function picker(label, id, onPick) {
-  const input = h('input', { type: 'search', id, autocomplete: 'off', placeholder: 'Name, NDC or company', 'aria-describedby': `${id}-hint` });
+  const input = h('input', { type: 'text', enterkeyhint: 'search', id, autocomplete: 'off', spellcheck: 'false', placeholder: 'Name, NDC or company', 'aria-describedby': `${id}-hint` });
   const list = h('ul', { class: 'pick-list', id: `${id}-list`, 'aria-label': `Matches for ${label}` });
   const chosen = h('p', { class: 'chosen', 'aria-live': 'polite' });
   let t = null;
+  let picked = null;
   const search = async () => {
     const q = input.value.trim();
     if (q.length < 2) { list.replaceChildren(); return; }
@@ -29,12 +30,24 @@ function picker(label, id, onPick) {
   const pick = (row) => {
     list.replaceChildren();
     input.value = row.ndc;
+    picked = row.ndc;
     chosen.replaceChildren('Chosen: ', h('strong', {}, row.ndc), ` ${row.name}, ${row.labeler}`);
     onPick(row);
   };
-  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(search, 180); });
+  input.addEventListener('input', () => {
+    // Typing replaces an earlier pick: the run uses what the box says now.
+    if (input.value.trim() !== picked) {
+      picked = null;
+      chosen.replaceChildren();
+      onPick(null);
+    }
+    clearTimeout(t);
+    t = setTimeout(search, 180);
+  });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { const b = list.querySelector('button'); if (b) { e.preventDefault(); b.focus(); } }
+    // Escape closes the match list and keeps what was typed.
+    if (e.key === 'Escape') { clearTimeout(t); if (list.childElementCount) { e.preventDefault(); list.replaceChildren(); } }
   });
   list.addEventListener('keydown', (e) => {
     const btns = [...list.querySelectorAll('button')];

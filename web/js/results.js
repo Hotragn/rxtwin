@@ -3,6 +3,7 @@
 
 import { h } from './ui.js';
 import { summarize, summaryText } from './tape.js';
+import { optionalJson } from './data.js';
 
 async function getJson(url) {
   try {
@@ -15,7 +16,7 @@ async function getJson(url) {
 
 // results.json shape, agreed with ml: {title?, summary?, preregistered?, table: {columns: [], rows: [[]]}, notes?: []}
 export async function mountResults(root) {
-  const r = await getJson('data/results.json');
+  const r = await optionalJson('data/results.json');
   if (!r?.table) {
     root.replaceChildren(h('p', { class: 'placeholder' }, 'The scoreboard appears here when the frozen run finishes. It will show what the run shows, ties and losses included.'));
     return null;
@@ -35,7 +36,7 @@ export async function mountResults(root) {
 export async function mountJudges(root, { verification, compact = false } = {}) {
   const data = await getJson('data/judges.json');
   if (!data) return;
-  const results = await getJson('data/results.json');
+  const results = await optionalJson('data/results.json');
   const numberCell = (from) => {
     const td = h('td', { class: 'num-cell' });
     if (from === 'tape' && verification) {

@@ -8,6 +8,7 @@ import { loadTape, verifyTape, mountTape, summarize, summaryText } from './tape.
 import { mountBench } from './bench.js';
 import { mountCantLose, mountBackupList, mountOffline } from './buyer.js';
 import { mountResults, mountJudges } from './results.js';
+import { has, optionalJson } from './data.js';
 
 const $ = (sel) => document.querySelector(sel);
 const params = new URLSearchParams(location.search);
@@ -132,6 +133,7 @@ async function runChanged(c, images) {
         return { ...x, setid: c.bags?.[id] ? `${id} (${c.bags[id].replace(/ bag$/, '')})` : id, to: fmtDate(x.to) };
       });
     const kids = [rowsTable(rows, { caption: `label_history(ndc="${r.args?.ndc}")`, columns: ['setid', 'version', 'from', 'to', 'site_duns'] }),
+      c.changed.dates_note ? h('p', { class: 'small muted' }, c.changed.dates_note) : '',
       h('p', { class: 'small' }, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms }))];
     const later = images.at(-1);
     if (images.length > 1) {
@@ -183,7 +185,9 @@ function heroSentence(c, r) {
   }
   if (r.tool === 'plant_exposure') {
     const labelers = new Set(r.rows.map((x) => x.labeler));
-    return `${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this factory: ${[...labelers].join(', ')}.`;
+    const list = [...labelers].join(', ').replace(/\.$/, '');
+    const when = r.args?.on_date ? `On the labels in force on ${r.args.on_date} (today), ` : 'On today\'s labels, ';
+    return `${when}${r.rows.length} product labels from ${labelers.size} labeler${labelers.size === 1 ? '' : 's'} name this factory: ${list}.`;
   }
   return r.note ?? VERDICTS[r.verdict]?.says ?? '';
 }
@@ -231,7 +235,10 @@ function engineStrip(info, err) {
   }
   strip.dataset.mode = info.mode;
   if (info.mode === 'live') {
-    text.textContent = `Relate ${info.relate_version} is running in this tab, compiled to WebAssembly. ${info.nodes ?? '?'} nodes and ${info.relationships ?? '?'} relationships, rebuilt from the export of store/rxtwin.rl${info.store_sha256 ? ` (sha256 ${shortHash(info.store_sha256)})` : ''}.`;
+    text.replaceChildren(
+      `Relate ${info.relate_version} is running in this tab, compiled to WebAssembly: ${info.nodes ?? '?'} nodes and ${info.relationships ?? '?'} relationships, built from the export of store/rxtwin.rl. `,
+      info.graph_sha256 ? h('span', { title: info.graph_sha256 }, `Graph sha256 ${shortHash(info.graph_sha256)}`) : '',
+      info.graph_sha256 ? ', a hash of the graph\'s contents: make web-data prints the same number after any rebuild of the store.' : '');
   } else {
     text.textContent = 'Sample data. The live Relate engine is not in this build yet, so the answers below come from a slice of an earlier store and are not checked.';
   }
@@ -255,7 +262,7 @@ function navHighlight() {
 
 async function mountArms(c) {
   const root = $('#arms');
-  const data = c.arms ? await getJson(c.arms) : null;
+  const data = c.arms ? await optionalJson(c.arms) : null;
   if (!data?.arms?.length) {
     root.replaceChildren(h('p', { class: 'placeholder' }, 'The three recorded answers go here once the eval session records them: the no-tools model, the code-sandbox agent and the typed-tools agent, each with its grade.'));
     root.classList.add('is-empty');
@@ -280,7 +287,7 @@ async function mountRockyMount(cases) {
     for (const row of r.rows) byLab.set(row.labeler, (byLab.get(row.labeler) ?? 0) + 1);
     const tally = h('ul', { class: 'labeler-tally' }, ...[...byLab].sort((a, b) => b[1] - a[1]).map(([l, n]) => h('li', {}, h('b', {}, String(n)), ` ${l}`)));
     root.replaceChildren(
-      h('p', {}, `Labels in force today that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler. Counts for the day of the tornado wait for the next store build.`),
+      h('p', {}, `Labels in force today${r.args?.on_date ? ` (${r.args.on_date})` : ''} that name ${r.rows[0]?.site_name ?? 'the plant'} (DUNS ${c.event.site_duns}) as their factory, by labeler. These are today's labels, not the ones in force on the day of the tornado. Counts for that day wait for the next store build.`),
       tally,
       h('p', {}, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
       h('details', { class: 'rows-details' }, h('summary', {}, `All ${r.rows.length} rows`), rowsTable(r.rows, { caption: 'plant_exposure rows', columns: ['labeler', 'ndc', 'product'], limit: 200 })));
@@ -311,7 +318,8 @@ async function boot() {
   if (c.pair) runPair(c);
 
   // Verify the recorded run once; the hero and the player share the result.
-  const tape = c.tape ? (await loadTape(c.tape)) ?? (info.mode === 'sample' ? await loadTape(`data/sample/tape-${caseId}.json`) : null) : null;
+  const realTape = c.tape && (await has(c.tape)) ? await loadTape(c.tape) : null;
+  const tape = realTape ?? (c.tape && info.mode === 'sample' ? await loadTape(`data/sample/tape-${caseId}.json`) : null);
   const verification = tape ? verifyTape(tape) : null;
   if (verification) {
     verification.then((res) => {

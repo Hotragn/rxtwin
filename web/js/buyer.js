@@ -93,7 +93,7 @@ export function mountBackupList(root) {
       out.replaceChildren(
         h('div', { class: 'tally' }, ...Object.keys(VERDICTS).filter((v) => counts[v]).map((v) => h('span', {}, h('b', {}, String(counts[v])), verdictChip(v)))),
         bad.length ? h('p', { class: 'note' }, `Skipped line${bad.length === 1 ? '' : 's'} ${bad.join(', ')}: not two NDCs.`) : '',
-        rowsTable(summary, { caption: `${summary.length} pairs checked`, columns: cols }),
+        rowsTable(summary, { caption: `${summary.length} pair${summary.length === 1 ? '' : 's'} checked`, columns: cols }),
         h('details', { class: 'rows-details' }, h('summary', {}, 'The path behind each verdict'), ...paths),
         h('div', { class: 'row-actions' }, dl, hashBadge(hashStateFor(r, null), { live: liveHashOf(r), ms: r._page?.ms })),
       );

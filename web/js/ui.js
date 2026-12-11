@@ -51,6 +51,7 @@ export function verdictChip(v, { big = false } = {}) {
 }
 
 const COLUMN_TITLES = {
+  shared: 'Shared factory or registrant',
   ndc: 'NDC', name: 'Product', product: 'Product', labeler: 'Labeler', drug_id: 'Drug key', drug: 'Drug',
   site_duns: 'Factory DUNS', site_name: 'Factory', registrant: 'Registrant', from: 'Label from', to: 'Label to',
   version: 'Label version', side: 'Side', setid: 'Set id', hops: 'Hops', labelers: 'Labelers', products: 'Products',
