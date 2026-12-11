@@ -1,6 +1,14 @@
 # OUT: research
 
-Updated Fri Dec 11 2026 (box clock about 00:45 ET). Items 1 to 4 done. Red team pass 3 under way. Numbers on store v2: 59 checked, 1 pending (eval), 0 failed. Limits and Devpost drafts on store v2. docs/claims.md has 84 rows.
+Updated Fri Dec 11 2026 (box clock about 00:40 ET). Items 1 to 4 done. Red team pass 3 under way. Numbers on store v2: 64 checked, 1 pending (eval), 0 failed. Limits and Devpost drafts on store v2. docs/claims.md has 89 rows.
+
+## READ FIRST, Fri 00:40 (box clock), for the CTO and ml: the first test tape hit a Groq output cap, and the free quota gives about 6 questions a day (claims rows 85 to 89)
+- **Row 86.** The first test-set tape (C, test-U06, 00:35 ET) ended `provider_limit` after 4.24 s: "Request too large for model `qwen/qwen3.8-27b` ... on output tokens per minute (OTPM): Limit 1000, Requested 3315". Groq's public table has no OTPM column; its page says ITPM and OTPM limits apply "If these limits are configured on your account". ml is already testing `max_output_tokens=1000` on dev. If that setting goes into the test run, the pre-registration says the change, the reason and the time go in docs/results.md, with the original numbers kept next to the new ones. test-U06 C was run under the old setting.
+- **Row 87.** Groq's free plan row for the model (fetched 00:37 ET): "qwen/qwen3.8-27b 30 1K 8K 200K", so 200K tokens a day. The 9 pilot tapes average about 31,161 tokens per question on all three arms, so about 6 questions a day (an estimate). At that size a McNemar test on the pre-registered gap has about 10% power. A tie would mean "not enough data", and docs/results.md should say so in those words.
+- **Row 85.** Only 2 of the 4 X items come from a company letter (Pfizer). X03 (Omidria) and X04 (ACD-A on Helene's date) take their outside lists from DailyMed labels. PREREGISTRATION.md is hashed, so leave it; say "4 outside-list items, 2 from Pfizer's letter" elsewhere. The Limits draft now says this, and its TODO is gone.
+- Row 88: ml.md says the provider waits on the daily cap. The OTPM refusal is not a wait (`backoff_wait_s` 0.0). Row 89: the 85-question power is right at alpha 0.05, but under the pre-registered Holm step the first test is at 0.025 (about 71% power).
+- Numbers: 5 new entries (eval.test_items 90, pfizer.letter_listed 14, pfizer.letter_in_graph 12, pfizer.letter_not_in_store 2, rocky.event_date 2023-07-19 for ui's cases.json). `make numbers --strict`: "RESULT: 64 checked, 1 pending, 0 failed", 0 unregistered.
+- I read store/rxtwin.rl read-only and did not rebuild it.
 
 ## NEW Fri 00:40 (box clock): numbers, Limits and Devpost on store v2 (972e7fb)
 - kg's committed store matches what I measured (sha256 3ffcbf8762f60e0e...). `make numbers --strict`: "RESULT: 59 checked, 1 pending, 0 failed", 0 unregistered; `pytest tests/test_numbers.py`: 4 passed. Only eval.results stays pending.

@@ -74,6 +74,10 @@
         {
           "file": "docs/devpost_draft.md",
           "text": "RxTwin answers `SAME_PLANT` for 2024-09-26"
+        },
+        {
+          "file": "web/data/cases.json",
+          "text": "2024-09-26"
         }
       ]
     },
@@ -1347,7 +1351,85 @@
       "appears": [
         {
           "file": "docs/limits_draft.md",
-          "text": "Pfizer's January 2024 list of Rocky Mount products"
+          "text": "two from Pfizer's January 2024 letter listing Rocky Mount products"
+        }
+      ]
+    },
+    {
+      "id": "rocky.event_date",
+      "value": "2023-07-19",
+      "what": "Date of the Rocky Mount tornado event in the store (the date the case is asked for)",
+      "kind": "cypher",
+      "cypher": "MATCH (e:Event {id:'rocky-mount-2023'}) RETURN toString(e.date) AS v",
+      "appears": [
+        {
+          "file": "web/data/cases.json",
+          "text": "2023-07-19"
+        }
+      ]
+    },
+    {
+      "id": "eval.test_items",
+      "value": "90",
+      "format": "int",
+      "what": "Questions in the frozen test set",
+      "kind": "literal",
+      "literal": {
+        "line_count": "eval/sets/test.jsonl",
+        "why": "one question per line, frozen at 3b0af13"
+      },
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "Four of the 90 test questions start from an outside list"
+        }
+      ]
+    },
+    {
+      "id": "pfizer.letter_listed",
+      "value": "14",
+      "format": "int",
+      "what": "Distinct product NDCs in Pfizer's Jan 17 2024 Rocky Mount letter",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/sources.md",
+          "14 distinct product NDCs, all labeler code 00409"
+        ],
+        "why": "counted by hand from the letter's Tables 1 and 2 and Appendix, docs/sources.md section 3.1"
+      },
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "of the 14 it lists"
+        }
+      ]
+    },
+    {
+      "id": "pfizer.letter_in_graph",
+      "value": "12",
+      "format": "int",
+      "what": "Of the Pfizer letter's 14 NDCs, products whose label in force on 2023-07-19 names Rocky Mount (DUNS 093132819)",
+      "kind": "cypher",
+      "cypher": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns:'093132819'}) WHERE p.id IN ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-4910','0409-5555','0409-5820','0409-6625','0409-7295','0409-7391','0409-9104','0409-9157'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN count(DISTINCT p) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "the graph names the same 12 products as the letter"
+        }
+      ]
+    },
+    {
+      "id": "pfizer.letter_not_in_store",
+      "value": "2",
+      "format": "int",
+      "what": "Of the Pfizer letter's 14 NDCs, products not in the store (0409-4910 and 0409-7295)",
+      "kind": "cypher",
+      "cypher": "UNWIND ['0409-1141','0409-1775','0409-2344','0409-3294','0409-3299','0409-4092','0409-4910','0409-5555','0409-5820','0409-6625','0409-7295','0409-7391','0409-9104','0409-9157'] AS n OPTIONAL MATCH (p:Product {id:n}) WITH n, p WHERE p IS NULL RETURN count(n) AS v",
+      "appears": [
+        {
+          "file": "docs/limits_draft.md",
+          "text": "the other 2 are not in our data"
         }
       ]
     },
