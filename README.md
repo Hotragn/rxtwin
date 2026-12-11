@@ -90,15 +90,15 @@ claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl -
 
 ## For judges: each criterion and the command that shows it
 
-<!-- TODO: fill once every command is final and tested from a fresh clone. -->
-
 | Criterion | What to look at | Command or click |
 |---|---|---|
-| Relate and connected context (30) | | |
-| Functionality and completeness (25) | | |
-| Usefulness (20) | | |
-| Documentation and reproducibility (15) | | |
-| Creativity (10) | | |
+| Relate and connected context (30) | One Relate 1.6.0 store. Each factory edge carries the dates its label version was in force, so every question is asked as of a date. `nearest_independent_source` is a filtered `ALL SHORTEST` search. The free-form Cypher gate uses Relate's own `classify`. The page runs Relate in WebAssembly and takes a plant offline inside a transaction it rolls back. We also found a 1.6.0 shortest-path behaviour and wrote a repro. | `make demo`, then `docs/relate.md` (each feature with its command and output) |
+| Functionality and completeness (25) | Nine typed tools, one Cypher file behind three surfaces (Python, MCP, browser), each answer with a path and a row hash. Tests compare Python, Node and headless Chrome row for row on the real store. | `make test`, `make mcp`, `make web` |
+| Usefulness (20) | A buyer's three jobs: check a backup list against an outage, find the plants your formulary can't lose, and see what breaks if one plant stops. | `make web`, then the page section "For the buyer: before the plant goes down" |
+| Documentation and reproducibility (15) | Every number in this README and on the page is recomputed from the store or its quoted source. Every outside quote is hashed. `make verify` rechecks the Fenwal path live against openFDA and DailyMed. | `make numbers`, `make verify`, `docs/sources.md`, `docs/numbers.md` |
+| Creativity (10) | The check runs at the moment a buyer picks a backup. The agent compares labels by plant, not by brand, and the page lets you take a plant offline and roll it back. | The opening case on the page |
+
+<!-- TODO: add the eval result row once docs/results.md exists. -->
 
 ## Where the data lives
 
