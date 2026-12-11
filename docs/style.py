@@ -89,10 +89,13 @@ def strip_quotes_and_code(text: str, suffix: str) -> str:
         return re.sub(r"[^\n]", " ", m.group(0))
     if suffix == ".md":
         text = re.sub(r"(?ms)^```.*?^```", blank, text)
+        text = re.sub(r"``[^\n]*?``", blank, text)
         text = re.sub(r"`[^`\n]*`", blank, text)
         text = re.sub(r"(?s)<!--.*?-->", blank, text)
     if suffix == ".html":
         text = re.sub(r"(?is)<(code|pre|kbd|samp)[^>]*>.*?</\1>", blank, text)
+    # URLs are addresses, not prose.
+    text = re.sub(r"https?://[^\s)\]>\"'|]+", blank, text)
     # Quotes from outside documents stay word for word.
     text = re.sub(r"“[^”\n]*”", blank, text)
     text = re.sub(r'(?<![\w=])"[^"\n]{3,}?"', blank, text) if suffix in (".md", ".html") else text

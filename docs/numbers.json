@@ -88,7 +88,7 @@
     {
       "id": "fenwal.duns",
       "value": "059140764",
-      "what": "The one factory (DUNS) every label of NDC 0942-0641 names",
+      "what": "The one plant (DUNS) every label of NDC 0942-0641 names",
       "kind": "cypher",
       "cypher": "MATCH (:Product {id:'0942-0641'})-[:MADE_AT]->(s:Site) WITH collect(DISTINCT s.duns) AS d WHERE size(d) = 1 RETURN d[0] AS v",
       "appears": [
@@ -218,7 +218,7 @@
     {
       "id": "propublica.matched",
       "value": "39,250",
-      "what": "Products ProPublica's Rx Inspector matched to a manufacturing facility",
+      "what": "Products ProPublica's Rx Inspector matched to a plant",
       "kind": "source",
       "source": {
         "where": "section 5.1",
@@ -678,7 +678,7 @@
     {
       "id": "label.v6_span_readme",
       "value": "February 2022 to November 2025",
-      "what": "Months DailyMed published version 6 (Feb 14, 2022) and version 7 (Nov 26, 2025) of the 1000 mL label",
+      "what": "Months DailyMed published version 6 (February 14, 2022) and version 7 (November 26, 2025) of the 1000 mL label",
       "kind": "literal",
       "literal": {
         "file_contains": [
@@ -921,7 +921,7 @@
       "literal": {
         "file_contains": [
           "docs/sources.md",
-          "| Set id | Version | Effective | In force on Sep 26 2024? |"
+          "| Set id | Version | Effective | In force on September 26, 2024? |"
         ],
         "why": "the store's helene-2024 event date (entry fenwal.on_date); landfall date per NHC (entry helene.landfall)"
       },
@@ -1059,7 +1059,7 @@
     {
       "id": "label.v7_replaced",
       "value": "Nov 2025",
-      "what": "Month version 7 replaced version 6 on DailyMed (published Nov 26, 2025)",
+      "what": "Month version 7 replaced version 6 on DailyMed (published November 26, 2025)",
       "kind": "literal",
       "literal": {
         "file_contains": [
@@ -1138,7 +1138,7 @@
       "id": "limits.inj_current",
       "value": "8,809",
       "format": "comma",
-      "what": "In-scope injectable products with a current label on record",
+      "what": "In-scope injectable products with a label in force today on record",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) RETURN count(p) AS v",
       "appears": [
@@ -1172,7 +1172,7 @@
       "id": "limits.no_factory",
       "value": "4,080",
       "format": "comma",
-      "what": "Of those, products whose current label names no site that manufactures the product (RxTwin answers UNKNOWN)",
+      "what": "Of those, products whose label in force today names no site that manufactures the product (RxTwin answers UNKNOWN)",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
@@ -1202,7 +1202,7 @@
       "id": "limits.no_factory_share",
       "value": "46.3%",
       "format": "pct1",
-      "what": "Share of in-scope injectable products whose current label names no manufacturing site",
+      "what": "Share of in-scope injectable products whose label in force today names no manufacturing site",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) WITH count(p) AS n, sum(CASE WHEN NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } THEN 1 ELSE 0 END) AS u RETURN 100.0 * u / n AS v",
       "appears": [
@@ -1224,7 +1224,7 @@
       "id": "limits.pack_label_only",
       "value": "979",
       "format": "int",
-      "what": "Products with no manufacturing site whose current label names a site that packs, labels, relabels or repacks the product",
+      "what": "Products with no manufacturing site whose label in force today names a site that packs, labels, relabels or repacks the product",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND ANY(x IN o.ops WHERE x IN ['pack','label','relabel','repack']) } RETURN count(p) AS v",
       "appears": [
@@ -1264,7 +1264,7 @@
       "id": "limits.pet_only",
       "value": "53",
       "format": "int",
-      "what": "Products with no manufacturing site whose current label names a site with the operation 'positron emission tomography drug production'",
+      "what": "Products with no manufacturing site whose label in force today names a site with the operation 'positron emission tomography drug production'",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') AND 'positron emission tomography drug production' IN o.ops } RETURN count(p) AS v",
       "appears": [
@@ -1286,7 +1286,7 @@
       "id": "limits.no_establishment",
       "value": "2,948",
       "format": "comma",
-      "what": "Products whose current label names no establishment at all for the product",
+      "what": "Products whose label in force today names no establishment at all for the product",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND NOT EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } AND NOT EXISTS { MATCH (p)-[o:OTHER_OP]->() WHERE o.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
@@ -1304,7 +1304,7 @@
       "id": "limits.names_factory",
       "value": "4,729",
       "format": "comma",
-      "what": "Products whose current label names at least one manufacturing site",
+      "what": "Products whose label in force today names at least one manufacturing site",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) AND EXISTS { MATCH (p)-[m:MADE_AT]->() WHERE m.to = date('9999-12-31') } RETURN count(p) AS v",
       "appears": [
@@ -1326,7 +1326,7 @@
       "id": "limits.multi_site",
       "value": "602",
       "format": "int",
-      "what": "Products whose current label names more than one manufacturing site",
+      "what": "Products whose label in force today names more than one manufacturing site",
       "kind": "cypher",
       "cypher": "MATCH (p:Product)-[:IS]->(:Drug {form_class:'INJ'}) WHERE ANY(t IN p.label_to WHERE t = date('9999-12-31')) MATCH (p)-[m:MADE_AT]->(s:Site) WHERE m.to = date('9999-12-31') WITH p, count(DISTINCT s) AS k WHERE k > 1 RETURN count(p) AS v",
       "appears": [
@@ -1411,7 +1411,7 @@
     {
       "id": "data.dailymed_fetch",
       "value": "Dec 8 to Dec 11, 2026",
-      "what": "When the DailyMed labels in the store were fetched: current labels seeded from a Dec 8 cache, the rest fetched Dec 10 to Dec 11 (last fetch 2026-12-11T05:28:14Z, 00:28 ET)",
+      "what": "When the DailyMed labels in the store were fetched: labels in force today seeded from a Dec 8 cache, the rest fetched Dec 10 to Dec 11 (last fetch 2026-12-11T05:28:14Z, 00:28 ET)",
       "kind": "literal",
       "literal": {
         "file_contains": [
@@ -1457,7 +1457,7 @@
     {
       "id": "pair.terumo_site",
       "value": "233649834",
-      "what": "The plant both Arteriocyte's ACD-A 43203-852 and Terumo BCT's ACD-A 14537-820 name on their current labels",
+      "what": "The plant both Arteriocyte's ACD-A 43203-852 and Terumo BCT's ACD-A 14537-820 name on their labels in force today",
       "kind": "cypher",
       "cypher": "MATCH (a:Product {id:'43203-852'})-[m1:MADE_AT]->(s:Site)<-[m2:MADE_AT]-(b:Product {id:'14537-820'}) WHERE m1.to = date('9999-12-31') AND m2.to = date('9999-12-31') RETURN s.duns AS v",
       "appears": [
@@ -1474,7 +1474,7 @@
     {
       "id": "pfizer.letter_month",
       "value": "January 2024",
-      "what": "Month of Pfizer Hospital US's Rocky Mount products letter (Jan 17, 2024)",
+      "what": "Month of Pfizer Hospital US's Rocky Mount products letter (January 17, 2024)",
       "kind": "literal",
       "literal": {
         "file_contains": [
@@ -1600,7 +1600,7 @@
       "id": "north_cove.products_on_event_date",
       "value": "93",
       "format": "int",
-      "what": "Products whose label in force on 2024-09-26 names North Cove (DUNS 059140764) as a factory",
+      "what": "Products whose label in force on 2024-09-26 names North Cove (DUNS 059140764) as a plant",
       "kind": "tool",
       "tool": {
         "name": "plant_exposure",

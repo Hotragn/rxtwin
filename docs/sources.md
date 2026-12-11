@@ -35,15 +35,15 @@ Opened by the research session on Thu Dec 10 2026 between 02:08 and 02:15 ET unl
 - Values: brand_name "ANTICOAGULANT CITRATE DEXTROSE SOLUTION USP (ACD) FORMULA A", descriptor "FOR USE WITH CYTAPHERESIS DEVICE ONLY", company_name "FRESENIUS KABI AG", status "Marketed".
 
 ### 1.4 Fenwal ACD-A label, NDC 0942-0641 (DailyMed)
-Two label set ids carry this NDC. Both name the same factory.
+Two label set ids carry this NDC. Both name the same plant.
 
-| Set id | Version | Effective | In force on Sep 26 2024? | Factory named (SPL establishment, operation MANUFACTURE) |
+| Set id | Version | Effective | In force on September 26, 2024? | Plant named (SPL establishment, operation MANUFACTURE) |
 |---|---|---|---|---|
 | ab19b011-0a51-4f04-9881-d9fc7cae95ae | 6 | 2022-02-11 | yes (v7 replaced it Nov 2025) | Baxter Healthcare Corporation, DUNS 059140764 |
 | ab19b011-0a51-4f04-9881-d9fc7cae95ae | 7 | 2025-11-25 | no (current) | Baxter Healthcare Corporation, DUNS 059140764 |
 | 22805f0d-ba58-41ea-b245-19980abcda22 | 6 | 2022-02-11 | yes (still current) | Baxter Healthcare Corporation, DUNS 059140764 |
 
-- URLs: https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml (v7), https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6 (v6), https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/22805f0d-ba58-41ea-b245-19980abcda22.xml, history at .../spls/{setid}/history.json
+- URLs: https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ab19b011-0a51-4f04-9881-d9fc7cae95ae.xml (v7), https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=ab19b011-0a51-4f04-9881-d9fc7cae95ae&type=zip&version=6 (v6), https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/22805f0d-ba58-41ea-b245-19980abcda22.xml, history at `.../spls/{setid}/history.json`
 - SHA-256: v7 9f380503b53e71c897e724c6f3c898872b54efbd88a8c03b74ec0d6ac2f9b6ed, v6 XML 9407eb3705c2d0206138ad04a1517859e2a45fa723ff4b3d84c0bd9c3a10e66c, 22805f0d 972048911c7b4211980fd735689b7404e7590f7aa135c678fa9f052b7b52c134
 - Labeler on all three: Fenwal, Inc., DUNS 794519020.
 - Printed label text, current v7 (label issue date 07/2023): "CODE 4B7891X NDC 0942-0641-04 1000 mL Fenwal" and "Manufactured by: Baxter Healthcare Corporation 65 Pitts Station Rd. Marion, NC 28752 USA Manufactured for: Fenwal, Inc. Lake Zurich, IL 60047 USA".
@@ -134,7 +134,7 @@ Two label set ids carry this NDC. Both name the same factory.
   - Jul 20 2012: "Fresenius Kabi has signed a definitive agreement to acquire Fenwal Holdings, Inc., a leading U.S.-based provider of transfusion technology products for blood collection, separation and processing, from TPG and Maverick Capital."
   - Dec 14 2012: "Fresenius Kabi has successfully closed the acquisition of Fenwal Holdings, Inc." and "Fenwal will be consolidated as of December 1, 2012."
 
-Plain summary for the write-up: Fenwal was Baxter's blood business until Feb 2007, owned by TPG and Maverick from 2007 to 2012, and has been part of Fresenius Kabi since Dec 2012. In Sep 2024 its ACD-A label named Baxter's Marion plant as the factory.
+Plain summary for the write-up: Fenwal was Baxter's blood business until Feb 2007, owned by TPG and Maverick from 2007 to 2012, and has been part of Fresenius Kabi since Dec 2012. In Sep 2024 its ACD-A label named Baxter's Marion plant as the plant that makes it.
 
 ## 3. The second case: Pfizer Rocky Mount
 
@@ -163,9 +163,9 @@ Plain summary for the write-up: Fenwal was Baxter's blood business until Feb 200
 
 ## 4. Other ACD-A labels (who else sells ACD-A in the US)
 
-From DailyMed, Dec 10 2026. Factories are the SPL establishments with operation MANUFACTURE.
+From DailyMed, Dec 10 2026. The plants are the SPL establishments with operation MANUFACTURE.
 
-| Labeler | NDC | Set id, version, effective | Factory named | In openFDA NDC file? |
+| Labeler | NDC | Set id, version, effective | Plant named | In openFDA NDC file? |
 |---|---|---|---|---|
 | Fenwal, Inc. | 0942-0641 | see 1.4 | Baxter Healthcare Corporation 059140764 (Marion, NC) | yes |
 | Fenwal, Inc. (ACD Blood-Pack units) | 0942-9001 | ba894daa-688e-4a9e-bd74-e71797f951bb v9, 2022-04-27 | Fenwal International, Inc. 091164590 | yes |
@@ -189,7 +189,7 @@ Proving command for every quote in this section: `python3 -I research/recheck.py
   - "For repackaged or relabeled drugs, we traced back to the original label using the source NDC code."
   - "In total, we were able to match more than 39,250 products to a manufacturing facility."
   - Scope: "Thus, Rx Inspector does not include brand-name or over-the-counter drugs, at least for now."
-- How we relate: ProPublica joined labels to factories for the public, for generic drugs. We use the same kind of join, put it behind an agent's tool at the moment a buyer picks a backup, and keep each label version's dates. We do not claim the join as new.
+- How we relate: ProPublica joined labels to plants for the public, for generic drugs. We use the same kind of join, put it behind an agent's tool at the moment a buyer picks a backup, and keep each label version's dates. We do not claim the join as new.
 - Note for the write-up: Fenwal's ACD-A is an NDA product (openFDA marketing_category "NDA"), so it falls outside Rx Inspector's generic-only scope. Whether Rx Inspector lists it: not checked. Do not say it does or does not.
 
 ### 5.2 Galdin 2023, working paper
@@ -197,7 +197,7 @@ Proving command for every quote in this section: `python3 -I research/recheck.py
 - URL opened: https://events.bse.eu/live/files/4821-a-galdinpdf (134 pages, SHA-256 3488869b0bf8a99af131305b55103a375c9dda6a15a1cabb2f69ee3b97c8ff2b)
 - A later version dated Mar 20 2024 is reported at https://conference.nber.org/conf_papers/f211203/f211203.pdf. Not checked: that server refused connections from this machine. Cite the Nov 2023 version.
 - What she did, in her words: "Using detailed U.S. customs records from a proprietary source (Descartes Datamyne), I use text analysis techniques to identify injectable drug names in detailed descriptions of U.S. import shipments." Headline: "Compared to their U.S.-made counterparts, drugs offshored to South-East Asia are 56% more likely to face shortages, which last 130 days longer on average."
-- How we relate: Galdin maps sterile injectables to plants through import records and asks what drives shortages. We read the factory the public label names and ask one narrower question at decision time: does this backup share a plant with the one that went down?
+- How we relate: Galdin maps sterile injectables to plants through import records and asks what drives shortages. We read the plant the public label names and ask one narrower question at decision time: does this backup share a plant with the one that went down?
 
 ### 5.3 VeriGraph (past Neo4j hackathon winner)
 - Neo4j blog, "Graph used right & built fast: Neo4j at HackwithBay 3.0", Jeremy Adams, July 10, 2026: https://neo4j.com/blog/developer/graph-used-right-built-fast-neo4j-at-hackwithbay-3-0/

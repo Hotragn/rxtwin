@@ -390,10 +390,12 @@ def render(reg: dict) -> str:
            "checks that each place still prints it, and fails on any mismatch. Pending entries have no value yet and must not be printed.",
            "", "| Id | Value | What | How it is computed | Where it appears |", "|---|---|---|---|---|"]
     for e in reg["numbers"]:
-        where = "; ".join((a["file"] + (" (computed live by the page)" if a.get("live") else f": \"{a['text']}\""))
+        # The texts are verbatim copies of other files, so they go in code font, where the style check does not read.
+        where = "; ".join((a["file"] + (" (computed live by the page)" if a.get("live") else f": `` {a['text']} ``"))
                           for a in e.get("appears", [])) or "not printed yet"
         val = e.get("value") if e["kind"] != "pending" else "pending"
-        out.append(f"| {cell(e['id'])} | {cell(val)} | {cell(e['what'])} | {cell(how_text(e))} | {cell(where)} |")
+        val = f"`{cell(val)}`" if val != "pending" else val  # values are verbatim strings as pages print them
+        out.append(f"| `{cell(e['id'])}` | {val} | {cell(e['what'])} | {cell(how_text(e))} | {cell(where)} |")
     out += ["", "Numbers in README.md and web/ copy that are not numbers RxTwin claims (versions, ports, section markers)",
             "are listed under `ignore` in docs/numbers.json with the reason.", ""]
     return "\n".join(out)
