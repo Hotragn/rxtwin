@@ -1,6 +1,10 @@
 # kg (knowledge graph and data engineer): OUT
 
-Updated Fri Dec 11 00:50 ET.
+Updated Fri Dec 11 00:55 ET.
+
+**Freeze (DECISIONS.md, Fri 00:40):** ml froze the eval on 3b0af13. store/rxtwin.rl is byte-identical in 972e7fb and 3b0af13 (`git diff --quiet 972e7fb 3b0af13 -- store/rxtwin.rl` exits 0). I will not rebuild or commit the store until ml says the run is over. The v2.1 fix under Known issues waits for that too.
+
+**Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
 ## For the CTO, ml, relate, ui, research: store v2 is live
 - **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
