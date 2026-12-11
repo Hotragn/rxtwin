@@ -40,3 +40,12 @@ Written before any test-set run on Cerebras.
 - **The fix:** a run number other than 1 is now part of the cache key, so runs 2 and later are fresh samples. Run 1 keys did not change, so the frozen test run (k = 1, still going) is not affected.
 - **What happened to the copies:** they are kept in `eval/runs/page-tapes/cache-replays/` and are not used. Runs 2 to 5 were recorded again as fresh samples.
 - **Files:** rxtwin/agent/providers.py and rxtwin/agent/loop.py. Their new hashes are in eval/amendments.json.
+
+## 3. Fri Dec 11: second model, gpt-oss-120b on all three arms (written before its first test run)
+
+- **What:** the same 90 frozen test questions, arms C, D and E, k = 1, on `cerebras/gpt-oss-120b`, with the same prompts, tools, budgets, scoring and seeded order. Run id `test-cerebras-gpt-oss-120b-k1`.
+- **When:** only after the primary run (qwen3.8-27b) has finished.
+- **Limits:** Cerebras's response headers gave these for gpt-oss-120b (Fri, one 5-token call): 1,000 requests and 500,000 tokens a minute, 30,000,000 tokens an hour, 720,000,000 tokens a day.
+- **Reporting:** apart from the primary. The pre-registered decision words are applied to it as well, but labeled as a second-model result, never pooled with the primary.
+- **Why this model:** it is the other open-weight model Cerebras serves with tool calling, and it was the original pilot model on Groq. It tests whether the primary result depends on one model.
+- **Nothing else changes.** No question, key, prompt, tool schema or scoring rule.
