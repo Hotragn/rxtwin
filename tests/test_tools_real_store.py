@@ -20,6 +20,7 @@ from rxtwin import site_templates
 from rxtwin.build import build_store
 from rxtwin.export import export_graph, rebuild_in_memory, write_export
 from rxtwin.reference import Reference
+from rxtwin.rerun import run_with_params
 from rxtwin.tools import Tools, rows_sha256
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -226,7 +227,7 @@ def expected(ref):
     calls = parity_calls(ref)
     t = Tools(STORE, today=TODAY)
     try:
-        return calls, [t.run(c["tool"], c["args"]) for c in calls]
+        return calls, [run_with_params(t, c["tool"], c["args"]) for c in calls]
     finally:
         t.close()
 
