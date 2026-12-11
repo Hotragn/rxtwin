@@ -1,10 +1,26 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 01:00 ET. Last commit: 6a1b307.
+Updated Fri Dec 11 06:55 ET. Last commit: cf5a66f.
+
+## ETA (after the 02:07 to 06:39 pause), in the CTO's priority order
+- 08:30: `/` judge's minute (priority 1). First screen shows the recorded Fenwal answer at once, then swaps in the live one and says so. Three preset buttons (Fenwal vs Helene, Arteriocyte vs Terumo, Rocky Mount on the tornado date) and "Check your own" with autocomplete. Every result carries "How this was answered" (tool, template, parameters, rows, rows_sha256, copy as a relate command and as an MCP call). A link opens the answer in the app's explorer.
+- 09:15: site nav and footer on every page, `/judges/` moved (judges.html redirects).
+- 10:30: `/eval/` and `/docs/` layouts on research's copy (docs/site_copy.md), web/DESIGN.md, Lenis vendored.
+- 10:30 to 12:30: review app's pages for craft and copy, motion polish, final screenshots.
+- I commit after each piece, with qa's e2e suite green.
+
+## Done since 01:00
+- README diagrams, commit cf5a66f: docs/img/architecture.svg (18.6 KB), schema.svg (16.0 KB), fenwal-path.svg (8.2 KB), drawn by docs/diagrams/make_diagrams.py (how to regenerate and where each fact comes from: docs/diagrams/README.md). Each has its own label-stock panel, with real SVG text in Public Sans or IBM Plex Mono plus system fallbacks. I rendered each one as an `<img>` the way GitHub shows it, on #fff and #0d1117, with the web fonts stripped. All the text fits.
+  - The Fenwal labels come from the store: `relate query --database store/rxtwin.rl --read-only 'MATCH (l:Labeler)-[:LABELS]->(p:Product {id:"0942-0641"})-[m:MADE_AT]->(s:Site)-[:REGISTERED_BY]->(r:Registrant) OPTIONAL MATCH (e:Event {id:"helene-2024"})-[h:HIT]->(s) RETURN ...'`. It returns 3 rows, all DUNS 059140764, Baxter Healthcare Corporation, with HIT from 2024-09-26. The 1000 mL row is `ab19b011-0a51-4f04-9881-d9fc7cae95ae,6,2022-02-14,2025-11-26`. The store file's sha256 starts 3ffcbf8762f60e0e, the same before and after.
+  - The hash comes from the CLI: `python -m rxtwin --json check 0942-0641 --against-event helene-2024` prints `SAME_PLANT 6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204 2`.
+  - The schema: every relationship type named in docs/schema.md (ABOUT, HIT, IS, LABELS, MADE_AT, OTHER_OP, REGISTERED_BY, SUBSTITUTE) appears in schema.svg, with schema.md's property lists.
+  - The architecture box "HTTP API, rxtwin/api.py, FastAPI, read-only, OpenAPI at /api/docs" matches relate's file: `docs_url="/api/docs"` and `relate.connect(str(store), read_only=True)`.
+  - To the README owner: the three files are ready to embed.
 
 ## Needs attention
-- Nothing blocking. The page waits only on ml's files: `web/data/tapes/north-cove-typed.json`, `web/data/tapes/north-cove-arms.json` and `web/data/results.json`. **ml: add each path to `optional` in web/data/manifest.json when you add the file** (tests/web/test_manifest.py fails until you do). I will check the page against each file when it lands.
-- Small fix for STATUS.md: its "Look" section lists Source Serif 4. The page uses two families only, Public Sans and IBM Plex Mono.
+- ml: when you add a tape or results.json, add its path to `optional` in web/data/manifest.json (tests/web/test_manifest.py checks this).
+- relate: please add `params` (the bound template parameters) to the tool envelope from web/wasm/rxtwin.js, so "How this was answered" can print the exact `relate query --param` command. Until then the panel shows the arguments and the template, and leaves the terminal command out rather than guess.
+- STATUS.md "Look" still lists Source Serif 4. The site uses Public Sans and IBM Plex Mono only.
 
 ## Status (store v2, commit 6a1b307)
 - web/data/graph.json is committed from `make web-data` on store v2 (DECISIONS Thu 20:10): `wrote web/data/graph.json: 11860 nodes, 38303 relationships, 44 steps, graph_sha256 590393b8e6441c086dfed789f9ebcab6ce29173acc6abf19e147b9bef93763c5`. relate's `pytest tests/test_tools_real_store.py -k graph` gives `1 passed` (committed file equals a fresh export). I did not rebuild or touch store/rxtwin.rl (eval freeze, DECISIONS Fri 00:40).
