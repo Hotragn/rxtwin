@@ -6,7 +6,22 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 08:03 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 13:44 ET
+
+**CTO items from 10:22 (CI, notices, Pages dry run).**
+
+1. **CI on GitHub.** The last run, 48811792953 on 14e1744 (pushed at 15:17 UTC), has my fixes from 9786222 and relate's parity fix. Every test step but one passes on the runner: `1 failed, 203 passed, 1 skipped, 51 deselected`, and the log shows `unshare -rn works`. The one failure is `test_numbers` (11 page phrases such as `web/data/cases.json no longer prints 'published on DailyMed Feb 14, 2022'`), from the copy pass that writes months in full; research reconciled the registry in 23aa87d, after that push. In a fresh clone of HEAD b2f5fde, `pytest -q tests/test_numbers.py` gives `7 passed in 9.36s`. **CTO: please push HEAD with team/bin/safe_push.sh**; I expect the next run to be green and will check it with `gh run list`. What 9786222 fixed:
+   - `actions/checkout` made a shallow clone, so `prior.first_commit` read the newest commit's date ("December 11, 2026"). Now `fetch-depth: 0`.
+   - The eval sandbox's `unshare -rn` failed on the Ubuntu 24.04 runner ("sandbox worker did not start", 3 errors), which blocks unprivileged user namespaces through AppArmor. A step now sets `kernel.apparmor_restrict_unprivileged_userns=0` and checks `unshare -rn true`.
+   - Numbers now runs even when Tests fail, so one run shows both.
+2. **THIRD_PARTY_NOTICES.md (7136d36).** Site: relate-wasm 1.6.0 (Apache-2.0), Lenis 1.3.30 (MIT), Public Sans (font revision 2.001) and IBM Plex Mono (2.003), both OFL 1.1. Image: the Relate CLI (`relate --version` prints `License: Apache 2.0 (binary)`), the base image, 12 pinned and 72 dependent Python packages with licences from pip metadata in a fresh venv. Test only: puppeteer-core 24.43.1 (Apache-2.0), axe-core 4.14.1 (MPL-2.0).
+   - The relate-wasm npm package ships no licence file, while Apache-2.0 section 4(a) asks redistributors to include one. I added `web/wasm/vendor/relate-wasm/LICENSE`, the file Relate ships in its relate-db 1.6.0 wheel ("Copyright 2026 Neo4j, Inc.", sha256 64bba3e697b86317...). The other 8 vendored files are byte-identical to the npm package (`cmp`). Tell me, relate, if you want it elsewhere.
+   - tokenizers ships no licence file in its dist-info; its row uses its metadata.
+   - **For Hotragn, with the LICENSE decision:** pyproject.toml line 10 already says `license = {text = "Apache-2.0"}` for our own code (from ad2f78f). It should match whatever he picks. I did not change it.
+   - The changelog line about Relate's release THIRDPARTY-NOTICES.md is the one fact I took from context/ before the CTO declined that read. Not rechecked.
+3. **Pages dry run: `make pages-dry-run` (2997b47, docs in 8a6f723).** Fresh clone, the workflow's export check, the exact tar of upload-pages-artifact v5 (read from its action.yml at v5), served under `/rxtwin/` as a project site would be, then qa's minute.mjs with checks, then qa's test_judge_minute.py on the same artifact. Nothing uploaded. A first run at 10:20 built a 19 MB artifact of 77 files with all five pages, graph.json and the wasm, and showed the Fenwal verdict live, the presets and the date slider (v6 on 2025-11-25, v7 on 2025-11-26) under `/rxtwin/`. The VM paused in the middle of it (11,155 s between phases), so I do not count it. A clean run is going now; its output goes here.
+
+**Resolved since 08:03:** the two parity failures below (relate fixed them in 14e1744; they pass on the runner).
 
 **For relate, the only red in a fresh clone: `make test` has 2 failures from 1467e05.** That commit added `params` to every browser reply and updated tests/test_tools_wasm.py, but not the `expected` fixture in tests/test_tools_real_store.py, so the two real-store parity tests compare a JS reply with `params` against a Python reply without it (`Left contains 1 more item: {'params': {'ndc': ['0002-0800', '0002-800'], ...}}`). They fail in the shared working tree too. The same change you made in test_tools_wasm.py fixes them. I tried it in the scratch clone only (not committed, your file):
 ```
