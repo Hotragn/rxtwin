@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 17:11 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 17:23 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
 ## Adversarial sweep (v2 brief, second stream), 17:03 ET
 Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test per case; ec6917b). Each case goes through the Python tools, the CLI, the API, the MCP server and the page's own engine in headless Chrome, and every surface must give the same answer and `rows_sha256`. Run on a clone of 57a47a9 (14:06, finished after the pause): `6 failed, 45 passed`. 4 of the 6 were my harness (the CLI's "error: " prefix), fixed. The store sha256 is the same before and after.
@@ -16,6 +16,12 @@ Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test p
 Pass on all five surfaces with the same hash: every NDC form (4-4, 5-3, 5-4, 5-4 with a leading zero, 10 and 11 digits, 8 digits, 4-4-2, 5-3-2, 5-4-1, 5-4-2 package NDCs, spaces); a well-formed NDC not in the store (`NOT_FOUND`); nonsense text (`NOT_FOUND`); an empty NDC ("ndc is required"); current = candidate ("Both labels name the same factory"); a list with duplicates; an unknown event; today, February 29, 2024; a bad February 29, a US-style date and "yesterday" ("date must be YYYY-MM-DD, got ..."); a label naming no plant (`LABEL_NAMES_NO_FACTORY`); a label naming 23 plants; two products of one labeler (`UNKNOWN` with the reason); a DUNS with and without its leading zero. Cypher: CREATE, MERGE, DETACH DELETE, SET, REMOVE, a write after a line comment and after a block comment are refused as `w`; LOAD CSV of /etc/passwd as `rw`; two statements stop at the parser; a write inside a comment runs as the read it is; a runaway read stops with "reads here stop after 5 s, and this one stopped after 5.6 s" (5.6 to 8.2 s across surfaces, so item 4 below is closed).
 
 **Rerun on a fresh clone of a5a60d2 (17:05), six surfaces (Python, CLI, API, MCP, the page in Chrome and in Firefox):** all six agree on all 49 cases; the store is unchanged. A1 to A5 still open as above.
+
+**Browser suites.** Fresh clone of a5a60d2: Firefox minute `24 passed in 195.84s` (the /eval/ chart rows now show focus), Firefox page `24 passed`, Chrome page `24 passed`. Chrome minute on a clone of fb61057 (with my click retry for the explorer redraw): `2 failed, 22 passed`, and both failures are new:
+
+| # | Case | What came back | Owner | Status |
+|---|---|---|---|---|
+| P1 | / and /judges/ at 390 px in Chrome | The page scrolls sideways by 16 px (scrollWidth 406). Cause: `table.criteria`, the judges' criteria table, is 386 px wide and starts 20 px in, so it ends at 406. Every cell in it is 386 px wide, so the stacked-row layout is setting the width from the viewport, not the container. Fix: `width: 100%` and `box-sizing: border-box` on the table and its cells at that width, or no fixed width. | ui | open at fb61057 |
 
 **v2 tools, clone of fb61057 (17:13), 70 cases (21 new for check_list, store_summary, drug_labelers, lookup_product):**
 
