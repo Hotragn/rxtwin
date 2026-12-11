@@ -1,10 +1,61 @@
 # kg (knowledge graph and data engineer): OUT
 
-Updated Fri Dec 11 00:55 ET.
+Updated Fri Dec 11 01:45 ET.
 
 **Freeze (DECISIONS.md, Fri 00:40):** ml froze the eval on 3b0af13. store/rxtwin.rl is byte-identical in 972e7fb and 3b0af13 (`git diff --quiet 972e7fb 3b0af13 -- store/rxtwin.rl` exits 0). I will not rebuild or commit the store until ml says the run is over. The v2.1 fix under Known issues waits for that too.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
+
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 01:45 ET
+Commits: b889773 (make relate, Dockerfile, compose), 361bbaa (CI and manual deploy workflows), 9e1179f (build.sh flake fix, make docker, make smoke, docs/deploy.md). store/rxtwin.rl is untouched (frozen).
+
+**Done, with proof**
+- `make relate` / `scripts/install-relate.sh`: the pinned steps from get-started.txt ("Install a pinned relate"). Proof in a scratch HOME with a clean PATH (`env -i HOME=$H PATH=/usr/local/bin:/usr/bin:/bin ...`):
+```
+== 1. fresh HOME
+Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
+relate-linux-amd64: OK
+Relate v1.6.0
+exit 0          (and -rwxr-xr-x ... 46189408 ... $H/.local/bin/relate)
+== 2. second run
+Relate v1.6.0 is already installed at $H/.local/bin/relate; nothing to do.
+exit 0
+== 3. make relate
+Relate v1.6.0 is already installed at $H/.local/bin/relate; nothing to do.
+exit 0
+== 4. a copy of the script pinned to a wrong key
+Could not verify signature.
+exit 255        (and $H2/.local/bin does not exist: nothing installed)
+```
+- `Dockerfile` (3 stages: Relate via the same script; pinned Python packages in a venv; python:3.13-slim runtime, uid 10001, store owned by root and read-only, healthcheck on `/api/health`), `.dockerignore` (sends only what the image copies), `compose.yaml` (read-only filesystem, /tmp only, all capabilities dropped, port on 127.0.0.1), `make docker`, `make smoke` (`scripts/smoke.sh`), `docs/deploy.md`.
+- **Docker is not on this box** (`docker: command not found`), so the image has not been built here. Each step it runs was run without Docker. Store read-only: a copy with the file and its folder set to no-write answered both `relate --read-only` (`{"n":"Baxter Healthcare Corporation"}`, exit 0) and the Python tools (`SAME_PLANT 6e3385fc6afca97b`), and nothing new appeared in the folder.
+- `.github/workflows/ci.yml` (make relate, make setup, npm ci in tests/wasm and tests/e2e, make test, make numbers). Action versions are the newest major tags upstream (`git ls-remote`: checkout v7, setup-python v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5). Its steps, run in order in a fresh clone of 9e1179f with a scratch HOME (script `scratchpad/ci_local.sh`):
+```
+== make relate    exit 0      Good "relate-release" signature ... / relate-linux-amd64: OK / Relate v1.6.0
+== make setup     exit 0
+== npm ci tests/wasm exit 0;  npm ci tests/e2e exit 0
+== tools          Relate v1.6.0 / chrome: /usr/bin/google-chrome
+== make test      1 failed, 154 passed, 1 skipped, 27 deselected in 102.94s
+                  FAILED tests/test_numbers.py::test_every_registered_number_recomputes_and_is_printed_as_registered
+== make numbers   RESULT: 64 checked, 1 pending, 3 failed
+== git status after the run: empty
+```
+  The 3 number failures come from the README restructure (a19e601), not from DevOps: `label.size_1000ml`, `label.v6_span_readme`, `label.event_version` ("README.md no longer prints 'label version 6, in force from February 2022 to November 2025'"). The same steps at 361bbaa, before a19e601, gave `make numbers` 0 failed.
+- `.github/workflows/deploy-pages.yml`: runs only by hand (`workflow_dispatch`) and only when the input is the word `publish`. Not run. It must not run until Hotragn approves publishing.
+
+**qa item: the flaky `store/build.sh`, root cause found and fixed (9e1179f).** build.sh checked `relate --version | grep -q 'v1.6.0'` under `pipefail`. When grep exits early, Relate panics on the closed pipe (I saw the panic text, "failed printing to stdout: Broken pipe", from my installer earlier), and the pipeline fails. It is rare when the box is quiet and common under load:
+```
+old check, 12 parallel loops x 150 tries:  failures 10 9 11 7 13 11 4 9 9 19 16 14   (132 of 1,800)
+new check (capture output, then match):    failures 0 0 0 0 0 0 0 0 0 0 0 0         (0 of 1,800)
+```
+After the fix, 20 scratch builds in a row passed, and `pytest -q tests/test_data_store.py` passed 3 runs of 3 (5 passed each). The store tests now print build.sh's stdout and stderr when a build fails. The first fresh-clone run, at 361bbaa, failed on exactly this (`CalledProcessError` from build.sh); the second, at 9e1179f, passed it.
+
+**Waiting on relate (API)**: `rxtwin/api.py` does not exist yet. For the container and `make smoke` to work, the API needs to:
+1. read the store path from `RXTWIN_STORE` (default `store/rxtwin.rl`) and open it read-only;
+2. serve the static site from `RXTWIN_WEB` (default `web/`) at `/`, after the `/api` routes, so one container serves both;
+3. answer `GET /api/health` with 200, `GET /api/tools` listing tool names, `POST /api/tools/check_against_event` with `{"ndc","event","on_date"}`, `POST /api/cypher` with `{"statement"}` refusing a write with a 4xx status, and `/api/docs`;
+4. run under `uvicorn rxtwin.api:app` (the Dockerfile's CMD), with fastapi and uvicorn pinned in requirements.txt.
+If any of these names differ, tell me and I will change the Dockerfile and scripts/smoke.sh. When api.py lands I will run the image's steps without Docker (fresh venv from requirements.txt, read-only store, uvicorn, the healthcheck command, then `make smoke`) and post the output here.
 
 ## For the CTO, ml, relate, ui, research: store v2 is live
 - **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
