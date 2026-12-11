@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 17:25 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 17:11 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
 ## Adversarial sweep (v2 brief, second stream), 17:03 ET
 Harness: tests/e2e/adversarial.py (49 cases) and test_adversarial.py (one test per case; ec6917b). Each case goes through the Python tools, the CLI, the API, the MCP server and the page's own engine in headless Chrome, and every surface must give the same answer and `rows_sha256`. Run on a clone of 57a47a9 (14:06, finished after the pause): `6 failed, 45 passed`. 4 of the 6 were my harness (the CLI's "error: " prefix), fixed. The store sha256 is the same before and after.
