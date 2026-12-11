@@ -102,3 +102,7 @@ With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, b
   2. Measure cost per run on 3 dev questions on C, D and E.
   3. Start it only if its projected cost plus what is spent fits under $8.60 with room to spare.
 - **Files:** rxtwin/agent/providers.py (the baseline time). Its new hash is in eval/amendments.json.
+
+### 3a. Fri Dec 11, about 10:25 ET: gpt-oss-120b's price, before its first run
+
+Cerebras's model page (inference-docs.cerebras.ai/models/openai-oss) says: "Pricing: $0.35 per million input tokens, $0.75 per million output tokens." It is added to the cost table, so the $8.60 stop of amendment 5 counts this model at its own price. File: rxtwin/agent/providers.py, new hash in eval/amendments.json.

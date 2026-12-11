@@ -57,6 +57,7 @@ PRICES = {
     "openai/gpt-oss-20b": (0.17, 0.36),
     "qwen/qwen3.8-27b": (0.80, 4.00),
     "cerebras/qwen-3.8-27b": (0.99, 1.49),   # Cerebras price as research quoted it (claims row 82)
+    "cerebras/gpt-oss-120b": (0.35, 0.75),   # inference-docs.cerebras.ai/models/openai-oss, Dec 11 2026
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
