@@ -1,9 +1,9 @@
 # STATUS
 
-Updated Fri Dec 11, 07:26 ET by the CTO session.
+Updated Fri Dec 11, 08:03 ET by the CTO session.
 
 ## Needs Hotragn
-- **Cerebras spend, please check your console (Fri 07:25 ET).** At Cerebras's list price, the frozen run comes to about $5.35 for all 270 runs, and the pilot, page recordings and checks add about $0.60 (research, claims row 110; cached tokens bill at the full rate). If the account's $5 trial credit is what pays for it, the run would cross it near run 250. You allowed the credits, not a card charge, so ml has put in a hard stop: the run halts cleanly before our list-price total passes $5.00, and nothing else runs on Cerebras. Because questions run in a fixed random order, what finishes is a random subset, and the pre-registration already says how that is reported. If your console shows the usage is free or the balance covers more, tell us the new cap and the run finishes the set. The second model (gpt-oss-120b) waits on the same answer.
+- **Cerebras spend (Fri 08:02 ET):** thank you for checking. Your console at 07:59 ET showed $10.60 left after 4.2M tokens and 781 calls. The $5.00 stop is lifted (amendment 5). New hard stop: $8.60 of new spend at list price from that reading, so at least $2.00 of the balance is never touched, and any billing error stops everything with no retry. The primary set finishes all 270 runs (about $1.70 more). The second model, gpt-oss-120b at k=1, runs only if its measured cost per run fits under the same stop with room to spare.
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
   1. Response cache first: every model call is keyed by a hash of provider, model, messages, tools and settings, and checked on disk before calling, so nothing is ever sent twice. Calls are paced to the per-second limits, and every call's tokens go in eval/spend.csv.
   2. Pilot: 4 dev questions on all three agents (code sandbox, Relate's MCP server, typed tools), on cerebras/qwen-3.8-27b, checked against the free quota before going on.
