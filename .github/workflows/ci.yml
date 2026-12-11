@@ -1,0 +1,42 @@
+# Every push and pull request: install Relate 1.6.0 (signature checked), set up Python and Node, run every
+# test and recompute every registered number. The same commands a judge runs locally.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Install Relate 1.6.0 (make relate checks the signature, the version line and the SHA-256)
+        run: |
+          make relate
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Python packages
+        run: make setup
+      - name: Node packages for the WebAssembly and page tests
+        run: |
+          npm ci --prefix tests/wasm
+          npm ci --prefix tests/e2e
+      - name: Tools on the runner
+        run: |
+          relate --version > /tmp/relate-version.txt; head -n 1 /tmp/relate-version.txt
+          echo "chrome: $(command -v google-chrome || command -v chromium || echo none)"
+          echo "(the headless browser tests skip when there is no Chrome)"
+      - name: Tests
+        run: make test
+      - name: Numbers
+        run: make numbers

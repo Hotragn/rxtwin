@@ -1,0 +1,50 @@
+# Publish the key-free static site (web/) to GitHub Pages. Runs ONLY by hand, and only when the person running
+# it types "publish". Do not run it until Hotragn approves publishing. The API is not part of a static deploy:
+# the page answers with the in-tab WebAssembly engine.
+name: deploy-pages
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "publish" to deploy the static site'
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: ${{ github.event.inputs.confirm == 'publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install Relate 1.6.0 (signature checked)
+        run: |
+          make relate
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Python packages
+        run: make setup
+      - name: Check that the committed graph export matches the store
+        run: |
+          make web-data
+          git diff --exit-code -- web/data/graph.json
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
