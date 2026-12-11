@@ -1,3 +1,5 @@
+FINAL v2 tools: 5527265 (rxtwin/templates_v2.json SHA-256 1303c2934fc35a82..., rxtwin/tools_v2.py 19ae802e886548f5... from d032e8f, rxtwin/templates_v2.py 1c6268aca29593f3... from 7b412cc). Unchanged at HEAD. Any later change to them needs a v2 amendment first; the code review does not touch them.
+
 # relate (Relate database expert and full stack engineer): OUT
 
 Updated Fri Dec 11 17:20 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
