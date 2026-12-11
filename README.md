@@ -145,9 +145,9 @@ We asked one model the same 90 questions three ways and scored every answer agai
 | Lookups | 16 | 12 | 11 | 9 |
 | Store-wide counts | 8 | 7 | 8 | 0 |
 
-On the five graph patterns the typed tools matched or beat the code sandbox. They lost most on store-wide counts, the one pattern the pre-registration named in advance as the place the sandbox should win: none of the nine tools counts over the whole store, while Relate MCP got all 8 with free-form Cypher. The two letter items were lost to the tool budget (12 products checked one call at a time, 10 calls allowed). The code sandbox's one confidently wrong answer picked a "backup" that shares a Lantheus plant with the product it was replacing. We did not change any tool, prompt or question after seeing these answers.
+The typed tools lost most on store-wide counts, the one pattern the pre-registration named in advance as the place the sandbox should win: none of the nine tools counts over the whole store, while Relate MCP got all 8 with free-form Cypher. The two letter items were lost to the tool budget (12 products checked one call at a time, 10 calls allowed). The code sandbox's one confidently wrong answer picked a "backup" that shares a Lantheus plant with the product it was replacing. We did not change any tool, prompt or question after seeing these answers.
 
-What we take from it: for the questions RxTwin is built for, the typed tools were as accurate as writing code, with a path and a row hash on every answer. For questions outside them, give the agent Relate's MCP server as well. A second model (gpt-oss-120b, same questions) is reported apart in docs/results.md.
+On the 62 backup-verdict, nearest-source, plant-exposure, dated-label and abstention questions, the typed tools got all 62 and the code sandbox 61. That split is a description, not a test we planned. What we take from it: the typed tools answer what they were written for, with a path and a row hash on every answer, and an agent that may be asked anything else needs Relate's MCP server as well. A second model (gpt-oss-120b, same questions) is reported apart in docs/results.md.
 
 ## Try it
 
@@ -180,7 +180,7 @@ Only the agent comparison calls a model. Everything above runs with no key.
 - **Provider and model:** Cerebras, model `qwen-3.8-27b`, is the model the eval runs on. The same model is on Groq (`qwen/qwen3.8-27b`). Gemini, OpenRouter, NVIDIA NIM, Anthropic and any OpenAI-compatible server (vLLM, Ollama) also work; `.env.example` lists each with its model id.
 - **Where the key goes:** copy `.env.example` to `.env` and fill in one key, for example `CEREBRAS_API_KEY=...`. Git ignores `.env`, and the values are never printed.
 - **Then:** `make eval-check` runs a 10-question check of the three agents and scores it.
-- **No key:** the recorded runs behind the published results are in the repo and replay on the page. `make replay` reruns every recorded tool call against the store and checks its hash.
+- **No key:** the 270 recorded runs behind the results are in the repo (eval/runs), and `python -m eval.report` recomputes every number from them. The page plays back the recorded runs of the opening question, and `make replay` reruns their tool calls against the store and checks each hash.
 
 ## For judges
 
