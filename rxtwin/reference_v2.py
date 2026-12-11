@@ -19,6 +19,10 @@ class ReferenceV2(Reference):
         self.counts = {name: len(_read(d / f"{name.lower()}.csv")) for name in
                        ("Product", "Drug", "Labeler", "Site", "Registrant", "Event")}
         self.reg_ids = {r["id"] for r in _read(d / "registrant.csv")}
+        # A product can carry more than one LABELS edge (25021-826 has two labelers), so keep them all here.
+        self.labelers_of = defaultdict(set)
+        for r in _read(d / "labels.csv"):
+            self.labelers_of[r["end"]].add(r["start"])
 
     def label_in_force(self, ndc: str, on: str) -> bool:
         p = self.product[ndc]
@@ -50,8 +54,9 @@ class ReferenceV2(Reference):
                     c[self.site[s]["duns"]] += 1
         elif measure == "top_labelers":
             for p in prods:
-                if self.label_in_force(p, on) and p in self.labeler_of:
-                    c[self.labeler_of[p]] += 1
+                if self.label_in_force(p, on):
+                    for lab in self.labelers_of.get(p, ()):
+                        c[lab] += 1
         elif measure == "top_drugs":
             for p in prods:
                 if self.label_in_force(p, on) and p in self.drug_of:
@@ -68,8 +73,9 @@ class ReferenceV2(Reference):
     def drug_labelers(self, drug_id: str, on: str) -> dict[str, int]:
         by: Counter = Counter()
         for p in self.products_of_drug.get(drug_id, ()):
-            if self.label_in_force(p, on) and p in self.labeler_of:
-                by[self.labeler_of[p]] += 1
+            if self.label_in_force(p, on):
+                for lab in self.labelers_of.get(p, ()):
+                    by[lab] += 1
         return dict(by)
 
     # check_list, one product
