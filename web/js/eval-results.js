@@ -86,7 +86,7 @@ function patternBlock(arms, pats) {
   if (!pats.length) return '';
   const ids = arms.length ? arms.map((a) => a.id) : ['C', 'D', 'E'];
   return block('By question pattern',
-    h('p', { class: 'res-rule' }, 'Each row is one pattern from the pre-registration, with what we expected before the run next to what happened.'),
+    h('p', { class: 'res-rule' }, 'Each row is one pattern from the pre-registration, with what I expected before the run next to what happened.'),
     table(pats.map((p) => Object.fromEntries([
       ['pattern', p.name ? `${String(p.id).split('_')[0]}, ${p.name}` : p.id],
       ['questions', p.n],
@@ -242,8 +242,8 @@ export async function mountEvalResults(root, { compact = false } = {}) {
       renderResult(v2.heldout, { uid: 'v2h-', name: 'v2 held out' })));
   }
   if (v2.retest) {
-    out.push(part('v2-retest', v2.retest.title ?? 'Retest on questions we had already seen',
-      v2.retest.lede ?? 'The typed agent with the new tools, rerun on v1 questions we had already seen. This is a retest, not a result: the new tools were built after we saw how the agents did on these questions.',
+    out.push(part('v2-retest', v2.retest.title ?? 'Retest on questions I had already seen',
+      v2.retest.lede ?? 'The typed agent with the new tools, rerun on v1 questions I had already seen. This is a retest, not a result: the new tools were built after I saw how the agents did on these questions.',
       renderResult(v2.retest, { uid: 'v2r-', name: 'v2 retest' })));
   }
   root.replaceChildren(...out);
