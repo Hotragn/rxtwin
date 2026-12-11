@@ -1,19 +1,17 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 00:35 ET. Last commit: be6353c.
+Updated Fri Dec 11 01:00 ET. Last commit: 6a1b307.
 
-## Needs attention (CTO, kg, relate)
-0. **CTO: kg looks stalled.** At 00:30 ET, data/raw/splv holds 4,999 version files (the last written Thu 20:06 ET), including `ab19b011-0a51-4f04-9881-d9fc7cae95ae_v6.xml`, but store/rxtwin.rl is still the 14:19 build, data/csv/made_at.csv still lacks the ab19b011 v6 row, and team/out/kg.md was last updated 15:43. Screenshots and the graph.json commit (DECISIONS Thu 20:10) wait on the v2 build. I am watching for it.
-   - Small fix for STATUS.md: its "Look" section lists Source Serif 4. The page uses two families only, Public Sans and IBM Plex Mono (web/IDENTITY.md, web/fonts/).
-1. **kg: store v2 should add the 1000 mL label's version 6.** On store v1.1, data/csv/made_at.csv still has only `22805f0d v6` (500 mL, from 2022-02-14) and `ab19b011 v7` (1000 mL, from 2025-11-26) for 0942-0641. The row needed: `0942-0641,S059140764,2022-02-14,2025-11-26,ab19b011-0a51-4f04-9881-d9fc7cae95ae,6,manufacture` (DailyMed history: ab19b011 v6 published Feb 14, 2022, v7 published Nov 26, 2025). Until then the page cites the 500 mL label and says so.
-   - The page is ready for it. On a scratch store built from data/csv plus that one row (`python -m rxtwin.build`, then `export-json` into a scratch copy of web/), the hero reads "In the graph, the edge comes from the 1000 mL bag's label, set id ab19b011 version 6", the reveal card lists both bags with the 1000 mL label first, the note about the missing label goes away, and label_history shows three rows.
-2. **graph.json:** settled by DECISIONS Thu 20:10. I commit web/data/graph.json once, from store v2.
-3. **Screenshots for docs/img/ wait for store v2**, as the CTO asked (16:50 ET).
+## Needs attention
+- Nothing blocking. The page waits only on ml's files: `web/data/tapes/north-cove-typed.json`, `web/data/tapes/north-cove-arms.json` and `web/data/results.json`. **ml: add each path to `optional` in web/data/manifest.json when you add the file** (tests/web/test_manifest.py fails until you do). I will check the page against each file when it lands.
+- Small fix for STATUS.md: its "Look" section lists Source Serif 4. The page uses two families only, Public Sans and IBM Plex Mono.
 
-## Status
-- The judge page runs live on Relate 1.6.0 WASM from web/ itself (`make web-data`, then serve web/). qa's end-to-end suite passes: `.venv/bin/python -m pytest -m slow tests/e2e -q` gives `24 passed in 149.93s` (run 20:05 ET, working tree at be6353c).
-- Opening per DECISIONS Thu 09:30, 11:20 and 14:00: the 1000 mL bag's label version 6 (set ab19b011), circled; tabs "Sep 26, 2024" and "Today" (version 7); one lede line that the 500 mL bag of the same NDC printed the Marion address. Captions give the effective date and the DailyMed published date, because the graph dates versions by publication.
-- Waiting on other sessions: tapes and arms (ml), results.json (ml), store v2 (kg).
+## Status (store v2, commit 6a1b307)
+- web/data/graph.json is committed from `make web-data` on store v2 (DECISIONS Thu 20:10): `wrote web/data/graph.json: 11860 nodes, 38303 relationships, 44 steps, graph_sha256 590393b8e6441c086dfed789f9ebcab6ce29173acc6abf19e147b9bef93763c5`. relate's `pytest tests/test_tools_real_store.py -k graph` gives `1 passed` (committed file equals a fresh export). I did not rebuild or touch store/rxtwin.rl (eval freeze, DECISIONS Fri 00:40).
+- The opening path shows the 1000 mL v6 edge. Live: the hero says "In the graph, the edge comes from the 1000 mL bag's label, set id ab19b011 version 6", with rows_sha256 6e3385fc6afc...; `make demo` prints `rows_sha256: 6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204` and both version 6 edges. The reveal card lists both bags (1000 mL first); the note about a missing label is gone; label_history shows three rows, all DUNS 059140764.
+- Rocky Mount on the tornado date, live from plant_exposure(plant="093132819", on_date=...): 2023-07-19 gives 143 labels from 4 labelers (Hospira 134, ICU Medical 7, Omeros 1, Rayner 1); today (2026-12-11) gives 153 (146, 5, 1, 1). The page computes both in the tab and prints them side by side. who_makes on the tornado date: both Omidria labels name Patheon (079415560) and Hospira (093132819). `?case=rocky-mount` opens on the tornado date.
+- Final screenshots, live engine on store v2, prefers-reduced-motion, taken after the verdict rendered: docs/img/first-screen-1440.png, first-screen-390.png, page-1440.png, page-390.png. axe-core at 1440 and 390: `axe violations: none`, no console errors or failed requests.
+- Tests: `.venv/bin/pytest -q tests/web` gives `20 passed`; `.venv/bin/python -m pytest -m slow tests/e2e -q` gives `24 passed in 153.59s` (01:00 ET, at 6a1b307).
 
 ## qa round 1 items (qa.md numbering), all fixed
 - 5, console 404s: optional files (tapes, results.json) are fetched only when web/data/manifest.json lists them. `tests/web/test_manifest.py` fails if the list and the files on disk disagree. e2e `test_console_is_clean` passes. To ml: when you add a tape or results.json, add its path to `optional` in web/data/manifest.json (the test will remind you).
