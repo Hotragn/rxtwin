@@ -9,6 +9,10 @@ Updated Fri Dec 11 13:50 ET (after the 10:20 to 13:32 pause). Not DONE: full e2e
 - a52c204: fixes ui's failing test_console_refuses_writes_with_relates_query_type. The bug also hit real users. After the explorer step the page sits at scrollY 667, and opening the console tab left Run under the sticky engine strip, so a click landed on the strip. The cause was `tab.scrollIntoView` on the sticky rail, plus a panel shorter than the viewport. A tool tab now opens with its top just below the bar, and the panel area is at least one viewport tall. Proof, a copy of qa's minute.mjs on the current tree: CREATE and DETACH DELETE are refused as `w`, the read runs as `r`, and there are no page errors.
 - One leftover for whoever owns it (frozen): the verdict sentence "Both labels name the same factory. If that plant goes down..." comes from the `note` in rxtwin/templates.json, which is frozen for the eval, and from web/js/sample-engine.js. I did not touch either.
 
+
+## Request to relate (17:35): the v2 tools in the browser
+/app/'s "Whole list" (check_list) and "Check any drug or plant" (drug_labelers, lookup_product) need rxtwin/templates_v2.json in web/data/graph.json's `templates` (the export today carries the v1 nine plus neighbours), so `runTool('check_list', ...)` works in WASM like the API. Until then /app/ falls back to the API when it is running and says so; the page never fakes a tool.
+
 ## ETA (CTO 06:40 timeline)
 - 07:00: first commit of /app/ (check panel, explorer with date slider, How this was answered, Cypher console).
 - 08:30: backup list, plants you can't lose, take a plant offline (with rollback proof), product lookup with label timeline.
