@@ -47,6 +47,16 @@ These are the same commands a judge runs. The headless browser tests skip when t
 - A static deploy has no API. The page answers with the in-tab engine, which is the key-free path.
 - Not checked: whether GitHub Pages is available for this repository's plan while the repository is private.
 
+### Dry run: `make pages-dry-run`
+`scripts/pages-dry-run.sh` builds the same artifact on your machine and uploads nothing:
+1. It clones HEAD fresh, as the workflow's checkout does, and runs the workflow's export check.
+2. It packs `web/` with the exact `tar` command of `actions/upload-pages-artifact@v5`, which leaves out hidden files.
+3. It unpacks the result under `/rxtwin/`, the path a project site gets on github.io, and serves it on a free port.
+4. It runs qa's `tests/e2e/minute.mjs` there and checks the judge's minute: the Fenwal verdict, the three presets, the explorer's date slider, the Cypher console and every page with no failed request.
+5. It runs qa's `tests/e2e/test_judge_minute.py` on the same artifact served at `/`.
+
+It needs Chrome and `npm ci --prefix tests/e2e`.
+
 ## What has been proven, and where
 This box has no Docker, so the image has not been built here. Each step it runs has been run on this box without Docker:
 - `make relate`, in a fresh HOME with a clean PATH: all three checks pass and it installs v1.6.0. A second run skips. A copy pinned to a wrong key prints "Could not verify signature." and installs nothing. (Output in `team/out/kg.md`.)
