@@ -17,6 +17,15 @@ Pass on all five surfaces with the same hash: every NDC form (4-4, 5-3, 5-4, 5-4
 
 **Rerun on a fresh clone of a5a60d2 (17:05), six surfaces (Python, CLI, API, MCP, the page in Chrome and in Firefox):** all six agree on all 49 cases; the store is unchanged. A1 to A5 still open as above.
 
+**v2 tools, clone of fb61057 (17:13), 70 cases (21 new for check_list, store_summary, drug_labelers, lookup_product):**
+
+| # | Case | What came back | Owner | Status |
+|---|---|---|---|---|
+| V1 | The four v2 tools over the API and on the page | `unknown tool "check_list"` (and the others) from `/api/tools/...` and from the page's engine; Python and the CLI answer. The brief asks for WASM and API parity. MCP not yet known (my client read the error flag wrongly; fixed in the harness). | relate | open at fb61057 |
+| V2 | A1 and A2 (`0942-0641,`, `ndc 0942-0641`) | Now `SAME_PLANT` with the Fenwal hash in Python, the CLI and MCP (relate's NDC cleaning, 5527265), but still `NOT_FOUND` over the API and in the page's engine, so the surfaces disagree. | relate | half fixed |
+| V3 | check_list in Python and the CLI | A list of 8, the same 8 in mixed forms (package NDCs, 11 digits, spaces), duplicates, a list with nonsense, an empty item and an unknown NDC, a plant DUNS without its leading zero: all answer, one row per input, the mixed-form rows equal the plain ones except the column that echoes the input. 51 NDCs and an empty list give plain errors. | | pass (py, cli) |
+| V4 | store_summary, drug_labelers, lookup_product in Python and the CLI | Every measure answers; a measure that does not exist gives "measure must be one of ..."; heparin and HEPARIN give the same rows; a drug not in the store gives `NOT_FOUND` "No drug in the store matches that id or name."; an empty drug gives "drug is required"; `0942-0641,` looks up the same as `0942-0641`. | | pass (py, cli) |
+
 **The page's own form and conditions (tests/e2e/conditions.mjs, 6b39cb0, Chrome, web/ of a5a60d2):**
 - /app/ "Check your own" tidies what the engine does not: `0942-0641,`, `"0942-0641";` and `00942064102` all give `SAME_PLANT` with the Fenwal hash. `ndc 0942-0641` gives a plain note ("is not an NDC. Type an NDC such as 0942-0641..."), so the page is not silently wrong; the CLI, API and MCP are (A1, A2). Empty: "Pick the product you buy now: type a drug name, a labeler or an NDC."
 - WASM blocked: / says "The Relate engine failed to start in this tab: Failed to fetch. Reload, or try Chrome or Firefox." and still shows its first verdict; /app/ says "Relate did not start in this tab... the browser may block WebAssembly in workers." Pass. Small, ui: "try Chrome or Firefox" reads oddly when the reader is in Chrome.
