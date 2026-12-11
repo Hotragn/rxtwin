@@ -49,3 +49,8 @@ Architecture (why each part is there):
 - **Rules that do not bend:** the key-free demo works at every commit (qa's page suite stays green); no CDN, trackers or remote fonts; WCAG AA and reduced motion; every number on any page registered in docs/numbers.json; the writing rules apply to all copy; store/rxtwin.rl stays frozen until the eval ends.
 
 Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and app by 11:00. Polish 11:00 to 13:00. Code freeze 13:00, qa full rerun from a fresh clone 13:00 to 14:30. Package for Hotragn 15:00.
+
+## Fri 01:20 ET: site-only queries live in a second file
+- rxtwin/templates.json is part of the frozen eval manifest (its hash is in eval/manifest.sha256), and it defines the typed tools arm E sees. It does not change until the eval ends.
+- Queries the site needs and the agents do not (the explorer's bounded neighbourhood, label timeline helpers, the Cypher console's examples) go in rxtwin/templates_site.json, loaded by the same code, with the same template id and rows_sha256 rules and the same tests (Python, WASM and API return the same hash). Owner: relate.
+- If a site query turns out to be one the agents should have too, it moves into templates.json after the eval, with a note in docs/results.md.
