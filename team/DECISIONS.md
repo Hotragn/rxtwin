@@ -54,3 +54,7 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - rxtwin/templates.json is part of the frozen eval manifest (its hash is in eval/manifest.sha256), and it defines the typed tools arm E sees. It does not change until the eval ends.
 - Queries the site needs and the agents do not (the explorer's bounded neighbourhood, label timeline helpers, the Cypher console's examples) go in rxtwin/templates_site.json, loaded by the same code, with the same template id and rows_sha256 rules and the same tests (Python, WASM and API return the same hash). Owner: relate.
 - If a site query turns out to be one the agents should have too, it moves into templates.json after the eval, with a note in docs/results.md.
+
+## Fri 06:40 ET: revised timeline after a 4.5 h VM pause
+- The VM paused from 02:07 to 06:39 ET. The 13:00 code freeze and the 15:00 package stay. Core site and app by 10:30, polish to 12:30.
+- Cut order if short: (1) the key-free judge's minute; (2) README, results, eval page; (3) buyer tools in /app; (4) API, Docker, Cypher console; (5) extra motion.

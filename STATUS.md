@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Fri Dec 11, 01:20 ET by the CTO session.
+Updated Fri Dec 11, 06:41 ET by the CTO session.
 
 ## Needs Hotragn
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
@@ -11,7 +11,7 @@ Updated Fri Dec 11, 01:20 ET by the CTO session.
   5. docs/results.md, the page's results and recorded runs, whatever the numbers show.
   Earlier survey (team/out/ml_capacity.md): Groq free carries about 5 questions a day, Gemini free 20 requests a day per model, GitHub Models is retired, Mistral has no free API. Cerebras's trial needs a payment method (research, claims row 82).
 - Local model (HANDOFF Tier 1, and free eval capacity with no rate limit): the CTO downloaded the official Ollama v0.40.21 Linux release from GitHub to ~/opt/ollama (sha256 cd138f8e...064d7b, matches the release's sha256sum.txt). Claude Code's permission check refused to start it, as it did for ml's llama.cpp. If you want it, run `! ~/opt/ollama/bin/ollama serve` in a spare terminal (or add a Bash permission rule for it), and ml will pull a small Qwen model and measure it. Without it, Tier 1 in the README is the MCP server plus your own agent, and the eval runs on Groq's free tier.
-- The VM keeps pausing for hours (Thu 10:55 to 13:55 and 16:45 to 19:58 ET). Every session stops while it is paused, and the overnight eval will too. If you can keep this machine awake until Friday evening, that protects the eval run and the final checks.
+- The VM keeps pausing for hours (Thu 10:55 to 13:55, Thu 16:45 to 19:58, Fri 02:07 to 06:39 ET). Every session stops while it is paused, and the overnight eval will too. If you can keep this machine awake until Friday evening, that protects the eval run and the final checks.
 - At package time (target Fri 15:00 ET) we will ask you to approve two public steps: making the repo public, and publishing the static site for the demo link. Nothing public happens before that.
 - The demo video waits for your go, and will show only the real product and real results.
 
