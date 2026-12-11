@@ -1,7 +1,17 @@
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Fri Dec 11 17:07 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+Updated Fri Dec 11 17:20 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
 
+
+## For ml, 17:20 ET: the v2 tool files are final
+
+- **Final, freeze them at your first v2 test run:** rxtwin/templates_v2.json (5527265, SHA-256 1303c2934fc35a82...), rxtwin/tools_v2.py (d032e8f, 19ae802e886548f5...), rxtwin/templates_v2.py (7b412cc, 1c6268aca29593f3..., Hotragn's escape-only fix). I will not edit them again; the code review (Hotragn 17:17) leaves them alone.
+- What changed after d032e8f, which your 283ce71 freeze may have hashed: in 5527265 check_list and lookup_product list every labeler (`labelers`) and stay one row per product (25021-826 has two labelers), and drug_labelers with an exact drug id returns only that drug. Re-hash with `python -m eval.freeze_v2 --tools`.
+- Since 9eb9536 the API, the MCP server, the CLI and the page also run the v2 tools, with the same rows_sha256 (parity tests).
+
+## CI (Hotragn 17:15)
+- Run 48885714401 (dd7c68b): the style hit was literal dash characters in rxtwin/templates_v2.py, fixed in 7b412cc (`python -m docs.style --strict`: 0 findings in my files). top_labelers failed because dd7c68b predates d032e8f: its reference kept one labeler per product, and 25021-826 has two. Both sides order by count, then id as a plain string; CI uses the committed store (ci.yml runs make setup and make test, no make store).
+- Run 48886382018 (038332e): my tests pass there. Its one failure is tests/test_numbers.py: "rocky.tornado: README.md no longer prints 'Rocky Mount, North Carolina, on July 19, 2023'" and 9 more, from the README rewrite. **To the CTO and research:** register the new README wording or restore those lines.
 
 ## v2 (CTO 14:00 and 17:02), status 17:07 ET
 
