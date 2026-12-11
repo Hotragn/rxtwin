@@ -20,9 +20,7 @@ RXTWIN_SITE_ORIGIN (none by default: the site and the API share an origin under 
 from __future__ import annotations
 
 import argparse
-import asyncio
 import collections
-import concurrent.futures
 import hashlib
 import json
 import os
@@ -40,6 +38,7 @@ from fastapi.staticfiles import StaticFiles
 from . import site_templates, templates_v2
 from .export import export_graph, rebuild_in_memory
 from .guard import DEFAULT_TIMEOUT_S as TIMEOUT_S, Guard
+from .owner import BUSY, NoQueue, Owner, close_at_exit
 from .rerun import bound_params
 from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools, _date, template_id
 from .whatif import what_if_on
@@ -114,56 +113,6 @@ class RateLimiter:
             return True, 0.0
 
 
-class Owner:
-    """One worker thread that owns one Relate connection and everything built on it."""
-
-    def __init__(self, name: str, opener):
-        self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix=name)
-        self.state: dict = self.pool.submit(opener).result()
-        self.closed = False
-
-    async def run(self, fn, *args):
-        return await asyncio.wrap_future(self.pool.submit(fn, self.state, *args))
-
-    def close(self):
-        if self.closed:
-            return
-        self.closed = True
-        self.pool.submit(lambda: self.state["conn"].close()).result()
-        self.pool.shutdown(wait=True)
-
-
-class NoQueue:
-    """Owners that each take one call at a time. A call that finds every owner busy is refused at once instead of
-    waiting, so a caller never waits behind someone else's runaway read: the most a /api/cypher request takes is
-    its own statement timeout."""
-
-    def __init__(self, owners: list[Owner]):
-        self.owners = owners
-        self.free = list(owners)
-        self.lock = threading.Lock()
-
-    async def run(self, fn, *args):
-        with self.lock:
-            if not self.free:
-                return BUSY
-            owner = self.free.pop()
-
-        def release(_):
-            with self.lock:
-                self.free.append(owner)
-        # Released when the read ends in its thread, not when the request ends: a caller who hangs up does not
-        # free an owner that is still running their read.
-        future = owner.pool.submit(fn, owner.state, *args)
-        future.add_done_callback(release)
-        return await asyncio.wrap_future(future)
-
-    def close(self):
-        for owner in self.owners:
-            owner.close()
-
-
-BUSY = object()
 CYPHER_READERS = 2
 
 
@@ -191,9 +140,7 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
         cypher_readers.close()
         writer.close()
 
-    # Close the connections before concurrent.futures stops its threads at exit (see mcp_server.py).
-    register = getattr(threading, "_register_atexit", None)
-    (register or __import__("atexit").register)(shutdown)
+    close_at_exit(shutdown)
 
     app = FastAPI(title="RxTwin API", version="1.0",
                   summary="Different company. Same plant. Backup-source checks on one Relate 1.6.0 graph, read-only.",
