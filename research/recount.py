@@ -98,6 +98,7 @@ def main(argv=None) -> int:
     ap.add_argument("run_dir")
     ap.add_argument("--set", default=os.path.join(ROOT, "eval", "sets", "test.jsonl"))
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--arms", default="C,D,E", help="baseline first, then the arms compared with it (v2: C,D,E2)")
     ap.add_argument("--seeds", type=int, default=0, help="also count, over seeds 0 to N-1, how often the interval contains 0")
     a = ap.parse_args(argv)
 
@@ -116,7 +117,8 @@ def main(argv=None) -> int:
                 restored[k] += 1
         tapes[(t["qid"], t["arm"])] = (t, fresh)
 
-    arms = ["C", "D", "E"]
+    arms = a.arms.split(",")
+    base, graph = arms[0], arms[:0:-1]  # v1: compare E then D with C, as the pre-registration lists them
     done = sorted(q for q in qs if all((q, arm) in tapes for arm in arms))
     out = {"run_dir": a.run_dir, "tapes": len(tapes), "stored_score_differs": dict(restored),
            "finished_all_three": len(done), "of": len(qs), "arms": {}, "comparisons": {}}
@@ -140,24 +142,24 @@ def main(argv=None) -> int:
             "by_pattern": {p: f"{c} of {n}" for p, (c, n) in sorted(by_pattern.items())},
         }
     ps = []
-    for g in ("E", "D"):
+    for g in graph:
         b = c = 0
         by_cluster = defaultdict(list)
         for q in done:
             x = int(bool(tapes[(q, g)][1]["correct"]))
-            y = int(bool(tapes[(q, "C")][1]["correct"]))
+            y = int(bool(tapes[(q, base)][1]["correct"]))
             b += x and not y
             c += y and not x
             by_cluster[qs[q].get("cluster", q)].append(x - y)
-        diff = (out["arms"][g]["correct"] - out["arms"]["C"]["correct"]) / len(done) if done else None
+        diff = (out["arms"][g]["correct"] - out["arms"][base]["correct"]) / len(done) if done else None
         lo, hi = cluster_bootstrap(by_cluster) if done else (None, None)
         p = mcnemar_exact(b, c)
         ps.append(p)
         plo, phi, ge0 = prereg_bootstrap(by_cluster) if done else (None, None, None)
         ties = sum(1 for sd in range(a.seeds) if prereg_bootstrap(by_cluster, seed=sd)[1] >= 0) if done else 0
-        out["comparisons"][f"{g}-C"] = {"diff": round(diff, 4) if diff is not None else None,
+        out["comparisons"][f"{g}-{base}"] = {"diff": round(diff, 4) if diff is not None else None,
                                          "bootstrap95": [round(lo, 4), round(hi, 4)] if done else None,
-                                         "discordant": {f"{g} right, C wrong": b, f"C right, {g} wrong": c},
+                                         "discordant": {f"{g} right, {base} wrong": b, f"{base} right, {g} wrong": c},
                                          "mcnemar_p": round(p, 4), "clusters": len(by_cluster),
                                          "prereg_bootstrap95": [round(plo, 4), round(phi, 4)] if done else None,
                                          "prereg_share_at_or_above_0": ge0,
@@ -168,7 +170,7 @@ def main(argv=None) -> int:
     if a.json:
         print(json.dumps(out, indent=1))
         return 0
-    print(f"{out['tapes']} run-1 tapes; {len(done)} of {len(qs)} questions finished on C, D and E; models {out['models']}")
+    print(f"{out['tapes']} run-1 tapes; {len(done)} of {len(qs)} questions finished on {", ".join(arms)}; models {out['models']}")
     print(f"stored scores that differ from a fresh rescore: {dict(restored) or 'none'}")
     for arm in arms:
         r = out["arms"][arm]
