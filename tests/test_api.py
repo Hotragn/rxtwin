@@ -100,6 +100,36 @@ def test_every_response_says_it_is_this_server(client):
         assert r.headers["x-rxtwin-api"] == "1", r.status_code
 
 
+def test_runaway_reads_never_queue(store):
+    """Each /api/cypher call takes at most its own timeout: with both Cypher readers busy, a third gets 503 at once,
+    and tool calls, which run on their own connection, are not slowed."""
+    import concurrent.futures as cf
+    runaway = {"statement": "UNWIND range(1, 20000) AS a UNWIND range(1, 20000) AS b RETURN count(*) AS n"}
+    with TestClient(create_app(store, web_root=None, today=TODAY, rate=(100_000, 60.0))) as c:
+        def post(body):
+            t = time.monotonic()
+            r = c.post("/api/cypher", json=body)
+            return r, time.monotonic() - t
+        with cf.ThreadPoolExecutor(3) as pool:
+            slow = [pool.submit(post, runaway) for _ in range(2)]
+            time.sleep(0.5)
+            third, third_s = post(runaway)
+            t = time.monotonic()
+            tool = c.post("/api/tools/who_makes", json={"ndc": "0001-0001"})
+            tool_s = time.monotonic() - t
+            done = [f.result() for f in slow]
+        assert third.status_code == 503 and third.json()["kind"] == "Busy" and third_s < 1, (third.text, third_s)
+        assert int(third.headers["retry-after"]) == 5
+        assert tool.status_code == 200 and tool_s < 1, tool_s
+        for r, took in done:
+            j = r.json()
+            assert r.status_code == 200 and "timed out" in j["error"], j
+            assert took < 7.5, took
+            assert j["error"].startswith("This read timed out: reads here stop after 5 s, and this one stopped after ")
+            assert 5000 <= j["elapsed_ms"] <= took * 1000 + 1
+        assert c.post("/api/cypher", json={"statement": "RETURN 1 AS one"}).json()["rows"] == [{"one": 1}]
+
+
 def test_other_errors(client):
     assert client.post("/api/tools/drop_everything", json={}).status_code == 404
     assert client.post("/api/tools/who_makes", content=b"[1]", headers={"content-type": "application/json"}).status_code == 400

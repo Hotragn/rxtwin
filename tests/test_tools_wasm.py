@@ -129,7 +129,8 @@ def test_guarded_cypher_matches_python(built, tmp_path):
                   "LOAD CSV FROM 'file:///etc/passwd' AS r RETURN r",
                   "MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1",
                   "MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))",
-                  "MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n"]
+                  "MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n",
+                  RUNAWAY]
     g = Guard(store)
     expected = [g.read_cypher(s) for s in statements]
     g.close()
@@ -143,6 +144,13 @@ def test_guarded_cypher_matches_python(built, tmp_path):
     assert by["MATCH (n) FOREACH (x IN [1] | SET n.hack = 1) RETURN 1"]["query_type"] == "rw"
     assert by["MATCH (n) FOREACH (x IN [1] | CREATE (:Zed))"]["refused"] is True
     assert by["MATCH (n) WHERE n.hack IS NOT NULL RETURN count(n) AS n"]["rows"] == [{"n": 0}]
+    # Both guards word a timeout the same way: the limit, then what the read took.
+    for res in (by[RUNAWAY], expected[-1]):
+        assert res["error"].startswith("This read timed out: reads here stop after 5 s, and this one stopped after "), res
+        assert res["elapsed_ms"] >= 5000
+
+
+RUNAWAY = "UNWIND range(1, 20000) AS a UNWIND range(1, 20000) AS b RETURN count(*) AS n"
 
 
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")

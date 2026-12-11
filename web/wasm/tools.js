@@ -223,6 +223,11 @@ function plain(value) {
   return value;
 }
 
+export function timeoutMessage(limitS, elapsedS) {
+  return `This read timed out: reads here stop after ${limitS} s, and this one stopped after ${elapsedS.toFixed(1)} s. `
+    + "Add a LIMIT or a narrower MATCH.";
+}
+
 // The browser form of rxtwin/guard.py: Relate's classifier must say "r", the statement runs in read
 // access mode, and a statement timeout stops a runaway read.
 export async function readCypher(db, parse, statement, params = {}, { timeoutMs = 5000, maxRows = 200 } = {}) {
@@ -238,10 +243,16 @@ export async function readCypher(db, parse, statement, params = {}, { timeoutMs 
   }
   db.setStatementTimeout(timeoutMs);
   let env;
+  const started = performance.now();
   try {
     env = parse(db.execute(statement, JSON.stringify(params), { readOnly: true }));
   } finally {
     db.setStatementTimeout(0);
+  }
+  if (env.error && /timed out/.test(env.error)) {
+    // Same wording as rxtwin/guard.py: the limit, and what the read really took.
+    const elapsed = performance.now() - started;
+    return { ...base, query_type: queryType, error: timeoutMessage(timeoutMs / 1000, elapsed / 1000), elapsed_ms: Math.round(elapsed) };
   }
   if (env.error) return { ...base, query_type: queryType, error: env.error };
   const all = plain(env.rows);

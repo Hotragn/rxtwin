@@ -77,8 +77,12 @@ def test_nodes_come_back_as_business_data_without_element_ids(guard):
 def test_runaway_read_times_out_and_the_guard_still_works(guard):
     t = time.monotonic()
     res = guard.read_cypher("UNWIND range(1, 20000) AS a UNWIND range(1, 20000) AS b RETURN count(*) AS n")
+    took = time.monotonic() - t
     assert "timed out" in res["error"]
-    assert time.monotonic() - t < 5
+    assert took < 5
+    # The message gives the limit and what the read really took, so it matches what the caller waited.
+    assert res["error"].startswith("This read timed out: reads here stop after 0.3 s, and this one stopped after ")
+    assert 300 <= res["elapsed_ms"] <= took * 1000 + 1
     assert guard.read_cypher("RETURN 1 AS one")["rows"] == [{"one": 1}]
 
 

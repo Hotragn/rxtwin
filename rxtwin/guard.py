@@ -9,6 +9,7 @@ Three gates, each enough on its own to stop a write:
 from __future__ import annotations
 
 import datetime
+import time
 from pathlib import Path
 
 import relate
@@ -37,6 +38,11 @@ def _plain(value):
     return str(value)
 
 
+def timeout_message(limit_s: float, elapsed_s: float) -> str:
+    return (f"This read timed out: reads here stop after {limit_s:g} s, and this one stopped after {elapsed_s:.1f} s. "
+            "Add a LIMIT or a narrower MATCH.")
+
+
 class Guard:
     def __init__(self, store: str | Path | None = None, conn=None,
                  timeout_s: float = DEFAULT_TIMEOUT_S, max_rows: int = DEFAULT_MAX_ROWS):
@@ -60,10 +66,17 @@ class Guard:
             return {**base, "refused": True, "query_type": query_type,
                     "reason": f"Relate classifies this statement as '{query_type}', not a read ('r'). Only reads run here."}
         self.conn.statement_timeout = self.timeout_s
+        started = time.monotonic()
         try:
             rows = [_plain(dict(r)) for r in self.conn.execute(statement, params or {}).fetchall()]
         except relate.Error as e:
-            return {**base, "query_type": query_type, "error": str(e), "gql_status": getattr(e, "gql_status", None)}
+            out = {**base, "query_type": query_type, "error": str(e), "gql_status": getattr(e, "gql_status", None)}
+            if "timed out" in str(e):
+                # Relate checks the timeout between steps, so a read can run a little past it: say what it took.
+                elapsed = time.monotonic() - started
+                out["error"] = timeout_message(self.timeout_s, elapsed)
+                out["elapsed_ms"] = round(elapsed * 1000)
+            return out
         finally:
             self.conn.statement_timeout = None
         truncated = len(rows) > self.max_rows

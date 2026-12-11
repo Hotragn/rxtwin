@@ -39,7 +39,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import site_templates
 from .export import export_graph, rebuild_in_memory
-from .guard import Guard
+from .guard import DEFAULT_TIMEOUT_S as TIMEOUT_S, Guard
 from .rerun import bound_params
 from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools, _date, template_id
 from .whatif import what_if_on
@@ -127,6 +127,40 @@ class Owner:
         self.pool.shutdown(wait=True)
 
 
+class NoQueue:
+    """Owners that each take one call at a time. A call that finds every owner busy is refused at once instead of
+    waiting, so a caller never waits behind someone else's runaway read: the most a /api/cypher request takes is
+    its own statement timeout."""
+
+    def __init__(self, owners: list[Owner]):
+        self.owners = owners
+        self.free = list(owners)
+        self.lock = threading.Lock()
+
+    async def run(self, fn, *args):
+        with self.lock:
+            if not self.free:
+                return BUSY
+            owner = self.free.pop()
+
+        def release(_):
+            with self.lock:
+                self.free.append(owner)
+        # Released when the read ends in its thread, not when the request ends: a caller who hangs up does not
+        # free an owner that is still running their read.
+        future = owner.pool.submit(fn, owner.state, *args)
+        future.add_done_callback(release)
+        return await asyncio.wrap_future(future)
+
+    def close(self):
+        for owner in self.owners:
+            owner.close()
+
+
+BUSY = object()
+CYPHER_READERS = 2
+
+
 def create_app(store: str | Path | None = None, web_root: str | Path | None = WEB_ROOT, today: str | None = None,
                site_origin: str | None = None, rate: tuple = RATE, whatif_rate: tuple = WHATIF_RATE) -> FastAPI:
     store = Path(store or DEFAULT_STORE)
@@ -141,12 +175,14 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
         return {"conn": rebuild_in_memory(graph)}
 
     reader = Owner("relate-store", open_store)
+    cypher_readers = NoQueue([Owner(f"relate-cypher-{i}", open_store) for i in range(CYPHER_READERS)])
     writer = Owner("relate-whatif", open_copy)
     relate_version = graph["relate_version"]
     limiter = RateLimiter()
 
     def shutdown():
         reader.close()
+        cypher_readers.close()
         writer.close()
 
     # Close the connections before concurrent.futures stops its threads at exit (see mcp_server.py).
@@ -262,7 +298,13 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
         params = {} if params is None else params
         if not isinstance(params, dict):
             return JSONResponse({"error": "params must be an object", "kind": "ToolInputError"}, status_code=400)
-        return await reader.run(lambda state, s, p: state["guard"].read_cypher(s, p), body["statement"], params)
+        result = await cypher_readers.run(lambda state, s, p: state["guard"].read_cypher(s, p), body["statement"], params)
+        if result is BUSY:
+            wait = max(1, int(TIMEOUT_S + 0.999))
+            return JSONResponse({"error": f"{CYPHER_READERS} Cypher reads are already running here. Each stops within about "
+                                          f"{TIMEOUT_S:g} s; try again then.", "kind": "Busy"},
+                                status_code=503, headers={"Retry-After": str(wait)})
+        return result
 
     @app.post("/api/what-if", tags=["what-if"], summary="Take a plant offline, run probes, roll back",
               description="On an in-memory copy of the graph (never the store file): creates an Event and a HIT edge "
