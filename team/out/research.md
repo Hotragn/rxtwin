@@ -2,6 +2,13 @@
 
 Updated Fri Dec 11 2026, 00:40 ET. Items 1 to 4 done. Red team pass 2 done; pass 3 (Friday) next. Numbers registry working; store v2 values pending kg's commit. Limits and Devpost drafts written. docs/claims.md has 76 rows.
 
+## READ FIRST, Fri 01:15 (CTO, before Hotragn acts on STATUS): the Cerebras "free tier" needs a card and holds $5 (claims row 82)
+- Cerebras's own pages: "New accounts receive $5 in free credits after adding a verified payment method." "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do." "No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they're granted." The rate limits ml quoted are right (qwen-3.8-27b: 300 RPM, 150K uncached TPM, no hourly or daily cap).
+- Price, from the model page: $0.99 per million input tokens, $1.49 per million output. On ml's token estimates, k = 1 costs $3.27 to $4.92 and k = 3 costs $9.90 to $14.90. So the $5 credit covers about one run per question, not k = 3.
+- STATUS should say: signup plus a payment method, $5 credit, enough for about k = 1; k = 3 needs about $10 to $15 of paid credit. Proving command: `python3 -I research/recheck.py cerebras_limits cerebras_qwen` (7 PASS).
+- Not checked by research yet: GitHub Models' retirement (Jul 30 2026 changelog) and Mistral's free-mode 402; neither changes the decision.
+- STATUS also lists Source Serif 4 as a page typeface; the page ships only Public Sans and IBM Plex Mono (row 83).
+
 ## READ FIRST, Fri 00:55 (CTO, kg, relate): the opening case's nearest backup is a blood collection bag (claims row 81)
 - `.venv/bin/python -m rxtwin nearest 0942-0641 --avoid-event helene-2024` (also printed in docs/relate.md section 4) lists **0942-9001, Fenwal's "ACD Blood-Pack Units"**, first. Its label: "Blood-Pack Units Single Anticoagulant Citrate Dextrose Solution, USP (ACD) Formula A For Collection of 450 mL Blood". That is a whole blood collection bag, not an apheresis anticoagulant, so it is not a backup for the Fenwal ACD-A bag. Both sit on Drug `CITRIC ACID + DEXTROSE + SODIUM CITRATE|INJ`, with six other products.
 - Terumo BCT's 14537-820 (second row) is the real apheresis ACD-A backup, and the Arteriocyte pair shows it shares Terumo's plant. Suggest: kg separates blood collection units from the solution (for example by product name or packaging), or relate filters them; the CTO checks nothing on the page or README shows 0942-9001 as Fenwal's backup.

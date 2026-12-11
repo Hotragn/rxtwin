@@ -145,6 +145,18 @@ SOURCES = [
          "x-ratelimit-limit-tokens 18000 Always refers to Tokens Per Minute (TPM)",
          "x-ratelimit-limit-requests 14400 Always refers to Requests Per Day (RPD)",
      ], []),
+    # Cerebras, the signup STATUS recommends (Thu 20:15). The limits page text is plain HTML.
+    ("cerebras_limits", "https://inference-docs.cerebras.ai/support/rate-limits",
+     "html", "c9308b7fbabba8399c996aa39dbf275b93dd1ab6726ea92a63550214506eea29", [
+         "These limits apply while you use the $5 in Free Trial credits",
+         "qwen-3.8-27b 1 300 150K 750K 2 N/A N/A",
+         "No hourly or daily token caps apply to Qwen 3.8 27B on either tier.",
+         "New accounts receive $5 in free credits after adding a verified payment method.",
+         "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.",
+         "No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they're granted.",
+     ], []),
+    ("cerebras_qwen", "https://inference-docs.cerebras.ai/models/qwen-3.8-27b",
+     "raw", "", ["pricing:{inputPrice:`$0.99 / M tokens`,outputPrice:`$1.49 / M tokens`}"], []),
     # Google keeps the price table as page source inside a script, so this one is read raw
     # and cut to the gemini-3.8-flash section (see run_source).
     ("gemini_price", "https://ai.google.dev/gemini-api/docs/pricing",
@@ -256,6 +268,8 @@ DECRS_ROWS = {  # DUNS -> (FEI, firm, address, registrant DUNS)
                   "Highway 301 North, Rocky Mount, North Carolina (NC) 27801, United States (USA)", "141588017"),
 }
 
+RAW_ANCHORS = {"gemini_price": 'id="gemini-3.8-flash"', "cerebras_qwen": "pricing:{inputPrice:"}
+
 FAILS = []
 
 
@@ -283,8 +297,10 @@ def to_text(data, kind, path):
     if kind == "pdf":
         return subprocess.run(["pdftotext", "-raw", path, "-"], capture_output=True, text=True, check=True).stdout
     if kind == "raw":
+        # Pages that keep their tables in page source: read raw, cut to the section that matters.
         t = html.unescape(data.decode("utf-8", errors="replace")).replace("\\n", "\n")
-        i = t.find('id="gemini-3.8-flash"')
+        anchor = RAW_ANCHORS[os.path.basename(path).rsplit(".", 1)[0]]
+        i = t.find(anchor)
         return t[i:i + 1500] if i >= 0 else ""
     t = data.decode("utf-8", errors="replace")
     if "sec.gov" in path or t.count("&#") > 50:

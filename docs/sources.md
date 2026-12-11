@@ -241,7 +241,7 @@ Checked and not used: Dhuliawala et al. arXiv:2309.11495 (Chain-of-Verification)
 
 ## 7. Model prices used in the eval budget
 
-Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price gemini_price groq_limits` (last run Dec 10 2026, 14:15 ET: 12 PASS, 0 FAIL). Both pages change their bytes on every fetch, so the quotes decide, not the hash.
+Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price gemini_price groq_limits cerebras_limits cerebras_qwen` (Cerebras pages added Fri Dec 11 2026, 01:10 ET: 7 PASS, 0 FAIL). Both pages change their bytes on every fetch, so the quotes decide, not the hash.
 
 | Source | URL | Supports | Exact text |
 |---|---|---|---|
@@ -249,6 +249,9 @@ Fetched Dec 10 2026. Proving command: `python3 -I research/recheck.py groq_price
 | Google Gemini API pricing | https://ai.google.dev/gemini-api/docs/pricing (redirects to https://aistudio.google.com/docs/pricing) | gemini-3.8-flash paid price, Standard tab | "Paid Tier, per 1M tokens in USD"; input "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."; output (including thinking tokens) "$3.75 through December 31, 2026. $7.50 starting January 1, 2027." |
 
 | Groq rate limits page | https://console.groq.com/docs/rate-limits | Free plan limits for the eval models; what Groq's response headers report | Table "Free Plan Limits", columns "MODEL ID RPM RPD TPM TPD": "openai/gpt-oss-120b 30 1K 8K 200K" and "openai/gpt-oss-20b 30 1K 8K 200K". Headers: "x-ratelimit-limit-requests ... Always refers to Requests Per Day (RPD)", "x-ratelimit-limit-tokens ... Always refers to Tokens Per Minute (TPM)". |
+
+| Cerebras rate limits page | https://inference-docs.cerebras.ai/support/rate-limits | Cerebras free trial terms and limits for qwen-3.8-27b | Free Trial table: "These limits apply while you use the $5 in Free Trial credits" and "qwen-3.8-27b 1 300 150K 750K 2 N/A N/A" (RPM, uncached TPM, total TPM, TPH, TPD); note 2: "No hourly or daily token caps apply to Qwen 3.8 27B on either tier."; FAQ: "New accounts receive $5 in free credits after adding a verified payment method.", "If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do.", "No. The Free Trial is time- and credit-bounded: $5 in credits that expire 30 days after they're granted." |
+| Cerebras model page, Qwen 3.8 27B | https://inference-docs.cerebras.ai/models/qwen-3.8-27b | its price | In the page source: "pricing:{inputPrice:`$0.99 / M tokens`,outputPrice:`$1.49 / M tokens`}" |
 
 groq.com/pricing now redirects to the Groq home page, so the models page is the one to cite. Google's page keeps its price table as page source inside a script; a plain text dump of the page shows no prices, so the check reads the raw page and cuts it to the gemini-3.8-flash section. Any cost written for runs on or after Jan 1 2027 must use the doubled Gemini price.
 
