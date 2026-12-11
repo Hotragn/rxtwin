@@ -24,7 +24,7 @@ V2 = json.loads(V2_PATH.read_text(encoding="utf-8"))
 V2_TOOLS = sorted(V2["tools"])
 NEW_KINDS = {"ndc_list", "duns", "choice"}
 
-_DASHES = re.compile("[‐‑‒–—―−﹘﹣－]")
+_DASHES = re.compile("[\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d]")
 _NDC_SHAPE = re.compile(r"\d{4,5}-\d{3,4}(-\d{1,2})?|\d{8,11}")
 
 
