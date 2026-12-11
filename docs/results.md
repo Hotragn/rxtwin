@@ -122,3 +122,5 @@ python -m eval.report eval/runs/test-cerebras-qwen3.8-27b-k1   # every number on
 python -m eval.freeze --verify                    # frozen files match the manifest
 make replay                                       # replays the page's recorded runs with hash checks
 ```
+
+December 11, 17:24 ET: four prose sentences changed to the author's voice; no number or table changed since c9c9101.
