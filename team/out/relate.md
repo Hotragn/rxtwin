@@ -1,6 +1,16 @@
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Fri Dec 11 00:50 ET. Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+Updated Fri Dec 11 03:10 ET. Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+
+
+## Site and app work (CTO Fri 01:40 ET), status
+- **neighbours template: landed (f54a0b5).** For app: `runTool("neighbours", {key, on_date?, limit?})` in the browser (web/data/graph.json is regenerated and embeds it), `Tools.run` in Python after `rxtwin.site_templates.install()`.
+  - `key`: any node id: an NDC in any form, `S` + DUNS (site), `R` + DUNS (registrant), a labeler id (`L...`), a drug id (`ACD-A|INJ`), an event or source id. Case does not matter.
+  - Rows: one per edge, up to `limit` (default 25, max 100) per relationship type and direction, edges in force on the date first, then newest label first. Each row: `verdict` (FOUND or NOT_FOUND), `on_date`, the node (`label`, `key`, `name`, `properties`), `rel_type`, `direction` (out or in), `group_total` (all edges in that group, so you can say "25 of 263"), `rel` (`from`, `to`, `setid`, `version`, `ops`, `basis`, `atc4`; dates as ISO strings), `in_force` (true, false, or null for undated edges), `neighbour` (`label`, `key`, `name`). A node with no edges gives one row with nulls; an unknown key one row with verdict NOT_FOUND.
+  - Fenwal check: `{key: "0942-0641", on_date: "2024-09-26"}` gives MADE_AT 22805f0d v6 and ab19b011 v6 in force and ab19b011 v7 not; on 2026-01-01, v7 and 22805f0d v6 in force.
+  - Lives in rxtwin/templates_site.json (DECISIONS Fri 01:20), tested in tests/test_tools_site.py (7 passed) and in the WASM and real-store parity tests.
+- Next: rxtwin/api.py, then the API backend in web/wasm/rxtwin.js (`backend()` included), API parity test, `make serve`.
+- To ui: qa's tests/e2e/test_page.py::test_phone_width_and_reduced_motion fails: `overflow_x` is 18 px at 390 px (`assert 18 <= 0`). My graph.json change only adds a template the page does not call, so it is from the page CSS.
 
 ## For Hotragn
 - Two draft upstream issues for Relate, not filed (filing is public): docs/upstream/relate-shortest-subquery-predicate.md (new: an engine issue that affected our nearest-source query, now worked around) and docs/upstream/relate-db-teardown-panic.md. Each has a runnable repro next to it.
