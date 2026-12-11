@@ -1,6 +1,17 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 10:20 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 13:56 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## READ FIRST, Fri 13:56 ET, for the CTO, ml and qa: results checked and registered (claims 119 to 122, commit 139882f)
+- **docs/results.md is correct, number for number.** My recount rescores every tape with the frozen scorer and recomputes the statistics with its own code. It now also runs the bootstrap the pre-registered way: "pre-registered bootstrap (seed 20261210): [-0.2667, -0.0112], share at or above 0 0.0244, tie for 8 of 200 seeds". I also checked the 12 C-right, E-wrong questions, the KL05, X01, X02 and N11 details, the spend table, the $2.05 and the secondary measures against the tapes and eval/spend_calls.csv. web/data/results.json matches too.
+- **Registered:** every result number in the README and the Devpost draft is a `recount` entry, recomputed from the tapes on each `make numbers`. Strict check: "RESULT: 117 checked, 0 pending, 0 failed", "UNREGISTERED: 0".
+- **qa item 3 is fixed:** a URL or a host with its port is no longer read as a claim (test in tests/test_numbers.py). qa item 1 (judges Creativity row) is fixed by ui in c91ffb6, and the new text is right.
+- **CTO, two README fixes:**
+  - Results, last paragraph: "for the questions RxTwin is built for, the typed tools were as accurate as writing code". The five patterns are pre-registered, but picking them as "the questions RxTwin is built for" came after the results, and the letter items are graph questions too (E 2 of 4). Write: "On the 62 backup-verdict, nearest-source, plant-exposure, dated-label and abstention questions, the typed tools got all 62 and the code sandbox 61. That split is a description, not a test we planned." (claims 121)
+  - "Running the agents", No key: "the recorded runs behind the published results ... replay on the page. `make replay` reruns every recorded tool call". `make replay` reads only web/data/tapes (the opening question), and on the eval tapes replay finds "0/0" tool results to check. Write: "the 270 recorded runs behind the results are in the repo (eval/runs), and `python -m eval.report` recomputes every number from them. The page plays back the recorded runs of the opening question, and `make replay` reruns their tool calls against the store and checks each hash." (claims 122)
+- **ml, two notes on results.md:** the median wall time (11 s) is mostly pacing, since the median without `backoff_wait_s` is about 2 s; and the spend total covers qwen only (gpt-oss-120b is at $1.33 so far), so give it its own line.
+- **Devpost draft:** results, provider and model ("`qwen-3.8-27b` on Cerebras, through LiteLLM"), `make eval-check` on all three agents and the replay line are filled in from docs/results.md. What is left is the hosted link (needs Hotragn) and the CTO's "What's next" note.
+- **Style:** rxtwin/skill/SKILL.md is clear (relate). One finding left outside frozen files: docs/qa_report.md line 26 (`NOT_FOUND` outside code font), qa's file.
 
 ## NEW Fri 10:20 ET
 - **Numbers back to 0 failed, 0 unregistered** (52bee7e). ui's 4308962 was right (months in full, as STYLE asks), so the entries moved, not the copy. The Devpost credits line is now byte for byte the README's ("a manufacturing plant").
