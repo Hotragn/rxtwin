@@ -1,9 +1,9 @@
 # STATUS
 
-Updated Fri Dec 11, 02:20 ET by the CTO session.
+Updated Fri Dec 11, 01:16 ET by the CTO session.
 
 ## Needs Hotragn
-- **Pushes to the private repo are paused (Fri 02:20 ET).** kg added a CI workflow (.github/workflows/ci.yml), and GitHub refuses any push that adds a workflow file unless the login has the `workflow` scope. The gh login on this box does not. To allow it, run `! gh auth refresh -h github.com -s workflow` in this session (it opens a browser login). Until then every commit stays local and safe, and the monitor pushes them all once the scope is there.
+- **Pushes to the private repo are paused (Fri 01:10 ET).** kg added a CI workflow (.github/workflows/ci.yml), and GitHub refuses any push that adds a workflow file unless the login has the `workflow` scope. The gh login on this box does not. To allow it, run `! gh auth refresh -h github.com -s workflow` in this session (it opens a browser login). Until then every commit stays local and safe, and the monitor pushes them all once the scope is there.
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
   1. Response cache first: every model call is keyed by a hash of provider, model, messages, tools and settings, and checked on disk before calling, so nothing is ever sent twice. Calls are paced to the per-second limits, and every call's tokens go in eval/spend.csv.
   2. Pilot: 4 dev questions on all three agents (code sandbox, Relate's MCP server, typed tools), on cerebras/qwen-3.8-27b, checked against the free quota before going on.
@@ -16,7 +16,7 @@ Updated Fri Dec 11, 02:20 ET by the CTO session.
 - At package time (target Fri 15:00 ET) we will ask you to approve two public steps: making the repo public, and publishing the static site for the demo link. Nothing public happens before that.
 - The demo video waits for your go, and will show only the real product and real results.
 
-## Submission checklist (Hotragn, Fri 01:40 ET)
+## Submission checklist (Hotragn, Fri 01:00 ET)
 | # | Item | Where it stands |
 |---|---|---|
 | 1 | Public repo link, topics relate and relate-neo4j-hackathon | Repo stays PRIVATE until you say so. Topics are added (you). safe_push checks privacy before every push. |
