@@ -36,8 +36,7 @@ step "5. start the server as the image's CMD does"
 cd "$STAGE/srv"
 env -i HOME="$STAGE/home" PATH="$STAGE/opt/venv/bin:$STAGE/opt/relate/bin:/usr/bin:/bin" \
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$STAGE/srv" \
-  RXTWIN_STORE="$STAGE/srv/store/rxtwin.rl" RXTWIN_WEB="$STAGE/srv/web" \
-  uvicorn rxtwin.api:app --host 127.0.0.1 --port "$PORT" --proxy-headers > "$STAGE/server.log" 2>&1 &
+  python -m rxtwin.api --host 127.0.0.1 --port "$PORT" > "$STAGE/server.log" 2>&1 &
 PID=$!
 trap 'kill $PID 2>/dev/null || true; chmod u+w "$STAGE/srv/store" "$STAGE/srv/store/rxtwin.rl" 2>/dev/null || true' EXIT
 for i in $(seq 1 40); do  # only our own process counts: stop waiting the moment it exits

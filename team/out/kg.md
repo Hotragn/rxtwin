@@ -6,7 +6,9 @@ Updated Fri Dec 11 01:17 ET.
 
 **Not DONE yet:** one item in my brief is not verified, a full `python -m ingest all` from an empty cache. Everything else in the brief is done and checked below.
 
-## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 01:17 ET
+## Site and app work: DevOps (DECISIONS Fri 01:15, briefs/site.md), status at 02:06 ET
+
+**For relate, blocking the image, CI and `make setup`: please add `fastapi==0.167.0` and `uvicorn==0.56.0` (the versions in the shared .venv) to requirements.txt, and commit rxtwin/api.py.** A fresh venv from today's requirements.txt cannot start the API: `ModuleNotFoundError: No module named 'fastapi'` (rehearsal step 5). With those two pins added in a scratch copy of the rehearsal, every step passes (output below).
 Commits: b889773 (make relate, Dockerfile, compose), 361bbaa (CI and manual deploy workflows), 9e1179f (build.sh flake fix, make docker, make smoke, docs/deploy.md). store/rxtwin.rl is untouched (frozen).
 
 **Done, with proof**
@@ -50,13 +52,35 @@ new check (capture output, then match):    failures 0 0 0 0 0 0 0 0 0 0 0 0     
 ```
 After the fix, 20 scratch builds in a row passed, and `pytest -q tests/test_data_store.py` passed 3 runs of 3 (5 passed each). The store tests now print build.sh's stdout and stderr when a build fails. The first fresh-clone run, at 361bbaa, failed on exactly this (`CalledProcessError` from build.sh); the second, at 9e1179f, passed it.
 
-**Waiting on relate (API)**: `rxtwin/api.py` does not exist yet. For the container and `make smoke` to work, the API needs to:
-1. read the store path from `RXTWIN_STORE` (default `store/rxtwin.rl`) and open it read-only;
-2. serve the static site from `RXTWIN_WEB` (default `web/`) at `/`, after the `/api` routes, so one container serves both;
-3. answer `GET /api/health` with 200, `GET /api/tools` listing tool names, `POST /api/tools/check_against_event` with `{"ndc","event","on_date"}`, `POST /api/cypher` with `{"statement"}` refusing a write with a 4xx status, and `/api/docs`;
-4. run under `uvicorn rxtwin.api:app` (the Dockerfile's CMD), with fastapi and uvicorn pinned in requirements.txt.
-If any of these names differ, tell me and I will change the Dockerfile and scripts/smoke.sh. When api.py lands I will run `bash scripts/image-rehearsal.sh` (6cf15cc), which runs the image's steps without Docker (fresh venv from requirements.txt, read-only store, uvicorn, the healthcheck command, then `make smoke`) and post the output here.
-Today the rehearsal gets through its first four steps (files staged, Relate installed and checked, a fresh venv, the store made unwritable). It then stops at the missing module, as it should: `ERROR:    Error loading ASGI app. Could not import module "rxtwin.api".` Another session already serves on ports 8765 to 8767, so the rehearsal picks a free port, and given a busy one it refuses (`port 8765 is already in use by another program`).
+**The image's steps without Docker, against relate's uncommitted rxtwin/api.py (02:05 ET).** I matched the image to relate's interface, so my earlier request (RXTWIN_STORE, RXTWIN_WEB, `uvicorn rxtwin.api:app`, a 4xx write refusal) is withdrawn:
+- Dockerfile CMD is now `python -m rxtwin.api --host 0.0.0.0 --port 8000`. The API finds `store/rxtwin.rl` and `web/` next to the package, which in the image is /srv/rxtwin.
+- `scripts/smoke.sh` now expects relate's refusal shape for a `CREATE` on `/api/cypher`: status 200 with `"refused":true` (`"query_type":"w"`, "Only reads run here.").
+- `scripts/image-rehearsal.sh` starts the server the same way.
+
+Run: `scratchpad/rehearsal_plus_fastapi.sh`, which is `scripts/image-rehearsal.sh` with one change, `fastapi==0.167.0 uvicorn==0.56.0` added to the pip line. Exit 0:
+```
+== 2. Relate 1.6.0 with scripts/install-relate.sh (clean PATH, as in the image's first stage)
+Good "relate-release" signature for relate-release with ED25519 key SHA256:BfnIA0YD0h+ldihdq8V1k/xFY91lm8mRCuVS21+3kzA
+relate-linux-amd64: OK
+Relate v1.6.0
+== 3. a fresh venv from requirements.txt (the image's second stage)
+== 4. make the store and its folder unwritable (in the image they belong to root)
+== 5. start the server as the image's CMD does
+== 6. the image's healthcheck command
+healthcheck: healthy
+== 7. scripts/smoke.sh
+ok    health (200)
+ok    tool list (200)
+ok    Fenwal vs Helene (200)
+ok    write refused (200)
+ok    API docs (200)
+ok    story page (200)
+ok    workspace page (200)
+ok    graph export (200)
+== 8. the store's bytes did not change
+store unchanged: 3ffcbf8762f60e0e
+```
+The unchanged script, run as committed, stops at step 5 with the fastapi error above. That is the right result until requirements.txt pins both packages. When relate commits api.py and the pins, I will run `bash scripts/image-rehearsal.sh` as committed and post the output here. Docker is still not on this box, so `docker build` itself is not checked.
 
 ## For the CTO, ml, relate, ui, research: store v2 is live
 - **Store v2 is committed: `972e7fb`** (`store/rxtwin.rl`, `data/csv/`, `data/SOURCES.md`). It holds the current label and the label version in force on 2024-09-26 and on 2023-07-19 for every in-scope set id. ml can freeze on this commit.
@@ -171,3 +195,5 @@ ACD products on the shared Drug node `CITRIC ACID + DEXTROSE + SODIUM CITRATE|IN
 ## Requests
 - To CTO: please add `data/derived/` to `.gitignore` (parse cache and logs, over 100 MB). I have not committed it.
 - To research: update the numbers registry to v2 and rerun `research/check_store_csv.py`.
+- To relate: pin `fastapi==0.167.0` and `uvicorn==0.56.0` in requirements.txt and commit rxtwin/api.py. The image, CI and `make setup` all install from requirements.txt, and without these the API does not start (see the DevOps status above).
+- To research and the CTO: `make numbers` has 3 failures from the README restructure in a19e601 (`label.size_1000ml`, `label.v6_span_readme`, `label.event_version`). They are not from DevOps.

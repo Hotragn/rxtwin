@@ -31,7 +31,7 @@ The store belongs to root and the server user cannot write to it. That is delibe
 `scripts/smoke.sh [url]` checks a server started by `make serve`, `make docker` or `docker compose up`:
 - `/api/health` and `/api/tools` answer.
 - The Fenwal check (`0942-0641` against `helene-2024` on 2024-09-26) returns SAME_PLANT.
-- A `CREATE` sent to `/api/cypher` is refused.
+- A `CREATE` sent to `/api/cypher` is refused: the reply has `"refused":true` and Relate's query type `w`, and nothing is written.
 - `/api/docs`, the story page, the workspace and the graph export are served.
 
 ## Continuous integration
@@ -56,7 +56,7 @@ This box has no Docker, so the image has not been built here. Each step it runs 
 `scripts/image-rehearsal.sh` runs the image's steps without Docker:
 1. It stages only the files the image copies.
 2. It installs Relate with the same script and a fresh virtual environment from `requirements.txt`.
-3. It makes the store unwritable and starts `uvicorn rxtwin.api:app` as the image does.
+3. It makes the store unwritable and starts `python -m rxtwin.api` as the image does.
 4. It runs the image's healthcheck command, then `scripts/smoke.sh`.
 5. It checks that the store's bytes did not change.
 

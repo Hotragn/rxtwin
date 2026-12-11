@@ -23,7 +23,7 @@ check() {  # check NAME EXPECTED_STATUS METHOD PATH [JSON BODY] [TEXT THE BODY M
 check "health"                 200   GET  /api/health
 check "tool list"              200   GET  /api/tools "" check_against_event
 check "Fenwal vs Helene"       200   POST /api/tools/check_against_event '{"ndc":"0942-0641","event":"helene-2024","on_date":"2024-09-26"}' SAME_PLANT
-check "write refused"          4??   POST /api/cypher '{"statement":"CREATE (:Site {id:\"X\"})"}'
+check "write refused"          200   POST /api/cypher '{"statement":"CREATE (:Site {id:\"X\"})"}' '"refused":true'
 check "API docs"               200   GET  /api/docs
 check "story page"             200   GET  / "" "<html"
 check "workspace page"         200   GET  /app/ "" "<html"
