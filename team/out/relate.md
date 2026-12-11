@@ -1,7 +1,25 @@
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Fri Dec 11 07:55 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+Updated Fri Dec 11 17:07 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
 
+
+## v2 (CTO 14:00 and 17:02), status 17:07 ET
+
+- **For ml: rxtwin/tools_v2.py is in (d032e8f), to your 14:10 contract.** `tools_v2.Tools(store, today=None)` subclasses rxtwin.tools.Tools: v1 calls go to the frozen code unchanged; the v2 tools run from rxtwin/templates_v2.json with the same result shape (`rows`, `rows_sha256`, `template_id`, `verdict`/`note` where one verdict). It changes nothing global (rxtwin.tools.SPEC and normalize stay as v1 left them; tested in a fresh interpreter). `agent_specs()` gives check_list, store_summary, drug_labelers, lookup_product in typed_specs()'s shape. `E2Toolset` from eval/run_v2.py builds and calls all of them in tests/test_tools_v2_contract.py. I did not open the v2 question file.
+  ```
+  $ .venv/bin/python -m pytest tests/test_tools_v2_contract.py tests/test_tools_v2.py -q
+  54 passed in 12.03s
+  $ .venv/bin/python -m eval.freeze --verify
+  Manifest matches: 23 files, 3 arms' prompts and tools, the store and the CSVs, with 5 file(s) changed by a recorded amendment (eval/AMENDMENTS.md).
+  ```
+- The tools, from a buyer's jobs:
+  - `check_list(ndcs[<=50], on_date?, event?, plant?)`: one row per product in the order given (duplicates once): label in force, the plants the label in force names, every labeler, and with an event or plant DUNS the exposure verdict (`SAME_PLANT`, `SAME_REGISTRANT`, `NO_SHARED_SOURCE`, `UNKNOWN`, `NOT_FOUND`). Agrees with check_against_event per product.
+  - `store_summary(measure, on_date?, limit?)`: totals, products_in_force, products_naming_a_plant, products_naming_no_plant, top_plants, top_labelers, top_drugs, plants_by_country.
+  - `drug_labelers(drug, on_date?, limit?)`: labelers of a drug with product counts, DUNS and up to 20 NDCs.
+  - `lookup_product(text, on_date?, limit?)`: find_product plus labeler DUNS (all labelers), drug id, form, route, category, label in force, plant count.
+- Second implementation: rxtwin/reference_v2.py over data/csv. Every store_summary measure on 3 dates, drug_labelers on 82 drugs x 3 dates, check_list statuses on 50 products x 6 targets: all equal. It found one real case: product 25021-826 has two labelers, so check_list and lookup_product now list `labelers` and stay one row per product.
+- Pasted NDC forms (14 tested: 10 and 11 digits, with or without hyphens, package NDCs, a trailing comma, an "NDC" prefix, an en dash, spaces between groups, quotes and brackets) all find 0942-0641 through rxtwin/templates_v2.clean_ndc. The v1 tools get that cleaning only in the product (install()), never in tools_v2.Tools' v1 path.
+- Next: load v2 in the CLI, API, MCP and page (export plus tools.js), parity tests, SKILL.md and docs/relate.md.
 
 ## Site and app work (CTO Fri 01:40 ET), status
 - **neighbours template: landed (f54a0b5).** For app: `runTool("neighbours", {key, on_date?, limit?})` in the browser (web/data/graph.json is regenerated and embeds it), `Tools.run` in Python after `rxtwin.site_templates.install()`.
