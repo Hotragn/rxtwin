@@ -26,7 +26,7 @@ FILES = [
     "eval/score.py", "eval/stats.py", "eval/report.py", "eval/arms/sandbox.py",
     "rxtwin/agent/loop.py", "rxtwin/agent/providers.py", "rxtwin/agent/toolsets.py", "rxtwin/tools.py", "rxtwin/templates.json",
 ]
-TOOL_FILES = ["rxtwin/templates_v2.json", "rxtwin/tools_v2.py"]
+TOOL_FILES = ["rxtwin/templates_v2.json", "rxtwin/tools_v2.py", "rxtwin/templates_v2.py"]
 MANIFEST, SUMS = "eval/manifest_v2.json", "eval/manifest_v2.sha256"
 MODEL, ORDER_SEED, SEED = "litellm:cerebras/qwen-3.8-27b", "rxtwin-v2-order-2026-12-11", "rxtwin-v2-2026-12-11"
 
