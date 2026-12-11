@@ -116,8 +116,7 @@ Most of the gap is the 8 store-wide count questions, the one pattern the pre-reg
 
 ## What's next
 
-<!-- CTO: these are plans, not facts. Keep only the ones the team stands behind. -->
-
+- Give one agent both the typed tools and Relate's read-only MCP server, and test that pairing on a new question set written and frozen before any run. The frozen set stays as it is: reusing it after seeing its answers would not be a fair test.
 - Count the plants that make the active ingredient (the label's "API manufacture" operation), which the verdicts leave out today.
 - Treat "positron emission tomography drug production" as making the product for PET drugs. The current rule leaves 53 of them `UNKNOWN`.
 - Rebuild the store from each new openFDA and DailyMed release, so the buyer's check uses that week's labels.
