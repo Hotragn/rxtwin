@@ -35,9 +35,9 @@ Scope: every Rx human prescription label (SPL set id) in the openFDA NDC directo
 
 **`(Product)-[:IS]->(Drug)`**. One per product.
 
-**`(Product)-[:MADE_AT {from, to, setid, version, ops}]->(Site)`**. Label version `version` of label `setid` lists this site with a manufacture operation for this product. The version was in force from `from` (its DailyMed published date) until `to` (the next version's published date, or 9999-12-31 for the current version). `ops` lists every operation the label gives the site for this product. One edge per product, site and version. A version is in force on day D when `m.from <= D < m.to`.
+**`(Product)-[:MADE_AT {from, to, setid, version, ops}]->(Site)`**. Label version `version` of label `setid` lists this site with a manufacture operation for this product. The version was in force from `from` (its DailyMed published date) until `to` (the next version's published date, or 9999-12-31 for the current version). `ops` lists every operation the label gives the site, for any product on that label, not only this one. One edge per product, site and version. A version is in force on day D when `m.from <= D < m.to`.
 
-**`(Product)-[:OTHER_OP {from, to, setid, version, ops}]->(Site)`**. The same, for a site the label lists only with other operations (packing, labeling, testing, ingredient manufacture). Kept for display. No verdict uses it.
+**`(Product)-[:OTHER_OP {from, to, setid, version, ops}]->(Site)`**. The same, for a site the label does not list with a manufacture operation for this product (it may pack, label, test or make an ingredient for it). Kept for display. No verdict uses it. Because `ops` covers the whole label, 34 OTHER_OP edges on store v2 still include `manufacture`: the site makes another product on the same label. For example, label 3b2dd84e version 49 lists site 030606222 with a manufacture operation for 0409-4713 and 0409-4776, and only with other operations for 0409-4275.
 
 **`(Site)-[:REGISTERED_BY]->(Registrant)`**. From DECRS. Each site has at most one registrant.
 
