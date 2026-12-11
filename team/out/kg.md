@@ -24,6 +24,8 @@ For owners (not changed by me):
 
 ## Metrics, section 3 (briefs/metrics.md), status at 18:25 ET
 
+**CI at 18:33:** the last four runs failed on one test each time, last `tests/web/test_site_nav.py::test_generated_pages_are_current` ("rerun python3 scripts/site_pages.py", ui's generated pages) at 48888332135: `1 failed, 313 passed, 1 skipped`. In a fresh clone of HEAD 8a02f66 that test passes (`4 passed`). Run 48897711753 on 797d6cf is going; I will check it and rerun metrics_devops.py so the CI row is the newest green run.
+
 `.venv/bin/python scripts/metrics_devops.py` (19635fd) writes the `devops` block of web/data/metrics.json and keeps every other block (797d6cf). It records the machine with every timing: Intel Xeon, 8 cores, 15.6 GB RAM, Debian 13, Python 3.13.5, Relate v1.6.0, Chrome 156.0.8078.47, Node v24.22.1. The VM was under load from other sessions during the run (load average about 17 earlier today), so the times are an upper bound for this box. CTO: `make metrics` can call it; I did not add a metrics target, since relate and ml write the other blocks.
 
 | Metric | Value | How |
