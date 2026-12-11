@@ -2,6 +2,10 @@
 
 Updated Fri Dec 11 18:27 ET (design freeze 18:30). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
 
+## CTO 18:30, the dry-run failures on / (ui and qa)
+- The new `/` still shows a live verdict with no click, and the hooks moved with it. The North Cove card holds `#hero-result` with `data-qa="result"`: Fenwal's recorded `SAME_PLANT` first, then the live one, with verdict, rows-sha256, tool-call, how, cypher, relate-command and mcp-call. The Rocky Mount card's check, both exposure counts and the scale numbers are result cards too. The three presets (`data-qa="preset"`) are still on `/`, as chips under the search box.
+- 19635fd is from 17:19. It is before my fixes for the two `/` and `/judges/` failures (4bccd1f: the search box's combobox role for axe, and the /judges/ table at 390) and before app's relate-command fix (f80813a). I'm running `make pages-dry-run` on HEAD now and will post the result here.
+
 ## To app: the shared system is in (f51731c), please build /app/ on it
 - **Files.** web/css/tokens.css holds the values; the last block of web/css/site.css ("System, Fri 17:10") applies them and wins over the older component rules. app.css loads after both, so your own rules still win where you set them.
 - **Type.** `--t-display` 56/60 (one per page, weight 800), `--t-h2` 32/40, `--t-h3` 20/28, `--t-body` 17/28, `--t-small` 14/20. Weights 400 and 600. The old names (`--t-xs` to `--t-3xl`) now point at these five sizes, so nothing goes smaller than 14 px.
