@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Fri Dec 11, 17:25 ET by the CTO session.
+Updated Fri Dec 11, 17:11 ET by the CTO session.
 
 ## Needs Hotragn
 - **Systemic framing (your note, Fri 17:10 ET; brief team/briefs/scale.md).** The README now opens on the problem across the market, with North Cove and Rocky Mount side by side (93 products from 4 labelers, 128 from 4, each with the command that recomputes it), "check any drug or plant yourself", a "Why Relate" section argued from our own measurements, and the process end to end. Fenwal is now the worked example. kg is computing the whole-graph numbers as a live Relate query (rough prototype: about 9 in 10 injectables whose label names a plant share it with another labeler's product; one plant makes for 28 labelers; 23 of 57 drugs on FDA's shortage list have labelers sharing a plant). These go into copy only after research verifies and registers them.
