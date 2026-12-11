@@ -30,7 +30,8 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"],
+                                         protocolTimeout: 3_600_000 });  // every call, 55 runs each, in one evaluate
 try {
   const page = await browser.newPage();
   await page.goto(`${base}/__bench__.html`);
