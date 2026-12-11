@@ -73,3 +73,7 @@ With no `--model`, a Groq key now selects gpt-oss-120b instead of qwen3.8-27b, b
 - **What it means for the analysis:** none of the rules change. Questions run in the pre-registered seeded order, so the questions that finished are a random subset. The primary analysis already uses every question finished on all three arms, and the report gives that count. A question stopped partway (one or two arms) is left out of the paired comparisons and listed.
 - **Second model:** amendment 3's gpt-oss-120b run does not start under the cap. It starts only if Hotragn lifts the cap after checking the Cerebras console.
 - **Files:** rxtwin/agent/providers.py and eval/run.py. Their new hashes are in eval/amendments.json.
+
+### 2d. Fri Dec 11: requirements.txt pins the Anthropic SDK
+
+`anthropic==2.19.0` added, because the Anthropic option imports it (research, claims row 95). The lines are now sorted. No package used by a frozen run changed version. New hash in eval/amendments.json.
