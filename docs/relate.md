@@ -294,7 +294,7 @@ In Node WASM on store v2 the what-if takes 2,620 ms, nearly all of it the `outag
 | `POST /api/what-if` | take a plant offline on an in-memory copy, run up to 6 probes, roll back |
 | `/api/docs` | the OpenAPI page |
 
-The store is opened read-only on one thread; what-if runs on a separate in-memory copy rebuilt from the export, inside a transaction that is always rolled back. Each IP gets 600 requests a minute (30 for what-if), a body is at most 256 KB, and CORS is off unless `RXTWIN_SITE_ORIGIN` names the site's origin. An optional `?today=YYYY-MM-DD` makes the server answer for the caller's date, so the page and the server agree when their clocks are on different days.
+The store is opened read-only on one thread; what-if runs on a separate in-memory copy rebuilt from the export, inside a transaction that is always rolled back. Every response, static files included, carries `X-RxTwin-API: 1`, so the page can tell this server from a static host with one HEAD request before it asks for /api/health. Each IP gets 600 requests a minute (30 for what-if), a body is at most 256 KB, and CORS is off unless `RXTWIN_SITE_ORIGIN` names the site's origin. An optional `?today=YYYY-MM-DD` makes the server answer for the caller's date, so the page and the server agree when their clocks are on different days.
 
 ```
 $ curl -s -X POST localhost:8000/api/tools/check_against_event -H 'content-type: application/json' \
@@ -313,12 +313,12 @@ $ curl -s -X POST localhost:8000/api/cypher -H 'content-type: application/json' 
 **Rerunning a reply.** Every tool reply, in the browser and from the API, carries `params`: the exact values bound to the template after the inputs are normalized (an NDC becomes the list of its spellings, a missing date stays null, the day is `today`). With the reply's `cypher` that is enough to rerun it with the Relate CLI, every value written as JSON:
 
 ```
-relate query --database store/rxtwin.rl --read-only --json \
+relate query --database store/rxtwin.rl --read-only --json --max-rows 0 \
   --param today='"2026-12-10"' --param ndc='["0942-0641","0942-641"]' --param event='"helene-2024"' --param on_date=null \
   '<the cypher from the reply>'
 ```
 
-tests/test_rerun.py builds that command for 14 calls covering every tool (rxtwin/rerun.py `relate_command`), runs it on the real store, and the `data` rows hash to the reply's rows_sha256 in every case. A bare date such as `--param d=2025-11-26` is refused by the CLI ("invalid parameter JSON"), so it must be quoted as a JSON string. Lists and maps bind, although `relate query --help` says "JSON scalar".
+tests/test_rerun.py builds that command for 15 calls covering every tool (rxtwin/rerun.py `relate_command`), runs it on the real store, and the `data` rows hash to the reply's rows_sha256 in every case. A bare date such as `--param d=2025-11-26` is refused by the CLI ("invalid parameter JSON"), so it must be quoted as a JSON string. Lists and maps bind, although `relate query --help` says "JSON scalar". `--max-rows 0` matters when the command runs under an AI agent: the CLI then prints at most 100 rows by default, and the Rocky Mount plant_exposure answer has 143 (with `RELATE_AGENT_MODE=1` and no `--max-rows`, 100 of 143 come back).
 
 ### Site-only templates
 

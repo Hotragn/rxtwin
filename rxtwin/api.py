@@ -163,6 +163,12 @@ def create_app(store: str | Path | None = None, web_root: str | Path | None = WE
 
     @app.middleware("http")
     async def limits(request: Request, call_next):
+        response = await guarded(request, call_next)
+        # Lets the page tell this server from a static host with one HEAD on its own URL, before it calls /api/health.
+        response.headers["X-RxTwin-API"] = "1"
+        return response
+
+    async def guarded(request: Request, call_next):
         if request.url.path.startswith("/api/"):
             size = request.headers.get("content-length")
             if size is not None and (not size.isdigit() or int(size) > MAX_BODY):

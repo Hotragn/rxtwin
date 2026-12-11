@@ -29,6 +29,7 @@ CALLS = [
     ("check_backup_list", {"pairs": [{"current": "0942-0641", "candidate": "0338-0049"}], "on_date": "2024-09-26"}),
     ("check_against_event", {"ndc": "0942-0641", "event": "helene-2024"}),
     ("plant_exposure", {"plant": "Fenwal"}),
+    ("plant_exposure", {"plant": "093132819", "on_date": "2023-07-19"}),  # Rocky Mount: over the CLI's 100-row agent cap
     ("nearest_independent_source", {"ndc": "0942-0641", "avoid_event": "helene-2024", "limit": 5}),
     ("label_history", {"ndc": "0942-0641"}),
     ("plants_you_cant_lose", {"limit": 5}),
@@ -55,5 +56,5 @@ def test_the_printed_relate_command_gives_the_same_hash(tools, tool, args):
     proc = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stderr
     rows = json.loads(proc.stdout)["data"]
-    assert rows_sha256(rows) == result["rows_sha256"], (tool, args)
+    assert len(rows) == len(result["rows"]) and rows_sha256(rows) == result["rows_sha256"], (tool, args)
     assert result["params"]["today"] == TODAY

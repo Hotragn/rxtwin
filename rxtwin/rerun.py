@@ -4,7 +4,7 @@ rxtwin/tools.py is frozen with the eval, so this sits beside it and uses the sam
 as Tools.run. Every reply from the API and the browser carries them as `params`; with the reply's `cypher`
 they give a command like
 
-    relate query --database store/rxtwin.rl --read-only --param today='"2026-12-11"' ... '<cypher>'
+    relate query --database store/rxtwin.rl --read-only --json --max-rows 0 --param today='"2026-12-11"' ... '<cypher>'
 
 whose rows hash to the reply's rows_sha256 (tests/test_rerun.py runs that command on the real store).
 """
@@ -30,7 +30,8 @@ def run_with_params(tools: Tools, name: str, args: dict | None) -> dict:
 def relate_command(cypher: str, params: dict, store: str = "store/rxtwin.rl") -> str:
     """A shell command that runs `cypher` with `params` through the Relate CLI. Every value goes as JSON,
     so a date string stays a string."""
-    parts = ["relate", "query", "--database", store, "--read-only", "--json"]
+    # --max-rows 0: under an agent harness the CLI prints at most 100 rows unless told otherwise.
+    parts = ["relate", "query", "--database", store, "--read-only", "--json", "--max-rows", "0"]
     for k, v in params.items():
         parts += ["--param", f"{k}={json.dumps(v, ensure_ascii=False, separators=(',', ':'))}"]
     parts.append(cypher)

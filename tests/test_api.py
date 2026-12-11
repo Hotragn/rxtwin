@@ -93,6 +93,13 @@ def test_bad_arguments_get_400_with_the_same_text(client, store, tool, args):
     assert r.status_code == 400 and r.json() == {"error": str(py.value), "kind": "ToolInputError"}
 
 
+def test_every_response_says_it_is_this_server(client):
+    # The page does a HEAD on its own URL and asks /api/health only when this header is there.
+    for r in (client.head("/"), client.get("/api/health"), client.post("/api/tools/drop_everything", json={}),
+              client.post("/api/tools/who_makes", content=b"x" * 300_000, headers={"content-type": "application/json"})):
+        assert r.headers["x-rxtwin-api"] == "1", r.status_code
+
+
 def test_other_errors(client):
     assert client.post("/api/tools/drop_everything", json={}).status_code == 404
     assert client.post("/api/tools/who_makes", content=b"[1]", headers={"content-type": "application/json"}).status_code == 400
