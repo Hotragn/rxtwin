@@ -14,7 +14,7 @@ export const EXAMPLES = [
   },
   {
     title: 'Label versions in force on a date',
-    why: 'The plants Fenwal\'s ACD-A labels name on Nov 26, 2025, the day the 1000 mL bag\'s version 7 took effect.',
+    why: 'The plants Fenwal\'s ACD-A labels name on November 26, 2025, the day the 1000 mL bag\'s version 7 took effect.',
     q: "MATCH (p:Product {id: '0942-0641'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2025-11-26') AND m.to > date('2025-11-26')\nRETURN m.setid AS setid, m.version AS version, toString(m.from) AS from, toString(m.to) AS to, s.name AS plant",
   },
   {

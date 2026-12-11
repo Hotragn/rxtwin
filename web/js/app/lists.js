@@ -200,7 +200,7 @@ export function mountOffline(root) {
             impact.rows.length > 15 ? h('details', { class: 'rows-details' }, h('summary', {}, `All ${impact.rows.length} products`),
               rowsTable(impact.rows, { caption: 'All products', columns: ['verdict', 'ndc', 'product', 'labeler', 'candidate_ndc', 'candidate_labeler', 'candidate_site_name', 'hops'], limit: 500 })) : ''),
           h('div', { class: restored ? 'restored' : 'broke' },
-            h('h4', { class: 'mini-head' }, restored ? 'Rolled back, graph unchanged' : 'The rollback check failed'),
+            h('h4', { class: 'mini-head' }, restored ? 'Rolled back, and the outage is gone' : 'The rollback check failed'),
             h('p', {}, restored
               ? `After the rollback, outage_impact for the what-if event finds nothing (0 rows), and plants_you_cant_lose gives the same rows as before the outage: rows_sha256 ${before.rows_sha256.slice(0, 12)}... before and ${plantsAfter.rows_sha256.slice(0, 12)}... after.`
               : `After the rollback the rows differ from before the outage (before ${before.rows_sha256.slice(0, 12)}..., after ${plantsAfter.rows_sha256.slice(0, 12)}..., ${impactAfter.rows.length} rows still hit). That is a bug, and the page says so instead of hiding it.`)),
