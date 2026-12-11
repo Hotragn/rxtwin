@@ -1,6 +1,6 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 18:27 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 18:26 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
 
 ## Pre-freeze dry run, fresh clone of d12212e (17:23 to about 18:20; stopped by the machine running low on memory during the adversarial step)
 | # | Case | What came back | Owner | Status |
