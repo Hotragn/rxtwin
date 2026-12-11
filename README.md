@@ -113,7 +113,7 @@ claude mcp add rxtwin-cypher -- relate serve --database <repo>/store/rxtwin.rl -
 
 ## AI use
 
-The running product needs no model and no key. `make demo`, `make verify`, the MCP server and the judge page all run fixed Cypher on Relate, and the page replays recorded agent runs whose rows you can hash again in the browser. A model only comes in when you connect your own agent to the MCP server, or paste your own key into the page.
+The running product needs no model and no key. `make demo`, `make verify`, the MCP server and the judge page all run fixed Cypher on Relate, and the page replays recorded agent runs whose rows you can hash again in the browser. A model only comes in when you connect your own agent to the MCP server, or put your own key in `.env` (see `.env.example`) and run `make eval-check`.
 
 The code, tests and write-up were built with Claude Code (Claude Opus 5.5), run as several separate sessions with one job each (data, Relate, agent and eval, page, research, QA). Each outside fact in this README is listed in `docs/sources.md` with its source, the exact quote and a hash of the file it came from.
 

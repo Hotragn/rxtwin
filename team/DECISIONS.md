@@ -26,3 +26,8 @@
 - Both labels' structured data name DUNS 059140764. That is what the graph reads, whatever the print says.
 - Always say which bag. The opening uses the 1000 mL bag (it matches the Canadian code C4B7891X) and adds one line: the 500 mL bag of the same NDC printed the Marion address. The demo output and the text next to it must cite the same label.
 - The letter's Oct 21 date is an "Estimated Stockout Date". Say "estimated".
+
+## Thu 20:10 ET: web/data/graph.json is committed
+- The page needs graph.json in the published folder, and a judge who opens web/ with any static server should get a working engine without running make first. It is 6.8 MB, which is fine for git.
+- It is committed once, from store v2, and every later store build regenerates it (make web-data). A test checks that the committed file's graph_sha256 equals a fresh export of store/rxtwin.rl, so the two cannot drift apart unnoticed. Owner: relate (test), ui (commit after v2).
+- .env.example is required (HANDOFF Tier 2, the Makefile's eval-check target and the README point to it). Owner: ml.
