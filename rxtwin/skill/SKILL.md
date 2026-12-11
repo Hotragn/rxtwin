@@ -22,6 +22,12 @@ The rxtwin MCP server (`python -m rxtwin serve-mcp --store store/rxtwin.rl`) has
 | Which drugs depend on a single plant? | `plants_you_cant_lose` |
 | How did the label change over time? | `label_history` |
 | Find a product by name or NDC | `find_product` |
+| Check a whole list (a supplier letter, a shortage list) against a date, an event or a plant, in one call | `check_list` |
+| How many products, plants, labelers; which plants, labelers or drugs carry the most | `store_summary` |
+| Who sells this drug, with how many products each | `drug_labelers` |
+| Find a product with its labeler's DUNS, drug id, form and plant count | `lookup_product` |
+
+The last four are the v2 tools (rxtwin/templates_v2.json). `store_summary` takes one `measure`: `totals`, `products_in_force`, `products_naming_a_plant`, `products_naming_no_plant`, `top_plants`, `top_labelers`, `top_drugs` or `plants_by_country`. Every NDC argument accepts the forms a buyer pastes: 10 or 11 digits, with or without hyphens, package NDCs, an "NDC" prefix, a trailing comma.
 
 Use `read_cypher` (or `relate --database store/rxtwin.rl --read-only`) only for questions no tool covers. It refuses anything that is not a pure read.
 

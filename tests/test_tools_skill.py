@@ -20,7 +20,8 @@ def test_frontmatter_and_examples_present():
 
 
 def test_named_tools_exist():
-    spec = json.loads((ROOT / "rxtwin" / "templates.json").read_text())
+    from rxtwin.templates_v2 import merged_spec
+    spec = merged_spec()  # templates.json, the site templates and the v2 tools
     names = set(spec["tools"]) | set(spec.get("aliases", {}))
     named = set(re.findall(r"\| `(\w+)`(?: or `(\w+)`)? \|", SKILL))
     assert named and {n for pair in named for n in pair if n} <= names
