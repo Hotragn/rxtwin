@@ -1,9 +1,9 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 08:45 ET. Last commit: 42cdf58.
+Updated Fri Dec 11 08:10 ET. Last commit: 42cdf58.
 
 ## ETA (after the 02:07 to 06:39 pause), in the CTO's priority order
-- Done 08:40, ahead of the 08:30/09:15 marks: `/` judge's minute, site nav and footer, `/judges/` moved, `/docs/` and `/eval/` pages, web/DESIGN.md, Lenis vendored (commits 2471935, 42cdf58).
+- Done by 08:05, ahead of the 08:30 and 09:15 marks: `/` judge's minute, site nav and footer, `/judges/` moved, `/docs/` and `/eval/` pages, web/DESIGN.md, Lenis vendored (commits 2471935, 42cdf58).
 - 10:30: review /app/ for craft and copy (notes to app), `/eval/` results once ml's results.json lands, home in-page section links, motion polish (stamp, path reveal).
 - 10:30 to 12:30: polish, final screenshots into docs/img/.
 
