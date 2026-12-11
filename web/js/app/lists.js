@@ -64,11 +64,12 @@ export function mountBackupList(root) {
   const run = h('button', { type: 'button', class: 'btn' }, 'Check every pair');
   const out = h('div', { class: 'out', 'aria-live': 'polite' });
   root.replaceChildren(
-    h('div', { class: 'bl-form' },
-      h('div', { class: 'field' }, h('label', { for: 'bl-pairs' }, 'Pairs: the product you buy now, then its backup'), ta,
-        h('span', { class: 'hint', id: 'bl-hint' }, 'One pair per line, NDCs separated by a comma or a tab. A header row is fine. Up to 500 pairs.')),
-      date.el),
-    h('div', { class: 'row-actions' }, run, h('label', { class: 'file-label', for: 'bl-file' }, 'Or load a CSV file ', file)),
+    h('div', { class: 'surface tool-surface' },
+      h('div', { class: 'bl-form' },
+        h('div', { class: 'field' }, h('label', { for: 'bl-pairs' }, 'Pairs: the product you buy now, then its backup'), ta,
+          h('span', { class: 'hint', id: 'bl-hint' }, 'One pair per line, NDCs separated by a comma or a tab. A header row is fine. Up to 500 pairs.')),
+        date.el),
+      h('div', { class: 'row-actions' }, run, h('label', { class: 'file-label', for: 'bl-file' }, 'Or load a CSV file ', file))),
     out);
   file.addEventListener('change', async () => { if (file.files[0]) ta.value = await file.files[0].text(); });
   run.addEventListener('click', async () => {
@@ -148,7 +149,7 @@ export async function mountPlants(root) {
   const date = dateField('pl-date', 'Labels in force on', 'Empty means today.');
   const run = h('button', { type: 'button', class: 'btn' }, 'Show the list');
   const out = h('div', { class: 'out', 'aria-live': 'polite' });
-  root.replaceChildren(h('div', { class: 'inline-form' }, date.el, run), out);
+  root.replaceChildren(h('div', { class: 'surface tool-surface' }, h('div', { class: 'inline-form' }, date.el, run)), out);
   async function go() {
     const badD = badDate(date.input);
     if (badD) { out.replaceChildren(note(badD)); return; }
@@ -198,10 +199,10 @@ export function mountOffline(root) {
   const run = h('button', { type: 'button', class: 'btn' }, 'Take it offline');
   const out = h('div', { class: 'out', 'aria-live': 'polite' });
   root.replaceChildren(
-    h('div', { class: 'inline-form' },
+    h('div', { class: 'surface tool-surface' }, h('div', { class: 'inline-form' },
       h('div', { class: 'field' }, h('label', { for: 'off-duns' }, 'Plant DUNS'), plant,
         h('span', { class: 'hint', id: 'off-hint' }, 'Nine digits. 059140764 is Baxter\'s North Cove plant; 093132819 is Hospira\'s Rocky Mount plant.')),
-      date.el, run),
+      date.el, run)),
     out);
 
   async function go() {

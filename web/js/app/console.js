@@ -93,10 +93,10 @@ export function mountConsole(root) {
 
   root.replaceChildren(
     h('div', { class: 'cy-grid' },
-      h('div', {},
+      h('div', { class: 'surface tool-surface' },
         h('div', { class: 'field' }, h('label', { for: 'cy-input' }, 'Cypher'), ta,
           h('span', { class: 'hint', id: 'cy-hint' }, 'Ctrl+Enter runs it. Try a CREATE or a DELETE to see the gate refuse it. Labels: Product, Site, Registrant, Labeler, Drug, Event, Source. Relationships: LABELS, IS, MADE_AT, OTHER_OP, REGISTERED_BY, SUBSTITUTE, HIT, ABOUT.')),
-        h('div', { class: 'row-actions' }, run),
-        out),
-      h('div', {}, h('h3', { class: 'mini-head' }, 'Examples'), examples)));
+        h('div', { class: 'row-actions' }, run)),
+      h('div', {}, h('h3', { class: 'mini-head' }, 'Examples'), examples)),
+    out);
 }

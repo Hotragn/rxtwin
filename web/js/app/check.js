@@ -79,7 +79,7 @@ function exposureBlock(result) {
 const DRAWN = new Set(['check_backup', 'check_against_event', 'plant_exposure', 'nearest_independent_source']);
 export function renderResult(out, result, { title, question, notes = [] } = {}) {
   const parts = [h('div', { class: 'result-head' },
-    title ? h('h3', { class: 'result-title' }, title) : '',
+    title ? h('h2', { class: 'result-title' }, title) : '',
     question ? h('p', { class: 'result-q' }, question) : '',
     qaHash(result), qaCall(result))];
   if (result.verdict) parts.push(verdictBlock(result));
