@@ -1,6 +1,6 @@
 # STATUS
 
-Updated Fri Dec 11, 01:00 ET by the CTO session.
+Updated Fri Dec 11, 01:50 ET by the CTO session.
 
 ## Needs Hotragn
 - **Eval plan (Fri 01:00 ET, with Hotragn's Cerebras key).** Thank you for the key. It is in .env, which git ignores, and safe_push now also scans .env values before every push. The question set was frozen before any test run (3b0af13, Fri 00:34 ET: 90 test questions, keys computed twice with 0 mismatches, store v2 hash recorded, eval/PREREGISTRATION.md). Steps, in order:
@@ -12,7 +12,19 @@ Updated Fri Dec 11, 01:00 ET by the CTO session.
   Earlier survey (team/out/ml_capacity.md): Groq free carries about 5 questions a day, Gemini free 20 requests a day per model, GitHub Models is retired, Mistral has no free API. Cerebras's trial needs a payment method (research, claims row 82).
 - Local model (HANDOFF Tier 1, and free eval capacity with no rate limit): the CTO downloaded the official Ollama v0.40.21 Linux release from GitHub to ~/opt/ollama (sha256 cd138f8e...064d7b, matches the release's sha256sum.txt). Claude Code's permission check refused to start it, as it did for ml's llama.cpp. If you want it, run `! ~/opt/ollama/bin/ollama serve` in a spare terminal (or add a Bash permission rule for it), and ml will pull a small Qwen model and measure it. Without it, Tier 1 in the README is the MCP server plus your own agent, and the eval runs on Groq's free tier.
 - The VM keeps pausing for hours (Thu 10:55 to 13:55 and 16:45 to 19:58 ET). Every session stops while it is paused, and the overnight eval will too. If you can keep this machine awake until Friday evening, that protects the eval run and the final checks.
+- At package time (target Fri 15:00 ET) we will ask you to approve two public steps: making the repo public, and publishing the static site for the demo link. Nothing public happens before that.
 - The demo video waits for your go, and will show only the real product and real results.
+
+## Submission checklist (Hotragn, Fri 01:40 ET)
+| # | Item | Where it stands |
+|---|---|---|
+| 1 | Public repo link, topics relate and relate-neo4j-hackathon | Repo stays PRIVATE until you say so. Topics are added (you). safe_push checks privacy before every push. |
+| 2 | Title, what it does, why it is useful | README first screen and "The decision it helps"; Devpost draft (research). |
+| 3 | Setup naming Relate 1.6.0 | README "Try it": `make relate` installs Relate 1.6.0 with its signature checks (kg building it now), then `make setup`, `make demo`. |
+| 4 | Working demo link, no login or payment, screenshots | The page runs fully in the browser with no key. A hosted link needs your approval to publish (GitHub Pages, manual workflow, kg). Screenshots in docs/img. Video waits for your go. |
+| 5 | Relate capabilities, third-party tools, AI tools, significant AI use | README "What we used" and "AI use"; Devpost draft. |
+| 6 | Prior work note | README "Prior work". |
+| 7 | No keys committed; provider, model and where the key goes; key feature shown in the demo | safe_push scans .env and env values before every push. README "Running the agents with your own model key" and .env.example. The agent runs are shown on the page as recorded runs that replay with hash checks. |
 
 ## Name: RxTwin
 - Product name **RxTwin** (code, CLI and packages: `rxtwin`; repo github.com/Hotragn/rxtwin, private). Tagline: "Different company. Same plant."
