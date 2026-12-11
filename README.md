@@ -120,7 +120,34 @@ Each `MADE_AT` edge is one label version naming one plant, with the dates that v
 
 ## Results
 
-<!-- TODO: the three-agent comparison (code sandbox, Relate MCP with free-form Cypher, typed tools) on the frozen, pre-registered question set, with whatever it shows. Pre-registration: eval/PREREGISTRATION.md. -->
+We asked one model the same 90 questions three ways and scored every answer against keys computed before any run. The questions, keys, prompts, tools and decision rules were frozen and hashed first ([eval/PREREGISTRATION.md](eval/PREREGISTRATION.md), commit 3b0af13). Model: `qwen-3.8-27b` on Cerebras, one run per question, 270 of 270 runs finished. Full write-up, with every miss explained: [docs/results.md](docs/results.md).
+
+| Agent | Correct | 95% interval | Confidently wrong |
+|---|---|---|---|
+| C: code sandbox (pandas and DuckDB over the same tables) | 84 of 90 (93.3%) | 86.2% to 96.9% | 1 |
+| D: Relate's MCP server with free-form Cypher | 82 of 90 (91.1%) | 83.4% to 95.4% | 0 |
+| E: our nine typed tools | 73 of 90 (81.1%) | 71.8% to 87.9% | 0 |
+
+"Confidently wrong" is a wrong claim of independence: `NO_SHARED_SOURCE` when the two products do share a plant or registrant, or a backup pick that is not independent.
+
+**What the pre-registered rule says.** Relate MCP against the code sandbox: **Tie** (-2.2 points, bootstrap interval -9.0 to +3.6). Typed tools against the code sandbox: **Sandbox wins** (-12.2 points, interval -26.7 to -1.1, McNemar p 0.0068 after Holm). The upper end is close to 0: 2.4% of the bootstrap resamples land at or above 0, and 8 of 200 other seeds would call it a tie. The rule fixed the seed in advance, so the result is "Sandbox wins".
+
+**Where the gap is.** Correct answers by question pattern:
+
+| Pattern | Questions | C | D | E |
+|---|---|---|---|---|
+| Backup verdict | 28 | 28 | 28 | 28 |
+| Nearest independent source | 12 | 11 | 9 | 12 |
+| Plant exposure | 8 | 8 | 8 | 8 |
+| Label in force on a date | 8 | 8 | 8 | 8 |
+| Data cannot answer (abstain) | 6 | 6 | 6 | 6 |
+| Company letter items | 4 | 4 | 4 | 2 |
+| Lookups | 16 | 12 | 11 | 9 |
+| Store-wide counts | 8 | 7 | 8 | 0 |
+
+On the five graph patterns the typed tools matched or beat the code sandbox. They lost most on store-wide counts, the one pattern the pre-registration named in advance as the place the sandbox should win: none of the nine tools counts over the whole store, while Relate MCP got all 8 with free-form Cypher. The two letter items were lost to the tool budget (12 products checked one call at a time, 10 calls allowed). The code sandbox's one confidently wrong answer picked a "backup" that shares a Lantheus plant with the product it was replacing. We did not change any tool, prompt or question after seeing these answers.
+
+What we take from it: for the questions RxTwin is built for, the typed tools were as accurate as writing code, with a path and a row hash on every answer. For questions outside them, give the agent Relate's MCP server as well. A second model (gpt-oss-120b, same questions) is reported apart in docs/results.md.
 
 ## Try it
 
@@ -165,7 +192,7 @@ Only the agent comparison calls a model. Everything above runs with no key.
 | Documentation and reproducibility (15) | Every number in this README and on the page is recomputed from the store or its quoted source. Every outside quote is hashed. `make verify` rechecks the Fenwal path live against openFDA and DailyMed. | `make numbers`, `make verify`, [docs/sources.md](docs/sources.md), [docs/numbers.md](docs/numbers.md) |
 | Creativity (10) | The check runs at the moment a buyer picks a backup. It compares labels by plant, not by brand, and the page lets you take a plant offline and roll it back. | The opening case on the page |
 
-<!-- TODO: add the eval result row once docs/results.md exists. -->
+**To check the agent comparison:** `python -m eval.report eval/runs/test-cerebras-qwen3.8-27b-k1` recomputes every number in [Results](#results) from the recorded runs, `python -m eval.freeze --verify` checks the frozen files against their hashes, and `make replay` reruns the page's recorded tool calls against the store.
 
 ## Limits
 
@@ -221,7 +248,7 @@ The running product needs no model and no key. `make demo`, `make verify`, the M
 
 The code, tests and write-up were built with Claude Code (Claude Opus 5.5), run as several separate sessions with one job each (data, Relate, agent and eval, page, research, QA). Each outside fact in this README is listed in [docs/sources.md](docs/sources.md) with its source, the exact quote and a hash of the file it came from.
 
-<!-- TODO: the models used in the eval, from eval/runs, once the frozen run is done. -->
+The eval's agents ran on `qwen-3.8-27b` on Cerebras through LiteLLM, the pre-registered primary model, and on `gpt-oss-120b` on Cerebras as a second model reported apart. Earlier harness tests used the Groq and Gemini free tiers; none of those runs is scored.
 
 ## Docs
 
