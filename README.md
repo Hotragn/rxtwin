@@ -210,6 +210,8 @@ relate --database store/rxtwin.rl --read-only \
 
 ### For your agent
 
+The full guide for agents is [AGENTS.md](AGENTS.md).
+
 Two MCP servers, no key needed for either. Run these from the repo root after `make setup`:
 
 ```bash
@@ -336,7 +338,7 @@ All measured on one machine (Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3.13.
 | `tests/` | Python, Node and headless-browser tests (`make test`). |
 | `docs/` | Method, schema, Relate usage, results, sources, the numbers registry and the FAQ. |
 | `scripts/` | Install, smoke test and deployment helpers. |
-| `team/` | How the work was split between Claude Code sessions: briefs, decisions and each session's notes. Kept as a record of the AI-assisted process. |
+| `AGENTS.md` | How an AI agent, or a person wiring one up, uses RxTwin: setup, the MCP servers, which tool answers which question, and the rules. |
 
 ## Docs
 
