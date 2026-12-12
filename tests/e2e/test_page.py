@@ -60,7 +60,7 @@ def seen(site, tmp_path_factory):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     shots = Path(os.environ.get("QA_SHOTS") or tmp_path_factory.mktemp("shots"))
     try:
-        proc = subprocess.run(["node", str(HERE / "page.mjs"), f"http://127.0.0.1:{server.server_port}/", str(shots)],
+        proc = subprocess.run(["node", str(HERE / "page.mjs"), f"http://127.0.0.1:{server.server_port}/case/", str(shots)],  # the worked example moved to /case/ (4dc1a5c)
                               capture_output=True, text=True, timeout=900, env={**os.environ, "CHROME": CHROME})
     finally:
         server.shutdown()
