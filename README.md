@@ -20,9 +20,6 @@ Relate 1.6.0, pinned. Mode: single file. The graph is one file, `store/rxtwin.rl
 | What I measured | How often the shared plant problem occurs across the whole FDA graph ([the problem, at scale](#the-problem-at-scale)); three AI agents on 90 frozen questions, scored against keys computed before any run ([Results](#results)); and query speed, cost and reliability ([Engineering metrics](#engineering-metrics)). |
 | Why it matters | A backup that shares the failed plant fails with it. A buyer's agent that calls such a backup independent sends the hospital into the same outage, so the eval counts those answers on their own, and every answer carries its path and a row hash anyone can recheck. |
 
-
-**Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not my discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
-
 ## The problem, at scale
 
 On December 10, 2026, the labels in force for 4,743 injectable and irrigation products name the plant that makes them. 4,229 of those products (89.2%) are made at a plant that also makes products for another labeler. Of 414 plants named, 198 make products for two or more labelers. The busiest, Gland Pharma's plant at DUNS 918601238, makes 243 products for 28 labelers.
@@ -42,7 +39,7 @@ Two real disruptions show what that means for a buyer. Both plants are in the gr
 | Labelers selling them | 4 | 4 |
 | Recompute | `python -m rxtwin exposure 059140764 --date 2024-09-26` | `python -m rxtwin exposure 093132819 --date 2023-07-19` |
 
-At Rocky Mount the 128 products came from Hospira (119), ICU Medical (7), Omeros (1) and Rayner (1). A buyer who switched from one of those labelers to another on that day would have switched to the same plant. At North Cove, one of the products was Fenwal's ACD-A, sold under a name that had not been Baxter's since 2007; the worked example below follows it step by step.
+At Rocky Mount the 128 products came from Hospira (119), ICU Medical (7), Omeros (1) and Rayner (1). Of the 54 drugs whose labels named the plant that day, 2 were sold by two of those labelers from it: sodium chloride injection (Hospira and ICU Medical) and ketorolac with phenylephrine (Omeros and Rayner). For those, switching labeler did not leave the plant: `python -m rxtwin check 62225-600 --against 82604-600 --date 2023-07-19` answers `SAME_PLANT`. At North Cove, one of the products was Fenwal's ACD-A, sold under a name that had not been Baxter's since 2007; the worked example below follows it step by step.
 
 **Check any drug or plant yourself.** On the [page](#try-it), type a drug, an NDC, a plant name or a DUNS. From the command line, `python -m rxtwin find "<drug or labeler>"` finds products, `python -m rxtwin who <NDC>` lists the plants a product's label names, and `python -m rxtwin exposure <DUNS>` lists every product whose label names a plant, with a count of products and labelers.
 
@@ -82,6 +79,8 @@ On date: 2024-09-26
   SHARED_SITE (both): (Product 0942-0641, ACD-A) -[MADE_AT label ab19b011-0a51-4f04-9881-d9fc7cae95ae v6, 2022-02-14 to 2025-11-26]-> (Site DUNS 059140764, Baxter Healthcare Corporation) <-[HIT]- (Event helene-2024, Hurricane Helene floods Baxter North Cove (Marion, NC))
 rows_sha256: 6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204  (check_against_event@e72b7a8d2664)
 ```
+
+The `python -m rxtwin` commands in this README use the project's virtual environment: run `source .venv/bin/activate` once, or write `.venv/bin/python` instead of `python`.
 
 Then:
 
@@ -298,9 +297,13 @@ Another 4 products in scope have no label on record in the store. RxTwin says so
 
 **AI tools:** Claude Code (Claude Opus 5.5) for the code, tests and write-up; the eval's agents call the models named in [Running the agents with your own model key](#running-the-agents-with-your-own-model-key).
 
+## Credits
+
+ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not my discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
+
 ## Prior work
 
-All code in this repository was written for this hackathon during the contest period; the first commit is from December 10, 2026. It reuses no earlier project of mine. It builds on the open-source packages, fonts and public data sources listed in [What I used](#what-i-used), each under its own licence. The ideas I build on are credited at the top of this README.
+All code in this repository was written for this hackathon during the contest period; the first commit is from December 10, 2026. It reuses no earlier project of mine. It builds on the open-source packages, fonts and public data sources listed in [What I used](#what-i-used), each under its own licence. The ideas I build on are listed under [Credits](#credits).
 
 ## AI use
 
