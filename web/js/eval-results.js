@@ -13,7 +13,7 @@ const s = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const pct = (x, d = 1) => `${(x * 100).toFixed(d).replace(/\.0$/, '')}%`;
-const pts = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}`;
+const pts = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${(Math.round(Math.abs(x) * 1000 + 1e-9) / 10).toFixed(1)}`; // half away from zero, as docs/results*.md round
 const short = (name) => String(name ?? '').split(' (')[0];
 const armName = (r, id) => short(r.arms?.find((a) => a.id === id)?.name ?? id);
 
@@ -33,7 +33,7 @@ function armsChart(arms, uid = '') {
     const mark = s('g', { class: 'ci-row', tabindex: '0' },
       s('title', {}, `${a.name}: ${a.correct} of ${a.n} correct (${pct(acc)}), 95% interval ${pct(a.wilson_lo)} to ${pct(a.wilson_hi)}`),
       s('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'ci-hit' }),
-      s('text', { x: left - 14, y: y - 3, class: 'ci-label', 'text-anchor': 'end' }, `${a.id}, ${short(a.name)}`),
+      s('text', { x: left - 14, y: y - 3, class: 'ci-label', 'text-anchor': 'end' }, `${a.id}, ${short(a.name).split(' with ')[0]}`),
       s('text', { x: left - 14, y: y + 13, class: 'ci-sub', 'text-anchor': 'end' }, `${a.correct} of ${a.n}`),
       s('line', { x1: x(a.wilson_lo), x2: x(a.wilson_hi), y1: y, y2: y, class: 'ci-line' }),
       s('line', { x1: x(a.wilson_lo), x2: x(a.wilson_lo), y1: y - 6, y2: y + 6, class: 'ci-cap' }),
@@ -193,9 +193,25 @@ function v2Parts(r) {
   if (!v2 || typeof v2 !== 'object') return null;
   const heldout = v2.heldout ?? v2.held_out ?? (v2.arms ? v2 : null);
   const retest = v2.retest ?? null;
-  const has = (x) => x && (cleanArms(x).length || x.headline || x.summary);
+  const has = (x) => x && (cleanArms(x).length || x.headline || x.summary || x.patterns?.length);
   if (!has(heldout) && !has(retest)) return null;
   return { v2, heldout: has(heldout) ? heldout : null, retest: has(retest) ? retest : null };
+}
+
+// The retest is counts by pattern only: the v2 typed tools next to v1's typed tools and code sandbox on the same seen questions.
+function retestBlock(rt) {
+  tag = 'v2 retest: ';
+  const pats = (rt.patterns ?? []).filter((p) => Number.isFinite(p.n));
+  if (!pats.length) return [];
+  const cols = [['E2', 'Typed tools v2'], ['E_v1', 'Typed tools, v1'], ['C_v1', 'Code sandbox, v1']].filter(([k]) => pats.some((p) => Number.isFinite(p[k])));
+  const total = { pattern: 'All', questions: pats.reduce((t, p) => t + p.n, 0) };
+  for (const [k, label] of cols) total[label] = `${pats.reduce((t, p) => t + (p[k] ?? 0), 0)} of ${total.questions}`;
+  return [block('Correct answers by pattern',
+    h('p', { class: 'res-rule' }, 'The same seen questions, the same model and the same scorer. Read it as a check that the new tools do what they were built for, not as a score.'),
+    table([...pats.map((p) => Object.fromEntries([
+      ['pattern', p.name ?? p.id], ['questions', p.n],
+      ...cols.map(([k, label]) => [label, Number.isFinite(p[k]) ? `${p[k]} of ${p.n}` : '']),
+    ])), total], { caption: `${tag}Correct answers by pattern`, columns: ['pattern', 'questions', ...cols.map(([, l]) => l)], limit: 40 }))];
 }
 
 const part = (id, title, lede, nodes) => h('section', { class: 'res-part', id, 'aria-labelledby': `${id}-h` },
@@ -221,7 +237,7 @@ export async function mountEvalResults(root, { compact = false } = {}) {
     if (v2?.heldout) {
       out.push(block(v2.heldout.title ?? 'v2, on new questions held out from v1',
         wordsLine(cleanComps(v2.heldout)),
-        (v2.heldout.headline ?? v2.heldout.summary) ? h('p', { class: 'res-headline' }, v2.heldout.headline ?? v2.heldout.summary) : ''));
+        h('p', { class: 'res-headline' }, v2.heldout.headline ?? v2.heldout.summary ?? v2Line(v2.heldout, r))));
     }
     out.push(h('p', { class: 'res-more' }, h('a', { href: new URL('../eval/', import.meta.url).href }, v2 ? 'The intervals, the decision rule, the v2 retest and every recorded run' : 'The intervals, the decision rule and every recorded run'), ', on the eval page.'));
     root.replaceChildren(...out);
@@ -244,10 +260,25 @@ export async function mountEvalResults(root, { compact = false } = {}) {
   if (v2.retest) {
     out.push(part('v2-retest', v2.retest.title ?? 'Retest on questions I had already seen',
       v2.retest.lede ?? 'The typed agent with the new tools, rerun on v1 questions I had already seen. This is a retest, not a result: the new tools were built after I saw how the agents did on these questions.',
-      renderResult(v2.retest, { uid: 'v2r-', name: 'v2 retest' })));
+      cleanArms(v2.retest).length ? renderResult(v2.retest, { uid: 'v2r-', name: 'v2 retest' }) : retestBlock(v2.retest)));
   }
   root.replaceChildren(...out);
   return r;
+}
+
+// One plain sentence for v2 from its own numbers: the scores, the pre-registered words, and v1's words for the same pair.
+function v2Line(v, v1) {
+  const arms = cleanArms(v);
+  if (!arms.length) return '';
+  const n = arms[0].n;
+  const parts = [`I asked ${n} new held-out questions the same three ways, with new tools added to the typed agent. ${arms.map((a) => `${short(a.name)} ${a.correct}`).join(', ')}, each of ${n}.`];
+  const comps = cleanComps(v).filter((c) => c.words);
+  if (comps.length) {
+    const before = (c) => (v1.comparisons ?? []).find((o) => o.b === c.b && String(c.a).startsWith(o.a))?.words;
+    parts.push(` Under the pre-registered rule: ${comps.map((c) => `${c.label ?? `${c.a} minus ${c.b}`}, ${c.words}${before(c) && before(c).toLowerCase() !== c.words.toLowerCase() ? ` (v1: ${before(c).toLowerCase()})` : ''}`).join('; ')}.`);
+  }
+  if (arms.every((a) => a.confidently_wrong === 0)) parts.push(' No agent gave a confidently wrong answer.');
+  return parts.join('');
 }
 
 // The story page's short version: the three scores, the pre-registered words, where the gap is,
@@ -289,7 +320,7 @@ export async function mountEvalSummary(root) {
   }
   const v2 = v2Parts(r);
   if (v2?.heldout) {
-    out.push(h('p', { class: 'res-v2' }, h('strong', {}, 'v2, on new held-out questions: '), v2.heldout.headline ?? v2.heldout.summary ?? ''));
+    out.push(h('p', { class: 'res-v2' }, h('strong', {}, 'v2. '), v2.heldout.headline ?? v2.heldout.summary ?? v2Line(v2.heldout, r)));
   }
   out.push(h('p', { class: 'screen-more' }, h('a', { href: new URL('../eval/', import.meta.url).href }, 'Every interval, the decision rule and the recorded runs'), '.'));
   root.replaceChildren(...out);
