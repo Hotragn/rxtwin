@@ -351,4 +351,4 @@ All measured on one machine (Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3.13.
 | [docs/sources.md](docs/sources.md) | Every quoted outside source, with a file hash |
 | [docs/numbers.md](docs/numbers.md) | Every published number and how it is recomputed |
 | [docs/claims.md](docs/claims.md) | Every claim I checked, and how |
-| [docs/qa_report.md](docs/qa_report.md) | The fresh-clone test rounds |
+| [docs/metrics.md](docs/metrics.md) | Engineering metrics: query speed, footprint, agent cost and time, CI, fresh clone, rebuild |
