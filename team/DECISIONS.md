@@ -91,3 +91,9 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - Ship: (1) a quiet "Start here" line under the hero on / with three anchors (the problem, check a drug or plant, what I measured); no modal tour. (2) Copy that answers a judge's four questions on / and in the README: what I built, why I chose Relate, what I measured, why the measurements matter. On / that adds a three-line "Why Relate" under How it works and one line under Results on why the measures matter.
 - Keep: the hero diagram and the two draw-once animations. No background imagery, no Canva art, no new graphics: they would compete with the live answer and risk the freeze.
 - Window: ui until 19:30, then qa rechecks / at 1440 and 390. Video moves to 19:45 to 20:20; hand-off stays 20:20.
+
+## Fri 19:09 ET: public repo hygiene (Hotragn)
+- The tracked tree holds only project files. Untracked and git-ignored (local copies kept, nothing deleted from disk): team/, STATUS.md, HANDOFF.md, CLAUDE.md, docs/devpost_draft.md, docs/site_copy.md, docs/qa_report.md, docs/img/qa/. Coordination continues locally through these files; sessions stop committing them.
+- Owners: kg does the untracking and fixes references in non-frozen files (comments pointing at team/ briefs are reworded or removed); research makes docs/numbers.py treat docs/devpost_draft.md as optional (checked when present, skipped when absent); the CTO writes a public AGENTS.md and fixes the README layout and docs index; qa proves CI, a fresh clone and make numbers --strict are green afterwards.
+- Frozen eval files keep their comments as they are (they cannot change); a comment there naming a team/ brief is acceptable.
+- Git history still contains the removed files. Rewriting history is Hotragn's call at publish time.
