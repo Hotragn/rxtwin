@@ -1,6 +1,13 @@
 # qa (testing and QA): OUT
 
-Updated Fri Dec 11, 18:54 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+Updated Fri Dec 11, 19:06 ET (box clock). The VM paused again about 14:07 to 17:00 ET. Working to the 17:02 times: design freeze 18:30, my final round 18:30 to 19:15, package 19:30. Earlier: The VM paused 10:20 to 13:32 ET, so the 11:00 rerun did not happen. Working to the 13:38 times: freeze 15:00, my fresh-clone round 15:00 to 16:30, docs/qa_report.md final by 16:30.
+
+## Final round, fresh clone of 04b8b98 (18:55 to 19:06 ET). Report: docs/qa_report.md (d406b5f)
+- The judge's minute: Chrome `26 passed in 142.43s`, Firefox `26 passed in 214.15s` (/, /case/, /app/, /eval/, /docs/, /judges/ at 1440 and 390, keyboard, axe, no console errors).
+- `make demo` SAME_PLANT `6e3385fc...`; `make` 0 warnings; `make numbers` `178 checked, 0 pending, 0 failed`, `UNREGISTERED: 0` (N1 and N2 closed).
+- Adversarial sweep, 70 cases on six ways in (Python, CLI, API, MCP, the page in Chrome and Firefox): 67 pass with the same answer and hash everywhere; the 3 flagged are flaws in my own cases. **V1 and V2 are closed:** the four v2 tools answer the same on all six, and `0942-0641,` and `ndc 0942-0641` give `SAME_PLANT` everywhere (relate, 9eb9536). The store sha256 is unchanged.
+- Still open, with owners: A3 and A4 (future and pre-history date notes in the CLI, API and MCP; the page adds them), A5 (HTTP 200 on Cypher errors), relate; C1 (`make demo` before setup) and C5 (Python 3.9), kg; C2 (traceback with no Relate installed) and C4 (traceback from `make verify` with no network), relate. None blocks the hosted demo or the judge's minute.
+- Pages dry run: 25 of 26 under /rxtwin/, the one failure an engine timeout while the machine was loaded (see below); rerun when it is quiet.
 
 ## The 18:30 blocker (the Pages dry run's judge-minute failures on /), 18:54 ET
 - Cause: my test, not the page. The new / still shows the Fenwal `SAME_PLANT` verdict with no click (`check_against_event` 0942-0641 among its live results, next to the scale numbers) and the three presets as chips. My Python check recomputed every hash with plain `Tools`, which does not know the site template `shared_plant_scale`, so the first-screen and preset checks failed. Fixed in a3fff73 (the fixture installs the site and v2 templates the way the CLI does). /judges/ and / at 390 px were ui's table (P1), fixed in 4bccd1f.
