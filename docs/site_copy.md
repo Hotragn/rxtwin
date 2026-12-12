@@ -60,7 +60,7 @@ Every outside page we quote is in docs/sources.md, with its URL, the exact quote
 
 ### Before the results
 
-We asked one model the same questions three ways, and graded the answers with a script.
+I asked one model the same questions three ways, and graded the answers with a script.
 
 - **Code sandbox:** Python with pandas and DuckDB over the same data as plain tables.
 - **Relate MCP with free-form Cypher:** Relate's own MCP server, with Relate's Cypher guide, writing its own read-only queries.
