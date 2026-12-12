@@ -127,7 +127,7 @@ SOURCES = [
          "Rainfall amounts of 20 to 30 inches occurred over a large area within the mountainous region of western North Carolina.",
      ], []),
     # Prior work we credit
-    # Model prices quoted by ml. The Groq table is plain HTML.
+    # Model prices quoted in the eval's cost planning. The Groq table is plain HTML.
     ("groq_price", "https://console.groq.com/docs/models",
      "html", "2a0b5bdfdc29a8201c48245bd52c410659921ef8a27a43e86148538b231e0b76", [
          "PRICE PER 1M TOKENS",
@@ -135,7 +135,7 @@ SOURCES = [
          "$0.33 input $0.71 output",
      ], []),
     # Groq free plan limits. The Free tab is the one the page shows by default; its numbers
-    # match the response headers ml saw on the free key (1K requests a day, 8K tokens a minute).
+    # match the response headers seen on the free key (1K requests a day, 8K tokens a minute).
     ("groq_limits", "https://console.groq.com/docs/rate-limits",
      "html", "262cb5d009b6943f17c4e1a092b0a6fe4d9bf84ea42ce84c84141f0a227df162", [
          "Free Plan Limits",
@@ -145,7 +145,7 @@ SOURCES = [
          "x-ratelimit-limit-tokens 18000 Always refers to Tokens Per Minute (TPM)",
          "x-ratelimit-limit-requests 14400 Always refers to Requests Per Day (RPD)",
      ], []),
-    # Cerebras, the signup STATUS recommends (Thu 20:15). The limits page text is plain HTML.
+    # Cerebras, the provider the eval moved to. The limits page text is plain HTML.
     ("cerebras_limits", "https://inference-docs.cerebras.ai/support/rate-limits",
      "html", "c9308b7fbabba8399c996aa39dbf275b93dd1ab6726ea92a63550214506eea29", [
          "These limits apply while you use the $5 in Free Trial credits",

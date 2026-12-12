@@ -1,4 +1,4 @@
-"""Check the kg CSVs (data/csv) against what the live sources say about the two cases.
+"""Check the store CSVs (data/csv) against what the live sources say about the two cases.
 
 Usage, from the repo root: python3 -I research/check_store_csv.py
 Reads only local files. Prints each check with its numbers; exits 0 always (it reports, it does not gate).

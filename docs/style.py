@@ -34,7 +34,7 @@ DASHES = {"\u2010": "hyphen (U+2010)", "\u2011": "non-breaking hyphen", "\u2012"
           "\u2013": "en dash", "\u2014": "em dash", "\u2015": "horizontal bar"}
 # U+2212 (minus sign) is a symbol, not a dash: the explorer's zoom-out button is labelled with it.
 
-# Hype and self-praise (Hotragn, CTO Fri 02:00 ET) and AI filler (the writing rules). Whole words, any case.
+# Hype and self-praise, and AI filler (the writing rules). Whole words, any case.
 BANNED = [
     "powerful", "seamless", "seamlessly", "robust", "robustly", "cutting-edge", "cutting edge",
     "revolutionary", "revolutionize", "revolutionizes", "blazing", "blazingly", "effortless", "effortlessly",
@@ -47,7 +47,7 @@ BANNED = [
     "effortlessly", "a testament to",
 ]
 # Claims never checked: nothing in the store says who owns a firm, only who
-# registered a plant (docs/STYLE.md, registrant). A hard rule since Fri 10:30 ET, when ui and app
+# registered a plant (docs/STYLE.md, registrant). A hard rule since Fri 10:30 ET, when the pages
 # had cleared web/: it fails like a banned word.
 CLAIMS = [
     (r"(?i)\b(?:no ownership(?: ties?)?|ownership ties?)\b",

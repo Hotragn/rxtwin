@@ -37,7 +37,7 @@ CSV = ROOT / "data" / "csv"
 
 # Copy the scan reads for numbers: (file, how to read it).
 # docs/limits_draft.md was merged into the README (a19e601) and removed (Fri 08:55 ET).
-# Files kept on the author's machine only (git-ignored, DECISIONS Fri 19:09 ET). Scanned and checked when present;
+# Files kept on the author's machine only (git-ignored). Scanned and checked when present;
 # in a clone they are absent, and their appears lines are skipped instead of failing.
 LOCAL_ONLY = {"docs/devpost_draft.md", "docs/site_copy.md"}
 SCAN_FIXED = [("README.md", "md"), ("docs/devpost_draft.md", "md"), ("docs/faq.md", "md"),

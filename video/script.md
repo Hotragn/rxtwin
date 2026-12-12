@@ -43,7 +43,7 @@ ids: eval.freeze_commit, eval.C.of, eval.D.of, eval.E.of, the v2 entries
 The store, every run and every source are in the repo.
 
 ## Notes
-- About 255 spoken words before the v2 sentence, about 280 with it. If the cut runs long, drop the opening's second sentence of numbers.
+- About 265 spoken words before the v2 sentence, about 290 with it (about 2 minutes at 150 a minute). If the cut runs long, drop "The other 2 are not in my data." first, then "In a shortage,".
 - "Version 6 to version 7" is what the shot shows. The date of the change (November 26, 2025) is registered (label.v7_published_prose) if the shot holds on it.
 - "Shares no plant with North Cove": the verdict is `NO_SHARED_SOURCE` (no shared plant and no shared registrant). The shorter wording is true.
 - Moment 2 names no count of broken products, because the shot picks the plant. If qa's shot fixes the plant, register its count and say it.
