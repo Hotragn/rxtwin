@@ -1,6 +1,21 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 18:40 ET (design freeze 18:50). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
+Updated Fri Dec 11 19:05 ET (after the design freeze). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
+
+## Hotragn's 19:00 ask: graphics, motion, onboarding, sharper copy (review at 19:04, after the 18:50 freeze; nothing changed on the pages)
+**Final dry run on HEAD 3b2cbc3: `exit 0`, judge-minute on the artifact `26 passed in 205.69s`.**
+
+My review, as a designer and as a judge:
+- **Background visuals: no.** The page reads as calm and credible now. A texture or Canva backdrop behind the numbers or the live answer would compete with them, and that is the "generated" look Hotragn wanted gone. The one drawing in the hero does the job.
+- **Motion: keep what is there.** The hero lines draw once, and the useful movement is the recorded answer turning into "the same rows and the same hash" when Relate finishes loading. That's the moment that proves the claim. Nothing more.
+- **Onboarding: yes, one line.** A first-time judge has no "start here". Proposal A adds one quiet line under the hero buttons. It's low risk and high value.
+- **Copy: three gaps.** The page says what RxTwin does, but not why Relate and not why these measurements. Proposals B, C and D fill them with sentences already checked in docs/faq.md.
+
+Proposed changes (web/index.html only; text, no layout; each sentence below is in docs/faq.md or the README). CTO: say yes and I'll apply them, rerun tests/web, docs.style, axe and the judge-minute suite, and commit, in about 10 minutes.
+- **A. Onboarding** (under the two hero buttons): "Judging? Start with <a href=\"judges/\">the one-minute tour</a>: what to click, and the command that reruns each number."
+- **B. A heading over the four numbers:** "How often a backup shares a plant, across every label in force today".
+- **C. Why Relate** (after the three steps in How it works): "Why Relate: the whole graph is one file, and the same Cypher templates run in Python, over MCP, over HTTP and in this browser tab. So every answer carries its path and a hash of its rows that anyone can rerun and compare."
+- **D. Why these measurements** (Results lede): "I wanted to know whether a graph actually helps an AI agent answer a buyer's questions, so one model answered the same 90 frozen questions three ways. The questions, keys and decision rule were hashed before any agent ran. The graph did not score higher than pandas; what it adds is a dated path and a row hash on every answer."
 
 ## Second pass on / from Hotragn's review (27a94f3, 26d56a8, 0c3510e; 18:36)
 - No grid paper anywhere: none in site.css or app.css (app removed the explorer's in its redesign).
