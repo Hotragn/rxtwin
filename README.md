@@ -4,8 +4,7 @@
 
 When a drug plant goes down, hospital buyers switch to the same drug from a different company. Often that backup comes from the same plant, because many companies sell products made in one shared plant, and the box does not say so. RxTwin makes that visible across the whole US injectable market. It joins FDA labels (DailyMed), FDA's establishment registration list and FDA's drug shortage list into one [Relate](https://relatedb.ai) graph, and gives a buyer, or the buyer's AI agent, tools that answer "does this backup share a plant with what I buy now?" with a verdict and the graph path behind it. Every number below can be recomputed from the graph, in your browser or from the command line.
 
-<!-- TODO before publishing: live page link, video link. -->
-**[Live page](#try-it)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works-end-to-end)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
+**[Live page](https://hotragn.github.io/rxtwin/)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works-end-to-end)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
 
 ![The RxTwin page: the Fenwal ACD-A label in force on September 26, 2024, with its factory line circled, and the SAME_PLANT verdict from the graph](docs/img/first-screen-1440.png)
 
@@ -194,11 +193,21 @@ The typed tools lost most on store-wide counts, the one pattern the pre-registra
 
 On the 62 backup-verdict, nearest-source, plant-exposure, dated-label and abstention questions, the typed tools got all 62 and the code sandbox 61. That split is a description, not a test I planned. What I take from it: the typed tools answer what they were written for, with a path and a row hash on every answer, and an agent that may be asked anything else needs Relate's MCP server as well. A second model (gpt-oss-120b, same questions) is reported apart in docs/results.md.
 
+### v2: four new tools, judged on new questions
+
+The v1 misses pointed at three buyer jobs the typed tools could not do: check a whole letter of products in one call, count over the whole store, and list every labeler of a drug. I added four tools for those jobs (`check_list`, `store_summary`, `drug_labelers`, `lookup_product`) and scored them on 42 new held-out questions, frozen under their own pre-registration ([eval/PREREGISTRATION_v2.md](eval/PREREGISTRATION_v2.md)) before the tools existed, with every change after the freeze recorded in [eval/AMENDMENTS_v2.md](eval/AMENDMENTS_v2.md). Same model, same budget, 126 of 126 runs finished.
+
+| Agent | Correct on 42 new questions |
+|---|---|
+| C: code sandbox | 40 |
+| D: Relate MCP with free-form Cypher | 38 |
+| E2: typed tools plus the four v2 tools | 36 |
+
+Under the pre-registered rule both comparisons are a **tie**: E2 minus code sandbox -9.5 points (-21.2 to 0.0), Relate MCP minus code sandbox -4.8 points (-12.2 to 0.0). E2 got every graph pattern and list check right (29 of 29) and 3 of 6 store-wide counts, where v1's typed tools got 0 of 8. No agent gave a confidently wrong answer. These are different questions, so this is a before and after, not a test of the change. The v1 numbers above are unchanged. Full write-up: [docs/results_v2.md](docs/results_v2.md).
+
 ## Try it
 
-<!-- TODO: hosted page link (after Hotragn approves publishing). It opens with no login, key or payment. -->
-
-**In a browser.** The page runs Relate 1.6.0, compiled to WebAssembly, in your tab, with no server and no key. From a clone, `make web` serves it at http://localhost:8000.
+**In a browser.** Open https://hotragn.github.io/rxtwin/. It needs no login, key or payment. The page runs Relate 1.6.0, compiled to WebAssembly, in your tab, with no server and no key. From a clone, `make web` serves it at http://localhost:8000.
 
 **With Relate's own CLI.**
 
@@ -296,6 +305,10 @@ Another 4 products in scope have no label on record in the store. RxTwin says so
 **Third-party code:** the Python packages in `requirements.txt` (relate-db, pandas, DuckDB, lxml, requests, mcp, LiteLLM, pytest). In the page: `@relate/relate-wasm` 1.6.0 (Apache-2.0), vendored in `web/wasm/vendor`. Fonts: Public Sans and IBM Plex Mono (SIL Open Font License), self-hosted in `web/fonts`. For the page tests only: puppeteer-core and axe-core.
 
 **AI tools:** Claude Code (Claude Opus 5.5) for the code, tests and write-up; the eval's agents call the models named in [Running the agents with your own model key](#running-the-agents-with-your-own-model-key).
+
+## Licence
+
+Apache-2.0, see [LICENSE](LICENSE). Copyright 2026 Hotragn Pettugani. Third-party code, fonts and data keep their own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## Credits
 
