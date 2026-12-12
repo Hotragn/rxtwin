@@ -48,7 +48,7 @@ def rows(d: dict) -> list[str]:
             kinds = {"refused": got[0] == "refused", "error": got[0] == "error", "timeout": got[0] == "timeout",
                      "read": got[0] == "rows", "same": got[0] == "rows"}
             if not any(kinds.get(e, got[0] == "rows" and len(got) > 1 and got[1] == e) for e in exp):
-                fails.append(f"expected {c['expect']}")
+                fails.append("expected " + c['expect'].replace('|', ' or '))
         what = c["what"] if c["kind"] == "cypher" else f"{c['what']} (`{c['tool']}`)"
         answer = said(S["py"][c["id"]])
         diff = "; ".join(f"{s}: {said(S[s][c['id']])}" for s, v in seen.items() if s != "py" and v != seen.get("py"))
