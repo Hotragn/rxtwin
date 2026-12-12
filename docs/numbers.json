@@ -3071,6 +3071,10 @@
         {
           "file": "docs/devpost_draft.md",
           "text": "Most of the gap is the 8 store-wide count questions"
+        },
+        {
+          "file": "README.md",
+          "text": "typed tools got 0 of 8"
         }
       ]
     },
@@ -5276,7 +5280,12 @@
         "arms": "C,D,E2",
         "get": "cmp:E2-C:diff"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "E2 minus code sandbox -9.5 points"
+        }
+      ]
     },
     {
       "id": "eval2.E2-C.ci",
@@ -5289,7 +5298,12 @@
         "arms": "C,D,E2",
         "get": "cmp:E2-C:ci"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "(-21.2 to 0.0)"
+        }
+      ]
     },
     {
       "id": "eval2.D-C.diff",
@@ -5302,7 +5316,12 @@
         "arms": "C,D,E2",
         "get": "cmp:D-C:diff"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Relate MCP minus code sandbox -4.8 points"
+        }
+      ]
     },
     {
       "id": "eval2.D-C.ci",
@@ -5315,7 +5334,12 @@
         "arms": "C,D,E2",
         "get": "cmp:D-C:ci"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "(-12.2 to 0.0)"
+        }
+      ]
     },
     {
       "id": "eval2.E2-C.share",
@@ -5341,7 +5365,12 @@
         "arms": "C,D,E2",
         "get": "pat:E2:K_store_stat"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "3 of 6 store-wide counts"
+        }
+      ]
     },
     {
       "id": "eval2.store_counts_n",
@@ -5354,7 +5383,12 @@
         "arms": "C,D,E2",
         "get": "pat:n:K_store_stat"
       },
-      "appears": []
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "3 of 6 store-wide counts"
+        }
+      ]
     },
     {
       "id": "rocky.drugs_on_event",
@@ -5593,6 +5627,135 @@
           "text": "For 8 more, every label that names a plant names the same one; 6 of those 8 drugs have only one labeler."
         }
       ]
+    },
+    {
+      "id": "eval2.questions",
+      "value": "42",
+      "what": "v2 held-out questions in the frozen set (eval/sets_v2/v2.jsonl, frozen at e58fedc)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "print(sum(1 for l in open('eval/sets_v2/v2.jsonl') if l.strip()))"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "scored them on 42 new held-out questions"
+        },
+        {
+          "file": "README.md",
+          "text": "Correct on 42 new questions"
+        }
+      ]
+    },
+    {
+      "id": "eval2.runs_finished",
+      "value": "126 of 126",
+      "what": "v2 runs on disk, out of 42 questions times 3 agents",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/v2-cerebras-qwen3.8-27b-k1",
+        "set": "eval/sets_v2/v2.jsonl",
+        "arms": "C,D,E2",
+        "get": "runs"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "126 of 126 runs finished"
+        }
+      ]
+    },
+    {
+      "id": "eval2.C.correct",
+      "value": "40",
+      "what": "v2 held-out, code sandbox (C): questions correct, the count alone",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/v2-cerebras-qwen3.8-27b-k1",
+        "set": "eval/sets_v2/v2.jsonl",
+        "arms": "C,D,E2",
+        "get": "arm:C:correct"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "C: code sandbox | 40 |"
+        }
+      ]
+    },
+    {
+      "id": "eval2.D.correct",
+      "value": "38",
+      "what": "v2 held-out, Relate MCP (D): questions correct, the count alone",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/v2-cerebras-qwen3.8-27b-k1",
+        "set": "eval/sets_v2/v2.jsonl",
+        "arms": "C,D,E2",
+        "get": "arm:D:correct"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Relate MCP with free-form Cypher | 38 |"
+        }
+      ]
+    },
+    {
+      "id": "eval2.E2.correct",
+      "value": "36",
+      "what": "v2 held-out, typed tools plus the four v2 tools (E2): questions correct, the count alone",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/v2-cerebras-qwen3.8-27b-k1",
+        "set": "eval/sets_v2/v2.jsonl",
+        "arms": "C,D,E2",
+        "get": "arm:E2:correct"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "typed tools plus the four v2 tools | 36 |"
+        }
+      ]
+    },
+    {
+      "id": "eval2.E2.graph_list",
+      "value": "29",
+      "what": "v2: E2 correct on every pattern except lookups and store-wide counts (B, H, L, N, P, U: 29 questions)",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/v2-cerebras-qwen3.8-27b-k1",
+        "set": "eval/sets_v2/v2.jsonl",
+        "arms": "C,D,E2",
+        "get": "subset:E2:B_backup_verdict,H_dated_label,L_list_check,N_nearest_independent,P_plant_exposure,U_abstain"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "list check right (29 of 29)"
+        }
+      ]
+    },
+    {
+      "id": "eval.E.store_counts",
+      "value": "0",
+      "what": "Frozen v1 eval: typed tools (E) correct on the 8 store-wide counts",
+      "kind": "recount",
+      "recount": {
+        "run": "eval/runs/test-cerebras-qwen3.8-27b-k1",
+        "get": "pat:E:K_store_stat"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "typed tools got 0 of 8"
+        }
+      ]
     }
   ],
   "ignore": [
@@ -5707,6 +5870,11 @@
       "file": "README.md",
       "pattern": "Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3\\.13\\.5, Relate v1\\.6\\.0, headless Chrome 156",
       "why": "the bench machine (web/data/metrics.json relate.machine: 8 cores, 16,002 MB, Chrome/156.0.8078.47), registered in full as bench.machine for docs/metrics.md"
+    },
+    {
+      "file": "README.md",
+      "pattern": "Copyright 2026 Hotragn Pettugani",
+      "why": "the copyright year in the licence notice"
     }
   ]
 }
