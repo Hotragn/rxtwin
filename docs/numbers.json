@@ -757,6 +757,10 @@
         {
           "file": "web/faq/index.html",
           "text": "1000 mL bag"
+        },
+        {
+          "file": "README.md",
+          "text": "(the Fenwal 1000 mL label changes from version 6 to version 7 on November 26, 2025)"
         }
       ]
     },
@@ -1077,6 +1081,10 @@
         {
           "file": "web/faq/index.html",
           "text": "Version 6 of that label, in force on the Helene date"
+        },
+        {
+          "file": "README.md",
+          "text": "(the Fenwal 1000 mL label changes from version 6 to version 7 on November 26, 2025)"
         }
       ]
     },
@@ -1128,6 +1136,10 @@
         {
           "file": "web/faq/index.html",
           "text": "Version 7 of the 1000 mL bag's label"
+        },
+        {
+          "file": "README.md",
+          "text": "(the Fenwal 1000 mL label changes from version 6 to version 7 on November 26, 2025)"
         }
       ]
     },
@@ -2081,6 +2093,10 @@
         {
           "file": "web/faq/index.html",
           "text": "DailyMed published it on November 26, 2025, which is the date the store uses"
+        },
+        {
+          "file": "README.md",
+          "text": "(the Fenwal 1000 mL label changes from version 6 to version 7 on November 26, 2025)"
         }
       ]
     },
@@ -4155,6 +4171,10 @@
         {
           "file": "README.md",
           "text": "three AI agents on 90 frozen questions"
+        },
+        {
+          "file": "README.md",
+          "text": "Confidently wrong: 1, 0 and 0 of 90."
         }
       ]
     },
@@ -4701,6 +4721,10 @@
         {
           "file": "docs/metrics.md",
           "text": "11,860 nodes and 38,303 relationships"
+        },
+        {
+          "file": "README.md",
+          "text": "11,860 nodes and 38,303 relationships"
         }
       ]
     },
@@ -4741,6 +4765,10 @@
         {
           "file": "docs/metrics.md",
           "text": "in a new process, median of 5"
+        },
+        {
+          "file": "README.md",
+          "text": "285 ms from Python (median of 5)"
         }
       ]
     },
@@ -4781,6 +4809,10 @@
         {
           "file": "docs/metrics.md",
           "text": "took 7.7 s, and the first answer came 7.9 s"
+        },
+        {
+          "file": "README.md",
+          "text": "give the first answer in 7.9 s"
         }
       ]
     },
@@ -4885,6 +4917,299 @@
         {
           "file": "docs/metrics.md",
           "text": "Measured on December 11, 2026 with"
+        },
+        {
+          "file": "README.md",
+          "text": "headless Chrome 156) on December 11, 2026"
+        }
+      ]
+    },
+    {
+      "id": "bench.store_mb",
+      "value": "2.1 MB",
+      "what": "Size of store/rxtwin.rl in MB (recorded bench)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-m",
+          "research.bench_rows"
+        ],
+        "regex": "store ([\\d.]+ MB) \\("
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "`store/rxtwin.rl` is 2.1 MB:"
+        }
+      ]
+    },
+    {
+      "id": "bench.cold_cli",
+      "value": "197",
+      "what": "Cold start to the first answer with the relate CLI, ms (median)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-m",
+          "research.bench_rows"
+        ],
+        "regex": "relate CLI (\\d+) ms"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "197 ms with the relate CLI"
+        }
+      ]
+    },
+    {
+      "id": "bench.cold_python",
+      "value": "285",
+      "what": "Cold start to the first answer from Python, ms (median)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-m",
+          "research.bench_rows"
+        ],
+        "regex": "cold Python (\\d+) ms"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "285 ms from Python"
+        }
+      ]
+    },
+    {
+      "id": "bench.timed_runs",
+      "value": "10",
+      "what": "Timed runs per tool and engine in the recorded bench",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));print(d['relate']['runs'])"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "p50 over 10 timed runs per tool"
+        }
+      ]
+    },
+    {
+      "id": "bench.verdict_py",
+      "value": "2 to 5",
+      "what": "Python p50 of the four verdict tools, lowest to highest, whole ms",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));x=[round(t['python']['p50_ms']) for t in d['relate']['tools'] if t['tool'] in ['check_backup','check_against_event','plant_exposure','nearest_independent_source']];print(f'{min(x)} to {max(x)}')"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "answer in 2 to 5 ms in Python and 4 to 11 ms in Relate WebAssembly"
+        }
+      ]
+    },
+    {
+      "id": "bench.verdict_wasm",
+      "value": "4 to 11",
+      "what": "WASM p50 of the four verdict tools, lowest to highest, whole ms",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));x=[round(t['wasm']['p50_ms']) for t in d['relate']['tools'] if t['tool'] in ['check_backup','check_against_event','plant_exposure','nearest_independent_source']];print(f'{min(x)} to {max(x)}')"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "answer in 2 to 5 ms in Python and 4 to 11 ms in Relate WebAssembly"
+        }
+      ]
+    },
+    {
+      "id": "bench.outage",
+      "value": "1.2 s in Python and 2.1 s",
+      "what": "outage_impact p50 in Python and in WASM, seconds",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));t=[t for t in d['relate']['tools'] if t['tool']=='outage_impact'][0];print(f\"{t['python']['p50_ms']/1000:.1f} s in Python and {t['wasm']['p50_ms']/1000:.1f} s\")"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "takes about 1.2 s in Python and 2.1 s in the browser"
+        }
+      ]
+    },
+    {
+      "id": "bench.gzip",
+      "value": "3.4 MB gzipped) and the graph export (0.9 MB",
+      "what": "Gzipped sizes of the Relate WASM binary and graph.json",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));f=d['relate']['footprint'];print(f\"{f['relate_wasm']['gzip_bytes']/1e6:.1f} MB gzipped) and the graph export ({f['graph_json']['gzip_bytes']/1e6:.1f} MB\")"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Relate WebAssembly (3.4 MB gzipped) and the graph export (0.9 MB gzipped)"
+        }
+      ]
+    },
+    {
+      "id": "metrics.qwen.net",
+      "value": "2.2 s (code sandbox), 2.4 s (Relate MCP), 1.8 s (typed tools)",
+      "what": "Median time per question without pacing waits, v1 primary model, per agent (recounted from the tapes)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import subprocess,sys,re;o=subprocess.run([sys.executable,'-m','research.metrics_check','eval/runs/test-cerebras-qwen3.8-27b-k1'],capture_output=True,text=True).stdout;n=dict(re.findall(r'^(\\w+): .*?net ([\\d.]+) /',o,re.M));print(f\"{n['C']} s (code sandbox), {n['D']} s (Relate MCP), {n['E']} s (typed tools)\")"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "2.2 s (code sandbox), 2.4 s (Relate MCP), 1.8 s (typed tools)"
+        }
+      ]
+    },
+    {
+      "id": "metrics.qwen.cost",
+      "value": "$0.0250, $0.0205 and $0.0217",
+      "what": "Cost per question at list price, v1 primary model, C, D and E",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import subprocess,sys,re;o=subprocess.run([sys.executable,'-m','research.metrics_check','eval/runs/test-cerebras-qwen3.8-27b-k1'],capture_output=True,text=True).stdout;c=dict(re.findall(r'^(\\w+): .*?cost (\\$[\\d.]+)',o,re.M));print(f\"{c['C']}, {c['D']} and {c['E']}\")"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "$0.0250, $0.0205 and $0.0217"
+        }
+      ]
+    },
+    {
+      "id": "metrics.qwen.cw",
+      "value": "1, 0 and 0",
+      "what": "Confidently wrong answers, v1 primary model, C, D and E",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import subprocess,sys,re;o=subprocess.run([sys.executable,'-m','research.metrics_check','eval/runs/test-cerebras-qwen3.8-27b-k1'],capture_output=True,text=True).stdout;c=dict(re.findall(r'^(\\w+): .*?cw (\\d+) of',o,re.M));print(f\"{c['C']}, {c['D']} and {c['E']}\")"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "Confidently wrong: 1, 0 and 0 of 90."
+        }
+      ]
+    },
+    {
+      "id": "devops.fresh_clone_tests",
+      "value": "310",
+      "what": "Tests passed by make test on a fresh clone (kg's metrics_devops run, recorded in web/data/metrics.json)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json;d=json.load(open('web/data/metrics.json'));print([s for s in d['devops']['fresh_clone']['steps'] if s['target']=='make test'][0]['result'])"
+        ],
+        "regex": "(\\d+) passed"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "`make test`: 310 passed."
+        }
+      ]
+    },
+    {
+      "id": "devops.site_files",
+      "value": "87",
+      "what": "Files the Pages artifact packs: tracked files under web/, without dotfiles (the tar in scripts/pages-dry-run.sh excludes them)",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import subprocess,re;f=[x for x in subprocess.run(['git','ls-files','web'],capture_output=True,text=True).stdout.split() if not re.search(r'(^|/)\\.',x)];print(len(f))"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "The site is 87 static files"
+        }
+      ]
+    },
+    {
+      "id": "devops.site_mb",
+      "value": "about 20 MB",
+      "what": "Total size of those files, rounded to whole MB",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import subprocess,re,os;f=[x for x in subprocess.run(['git','ls-files','web'],capture_output=True,text=True).stdout.split() if not re.search(r'(^|/)\\.',x)];print(f'about {round(sum(os.path.getsize(x) for x in f)/1e6)} MB')"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "static files (about 20 MB)"
+        }
+      ]
+    },
+    {
+      "id": "devops.ci",
+      "value": "48897711753: 314 tests passed, 1 skipped, in 330 s",
+      "what": "The CI run the README cites: run id, tests passed and skipped, pytest time (claims 128; gh run view, read Fri 19:20 ET)",
+      "kind": "literal",
+      "literal": {
+        "file_contains": [
+          "docs/claims.md",
+          "\"314 passed, 1 skipped, 125 deselected in 330.20s (0:05:30)\""
+        ],
+        "why": "the run's own log; not recomputable offline"
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "GitHub Actions run 48897711753: 314 tests passed, 1 skipped, in 330 s."
         }
       ]
     }
@@ -4996,6 +5321,11 @@
       "file": "docs/metrics.md",
       "pattern": "--warmup 2 --runs 10",
       "why": "the bench command line; its values are registered in bench.runs"
+    },
+    {
+      "file": "README.md",
+      "pattern": "Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3\\.13\\.5, Relate v1\\.6\\.0, headless Chrome 156",
+      "why": "the bench machine (web/data/metrics.json relate.machine: 8 cores, 16,002 MB, Chrome/156.0.8078.47), registered in full as bench.machine for docs/metrics.md"
     }
   ]
 }

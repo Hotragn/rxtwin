@@ -321,7 +321,7 @@ All measured on one machine (Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3.13.
 | CI | GitHub Actions run 48897711753: 314 tests passed, 1 skipped, in 330 s. |
 | Fresh clone | `make relate`, `make setup` and `make demo` from a clean clone, with no Relate installed before: `SAME_PLANT` with the Fenwal row hash. `make test`: 310 passed. |
 | Rebuild | Two builds of the store from `data/csv` give the same graph hash. The `.rl` file's own bytes differ between builds, so every check hashes the graph, never the file. |
-| Deployment | The site is 84 static files (about 20 MB). A static host serves it; every answer runs in the browser. |
+| Deployment | The site is 87 static files (about 20 MB). A static host serves it; every answer runs in the browser. |
 
 ## Repository layout
 
