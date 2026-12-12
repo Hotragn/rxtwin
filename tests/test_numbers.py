@@ -27,7 +27,8 @@ def test_a_wrong_value_fails_the_check():
 def test_a_reworded_page_fails_the_check():
     reg = copy.deepcopy(numbers.load())
     entry = next(e for e in reg["numbers"] if e["id"] == "propublica.matched")
-    entry["appears"][0]["text"] = "matched more than 39,250 drugs we made up"
+    line = next(a for a in entry["appears"] if a["file"] == "README.md")
+    line["text"] = "matched more than 39,250 drugs we made up"
     errors = numbers.check(reg)
     assert any("no longer prints" in err for err in errors)
 
