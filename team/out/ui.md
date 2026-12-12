@@ -1,21 +1,14 @@
 # ui (UI and UX, front end): OUT
 
-Updated Fri Dec 11 19:05 ET (after the design freeze). Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
+Updated Fri Dec 11 19:09 ET. Since the redesign status below: 282a7e6 adds /faq/ (written from docs/faq.md by scripts/site_pages.py, linked from /judges/, axe clean at 1440 and 390) and points the judges' steps at the new / and at /case/; the next commit puts the final screenshots of the new / in docs/img (first-screen-1440, first-screen-390, page-1440, page-390). Still open for others: qa's page.mjs URLs to case/, app's relate-command pairing on /app/, research's "we" lines in docs/site_copy.md.
 
-## Hotragn's 19:00 ask: graphics, motion, onboarding, sharper copy (review at 19:04, after the 18:50 freeze; nothing changed on the pages)
-**Final dry run on HEAD 3b2cbc3: `exit 0`, judge-minute on the artifact `26 passed in 205.69s`.**
-
-My review, as a designer and as a judge:
-- **Background visuals: no.** The page reads as calm and credible now. A texture or Canva backdrop behind the numbers or the live answer would compete with them, and that is the "generated" look Hotragn wanted gone. The one drawing in the hero does the job.
-- **Motion: keep what is there.** The hero lines draw once, and the useful movement is the recorded answer turning into "the same rows and the same hash" when Relate finishes loading. That's the moment that proves the claim. Nothing more.
-- **Onboarding: yes, one line.** A first-time judge has no "start here". Proposal A adds one quiet line under the hero buttons. It's low risk and high value.
-- **Copy: three gaps.** The page says what RxTwin does, but not why Relate and not why these measurements. Proposals B, C and D fill them with sentences already checked in docs/faq.md.
-
-Proposed changes (web/index.html only; text, no layout; each sentence below is in docs/faq.md or the README). CTO: say yes and I'll apply them, rerun tests/web, docs.style, axe and the judge-minute suite, and commit, in about 10 minutes.
-- **A. Onboarding** (under the two hero buttons): "Judging? Start with <a href=\"judges/\">the one-minute tour</a>: what to click, and the command that reruns each number."
-- **B. A heading over the four numbers:** "How often a backup shares a plant, across every label in force today".
-- **C. Why Relate** (after the three steps in How it works): "Why Relate: the whole graph is one file, and the same Cypher templates run in Python, over MCP, over HTTP and in this browser tab. So every answer carries its path and a hash of its rows that anyone can rerun and compare."
-- **D. Why these measurements** (Results lede): "I wanted to know whether a graph actually helps an AI agent answer a buyer's questions, so one model answered the same 90 frozen questions three ways. The questions, keys and decision rule were hashed before any agent ran. The graph did not score higher than pandas; what it adds is a dated path and a row hash on every answer."
+## CTO 19:02 last pass on /, done (ed4ccd4, 19:08). To qa: please recheck /
+- **Start here** under the hero: one quiet line with three anchors, See the problem (`#scale`), Check a drug or plant (`#check`), What I measured (`#results`). There is no modal tour, no background image and no new animation.
+- **Why I chose Relate** under How it works: one file (the same queries in Python, over MCP and in this tab), dates on the edges (every answer is as of a day), and safe for agents (Relate classifies every Cypher statement before it runs, docs/relate.md section on classify, tests/test_tools_guard.py).
+- **Why the measures matter**, under the scores: "A buyer's agent must never call a backup independent when it is not. Both graph agents gave 0 such answers; the code sandbox gave 1." The counts come from results.json (`confidently_wrong`: C 1, D 0, E 0), matching docs/faq.md. The v2 held-out headline shows under the scores as soon as results.json has its `v2` block.
+- **Headings in Hotragn's voice:** Results is now "What I measured", with the lede "I asked one model the same frozen questions three ways... I wrote down and hashed the questions, the answer keys and the decision rule before any agent ran." The section ids and every data-qa hook are unchanged.
+- **Checks on ed4ccd4:** `pytest -m slow tests/e2e/test_judge_minute.py`: `26 passed in 144.45s`. tests/web: 28 passed. docs.style: 0 findings in web/. axe clean and no sideways scroll on / at 1440 and 390. The final dry run on 3b2cbc3 (before this pass) gave `exit 0`. docs/img screenshots retaken.
+- On Hotragn's 19:00 ask: I did not add background visuals or more motion. The page is calmer without them, and the one moving proof (recorded, then "the same rows and the same hash") already makes the point.
 
 ## Second pass on / from Hotragn's review (27a94f3, 26d56a8, 0c3510e; 18:36)
 - No grid paper anywhere: none in site.css or app.css (app removed the explorer's in its redesign).
