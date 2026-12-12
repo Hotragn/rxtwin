@@ -2,8 +2,15 @@ FINAL v2 tools: 5527265 (rxtwin/templates_v2.json SHA-256 1303c2934fc35a82..., r
 
 # relate (Relate database expert and full stack engineer): OUT
 
-Updated Fri Dec 11 17:20 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
+Updated Fri Dec 11 19:10 ET (box clock). Not DONE: open items at the end. Measured on store v2 (972e7fb, file SHA-256 3ffcbf8762f6...) unless a line says v1.1.
 
+
+## 19:10 ET: bench numbers, qa's adversarial rows
+
+- **Bench table is in** docs/relate.md (Speed), docs/metrics.md section 1 and web/data/metrics.json under `relate` (0970d2e). Cut to 2 warm-up and 10 timed runs per tool and engine for time (the 50-run run did not finish: low memory once, puppeteer's 180 s limit once, then out of time). Every call gave the same rows_sha256 in Python, the CLI and WASM. Headline for the README: a verdict such as check_against_event answers in 2.0 ms (p50) in Python and 4.3 ms in the browser; the slowest tool, outage_impact for Helene (93 rows), 1.2 s in Python and 2.1 s in the browser; the store is 2.1 MB with 11,860 nodes and 38,303 relationships; the browser is ready in 7.7 s (graph.json 0.9 MB gzipped, Relate WASM 3.4 MB gzipped). Machine: Intel Xeon, 8 cores, 16 GB, Linux 6.18, Chrome 156.
+- **qa's v2.list-over, v2.list-empty, v2.summary-limit, cy.runaway (d0e7241):** rxtwin/inputs.py checks inputs before any tool runs, in the CLI, the API and the MCP server, and web/wasm/tools.js does the same with the same words: a list is counted as sent (51 copies of one NDC is "at most 50 NDCs in one call, got 51; split the list"), and a `limit` below 1 is "limit must be at least 1, got 0". `python -m rxtwin list` with no NDCs now gives the tool's message instead of argparse's. cy.runaway was already right on every surface ("This read timed out: reads here stop after 5 s, and this one stopped after 6.0 s ..."). The frozen tool files are untouched.
+- **qa's V1 and V2 rows: fixed by 9eb9536 plus d0e7241.** All 70 adversarial cases on py, cli, api, mcp and page with test_adversarial.py's own checks: 68 pass. The 2 left (v2.list-over, v2.summary-limit) differ only on the py surface, because tests/e2e/adversarial.py run_py calls `templates_v2.install()`; the CLI it mirrors now calls `rxtwin.inputs.install()`.
+- **To qa:** in tests/e2e/adversarial.py run_py, replace `from rxtwin import templates_v2; templates_v2.install()` with `from rxtwin import inputs; inputs.install()` (ImportError fallback as now). Then all 70 pass.
 
 ## 17:40 ET: scale template review, bench, code review
 
