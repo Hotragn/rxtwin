@@ -37,6 +37,9 @@ CSV = ROOT / "data" / "csv"
 
 # Copy the scan reads for numbers: (file, how to read it).
 # docs/limits_draft.md was merged into the README (a19e601) and removed (Fri 08:55 ET).
+# Files kept on the author's machine only (git-ignored, DECISIONS Fri 19:09 ET). Scanned and checked when present;
+# in a clone they are absent, and their appears lines are skipped instead of failing.
+LOCAL_ONLY = {"docs/devpost_draft.md", "docs/site_copy.md"}
 SCAN_FIXED = [("README.md", "md"), ("docs/devpost_draft.md", "md"), ("docs/faq.md", "md"),
               ("docs/site_copy.md", "md"), ("docs/metrics.md", "md")]
 # Every page of the site is copy, wherever it lives under web/. Vendored code is not ours.
@@ -381,6 +384,8 @@ def check(reg: dict) -> list[str]:
                 if a.get("live"):
                     continue  # computed by the page from a tool result; the value check above covers it
                 f = a["file"]
+                if f in LOCAL_ONLY and not (ROOT / f).exists():
+                    continue  # a local-only file, absent in this clone
                 if f not in texts:
                     texts[f] = copy_text(f)
                 if e["value"] not in norm(a["text"]):
@@ -480,7 +485,8 @@ def render(reg: dict) -> str:
            "", "| Id | Value | What | How it is computed | Where it appears |", "|---|---|---|---|---|"]
     for e in reg["numbers"]:
         # The texts are verbatim copies of other files, so they go in code font, where the style check does not read.
-        where = "; ".join((a["file"] + (" (computed live by the page)" if a.get("live") else f": `` {a['text']} ``"))
+        where = "; ".join((a["file"] + (" (computed live by the page)" if a.get("live") else
+                                        " (local only, not in the repo)" if a["file"] in LOCAL_ONLY else f": `` {a['text']} ``"))
                           for a in e.get("appears", [])) or "not printed yet"
         val = e.get("value") if e["kind"] != "pending" else "pending"
         val = f"`{cell(val)}`" if val != "pending" else val  # values are verbatim strings as pages print them
@@ -504,6 +510,9 @@ def relocate(reg: dict) -> list[str]:
                 keep.append(a)
                 continue
             f, t = a["file"], norm(a["text"])
+            if f in LOCAL_ONLY and not (ROOT / f).exists():
+                keep.append(a)  # cannot see it here; keep the line for the machine that has the file
+                continue
             if f not in texts:
                 texts[f] = copy_text(f) if (ROOT / f).exists() else ""
             if t in texts[f]:
