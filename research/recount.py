@@ -134,8 +134,8 @@ def main(argv=None) -> int:
             by_pattern[qs[q]["pattern"]][0] += int(bool(s["correct"]))
             by_pattern[qs[q]["pattern"]][1] += 1
         out["arms"][arm] = {
-            "correct": k, "n": len(sc), "accuracy": round(k / len(sc), 4) if sc else None,
-            "wilson95": [round(lo, 4), round(hi, 4)],
+            "correct": k, "n": len(sc), "accuracy": round(k / len(sc), 8) if sc else None,
+            "wilson95": [round(lo, 8), round(hi, 8)],
             "confidently_wrong": sum(1 for s in sc if s.get("confidently_wrong")),
             "u_abstained": f"{sum(1 for s in u if s['correct'])} of {len(u)}",
             "outcomes": dict(Counter(tapes[(q, arm)][0]["outcome"] for q in done)),
@@ -157,11 +157,11 @@ def main(argv=None) -> int:
         ps.append(p)
         plo, phi, ge0 = prereg_bootstrap(by_cluster) if done else (None, None, None)
         ties = sum(1 for sd in range(a.seeds) if prereg_bootstrap(by_cluster, seed=sd)[1] >= 0) if done else 0
-        out["comparisons"][f"{g}-{base}"] = {"diff": round(diff, 4) if diff is not None else None,
-                                         "bootstrap95": [round(lo, 4), round(hi, 4)] if done else None,
+        out["comparisons"][f"{g}-{base}"] = {"diff": round(diff, 8) if diff is not None else None,
+                                         "bootstrap95": [round(lo, 8), round(hi, 8)] if done else None,
                                          "discordant": {f"{g} right, {base} wrong": b, f"{base} right, {g} wrong": c},
-                                         "mcnemar_p": round(p, 4), "clusters": len(by_cluster),
-                                         "prereg_bootstrap95": [round(plo, 4), round(phi, 4)] if done else None,
+                                         "mcnemar_p": round(p, 8), "clusters": len(by_cluster),
+                                         "prereg_bootstrap95": [round(plo, 8), round(phi, 8)] if done else None,
                                          "prereg_share_at_or_above_0": ge0,
                                          "seeds_tried": a.seeds, "seeds_giving_tie": ties}
     for (key, _), ph in zip(out["comparisons"].items(), holm(ps)):

@@ -184,14 +184,20 @@ class Ctx:
             self._tools = Tools(STORE, conn=self.conn)
         return self._tools
 
-    def recount(self, run: str) -> dict:
+    def recount(self, run: str, set_: str | None = None, arms: str | None = None) -> dict:
         # research/recount.py rescores every tape with the frozen scorer and recomputes the statistics
         # with its own code (not eval/report.py), so a published result is checked independently.
         if not hasattr(self, "_recount"):
             self._recount = {}
-        if run not in self._recount:
-            self._recount[run] = json.loads(run_cmd(["{python}", "-m", "research.recount", run, "--json"]))
-        return self._recount[run]
+        key = (run, set_, arms)
+        if key not in self._recount:
+            argv = ["{python}", "-m", "research.recount", run, "--json"]
+            if set_:
+                argv += ["--set", set_]
+            if arms:
+                argv += ["--arms", arms]
+            self._recount[key] = json.loads(run_cmd(argv))
+        return self._recount[key]
 
     def close(self):
         if self._conn is not None:
@@ -251,7 +257,7 @@ def recount_value(d: dict, get: str) -> str:
     if kind == "row":  # questions | C | D | E for one pattern
         (pat,) = rest
         n = arms["C"]["by_pattern"][pat].split(" of ")[1]
-        return " | ".join([n] + [arms[a]["by_pattern"][pat].split(" of ")[0] for a in "CDE"])
+        return " | ".join([n] + [arms[a]["by_pattern"][pat].split(" of ")[0] for a in arms])
     if kind == "pat":  # one arm's correct count on one pattern, or "n" for the pattern's size
         a, pat = rest
         x = arms["C" if a == "n" else a]["by_pattern"][pat].split(" of ")
@@ -273,7 +279,7 @@ def compute(e: dict, ctx: Ctx, sources_text: str):
     kind = e["kind"]
     if kind == "recount":
         r = e["recount"]
-        return recount_value(ctx.recount(r["run"]), r["get"])
+        return recount_value(ctx.recount(r["run"], r.get("set"), r.get("arms")), r["get"])
     if kind == "cypher":
         rows = ctx.conn.execute(e["cypher"]).fetchall()
         return dict(rows[0])["v"]
