@@ -196,5 +196,561 @@
    ],
    "git_status_after": "clean"
   }
+ },
+ "relate": {
+  "method": "Every tool runs with fixed, realistic arguments (the page's presets) in three engines: Python through relate-db (Tools.run: normalize, query, rows, hash), the native relate CLI (a new process per run, so its times include start-up and opening the store), and Relate WASM in headless Chrome through web/wasm/rxtwin.js (worker round trip included). Each gets 5 untimed warm-up runs and then 50 timed runs; we report p50 and p95 (nearest rank). The three engines must return the same rows_sha256 for each call, or the run fails. It also records the store size, node and edge counts, cold start to the first answer (Python and CLI), the browser's load time to the first answer, the sizes the browser downloads, and the machine. The result goes under \"relate\" in web/data/metrics.json.",
+  "today": "2026-12-10",
+  "warmup": 2,
+  "runs": 10,
+  "machine": {
+   "cpu": "Intel(R) Xeon(R) Processor",
+   "cores": 8,
+   "ram_mb": 16002,
+   "os": "Linux-6.18.67+-x86_64-with-glibc2.41",
+   "python": "3.13.5",
+   "relate_cli": "Relate v1.6.0",
+   "measured_at": "2026-12-11T19:01:03-0500",
+   "browser": "Chrome/156.0.8078.47"
+  },
+  "footprint": {
+   "store_bytes": 2146304,
+   "nodes": 11860,
+   "relationships": 38303,
+   "graph_json": {
+    "bytes": 8897669,
+    "gzip_bytes": 911537
+   },
+   "relate_wasm": {
+    "bytes": 9506040,
+    "gzip_bytes": 3430501
+   }
+  },
+  "cold_start": {
+   "python": {
+    "median_ms": 285.2,
+    "runs": 5
+   },
+   "cli": {
+    "median_ms": 196.7,
+    "runs": 5
+   }
+  },
+  "browser_load": {
+   "init_ms": 7712.300000000745,
+   "first_answer_ms": 7864,
+   "first_tool": "find_product",
+   "relate_version": "1.6.0"
+  },
+  "tools": [
+   {
+    "tool": "find_product",
+    "args": {
+     "text": "heparin"
+    },
+    "rows": 10,
+    "rows_sha256": "0ed3bf4180cc6697f64b8ea2c1c145d242e38a672cc75b342d465631b110cec1",
+    "python": {
+     "p50_ms": 55.51,
+     "p95_ms": 67.91,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 262.29,
+     "p95_ms": 287.59,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 51.68,
+     "p95_ms": 55.66,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 105.0,
+     "p95_ms": 113.4,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0942-0641",
+     "on_date": "2024-09-26"
+    },
+    "rows": 2,
+    "rows_sha256": "bfcee9df665a6ded29fdef42b05cbf58cc3361a590015be61f1da3ade68008b7",
+    "python": {
+     "p50_ms": 0.49,
+     "p95_ms": 0.59,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 234.77,
+     "p95_ms": 280.75,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 1.63,
+     "p95_ms": 2.63,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 2.25,
+     "p95_ms": 5.1,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0942-0641",
+     "candidate_ndc": "0338-0049",
+     "on_date": "2024-09-26"
+    },
+    "rows": 2,
+    "rows_sha256": "8b1d84adc08575fa2bc3ba4255596bbf4d88578f90bad374045889446b167a8a",
+    "python": {
+     "p50_ms": 2.58,
+     "p95_ms": 2.78,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 225.38,
+     "p95_ms": 296.15,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 3.87,
+     "p95_ms": 4.56,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 9.0,
+     "p95_ms": 10.9,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "check_backup_list",
+    "args": {
+     "pairs": [
+      [
+       "0942-0641",
+       "0338-0049"
+      ],
+      [
+       "0409-4888",
+       "63323-047"
+      ],
+      [
+       "0264-9587",
+       "0338-0017"
+      ]
+     ],
+     "on_date": "2024-09-26"
+    },
+    "rows": 12,
+    "rows_sha256": "f9103334365d23e997f5973fda0c5a477fa06426de69da755b00f8e8b48de898",
+    "python": {
+     "p50_ms": 3.68,
+     "p95_ms": 3.77,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 211.83,
+     "p95_ms": 250.77,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 4.98,
+     "p95_ms": 8.95,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 8.8,
+     "p95_ms": 17.1,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "check_against_event",
+    "args": {
+     "ndc": "0942-0641",
+     "event": "helene-2024"
+    },
+    "rows": 2,
+    "rows_sha256": "6e3385fc6afca97b7281db1397caab6f3e4b9d31dec9a694bec0761b161ca204",
+    "python": {
+     "p50_ms": 2.0,
+     "p95_ms": 2.35,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 211.13,
+     "p95_ms": 225.51,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 3.05,
+     "p95_ms": 3.16,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 4.3,
+     "p95_ms": 8.5,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "plant_exposure",
+    "args": {
+     "plant": "093132819",
+     "on_date": "2023-07-19"
+    },
+    "rows": 143,
+    "rows_sha256": "2740a9ad12099e77494f6cb549af20aefd16c2f12f6116a1859af4cb8c38c098",
+    "python": {
+     "p50_ms": 3.85,
+     "p95_ms": 4.49,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 213.69,
+     "p95_ms": 249.82,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 4.32,
+     "p95_ms": 8.67,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 10.4,
+     "p95_ms": 11.6,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "0942-0641",
+     "avoid_event": "helene-2024"
+    },
+    "rows": 6,
+    "rows_sha256": "fb4c7f183a6077caecc1f3aeafeb867d58ae312d0008e805aa792149dfbf9c22",
+    "python": {
+     "p50_ms": 5.1,
+     "p95_ms": 5.26,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 207.14,
+     "p95_ms": 229.87,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 6.28,
+     "p95_ms": 11.45,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 11.25,
+     "p95_ms": 14.5,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "label_history",
+    "args": {
+     "ndc": "0942-0641"
+    },
+    "rows": 3,
+    "rows_sha256": "598c4ceb8e37c80d9f16bc62a451ecb255c58b5245fbace9fe60961c26247497",
+    "python": {
+     "p50_ms": 0.35,
+     "p95_ms": 0.38,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 198.8,
+     "p95_ms": 227.46,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 1.46,
+     "p95_ms": 1.73,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 0.9,
+     "p95_ms": 1.1,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "plants_you_cant_lose",
+    "args": {
+     "on_date": "2024-09-26"
+    },
+    "rows": 50,
+    "rows_sha256": "d15a01d8138745e81d26f41f58c7ccdf70e8682b9c4932ced12140400a157493",
+    "python": {
+     "p50_ms": 66.89,
+     "p95_ms": 70.06,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 299.64,
+     "p95_ms": 318.07,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 73.79,
+     "p95_ms": 88.65,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 114.8,
+     "p95_ms": 190.6,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "outage_impact",
+    "args": {
+     "event": "helene-2024"
+    },
+    "rows": 93,
+    "rows_sha256": "df77fa7c3aa1205fe34900513fa4f3ad1c5a46e82aa9e349e5be278af3e40cb5",
+    "python": {
+     "p50_ms": 1179.42,
+     "p95_ms": 1282.42,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 1381.81,
+     "p95_ms": 1475.64,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 1166.59,
+     "p95_ms": 1227.57,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 2148.7,
+     "p95_ms": 2670.5,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "neighbours",
+    "args": {
+     "key": "0942-0641",
+     "on_date": "2025-11-26"
+    },
+    "rows": 5,
+    "rows_sha256": "26be115a84b0b004cbb0e71e752957c15997c0799806bfef9132d913e3b95d80",
+    "python": {
+     "p50_ms": 5.22,
+     "p95_ms": 8.01,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 222.98,
+     "p95_ms": 238.05,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 4.27,
+     "p95_ms": 7.9,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 3.35,
+     "p95_ms": 4.5,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "0942-0641",
+      "0338-0049",
+      "0409-4888",
+      "63323-047",
+      "0264-9587",
+      "25021-826",
+      "0942-9001",
+      "0002-1200",
+      "0338-0017",
+      "0409-1966",
+      "63323-262",
+      "99999-9999"
+     ],
+     "event": "helene-2024"
+    },
+    "rows": 12,
+    "rows_sha256": "4df2588561eaae3891d06c4a8fe7202055c63c2f56924ea553fe4cde19964fc6",
+    "python": {
+     "p50_ms": 3.15,
+     "p95_ms": 4.98,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 225.57,
+     "p95_ms": 232.84,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 5.08,
+     "p95_ms": 10.01,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 6.4,
+     "p95_ms": 10.4,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "store_summary",
+    "args": {
+     "measure": "top_plants"
+    },
+    "rows": 10,
+    "rows_sha256": "3da68f14b8461ebf8aac02d536f9b0ca5649f34ac4e4a9955d2724227d564784",
+    "python": {
+     "p50_ms": 19.86,
+     "p95_ms": 26.94,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 212.83,
+     "p95_ms": 250.93,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 22.94,
+     "p95_ms": 23.12,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 40.35,
+     "p95_ms": 51.1,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "store_summary",
+    "args": {
+     "measure": "products_naming_no_plant"
+    },
+    "rows": 1,
+    "rows_sha256": "4270a6d0bb03493e164a89d8c220b83823cb11851c2db6c5fb072f7d00dd1e4f",
+    "python": {
+     "p50_ms": 36.37,
+     "p95_ms": 40.45,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 258.81,
+     "p95_ms": 292.12,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 39.06,
+     "p95_ms": 45.55,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 274.0,
+     "p95_ms": 278,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "heparin"
+    },
+    "rows": 23,
+    "rows_sha256": "716eaf64fe347f0a09b0951881c4d8b0190ac9d38ed1a8503d1d80985a8563a3",
+    "python": {
+     "p50_ms": 3.3,
+     "p95_ms": 3.42,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 229.81,
+     "p95_ms": 250.42,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 5.31,
+     "p95_ms": 8.88,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 6.45,
+     "p95_ms": 9.8,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "lookup_product",
+    "args": {
+     "text": "0942-0641"
+    },
+    "rows": 1,
+    "rows_sha256": "ab7a14123144e918bbdf247ad230bce6bbb2b706affc006c43275126da858742",
+    "python": {
+     "p50_ms": 174.54,
+     "p95_ms": 217.86,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 426.51,
+     "p95_ms": 450.1,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 185.75,
+     "p95_ms": 193.76,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 438.3,
+     "p95_ms": 501.1,
+     "runs": 10
+    }
+   },
+   {
+    "tool": "shared_plant_scale",
+    "args": {},
+    "rows": 1,
+    "rows_sha256": "8d56056066f0f43e6091951feda3a7b1edab5d78c8dc4ca197c2cc7dcecfeca5",
+    "python": {
+     "p50_ms": 161.35,
+     "p95_ms": 184.02,
+     "runs": 10
+    },
+    "cli_process": {
+     "p50_ms": 407.85,
+     "p95_ms": 450.86,
+     "runs": 10
+    },
+    "cli_engine": {
+     "p50_ms": 167.34,
+     "p95_ms": 181.16,
+     "runs": 10
+    },
+    "wasm": {
+     "p50_ms": 296.95,
+     "p95_ms": 309.6,
+     "runs": 10
+    }
+   }
+  ]
  }
 }

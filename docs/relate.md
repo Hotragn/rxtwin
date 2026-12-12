@@ -347,6 +347,33 @@ Parity: the WASM tests run every v2 tool on the fixture store in Node and headle
 
 `make bench` (rxtwin/bench.py) runs every tool with the page's preset arguments in Python, in the relate CLI and in Relate WASM in headless Chrome: 5 warm-up runs, then 50 timed runs each, p50 and p95. All three engines must return the same `rows_sha256` for every call or the run fails. It also records the store size, cold start to the first answer, the browser's load time and download sizes, and the machine, under `relate` in web/data/metrics.json.
 
+Measured on December 11, 2026 with 2 warm-up and 10 timed runs per tool and engine (`python -m rxtwin.bench --warmup 2 --runs 10`; the default is 5 and 50, cut for time). Times in ms. Python is `Tools.run` on an open store; the CLI is a new `relate query` process per run (whole process, and the query time the CLI reports); WASM is the page's module in headless Chrome, worker round trip included. Every call returned the same `rows_sha256` in all three.
+
+| Tool | Rows | Python p50 / p95 | CLI, whole process p50 / p95 | CLI, query only p50 / p95 | WASM in Chrome p50 / p95 |
+|---|---|---|---|---|---|
+| `find_product` | 10 | 55.5 / 67.9 | 262 / 288 | 51.7 / 55.7 | 105 / 113 |
+| `who_makes` | 2 | 0.5 / 0.6 | 235 / 281 | 1.6 / 2.6 | 2.2 / 5.1 |
+| `check_backup` | 2 | 2.6 / 2.8 | 225 / 296 | 3.9 / 4.6 | 9.0 / 10.9 |
+| `check_backup_list` | 12 | 3.7 / 3.8 | 212 / 251 | 5.0 / 8.9 | 8.8 / 17.1 |
+| `check_against_event` | 2 | 2.0 / 2.4 | 211 / 226 | 3.0 / 3.2 | 4.3 / 8.5 |
+| `plant_exposure` | 143 | 3.9 / 4.5 | 214 / 250 | 4.3 / 8.7 | 10.4 / 11.6 |
+| `nearest_independent_source` | 6 | 5.1 / 5.3 | 207 / 230 | 6.3 / 11.4 | 11.2 / 14.5 |
+| `label_history` | 3 | 0.3 / 0.4 | 199 / 227 | 1.5 / 1.7 | 0.9 / 1.1 |
+| `plants_you_cant_lose` | 50 | 66.9 / 70.1 | 300 / 318 | 73.8 / 88.7 | 115 / 191 |
+| `outage_impact` | 93 | 1,179 / 1,282 | 1,382 / 1,476 | 1,167 / 1,228 | 2,149 / 2,670 |
+| `neighbours` | 5 | 5.2 / 8.0 | 223 / 238 | 4.3 / 7.9 | 3.4 / 4.5 |
+| `check_list` | 12 | 3.1 / 5.0 | 226 / 233 | 5.1 / 10.0 | 6.4 / 10.4 |
+| `store_summary (top_plants)` | 10 | 19.9 / 26.9 | 213 / 251 | 22.9 / 23.1 | 40.4 / 51.1 |
+| `store_summary (products_naming_no_plant)` | 1 | 36.4 / 40.5 | 259 / 292 | 39.1 / 45.5 | 274 / 278 |
+| `drug_labelers` | 23 | 3.3 / 3.4 | 230 / 250 | 5.3 / 8.9 | 6.5 / 9.8 |
+| `lookup_product` | 1 | 175 / 218 | 427 / 450 | 186 / 194 | 438 / 501 |
+| `shared_plant_scale` | 1 | 161 / 184 | 408 / 451 | 167 / 181 | 297 / 310 |
+
+- Store: store/rxtwin.rl is 2.1 MB (2,146,304 bytes), 11,860 nodes and 38,303 relationships.
+- Cold start to the first answer (`who_makes` 0942-0641 in a new process, median of 5): Python 285 ms, relate CLI 197 ms.
+- The browser: loading Relate WASM and building the graph from web/data/graph.json took 7.7 s, and the first answer came 7.9 s after the page started the module (one run, served from localhost). It downloads graph.json, 8.9 MB (0.9 MB gzipped), and the Relate WASM binary, 9.5 MB (3.4 MB gzipped).
+- Machine: Intel(R) Xeon(R) Processor, 8 cores, 16,002 MB RAM, Linux-6.18.67+-x86_64-with-glibc2.41, Python 3.13.5, Relate v1.6.0, headless Chrome/156.0.8078.47. Measured 2026-12-11 19:01 (UTC-0500), 2 warm-up and 10 timed runs per tool and engine.
+
 ## 9. Agent features of the Relate CLI
 
 **Agent mode.** For an agent that runs `relate` directly, `--agent-mode` (on by default under a detected agent harness) prints TOON and caps rows:
