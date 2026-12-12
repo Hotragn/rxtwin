@@ -1,4 +1,4 @@
-"""The judge's minute from team/briefs/site.md, as an acceptance test.
+"""The judge's minute from the site brief, as an acceptance test.
 
 Serves web/ over plain http, runs tests/e2e/minute.mjs (hooks in tests/e2e/HOOKS.md), and checks
 what it saw against the Python tools on store/rxtwin.rl.

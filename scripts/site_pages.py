@@ -2,7 +2,7 @@
 
     python3 scripts/site_pages.py
 
-The words come from research's docs/site_copy.md (the /docs/ and /eval/ sections) and from the
+The words come from the authors' site copy, docs/site_copy.md, kept outside the repo (the /docs/ and /eval/ sections) and from the
 Limits section of README.md, so the pages say exactly what the checked text says. Edit the copy
 there, then rerun this. The page frame (masthead, site nav, footer) is the same on every inner page.
 Standard library only. The output is plain HTML that works with no build step.
@@ -108,7 +108,7 @@ def page(current: str, title: str, description: str, body: str, script: str = ""
 </script>
 </head>
 <body>
-<!-- Written by scripts/site_pages.py from docs/site_copy.md, docs/faq.md and README.md. Edit those, then rerun it. -->
+<!-- Written by scripts/site_pages.py from docs/faq.md, README.md and the authors' site copy. Edit those, then rerun it. -->
 <a class="skip" href="#main">Skip to the page</a>
 <header class="masthead">
   <div class="masthead-inner">
@@ -254,9 +254,16 @@ def faq_page(faq: str) -> str:
 
 
 def main() -> None:
-    copy = (ROOT / "docs" / "site_copy.md").read_text()
+    # docs/site_copy.md stays on the authors' machine (git-ignored). Without it, the committed /docs/ and /eval/
+    # pages are kept as they are and only the FAQ page is rewritten.
+    src = ROOT / "docs" / "site_copy.md"
     readme = (ROOT / "README.md").read_text()
-    pages = [("docs/index.html", docs_page(copy, readme)), ("eval/index.html", eval_page(copy))]
+    pages = []
+    if src.exists():
+        copy = src.read_text()
+        pages += [("docs/index.html", docs_page(copy, readme)), ("eval/index.html", eval_page(copy))]
+    else:
+        print("docs/site_copy.md is not here: web/docs/ and web/eval/ kept as committed")
     if (ROOT / "docs" / "faq.md").exists():
         pages.append(("faq/index.html", faq_page((ROOT / "docs" / "faq.md").read_text())))
     for rel, text in pages:

@@ -80,7 +80,7 @@ def test_top_labelers_and_drugs_agree_with_the_store(both):
     assert drugs == s["top_drugs"]
 
 
-# ---- shared_plant_scale (team/briefs/scale.md): the site template on the store vs ingest.csv_counts.scale
+# ---- shared_plant_scale: the site template on the store vs ingest.csv_counts.scale
 
 @pytest.fixture(scope="module")
 def site_tools():

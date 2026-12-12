@@ -85,7 +85,7 @@ None of them changed a question, a key, a prompt, a tool schema or the scoring.
 ## The model, and why
 
 **Primary model.** qwen3.8-27b, an open-weight model with tool calling.
-- Hotragn ruled out paid spend, so the choice came from what free capacity could carry. The survey is in team/out/ml_capacity.md.
+- Hotragn ruled out paid spend, so the choice came from what free capacity could carry.
 - Groq's free tier serves this model, but only about 200,000 tokens a day. In the Cerebras pilot, one question on all three arms took about 103,000 tokens (410,578 over 4 dev questions, eval/spend.csv).
 - Cerebras serves the same model with much higher limits: 450 requests and 150,000 tokens a minute, from its own response headers.
 - The run was planned for Groq and moved to Cerebras when a Cerebras key arrived. Every tape records the provider.

@@ -1,4 +1,4 @@
-"""The adversarial sweep as tests (team/briefs/v2.md, second stream). Slow: deselected by default.
+"""The adversarial sweep as tests. Slow: deselected by default.
 
     .venv/bin/python -m pytest -m slow tests/e2e/test_adversarial.py -q
 

@@ -5,7 +5,7 @@ the Python tools on store/rxtwin.rl: every hash on the page must equal the Pytho
 
 Run:  (cd tests/e2e && npm ci) && .venv/bin/python -m pytest -m slow tests/e2e -q
 Firefox: QA_BROWSER=firefox FIREFOX=/path/to/firefox (same checks; reduced motion is checked in Chrome only).
-Screenshots go to $QA_SHOTS (default: a temp folder). QA uses docs/img/qa.
+Screenshots go to $QA_SHOTS (default: a temp folder).
 If web/data/graph.json is missing, the test exports the store into a copy of web/ first,
 and test_graph_json_is_shipped fails, because a judge's clone would not have it.
 """

@@ -1,6 +1,6 @@
 # Video toolchain
 
-Scripts to record the real RxTwin page, voice a script with an open model and compose an MP4, all on one machine. Everything they write goes into `video/`, which git ignores. Nothing here is published; Hotragn reviews and uploads the video himself (team/briefs/video.md).
+Scripts to record the real RxTwin page, voice a script with an open model and compose an MP4, all on one machine. Everything they write goes into `video/`, which git ignores. Nothing here is published; Hotragn reviews and uploads the video himself.
 
 ## Setup, once
 

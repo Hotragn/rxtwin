@@ -48,10 +48,12 @@ def test_generated_pages_are_current():
     spec = importlib.util.spec_from_file_location("site_pages", WEB.parent / "scripts" / "site_pages.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    copy = (WEB.parent / "docs" / "site_copy.md").read_text()
-    readme = (WEB.parent / "README.md").read_text()
-    assert (WEB / "docs" / "index.html").read_text() == mod.docs_page(copy, readme), "rerun python3 scripts/site_pages.py"
-    assert (WEB / "eval" / "index.html").read_text() == mod.eval_page(copy), "rerun python3 scripts/site_pages.py"
+    src = WEB.parent / "docs" / "site_copy.md"  # the authors' copy, git-ignored: checked where it exists
+    if src.exists():
+        copy = src.read_text()
+        readme = (WEB.parent / "README.md").read_text()
+        assert (WEB / "docs" / "index.html").read_text() == mod.docs_page(copy, readme), "rerun python3 scripts/site_pages.py"
+        assert (WEB / "eval" / "index.html").read_text() == mod.eval_page(copy), "rerun python3 scripts/site_pages.py"
     faq = WEB.parent / "docs" / "faq.md"
     if faq.exists():
         assert (WEB / "faq" / "index.html").read_text() == mod.faq_page(faq.read_text()), "rerun python3 scripts/site_pages.py"

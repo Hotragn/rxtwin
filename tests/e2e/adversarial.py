@@ -1,4 +1,4 @@
-"""The adversarial sweep (team/briefs/v2.md, second stream): hostile and odd inputs sent the same way
+"""The adversarial sweep: hostile and odd inputs sent the same way
 through every way in (the Python tools, the CLI, the HTTP API, the MCP server and the page's WASM
 engine), with what each one answered.
 

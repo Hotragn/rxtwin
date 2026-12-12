@@ -1,6 +1,6 @@
 """Site-only templates (rxtwin/templates_site.json), merged into the typed-tool spec.
 
-templates.json is frozen for the eval and defines the agents' tools (team/DECISIONS.md, Fri 00:40 and 01:20 ET),
+templates.json is frozen for the eval and defines the agents' tools,
 so queries only the site needs live in a second file with the same schema. `install()` adds them to rxtwin.tools.SPEC in
 this process, so Tools.run, normalize, template_id and shape_result treat them like any other tool, and
 `merged_spec()` is what the JSON export embeds for the browser. A site query that the agents should have too moves into

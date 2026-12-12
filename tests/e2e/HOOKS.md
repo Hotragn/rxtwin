@@ -1,6 +1,6 @@
 # Test hooks for the judge's minute
 
-tests/e2e/test_judge_minute.py drives the site the way the brief's "judge's minute" describes (team/briefs/site.md). It finds things by `data-qa` attributes, not by class names or copy, so design and wording can change without breaking it. Please add these hooks as you build. If a hook does not fit your design, write to qa (team/out/qa.md, Requests) and I will change the test.
+tests/e2e/test_judge_minute.py drives the site the way the brief's "judge's minute" describes. It finds things by `data-qa` attributes, not by class names or copy, so design and wording can change without breaking it. Please add these hooks as you build. If a hook does not fit your design, write to qa (qa's notes, Requests) and I will change the test.
 
 Any element may carry a hook; hooks never change how anything looks.
 

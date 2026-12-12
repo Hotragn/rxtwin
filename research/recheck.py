@@ -127,7 +127,7 @@ SOURCES = [
          "Rainfall amounts of 20 to 30 inches occurred over a large area within the mountainous region of western North Carolina.",
      ], []),
     # Prior work we credit
-    # Model prices quoted by ml (team/out/ml.md) and STATUS. The Groq table is plain HTML.
+    # Model prices quoted by ml. The Groq table is plain HTML.
     ("groq_price", "https://console.groq.com/docs/models",
      "html", "2a0b5bdfdc29a8201c48245bd52c410659921ef8a27a43e86148538b231e0b76", [
          "PRICE PER 1M TOKENS",

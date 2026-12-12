@@ -1,4 +1,4 @@
-"""DevOps and reliability metrics (team/briefs/metrics.md, section 3) into the "devops" block of web/data/metrics.json.
+"""DevOps and reliability metrics into the "devops" block of web/data/metrics.json.
 
     python scripts/metrics_devops.py [--skip-fresh-clone] [--skip-dry-run]
 

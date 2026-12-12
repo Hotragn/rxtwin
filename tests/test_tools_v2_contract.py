@@ -1,4 +1,4 @@
-"""ml's contract for arm E2 (team/out/ml.md, Fri 14:10): rxtwin/tools_v2.Tools answers every v1 tool exactly as
+"""ml's contract for arm E2 (ml's notes, Fri 14:10): rxtwin/tools_v2.Tools answers every v1 tool exactly as
 rxtwin.tools.Tools does, adds the v2 tools, changes nothing global, and agent_specs() fits typed_specs()."""
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Markdown rows for docs/qa_report.md from an adversarial sweep (adversarial.py's JSON).
+"""Markdown rows for the QA report from an adversarial sweep (adversarial.py's JSON).
 
     python tests/e2e/adv_report.py <adv.json>
 

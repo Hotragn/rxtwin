@@ -1,4 +1,4 @@
-"""Research's own count of the shared-plant numbers (team/briefs/scale.md), in plain Python over data/csv.
+"""Research's own count of the shared-plant numbers, in plain Python over data/csv.
 
 Written without reading kg's ingest/csv_counts.py or the shared_plant_scale template, so it is a separate check.
 Definitions (docs/schema.md):

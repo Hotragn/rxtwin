@@ -11,7 +11,7 @@ Each entry is dated and written before the runs it affects. eval/PREREGISTRATION
 
 ### 1a. Fri December 11, 17:24 ET: step 2 run again on relate's final tool files
 
-relate wrote "FINAL v2 tools: 5527265" at 17:23 ET (team/out/relate.md). Step 2 was run again on that state: rxtwin/templates_v2.json (SHA-256 1303c2934fc35a82...), rxtwin/tools_v2.py (19ae802e886548f5...) and, newly listed, rxtwin/templates_v2.py (1c6268aca29593f3..., the loader tools_v2.py uses), with E2's prompt and schemas. eval/freeze_v2.py now lists that third file. The held-out run starts from its first question after this commit.
+relate wrote "FINAL v2 tools: 5527265" at 17:23 ET (relate's notes). Step 2 was run again on that state: rxtwin/templates_v2.json (SHA-256 1303c2934fc35a82...), rxtwin/tools_v2.py (19ae802e886548f5...) and, newly listed, rxtwin/templates_v2.py (1c6268aca29593f3..., the loader tools_v2.py uses), with E2's prompt and schemas. eval/freeze_v2.py now lists that third file. The held-out run starts from its first question after this commit.
 
 ## 2. Fri December 11, 18:28 ET: the time stop moves from 17:30 to 19:20 ET
 

@@ -1,4 +1,4 @@
-"""Check the v2 eval against the honesty rules in team/briefs/v2.md before and after its runs.
+"""Check the v2 eval against the honesty rules in the v2 brief before and after its runs.
 
     .venv/bin/python -m research.check_v2 --set eval/sets/<v2 set>.jsonl [--runs 'eval/runs/<v2 run glob>']
 
@@ -85,7 +85,7 @@ def main(argv=None) -> int:
         fails += not ok
         print(("PASS " if ok else "FAIL ") + what)
 
-    # docs/results.md may change in wording only (CTO, Fri 17:23 ET: Hotragn's voice rule, with ml's dated note);
+    # docs/results.md may change in wording only (Fri 17:23 ET: the author's voice rule, with a dated note);
     # its numbers, in order, and its table rows must be exactly as published. Every other v1 file must be byte for byte.
     changed = [f for f in git("diff", "--name-only", PUBLISHED, "HEAD", "--", *V1_FILES).split() if f != RESULTS]
     report(not changed, f"v1 files other than {RESULTS} unchanged since {PUBLISHED}" + (f": changed {changed}" if changed else ""))

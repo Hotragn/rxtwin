@@ -1,6 +1,6 @@
 """Store-wide counts in plain Python over data/csv. No Relate, no templates.
 
-The second implementation for the v2 tool `store_summary` (team/briefs/v2.md): relate's Cypher template and this
+The second implementation for the v2 tool `store_summary`: relate's Cypher template and this
 module are written apart, and a test checks that they agree. The rules follow docs/schema.md:
 
 - A label version is in force on day D when from <= D < to.

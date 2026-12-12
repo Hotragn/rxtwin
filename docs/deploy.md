@@ -59,9 +59,9 @@ It needs Chrome and `npm ci --prefix tests/e2e`.
 
 ## What has been proven, and where
 This box has no Docker, so the image has not been built here. Each step it runs has been run on this box without Docker:
-- `make relate`, in a fresh HOME with a clean PATH: all three checks pass and it installs v1.6.0. A second run skips. A copy pinned to a wrong key prints "Could not verify signature." and installs nothing. (Output in `team/out/kg.md`.)
+- `make relate`, in a fresh HOME with a clean PATH: all three checks pass and it installs v1.6.0. A second run skips. A copy pinned to a wrong key prints "Could not verify signature." and installs nothing.
 - The store answers from a file and a folder the server user cannot write: the CLI and the Python tools both returned the Fenwal `SAME_PLANT` verdict.
-- The CI steps, run in order in a fresh clone (results in `team/out/kg.md`).
+- The CI steps, run in order in a fresh clone (results in the `devops` block of `web/data/metrics.json`).
 
 `scripts/image-rehearsal.sh` runs the image's steps without Docker:
 1. It stages only the files the image copies.

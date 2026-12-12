@@ -186,7 +186,7 @@ function renderResult(r, { uid = '', name = '' } = {}) {
   return out;
 }
 
-// The v2 block (team/briefs/v2.md): { heldout: <same shape as v1>, retest: <same shape, its own words if any> }.
+// The v2 block: { heldout: <same shape as v1>, retest: <same shape, its own words if any> }.
 // A v2 block with arms at its top level is read as the held-out result. A part that is missing is left out.
 function v2Parts(r) {
   const v2 = r.v2;

@@ -143,7 +143,7 @@ def test_outage_impact_agrees_with_reference(fresh, ref, event):
 GRAPH_JSON = ROOT / "web" / "data" / "graph.json"
 
 
-@pytest.mark.skipif(not GRAPH_JSON.exists(), reason="web/data/graph.json is committed after store v2 (team/DECISIONS.md)")
+@pytest.mark.skipif(not GRAPH_JSON.exists(), reason="web/data/graph.json is committed after store v2")
 def test_committed_graph_json_matches_a_fresh_export():
     import hashlib
     committed = json.loads(GRAPH_JSON.read_text(encoding="utf-8"))

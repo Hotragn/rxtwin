@@ -1,4 +1,4 @@
-// The judge's minute (team/briefs/site.md), in a browser with a clean profile.
+// The judge's minute, in a browser with a clean profile.
 // Finds everything by the data-qa hooks in tests/e2e/HOOKS.md. Prints one JSON object;
 // tests/e2e/test_judge_minute.py makes the assertions and compares hashes with Python.
 //

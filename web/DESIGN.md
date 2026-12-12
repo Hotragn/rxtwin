@@ -42,7 +42,7 @@ No build step and no framework. Pages are plain HTML with ES modules, so `python
 - **Keyboard and screen reader first.** Every control is a real `<button>`, `<a>`, `<input>` or `<details>`. Focus rings are 3 px and never removed. The path diagram has a sentence version for screen readers.
 - **Fast first screen.** The label image and Public Sans are preloaded. The recorded answer shows before the engine loads. The 6.8 MB graph loads in a worker, with progress shown in the engine strip.
 - **No CDN, no trackers, no remote fonts.** Everything the page needs is in `web/`.
-- **Copy.** Follow `docs/STYLE.md`: plain sentences, the plant named by DUNS, dates in full, no em or en dashes. Research checks every line in `docs/site_copy.md`.
+- **Copy.** Follow `docs/STYLE.md`: plain sentences, the plant named by DUNS, dates in full, no em or en dashes. Research checks every line in the site copy.
 - **Responsive.** Every page works at 390 px with no sideways scroll. Grids fall to one column, and the path diagram turns vertical.
 
 ## Component libraries (Friday redesign)

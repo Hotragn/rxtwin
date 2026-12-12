@@ -1,4 +1,4 @@
-"""Agent metrics per arm, from the tapes (team/briefs/metrics.md, section 2). Edits no frozen file.
+"""Agent metrics per arm, from the tapes. Edits no frozen file.
 
     python -m eval.metrics                       # every finished run below, markdown to stdout
     python -m eval.metrics --json web/data/metrics.json   # also merge an "agents" block into that file

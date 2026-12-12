@@ -1,4 +1,4 @@
-// The page under hostile conditions (team/briefs/v2.md, second stream), in headless Chrome:
+// The page under hostile conditions, in headless Chrome:
 //   inputs   what /app/'s own check form says for odd text typed into it
 //   nowasm   / and /app/ with every .wasm request blocked: the page must say so and fall back or explain
 //   slowcpu  / with the CPU slowed 6x: time to the first verdict and to the live engine
