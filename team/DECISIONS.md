@@ -86,3 +86,8 @@ Timeline (ET, Fri): API, client backend and Docker by 08:00. Site structure and 
 - The VM paused again (about 17:28 to 18:21). New times: design freeze 18:50; qa final round 18:50 to 19:20; v2 runs stop at 19:20 and docs/results_v2.md by 19:35; the CTO's checklist and judge-panel review 19:20 to 19:40; video 19:40 to 20:20; hand-off to Hotragn 20:20 (40 minutes before 21:00).
 - v2's pre-registered time stop (17:30) was set before the pause. ml moves it to 19:20 in a dated v2 amendment written now, before any v2 score is looked at, giving the VM pause as the reason. The budget stop ($8.00 of new spend) does not move. The analysis still uses every held-out question that finished on all three agents, with N printed next to every number.
 - Cut order if late: the v2 retest; then v2 metrics rows; then video polish (a plain cut over a styled one). Never the qa round or the honest v1 and v2 reporting.
+
+## Fri 19:02 ET: last design and copy pass (Hotragn asked the CTO, judge and UI personas to decide)
+- Ship: (1) a quiet "Start here" line under the hero on / with three anchors (the problem, check a drug or plant, what I measured); no modal tour. (2) Copy that answers a judge's four questions on / and in the README: what I built, why I chose Relate, what I measured, why the measurements matter. On / that adds a three-line "Why Relate" under How it works and one line under Results on why the measures matter.
+- Keep: the hero diagram and the two draw-once animations. No background imagery, no Canva art, no new graphics: they would compete with the live answer and risk the freeze.
+- Window: ui until 19:30, then qa rechecks / at 1440 and 390. Video moves to 19:45 to 20:20; hand-off stays 20:20.
