@@ -6,7 +6,7 @@ When a drug plant goes down, hospital buyers switch to the same drug from a diff
 
 **[Live page](https://hotragn.github.io/rxtwin/)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works-end-to-end)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
 
-![The RxTwin page: the Fenwal ACD-A label in force on September 26, 2024, with its factory line circled, and the SAME_PLANT verdict from the graph](docs/img/first-screen-1440.png)
+![The RxTwin home page: two labels from different labelers that both say made at plant 1, joined to one plant, and the status line showing Relate 1.6.0 running in the tab with 11,860 nodes and 38,303 relationships](docs/img/first-screen-1440.png)
 
 Relate 1.6.0, pinned. Mode: single file. The graph is one file, `store/rxtwin.rl`, committed in this repo.
 
