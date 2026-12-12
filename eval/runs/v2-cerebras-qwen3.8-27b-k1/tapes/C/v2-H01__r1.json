@@ -1,0 +1,195 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-05-22, which factories did the label of product 0409-4277 (Hospira, Inc.) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:03:57+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1867,
+    "output_tokens": 330,
+    "reasoning_tokens_in_output": 152,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "ef14e8067",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id = '0409-4277'\n  AND m.from_date <= '2023-05-22'\n  AND '2023-05-22' < m.to_date\nORDER BY s.duns, m.version\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"rows:\", len(df))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id = '0409-4277'\n  AND m.from_date <= '2023-05-22'\n  AND '2023-05-22' < m.to_date\nORDER BY s.duns, m.version\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"rows:\", len(df))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.product_id = '0409-4277'\n  AND m.from_date <= '2023-05-22'\n  AND '2023-05-22' < m.to_date\nORDER BY s.duns, m.version\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())\nprint(\"rows:\", len(df))"
+    },
+    "rows": [
+     "  product_id                                 setid  version   from_date     to_date                                   ops     site_id       duns                                     name\n0  0409-4277  3b2dd84e-cee8-4e58-d494-395a65a353a0       38  2023-05-22  2023-07-21  [analysis, label, manufacture, pack]  S030606222  030606222                            Hospira, Inc.\n1  0409-4277  3b2dd84e-cee8-4e58-d494-395a65a353a0       38  2023-05-22  2023-07-21  [analysis, label, manufacture, pack]  S093132819  093132819                            Hospira, Inc.\n2  0409-4277  3b2dd84e-cee8-4e58-d494-395a65a353a0       38  2023-05-22  2023-07-21  [analysis, label, manufacture, pack]  S860037912  860037912  Pfizer Healthcare India Private Limited\nrows: 3\n"
+    ],
+    "rows_sha256": "aa3edbd4850ee2848484e587e1cee156409ae3876a07be74523fc7d3525f3c63"
+   },
+   "ms": 31.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe label version in effect on 2023-05-22 (setid `3b2dd84e-...`, version 38, effective from 2023-05-22 to 2023-07-21) lists three sites with manufacturing operations. Let me quickly verify the product and confirm that there are no other overlapping label versions on that date.\n\n",
+   "usage": {
+    "input_tokens": 2671,
+    "output_tokens": 697,
+    "reasoning_tokens_in_output": 283,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.18,
+   "calls": [
+    {
+     "id": "1be22be04",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\np = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '0409-4277'\n\"\"\").df()\nprint(p.to_string())\n\n# any other link types for this product on that date (sanity)\no = duckdb.sql(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date, ARRAY_AGG(m.ops) \nFROM made_at m \nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\nGROUP BY 1,2,3,4\n\"\"\").df()\nprint(o.to_string())\n\no2 = duckdb.sql(\"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\n\"\"\").df()\nprint(o2.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\np = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '0409-4277'\n\"\"\").df()\nprint(p.to_string())\n\n# any other link types for this product on that date (sanity)\no = duckdb.sql(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date, ARRAY_AGG(m.ops) \nFROM made_at m \nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\nGROUP BY 1,2,3,4\n\"\"\").df()\nprint(o.to_string())\n\no2 = duckdb.sql(\"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\n\"\"\").df()\nprint(o2.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\np = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '0409-4277'\n\"\"\").df()\nprint(p.to_string())\n\n# any other link types for this product on that date (sanity)\no = duckdb.sql(\"\"\"\nSELECT DISTINCT m.setid, m.version, m.from_date, m.to_date, ARRAY_AGG(m.ops) \nFROM made_at m \nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\nGROUP BY 1,2,3,4\n\"\"\").df()\nprint(o.to_string())\n\no2 = duckdb.sql(\"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, m.ops\nFROM other_op m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='0409-4277' AND m.from_date <= '2023-05-22' AND '2023-05-22' < m.to_date\n\"\"\").df()\nprint(o2.to_string())"
+    },
+    "rows": [
+     "          id                     name        labeler\n0  0409-4277  Lidocaine Hydrochloride  Hospira, Inc.\n                                  setid  version   from_date     to_date                                                                                                    array_agg(m.ops)\n0  3b2dd84e-cee8-4e58-d494-395a65a353a0       38  2023-05-22  2023-07-21  [[analysis, label, manufacture, pack], [analysis, label, manufacture, pack], [analysis, label, manufacture, pack]]\n                                  setid  version   from_date     to_date       duns         ops\n0  3b2dd84e-cee8-4e58-d494-395a65a353a0       38  2023-05-22  2023-07-21  827731089  [analysis]\n"
+    ],
+    "rows_sha256": "ca6fe04746a05b7c95376d32b7dfe149b131add94e000d27a113a80f53458f74"
+   },
+   "ms": 22.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nConfirmed: Product 0409-4277 (Lidocaine Hydrochloride, labeled by Hospira, Inc.) had exactly one label version effective on 2023-05-22 (v38, 2023-05-22 \u2192 2023-07-21). This lists three sites with manufacturing operations: DUNS 030606222, 093132819, and 860037912 (all named as `manufacture`). Site 827731089 was listed only for `analysis` (other_op) and is not a factory.\n\n",
+   "usage": {
+    "input_tokens": 3742,
+    "output_tokens": 619,
+    "reasoning_tokens_in_output": 152,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.01,
+   "calls": [
+    {
+     "id": "51c3b6ffe",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-05-22, the label of product 0409-4277 (version 38 of setid 3b2dd84e-cee8-4e58-d494-395a65a353a0, in force 2023-05-22 to 2023-07-21) named three factories with manufacture operations: DUNS 030606222 (Hospira, Inc.), 093132819 (Hospira, Inc.), and 860037912 (Pfizer Healthcare India Private Limited).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "030606222",
+       "093132819",
+       "860037912"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "030606222",
+       "093132819",
+       "860037912"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-05-22, the label of product 0409-4277 (version 38 of setid 3b2dd84e-cee8-4e58-d494-395a65a353a0, in force 2023-05-22 to 2023-07-21) named three factories with manufacture operations: DUNS 030606222 (Hospira, Inc.), 093132819 (Hospira, Inc.), and 860037912 (Pfizer Healthcare India Private Limited).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "030606222",
+   "093132819",
+   "860037912"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "030606222",
+   "093132819",
+   "860037912"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8280,
+  "output_tokens": 1646,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-H01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 3.84,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.010649740000000001,
+ "score": {
+  "qid": "v2-H01",
+  "pattern": "H_dated_label",
+  "cluster": "LIDOCAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8280,
+  "output_tokens": 1646,
+  "cost_usd": 0.010649740000000001,
+  "wall_s": 3.84
+ }
+}

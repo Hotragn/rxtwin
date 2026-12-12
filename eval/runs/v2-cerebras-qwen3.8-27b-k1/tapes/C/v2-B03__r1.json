@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 42023-295 (Par Health USA, LLC). Would product 43598-413 (Dr.Reddy's Laboratories Inc) be an independent backup today? Give the backup verdict for current product 42023-295 and candidate 43598-413 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:05:46+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1898,
+    "output_tokens": 621,
+    "reasoning_tokens_in_output": 370,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.3,
+   "calls": [
+    {
+     "id": "c4daaaae3",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nimport duckdb\n\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('42023-295','43598-413')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\nsql2 = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\nORDER BY m.product_id, s.duns, m.from_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nimport duckdb\n\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('42023-295','43598-413')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\nsql2 = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\nORDER BY m.product_id, s.duns, m.from_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nimport duckdb\n\nsql = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('42023-295','43598-413')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\nsql2 = \"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, s.country, s.registrant_id,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\nORDER BY m.product_id, s.duns, m.from_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+    },
+    "rows": [
+     "          id        name     generic          route                                   dosage_form                      labeler         drug_id\n0  42023-295  Daptomycin  Daptomycin  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION          Par Health USA, LLC  DAPTOMYCIN|INJ\n1  43598-413  Daptomycin  Daptomycin  [INTRAVENOUS]  INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION  Dr.Reddy's Laboratories Inc  DAPTOMYCIN|INJ\n  product_id     site_id       duns                           site_name country registrant_id   from_date     to_date                                 setid  version                            ops\n0  42023-295  S858971074  858971074                GLAND PHARMA LIMITED     IND    R918601238  2025-11-17  9999-12-31  c1d47001-5e0f-46a3-b220-53f46b4fd6ac        2  [analysis, manufacture, pack]\n1  43598-413  S650446243  650446243   Dr.Reddy's Laboratories Ltd-FTO 7     IND    R650562841  2023-06-01  2025-07-23  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       14        [analysis, manufacture]\n2  43598-413  S650446243  650446243   Dr.Reddy's Laboratories Ltd-FTO 7     IND    R650562841  2025-07-23  9999-12-31  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15        [analysis, manufacture]\n3  43598-413  S675487682  675487682  Dr.Reddy's Laboratories Ltd-FTO 11     IND    R650562841  2023-06-01  2025-07-23  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       14        [analysis, manufacture]\n4  43598-413  S675487682  675487682  Dr.Reddy's Laboratories Ltd-FTO 11     IND    R650562841  2025-07-23  9999-12-31  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15        [analysis, manufacture]\n5  43598-413  S918601238  918601238                GLAND PHARMA LIMITED     IND    R918601238  2023-06-01  2025-07-23  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       14        [analysis, manufacture]\n6  43598-413  S918601238  918601238                GLAND PHARMA LIMITED     IND    R918601238  2025-07-23  9999-12-31  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15        [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "501ed3ea1cf3268a877970987e359b80e3139eb8a13d6a939182c8116ad6a254"
+   },
+   "ms": 20.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (DAPTOMYCIN|INJ). Now let me check the registrants to apply the verdict order.\n\n",
+   "usage": {
+    "input_tokens": 3537,
+    "output_tokens": 920,
+    "reasoning_tokens_in_output": 654,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.44,
+   "calls": [
+    {
+     "id": "f0edd6987",
+     "name": "run_python",
+     "args": {
+      "code": "sql = \"\"\"\nSELECT id, duns, name, masked\nFROM registrant\nWHERE id IN ('R918601238','R650562841')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\n# Also double check there are no other made_at links for these products on today's date (2026-12-10)\nsql2 = \"\"\"\nSELECT DISTINCT m.product_id, s.duns, s.name, m.setid, m.version\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = \"\"\"\nSELECT id, duns, name, masked\nFROM registrant\nWHERE id IN ('R918601238','R650562841')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\n# Also double check there are no other made_at links for these products on today's date (2026-12-10)\nsql2 = \"\"\"\nSELECT DISTINCT m.product_id, s.duns, s.name, m.setid, m.version\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = \"\"\"\nSELECT id, duns, name, masked\nFROM registrant\nWHERE id IN ('R918601238','R650562841')\n\"\"\"\nprint(duckdb.sql(sql).df().to_string())\n\n# Also double check there are no other made_at links for these products on today's date (2026-12-10)\nsql2 = \"\"\"\nSELECT DISTINCT m.product_id, s.duns, s.name, m.setid, m.version\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('42023-295','43598-413')\n  AND '2026-12-10' >= m.from_date AND '2026-12-10' < m.to_date\n\"\"\"\nprint(duckdb.sql(sql2).df().to_string())"
+    },
+    "rows": [
+     "           id       duns                              name  masked\n0  R650562841  650562841  Dr. Reddy's Laboratories Limited   False\n1  R918601238  918601238              GLAND PHARMA LIMITED   False\n  product_id       duns                                name                                 setid  version\n0  43598-413  675487682  Dr.Reddy's Laboratories Ltd-FTO 11  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15\n1  43598-413  918601238                GLAND PHARMA LIMITED  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15\n2  42023-295  858971074                GLAND PHARMA LIMITED  c1d47001-5e0f-46a3-b220-53f46b4fd6ac        2\n3  43598-413  650446243   Dr.Reddy's Laboratories Ltd-FTO 7  7e9a1b82-f2ba-b2a4-619c-bea7768263e1       15\n"
+    ],
+    "rows_sha256": "35d577609f267e18b1580f9df858e525116efd103f584e9b4444b1870aa9cd08"
+   },
+   "ms": 16.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI have all the evidence needed. Let me apply the verdict rules:\n\n**Today (2026-12-10):**\n\n**Product A (42023-295, Par Health) \u2014 current label (v2, in force 2025-11-17 \u2192 now):**\n- Factory: site S858971074, DUNS 858971074 (GLAND PHARMA LIMITED, IND), registrant R918601238 (GLAND PHARMA LIMITED)\n\n**Candidate B (43598-413, Dr.Reddy's) \u2014 current label (v15, in force 2025-07-23 \u2192 now):**\n- Factories: DUNS 650446243 (FTO 7), 675487682 (FTO 11), 918601238 (GLAND PHARMA LIMITED) \u2014 all registrant R650562841 except site 918601238, which is registered by R918601238 (GLAND PHARMA LIMITED)\n\n**Verdict in order:**\n1. UNKNOWN? No \u2014 both current labels name factories.\n2. SAME_PLANT? No \u2014 858971074 is not among B's factories (B's GLAND PHARMA site has a different DUNS, 918601238).\n3. SAME_REGISTRANT? **Yes** \u2014 A's factory (858971074) and B's factory (918601238) both have registrant R918601238 (GLAND PHARMA LIMITED).\n\nSo Dr.Reddy's product is **not** an independent backup: it shares a factory registrant (GLAND PHARMA LIMITED) with Par Health's product.\n\n",
+   "usage": {
+    "input_tokens": 4502,
+    "output_tokens": 1532,
+    "reasoning_tokens_in_output": 794,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.66,
+   "calls": [
+    {
+     "id": "b6475fd70",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No, 43598-413 (Dr.Reddy's) is not an independent backup today. Verdict: SAME_REGISTRANT \u2014 42023-295's only named factory (858971074, GLAND PHARMA LIMITED) and 43598-413's GLAND PHARMA factory (918601238) share registrant GLAND PHARMA LIMITED (R918601238/DUNS 918601238); no factory itself is shared.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "42023-295",
+       "43598-413",
+       "858971074",
+       "918601238",
+       "650446243",
+       "675487682"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No, 43598-413 (Dr.Reddy's) is not an independent backup today. Verdict: SAME_REGISTRANT \u2014 42023-295's only named factory (858971074, GLAND PHARMA LIMITED) and 43598-413's GLAND PHARMA factory (918601238) share registrant GLAND PHARMA LIMITED (R918601238/DUNS 918601238); no factory itself is shared.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "42023-295",
+   "43598-413",
+   "858971074",
+   "918601238",
+   "650446243",
+   "675487682"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9937,
+  "output_tokens": 3073,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-B03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.45,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.014416399999999998,
+ "score": {
+  "qid": "v2-B03",
+  "pattern": "B_backup_verdict",
+  "cluster": "DAPTOMYCIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9937,
+  "output_tokens": 3073,
+  "cost_usd": 0.014416399999999998,
+  "wall_s": 12.45
+ }
+}

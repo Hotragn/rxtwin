@@ -1,0 +1,3349 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 35369-0502 (Shandong Anxin Pharmaceutical Co., Ltd.). Today, name the nearest independent source for 35369-0502. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:24:10+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2472,
+    "output_tokens": 743,
+    "reasoning_tokens_in_output": 574,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.61,
+   "calls": [
+    {
+     "id": "a92bba692",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '35369-0502'})-[:IS]->(d:Drug)\nRETURN l.name AS labeler, l.duns AS labeler_duns, p.name AS product_name, p.generic AS generic, p.setid AS setid, p.route AS route, p.dosage_form AS form, p.marketing_category AS mcat, d.id AS drug_id, d.short AS drug_short, d.shortage_status AS shortage"
+     }
+    },
+    {
+     "id": "7479a9f76",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '35369-0502'})-[:IS]->(d:Drug)\nRETURN l.name AS labeler, l.duns AS labeler_duns, p.name AS product_name, p.generic AS generic, p.setid AS setid, p.route AS route, p.dosage_form AS form, p.marketing_category AS mcat, d.id AS drug_id, d.short AS drug_short, d.shortage_status AS shortage"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '35369-0502'})-[:IS]->(d:Drug)\nRETURN l.name AS labeler, l.duns AS labeler_duns, p.name AS product_name, p.generic AS generic, p.setid AS setid, p.route AS route, p.dosage_form AS form, p.marketing_category AS mcat, d.id AS drug_id, d.short AS drug_short, d.shortage_status AS shortage",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "labeler",
+     "labeler_duns",
+     "product_name",
+     "generic",
+     "setid",
+     "route",
+     "form",
+     "mcat",
+     "drug_id",
+     "drug_short",
+     "shortage"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "labeler_duns": "554518058",
+      "product_name": "Piperacillin and Tazobactam",
+      "generic": "PIPERACILLIN and TAZOBACTAM",
+      "setid": "420196a5-f62d-473f-84d8-d7fc3f31c3d3",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "mcat": "ANDA",
+      "drug_id": "PIPERACILLIN + TAZOBACTAM|INJ",
+      "drug_short": false,
+      "shortage": "To Be Discontinued"
+     }
+    ],
+    "rows_sha256": "2cb237bf4b2e10b17c593ffedd0d6847732bd683e207c206a7d1376ce441ff89"
+   },
+   "ms": 33.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 519.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4008,
+    "output_tokens": 1530,
+    "reasoning_tokens_in_output": 1075,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.27,
+   "calls": [
+    {
+     "id": "353baaca6",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'35369-0502'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site, s.duns AS s_duns, s.name AS site_name, s.country AS country,\n       m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, m.ops AS ops,\n       r.id AS r_id, r.duns AS r_duns, r.name AS r_name, r.masked AS masked"
+     }
+    },
+    {
+     "id": "3a4c37197",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (p)-[o:OTHER_OP]->(s2:Site)\nWHERE o.from <= date('2026-12-10') AND date('2026-12-10') < o.to\nRETURN p.id AS ndc, l.name AS labeler, l.duns AS l_duns, p.name AS pname, p.dosage_form AS form, p.route AS route,\n       collect(DISTINCT s.id) AS factories, collect(DISTINCT s2.id) AS other_sites\nORDER BY ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'35369-0502'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site, s.duns AS s_duns, s.name AS site_name, s.country AS country,\n       m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, m.ops AS ops,\n       r.id AS r_id, r.duns AS r_duns, r.name AS r_name, r.masked AS masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'35369-0502'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN s.id AS site, s.duns AS s_duns, s.name AS site_name, s.country AS country,\n       m.setid AS setid, m.version AS version, m.from AS from, m.to AS to, m.ops AS ops,\n       r.id AS r_id, r.duns AS r_duns, r.name AS r_name, r.masked AS masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "s_duns",
+     "site_name",
+     "country",
+     "setid",
+     "version",
+     "from",
+     "to",
+     "ops",
+     "r_id",
+     "r_duns",
+     "r_name",
+     "masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site": "S554518058",
+      "s_duns": "554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "setid": "420196a5-f62d-473f-84d8-d7fc3f31c3d3",
+      "version": 10,
+      "from": "2024-10-21",
+      "to": "9999-12-31",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack"
+      ],
+      "r_id": "R554518058",
+      "r_duns": "554518058",
+      "r_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "masked": false
+     }
+    ],
+    "rows_sha256": "69eeca982160c5b7a3649c2c8517cf7d09987c6390d3b4a7af075d0ad03865ca"
+   },
+   "ms": 11.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (p)-[o:OTHER_OP]->(s2:Site)\nWHERE o.from <= date('2026-12-10') AND date('2026-12-10') < o.to\nRETURN p.id AS ndc, l.name AS labeler, l.duns AS l_duns, p.name AS pname, p.dosage_form AS form, p.route AS route,\n       collect(DISTINCT s.id) AS factories, collect(DISTINCT s2.id) AS other_sites\nORDER BY ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nOPTIONAL MATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (p)-[o:OTHER_OP]->(s2:Site)\nWHERE o.from <= date('2026-12-10') AND date('2026-12-10') < o.to\nRETURN p.id AS ndc, l.name AS labeler, l.duns AS l_duns, p.name AS pname, p.dosage_form AS form, p.route AS route,\n       collect(DISTINCT s.id) AS factories, collect(DISTINCT s2.id) AS other_sites\nORDER BY ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "labeler",
+     "l_duns",
+     "pname",
+     "form",
+     "route",
+     "factories",
+     "other_sites"
+    ],
+    "row_count": 72,
+    "rows": [
+     {
+      "ndc": "0206-8860",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "l_duns": "113008515",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": [
+       "S687831958"
+      ]
+     },
+     {
+      "ndc": "0206-8861",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "l_duns": "113008515",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": [
+       "S687831958"
+      ]
+     },
+     {
+      "ndc": "0206-8862",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "l_duns": "113008515",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": [
+       "S687831958"
+      ]
+     },
+     {
+      "ndc": "0264-3446",
+      "labeler": "B. Braun Medical Inc.",
+      "l_duns": "002397347",
+      "pname": "Piperacillin and Tazobactam and Sodium Chloride",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0264-3448",
+      "labeler": "B. Braun Medical Inc.",
+      "l_duns": "002397347",
+      "pname": "Piperacillin and Tazobactam and Sodium Chloride",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0264-3450",
+      "labeler": "B. Braun Medical Inc.",
+      "l_duns": "002397347",
+      "pname": "Piperacillin and Tazobactam and Sodium Chloride",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0338-9632",
+      "labeler": "Baxter Healthcare Corporation",
+      "l_duns": "005083209",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "0338-9636",
+      "labeler": "Baxter Healthcare Corporation",
+      "l_duns": "005083209",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "0338-9638",
+      "labeler": "Baxter Healthcare Corporation",
+      "l_duns": "005083209",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S194684502"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "0409-2999",
+      "labeler": "Hospira, Inc.",
+      "l_duns": "141588017",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0409-3383",
+      "labeler": "Hospira, Inc.",
+      "l_duns": "141588017",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0409-3385",
+      "labeler": "Hospira, Inc.",
+      "l_duns": "141588017",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0409-3390",
+      "labeler": "Hospira, Inc.",
+      "l_duns": "141588017",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0781-3110",
+      "labeler": "Sandoz Inc",
+      "l_duns": "005387188",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0781-3113",
+      "labeler": "Sandoz Inc",
+      "l_duns": "005387188",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0781-3114",
+      "labeler": "Sandoz Inc",
+      "l_duns": "005387188",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "0781-3117",
+      "labeler": "Sandoz Inc",
+      "l_duns": "005387188",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": [
+       "S554518058"
+      ]
+     },
+     {
+      "ndc": "0781-3180",
+      "labeler": "Sandoz Inc",
+      "l_duns": "005387188",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "PARENTERAL"
+      ],
+      "factories": [],
+      "other_sites": [
+       "S554518058"
+      ]
+     },
+     {
+      "ndc": "25021-181",
+      "labeler": "Sagent Pharmaceuticals",
+      "l_duns": "080579617",
+      "pname": "Piperacillin, Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "35369-0501",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "l_duns": "554518058",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "35369-0503",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "l_duns": "554518058",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "35369-0504",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "l_duns": "554518058",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "44567-801",
+      "labeler": "WG Critical Care, LLC",
+      "l_duns": "829274633",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "44567-802",
+      "labeler": "WG Critical Care, LLC",
+      "l_duns": "829274633",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "44567-803",
+      "labeler": "WG Critical Care, LLC",
+      "l_duns": "829274633",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "44567-804",
+      "labeler": "WG Critical Care, LLC",
+      "l_duns": "829274633",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S432432581"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "l_duns": "968961354",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S918917683",
+       "S650921856"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "l_duns": "968961354",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S918917683",
+       "S650921856"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "l_duns": "968961354",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S918917683",
+       "S650921856"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "55150-473",
+      "labeler": "Eugia US LLC",
+      "l_duns": "968961354",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650921856"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "55150-474",
+      "labeler": "Eugia US LLC",
+      "l_duns": "968961354",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650921856"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "60505-6156",
+      "labeler": "Apotex Corp.",
+      "l_duns": "845263701",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "60505-6157",
+      "labeler": "Apotex Corp.",
+      "l_duns": "845263701",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "60505-6159",
+      "labeler": "Apotex Corp.",
+      "l_duns": "845263701",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "60505-6262",
+      "labeler": "Apotex Corp.",
+      "l_duns": "845263701",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-300",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S432432581"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-304",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S432432581"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-309",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S432432581"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-320",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S432432581"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-981",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S338690598"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-982",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S338690598"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "63323-983",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "608775388",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S338690598"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "65219-256",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "013547657",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "65219-259",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "013547657",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "65219-434",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "013547657",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "65219-436",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "l_duns": "013547657",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "68001-506",
+      "labeler": "BluePoint Laboratories",
+      "l_duns": "985523874",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "68001-507",
+      "labeler": "BluePoint Laboratories",
+      "l_duns": "985523874",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "68001-508",
+      "labeler": "BluePoint Laboratories",
+      "l_duns": "985523874",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S554518058"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "71357-019",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "l_duns": "119319487",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "71357-020",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "l_duns": "119319487",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "71357-021",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "l_duns": "119319487",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "71357-022",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "l_duns": "119319487",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "71357-023",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "l_duns": "119319487",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S438137085"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "72485-403",
+      "labeler": "Armas Pharmaceuticals Inc.",
+      "l_duns": "098405973",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "72485-404",
+      "labeler": "Armas Pharmaceuticals Inc.",
+      "l_duns": "098405973",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "72572-414",
+      "labeler": "Civica, Inc.",
+      "l_duns": "081373942",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650391548"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "72572-418",
+      "labeler": "Civica, Inc.",
+      "l_duns": "081373942",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": [
+       "S650391548"
+      ]
+     },
+     {
+      "ndc": "72572-573",
+      "labeler": "Civica, Inc.",
+      "l_duns": "081373942",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "72572-574",
+      "labeler": "Civica, Inc.",
+      "l_duns": "081373942",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "81284-151",
+      "labeler": "Provepharm Inc.",
+      "l_duns": "086861066",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "81284-152",
+      "labeler": "Provepharm Inc.",
+      "l_duns": "086861066",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "81284-153",
+      "labeler": "Provepharm Inc.",
+      "l_duns": "086861066",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "81284-154",
+      "labeler": "Provepharm Inc.",
+      "l_duns": "086861066",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "81284-155",
+      "labeler": "Provepharm Inc.",
+      "l_duns": "086861066",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "83270-301",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "l_duns": "867530307",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650391548"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "83270-302",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "l_duns": "867530307",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650391548"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "83270-303",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "l_duns": "867530307",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [
+       "S650391548"
+      ],
+      "other_sites": []
+     },
+     {
+      "ndc": "83634-104",
+      "labeler": "Avenacy, Inc.",
+      "l_duns": "119060628",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "83634-105",
+      "labeler": "Avenacy, Inc.",
+      "l_duns": "119060628",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "83634-106",
+      "labeler": "Avenacy, Inc.",
+      "l_duns": "119060628",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     },
+     {
+      "ndc": "83634-112",
+      "labeler": "Avenacy, Inc.",
+      "l_duns": "119060628",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "factories": [],
+      "other_sites": []
+     }
+    ],
+    "rows_sha256": "6db8e8e5622eef489172c3081326d0eae37288984d2bb334d05e2e9da6612885"
+   },
+   "ms": 8.1,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7057,
+    "output_tokens": 1564,
+    "reasoning_tokens_in_output": 1232,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.42,
+   "calls": [
+    {
+     "id": "ab9abd361",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS ndc, l.name AS labeler, p.name AS pname, p.dosage_form AS form,\n       s.id AS site, s.name AS site_name, s.country AS country, r.name AS rname, r.duns AS rduns\nORDER BY ndc, site"
+     }
+    },
+    {
+     "id": "3cecab567",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event)\nWHERE e.date IS NULL OR e.date <= date('2026-12-10')\nOPTIONAL MATCH (e)-[h:HIT]->(s:Site)\nRETURN e.id AS eid, e.name AS ename, e.date AS edate, collect(DISTINCT s.id) AS hit_sites,\n       count(DISTINCT s) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS ndc, l.name AS labeler, p.name AS pname, p.dosage_form AS form,\n       s.id AS site, s.name AS site_name, s.country AS country, r.name AS rname, r.duns AS rduns\nORDER BY ndc, site"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nRETURN p.id AS ndc, l.name AS labeler, p.name AS pname, p.dosage_form AS form,\n       s.id AS site, s.name AS site_name, s.country AS country, r.name AS rname, r.duns AS rduns\nORDER BY ndc, site",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "labeler",
+     "pname",
+     "form",
+     "site",
+     "site_name",
+     "country",
+     "rname",
+     "rduns"
+    ],
+    "row_count": 62,
+    "rows": [
+     {
+      "ndc": "0206-8860",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "0206-8861",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "0206-8862",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "pname": "Zosyn in Galaxy Containers",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "0338-9632",
+      "labeler": "Baxter Healthcare Corporation",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "0338-9636",
+      "labeler": "Baxter Healthcare Corporation",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "0338-9638",
+      "labeler": "Baxter Healthcare Corporation",
+      "pname": "Zosyn",
+      "form": "INJECTION, SOLUTION",
+      "site": "S194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209"
+     },
+     {
+      "ndc": "35369-0501",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "35369-0503",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "35369-0504",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "44567-804",
+      "labeler": "WG Critical Care, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092"
+     },
+     {
+      "ndc": "55150-473",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "55150-474",
+      "labeler": "Eugia US LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896"
+     },
+     {
+      "ndc": "60505-6156",
+      "labeler": "Apotex Corp.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "60505-6157",
+      "labeler": "Apotex Corp.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "60505-6159",
+      "labeler": "Apotex Corp.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "60505-6262",
+      "labeler": "Apotex Corp.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "63323-300",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-300",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-304",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-304",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-304",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-309",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-309",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-320",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-320",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581"
+     },
+     {
+      "ndc": "63323-981",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "63323-981",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "63323-982",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "63323-982",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "63323-983",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "63323-983",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025"
+     },
+     {
+      "ndc": "65219-256",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-256",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-256",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-259",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-259",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-434",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "65219-436",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "68001-506",
+      "labeler": "BluePoint Laboratories",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "68001-507",
+      "labeler": "BluePoint Laboratories",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "68001-508",
+      "labeler": "BluePoint Laboratories",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S554518058",
+      "site_name": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058"
+     },
+     {
+      "ndc": "71357-019",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "71357-020",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "71357-021",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "pname": "Piperacillin and Tazobactam",
+      "form": "INJECTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "71357-022",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "71357-023",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "pname": "PIPERACILLIN AND TAZOBACTAM",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "site": "S438137085",
+      "site_name": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085"
+     },
+     {
+      "ndc": "72572-414",
+      "labeler": "Civica, Inc.",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S650391548",
+      "site_name": "Onesource Specialty Private Limited - Beta Lactam Division",
+      "country": "IND",
+      "rname": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "rduns": "867530307"
+     },
+     {
+      "ndc": "83270-301",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S650391548",
+      "site_name": "Onesource Specialty Private Limited - Beta Lactam Division",
+      "country": "IND",
+      "rname": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "rduns": "867530307"
+     },
+     {
+      "ndc": "83270-302",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S650391548",
+      "site_name": "Onesource Specialty Private Limited - Beta Lactam Division",
+      "country": "IND",
+      "rname": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "rduns": "867530307"
+     },
+     {
+      "ndc": "83270-303",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "pname": "piperacillin and tazobactam",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "site": "S650391548",
+      "site_name": "Onesource Specialty Private Limited - Beta Lactam Division",
+      "country": "IND",
+      "rname": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "rduns": "867530307"
+     }
+    ],
+    "rows_sha256": "141ab9d92eb06790ada6fb1fde1125a325d17c0d26ff3f976b0f745c4654db22"
+   },
+   "ms": 15.6,
+   "truncated_for_model": true
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event)\nWHERE e.date IS NULL OR e.date <= date('2026-12-10')\nOPTIONAL MATCH (e)-[h:HIT]->(s:Site)\nRETURN e.id AS eid, e.name AS ename, e.date AS edate, collect(DISTINCT s.id) AS hit_sites,\n       count(DISTINCT s) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event)\nWHERE e.date IS NULL OR e.date <= date('2026-12-10')\nOPTIONAL MATCH (e)-[h:HIT]->(s:Site)\nRETURN e.id AS eid, e.name AS ename, e.date AS edate, collect(DISTINCT s.id) AS hit_sites,\n       count(DISTINCT s) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "eid",
+     "ename",
+     "edate",
+     "hit_sites",
+     "n"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "eid": "helene-2024",
+      "ename": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "edate": "2024-09-26",
+      "hit_sites": [
+       "S059140764"
+      ],
+      "n": 1
+     },
+     {
+      "eid": "rocky-mount-2023",
+      "ename": "Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)",
+      "edate": "2023-07-19",
+      "hit_sites": [
+       "S093132819"
+      ],
+      "n": 1
+     }
+    ],
+    "rows_sha256": "3db518c1494785241c0570d739aef248493c4686c065fbf9fd89d4f52ad2eede"
+   },
+   "ms": 4.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nLet me get the full list of candidate products (deduplicated) for the same drug.\n\n",
+   "usage": {
+    "input_tokens": 9662,
+    "output_tokens": 312,
+    "reasoning_tokens_in_output": 59,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.52,
+   "calls": [
+    {
+     "id": "d85eec8cf",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWITH p.id AS ndc, l.name AS labeler, p.dosage_form AS form,\n     collect(DISTINCT s.id) AS sites, collect(DISTINCT r.duns) AS registrants, collect(DISTINCT r.name) AS rnames\nRETURN ndc, labeler, form, sites, registrants, rnames\nORDER BY ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWITH p.id AS ndc, l.name AS labeler, p.dosage_form AS form,\n     collect(DISTINCT s.id) AS sites, collect(DISTINCT r.duns) AS registrants, collect(DISTINCT r.name) AS rnames\nRETURN ndc, labeler, form, sites, registrants, rnames\nORDER BY ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nOPTIONAL MATCH (s)-[:REGISTERED_BY]->(r:Registrant)\nWITH p.id AS ndc, l.name AS labeler, p.dosage_form AS form,\n     collect(DISTINCT s.id) AS sites, collect(DISTINCT r.duns) AS registrants, collect(DISTINCT r.name) AS rnames\nRETURN ndc, labeler, form, sites, registrants, rnames\nORDER BY ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "labeler",
+     "form",
+     "sites",
+     "registrants",
+     "rnames"
+    ],
+    "row_count": 42,
+    "rows": [
+     {
+      "ndc": "0206-8860",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "0206-8861",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "0206-8862",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "0338-9632",
+      "labeler": "Baxter Healthcare Corporation",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "0338-9636",
+      "labeler": "Baxter Healthcare Corporation",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "0338-9638",
+      "labeler": "Baxter Healthcare Corporation",
+      "form": "INJECTION, SOLUTION",
+      "sites": [
+       "S194684502"
+      ],
+      "registrants": [
+       "005083209"
+      ],
+      "rnames": [
+       "Baxter Healthcare Corporation"
+      ]
+     },
+     {
+      "ndc": "35369-0501",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "35369-0503",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "35369-0504",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "44567-804",
+      "labeler": "WG Critical Care, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S432432581"
+      ],
+      "registrants": [
+       "432432581"
+      ],
+      "rnames": [
+       "Istituto Biochimico Italiano Giovanni Lorenzini"
+      ]
+     },
+     {
+      "ndc": "55150-119",
+      "labeler": "Eugia US LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S918917683",
+       "S650921856"
+      ],
+      "registrants": [
+       "650082092",
+       "650804896"
+      ],
+      "rnames": [
+       "Aurobindo Pharma Limited",
+       "EUGIA Pharma Specialities Limited"
+      ]
+     },
+     {
+      "ndc": "55150-120",
+      "labeler": "Eugia US LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S918917683",
+       "S650921856"
+      ],
+      "registrants": [
+       "650082092",
+       "650804896"
+      ],
+      "rnames": [
+       "Aurobindo Pharma Limited",
+       "EUGIA Pharma Specialities Limited"
+      ]
+     },
+     {
+      "ndc": "55150-121",
+      "labeler": "Eugia US LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S918917683",
+       "S650921856"
+      ],
+      "registrants": [
+       "650082092",
+       "650804896"
+      ],
+      "rnames": [
+       "Aurobindo Pharma Limited",
+       "EUGIA Pharma Specialities Limited"
+      ]
+     },
+     {
+      "ndc": "55150-473",
+      "labeler": "Eugia US LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S650921856"
+      ],
+      "registrants": [
+       "650804896"
+      ],
+      "rnames": [
+       "EUGIA Pharma Specialities Limited"
+      ]
+     },
+     {
+      "ndc": "55150-474",
+      "labeler": "Eugia US LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S650921856"
+      ],
+      "registrants": [
+       "650804896"
+      ],
+      "rnames": [
+       "EUGIA Pharma Specialities Limited"
+      ]
+     },
+     {
+      "ndc": "60505-6156",
+      "labeler": "Apotex Corp.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "60505-6157",
+      "labeler": "Apotex Corp.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "60505-6159",
+      "labeler": "Apotex Corp.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "60505-6262",
+      "labeler": "Apotex Corp.",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "63323-300",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S432432581"
+      ],
+      "registrants": [
+       "432432581"
+      ],
+      "rnames": [
+       "Istituto Biochimico Italiano Giovanni Lorenzini"
+      ]
+     },
+     {
+      "ndc": "63323-304",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S432432581"
+      ],
+      "registrants": [
+       "432432581"
+      ],
+      "rnames": [
+       "Istituto Biochimico Italiano Giovanni Lorenzini"
+      ]
+     },
+     {
+      "ndc": "63323-309",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S432432581"
+      ],
+      "registrants": [
+       "432432581"
+      ],
+      "rnames": [
+       "Istituto Biochimico Italiano Giovanni Lorenzini"
+      ]
+     },
+     {
+      "ndc": "63323-320",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S432432581"
+      ],
+      "registrants": [
+       "432432581"
+      ],
+      "rnames": [
+       "Istituto Biochimico Italiano Giovanni Lorenzini"
+      ]
+     },
+     {
+      "ndc": "63323-981",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S338690598"
+      ],
+      "registrants": [
+       "832651025"
+      ],
+      "rnames": [
+       "Haupt Pharma Inc."
+      ]
+     },
+     {
+      "ndc": "63323-982",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S338690598"
+      ],
+      "registrants": [
+       "832651025"
+      ],
+      "rnames": [
+       "Haupt Pharma Inc."
+      ]
+     },
+     {
+      "ndc": "63323-983",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S338690598"
+      ],
+      "registrants": [
+       "832651025"
+      ],
+      "rnames": [
+       "Haupt Pharma Inc."
+      ]
+     },
+     {
+      "ndc": "65219-256",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "65219-259",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "65219-434",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "65219-436",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "68001-506",
+      "labeler": "BluePoint Laboratories",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "68001-507",
+      "labeler": "BluePoint Laboratories",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "68001-508",
+      "labeler": "BluePoint Laboratories",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S554518058"
+      ],
+      "registrants": [
+       "554518058"
+      ],
+      "rnames": [
+       "Shandong Anxin Pharmaceutical Co., Ltd."
+      ]
+     },
+     {
+      "ndc": "71357-019",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "form": "INJECTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "71357-020",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "form": "INJECTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "71357-021",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "form": "INJECTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "71357-022",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "71357-023",
+      "labeler": "MILLA PHARMACEUTICALS INC.",
+      "form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+      "sites": [
+       "S438137085"
+      ],
+      "registrants": [
+       "438137085"
+      ],
+      "rnames": [
+       "Mitim S.r.l."
+      ]
+     },
+     {
+      "ndc": "72572-414",
+      "labeler": "Civica, Inc.",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S650391548"
+      ],
+      "registrants": [
+       "867530307"
+      ],
+      "rnames": [
+       "ONESOURCE SPECIALTY PHARMA LIMITED"
+      ]
+     },
+     {
+      "ndc": "83270-301",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S650391548"
+      ],
+      "registrants": [
+       "867530307"
+      ],
+      "rnames": [
+       "ONESOURCE SPECIALTY PHARMA LIMITED"
+      ]
+     },
+     {
+      "ndc": "83270-302",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S650391548"
+      ],
+      "registrants": [
+       "867530307"
+      ],
+      "rnames": [
+       "ONESOURCE SPECIALTY PHARMA LIMITED"
+      ]
+     },
+     {
+      "ndc": "83270-303",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "form": "INJECTION, POWDER, FOR SOLUTION",
+      "sites": [
+       "S650391548"
+      ],
+      "registrants": [
+       "867530307"
+      ],
+      "rnames": [
+       "ONESOURCE SPECIALTY PHARMA LIMITED"
+      ]
+     }
+    ],
+    "rows_sha256": "168b4e6f44df085999c022d1cae3adc2278fcb07a7244b4091a6fdbb23e0a5f1"
+   },
+   "ms": 22.2,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nLet me get the complete list, aggregated by plant, to avoid truncation:\n\n",
+   "usage": {
+    "input_tokens": 11946,
+    "output_tokens": 234,
+    "reasoning_tokens_in_output": 23,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 21.57,
+   "calls": [
+    {
+     "id": "62853a61f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH s.id AS site, collect(DISTINCT p.id) AS ndcs, count(DISTINCT p.id) AS n, collect(DISTINCT l.name)[..2] AS labelers\nRETURN site, n, ndcs, labelers\nORDER BY site"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH s.id AS site, collect(DISTINCT p.id) AS ndcs, count(DISTINCT p.id) AS n, collect(DISTINCT l.name)[..2] AS labelers\nRETURN site, n, ndcs, labelers\nORDER BY site"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug {id:'PIPERACILLIN + TAZOBACTAM|INJ'})\nWHERE p.id <> '35369-0502'\nMATCH (p)-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH s.id AS site, collect(DISTINCT p.id) AS ndcs, count(DISTINCT p.id) AS n, collect(DISTINCT l.name)[..2] AS labelers\nRETURN site, n, ndcs, labelers\nORDER BY site",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "n",
+     "ndcs",
+     "labelers"
+    ],
+    "row_count": 8,
+    "rows": [
+     {
+      "site": "S194684502",
+      "n": 6,
+      "ndcs": [
+       "0338-9638",
+       "0338-9636",
+       "0338-9632",
+       "0206-8862",
+       "0206-8861",
+       "0206-8860"
+      ],
+      "labelers": [
+       "Baxter Healthcare Corporation",
+       "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc."
+      ]
+     },
+     {
+      "site": "S338690598",
+      "n": 3,
+      "ndcs": [
+       "63323-983",
+       "63323-982",
+       "63323-981"
+      ],
+      "labelers": [
+       "Fresenius Kabi USA, LLC"
+      ]
+     },
+     {
+      "site": "S432432581",
+      "n": 5,
+      "ndcs": [
+       "63323-320",
+       "63323-309",
+       "63323-304",
+       "63323-300",
+       "44567-804"
+      ],
+      "labelers": [
+       "Fresenius Kabi USA, LLC",
+       "WG Critical Care, LLC"
+      ]
+     },
+     {
+      "site": "S438137085",
+      "n": 9,
+      "ndcs": [
+       "71357-023",
+       "71357-022",
+       "71357-021",
+       "71357-020",
+       "71357-019",
+       "65219-436",
+       "65219-434",
+       "65219-259",
+       "65219-256"
+      ],
+      "labelers": [
+       "MILLA PHARMACEUTICALS INC.",
+       "Fresenius Kabi USA, LLC"
+      ]
+     },
+     {
+      "site": "S554518058",
+      "n": 10,
+      "ndcs": [
+       "68001-508",
+       "68001-507",
+       "68001-506",
+       "60505-6262",
+       "60505-6159",
+       "60505-6157",
+       "60505-6156",
+       "35369-0504",
+       "35369-0503",
+       "35369-0501"
+      ],
+      "labelers": [
+       "BluePoint Laboratories",
+       "Apotex Corp."
+      ]
+     },
+     {
+      "site": "S650391548",
+      "n": 4,
+      "ndcs": [
+       "83270-303",
+       "83270-302",
+       "83270-301",
+       "72572-414"
+      ],
+      "labelers": [
+       "ONESOURCE SPECIALTY PHARMA LIMITED",
+       "Civica, Inc."
+      ]
+     },
+     {
+      "site": "S650921856",
+      "n": 5,
+      "ndcs": [
+       "55150-474",
+       "55150-473",
+       "55150-121",
+       "55150-120",
+       "55150-119"
+      ],
+      "labelers": [
+       "Eugia US LLC"
+      ]
+     },
+     {
+      "site": "S918917683",
+      "n": 3,
+      "ndcs": [
+       "55150-121",
+       "55150-120",
+       "55150-119"
+      ],
+      "labelers": [
+       "Eugia US LLC"
+      ]
+     }
+    ],
+    "rows_sha256": "ff278c972ab12d8bacd35a8757072acf2e8fb821aedb05a1d0d03580a55a3ed7"
+   },
+   "ms": 24.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nI've established that product 35369-0502 is manufactured at Shandong Anxin Pharmaceutical in China. Now I'll check the registrants of candidate plants and review the Source nodes.\n\n",
+   "usage": {
+    "input_tokens": 13302,
+    "output_tokens": 6336,
+    "reasoning_tokens_in_output": 5925,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 14.02,
+   "calls": [
+    {
+     "id": "b0c1b6c4a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id:'35369-0502'})\nWITH [p.id] AS pids, [S554518058.id] AS pfact, [r.duns] AS preg\nRETURN pfact, preg\n// placeholder - not used"
+     }
+    },
+    {
+     "id": "ca2ba3b28",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.id IN ['S194684502','S338690598','S432432581','S438137085','S554518058','S650391548','S650921856','S918917683']\nRETURN s.id AS site, s.name AS sname, s.country AS country, r.name AS rname, r.duns AS rduns, r.masked AS masked\nORDER BY site"
+     }
+    },
+    {
+     "id": "2e4e27988",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (so:Source)\nOPTIONAL MATCH (so)-[:ABOUT]->(t)\nRETURN so.id AS id, so.title AS title, so.date AS date, so.publisher AS publisher, so.quote AS quote, so.url AS url,\n       CASE WHEN t IS NULL THEN null ELSE t.id END AS target\nORDER BY id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id:'35369-0502'})\nWITH [p.id] AS pids, [S554518058.id] AS pfact, [r.duns] AS preg\nRETURN pfact, preg\n// placeholder - not used"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id:'35369-0502'})\nWITH [p.id] AS pids, [S554518058.id] AS pfact, [r.duns] AS preg\nRETURN pfact, preg\n// placeholder - not used",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'S554518058' not defined",
+    "rows": []
+   },
+   "ms": 0.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.id IN ['S194684502','S338690598','S432432581','S438137085','S554518058','S650391548','S650921856','S918917683']\nRETURN s.id AS site, s.name AS sname, s.country AS country, r.name AS rname, r.duns AS rduns, r.masked AS masked\nORDER BY site"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(r:Registrant)\nWHERE s.id IN ['S194684502','S338690598','S432432581','S438137085','S554518058','S650391548','S650921856','S918917683']\nRETURN s.id AS site, s.name AS sname, s.country AS country, r.name AS rname, r.duns AS rduns, r.masked AS masked\nORDER BY site",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site",
+     "sname",
+     "country",
+     "rname",
+     "rduns",
+     "masked"
+    ],
+    "row_count": 8,
+    "rows": [
+     {
+      "site": "S194684502",
+      "sname": "Baxter Healthcare Corporation",
+      "country": "USA",
+      "rname": "Baxter Healthcare Corporation",
+      "rduns": "005083209",
+      "masked": false
+     },
+     {
+      "site": "S338690598",
+      "sname": "Haupt Pharma Latina S.r.l.",
+      "country": "ITA",
+      "rname": "Haupt Pharma Inc.",
+      "rduns": "832651025",
+      "masked": false
+     },
+     {
+      "site": "S432432581",
+      "sname": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "country": "ITA",
+      "rname": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "rduns": "432432581",
+      "masked": false
+     },
+     {
+      "site": "S438137085",
+      "sname": "Mitim s.r.l",
+      "country": "ITA",
+      "rname": "Mitim S.r.l.",
+      "rduns": "438137085",
+      "masked": false
+     },
+     {
+      "site": "S554518058",
+      "sname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "country": "CHN",
+      "rname": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "rduns": "554518058",
+      "masked": false
+     },
+     {
+      "site": "S650391548",
+      "sname": "Onesource Specialty Private Limited - Beta Lactam Division",
+      "country": "IND",
+      "rname": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "rduns": "867530307",
+      "masked": false
+     },
+     {
+      "site": "S650921856",
+      "sname": "EUGIA SEZ PRIVATE LIMITED",
+      "country": "IND",
+      "rname": "EUGIA Pharma Specialities Limited",
+      "rduns": "650804896",
+      "masked": false
+     },
+     {
+      "site": "S918917683",
+      "sname": "Aurobindo Pharma Limited",
+      "country": "IND",
+      "rname": "Aurobindo Pharma Limited",
+      "rduns": "650082092",
+      "masked": false
+     }
+    ],
+    "rows_sha256": "daac3eab3d20ae0ab580f2503c19a9cba2919d65c875337f8b01f402776d3224"
+   },
+   "ms": 6.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (so:Source)\nOPTIONAL MATCH (so)-[:ABOUT]->(t)\nRETURN so.id AS id, so.title AS title, so.date AS date, so.publisher AS publisher, so.quote AS quote, so.url AS url,\n       CASE WHEN t IS NULL THEN null ELSE t.id END AS target\nORDER BY id"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI have the evidence I need. Let me summarize what I found:\n\n**Product P = 35369-0502** (Shandong Anxin Pharmaceutical Co., Ltd., piperacillin and tazobactam, IV, INJECTION, POWDER, FOR SOLUTION, ANDA, shortage status \"To Be Discontinued\"):\n- Factory in force today (2026-12-10): **S554518058** (Shandong Anxin Pharmaceutical Co., Ltd., DUNS 554518058, China), registered by **Shandong Anxin Pharmaceutical Co., Ltd.** (DUNS 554518058).\n- Events on record (Helene 2024, Rocky Mount 2023) hit S059140764 and S093132819 \u2014 neither is relevant.\n\n**Same-drug (PIPERACILLIN + TAZOBACTAM|INJ) products with a named factory in force today**, grouped by plant:\n- S194684502 (Baxter, USA) \u2192 0206-8860/61/62, 0338-9632/36/38 \u2014 independent (different plant, different registrant)\n- S338690598 (Haupt Pharma Latina, ITA) \u2192 63323-981/982/983 \u2014 independent\n- S432432581 (IBI Giovanni Lorenzini, ITA) \u2192 **44567-804** (WG Critical Care) and 63323-300/304/309/320 \u2014 independent\n- S438137085 (Mitim, ITA) \u2192 65219-*, 71357-* \u2014 independent\n- S554518058 (Shandong Anxin, CHN \u2014 P's own plant) \u2192 35369-0501/0503/0504, 60505-* \u2014 **not independent** (P's factory / its registrant)\n- S650391548 (Onesource, IND) \u2192 72572-414, 83270-* \u2014 independent\n- S650921856 / S918917683 (EUGIA SEZ, Aurobindo, IND) \u2192 55150-* \u2014 independent\n\nAmong the independent same-drug sources, the one closest to P (same therapeutic class/hop 0, identical generic, IV, identical dosage form \"INJECTION, POWDER, FOR SOLUTION\" whereas the others are reconstituted solutions or lyophilized forms) is **44567-804** \u2014 WG Critical Care, LLC's piperacillin and tazobactam. Its only named factory (S432432581, IBI Giovanni Lorenzini SpA, Italy, registrant 432432581) is not P's factory, not a site hit by any event, and not registered by Shandong Anxin.\n\n",
+   "usage": {
+    "input_tokens": 14696,
+    "output_tokens": 7344,
+    "reasoning_tokens_in_output": 6269,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.58,
+   "calls": [
+    {
+     "id": "01b6a3791",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 35369-0502 today is 44567-804 (WG Critical Care, LLC piperacillin and tazobactam, injection powder for solution, IV). Its label names only one factory, Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581, Italy), which is not a factory of 35369-0502 (Shandong Anxin, DUNS 554518058, China), is not a site hit by any event, and its registrant differs from Shandong Anxin's \u2014 and it is the same-drug, same-dosage-form option nearer to 35369-0502 than the solution or lyophilized-powder sources.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "44567-804"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "35369-0502",
+       "44567-804",
+       "554518058",
+       "432432581"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 35369-0502 today is 44567-804 (WG Critical Care, LLC piperacillin and tazobactam, injection powder for solution, IV). Its label names only one factory, Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581, Italy), which is not a factory of 35369-0502 (Shandong Anxin, DUNS 554518058, China), is not a site hit by any event, and its registrant differs from Shandong Anxin's \u2014 and it is the same-drug, same-dosage-form option nearer to 35369-0502 than the solution or lyophilized-powder sources.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "44567-804"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "35369-0502",
+   "44567-804",
+   "554518058",
+   "432432581"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 63143,
+  "output_tokens": 18063,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 1,
+ "qid": "v2-N03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 66.65,
+ "backoff_wait_s": 52.0,
+ "cost_usd": 0.08942544000000001,
+ "score": {
+  "qid": "v2-N03",
+  "pattern": "N_nearest_independent",
+  "cluster": "PIPERACILLIN + TAZOBACTAM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 3,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "input_tokens": 63143,
+  "output_tokens": 18063,
+  "cost_usd": 0.08942544000000001,
+  "wall_s": 66.65
+ }
+}

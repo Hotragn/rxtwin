@@ -1,0 +1,264 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 415483299 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:39:20+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 786,
+    "reasoning_tokens_in_output": 672,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.65,
+   "calls": [
+    {
+     "id": "554b5eaa0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, p.name AS product_name ORDER BY ndc;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, p.name AS product_name ORDER BY ndc;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, p.name AS product_name ORDER BY ndc;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "product_name"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "ndc": "69448-015",
+      "product_name": "HERCESSI"
+     },
+     {
+      "ndc": "69448-016",
+      "product_name": "HERCESSI"
+     },
+     {
+      "ndc": "78206-193",
+      "product_name": "BILDYOS"
+     },
+     {
+      "ndc": "78206-195",
+      "product_name": "Bilprevda"
+     }
+    ],
+    "rows_sha256": "7f6d6c6b688a6cb08ff641bd57ad0df06ab86c6a4ae254fbe8d08467c07ddc80",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 14.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2965,
+    "output_tokens": 320,
+    "reasoning_tokens_in_output": 185,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.4,
+   "calls": [
+    {
+     "id": "e7e4542ca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nRETURN s.name AS site_name, s.country AS country, count(*) AS total_links,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS current_links\nORDER BY s.name;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nRETURN s.name AS site_name, s.country AS country, count(*) AS total_links,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS current_links\nORDER BY s.name;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '415483299'})\nRETURN s.name AS site_name, s.country AS country, count(*) AS total_links,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS current_links\nORDER BY s.name;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_name",
+     "country",
+     "total_links",
+     "current_links"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_name": "Shanghai Henlius Biologics Co., Ltd.",
+      "country": "CHN",
+      "total_links": 4,
+      "current_links": 4
+     }
+    ],
+    "rows_sha256": "38d474eccfde5934d19c49630aa9ad41d281f1b381106c8a064b0171cb38420c",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 10.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe site with DUNS 415483299 is Shanghai Henlius Biologics Co., Ltd. (CHN), and all 4 of its MADE_AT links are from the product's currently effective label (as of today, 2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 3488,
+    "output_tokens": 501,
+    "reasoning_tokens_in_output": 166,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.53,
+   "calls": [
+    {
+     "id": "cd082274e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Four products' current labels name the plant with DUNS 415483299 (Shanghai Henlius Biologics Co., Ltd., China) as a factory: HERCESSI (69448-015, 69448-016), BILDYOS (78206-193), and Bilprevda (78206-195).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "69448-015",
+       "69448-016",
+       "78206-193",
+       "78206-195"
+      ],
+      "count": 4,
+      "cited_keys": [
+       "69448-015",
+       "69448-016",
+       "78206-193",
+       "78206-195"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Four products' current labels name the plant with DUNS 415483299 (Shanghai Henlius Biologics Co., Ltd., China) as a factory: HERCESSI (69448-015, 69448-016), BILDYOS (78206-193), and Bilprevda (78206-195).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "69448-015",
+   "69448-016",
+   "78206-193",
+   "78206-195"
+  ],
+  "count": 4,
+  "cited_keys": [
+   "69448-015",
+   "69448-016",
+   "78206-193",
+   "78206-195"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8886,
+  "output_tokens": 1607,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-P03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.6,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01119157,
+ "score": {
+  "qid": "v2-P03",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S415483299",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8886,
+  "output_tokens": 1607,
+  "cost_usd": 0.01119157,
+  "wall_s": 9.6
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 67457-864 (Mylan Institutional LLC). Would product 63323-318 (Fresenius Kabi USA, LLC) be an independent backup on 2023-07-19? Give the backup verdict for current product 67457-864 and candidate 63323-318 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:27:33+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1921,
+    "output_tokens": 1503,
+    "reasoning_tokens_in_output": 1308,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.27,
+   "calls": [
+    {
+     "id": "b8b75bae9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('67457-864','63323-318')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    },
+    {
+     "id": "7741b63ff",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nd = duckdb.sql(\"SELECT * FROM drug\").df()\nprint(d[['id','name','short','shortage_status','shortage_snapshot']].head(50).to_string())\nprint(len(d))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('67457-864','63323-318')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, l.name AS labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('67457-864','63323-318')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "          id                       name                    generic          route          dosage_form                  labeler          drug_id\n0  63323-318                Granisetron  GRANISETRON HYDROCHLORIDE  [INTRAVENOUS]  INJECTION, SOLUTION  Fresenius Kabi USA, LLC  GRANISETRON|INJ\n1  67457-864  Granisetron Hydrochloride  Granisetron Hydrochloride  [INTRAVENOUS]  INJECTION, SOLUTION  Mylan Institutional LLC  GRANISETRON|INJ\n"
+    ],
+    "rows_sha256": "5100b955b44c3e7d51b7a13b5e280cfa103fa32d485693a1a69526618193e25e"
+   },
+   "ms": 14.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nd = duckdb.sql(\"SELECT * FROM drug\").df()\nprint(d[['id','name','short','shortage_status','shortage_snapshot']].head(50).to_string())\nprint(len(d))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nd = duckdb.sql(\"SELECT * FROM drug\").df()\nprint(d[['id','name','short','shortage_status','shortage_snapshot']].head(50).to_string())\nprint(len(d))"
+    },
+    "rows": [
+     "                                                                                                                                                                                                                                                                                                                                                  id                                                                                                                                                                                                                                                                                                                                          name  short     shortage_status shortage_snapshot\n0                                                                                                                                                                                                                                                  1 2 DIPALMITOYL SN GLYCERO 3 PHOSPHO + DISTEAROYLPHOSPHATIDYLCHOLINE DL + SULFUR HEXAFLUORIDE|INJ                                                                                                                                                                                                                                                 1 2 DIPALMITOYL SN GLYCERO 3 PHOSPHO + DISTEAROYLPHOSPHATIDYLCHOLINE DL + SULFUR HEXAFLUORIDE  False                            2026-12-09\n1                                                                                                                                                                                                                                                                                                                                  68GA DOTATATE|INJ                                                                                                                                                                                                                                                                                                                                 68GA DOTATATE  False                            2026-12-09\n2                                                                                                                                                                                                                                                                                                                                  ABALOPARATIDE|INJ                                                                                                                                                                                                                                                                                                                                 ABALOPARATIDE  False                            2026-12-09\n3                                                                                                                                                                                                                                                                                                                                      ABATACEPT|INJ                                                                                                                                                                                                                                                                                                                                     ABATACEPT  False                            2026-12-09\n4                                                                                                                                                                                                                                                                                                                      ACETAMINOPHEN + IBUPROFEN|INJ                                                                                                                                                                                                                                                                                                                     ACETAMINOPHEN + IBUPROFEN  False                            2026-12-09\n5                                                                                                                                                                                                                                                                                                                                  ACETAMINOPHEN|INJ                                                                                                                                                                                                                                                                                                                                 ACETAMINOPHEN  False                            2026-12-09\n6                                                                                                                                                                                                                                                                                                                                  ACETAZOLAMIDE|INJ                                                                                                                                                                                                                                                                                                                                 ACETAZOLAMIDE  False                            2026-12-09\n7                                                                                                                                                                                                                                                                                                                             ACETIC ACID|IRRIGATION                                                                                                                                                                                                                                                                                                                                   ACETIC ACID  False                            2026-12-09\n8                                                                                         ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + TAURINE + THREONINE + TRYPTOPHAN + TYROSINE + VALINE|INJ                                                                                        ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + TAURINE + THREONINE + TRYPTOPHAN + TYROSINE + VALINE   True             Current        2026-12-09\n9                                                                                                                         ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + THREONINE + TRYPTOPHAN + VALINE|INJ                                                                                                                        ACETYL L TYROSINE + ALANINE + ARGININE + ASPARTIC ACID + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + THREONINE + TRYPTOPHAN + VALINE   True             Current        2026-12-09\n10                                                                                                                                                                                                                                                                                                                                ACETYLCYSTEINE|INJ                                                                                                                                                                                                                                                                                                                                ACETYLCYSTEINE  False                            2026-12-09\n11                                                                                                                                                                                                                                                                                                                                     ACYCLOVIR|INJ                                                                                                                                                                                                                                                                                                                                     ACYCLOVIR  False                            2026-12-09\n12                                                                                                                                                                                                                                                                                                                               ADALIMUMAB AACF|INJ                                                                                                                                                                                                                                                                                                                               ADALIMUMAB AACF  False                            2026-12-09\n13                                                                                                                                                                                                                                                                                                                               ADALIMUMAB RYVK|INJ                                                                                                                                                                                                                                                                                                                               ADALIMUMAB RYVK  False                            2026-12-09\n14                                                                                                                                                                                                                                                                                                                                    ADALIMUMAB|INJ                                                                                                                                                                                                                                                                                                                                    ADALIMUMAB  False  To Be Discontinued        2026-12-09\n15                                                                                                                                                                                                                                                               ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CHLORIDE + SODIUM CITRATE|INJ                                                                                                                                                                                                                                                               ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CHLORIDE + SODIUM CITRATE  False                            2026-12-09\n16                                                                                                                                                                                                                                                                                 ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CITRATE|INJ                                                                                                                                                                                                                                                                                 ADENINE + CITRIC ACID + DEXTROSE + MONOBASIC + SODIUM CITRATE  False                            2026-12-09\n17                                                                                                                                                                                                                                                                                                                            ADENINE + DEXTROSE|INJ                                                                                                                                                                                                                                                                                                                            ADENINE + DEXTROSE  False                            2026-12-09\n18                                                                                                                                                                                                                                                                                            ADENINE + DIBASIC + INOSINE + MONOBASIC + PYRUVATE|INJ                                                                                                                                                                                                                                                                                            ADENINE + DIBASIC + INOSINE + MONOBASIC + PYRUVATE  False                            2026-12-09\n19                                                                                                                                                                                                                                                                                                                                     ADENOSINE|INJ                                                                                                                                                                                                                                                                                                                                     ADENOSINE  False                            2026-12-09\n20                                                                                                                                                                                                                                                                                                                              AFLIBERCEPT MRBB|INJ                                                                                                                                                                                                                                                                                                                              AFLIBERCEPT MRBB  False                            2026-12-09\n21                                                                                                                                                                                                                                                                                                                                   AFLIBERCEPT|INJ                                                                                                                                                                                                                                                                                                                                   AFLIBERCEPT  False                            2026-12-09\n22                                                                                                                                                                                                                                                                                                                               AGALSIDASE BETA|INJ                                                                                                                                                                                                                                                                                                                               AGALSIDASE BETA  False                            2026-12-09\n23                                                                                                                                                                                                                                                                                                                      AGROSTIS GIGANTEA POLLEN|INJ                                                                                                                                                                                                                                                                                                                      AGROSTIS GIGANTEA POLLEN  False                            2026-12-09\n24                                                                                                                                                                                                                                                                                                          AIR POLYMER TYPE A INTRAUTERINE FOAM|INJ                                                                                                                                                                                                                                                                                                          AIR POLYMER TYPE A INTRAUTERINE FOAM  False                            2026-12-09\n25  ALANINE + ARGININE + ASPARTIC ACID + CALCIUM CHLORIDE + DEXTROSE + GLUTAMIC ACID + GLYCEROPHOSPHATE + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE HYDROCHLORIDE + MAGNESIUM SULFATE + METHIONINE + PHENYLALANINE + POTASSIUM CHLORIDE + PROLINE + SERINE + SODIUM ACETATE + SOYBEAN OIL + THREONINE + TRYPTOPHAN + TYROSINE + VALINE|INJ  ALANINE + ARGININE + ASPARTIC ACID + CALCIUM CHLORIDE + DEXTROSE + GLUTAMIC ACID + GLYCEROPHOSPHATE + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE HYDROCHLORIDE + MAGNESIUM SULFATE + METHIONINE + PHENYLALANINE + POTASSIUM CHLORIDE + PROLINE + SERINE + SODIUM ACETATE + SOYBEAN OIL + THREONINE + TRYPTOPHAN + TYROSINE + VALINE  False                            2026-12-09\n26                                                                                                            ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYSINE ACETATE + METHIONINE + PHENYLALANINE + PROLINE + SERINE + TAURINE + THREONINE + TRYPTOPHAN + TYROSINE + VALINE|INJ                                                                                                            ALANINE + ARGININE + ASPARTIC ACID + CYSTEINE + GLUTAMIC ACID + GLYCINE + HISTIDINE + ISOLEUCINE + LEUCINE + LYS\n...[output cut at 20000 characters]"
+    ],
+    "rows_sha256": "8dc292852c2128cecb09988a95efdda218c8cc25d2f7422d51863625fa69d37f"
+   },
+   "ms": 4.3,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are GRANISETRON|INJ \u2014 same drug. Now check their factory links in force on 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 2823,
+    "output_tokens": 299,
+    "reasoning_tokens_in_output": 64,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "acca44ae9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('67457-864','63323-318')\n  AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('67457-864','63323-318')\n  AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.product_id, s.duns, s.name, r.duns AS reg_duns, r.name AS reg_name,\n       m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('67457-864','63323-318')\n  AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\nORDER BY m.product_id, m.setid, m.version\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "  product_id       duns                     name   reg_duns                 reg_name   from_date     to_date                                 setid  version                      ops\n0  63323-318  840771732  Fresenius Kabi USA, LLC  608775388  Fresenius Kabi USA, LLC  2022-12-21  9999-12-31  dddc8714-383f-4bc5-a468-ae89dbc802b4        9  [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "8b6b5813bac1900d0c959688b8a03d7164f8f8894a31a98e34073a2886950032"
+   },
+   "ms": 13.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nOnly 63323-318 has a factory link in force on 2023-07-19. Let me check all links for 67457-864 to confirm.\n\n",
+   "usage": {
+    "input_tokens": 3488,
+    "output_tokens": 338,
+    "reasoning_tokens_in_output": 106,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "77c55cd71",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op\nWHERE product_id IN ('67457-864','63323-318') ORDER BY product_id, from_date\n\"\"\"\nprint(duckdb.sql(q2).df().to_string())"
+    },
+    "rows": [
+     "  product_id     site_id   from_date     to_date                                 setid  version                      ops\n0  63323-318  S840771732  2022-12-21  9999-12-31  dddc8714-383f-4bc5-a468-ae89dbc802b4        9  [analysis, manufacture]\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "9b7c136741949f584e1f495596cf45e9253f30c3cde38caf63b779254904cec1"
+   },
+   "ms": 15.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n67457-864 has no links at all. Let me double-check there are no links for it under any date/setid.\n\n",
+   "usage": {
+    "input_tokens": 4126,
+    "output_tokens": 290,
+    "reasoning_tokens_in_output": 53,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.5,
+   "calls": [
+    {
+     "id": "0c8600517",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at WHERE product_id='67457-864'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM other_op WHERE product_id='67457-864'\").df())\nq = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, ops, COUNT(*) FROM made_at\nWHERE setid IN (SELECT setid FROM product WHERE id='67457-864')\nGROUP BY 1,2,3,4,5,6\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"SELECT setid FROM product WHERE id='67457-864'\"\nprint(duckdb.sql(q2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at WHERE product_id='67457-864'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM other_op WHERE product_id='67457-864'\").df())\nq = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, ops, COUNT(*) FROM made_at\nWHERE setid IN (SELECT setid FROM product WHERE id='67457-864')\nGROUP BY 1,2,3,4,5,6\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"SELECT setid FROM product WHERE id='67457-864'\"\nprint(duckdb.sql(q2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at WHERE product_id='67457-864'\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM other_op WHERE product_id='67457-864'\").df())\nq = \"\"\"\nSELECT product_id, setid, version, from_date, to_date, ops, COUNT(*) FROM made_at\nWHERE setid IN (SELECT setid FROM product WHERE id='67457-864')\nGROUP BY 1,2,3,4,5,6\n\"\"\"\nprint(duckdb.sql(q).df().to_string())\nq2 = \"SELECT setid FROM product WHERE id='67457-864'\"\nprint(duckdb.sql(q2).df())"
+    },
+    "rows": [
+     "   count_star()\n0             0\n   count_star()\n0             0\nEmpty DataFrame\nColumns: [product_id, setid, version, from_date, to_date, ops, count_star()]\nIndex: []\n                                  setid\n0  8d88adba-7f5e-4e97-84b3-6ca8ec98c023\n"
+    ],
+    "rows_sha256": "5588bee0413e7c591b58244e3d6c6afe6b3f4fb90cf9c948169f516e2dba4218"
+   },
+   "ms": 25.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nProduct 67457-864 (Mylan) has no site links in the dataset whatsoever, so its label in force on 2023-07-19 names no factory. Per the backup rule, the first check is UNKNOWN if the label of A or B in force on that date names no factory.\n\n",
+   "usage": {
+    "input_tokens": 4743,
+    "output_tokens": 372,
+    "reasoning_tokens_in_output": 109,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.67,
+   "calls": [
+    {
+     "id": "647e45a7d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 63323-318 (Fresenius Kabi) would not be an independent backup for 67457-864 (Mylan Institutional) on 2023-07-19. The label in force for current product 67457-864 names no factory, so the backup verdict is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "67457-864",
+       "63323-318"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 63323-318 (Fresenius Kabi) would not be an independent backup for 67457-864 (Mylan Institutional) on 2023-07-19. The label in force for current product 67457-864 names no factory, so the backup verdict is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "67457-864",
+   "63323-318"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 17101,
+  "output_tokens": 2802,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "v2-B08",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 30.67,
+ "backoff_wait_s": 25.0,
+ "cost_usd": 0.02110497,
+ "score": {
+  "qid": "v2-B08",
+  "pattern": "B_backup_verdict",
+  "cluster": "GRANISETRON|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 17101,
+  "output_tokens": 2802,
+  "cost_usd": 0.02110497,
+  "wall_s": 30.67
+ }
+}

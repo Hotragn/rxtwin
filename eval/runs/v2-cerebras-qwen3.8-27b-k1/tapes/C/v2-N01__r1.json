@@ -1,0 +1,395 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 0409-9094 (Hospira, Inc.). On 2024-09-26, name the nearest independent source for 0409-9094, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:24:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1938,
+    "output_tokens": 1533,
+    "reasoning_tokens_in_output": 1354,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "7eed0eb86",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+     }
+    },
+    {
+     "id": "97745c498",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM event\").to_string())\nprint(q(\"SELECT * FROM product WHERE id='0409-9094'\").to_string())\nprint(q(\"SELECT * FROM registrant WHERE masked=false LIMIT 20\").to_string())"
+    },
+    "rows": [
+     "                 id                                                    name        date\n0       helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n1  rocky-mount-2023       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19\n          id              name           generic                                 setid                         route          dosage_form marketing_category  labeler_id       drug_id\n0  0409-9094  Fentanyl Citrate  FENTANYL CITRATE  bfa8018a-4cbc-434b-e09e-782872b0340a  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, SOLUTION                NDA  L141588017  FENTANYL|INJ\n            id       duns                                               name  masked\n0   R001213487  001213487                 Avantor Performance Materials, LLC   False\n1   R001213784  001213784                                 Siegfried USA, LLC   False\n2   R001910777  001910777                       The Johns Hopkins University   False\n3   R002033710  002033710                              American Regent, Inc.   False\n4   R002147023  002147023               Novartis Pharmaceuticals Corporation   False\n5   R002330983  002330983                 West Pharmaceutical Services, Inc.   False\n6   R002346625  002346625                      Sharp Packaging Services, LLC   False\n7   R005083209  005083209                      Baxter Healthcare Corporation   False\n8   R005593490  005593490             Grand River Aseptic Manufacturing Inc.   False\n9   R006421325  006421325                              Eli Lilly and Company   False\n10  R006453670  006453670         Labcorp Early Development Laboratories Inc   False\n11  R007922888  007922888                       Oakwood Laboratories, L.L.C.   False\n12  R008018525  008018525                            Alcon Laboratories, Inc   False\n13  R010632300  010632300                        NuCare Pharmaceuticals,Inc.   False\n14  R010861487  010861487                              Kreitchman PET Center   False\n15  R012177531  012177531                                  Novo Nordisk Inc.   False\n16  R014167995  014167995                 Pace Analytical Life Sciences, LLC   False\n17  R015223951  015223951                             PETNET Solutions, Inc.   False\n18  R016448669  016448669                                       Medefil, LLC   False\n19  R016568851  016568851  The University of Texas MD Anderson Cancer Center   False\n"
+    ],
+    "rows_sha256": "20ce539492624aea2f63f364f02da8e16da257dc6f1068f05110d86ef9bff770"
+   },
+   "ms": 19.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT COUNT(*) c FROM labeler\").to_string())\nprint(q(\"SELECT * FROM labeler WHERE name ILIKE '%Hospira%'\").to_string())"
+    },
+    "rows": [
+     "     c\n0  534\n           id           name       duns\n0  L141588017  Hospira, Inc.  141588017\n"
+    ],
+    "rows_sha256": "d597de5bef35a7453bfd4a71db810564abc552038685f2e87670a7f7c719208b"
+   },
+   "ms": 3.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3363,
+    "output_tokens": 440,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "8a4a1a511",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Factories of 0409-9094 in force on 2024-09-26\nprint(q(\"\"\"\nSELECT m.product_id, p.name, s.duns, s.name AS site, s.registrant_id, r.name, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id='0409-9094' AND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\n\"\"\").to_string())\n# Sites hit by helene-2024\nprint(q(\"\"\"\nSELECT e.id event, e.name evname, eh.from_date, s.duns, s.name site, s.registrant_id, r.rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "  product_id              name       duns           site registrant_id         name_1  version   from_date     to_date                                   ops\n0  0409-9094  Fentanyl Citrate  093132819  Hospira, Inc.    R141588017  Hospira, Inc.       29  2023-12-25  2024-11-25  [analysis, label, manufacture, pack]\n"
+    ],
+    "rows_sha256": "e2f65e6fc774fa9b0975ee5579b8598bbb3a3d4ed109e62a7c418fdf34d7afff",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bd2kr54k/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_bd2kr54k/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 13, in <module>\n  File \"<cell>\", line 2, in <lambda>\n_duckdb.BinderException: Binder Error: Values list \"r\" does not have a column named \"rname\"\n"
+   },
+   "ms": 18.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4454,
+    "output_tokens": 249,
+    "reasoning_tokens_in_output": 117,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.18,
+   "calls": [
+    {
+     "id": "634abdb2d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT eh.from_date, s.duns, s.name site, s.registrant_id, rr.name rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT eh.from_date, s.duns, s.name site, s.registrant_id, rr.name rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"\"\"\nSELECT eh.from_date, s.duns, s.name site, s.registrant_id, rr.name rname\nFROM event_hit eh\nJOIN event e ON e.id = eh.event_id\nJOIN site s ON s.id = eh.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nWHERE e.id='helene-2024'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "    from_date       duns                           site registrant_id                          rname\n0  2024-09-26  059140764  Baxter Healthcare Corporation    R005083209  Baxter Healthcare Corporation\n"
+    ],
+    "rows_sha256": "1e4b8d15d8ff70ed398dd80b04367900d098cf095442a3176a9afb1f2d1f8386"
+   },
+   "ms": 5.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4856,
+    "output_tokens": 178,
+    "reasoning_tokens_in_output": 34,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "82d05b088",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM substitute WHERE drug_id_a LIKE 'FENTANYL%' OR drug_id_b LIKE 'FENTANYL%'\").to_string())\nprint(\"----- products of same drug -----\")\nprint(q(\"\"\"\nSELECT p.id, p.name, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM substitute WHERE drug_id_a LIKE 'FENTANYL%' OR drug_id_b LIKE 'FENTANYL%'\").to_string())\nprint(\"----- products of same drug -----\")\nprint(q(\"\"\"\nSELECT p.id, p.name, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nprint(q(\"SELECT * FROM substitute WHERE drug_id_a LIKE 'FENTANYL%' OR drug_id_b LIKE 'FENTANYL%'\").to_string())\nprint(\"----- products of same drug -----\")\nprint(q(\"\"\"\nSELECT p.id, p.name, l.name labeler, p.drug_id\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='FENTANYL|INJ'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "      drug_id_a         drug_id_b basis   atc4\n0  FENTANYL|INJ    MEPERIDINE|INJ  ATC4  N02AB\n1  FENTANYL|INJ  REMIFENTANIL|INJ  ATC4  N01AH\n2  FENTANYL|INJ    SUFENTANIL|INJ  ATC4  N01AH\n----- products of same drug -----\n           id              name                         labeler       drug_id\n0   0409-9093  FENTANYL CITRATE                   Hospira, Inc.  FENTANYL|INJ\n1   0409-9094  Fentanyl Citrate                   Hospira, Inc.  FENTANYL|INJ\n2   0641-6027  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n3   0641-6028  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n4   0641-6029  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n5   0641-6030  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n6   0641-6247  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n7   0641-6248  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n8   0641-6289  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n9   0641-6290  Fentanyl Citrate  Hikma Pharmaceuticals USA Inc.  FENTANYL|INJ\n10  63323-806  Fentanyl Citrate         Fresenius Kabi USA, LLC  FENTANYL|INJ\n11  63323-808  Fentanyl Citrate         Fresenius Kabi USA, LLC  FENTANYL|INJ\n12  63323-810  Fentanyl Citrate         Fresenius Kabi USA, LLC  FENTANYL|INJ\n13  72572-170  Fentanyl Citrate                    Civica, Inc.  FENTANYL|INJ\n14  72572-171  Fentanyl Citrate                    Civica, Inc.  FENTANYL|INJ\n15  72572-172  Fentanyl Citrate                    Civica, Inc.  FENTANYL|INJ\n16  81565-205  Fentanyl Citrate               Phlow Corporation  FENTANYL|INJ\n"
+    ],
+    "rows_sha256": "f010cde4b626d40dc74034b95777aed08a4a17021440bff02b522d8d6ba541f8"
+   },
+   "ms": 16.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5907,
+    "output_tokens": 1051,
+    "reasoning_tokens_in_output": 808,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.11,
+   "calls": [
+    {
+     "id": "4efbd9271",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nrows = q(\"\"\"\nWITH cands AS (\n  SELECT p.id AS product, p.name, p.drug_id\n  FROM product p\n  WHERE p.drug_id='FENTANYL|INJ' AND p.id <> '0409-9094'\n)\nSELECT c.product, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns, s.name AS site, s.registrant_id, rr.name AS reg\nFROM cands c\nJOIN made_at m ON m.product_id = c.product\nAND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nORDER BY c.product\n\"\"\")\nprint(rows.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nrows = q(\"\"\"\nWITH cands AS (\n  SELECT p.id AS product, p.name, p.drug_id\n  FROM product p\n  WHERE p.drug_id='FENTANYL|INJ' AND p.id <> '0409-9094'\n)\nSELECT c.product, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns, s.name AS site, s.registrant_id, rr.name AS reg\nFROM cands c\nJOIN made_at m ON m.product_id = c.product\nAND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nORDER BY c.product\n\"\"\")\nprint(rows.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\nrows = q(\"\"\"\nWITH cands AS (\n  SELECT p.id AS product, p.name, p.drug_id\n  FROM product p\n  WHERE p.drug_id='FENTANYL|INJ' AND p.id <> '0409-9094'\n)\nSELECT c.product, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns, s.name AS site, s.registrant_id, rr.name AS reg\nFROM cands c\nJOIN made_at m ON m.product_id = c.product\nAND m.from_date <= '2024-09-26' AND '2024-09-26' < m.to_date\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant rr ON rr.id = s.registrant_id\nORDER BY c.product\n\"\"\")\nprint(rows.to_string())"
+    },
+    "rows": [
+     "      product              name                                 setid  version   from_date     to_date       duns                            site registrant_id                             reg\n0   0409-9093  FENTANYL CITRATE  1ed25b2c-334e-4021-ada1-3396f07630dc       15  2024-01-22  2024-11-25  093132819                   Hospira, Inc.    R141588017                   Hospira, Inc.\n1   0641-6027  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n2   0641-6028  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n3   0641-6029  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n4   0641-6030  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n5   0641-6247  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n6   0641-6248  Fentanyl Citrate  ce5db1c2-feb1-4ad2-847a-d02e865bd47e       14  2024-04-10  2025-04-02  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n7   63323-806  Fentanyl Citrate  38d0c14a-a0c1-44cc-a939-0304eb8037d6        8  2023-10-09  2024-10-30  840771732         Fresenius Kabi USA, LLC    R608775388         Fresenius Kabi USA, LLC\n8   63323-808  Fentanyl Citrate  0c10e465-4117-48ba-a454-23ccb7a3fcc7        4  2024-01-17  2025-08-13  964475045         Fresenius Kabi, USA LLC    R608775388         Fresenius Kabi USA, LLC\n9   63323-810  Fentanyl Citrate  0c10e465-4117-48ba-a454-23ccb7a3fcc7        4  2024-01-17  2025-08-13  964475045         Fresenius Kabi, USA LLC    R608775388         Fresenius Kabi USA, LLC\n10  81565-205  Fentanyl Citrate  58dcd3f7-e3d8-4929-a186-8f680a51ff11        5  2024-06-14  2025-10-03  946499746  Hikma Pharmaceuticals USA Inc.    R946499746  Hikma Pharmaceuticals USA Inc.\n"
+    ],
+    "rows_sha256": "669e0ac0bfd6eece76932c4d67c1028cd32a8703d6ad594491e3e76f9111a27b"
+   },
+   "ms": 34.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7749,
+    "output_tokens": 1724,
+    "reasoning_tokens_in_output": 1425,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.58,
+   "calls": [
+    {
+     "id": "a44106c26",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Verify each qualifying candidate's full factory set on 2024-09-26 and that no other Fentanyl products have made_at links then\nprint(\"-- any made_at in force on date for same-drug products --\")\nprint(q(\"\"\"\nSELECT m.product_id, COUNT(*) n, STRING_AGG(DISTINCT s.duns, ', ') duns_list\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='FENTANYL|INJ')\nAND m.from_date < '2024-09-26' AND '2024-09-26' < m.to_date\nGROUP BY 1\n\"\"\").to_string())\n# confirm Civica products' link types\nprint(q(\"\"\"\nSELECT 'made' t, product_id, site_id, from_date, to_date FROM made_at WHERE product_id LIKE '72572%'\n\"\"\").to_string())\nprint(q(\"\"\"\nSELECT 'other' t, product_id, site_id, from_date, to_date FROM other_op WHERE product_id LIKE '72572%'\n\"\"\").to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Verify each qualifying candidate's full factory set on 2024-09-26 and that no other Fentanyl products have made_at links then\nprint(\"-- any made_at in force on date for same-drug products --\")\nprint(q(\"\"\"\nSELECT m.product_id, COUNT(*) n, STRING_AGG(DISTINCT s.duns, ', ') duns_list\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='FENTANYL|INJ')\nAND m.from_date < '2024-09-26' AND '2024-09-26' < m.to_date\nGROUP BY 1\n\"\"\").to_string())\n# confirm Civica products' link types\nprint(q(\"\"\"\nSELECT 'made' t, product_id, site_id, from_date, to_date FROM made_at WHERE product_id LIKE '72572%'\n\"\"\").to_string())\nprint(q(\"\"\"\nSELECT 'other' t, product_id, site_id, from_date, to_date FROM other_op WHERE product_id LIKE '72572%'\n\"\"\").to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = lambda s: duckdb.sql(s).df()\n# Verify each qualifying candidate's full factory set on 2024-09-26 and that no other Fentanyl products have made_at links then\nprint(\"-- any made_at in force on date for same-drug products --\")\nprint(q(\"\"\"\nSELECT m.product_id, COUNT(*) n, STRING_AGG(DISTINCT s.duns, ', ') duns_list\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id IN (SELECT id FROM product WHERE drug_id='FENTANYL|INJ')\nAND m.from_date < '2024-09-26' AND '2024-09-26' < m.to_date\nGROUP BY 1\n\"\"\").to_string())\n# confirm Civica products' link types\nprint(q(\"\"\"\nSELECT 'made' t, product_id, site_id, from_date, to_date FROM made_at WHERE product_id LIKE '72572%'\n\"\"\").to_string())\nprint(q(\"\"\"\nSELECT 'other' t, product_id, site_id, from_date, to_date FROM other_op WHERE product_id LIKE '72572%'\n\"\"\").to_string())"
+    },
+    "rows": [
+     "-- any made_at in force on date for same-drug products --\n   product_id  n  duns_list\n0   0409-9094  1  093132819\n1   0641-6030  1  946499746\n2   0641-6248  1  946499746\n3   0641-6029  1  946499746\n4   0641-6027  1  946499746\n5   63323-808  1  964475045\n6   81565-205  1  946499746\n7   63323-806  1  840771732\n8   63323-810  1  964475045\n9   0641-6028  1  946499746\n10  0409-9093  1  093132819\n11  0641-6247  1  946499746\n       t product_id     site_id   from_date     to_date\n0   made  72572-015  S002033710  2020-10-29  9999-12-31\n1   made  72572-020  S650786952  2025-08-26  9999-12-31\n2   made  72572-040  S946499746  2023-04-10  9999-12-31\n3   made  72572-041  S946499746  2023-04-10  9999-12-31\n4   made  72572-052  S027223179  2021-08-20  2024-11-11\n5   made  72572-052  S027223179  2024-11-11  9999-12-31\n6   made  72572-055  S452742943  2022-03-07  2025-07-28\n7   made  72572-055  S452742943  2026-05-20  9999-12-31\n8   made  72572-083  S344276063  2023-05-23  2023-11-16\n9   made  72572-085  S344276063  2023-05-23  2023-11-16\n10  made  72572-087  S344276063  2023-05-23  2023-11-16\n11  made  72572-093  S650391548  2025-11-17  9999-12-31\n12  made  72572-094  S650391548  2025-11-17  9999-12-31\n13  made  72572-105  S030606222  2025-11-17  9999-12-31\n14  made  72572-127  S918601238  2021-08-24  2023-09-14\n15  made  72572-127  S918601238  2023-09-14  2024-12-23\n16  made  72572-127  S918601238  2026-10-19  9999-12-31\n17  made  72572-128  S858971074  2026-10-19  9999-12-31\n18  made  72572-128  S918601238  2021-08-24  2023-09-14\n19  made  72572-128  S918601238  2023-09-14  2024-12-23\n20  made  72572-128  S918601238  2026-10-19  9999-12-31\n21  made  72572-136  S650391548  2025-09-10  9999-12-31\n22  made  72572-140  S338725627  2021-10-28  2023-09-26\n23  made  72572-140  S338725627  2023-11-03  2025-04-10\n24  made  72572-140  S338725627  2025-04-10  9999-12-31\n25  made  72572-140  S918601238  2025-04-10  9999-12-31\n26  made  72572-160  S452742943  2022-03-07  2023-12-07\n27  made  72572-160  S452742943  2024-03-18  2025-04-18\n28  made  72572-160  S452742943  2026-11-16  9999-12-31\n29  made  72572-161  S452742943  2022-03-07  2023-12-07\n30  made  72572-161  S452742943  2024-03-18  2025-04-18\n31  made  72572-161  S452742943  2026-11-16  9999-12-31\n32  made  72572-190  S918603338  2022-09-27  2023-12-06\n33  made  72572-190  S918603338  2023-12-06  2024-11-11\n34  made  72572-190  S918603338  2025-11-21  9999-12-31\n35  made  72572-207  S030606222  2025-11-17  9999-12-31\n36  made  72572-226  S002033710  2023-03-02  9999-12-31\n37  made  72572-232  S840771732  2026-07-15  9999-12-31\n38  made  72572-238  S023648251  2026-07-15  9999-12-31\n39  made  72572-265  S002033710  2020-10-29  2024-04-29\n40  made  72572-265  S002033710  2024-04-29  9999-12-31\n41  made  72572-275  S452742943  2026-07-30  9999-12-31\n42  made  72572-309  S027223179  2025-08-14  9999-12-31\n43  made  72572-354  S650744670  2023-03-31  2023-08-29\n44  made  72572-354  S650744670  2023-08-29  2024-11-08\n45  made  72572-354  S650744670  2024-11-08  9999-12-31\n46  made  72572-355  S650744670  2023-03-31  2023-08-29\n47  made  72572-355  S650744670  2023-08-29  2024-11-08\n48  made  72572-355  S650744670  2024-11-08  9999-12-31\n49  made  72572-360  S452742943  2023-01-06  2024-02-29\n50  made  72572-360  S452742943  2024-09-20  2025-12-02\n51  made  72572-360  S452742943  2026-11-05  9999-12-31\n52  made  72572-410  S854198171  2025-11-17  9999-12-31\n53  made  72572-414  S650391548  2025-09-10  9999-12-31\n54  made  72572-422  S865785591  2025-11-17  9999-12-31\n55  made  72572-424  S865785591  2025-11-17  9999-12-31\n56  made  72572-470  S027223179  2020-10-29  9999-12-31\n57  made  72572-740  S831274399  2020-03-05  2024-01-10\n58  made  72572-740  S831274399  2024-01-10  2025-11-25\n59  made  72572-740  S831274399  2025-11-25  9999-12-31\n60  made  72572-747  S946499746  2023-04-13  2026-12-07\n61  made  72572-747  S946499746  2026-12-07  9999-12-31\n62  made  72572-860  S027223179  2025-11-17  9999-12-31\n       t product_id     site_id   from_date     to_date\n0  other  72572-412  S854198171  2025-11-17  9999-12-31\n1  other  72572-418  S650391548  2025-09-10  9999-12-31\n2  other  72572-470  S116981917  2020-10-29  9999-12-31\n"
+    ],
+    "rows_sha256": "a725edb7405439dd26f6ef59d8a4fc6bb2cd17b12d95d35d8fc13a04e6ed9c56"
+   },
+   "ms": 35.0,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nAll confirmed. Submitting.\n\n",
+   "usage": {
+    "input_tokens": 11939,
+    "output_tokens": 646,
+    "reasoning_tokens_in_output": 310,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 172.83,
+   "calls": [
+    {
+     "id": "d2b370275",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 0409-9094 on 2024-09-26, avoiding the Helene-hit site, is 63323-806 (Fresenius Kabi USA, LLC \u2014 Fentanyl Citrate Injection), the first product of the same drug (FENTANYL|INJ) whose label in force on that date names a factory (Fresenius Kabi USA, LLC, DUNS 840771732) that is neither Hospira's factory (DUNS 093132819) nor the Helene-hit site (DUNS 059140764), and whose registrant is not Hospira, Inc.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63323-806"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "0409-9094",
+       "63323-806",
+       "093132819",
+       "840771732",
+       "059140764",
+       "R141588017"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 0409-9094 on 2024-09-26, avoiding the Helene-hit site, is 63323-806 (Fresenius Kabi USA, LLC \u2014 Fentanyl Citrate Injection), the first product of the same drug (FENTANYL|INJ) whose label in force on that date names a factory (Fresenius Kabi USA, LLC, DUNS 840771732) that is neither Hospira's factory (DUNS 093132819) nor the Helene-hit site (DUNS 059140764), and whose registrant is not Hospira, Inc.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63323-806"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "0409-9094",
+   "63323-806",
+   "093132819",
+   "840771732",
+   "059140764",
+   "R141588017"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 40206,
+  "output_tokens": 5821,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "qid": "v2-N01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 191.05,
+ "backoff_wait_s": 29.0,
+ "cost_usd": 0.04847723,
+ "score": {
+  "qid": "v2-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "FENTANYL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "input_tokens": 40206,
+  "output_tokens": 5821,
+  "cost_usd": 0.04847723,
+  "wall_s": 191.05
+ }
+}

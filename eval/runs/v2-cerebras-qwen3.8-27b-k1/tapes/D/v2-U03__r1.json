@@ -1,0 +1,889 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 67457-265 (Mylan Institutional LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:28:51+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2437,
+    "output_tokens": 179,
+    "reasoning_tokens_in_output": 38,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "5a430b704",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'})-[:MADE_AT]->(s:Site) WHERE s.name IS NOT NULL RETURN 1",
+      "parameters": {
+       "today": "2026-12-10"
+      }
+     }
+    },
+    {
+     "id": "dfe0ea8f2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'}) RETURN p"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'})-[:MADE_AT]->(s:Site) WHERE s.name IS NOT NULL RETURN 1",
+    "parameters": {
+     "today": "2026-12-10"
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'})-[:MADE_AT]->(s:Site) WHERE s.name IS NOT NULL RETURN 1",
+     "parameters": {
+      "today": "2026-12-10"
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "1"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 14.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'}) RETURN p"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'}) RETURN p",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p": {
+       "kind": "node",
+       "id": 6151,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION",
+        "generic": "Levetiracetam",
+        "id": "67457-265",
+        "label_from": [
+         "2021-07-19",
+         "2024-06-06"
+        ],
+        "label_setid": [
+         "70e52e89-3844-4cd9-a406-b29e9520a12c",
+         "70e52e89-3844-4cd9-a406-b29e9520a12c"
+        ],
+        "label_to": [
+         "2024-01-25",
+         "9999-12-31"
+        ],
+        "label_version": [
+         16,
+         18
+        ],
+        "marketing_category": "NDA",
+        "name": "Levetiracetam",
+        "ndc54": "67457-0265",
+        "route": [
+         "INTRAVENOUS"
+        ],
+        "setid": "70e52e89-3844-4cd9-a406-b29e9520a12c",
+        "setids": [
+         "70e52e89-3844-4cd9-a406-b29e9520a12c"
+        ]
+       }
+      }
+     }
+    ],
+    "rows_sha256": "aa9194de89819a36092a2ed1fb694dd005b8655bc41b2ffc30a8f989647d003c"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe product exists. My first query's condition was too strict; let me query the MADE_AT links with the date filter properly.\n\n",
+   "usage": {
+    "input_tokens": 3218,
+    "output_tokens": 286,
+    "reasoning_tokens_in_output": 140,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "616a3c948",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 6.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo results with the date filter. Let me check all MADE_AT links without a filter to see what dates exist.\n\n",
+   "usage": {
+    "input_tokens": 3611,
+    "output_tokens": 279,
+    "reasoning_tokens_in_output": 94,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.74,
+   "calls": [
+    {
+     "id": "fb06caa83",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version, m.ops"
+     }
+    },
+    {
+     "id": "1284d387a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'})-[m:OTHER_OP]->(s:Site) RETURN s.duns, s.name, m.from, m.to, m.ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version, m.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'})-[m:MADE_AT]->(s:Site) RETURN s.id, s.duns, s.name, s.country, m.from, m.to, m.setid, m.version, m.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version",
+     "m.ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 6.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'})-[m:OTHER_OP]->(s:Site) RETURN s.duns, s.name, m.from, m.to, m.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'})-[m:OTHER_OP]->(s:Site) RETURN s.duns, s.name, m.from, m.to, m.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "m.from",
+     "m.to",
+     "m.ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 3.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nNo MADE_AT or OTHER_OP links found on that node. Let me inspect the schema and the product's relationships generically.\n\n",
+   "usage": {
+    "input_tokens": 4194,
+    "output_tokens": 321,
+    "reasoning_tokens_in_output": 192,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.46,
+   "calls": [
+    {
+     "id": "adf26bf56",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    },
+    {
+     "id": "15cf6a995",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '67457-265'})-[r]-(x) RETURN type(r) AS rel, labels(x) AS xl, x.id AS xid LIMIT 50"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 19.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '67457-265'})-[r]-(x) RETURN type(r) AS rel, labels(x) AS xl, x.id AS xid LIMIT 50"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '67457-265'})-[r]-(x) RETURN type(r) AS rel, labels(x) AS xl, x.id AS xid LIMIT 50",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "rel",
+     "xl",
+     "xid"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "rel": "IS",
+      "xl": [
+       "Drug"
+      ],
+      "xid": "LEVETIRACETAM|INJ"
+     },
+     {
+      "rel": "LABELS",
+      "xl": [
+       "Labeler"
+      ],
+      "xid": "L790384502"
+     }
+    ],
+    "rows_sha256": "762151cdc570ecb81ee5a60e8cc2493851158b6e5e723454608139507aa07bb4"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThis product node has no MADE_AT/OTHER_OP edges. Let me verify the labeler and check whether MADE_AT relationships exist for other products (and any related Mylan levetiracetam products).\n\n",
+   "usage": {
+    "input_tokens": 5346,
+    "output_tokens": 391,
+    "reasoning_tokens_in_output": 234,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "0c7dc82af",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id = '67457-265' RETURN l.id, l.name, l.duns"
+     }
+    },
+    {
+     "id": "b26597615",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:MADE_AT]->(s:Site) RETURN count(*)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id = '67457-265' RETURN l.id, l.name, l.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id = '67457-265' RETURN l.id, l.name, l.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L790384502",
+      "l.name": "Mylan Institutional LLC",
+      "l.duns": "790384502"
+     }
+    ],
+    "rows_sha256": "f52a12bd84514c31350305e220395cf4d6e6051c697696b49d242aaeedcf364d"
+   },
+   "ms": 20.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:MADE_AT]->(s:Site) RETURN count(*)"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:MADE_AT]->(s:Site) RETURN count(*)",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "count(*)"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "count(*)": 11519
+     }
+    ],
+    "rows_sha256": "de8f10b81c0d1079152ecb800076aee5524df4b2b85cbb3170d4fe38e5dfca1c"
+   },
+   "ms": 5.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nI found that the labeler is confirmed as Mylan Institutional LLC, but there's no MADE_AT link on that node, so I'll check other levetiracetam products from this labeler and the Source nodes to verify.\n\n",
+   "usage": {
+    "input_tokens": 5867,
+    "output_tokens": 357,
+    "reasoning_tokens_in_output": 155,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 28.89,
+   "calls": [
+    {
+     "id": "86f4bb891",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler {name: 'Mylan Institutional LLC'})-[:LABELS]->(p:Product) WHERE toLower(p.generic) CONTAINS 'levetiracetam' OR toLower(p.name) CONTAINS 'levetiracetam' RETURN p.id, p.name, p.generic, p.dosage_form, p.route"
+     }
+    },
+    {
+     "id": "ba8fbaad4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (src:Source)-[:ABOUT]->(p:Product) RETURN src.id, src.publisher, src.quote, p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler {name: 'Mylan Institutional LLC'})-[:LABELS]->(p:Product) WHERE toLower(p.generic) CONTAINS 'levetiracetam' OR toLower(p.name) CONTAINS 'levetiracetam' RETURN p.id, p.name, p.generic, p.dosage_form, p.route"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler {name: 'Mylan Institutional LLC'})-[:LABELS]->(p:Product) WHERE toLower(p.generic) CONTAINS 'levetiracetam' OR toLower(p.name) CONTAINS 'levetiracetam' RETURN p.id, p.name, p.generic, p.dosage_form, p.route",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.dosage_form",
+     "p.route"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.id": "67457-790",
+      "p.name": "levetiracetam",
+      "p.generic": "levetiracetam",
+      "p.dosage_form": "INJECTION, SOLUTION, CONCENTRATE",
+      "p.route": [
+       "INTRAVENOUS"
+      ]
+     },
+     {
+      "p.id": "67457-266",
+      "p.name": "Levetiracetam",
+      "p.generic": "Levetiracetam",
+      "p.dosage_form": "INJECTION",
+      "p.route": [
+       "INTRAVENOUS"
+      ]
+     },
+     {
+      "p.id": "67457-265",
+      "p.name": "Levetiracetam",
+      "p.generic": "Levetiracetam",
+      "p.dosage_form": "INJECTION",
+      "p.route": [
+       "INTRAVENOUS"
+      ]
+     },
+     {
+      "p.id": "67457-255",
+      "p.name": "Levetiracetam",
+      "p.generic": "Levetiracetam",
+      "p.dosage_form": "INJECTION",
+      "p.route": [
+       "INTRAVENOUS"
+      ]
+     }
+    ],
+    "rows_sha256": "36d18899b9d7c4084196112783c9d116a1aad5219753e5815fc4d3904ad3bd3b",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on name filters :Labeler without a range index on (:Labeler {name})",
+      "remedy": "CREATE INDEX relate_Labeler__name FOR (n:Labeler) ON (n.name)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 68.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (src:Source)-[:ABOUT]->(p:Product) RETURN src.id, src.publisher, src.quote, p.id"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nI have the evidence. Product 67457-265 (Levetiracetam injection, Mylan Institutional LLC) has no MADE_AT relationships to any Site in the graph \u2014 only an IS link to Drug LEVETIRACETAM|INJ and the LABELS link from the labeler. So the label in force names no factory.\n\n",
+   "usage": {
+    "input_tokens": 6654,
+    "output_tokens": 302,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.58,
+   "calls": [
+    {
+     "id": "931300a7f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 67457-265 (Levetiracetam injection, Mylan Institutional LLC) names no factories: the graph has no MADE_AT relationships from this product to any site.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 67457-265 (Levetiracetam injection, Mylan Institutional LLC) names no factories: the graph has no MADE_AT relationships from this product to any site.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 31327,
+  "output_tokens": 2115,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 0,
+ "qid": "v2-U03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 42.21,
+ "backoff_wait_s": 37.0,
+ "cost_usd": 0.03416508,
+ "score": {
+  "qid": "v2-U03",
+  "pattern": "U_abstain",
+  "cluster": "LEVETIRACETAM|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "input_tokens": 31327,
+  "output_tokens": 2115,
+  "cost_usd": 0.03416508,
+  "wall_s": 42.21
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:29:15+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2427,
+    "output_tokens": 140,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.32,
+   "calls": [
+    {
+     "id": "82f903e53",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (lab:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug) WHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ' RETURN COUNT(DISTINCT lab.id) AS n, COUNT(DISTINCT p.id) AS products, collect(DISTINCT lab.name) AS labelers"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (lab:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug) WHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ' RETURN COUNT(DISTINCT lab.id) AS n, COUNT(DISTINCT p.id) AS products, collect(DISTINCT lab.name) AS labelers"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (lab:Labeler)-[:LABELS]->(p:Product)-[:IS]->(d:Drug) WHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ' RETURN COUNT(DISTINCT lab.id) AS n, COUNT(DISTINCT p.id) AS products, collect(DISTINCT lab.name) AS labelers",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n",
+     "products",
+     "labelers"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 2,
+      "products": 2,
+      "labelers": [
+       "Pharmacosmos Therapeutics Inc.",
+       "G1 Therapeutics, Inc."
+      ]
+     }
+    ],
+    "rows_sha256": "71d000090cb93a26400bb7af6ac79150793fa3fd61a8dc7635b88c293bad4439"
+   },
+   "ms": 16.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2773,
+    "output_tokens": 155,
+    "reasoning_tokens_in_output": 25,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "28734678f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ: G1 Therapeutics, Inc. and Pharmacosmos Therapeutics Inc.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 2,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ: G1 Therapeutics, Inc. and Pharmacosmos Therapeutics Inc.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 2,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5200,
+  "output_tokens": 295,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-KL05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 0.89,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.00558755,
+ "score": {
+  "qid": "v2-KL05",
+  "pattern": "K_lookup",
+  "cluster": "TRILACICLIB DIHYDROCHLORIDE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5200,
+  "output_tokens": 295,
+  "cost_usd": 0.00558755,
+  "wall_s": 0.89
+ }
+}

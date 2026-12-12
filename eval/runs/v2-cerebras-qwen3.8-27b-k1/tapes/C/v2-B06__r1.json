@@ -1,0 +1,193 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0270-1316 (Bracco Diagnostics Inc). Would product 70436-127 (Slate Run Pharmaceuticals, LLC) be an independent backup today? Give the backup verdict for current product 0270-1316 and candidate 70436-127 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:05:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1898,
+    "output_tokens": 857,
+    "reasoning_tokens_in_output": 725,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.08,
+   "calls": [
+    {
+     "id": "e94fda706",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, d.name AS drug, d.shortage_status\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0270-1316','70436-127')\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, d.name AS drug, d.shortage_status\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0270-1316','70436-127')\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, l.name AS labeler, p.drug_id, d.name AS drug, d.shortage_status\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN drug d ON d.id = p.drug_id\nWHERE p.id IN ('0270-1316','70436-127')\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id        name    generic                         labeler        drug_id       drug shortage_status\n0  0270-1316  ISOVUE 370  IOPAMIDOL          Bracco Diagnostics Inc  IOPAMIDOL|INJ  IOPAMIDOL                \n1  70436-127   iopamidol  iopamidol  Slate Run Pharmaceuticals, LLC  IOPAMIDOL|INJ  IOPAMIDOL                \n"
+    ],
+    "rows_sha256": "674175d06f4990c2cc77ff527f89fcd240567667b7695278345610d17cb29eab"
+   },
+   "ms": 15.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2357,
+    "output_tokens": 253,
+    "reasoning_tokens_in_output": 51,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "b05c714b6",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       ma.setid, ma.version, ma.from_date, ma.to_date, ma.ops\nFROM made_at ma\nJOIN site s ON s.id = ma.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE ma.product_id IN ('0270-1316','70436-127')\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\nORDER BY ma.product_id, ma.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       ma.setid, ma.version, ma.from_date, ma.to_date, ma.ops\nFROM made_at ma\nJOIN site s ON s.id = ma.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE ma.product_id IN ('0270-1316','70436-127')\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\nORDER BY ma.product_id, ma.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT ma.product_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked,\n       ma.setid, ma.version, ma.from_date, ma.to_date, ma.ops\nFROM made_at ma\nJOIN site s ON s.id = ma.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE ma.product_id IN ('0270-1316','70436-127')\n  AND ma.from_date <= '2026-12-10' AND ma.to_date > '2026-12-10'\nORDER BY ma.product_id, ma.version\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "  product_id       duns                     site_name   reg_duns                            reg_name  masked                                 setid  version   from_date     to_date  \\\n0  0270-1316  342104149                    BIPSO GmbH  849234661              BRACCO DIAGNOSTICS INC   False  797a11d7-dcd4-43ff-311b-3b48a10da2f2       15  2026-04-20  9999-12-31   \n1  0270-1316  430188286         S.M. FARMACEUTICI SRL  430188286               S.M. FARMACEUTICI SRL   False  797a11d7-dcd4-43ff-311b-3b48a10da2f2       15  2026-04-20  9999-12-31   \n2  0270-1316  434078638            PATHEON ITALIA SPA  079415560  Patheon Manufacturing Services LLC   False  797a11d7-dcd4-43ff-311b-3b48a10da2f2       15  2026-04-20  9999-12-31   \n3  0270-1316  342104149                    BIPSO GmbH  849234661              BRACCO DIAGNOSTICS INC   False  ae8c18c9-3e7d-4515-b980-120025a88fc1       22  2026-03-16  9999-12-31   \n4  0270-1316  430188286         S.M. FARMACEUTICI SRL  430188286               S.M. FARMACEUTICI SRL   False  ae8c18c9-3e7d-4515-b980-120025a88fc1       22  2026-03-16  9999-12-31   \n5  0270-1316  434078638            PATHEON ITALIA SPA  079415560  Patheon Manufacturing Services LLC   False  ae8c18c9-3e7d-4515-b980-120025a88fc1       22  2026-03-16  9999-12-31   \n6  70436-127  654561638  Hainan Poly Pharm. Co., Ltd.  654561638        Hainan Poly Pharm. Co., Ltd.   False  69e9ab05-88f8-45f9-8bc1-ed33ab1385f0        4  2026-11-02  9999-12-31   \n\n                       ops  \n0  [analysis, manufacture]  \n1  [analysis, manufacture]  \n2  [analysis, manufacture]  \n3  [analysis, manufacture]  \n4  [analysis, manufacture]  \n5  [analysis, manufacture]  \n6            [manufacture]  \n"
+    ],
+    "rows_sha256": "daa5c99c7e5fb0019713297b947ef75cf8b4831200db95336d2d8f21e01ac70b"
+   },
+   "ms": 13.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products are in effect today \u2014 I identified the factories (MADE_AT sites) listed on each label, and will check for common factories and common registrants.\n\n**Current product 0270-1316 (ISOVUE 370, iopromide | injection, Bracco)** \u2014 Today's label lists 3 manufacturing sites:\n- 342104149 (BIPSO GmbH) \u2014 Registrant: BRACCO DIAGNOSTICS INC (849234661)\n- 430188286 (S.M. FARMACEUTICI SRL) \u2014 Registrant: S.M. FARMACEUTICI SRL (430188286)\n- 434078638 (PATHEON ITALIA SPA) \u2014 Registrant: PATHEON MANUFACTURING SERVICES LLC (079415560)\n\n**Candidate 70436-127 (iopromide, Slate Run Pharmaceuticals)** \u2014 The label in effect (as of 2026-11-02) lists 1 manufacturing site:\n- 654561638 (Hainan Poly Pharm. Co., Ltd.) \u2014 Registrant: Hainan Poly Pharm. Co., Ltd. (654561638)\n\nBoth labels list at least one factory, so it's not UNKNOWN. The factory sets {342104149, 430188286, 434078638} and {654561638} do not intersect (not SAME_PLANT). The registrant sets {849234661, 430188286, 079415560} and {654561638} also don't intersect (not SAME_REGISTRANT). Therefore, the conclusion is NO_SHARED_SOURCE, meaning that as for the source, 70436-127 is independent of 0270-1316.\n\n",
+   "usage": {
+    "input_tokens": 3771,
+    "output_tokens": 2899,
+    "reasoning_tokens_in_output": 2064,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 15.69,
+   "calls": [
+    {
+     "id": "3119c8724",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes \u2014 70436-127 is an independent backup: its only factory (654561638, Hainan Poly Pharm. Co., Ltd., registrant Hainan Poly, 654561638) is not a factory of 0270-1316 (factories 342104149, 430188286, 434078638) and is not registered by any of their registrants (BRACCO DIAGNOSTICS INC 849234661, S.M. FARMACEUTICI SRL 430188286, Patheon 079415560). The backup verdict for 0270-1316 vs 70436-127 today is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0270-1316",
+       "70436-127",
+       "342104149",
+       "430188286",
+       "434078638",
+       "654561638"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes \u2014 70436-127 is an independent backup: its only factory (654561638, Hainan Poly Pharm. Co., Ltd., registrant Hainan Poly, 654561638) is not a factory of 0270-1316 (factories 342104149, 430188286, 434078638) and is not registered by any of their registrants (BRACCO DIAGNOSTICS INC 849234661, S.M. FARMACEUTICI SRL 430188286, Patheon 079415560). The backup verdict for 0270-1316 vs 70436-127 today is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0270-1316",
+   "70436-127",
+   "342104149",
+   "430188286",
+   "434078638",
+   "654561638"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8026,
+  "output_tokens": 4009,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-B06",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.3,
+ "backoff_wait_s": 18.0,
+ "cost_usd": 0.01391915,
+ "score": {
+  "qid": "v2-B06",
+  "pattern": "B_backup_verdict",
+  "cluster": "IOPAMIDOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 6,
+  "cited_valid": 6,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8026,
+  "output_tokens": 4009,
+  "cost_usd": 0.01391915,
+  "wall_s": 23.3
+ }
+}

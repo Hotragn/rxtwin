@@ -1,0 +1,176 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug RETIFANLIMAB|INJ? Put the number in count.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:08:00+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4182,
+    "output_tokens": 98,
+    "reasoning_tokens_in_output": 61,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.62,
+   "calls": [
+    {
+     "id": "2a188cfd9",
+     "name": "drug_labelers",
+     "args": {
+      "drug": "RETIFANLIMAB|INJ"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "drug_labelers",
+   "args_raw": {
+    "drug": "RETIFANLIMAB|INJ"
+   },
+   "result": {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "RETIFANLIMAB|INJ",
+     "on_date": "2026-12-11",
+     "limit": 50
+    },
+    "template_id": "drug_labelers@d066ea1499c6",
+    "rows": [
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "RETIFANLIMAB|INJ",
+      "drug": "RETIFANLIMAB",
+      "labelers": 1,
+      "labeler_id": "L556967347",
+      "labeler": "Incyte Corporation",
+      "labeler_duns": "556967347",
+      "products": 1,
+      "ndcs": [
+       "50881-006"
+      ]
+     }
+    ],
+    "rows_sha256": "961c7e313dac8eb54784d93e12adff7550e89ae6d34371d94444656a2a529bae",
+    "verdict": "FOUND",
+    "note": "Labelers with a product of this drug whose label is in force on the date."
+   },
+   "ms": 4.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe tool reports that drug RETIFANLIMAB|INJ has exactly one labeler in force on the current date (Incyte Corporation, DUNS 556967347, with one product, NDC 50881-006).\n\n",
+   "usage": {
+    "input_tokens": 4522,
+    "output_tokens": 386,
+    "reasoning_tokens_in_output": 182,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.77,
+   "calls": [
+    {
+     "id": "8e35f308a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "One distinct labeler sells products of RETIFANLIMAB|INJ: Incyte Corporation.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "556967347"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "50881-006",
+       "556967347"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "One distinct labeler sells products of RETIFANLIMAB|INJ: Incyte Corporation.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "556967347"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "50881-006",
+   "556967347"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8704,
+  "output_tokens": 484,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL02",
+ "run": 1,
+ "run_id": "v2retest-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 5.57,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.009338119999999998,
+ "score": {
+  "qid": "test-KL02",
+  "pattern": "K_lookup",
+  "cluster": "RETIFANLIMAB|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 8704,
+  "output_tokens": 484,
+  "cost_usd": 0.009338119999999998,
+  "wall_s": 5.57
+ }
+}

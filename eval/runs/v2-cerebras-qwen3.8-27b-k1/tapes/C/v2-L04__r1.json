@@ -1,0 +1,185 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 57894-030, 0008-4994, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 67457-587, 71390-011, 70842-225, 55513-670, 66215-402, 78206-162, 70842-240, 62756-059, 70121-1647, 60505-6098. Which of them had a label in force on 2023-07-19 that named the plant with DUNS 338336589 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:34:03+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2072,
+    "output_tokens": 819,
+    "reasoning_tokens_in_output": 432,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.77,
+   "calls": [
+    {
+     "id": "f3e407c3d",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nndcs = ['57894-030','0008-4994','57894-160','66215-403','0187-0004','59353-065','66658-234','0008-4990','67457-587','71390-011','70842-225','55513-670','66215-402','78206-162','70842-240','62756-059','70121-1647','60505-6098']\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.site_id, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '338336589'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n  AND m.product_id IN ({})\n\"\"\".format(','.join(\"'\"+n+\"'\" for n in ndcs))\nprint(duckdb.sql(q).df())\n# also check the site exists\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='338336589'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nndcs = ['57894-030','0008-4994','57894-160','66215-403','0187-0004','59353-065','66658-234','0008-4990','67457-587','71390-011','70842-225','55513-670','66215-402','78206-162','70842-240','62756-059','70121-1647','60505-6098']\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.site_id, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '338336589'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n  AND m.product_id IN ({})\n\"\"\".format(','.join(\"'\"+n+\"'\" for n in ndcs))\nprint(duckdb.sql(q).df())\n# also check the site exists\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='338336589'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nndcs = ['57894-030','0008-4994','57894-160','66215-403','0187-0004','59353-065','66658-234','0008-4990','67457-587','71390-011','70842-225','55513-670','66215-402','78206-162','70842-240','62756-059','70121-1647','60505-6098']\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.site_id, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE s.duns = '338336589'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\n  AND m.product_id IN ({})\n\"\"\".format(','.join(\"'\"+n+\"'\" for n in ndcs))\nprint(duckdb.sql(q).df())\n# also check the site exists\nprint(duckdb.sql(\"SELECT * FROM site WHERE duns='338336589'\").df())"
+    },
+    "rows": [
+     "   product_id                                 setid  version   from_date     to_date     site_id                                       ops\n0   0008-4990  2ccdb48e-c14a-4eeb-348c-4920ccfd7465       45  2023-04-24  2025-01-27  S338336589             [analysis, manufacture, pack]\n1   0187-0004  1a550c33-456a-4833-814e-8591aea7c688        9  2022-12-23  2023-09-04  S338336589                             [manufacture]\n2   57894-030  a0a046c1-056d-45a9-bfd9-13b47c24f257       34  2022-04-12  2025-03-10  S338336589                   [analysis, manufacture]\n3   57894-160  b05c174f-832c-4321-b34f-2c4ad3742269        1  2021-10-18  2025-03-13  S338336589                             [manufacture]\n4   59353-065  0c7b81f2-0fd3-47cb-8b0f-185e07f19c87        3  2021-12-20  2024-01-31  S338336589             [analysis, manufacture, pack]\n5   66215-402  df502787-46ec-4dd1-a2c0-be90f6d95a5d       15  2022-11-30  9999-12-31  S338336589      [analysis, label, manufacture, pack]\n6   66215-403  df502787-46ec-4dd1-a2c0-be90f6d95a5d       15  2022-11-30  9999-12-31  S338336589      [analysis, label, manufacture, pack]\n7   66658-234  d9d74915-6606-4570-9c52-c4001d3177de       20  2020-12-30  2024-11-15  S338336589                   [analysis, manufacture]\n8   70842-225  5e755c40-6e73-4572-b474-4d8a131693d1        4  2023-01-20  2024-12-23  S338336589  [analysis, manufacture, pack, sterilize]\n9   70842-240  90073508-6dca-4d27-aa5a-ed837737c35b        1  2023-06-13  2024-10-24  S338336589                             [manufacture]\n10  71390-011  4e1838f2-b999-41a7-a761-d94f09aa531f        7  2023-01-26  2023-10-18  S338336589             [analysis, manufacture, pack]\n           id       duns                  name country registrant_id\n0  S338336589  338336589  Patheon Italia S.p.A     ITA    R079415560\n"
+    ],
+    "rows_sha256": "dcad43719762a97126c87f66673fa307a557276004503c97214d8da69a5d1700"
+   },
+   "ms": 29.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe site with DUNS 338336589 is Patheon Italia S.p.A. (site S338336589). All 11 matched MADE_AT links are in effect on 2023-07-19 (from \u2264 2023-07-19 < to), and each row's operations include \"manufacture\", so each product's label on that date named this plant as a factory.\n\nProducts from the buyer's list: 57894-030, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 71390-011, 70842-225, 66215-402, 70842-240 \u2014 11 products. The others (0008-4994, 67457-587, 55513-670, 78206-162, 62756-059, 70121-1647, 60505-6098) had no such link in force on that date.\n\n",
+   "usage": {
+    "input_tokens": 4040,
+    "output_tokens": 1465,
+    "reasoning_tokens_in_output": 637,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.93,
+   "calls": [
+    {
+     "id": "2e4236d25",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Eleven products had labels in force on 2023-07-19 naming the plant with DUNS 338336589 (Patheon Italia S.p.A.) as a factory: 57894-030, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 71390-011, 70842-225, 66215-402, 70842-240.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "57894-030",
+       "57894-160",
+       "66215-403",
+       "0187-0004",
+       "59353-065",
+       "66658-234",
+       "0008-4990",
+       "71390-011",
+       "70842-225",
+       "66215-402",
+       "70842-240"
+      ],
+      "count": 11,
+      "cited_keys": [
+       "57894-030",
+       "57894-160",
+       "66215-403",
+       "0187-0004",
+       "59353-065",
+       "66658-234",
+       "0008-4990",
+       "71390-011",
+       "70842-225",
+       "66215-402",
+       "70842-240"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Eleven products had labels in force on 2023-07-19 naming the plant with DUNS 338336589 (Patheon Italia S.p.A.) as a factory: 57894-030, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 71390-011, 70842-225, 66215-402, 70842-240.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "57894-030",
+   "57894-160",
+   "66215-403",
+   "0187-0004",
+   "59353-065",
+   "66658-234",
+   "0008-4990",
+   "71390-011",
+   "70842-225",
+   "66215-402",
+   "70842-240"
+  ],
+  "count": 11,
+  "cited_keys": [
+   "57894-030",
+   "57894-160",
+   "66215-403",
+   "0187-0004",
+   "59353-065",
+   "66658-234",
+   "0008-4990",
+   "71390-011",
+   "70842-225",
+   "66215-402",
+   "70842-240"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6112,
+  "output_tokens": 2284,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-L04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.73,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.00945404,
+ "score": {
+  "qid": "v2-L04",
+  "pattern": "L_list_check",
+  "cluster": "site:S338336589",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 11,
+  "cited_valid": 11,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6112,
+  "output_tokens": 2284,
+  "cost_usd": 0.00945404,
+  "wall_s": 8.73
+ }
+}

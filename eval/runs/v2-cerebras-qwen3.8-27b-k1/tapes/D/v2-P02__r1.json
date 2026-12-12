@@ -1,0 +1,333 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 985084409 as a factory. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:33:49+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2433,
+    "output_tokens": 329,
+    "reasoning_tokens_in_output": 190,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.41,
+   "calls": [
+    {
+     "id": "8255ec667",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:MADE_AT {from: $from, to: $to}]->(s:Site {duns: '985084409'})\nWHERE date('2026-12-10') >= $from AND date('2026-12-10') < $to\nRETURN DISTINCT p.id AS ndc\nORDER BY ndc;",
+      "parameters": {
+       "from": null,
+       "to": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:MADE_AT {from: $from, to: $to}]->(s:Site {duns: '985084409'})\nWHERE date('2026-12-10') >= $from AND date('2026-12-10') < $to\nRETURN DISTINCT p.id AS ndc\nORDER BY ndc;",
+    "parameters": {
+     "from": null,
+     "to": null
+    }
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:MADE_AT {from: $from, to: $to}]->(s:Site {duns: '985084409'})\nWHERE date('2026-12-10') >= $from AND date('2026-12-10') < $to\nRETURN DISTINCT p.id AS ndc\nORDER BY ndc;",
+     "parameters": {
+      "from": null,
+      "to": null
+     }
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 10.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nMy first query had a parameter mistake. Let me redo it properly.\n\n",
+   "usage": {
+    "input_tokens": 2903,
+    "output_tokens": 331,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.48,
+   "calls": [
+    {
+     "id": "1312ac858",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, s.id AS site_duns LIMIT 500;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, s.id AS site_duns LIMIT 500;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN DISTINCT p.id AS ndc, s.id AS site_duns LIMIT 500;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site_duns"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "ndc": "73594-0231",
+      "site_duns": "S985084409"
+     },
+     {
+      "ndc": "69639-106",
+      "site_duns": "S985084409"
+     }
+    ],
+    "rows_sha256": "c2d0a515105bd1fc3b641b84b11677bf4a56082561b70712dad5eeaa5e285eea",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 4.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nI found 2 products. Next, I'll check whether there are any MADE_AT links to this site missing date properties (which would have been excluded by the date filter), and double-check the overall situation.\n\n",
+   "usage": {
+    "input_tokens": 3423,
+    "output_tokens": 275,
+    "reasoning_tokens_in_output": 137,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.45,
+   "calls": [
+    {
+     "id": "0ac8d3013",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nRETURN DISTINCT p.id AS ndc, m.from AS from_, m.to AS to_, m.setid AS setid, m.version AS version ORDER BY ndc;"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nRETURN DISTINCT p.id AS ndc, m.from AS from_, m.to AS to_, m.setid AS setid, m.version AS version ORDER BY ndc;"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '985084409'})\nRETURN DISTINCT p.id AS ndc, m.from AS from_, m.to AS to_, m.setid AS setid, m.version AS version ORDER BY ndc;",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "from_",
+     "to_",
+     "setid",
+     "version"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "ndc": "69639-106",
+      "from_": "2026-06-25",
+      "to_": "9999-12-31",
+      "setid": "8e47618e-af46-4d82-94e8-1507c042252d",
+      "version": 19
+     },
+     {
+      "ndc": "69639-106",
+      "from_": "2023-12-05",
+      "to_": "2026-01-28",
+      "setid": "8e47618e-af46-4d82-94e8-1507c042252d",
+      "version": 16
+     },
+     {
+      "ndc": "73594-0231",
+      "from_": "2026-11-26",
+      "to_": "9999-12-31",
+      "setid": "d53aad46-1dc6-4b09-a44c-8c175ffa53e6",
+      "version": 1
+     }
+    ],
+    "rows_sha256": "b7d53d7f8408e0bb8173e16774664a6c9e65f410e01c7e6c8842b3ece215fbad",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth checks match. The only MADE_AT link to site S985084409 (DUNS 985084409) valid as of today (2026-12-10) belongs to the following products:\n\n- **69639-106** \u2014 label v19 in effect from 2026-06-25 through 9999-12-31\n- **73594-0231** \u2014 label v1 in effect from 2026-11-26 through 9999-12-31\n\n(One more link for 69639-106, from an old 2023\u20132026 label version, is expired and was correctly excluded.)\n\n",
+   "usage": {
+    "input_tokens": 4155,
+    "output_tokens": 679,
+    "reasoning_tokens_in_output": 298,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.64,
+   "calls": [
+    {
+     "id": "883a92089",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two products' labels in force on 2026-12-10 name the plant with DUNS 985084409 as a factory: 69639-106 and 73594-0231.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "69639-106",
+       "73594-0231"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "69639-106",
+       "73594-0231"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two products' labels in force on 2026-12-10 name the plant with DUNS 985084409 as a factory: 69639-106 and 73594-0231.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "69639-106",
+   "73594-0231"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "69639-106",
+   "73594-0231"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12914,
+  "output_tokens": 1614,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-P02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.01,
+ "backoff_wait_s": 20.0,
+ "cost_usd": 0.01518972,
+ "score": {
+  "qid": "v2-P02",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S985084409",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 12914,
+  "output_tokens": 1614,
+  "cost_usd": 0.01518972,
+  "wall_s": 22.01
+ }
+}

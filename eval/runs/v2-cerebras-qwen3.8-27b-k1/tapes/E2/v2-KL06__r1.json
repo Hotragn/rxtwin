@@ -1,0 +1,279 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 82432-103 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:04:21+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4191,
+    "output_tokens": 94,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.48,
+   "calls": [
+    {
+     "id": "c01c6f13c",
+     "name": "find_product",
+     "args": {
+      "text": "82432-103"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "82432-103"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "82432-103",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "82432-103",
+      "name": "NICARDIPINE HYDROCHLORIDE",
+      "labeler": "Chengdu Shuode Pharmaceutical Co., Ltd",
+      "drug_id": "NICARDIPINE|INJ"
+     }
+    ],
+    "rows_sha256": "e8e87a992a3e7dbed64aad58e471231b03e3a216aed070a43bf9636bb14e2785"
+   },
+   "ms": 176.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4421,
+    "output_tokens": 120,
+    "reasoning_tokens_in_output": 25,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "87cc6b525",
+     "name": "who_makes",
+     "args": {
+      "ndc": "82432-103",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "a25cddcae",
+     "name": "label_history",
+     "args": {
+      "ndc": "82432-103"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "82432-103",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "82432-103",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "82432-103",
+      "labeler": "Chengdu Shuode Pharmaceutical Co., Ltd",
+      "site_duns": "408709974",
+      "site_name": "Chengdu Shuode Pharmaceutical Co., Ltd",
+      "registrant": "Chengdu Shuode Pharmaceutical Co.,Ltd",
+      "registrant_duns": "408709974",
+      "from": "2026-11-11",
+      "to": "9999-12-31",
+      "setid": "433dbca3-0a86-44c2-835d-1051c1c93878",
+      "version": 6,
+      "on_date": "2026-12-10",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "020dd3eb3961ed5d2d3ba68ef517e4fe2b316de2fe02e156e3ca99686c08e21f",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 2.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "82432-103"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "82432-103"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "82432-103",
+      "setid": "433dbca3-0a86-44c2-835d-1051c1c93878",
+      "version": 3,
+      "from": "2024-09-12",
+      "to": "2025-09-22",
+      "role": "factory",
+      "site_duns": "408709974",
+      "site_name": "Chengdu Shuode Pharmaceutical Co., Ltd",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "82432-103",
+      "setid": "433dbca3-0a86-44c2-835d-1051c1c93878",
+      "version": 6,
+      "from": "2026-11-11",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "408709974",
+      "site_name": "Chengdu Shuode Pharmaceutical Co., Ltd",
+      "ops": [
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "eb195c6e257abf4d3f289cf58adadb212a5ab80ea8957208ff95ab18f6c8c7f1"
+   },
+   "ms": 0.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label in force today of product 82432-103 (NICARDIPINE HYDROCHLORIDE, Chengdu Shuode Pharmaceutical Co., Ltd, label version 6, in force since 2026-11-11) names exactly one factory: Chengdu Shuode Pharmaceutical Co., Ltd, DUNS 408709974.\n\n",
+   "usage": {
+    "input_tokens": 5263,
+    "output_tokens": 322,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.0,
+   "calls": [
+    {
+     "id": "af8c7d13f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 82432-103 names one factory: Chengdu Shuode Pharmaceutical Co., Ltd (DUNS 408709974).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "408709974"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "82432-103",
+       "408709974"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 82432-103 names one factory: Chengdu Shuode Pharmaceutical Co., Ltd (DUNS 408709974).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "408709974"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "82432-103",
+   "408709974"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13875,
+  "output_tokens": 536,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-KL06",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.15,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.01453489,
+ "score": {
+  "qid": "v2-KL06",
+  "pattern": "K_lookup",
+  "cluster": "NICARDIPINE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13875,
+  "output_tokens": 536,
+  "cost_usd": 0.01453489,
+  "wall_s": 23.15
+ }
+}

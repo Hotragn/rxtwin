@@ -1,0 +1,1352 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 57894-030, 0008-4994, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 67457-587, 71390-011, 70842-225, 55513-670, 66215-402, 78206-162, 70842-240, 62756-059, 70121-1647, 60505-6098. Which of them had a label in force on 2023-07-19 that named the plant with DUNS 338336589 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:34:12+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4418,
+    "output_tokens": 822,
+    "reasoning_tokens_in_output": 552,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.73,
+   "calls": [
+    {
+     "id": "ee2cbc951",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "57894-030",
+       "0008-4994",
+       "57894-160",
+       "66215-403",
+       "0187-0004",
+       "59353-065",
+       "66658-234",
+       "0008-4990",
+       "67457-587",
+       "71390-011",
+       "70842-225",
+       "55513-670",
+       "66215-402",
+       "78206-162",
+       "70842-240",
+       "62756-059",
+       "70121-1647",
+       "60505-6098"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "338336589"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "57894-030",
+     "0008-4994",
+     "57894-160",
+     "66215-403",
+     "0187-0004",
+     "59353-065",
+     "66658-234",
+     "0008-4990",
+     "67457-587",
+     "71390-011",
+     "70842-225",
+     "55513-670",
+     "66215-402",
+     "78206-162",
+     "70842-240",
+     "62756-059",
+     "70121-1647",
+     "60505-6098"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "338336589"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "57894-030",
+      "0008-4994",
+      "57894-160",
+      "66215-403",
+      "0187-0004",
+      "59353-065",
+      "66658-234",
+      "0008-4990",
+      "67457-587",
+      "71390-011",
+      "70842-225",
+      "55513-670",
+      "66215-402",
+      "78206-162",
+      "70842-240",
+      "62756-059",
+      "70121-1647",
+      "60505-6098"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "338336589"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "57894-030",
+      "ndc": "57894-030",
+      "name": "REMICADE",
+      "labeler": "Janssen Biotech, Inc.",
+      "labeler_duns": "099091753",
+      "labelers": [
+       {
+        "duns": "099091753",
+        "id": "L099091753",
+        "name": "Janssen Biotech, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "030606222",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       },
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "483237103",
+        "name": "Cilag AG",
+        "registrant": "Janssen Research & Development, L.L.C.",
+        "registrant_id": "R119237597"
+       },
+       {
+        "duns": "963971374",
+        "name": "Janssen-Cilag Manufacturing, LLC",
+        "registrant": "Janssen Research & Development, L.L.C.",
+        "registrant_id": "R119237597"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 2,
+      "input": "0008-4994",
+      "ndc": "0008-4994",
+      "name": "Tygacil",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "labeler_duns": "113008515",
+      "labelers": [
+       {
+        "duns": "113008515",
+        "id": "L113008515",
+        "name": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "542812040",
+        "name": "Wyeth Lederle SRL",
+        "registrant": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+        "registrant_id": "R113008515"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 3,
+      "input": "57894-160",
+      "ndc": "57894-160",
+      "name": "INFLIXIMAB",
+      "labeler": "Janssen Biotech, Inc.",
+      "labeler_duns": "099091753",
+      "labelers": [
+       {
+        "duns": "099091753",
+        "id": "L099091753",
+        "name": "Janssen Biotech, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "030606222",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       },
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "483237103",
+        "name": "Cilag AG",
+        "registrant": "Janssen Research & Development, L.L.C.",
+        "registrant_id": "R119237597"
+       },
+       {
+        "duns": "963971374",
+        "name": "Janssen-Cilag Manufacturing, LLC",
+        "registrant": "Janssen Research & Development, L.L.C.",
+        "registrant_id": "R119237597"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 4,
+      "input": "66215-403",
+      "ndc": "66215-403",
+      "name": "Veletri",
+      "labeler": "Actelion Pharmaceuticals US, Inc.",
+      "labeler_duns": "002641228",
+      "labelers": [
+       {
+        "duns": "002641228",
+        "id": "L002641228",
+        "name": "Actelion Pharmaceuticals US, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 5,
+      "input": "0187-0004",
+      "ndc": "0187-0004",
+      "name": "Siliq",
+      "labeler": "Bausch Health US LLC",
+      "labeler_duns": "831922468",
+      "labelers": [
+       {
+        "duns": "831922468",
+        "id": "L831922468",
+        "name": "Bausch Health US LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 6,
+      "input": "59353-065",
+      "ndc": "59353-065",
+      "name": "Korsuva",
+      "labeler": "Vifor (International), Inc.",
+      "labeler_duns": "482603065",
+      "labelers": [
+       {
+        "duns": "482603065",
+        "id": "L482603065",
+        "name": "Vifor (International), Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "079415560",
+        "name": "Patheon Manufacturing Services LLC",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 7,
+      "input": "66658-234",
+      "ndc": "66658-234",
+      "name": "Kineret",
+      "labeler": "Swedish Orphan Biovitrum AB (publ)",
+      "labeler_duns": "354010589",
+      "labelers": [
+       {
+        "duns": "354010589",
+        "id": "L354010589",
+        "name": "Swedish Orphan Biovitrum AB (publ)"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "354433591",
+        "name": "Pfizer Health AB",
+        "registrant": "Pfizer Inc",
+        "registrant_id": "R113480771"
+       },
+       {
+        "duns": "776024627",
+        "name": "Swedish Orphan Biovitrum AB (publ), Sweden",
+        "registrant": null,
+        "registrant_id": null
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 8,
+      "input": "0008-4990",
+      "ndc": "0008-4990",
+      "name": "Tygacil",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "labeler_duns": "113008515",
+      "labelers": [
+       {
+        "duns": "113008515",
+        "id": "L113008515",
+        "name": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "542812040",
+        "name": "Wyeth Lederle SRL",
+        "registrant": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+        "registrant_id": "R113008515"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 9,
+      "input": "67457-587",
+      "ndc": "67457-587",
+      "name": "EPOPROSTENOL",
+      "labeler": "Mylan Institutional LLC",
+      "labeler_duns": "790384502",
+      "labelers": [
+       {
+        "duns": "790384502",
+        "id": "L790384502",
+        "name": "Mylan Institutional LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": false,
+      "status": "NO_LABEL_IN_FORCE",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 10,
+      "input": "71390-011",
+      "ndc": "71390-011",
+      "name": "BYFAVO",
+      "labeler": "Acacia Pharma, Ltd.",
+      "labeler_duns": "779660930",
+      "labelers": [
+       {
+        "duns": "779660930",
+        "id": "L779660930",
+        "name": "Acacia Pharma, Ltd."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "630431955",
+        "name": "Cosmo S.p.A.",
+        "registrant": "Cosmo SpA",
+        "registrant_id": "R630431955"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 11,
+      "input": "70842-225",
+      "ndc": "70842-225",
+      "name": "Kimyrsa",
+      "labeler": "Melinta Therapeutics, LLC",
+      "labeler_duns": "034132850",
+      "labelers": [
+       {
+        "duns": "034132850",
+        "id": "L034132850",
+        "name": "Melinta Therapeutics, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 12,
+      "input": "55513-670",
+      "ndc": "55513-670",
+      "name": "AVSOLA",
+      "labeler": "Amgen Inc",
+      "labeler_duns": "039976196",
+      "labelers": [
+       {
+        "duns": "039976196",
+        "id": "L039976196",
+        "name": "Amgen Inc"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 13,
+      "input": "66215-402",
+      "ndc": "66215-402",
+      "name": "Veletri",
+      "labeler": "Actelion Pharmaceuticals US, Inc.",
+      "labeler_duns": "002641228",
+      "labelers": [
+       {
+        "duns": "002641228",
+        "id": "L002641228",
+        "name": "Actelion Pharmaceuticals US, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "326482247",
+        "name": "Wasserburger Arzneimittelwerk GmbH",
+        "registrant": "Wasserburger Arzneimittelwerk GmbH",
+        "registrant_id": "R326482247"
+       },
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 14,
+      "input": "78206-162",
+      "ndc": "78206-162",
+      "name": "Renflexis",
+      "labeler": "Organon LLC",
+      "labeler_duns": "117494753",
+      "labelers": [
+       {
+        "duns": "117494753",
+        "id": "L117494753",
+        "name": "Organon LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 15,
+      "input": "70842-240",
+      "ndc": "70842-240",
+      "name": "REZZAYO",
+      "labeler": "Melinta Therapeutics, LLC",
+      "labeler_duns": "034132850",
+      "labelers": [
+       {
+        "duns": "034132850",
+        "id": "L034132850",
+        "name": "Melinta Therapeutics, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 16,
+      "input": "62756-059",
+      "ndc": "62756-059",
+      "name": "epoprostenol",
+      "labeler": "Sun Pharmaceutical Industries, Inc.",
+      "labeler_duns": "146974886",
+      "labelers": [
+       {
+        "duns": "146974886",
+        "id": "L146974886",
+        "name": "Sun Pharmaceutical Industries, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "139261648",
+        "name": "Sun Pharmaceutical Industries, Inc.",
+        "registrant": null,
+        "registrant_id": null
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 17,
+      "input": "70121-1647",
+      "ndc": "70121-1647",
+      "name": "Tigecycline",
+      "labeler": "Amneal Pharmaceuticals LLC",
+      "labeler_duns": "827748190",
+      "labelers": [
+       {
+        "duns": "827748190",
+        "id": "L827748190",
+        "name": "Amneal Pharmaceuticals LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 18,
+      "input": "60505-6098",
+      "ndc": "60505-6098",
+      "name": "Tigecycline",
+      "labeler": "Apotex Corp.",
+      "labeler_duns": "845263701",
+      "labelers": [
+       {
+        "duns": "845263701",
+        "id": "L845263701",
+        "name": "Apotex Corp."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     }
+    ],
+    "rows_sha256": "ae9e580f5d5ebdbe82c8f372c8a6f39063364cf92e7017ee8fd28b55525708f7"
+   },
+   "ms": 12.4,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nI checked the first 7 rows. Since the results were cut off partway through, I'll check the remaining products individually to confirm.\n\n",
+   "usage": {
+    "input_tokens": 7045,
+    "output_tokens": 556,
+    "reasoning_tokens_in_output": 334,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.74,
+   "calls": [
+    {
+     "id": "82afb0029",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "0008-4990",
+       "67457-587",
+       "71390-011",
+       "70842-225",
+       "55513-670",
+       "66215-402",
+       "78206-162",
+       "70842-240",
+       "62756-059",
+       "70121-1647",
+       "60505-6098"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "338336589"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "0008-4990",
+     "67457-587",
+     "71390-011",
+     "70842-225",
+     "55513-670",
+     "66215-402",
+     "78206-162",
+     "70842-240",
+     "62756-059",
+     "70121-1647",
+     "60505-6098"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "338336589"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "0008-4990",
+      "67457-587",
+      "71390-011",
+      "70842-225",
+      "55513-670",
+      "66215-402",
+      "78206-162",
+      "70842-240",
+      "62756-059",
+      "70121-1647",
+      "60505-6098"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "338336589"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "0008-4990",
+      "ndc": "0008-4990",
+      "name": "Tygacil",
+      "labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "labeler_duns": "113008515",
+      "labelers": [
+       {
+        "duns": "113008515",
+        "id": "L113008515",
+        "name": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "542812040",
+        "name": "Wyeth Lederle SRL",
+        "registrant": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+        "registrant_id": "R113008515"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 2,
+      "input": "67457-587",
+      "ndc": "67457-587",
+      "name": "EPOPROSTENOL",
+      "labeler": "Mylan Institutional LLC",
+      "labeler_duns": "790384502",
+      "labelers": [
+       {
+        "duns": "790384502",
+        "id": "L790384502",
+        "name": "Mylan Institutional LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": false,
+      "status": "NO_LABEL_IN_FORCE",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 3,
+      "input": "71390-011",
+      "ndc": "71390-011",
+      "name": "BYFAVO",
+      "labeler": "Acacia Pharma, Ltd.",
+      "labeler_duns": "779660930",
+      "labelers": [
+       {
+        "duns": "779660930",
+        "id": "L779660930",
+        "name": "Acacia Pharma, Ltd."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       },
+       {
+        "duns": "630431955",
+        "name": "Cosmo S.p.A.",
+        "registrant": "Cosmo SpA",
+        "registrant_id": "R630431955"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 4,
+      "input": "70842-225",
+      "ndc": "70842-225",
+      "name": "Kimyrsa",
+      "labeler": "Melinta Therapeutics, LLC",
+      "labeler_duns": "034132850",
+      "labelers": [
+       {
+        "duns": "034132850",
+        "id": "L034132850",
+        "name": "Melinta Therapeutics, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 5,
+      "input": "55513-670",
+      "ndc": "55513-670",
+      "name": "AVSOLA",
+      "labeler": "Amgen Inc",
+      "labeler_duns": "039976196",
+      "labelers": [
+       {
+        "duns": "039976196",
+        "id": "L039976196",
+        "name": "Amgen Inc"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 6,
+      "input": "66215-402",
+      "ndc": "66215-402",
+      "name": "Veletri",
+      "labeler": "Actelion Pharmaceuticals US, Inc.",
+      "labeler_duns": "002641228",
+      "labelers": [
+       {
+        "duns": "002641228",
+        "id": "L002641228",
+        "name": "Actelion Pharmaceuticals US, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "326482247",
+        "name": "Wasserburger Arzneimittelwerk GmbH",
+        "registrant": "Wasserburger Arzneimittelwerk GmbH",
+        "registrant_id": "R326482247"
+       },
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 7,
+      "input": "78206-162",
+      "ndc": "78206-162",
+      "name": "Renflexis",
+      "labeler": "Organon LLC",
+      "labeler_duns": "117494753",
+      "labelers": [
+       {
+        "duns": "117494753",
+        "id": "L117494753",
+        "name": "Organon LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 8,
+      "input": "70842-240",
+      "ndc": "70842-240",
+      "name": "REZZAYO",
+      "labeler": "Melinta Therapeutics, LLC",
+      "labeler_duns": "034132850",
+      "labelers": [
+       {
+        "duns": "034132850",
+        "id": "L034132850",
+        "name": "Melinta Therapeutics, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "338336589",
+        "name": "Patheon Italia S.p.A",
+        "registrant": "Patheon Manufacturing Services LLC",
+        "registrant_id": "R079415560"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 9,
+      "input": "62756-059",
+      "ndc": "62756-059",
+      "name": "epoprostenol",
+      "labeler": "Sun Pharmaceutical Industries, Inc.",
+      "labeler_duns": "146974886",
+      "labelers": [
+       {
+        "duns": "146974886",
+        "id": "L146974886",
+        "name": "Sun Pharmaceutical Industries, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "139261648",
+        "name": "Sun Pharmaceutical Industries, Inc.",
+        "registrant": null,
+        "registrant_id": null
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 10,
+      "input": "70121-1647",
+      "ndc": "70121-1647",
+      "name": "Tigecycline",
+      "labeler": "Amneal Pharmaceuticals LLC",
+      "labeler_duns": "827748190",
+      "labelers": [
+       {
+        "duns": "827748190",
+        "id": "L827748190",
+        "name": "Amneal Pharmaceuticals LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 11,
+      "input": "60505-6098",
+      "ndc": "60505-6098",
+      "name": "Tigecycline",
+      "labeler": "Apotex Corp.",
+      "labeler_duns": "845263701",
+      "labelers": [
+       {
+        "duns": "845263701",
+        "id": "L845263701",
+        "name": "Apotex Corp."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     }
+    ],
+    "rows_sha256": "11310f03ee15c08f08b71d10fddccbd9cc7d21ecc072c690b296bbe3de3b0d1f"
+   },
+   "ms": 12.7,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nTwo rows remain unconfirmed. Checking them individually:\n\n",
+   "usage": {
+    "input_tokens": 9582,
+    "output_tokens": 192,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 13.61,
+   "calls": [
+    {
+     "id": "902b042e8",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "70121-1647",
+       "60505-6098"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "338336589"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "70121-1647",
+     "60505-6098"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "338336589"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "70121-1647",
+      "60505-6098"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "338336589"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "70121-1647",
+      "ndc": "70121-1647",
+      "name": "Tigecycline",
+      "labeler": "Amneal Pharmaceuticals LLC",
+      "labeler_duns": "827748190",
+      "labelers": [
+       {
+        "duns": "827748190",
+        "id": "L827748190",
+        "name": "Amneal Pharmaceuticals LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 2,
+      "input": "60505-6098",
+      "ndc": "60505-6098",
+      "name": "Tigecycline",
+      "labeler": "Apotex Corp.",
+      "labeler_duns": "845263701",
+      "labelers": [
+       {
+        "duns": "845263701",
+        "id": "L845263701",
+        "name": "Apotex Corp."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "918601238",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "338336589",
+      "exposure": "NO_SHARED_SOURCE"
+     }
+    ],
+    "rows_sha256": "60ccdbacfa24bbd661bf3748b25b2040e296e522b52ba14a0a20ab6008b52055"
+   },
+   "ms": 4.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nAll 18 products confirmed. Results from 2023-07-19:\n\n**Have Patheon Italia S.p.A (DUNS 338336589) named as a factory on the in-force label (SAME_PLANT):**\n- 57894-030 (Remicade)\n- 57894-160 (Infliximab)\n- 66215-403 (Veletri)\n- 0187-0004 (Siliq)\n- 59353-065 (Korsuva)\n- 66658-234 (Kineret)\n- 0008-4990 (Tygacil)\n- 71390-011 (Byfavo)\n- 70842-225 (Kimyrsa)\n- 66215-402 (Veletri)\n- 70842-240 (Rezzayo)\n\n**No match:** 0008-4994 (only Wyeth Lederle SRL), 67457-587 (no label in force), 55513-670 and 78206-162 (plant not listed), 62756-059, 70121-1647, 60505-6098 (different plants, no shared source).\n\n",
+   "usage": {
+    "input_tokens": 10335,
+    "output_tokens": 2777,
+    "reasoning_tokens_in_output": 1906,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 18.71,
+   "calls": [
+    {
+     "id": "61e26d3fd",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-07-19, 11 products on the list had a label in force naming plant DUNS 338336589 (Patheon Italia S.p.A) as a factory: 57894-030, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 71390-011, 70842-225, 66215-402, 70842-240.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "57894-030",
+       "57894-160",
+       "66215-403",
+       "0187-0004",
+       "59353-065",
+       "66658-234",
+       "0008-4990",
+       "71390-011",
+       "70842-225",
+       "66215-402",
+       "70842-240"
+      ],
+      "count": 11,
+      "cited_keys": [
+       "57894-030",
+       "57894-160",
+       "66215-403",
+       "0187-0004",
+       "59353-065",
+       "66658-234",
+       "0008-4990",
+       "71390-011",
+       "70842-225",
+       "66215-402",
+       "70842-240",
+       "338336589"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-07-19, 11 products on the list had a label in force naming plant DUNS 338336589 (Patheon Italia S.p.A) as a factory: 57894-030, 57894-160, 66215-403, 0187-0004, 59353-065, 66658-234, 0008-4990, 71390-011, 70842-225, 66215-402, 70842-240.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "57894-030",
+   "57894-160",
+   "66215-403",
+   "0187-0004",
+   "59353-065",
+   "66658-234",
+   "0008-4990",
+   "71390-011",
+   "70842-225",
+   "66215-402",
+   "70842-240"
+  ],
+  "count": 11,
+  "cited_keys": [
+   "57894-030",
+   "57894-160",
+   "66215-403",
+   "0187-0004",
+   "59353-065",
+   "66658-234",
+   "0008-4990",
+   "71390-011",
+   "70842-225",
+   "66215-402",
+   "70842-240",
+   "338336589"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 31380,
+  "output_tokens": 4347,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-L04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 41.82,
+ "backoff_wait_s": 36.0,
+ "cost_usd": 0.037543230000000004,
+ "score": {
+  "qid": "v2-L04",
+  "pattern": "L_list_check",
+  "cluster": "site:S338336589",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 12,
+  "cited_valid": 12,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 31380,
+  "output_tokens": 4347,
+  "cost_usd": 0.037543230000000004,
+  "wall_s": 41.82
+ }
+}

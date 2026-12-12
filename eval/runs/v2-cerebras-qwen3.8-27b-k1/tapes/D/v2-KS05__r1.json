@@ -1,0 +1,232 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store does the labeler Novo Nordisk (DUNS 622920320) have? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:40:00+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2430,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "d29c38e3f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler {duns: '622920320'})-[:LABELS]->(p:Product) RETURN count(p) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler {duns: '622920320'})-[:LABELS]->(p:Product) RETURN count(p) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler {duns: '622920320'})-[:LABELS]->(p:Product) RETURN count(p) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 36
+     }
+    ],
+    "rows_sha256": "710cc4d01eb958e16167114cf28046f2d622cde842c63082a98b26b270db2d4e",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Labeler without a range index on (:Labeler {duns})",
+      "remedy": "CREATE INDEX relate_Labeler__duns FOR (n:Labeler) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 21.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2774,
+    "output_tokens": 94,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "a24817519",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler {duns: '622920320'}) RETURN l.id, l.name, l.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler {duns: '622920320'}) RETURN l.id, l.name, l.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler {duns: '622920320'}) RETURN l.id, l.name, l.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.id": "L622920320",
+      "l.name": "Novo Nordisk",
+      "l.duns": "622920320"
+     }
+    ],
+    "rows_sha256": "6b7f91db12ca258bf5a5d5217ccbc96c01ae5e0b9a32b4dc1867850191099a56",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Labeler without a range index on (:Labeler {duns})",
+      "remedy": "CREATE INDEX relate_Labeler__duns FOR (n:Labeler) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 8.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3150,
+    "output_tokens": 163,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.44,
+   "calls": [
+    {
+     "id": "e59e350b0",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Novo Nordisk (DUNS 622920320) labels 36 products in the store.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 36,
+      "cited_keys": [
+       "622920320"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Novo Nordisk (DUNS 622920320) labels 36 products in the store.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 36,
+  "cited_keys": [
+   "622920320"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8354,
+  "output_tokens": 362,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-KS05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.06,
+ "backoff_wait_s": 10.0,
+ "cost_usd": 0.008809839999999998,
+ "score": {
+  "qid": "v2-KS05",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8354,
+  "output_tokens": 362,
+  "cost_usd": 0.008809839999999998,
+  "wall_s": 11.06
+ }
+}

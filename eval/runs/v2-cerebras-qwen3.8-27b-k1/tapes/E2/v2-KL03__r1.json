@@ -1,0 +1,307 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 49643-315 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:29:27+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4191,
+    "output_tokens": 119,
+    "reasoning_tokens_in_output": 85,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.38,
+   "calls": [
+    {
+     "id": "507d7c3b1",
+     "name": "find_product",
+     "args": {
+      "text": "49643-315"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "49643-315"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "49643-315",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "49643-315",
+      "name": "Short Ragweed",
+      "labeler": "Allermed Laboratories, Inc.",
+      "drug_id": "AMBROSIA ARTEMISIIFOLIA POLLEN|INJ"
+     }
+    ],
+    "rows_sha256": "953535d3e29140282d575aabe4ddc0ea8cc846a5a9d4d5a79e95fae5576e1488"
+   },
+   "ms": 219.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4418,
+    "output_tokens": 214,
+    "reasoning_tokens_in_output": 154,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 28.51,
+   "calls": [
+    {
+     "id": "601756da3",
+     "name": "who_makes",
+     "args": {
+      "ndc": "49643-315",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "49643-315",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "49643-315",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "49643-315",
+      "labeler": "Allermed Laboratories, Inc.",
+      "site_duns": "073364531",
+      "site_name": "Allermed Laboratories, Inc.",
+      "registrant": "Allermed Laboratories, Inc.",
+      "registrant_duns": "073364531",
+      "from": "2025-06-05",
+      "to": "9999-12-31",
+      "setid": "1482f8a2-c2c0-45a1-8e90-b427227f0b28",
+      "version": 6,
+      "on_date": "2026-12-10",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "a01c2c6b6adc8ffbd793c0dd3b52bfbba14f9a237ff1cf8dee0c1ce97de50aab",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4822,
+    "output_tokens": 110,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.35,
+   "calls": [
+    {
+     "id": "92a08b3ce",
+     "name": "label_history",
+     "args": {
+      "ndc": "49643-315"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "49643-315"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "49643-315"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "49643-315",
+      "setid": "1482f8a2-c2c0-45a1-8e90-b427227f0b28",
+      "version": 4,
+      "from": "2019-09-19",
+      "to": "2024-09-13",
+      "role": "factory",
+      "site_duns": "073364531",
+      "site_name": "Allermed Laboratories, Inc.",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "49643-315",
+      "setid": "1482f8a2-c2c0-45a1-8e90-b427227f0b28",
+      "version": 5,
+      "from": "2024-09-13",
+      "to": "2025-06-05",
+      "role": "factory",
+      "site_duns": "073364531",
+      "site_name": "Allermed Laboratories, Inc.",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "49643-315",
+      "setid": "1482f8a2-c2c0-45a1-8e90-b427227f0b28",
+      "version": 6,
+      "from": "2025-06-05",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "073364531",
+      "site_name": "Allermed Laboratories, Inc.",
+      "ops": [
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "79314c693da9c81619fb1fabb73c90fce8129cba0f7a37f3961154f7b8e5b91c"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label in force today (version 6, in force since 2025-06-05) names one factory: Allermed Laboratories, Inc., DUNS 073364531 (registered to the same company).\n\n",
+   "usage": {
+    "input_tokens": 5380,
+    "output_tokens": 293,
+    "reasoning_tokens_in_output": 66,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.62,
+   "calls": [
+    {
+     "id": "d9148c2d5",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today of product 49643-315 (Short Ragweed, Allermed Laboratories, Inc.) names one factory: Allermed Laboratories, Inc., DUNS 073364531.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "073364531"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "49643-315",
+       "073364531"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today of product 49643-315 (Short Ragweed, Allermed Laboratories, Inc.) names one factory: Allermed Laboratories, Inc., DUNS 073364531.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "073364531"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "49643-315",
+   "073364531"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 18811,
+  "output_tokens": 736,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-KL03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 49.09,
+ "backoff_wait_s": 26.0,
+ "cost_usd": 0.01971953,
+ "score": {
+  "qid": "v2-KL03",
+  "pattern": "K_lookup",
+  "cluster": "AMBROSIA ARTEMISIIFOLIA POLLEN|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 18811,
+  "output_tokens": 736,
+  "cost_usd": 0.01971953,
+  "wall_s": 49.09
+ }
+}

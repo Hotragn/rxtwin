@@ -1,0 +1,186 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 51662-1531? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:31:21+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4192,
+    "output_tokens": 77,
+    "reasoning_tokens_in_output": 41,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.28,
+   "calls": [
+    {
+     "id": "0a72a0f5d",
+     "name": "lookup_product",
+     "args": {
+      "text": "51662-1531"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "51662-1531"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "51662-1531",
+     "on_date": "2026-12-11",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "51662-1531",
+      "name": "EPINEPHRINE",
+      "generic": "EPINEPHRINE",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L045657305",
+      "labeler": "HF Acquisition Co LLC, DBA HealthFirst",
+      "labeler_duns": "045657305",
+      "labelers": [
+       {
+        "duns": "045657305",
+        "id": "L045657305",
+        "name": "HF Acquisition Co LLC, DBA HealthFirst"
+       }
+      ],
+      "drug_id": "EPINEPHRINE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "112e8b7f80e7992713dd5d4b5ee24363c535d4f1be4dbf77089695e6f1d4bd76"
+   },
+   "ms": 220.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4590,
+    "output_tokens": 263,
+    "reasoning_tokens_in_output": 78,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.41,
+   "calls": [
+    {
+     "id": "5274fb526",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 51662-1531 (EPINEPHRINE injection) is HF Acquisition Co LLC, DBA HealthFirst, with DUNS number 045657305.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "51662-1531",
+       "045657305"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "51662-1531",
+       "045657305"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 51662-1531 (EPINEPHRINE injection) is HF Acquisition Co LLC, DBA HealthFirst, with DUNS number 045657305.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "51662-1531",
+   "045657305"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "51662-1531",
+   "045657305"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8782,
+  "output_tokens": 340,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-KL01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.91,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.00920078,
+ "score": {
+  "qid": "v2-KL01",
+  "pattern": "K_lookup",
+  "cluster": "EPINEPHRINE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 8782,
+  "output_tokens": 340,
+  "cost_usd": 0.00920078,
+  "wall_s": 1.91
+ }
+}

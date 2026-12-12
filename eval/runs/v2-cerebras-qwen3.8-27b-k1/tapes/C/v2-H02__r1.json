@@ -1,0 +1,145 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-02-08, which factories did the label of product 67684-4230 (Guerbet LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:31:23+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1867,
+    "output_tokens": 306,
+    "reasoning_tokens_in_output": 148,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "636f964f6",
+     "name": "run_python",
+     "args": {
+      "code": "df = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, m.site_id, s.duns, s.name AS site_name,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '67684-4230'\nORDER BY m.from_date\n\"\"\").df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "df = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, m.site_id, s.duns, s.name AS site_name,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '67684-4230'\nORDER BY m.from_date\n\"\"\").df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "df = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, p.name, l.name AS labeler_name, m.site_id, s.duns, s.name AS site_name,\n       m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id = '67684-4230'\nORDER BY m.from_date\n\"\"\").df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "          ndc      name labeler_name     site_id       duns                     site_name                                 setid  version   from_date     to_date                         ops\n0  67684-4230  ELUCIREM  Guerbet LLC  S109024984  109024984  LIEBEL-FLARSHEIM COMPANY LLC  ca582f31-1042-487f-82e4-533f1b541902        3  2022-11-10  2023-12-29  [label, manufacture, pack]\n1  67684-4230  ELUCIREM  Guerbet LLC  S109024984  109024984  LIEBEL-FLARSHEIM COMPANY LLC  ca582f31-1042-487f-82e4-533f1b541902        5  2024-02-08  2024-12-30  [label, manufacture, pack]\n2  67684-4230  ELUCIREM  Guerbet LLC  S109024984  109024984  LIEBEL-FLARSHEIM COMPANY LLC  ca582f31-1042-487f-82e4-533f1b541902       13  2026-03-12  9999-12-31  [label, manufacture, pack]\n3  67684-4230  ELUCIREM  Guerbet LLC  S342104149  342104149                    BIPSO GmbH  ca582f31-1042-487f-82e4-533f1b541902       13  2026-03-12  9999-12-31               [manufacture]\n"
+    ],
+    "rows_sha256": "2461d07a23b72af83f04ae016ce2d3290cadaae73fff248a35fe6f0c1ab44afc"
+   },
+   "ms": 21.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe label of 67684-4230 (ELUCIREM, Guerbet LLC) in force on 2024-02-08 is setid `ca582f31-...` version 5 (in force 2024-02-08 inclusive through 2024-12-30 exclusive), which names exactly one factory with a manufacture operation: LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984.\n\n",
+   "usage": {
+    "input_tokens": 2787,
+    "output_tokens": 535,
+    "reasoning_tokens_in_output": 232,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.63,
+   "calls": [
+    {
+     "id": "17bb430a9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2024-02-08, the in-force label (version 5) of product 67684-4230 (ELUCIREM, Guerbet LLC) named one factory: LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "109024984"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "109024984"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2024-02-08, the in-force label (version 5) of product 67684-4230 (ELUCIREM, Guerbet LLC) named one factory: LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "109024984"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "109024984"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4654,
+  "output_tokens": 841,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-H02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.19,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.00586055,
+ "score": {
+  "qid": "v2-H02",
+  "pattern": "H_dated_label",
+  "cluster": "GADOPICLENOL|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4654,
+  "output_tokens": 841,
+  "cost_usd": 0.00586055,
+  "wall_s": 8.19
+ }
+}

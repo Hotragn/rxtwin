@@ -1,0 +1,396 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0270-0083 (Bracco Diagnostics Inc). Would product 45567-0455 (Sun Pharmaceutical Industries, Inc.) be an independent backup on 2024-09-26? Give the backup verdict for current product 0270-0083 and candidate 45567-0455 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:28:08+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2505,
+    "output_tokens": 348,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "0682abce9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, p.name, p.generic, p.setid"
+     }
+    },
+    {
+     "id": "dd14ad57f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, d.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, p.name, p.generic, p.setid"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, p.name, p.generic, p.setid",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.setid"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "0270-0083",
+      "p.name": "Choletec",
+      "p.generic": "Mebrofenin",
+      "p.setid": "fd085485-998d-42a3-879a-b2d96cb8aed7"
+     },
+     {
+      "p.id": "45567-0455",
+      "p.name": "Kit for the Preparation of Technetium Tc 99m Mebrofenin",
+      "p.generic": "Kit for the Preparation of Technetium Tc 99m Mebrofenin",
+      "p.setid": "11492bd5-2ade-4eb4-a23c-b9be99c0d51a"
+     }
+    ],
+    "rows_sha256": "a588a3c252cf961709ee672812ae353b37941f9c2f3c3341704397bafed9003b"
+   },
+   "ms": 18.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, d.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE p.id IN ['0270-0083', '45567-0455'] RETURN p.id, d.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "d.name"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "45567-0455",
+      "d.name": "MEBROFENIN"
+     },
+     {
+      "p.id": "0270-0083",
+      "d.name": "MEBROFENIN"
+     }
+    ],
+    "rows_sha256": "9952f5b3f2d0cc058a632a5a4feada7cc22e6e2076a91cc7999a447fa579f352"
+   },
+   "ms": 12.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products are the same drug (MEBROFENIN). Now let me get the factories named by each product's label in force on 2024-09-26.\n\n",
+   "usage": {
+    "input_tokens": 3235,
+    "output_tokens": 369,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "e74af5cd3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '0270-0083' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops"
+     }
+    },
+    {
+     "id": "293f9c192",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '45567-0455' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '0270-0083' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '0270-0083' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.from",
+     "r.to",
+     "r.version",
+     "r.ops"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "0270-0083",
+      "s.duns": "069263643",
+      "s.name": "Jubilant HollisterStier",
+      "s.country": "USA",
+      "r.from": "2024-06-14",
+      "r.to": "2025-12-08",
+      "r.version": 9,
+      "r.ops": [
+       "analysis",
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "3b1df9af3176dc21e81c61ff9676243cbcc335a69edc9969651fd9d3d09db3fb"
+   },
+   "ms": 8.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '45567-0455' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site) WHERE p.id = '45567-0455' AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26') RETURN p.id, s.duns, s.name, s.country, r.from, r.to, r.version, r.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "r.from",
+     "r.to",
+     "r.version",
+     "r.ops"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "45567-0455",
+      "s.duns": "037074409",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "s.country": "USA",
+      "r.from": "2024-09-09",
+      "r.to": "9999-12-31",
+      "r.version": 11,
+      "r.ops": [
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "d85722f5a2718eed138a8dec1fbc64883670bacedf9a8fceadbd2b891e1c4bd8"
+   },
+   "ms": 3.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNow let me check the registrants of both factory sites.\n\n",
+   "usage": {
+    "input_tokens": 4193,
+    "output_tokens": 621,
+    "reasoning_tokens_in_output": 518,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.67,
+   "calls": [
+    {
+     "id": "928735600",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(rg:Registrant) WHERE s.duns IN ['069263643', '037074409'] RETURN s.duns, s.name, rg.duns, rg.name, rg.masked"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(rg:Registrant) WHERE s.duns IN ['069263643', '037074409'] RETURN s.duns, s.name, rg.duns, rg.name, rg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site)-[:REGISTERED_BY]->(rg:Registrant) WHERE s.duns IN ['069263643', '037074409'] RETURN s.duns, s.name, rg.duns, rg.name, rg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "s.name",
+     "rg.duns",
+     "rg.name",
+     "rg.masked"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "s.duns": "069263643",
+      "s.name": "Jubilant HollisterStier",
+      "rg.duns": "069263643",
+      "rg.name": "Jubilant HollisterStier LLC",
+      "rg.masked": false
+     },
+     {
+      "s.duns": "037074409",
+      "s.name": "Sun Pharmaceutical Industries, Inc.",
+      "rg.duns": "146974886",
+      "rg.name": "Sun Pharmaceutical Industries, Inc.",
+      "rg.masked": false
+     }
+    ],
+    "rows_sha256": "6c9929f0fffa78704fc49efac94e8765df3fcece1519d2af38225e98b46c0b1c"
+   },
+   "ms": 26.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nI have the evidence. Let me analyze:\n\n**Backup verdict for 0270-0083 (current) vs 45567-0455 (candidate) on 2024-09-26:**\n- 0270-0083's label in force on 2024-09-26 (v9, 2024-06-14 to 2025-12-08) names one factory: **069263643** (Jubilant HollisterStier, USA) \u2014 registrant: Jubilant HollisterStier LLC.\n- 45567-0455's label in force on 2024-09-26 (v11, 2024-09-09 to current) names one factory: **037074409** (Sun Pharmaceutical Industries, Inc., USA) \u2014 registrant: Sun Pharmaceutical Industries, Inc.\n- Both labels name a factory \u2192 not UNKNOWN.\n- No shared factory (069263643 \u2260 037074409) \u2192 not SAME_PLANT.\n- No shared registrant (Jubilant HollisterStier LLC \u2260 Sun Pharmaceutical Industries, Inc.) \u2192 not SAME_REGISTRANT.\n- **Verdict: NO_SHARED_SOURCE.**\n\nRegarding the \"independent backup\" question as phrased (avoiding an event E), the question doesn't specify an event E, so I'll answer the core backup verdict requested.\n\n",
+   "usage": {
+    "input_tokens": 4628,
+    "output_tokens": 1006,
+    "reasoning_tokens_in_output": 348,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.79,
+   "calls": [
+    {
+     "id": "97d287555",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 45567-0455 (Sun Pharmaceutical Industries, Inc.) would not be an independent backup for 0270-0083 (Bracco Diagnostics Inc / Choletec) on 2024-09-26. The backup verdict is NO_SHARED_SOURCE: 0270-0083's label in force that day names only factory 069263643 (Jubilant HollisterStier, registrant Jubilant HollisterStier LLC), while 45567-0455's label names only factory 037074409 (Sun Pharmaceutical Industries, Inc., registrant Sun Pharmaceutical Industries, Inc.). No factory is shared and no registrant is shared.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "0270-0083",
+       "45567-0455",
+       "069263643",
+       "037074409"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 45567-0455 (Sun Pharmaceutical Industries, Inc.) would not be an independent backup for 0270-0083 (Bracco Diagnostics Inc / Choletec) on 2024-09-26. The backup verdict is NO_SHARED_SOURCE: 0270-0083's label in force that day names only factory 069263643 (Jubilant HollisterStier, registrant Jubilant HollisterStier LLC), while 45567-0455's label names only factory 037074409 (Sun Pharmaceutical Industries, Inc., registrant Sun Pharmaceutical Industries, Inc.). No factory is shared and no registrant is shared.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "0270-0083",
+   "45567-0455",
+   "069263643",
+   "037074409"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14561,
+  "output_tokens": 2344,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "v2-B05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.37,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.017907950000000002,
+ "score": {
+  "qid": "v2-B05",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEBROFENIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 14561,
+  "output_tokens": 2344,
+  "cost_usd": 0.017907950000000002,
+  "wall_s": 10.37
+ }
+}

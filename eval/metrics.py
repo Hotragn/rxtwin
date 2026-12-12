@@ -103,7 +103,7 @@ def main(argv=None):
     if a.json:
         page = json.load(open(a.json)) if os.path.exists(a.json) else {}
         page["agents"] = block
-        json.dump(page, open(a.json, "w"), indent=1)
+        json.dump(page, open(a.json, "w"), indent=1, ensure_ascii=False)
         print(f"wrote the agents block of {a.json}")
     return 0
 

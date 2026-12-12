@@ -1,0 +1,599 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70069-363 (Somerset Therapeutics, LLC). Today, name the nearest independent source for 70069-363. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:23:07+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4230,
+    "output_tokens": 71,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "f039f2967",
+     "name": "find_product",
+     "args": {
+      "text": "70069-363"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "70069-363"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "70069-363",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "70069-363",
+      "name": "Sulfamethoxazole and Trimethoprim",
+      "labeler": "Somerset Therapeutics, LLC",
+      "drug_id": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ"
+     }
+    ],
+    "rows_sha256": "2c60587a12a13d970760e2c55d7e9fa40f03f9e99e49662d41c98000f42f7e74"
+   },
+   "ms": 102.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4474,
+    "output_tokens": 107,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 30.7,
+   "calls": [
+    {
+     "id": "7655b1196",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "70069-363"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "70069-363"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "70069-363",
+     "on_date": null,
+     "avoid_event": null,
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "70069-363",
+      "on_date": "2026-12-11",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S677236695"
+      ],
+      "avoid_registrants": [
+       "R677236695"
+      ],
+      "verdict": "NONE_FOUND",
+      "candidate_ndc": null,
+      "candidate_name": null,
+      "candidate_labeler": null,
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "hops": null,
+      "same_drug": null,
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "8cc9283316ea6dd85645c6d045fee0c8f174dddafeab77837b3de34c65705f6a",
+    "verdict": "NONE_FOUND",
+    "note": "No product of the same drug or of one therapeutic substitute names an independent factory on that date."
+   },
+   "ms": 28.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4835,
+    "output_tokens": 436,
+    "reasoning_tokens_in_output": 331,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.64,
+   "calls": [
+    {
+     "id": "4a125ad0e",
+     "name": "who_makes",
+     "args": {
+      "ndc": "70069-363"
+     }
+    },
+    {
+     "id": "fd12b87e0",
+     "name": "drug_labelers",
+     "args": {
+      "drug": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "70069-363"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "70069-363",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "70069-363",
+      "labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "registrant_duns": "677236695",
+      "from": "2025-07-23",
+      "to": "9999-12-31",
+      "setid": "ebb570bb-6e5e-489e-875c-9e7b3a6d716a",
+      "version": 10,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "5096178b93697b00d655ef112bd818879091fb2fb8830970f87bb3d468286954",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "drug_labelers",
+   "args_raw": {
+    "drug": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+     "on_date": "2026-12-10",
+     "limit": 50
+    },
+    "template_id": "drug_labelers@d066ea1499c6",
+    "rows": [
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-10",
+      "drug_id": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+      "drug": "SULFAMETHOXAZOLE + TRIMETHOPRIM",
+      "labelers": 2,
+      "labeler_id": "L079947873",
+      "labeler": "Somerset Therapeutics, LLC",
+      "labeler_duns": "079947873",
+      "products": 3,
+      "ndcs": [
+       "70069-361",
+       "70069-362",
+       "70069-363"
+      ]
+     },
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-10",
+      "drug_id": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+      "drug": "SULFAMETHOXAZOLE + TRIMETHOPRIM",
+      "labelers": 2,
+      "labeler_id": "L794362533",
+      "labeler": "Teva Parenteral Medicines, Inc.",
+      "labeler_duns": "794362533",
+      "products": 3,
+      "ndcs": [
+       "0703-9503",
+       "0703-9514",
+       "0703-9526"
+      ]
+     }
+    ],
+    "rows_sha256": "00397f932315f150de9dadf3317647a950320bed4210ecff1c9a513746e24b0d",
+    "verdict": "FOUND",
+    "note": "Labelers with a product of this drug whose label is in force on the date."
+   },
+   "ms": 6.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5802,
+    "output_tokens": 386,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.79,
+   "calls": [
+    {
+     "id": "dc7646746",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0703-9503"
+     }
+    },
+    {
+     "id": "9e2d376e9",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0703-9514"
+     }
+    },
+    {
+     "id": "08775467c",
+     "name": "who_makes",
+     "args": {
+      "ndc": "0703-9526"
+     }
+    },
+    {
+     "id": "023d3863d",
+     "name": "who_makes",
+     "args": {
+      "ndc": "70069-361"
+     }
+    },
+    {
+     "id": "c85481d6c",
+     "name": "who_makes",
+     "args": {
+      "ndc": "70069-362"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0703-9503"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0703-9503",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0703-9503",
+      "labeler": "Teva Parenteral Medicines, Inc.",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-11",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "898be296375c60bcb8dd55a7b2349a138c2c670e0b6d160763fda56550535ae7",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 6.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0703-9514"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0703-9514",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0703-9514",
+      "labeler": "Teva Parenteral Medicines, Inc.",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-11",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "12879e7eaaa00f282c2cea8d490c6f9e8f2f665186919443d9d4a48ea4fed2be",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 4.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "0703-9526"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "0703-9526",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "0703-9526",
+      "labeler": "Teva Parenteral Medicines, Inc.",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-11",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "3c958bd28ed7605c75ecb15e6276488959aff5935e10d5cd9e597a3c66eb9fda",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 0.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "70069-361"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "70069-361",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "70069-361",
+      "labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "registrant_duns": "677236695",
+      "from": "2025-07-23",
+      "to": "9999-12-31",
+      "setid": "ebb570bb-6e5e-489e-875c-9e7b3a6d716a",
+      "version": 10,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "bb05061655ffd0bd4c401aa05358265a221dd2cec1c01f9bc8b3972fe05caab4",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "70069-362"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "70069-362",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "70069-362",
+      "labeler": "Somerset Therapeutics, LLC",
+      "site_duns": "677236695",
+      "site_name": "Somerset Therapeutics Private Limited",
+      "registrant": "Somerset Therapeutics Private Limited",
+      "registrant_duns": "677236695",
+      "from": "2025-07-23",
+      "to": "9999-12-31",
+      "setid": "ebb570bb-6e5e-489e-875c-9e7b3a6d716a",
+      "version": 10,
+      "on_date": "2026-12-11",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "7c0a3a332828f04636eb3fd494925d1ae972573da10cb5b05cca1f7fa8d725b8",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 4.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nInvestigation results:\n\n- **70069-363** (Somerset Therapeutics, LLC, Sulfamethoxazole + Trimethoprim Injection): Its current label (Version 10, valid from 2025-07-23 to 9999-12-31) lists exactly one factory \u2014 **Somerset Therapeutics Private Limited, DUNS 677236695**, which is also the registry.\n- Products of the same drug:\n  - 70069-361 / 70069-362 (Somerset): Same factory DUNS 677236695 \u2192 not independent.\n  - 0703-9503 / 0703-9514 / 0703-9526 (Teva Parenteral Medicines): Current label does not list a factory \u2192 does not qualify as a substitute (a substitute must list at least one factory).\n- A shortest-path search (`nearest_independent_source`, no event, current-day date) was also run over drugs one step away at the therapeutic SUBSTITUTE level, but returned **NONE_FOUND**: none of those products list a factory avoiding the relevant factory / registry.\n\nTherefore, the answer is independent sources: nothing exists.\n\n",
+   "usage": {
+    "input_tokens": 7470,
+    "output_tokens": 1589,
+    "reasoning_tokens_in_output": 988,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 21.52,
+   "calls": [
+    {
+     "id": "dc976a3b1",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No independent source exists for 70069-363 today. Its label names only Somerset Therapeutics Private Limited (DUNS 677236695); its sister products 70069-361 and 70069-362 name that same plant, the other same-drug products (Teva's 0703-9503, 0703-9514, 0703-9526) name no factory at all, and the shortest-path search found no product of a one-step therapeutic substitute naming any independent factory (verdict NONE_FOUND).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "70069-363",
+       "70069-361",
+       "70069-362",
+       "0703-9503",
+       "0703-9514",
+       "0703-9526",
+       "677236695"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No independent source exists for 70069-363 today. Its label names only Somerset Therapeutics Private Limited (DUNS 677236695); its sister products 70069-361 and 70069-362 name that same plant, the other same-drug products (Teva's 0703-9503, 0703-9514, 0703-9526) name no factory at all, and the shortest-path search found no product of a one-step therapeutic substitute naming any independent factory (verdict NONE_FOUND).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "70069-363",
+   "70069-361",
+   "70069-362",
+   "0703-9503",
+   "0703-9514",
+   "0703-9526",
+   "677236695"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 26811,
+  "output_tokens": 2589,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 0,
+ "qid": "v2-N02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 63.11,
+ "backoff_wait_s": 59.0,
+ "cost_usd": 0.0304005,
+ "score": {
+  "qid": "v2-N02",
+  "pattern": "N_nearest_independent",
+  "cluster": "SULFAMETHOXAZOLE + TRIMETHOPRIM|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 7,
+  "cited_valid": 7,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "input_tokens": 26811,
+  "output_tokens": 2589,
+  "cost_usd": 0.0304005,
+  "wall_s": 63.11
+ }
+}

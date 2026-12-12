@@ -1,0 +1,719 @@
+{
+ "tape_version": 1,
+ "question": "How many products' labels in force today name the plant with DUNS 650446243 as a factory? Put the number in count.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:34:54+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 379,
+    "reasoning_tokens_in_output": 350,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.48,
+   "calls": [
+    {
+     "id": "5cf2ac478",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 31.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3257,
+    "output_tokens": 291,
+    "reasoning_tokens_in_output": 186,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.41,
+   "calls": [
+    {
+     "id": "685ee895d",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN count(DISTINCT p) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN count(DISTINCT p) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN count(DISTINCT p) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "n": 67
+     }
+    ],
+    "rows_sha256": "2d4efca2c9225b8277397805654f508ac983fc0991651c8a29e0fc630371a9df",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 10.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3678,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.34,
+   "calls": [
+    {
+     "id": "c67e441cb",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {duns: '650446243'}) RETURN s"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {duns: '650446243'}) RETURN s"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {duns: '650446243'}) RETURN s",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s": {
+       "kind": "node",
+       "id": 10979,
+       "labels": [
+        "Site"
+       ],
+       "properties": {
+        "country": "IND",
+        "duns": "650446243",
+        "id": "S650446243",
+        "name": "Dr.Reddy's Laboratories Ltd-FTO 7"
+       }
+      }
+     }
+    ],
+    "rows_sha256": "cd8ff93d80fc59c0b1f41298d6a0f7aaad4db4ef7ef2960c72eeb7a1847549dd",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 4.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe site exists (Dr. Reddy's Laboratories Ltd FTO 7, India). Let me verify the count with an alternative query.\n\n",
+   "usage": {
+    "input_tokens": 4058,
+    "output_tokens": 306,
+    "reasoning_tokens_in_output": 149,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.43,
+   "calls": [
+    {
+     "id": "69cfad8d9",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nRETURN count(*) AS links_all, count(DISTINCT p) AS products_all,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS links_today"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nRETURN count(*) AS links_all, count(DISTINCT p) AS products_all,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS links_today"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nRETURN count(*) AS links_all, count(DISTINCT p) AS products_all,\n       sum(CASE WHEN m.from <= date('2026-12-10') AND date('2026-12-10') < m.to THEN 1 ELSE 0 END) AS links_today",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "links_all",
+     "products_all",
+     "links_today"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "links_all": 111,
+      "products_all": 67,
+      "links_today": 68
+     }
+    ],
+    "rows_sha256": "e8dde02daa996e08fe0a986226fe5036bbea58228610bb322fb21ebbc057b1a4",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 9.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4576,
+    "output_tokens": 211,
+    "reasoning_tokens_in_output": 88,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.48,
+   "calls": [
+    {
+     "id": "a22ae71ca",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH p, count(*) AS links\nRETURN count(*) AS products, sum(links) AS total_links, max(links) AS max_links"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH p, count(*) AS links\nRETURN count(*) AS products, sum(links) AS total_links, max(links) AS max_links"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nWITH p, count(*) AS links\nRETURN count(*) AS products, sum(links) AS total_links, max(links) AS max_links",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "products",
+     "total_links",
+     "max_links"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "products": 67,
+      "total_links": 68,
+      "max_links": 2
+     }
+    ],
+    "rows_sha256": "1615c6f3cf7dd5532f5ac49a9c03b6d02cddb929f73c8135dc95bcc0c2805914",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 2
+     }
+    ]
+   },
+   "ms": 8.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThe count is consistent: 67 distinct products (68 links because one product has two label versions in force). Let me grab a couple of example NDCs to cite.\n\n",
+   "usage": {
+    "input_tokens": 5054,
+    "output_tokens": 297,
+    "reasoning_tokens_in_output": 148,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "a70fdd181",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc\nORDER BY ndc\nLIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc\nORDER BY ndc\nLIMIT 5"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site {duns: '650446243'})\nWHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to\nRETURN p.id AS ndc\nORDER BY ndc\nLIMIT 5",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc"
+    ],
+    "row_count": 5,
+    "rows": [
+     {
+      "ndc": "16714-834"
+     },
+     {
+      "ndc": "16714-927"
+     },
+     {
+      "ndc": "43598-032"
+     },
+     {
+      "ndc": "43598-050"
+     },
+     {
+      "ndc": "43598-051"
+     }
+    ],
+    "rows_sha256": "26f2ef3e1fbca54ba2893960bfbfd29fc62549468cd3c9a26feae1de7e43b32f",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 7.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5590,
+    "output_tokens": 222,
+    "reasoning_tokens_in_output": 54,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.53,
+   "calls": [
+    {
+     "id": "fca3d67d8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "67 products' FDA labels in force today name the plant with DUNS 650446243 (Dr. Reddy's Laboratories Ltd, FTO 7, India) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 67,
+      "cited_keys": [
+       "16714-834",
+       "16714-927",
+       "43598-032"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "67 products' FDA labels in force today name the plant with DUNS 650446243 (Dr. Reddy's Laboratories Ltd, FTO 7, India) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 67,
+  "cited_keys": [
+   "16714-834",
+   "16714-927",
+   "43598-032"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 28642,
+  "output_tokens": 1811,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 0,
+ "qid": "v2-KS06",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 41.18,
+ "backoff_wait_s": 38.0,
+ "cost_usd": 0.031053969999999997,
+ "score": {
+  "qid": "v2-KS06",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "input_tokens": 28642,
+  "output_tokens": 1811,
+  "cost_usd": 0.031053969999999997,
+  "wall_s": 41.18
+ }
+}

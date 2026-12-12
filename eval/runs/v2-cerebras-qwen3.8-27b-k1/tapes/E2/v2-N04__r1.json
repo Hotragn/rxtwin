@@ -1,0 +1,362 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 63323-180 (Fresenius Kabi USA, LLC). Today, name the nearest independent source for 63323-180. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:33:19+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4232,
+    "output_tokens": 206,
+    "reasoning_tokens_in_output": 90,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.56,
+   "calls": [
+    {
+     "id": "f4ccecc0b",
+     "name": "find_product",
+     "args": {
+      "text": "63323-180",
+      "limit": 10
+     }
+    },
+    {
+     "id": "692db4f37",
+     "name": "lookup_product",
+     "args": {
+      "text": "63323-180",
+      "on_date": "2026-12-10",
+      "limit": 10
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "63323-180",
+    "limit": 10
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "63323-180",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "63323-180",
+      "name": "Pyridoxine Hydrochloride",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "PYRIDOXINE|INJ"
+     }
+    ],
+    "rows_sha256": "805b13fc78f206b238f75af529eff45c45d78df5409b0fc9cdcd6f6de6b64839"
+   },
+   "ms": 156.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "63323-180",
+    "on_date": "2026-12-10",
+    "limit": 10
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "63323-180",
+     "on_date": "2026-12-10",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "63323-180",
+      "name": "Pyridoxine Hydrochloride",
+      "generic": "PYRIDOXINE HYDROCHLORIDE",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAMUSCULAR",
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "ANDA",
+      "labeler_id": "L608775388",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "labeler_duns": "608775388",
+      "labelers": [
+       {
+        "duns": "608775388",
+        "id": "L608775388",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "drug_id": "PYRIDOXINE|INJ",
+      "on_date": "2026-12-10",
+      "label_in_force": true,
+      "plants": 1
+     }
+    ],
+    "rows_sha256": "31ab6f946bf770631449de76384f0c79bd7edd07140cdb77b0b2914a3697fa9d"
+   },
+   "ms": 200.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4893,
+    "output_tokens": 140,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.54,
+   "calls": [
+    {
+     "id": "7e20fffd0",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "63323-180",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "63323-180",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "63323-180",
+     "on_date": "2026-12-10",
+     "avoid_event": null,
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "63323-180",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S840771732"
+      ],
+      "avoid_registrants": [
+       "R608775388"
+      ],
+      "verdict": "NONE_FOUND",
+      "candidate_ndc": null,
+      "candidate_name": null,
+      "candidate_labeler": null,
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "hops": null,
+      "same_drug": null,
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "a0b3a7901c11a59d98df812fd655bc869a8aadeb47b3edb582b22c1dff4cc826",
+    "verdict": "NONE_FOUND",
+    "note": "No product of the same drug or of one therapeutic substitute names an independent factory on that date."
+   },
+   "ms": 11.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe search returned a definitive verdict: **NONE_FOUND**. For thoroughness, I'll verify that label.\n\n",
+   "usage": {
+    "input_tokens": 5286,
+    "output_tokens": 805,
+    "reasoning_tokens_in_output": 747,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.18,
+   "calls": [
+    {
+     "id": "779580776",
+     "name": "label_history",
+     "args": {
+      "ndc": "63323-180"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "63323-180"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "63323-180"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "63323-180",
+      "setid": "a56d11c0-b033-4201-85ff-fc710506481a",
+      "version": 4,
+      "from": "2019-11-06",
+      "to": "2024-10-21",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "63323-180",
+      "setid": "a56d11c0-b033-4201-85ff-fc710506481a",
+      "version": 5,
+      "from": "2024-10-21",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "ops": [
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "b0e03f047d7312e649c01b5a035e96aa86b73a5897216c854e4bb939cbdece3c"
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nTool verification confirmed the following:\n\n- **63323-180** (pyridoxine hydrochloride, PYRIDOXINE|INJ, Fresenius Kabi USA, LLC) has exactly one factory listed on its label valid as of 2026-12-10 (from 2024-10-21 onward, label v5): **DUNS 840771732** (Fresenius Kabi USA, LLC plant), FDA registrant DUNS 608775388.\n- The shortest-path search for the nearest independent source (same drug, then one therapeutic-substitution hop, excluding the product's own factory and its registrant) returned the verdict **NONE_FOUND**: no other product of pyridoxine injection or a nearby therapeutic-substitution class has a label valid today that lists an independent factory.\n\nTherefore no NDC can be named. There simply is no independent source within reach in the data.\n\n",
+   "usage": {
+    "input_tokens": 5739,
+    "output_tokens": 1187,
+    "reasoning_tokens_in_output": 652,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.99,
+   "calls": [
+    {
+     "id": "26b1ddb17",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No nearest independent source exists for 63323-180 today: no product of the same drug (PYRIDOXINE|INJ) or one therapeutic substitute hop away has a label in force on 2026-12-10 naming a factory independent of 63323-180's single factory (DUNS 840771732) or its FDA registrant (DUNS 608775388).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "63323-180",
+       "840771732",
+       "608775388"
+      ],
+      "unknown_reason": "The search verdict was NONE_FOUND: no product of the same drug or one therapeutic substitute names an independent factory in force on 2026-12-10 (only factory of 63323-180 is DUNS 840771732, registrant DUNS 608775388, and none among candidates avoids that plant or registrant)."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No nearest independent source exists for 63323-180 today: no product of the same drug (PYRIDOXINE|INJ) or one therapeutic substitute hop away has a label in force on 2026-12-10 naming a factory independent of 63323-180's single factory (DUNS 840771732) or its FDA registrant (DUNS 608775388).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "63323-180",
+   "840771732",
+   "608775388"
+  ],
+  "unknown_reason": "The search verdict was NONE_FOUND: no product of the same drug or one therapeutic substitute names an independent factory in force on 2026-12-10 (only factory of 63323-180 is DUNS 840771732, registrant DUNS 608775388, and none among candidates avoids that plant or registrant)."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 20150,
+  "output_tokens": 2338,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "v2-N04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 31.63,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.023432119999999997,
+ "score": {
+  "qid": "v2-N04",
+  "pattern": "N_nearest_independent",
+  "cluster": "PYRIDOXINE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 20150,
+  "output_tokens": 2338,
+  "cost_usd": 0.023432119999999997,
+  "wall_s": 31.63
+ }
+}

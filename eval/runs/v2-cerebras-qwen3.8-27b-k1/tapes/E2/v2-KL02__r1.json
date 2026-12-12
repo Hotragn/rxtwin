@@ -1,0 +1,272 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug SEVELAMER|INJ? Put the number in count.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:07:33+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4180,
+    "output_tokens": 136,
+    "reasoning_tokens_in_output": 87,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.57,
+   "calls": [
+    {
+     "id": "0be437119",
+     "name": "drug_labelers",
+     "args": {
+      "drug": "SEVELAMER|INJ",
+      "limit": 200
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "drug_labelers",
+   "args_raw": {
+    "drug": "SEVELAMER|INJ",
+    "limit": 200
+   },
+   "result": {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "SEVELAMER|INJ",
+     "on_date": "2026-12-11",
+     "limit": 200
+    },
+    "template_id": "drug_labelers@d066ea1499c6",
+    "rows": [
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "SEVELAMER|INJ",
+      "drug": "SEVELAMER",
+      "labelers": 2,
+      "labeler_id": "L118546603",
+      "labeler": "Cardinal Health 107, LLC",
+      "labeler_duns": "118546603",
+      "products": 1,
+      "ndcs": [
+       "55154-2647"
+      ]
+     },
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "SEVELAMER|INJ",
+      "drug": "SEVELAMER",
+      "labelers": 2,
+      "labeler_id": "L191427277",
+      "labeler": "Major Pharmaceuticals",
+      "labeler_duns": "191427277",
+      "products": 1,
+      "ndcs": [
+       "0904-7209"
+      ]
+     }
+    ],
+    "rows_sha256": "637a2aa1a82ed0b9e0450f25721640059f35fea188bf134f201f517e5f2e5863",
+    "verdict": "FOUND",
+    "note": "Labelers with a product of this drug whose label is in force on the date."
+   },
+   "ms": 5.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4650,
+    "output_tokens": 321,
+    "reasoning_tokens_in_output": 250,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.65,
+   "calls": [
+    {
+     "id": "6000ab68d",
+     "name": "drug_labelers",
+     "args": {
+      "drug": "SEVELAMER|INJ",
+      "limit": 200,
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "drug_labelers",
+   "args_raw": {
+    "drug": "SEVELAMER|INJ",
+    "limit": 200,
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "SEVELAMER|INJ",
+     "on_date": "2026-12-10",
+     "limit": 200
+    },
+    "template_id": "drug_labelers@d066ea1499c6",
+    "rows": [
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-10",
+      "drug_id": "SEVELAMER|INJ",
+      "drug": "SEVELAMER",
+      "labelers": 2,
+      "labeler_id": "L118546603",
+      "labeler": "Cardinal Health 107, LLC",
+      "labeler_duns": "118546603",
+      "products": 1,
+      "ndcs": [
+       "55154-2647"
+      ]
+     },
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-10",
+      "drug_id": "SEVELAMER|INJ",
+      "drug": "SEVELAMER",
+      "labelers": 2,
+      "labeler_id": "L191427277",
+      "labeler": "Major Pharmaceuticals",
+      "labeler_duns": "191427277",
+      "products": 1,
+      "ndcs": [
+       "0904-7209"
+      ]
+     }
+    ],
+    "rows_sha256": "e0d2ca5bbad9b09052fffffb522149c801dbf6a5c52e24a9ecd96cfb3b3a7e7d",
+    "verdict": "FOUND",
+    "note": "Labelers with a product of this drug whose label is in force on the date."
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5136,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 89,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.29,
+   "calls": [
+    {
+     "id": "12661d5ee",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two distinct labelers sell products of SEVELAMER|INJ today: Cardinal Health 107, LLC (DUNS 118546603, NDC 55154-2647) and Major Pharmaceuticals (DUNS 191427277, NDC 0904-7209).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "118546603",
+       "191427277"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "118546603",
+       "191427277"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two distinct labelers sell products of SEVELAMER|INJ today: Cardinal Health 107, LLC (DUNS 118546603, NDC 55154-2647) and Major Pharmaceuticals (DUNS 191427277, NDC 0904-7209).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "118546603",
+   "191427277"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "118546603",
+   "191427277"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13966,
+  "output_tokens": 760,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-KL02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.52,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.01495874,
+ "score": {
+  "qid": "v2-KL02",
+  "pattern": "K_lookup",
+  "cluster": "SEVELAMER|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 13966,
+  "output_tokens": 760,
+  "cost_usd": 0.01495874,
+  "wall_s": 10.52
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 35369-0502 (Shandong Anxin Pharmaceutical Co., Ltd.). Today, name the nearest independent source for 35369-0502. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:26:32+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1888,
+    "output_tokens": 500,
+    "reasoning_tokens_in_output": 294,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "8459626df",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\nq = \"SELECT * FROM product WHERE id='35369-0502'\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='35369-0502')\").df())\nprint(duckdb.sql(\"\"\"\nSELECT d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot\nFROM drug d JOIN product p ON p.drug_id=d.id\nWHERE p.id='35369-0502'\n\"\"\").df())\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\nq = \"SELECT * FROM product WHERE id='35369-0502'\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='35369-0502')\").df())\nprint(duckdb.sql(\"\"\"\nSELECT d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot\nFROM drug d JOIN product p ON p.drug_id=d.id\nWHERE p.id='35369-0502'\n\"\"\").df())\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\nq = \"SELECT * FROM product WHERE id='35369-0502'\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id='35369-0502')\").df())\nprint(duckdb.sql(\"\"\"\nSELECT d.id, d.name, d.form_class, d.shortage_status, d.shortage_snapshot\nFROM drug d JOIN product p ON p.drug_id=d.id\nWHERE p.id='35369-0502'\n\"\"\").df())\nprint(duckdb.sql(\"SELECT * FROM event\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+    },
+    "rows": [
+     "           id                         name                      generic                                 setid          route                      dosage_form marketing_category  labeler_id                        drug_id\n0  35369-0502  Piperacillin and Tazobactam  PIPERACILLIN and TAZOBACTAM  420196a5-f62d-473f-84d8-d7fc3f31c3d3  [INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION               ANDA  L554518058  PIPERACILLIN + TAZOBACTAM|INJ\n           id                                     name       duns\n0  L554518058  Shandong Anxin Pharmaceutical Co., Ltd.  554518058\n                              id                       name form_class     shortage_status shortage_snapshot\n0  PIPERACILLIN + TAZOBACTAM|INJ  PIPERACILLIN + TAZOBACTAM        INJ  To Be Discontinued        2026-12-09\n                 id                                                    name        date\n0       helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n1  rocky-mount-2023       Tornado hits Pfizer Rocky Mount (Rocky Mount, NC)  2023-07-19\n           event_id     site_id   from_date\n0       helene-2024  S059140764  2024-09-26\n1  rocky-mount-2023  S093132819  2023-07-19\n"
+    ],
+    "rows_sha256": "79f41250658295b1c1a372249aeb791c372526d3049c5f8e45a28fb6738510d0"
+   },
+   "ms": 31.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2792,
+    "output_tokens": 780,
+    "reasoning_tokens_in_output": 534,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "cbef3ba86",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"== Made_at for P ==\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name, s.country, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='35369-0502'\nORDER BY m.version\n\"\"\").df())\nprint(\"== Products of same drug ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())\nprint(\"== Substitutes ==\")\nprint(duckdb.sql(\"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PIPERACILLIN + TAZOBACTAM|INJ' OR drug_id_b='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"== Made_at for P ==\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name, s.country, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='35369-0502'\nORDER BY m.version\n\"\"\").df())\nprint(\"== Products of same drug ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())\nprint(\"== Substitutes ==\")\nprint(duckdb.sql(\"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PIPERACILLIN + TAZOBACTAM|INJ' OR drug_id_b='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"== Made_at for P ==\")\nprint(duckdb.sql(\"\"\"\nSELECT m.*, s.duns, s.name, s.country, s.registrant_id\nFROM made_at m JOIN site s ON s.id=m.site_id\nWHERE m.product_id='35369-0502'\nORDER BY m.version\n\"\"\").df())\nprint(\"== Products of same drug ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid, l.name AS labeler\nFROM product p JOIN labeler l ON l.id=p.labeler_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())\nprint(\"== Substitutes ==\")\nprint(duckdb.sql(\"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PIPERACILLIN + TAZOBACTAM|INJ' OR drug_id_b='PIPERACILLIN + TAZOBACTAM|INJ'\n\"\"\").df())"
+    },
+    "rows": [
+     "== Made_at for P ==\n   product_id     site_id   from_date     to_date                                 setid  version                                   ops       duns                                     name country registrant_id\n0  35369-0502  S554518058  2023-03-22  2024-04-10  420196a5-f62d-473f-84d8-d7fc3f31c3d3        8  [analysis, label, manufacture, pack]  554518058  Shandong Anxin Pharmaceutical Co., Ltd.     CHN    R554518058\n1  35369-0502  S554518058  2024-04-10  2024-10-21  420196a5-f62d-473f-84d8-d7fc3f31c3d3        9  [analysis, label, manufacture, pack]  554518058  Shandong Anxin Pharmaceutical Co., Ltd.     CHN    R554518058\n2  35369-0502  S554518058  2024-10-21  9999-12-31  420196a5-f62d-473f-84d8-d7fc3f31c3d3       10  [analysis, label, manufacture, pack]  554518058  Shandong Anxin Pharmaceutical Co., Ltd.     CHN    R554518058\n== Products of same drug ==\n           id                                             name                                 setid                                                 labeler\n0   0206-8860                       Zosyn in Galaxy Containers  8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.\n1   0206-8861                       Zosyn in Galaxy Containers  8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.\n2   0206-8862                       Zosyn in Galaxy Containers  8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.\n3   0264-3446  Piperacillin and Tazobactam and Sodium Chloride  a63ca653-27d4-45fe-a744-77e0efe45220                                   B. Braun Medical Inc.\n4   0264-3448  Piperacillin and Tazobactam and Sodium Chloride  a63ca653-27d4-45fe-a744-77e0efe45220                                   B. Braun Medical Inc.\n..        ...                                              ...                                   ...                                                     ...\n68  83270-303                      piperacillin and tazobactam  28258745-12e4-4f0f-b318-4a1a1bebc928                      ONESOURCE SPECIALTY PHARMA LIMITED\n69  83634-104                      Piperacillin and Tazobactam  9114cea1-3338-487e-87fa-cc3a409d501a                                           Avenacy, Inc.\n70  83634-105                      Piperacillin and Tazobactam  9114cea1-3338-487e-87fa-cc3a409d501a                                           Avenacy, Inc.\n71  83634-106                      Piperacillin and Tazobactam  9114cea1-3338-487e-87fa-cc3a409d501a                                           Avenacy, Inc.\n72  83634-112                      Piperacillin and Tazobactam  668a2730-e95a-4639-a506-ae95a6502ca1                                           Avenacy, Inc.\n\n[73 rows x 4 columns]\n== Substitutes ==\nEmpty DataFrame\nColumns: [drug_id_a, drug_id_b, basis, atc4]\nIndex: []\n"
+    ],
+    "rows_sha256": "b911f56faa6b1d769d81024577554a404757dbac32fd196fc3e32aefde176279"
+   },
+   "ms": 24.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe product has one factory (Shandong Anxin, DUNS 554518058, registrant R554518058), and there are no substitutes recorded, so I'll only look at the same drug (there are 73 products). Alright, let me find candidates whose current label has a factory that neither shares P's site nor is registered by P's site's registrant.\n\n",
+   "usage": {
+    "input_tokens": 4539,
+    "output_tokens": 1016,
+    "reasoning_tokens_in_output": 603,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "ce840d62e",
+     "name": "run_python",
+     "args": {
+      "code": "q_today = \"SELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nbad_sites = {'S554518058'}          # factory of P (by id/DUNS)\nbad_regs = {'R554518058'}          # registrant of P's factory\n\nok = cand[~cand['registrant_id'].isin(bad_regs)] & ~cand['site_id'].isin(bad_sites) if False else cand[(~cand['registrant_id'].isin(bad_regs)) & (~cand['duns'].eq('554518058'))]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q_today = \"SELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nbad_sites = {'S554518058'}          # factory of P (by id/DUNS)\nbad_regs = {'R554518058'}          # registrant of P's factory\n\nok = cand[~cand['registrant_id'].isin(bad_regs)] & ~cand['site_id'].isin(bad_sites) if False else cand[(~cand['registrant_id'].isin(bad_regs)) & (~cand['duns'].eq('554518058'))]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q_today = \"SELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nbad_sites = {'S554518058'}          # factory of P (by id/DUNS)\nbad_regs = {'R554518058'}          # registrant of P's factory\n\nok = cand[~cand['registrant_id'].isin(bad_regs)] & ~cand['site_id'].isin(bad_sites) if False else cand[(~cand['registrant_id'].isin(bad_regs)) & (~cand['duns'].eq('554518058'))]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    q_today = \"SELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date\n              ^\nSyntaxError: unterminated string literal (detected at line 1)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    q_today = \"SELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date\n              ^\nSyntaxError: unterminated string literal (detected at line 1)\n"
+   },
+   "ms": 5.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nString literal issue \u2014 let me fix with triple-quoted SQL.\n\n",
+   "usage": {
+    "input_tokens": 5636,
+    "output_tokens": 299,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.82,
+   "calls": [
+    {
+     "id": "3d606ddad",
+     "name": "run_python",
+     "args": {
+      "code": "q_today = \"\"\"\nSELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date, m.to_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nok = cand[(cand['registrant_id'] != 'R554518058') & (cand['duns'] != '554518058')]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q_today = \"\"\"\nSELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date, m.to_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nok = cand[(cand['registrant_id'] != 'R554518058') & (cand['duns'] != '554518058')]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q_today = \"\"\"\nSELECT p.id, s.duns, s.name AS site_name, s.registrant_id, m.version, m.from_date, m.to_date\nFROM product p\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\ncand = duckdb.sql(q_today).df()\nprint(\"total current made_at rows for same-drug products:\", len(cand))\n\nok = cand[(cand['registrant_id'] != 'R554518058') & (cand['duns'] != '554518058')]\nok_products = ok['id'].drop_duplicates()\nprint(\"products with >=1 independent factory:\", len(ok_products))\nprint(sorted(ok_products))"
+    },
+    "rows": [
+     "total current made_at rows for same-drug products: 63\nproducts with >=1 independent factory: 32\n['0206-8860', '0206-8861', '0206-8862', '0338-9632', '0338-9636', '0338-9638', '44567-804', '55150-119', '55150-120', '55150-121', '55150-473', '55150-474', '63323-300', '63323-304', '63323-309', '63323-320', '63323-981', '63323-982', '63323-983', '65219-256', '65219-259', '65219-434', '65219-436', '71357-019', '71357-020', '71357-021', '71357-022', '71357-023', '72572-414', '83270-301', '83270-302', '83270-303']\n"
+    ],
+    "rows_sha256": "cfd1720c3787884160b891d2150ffa61c3e68a3d8ddd0a4e2ab64d9c283314ca"
+   },
+   "ms": 15.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nNext, I need to apply the independence rules strictly: a product is independent when **none** of its factories currently operating matches P's factory (site S554518058/duns 554518058) or any site registered under P's factory's registrant (R554518058). After that, I'll pick the *closest* by NDC distance. Let me carefully recompute.\n\n",
+   "usage": {
+    "input_tokens": 6619,
+    "output_tokens": 6746,
+    "reasoning_tokens_in_output": 6280,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.0,
+   "calls": [
+    {
+     "id": "d957b6b5c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# All currently-in-force factories of all same-drug products\nrows = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, l.name AS labeler, s.id AS site_id, s.duns, s.registrant_id, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(rows)\nprint(\"products with a factory today:\", rows['ndc'].nunique())\n\nbad_site_ids = {'S554518058'}\nbad_site_duns = {'554518058'}\nbad_registrants = {'R554518058'}\n\nrows['bad'] = rows['site_id'].isin(bad_site_ids) | rows['duns'].isin(bad_site_duns) | rows['registrant_id'].isin(bad_registrants)\nper = rows.groupby('ndc')['bad'].max()\n# independent products: those that have factories and NO bad factory\nindependent = per[(~per)]  # per == False means no bad factory\nprint(\"independent same-drug products:\", len(independent))\nprint(sorted(independent.index.tolist()))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# All currently-in-force factories of all same-drug products\nrows = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, l.name AS labeler, s.id AS site_id, s.duns, s.registrant_id, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(rows)\nprint(\"products with a factory today:\", rows['ndc'].nunique())\n\nbad_site_ids = {'S554518058'}\nbad_site_duns = {'554518058'}\nbad_registrants = {'R554518058'}\n\nrows['bad'] = rows['site_id'].isin(bad_site_ids) | rows['duns'].isin(bad_site_duns) | rows['registrant_id'].isin(bad_registrants)\nper = rows.groupby('ndc')['bad'].max()\n# independent products: those that have factories and NO bad factory\nindependent = per[(~per)]  # per == False means no bad factory\nprint(\"independent same-drug products:\", len(independent))\nprint(sorted(independent.index.tolist()))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# All currently-in-force factories of all same-drug products\nrows = duckdb.sql(\"\"\"\nSELECT p.id AS ndc, l.name AS labeler, s.id AS site_id, s.duns, s.registrant_id, s.name AS site_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nWHERE p.drug_id='PIPERACILLIN + TAZOBACTAM|INJ'\n  AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df()\nprint(rows)\nprint(\"products with a factory today:\", rows['ndc'].nunique())\n\nbad_site_ids = {'S554518058'}\nbad_site_duns = {'554518058'}\nbad_registrants = {'R554518058'}\n\nrows['bad'] = rows['site_id'].isin(bad_site_ids) | rows['duns'].isin(bad_site_duns) | rows['registrant_id'].isin(bad_registrants)\nper = rows.groupby('ndc')['bad'].max()\n# independent products: those that have factories and NO bad factory\nindependent = per[(~per)]  # per == False means no bad factory\nprint(\"independent same-drug products:\", len(independent))\nprint(sorted(independent.index.tolist()))"
+    },
+    "rows": [
+     "           ndc                                                 labeler     site_id       duns registrant_id                                            site_name\n0    0206-8860  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.  S194684502  194684502    R005083209                        Baxter Healthcare Corporation\n1    63323-981                                 Fresenius Kabi USA, LLC  S338690598  338690598    R832651025                           Haupt Pharma Latina S.r.l.\n2    63323-300                                 Fresenius Kabi USA, LLC  S432432581  432432581    R432432581  Istituto Biochimico Italiano Giovanni Lorenzini SpA\n3    65219-256                                 Fresenius Kabi USA, LLC  S438137085  438137085    R438137085                                          Mitim s.r.l\n4   60505-6156                                            Apotex Corp.  S554518058  554518058    R554518058              Shandong Anxin Pharmaceutical Co., Ltd.\n..         ...                                                     ...         ...        ...           ...                                                  ...\n58   65219-434                                 Fresenius Kabi USA, LLC  S438137085  438137085    R438137085                                          Mitim s.r.l\n59  60505-6262                                            Apotex Corp.  S554518058  554518058    R554518058              Shandong Anxin Pharmaceutical Co., Ltd.\n60   71357-023                              MILLA PHARMACEUTICALS INC.  S438137085  438137085    R438137085                                          Mitim s.r.l\n61  35369-0504                 Shandong Anxin Pharmaceutical Co., Ltd.  S554518058  554518058    R554518058              Shandong Anxin Pharmaceutical Co., Ltd.\n62   65219-436                                 Fresenius Kabi USA, LLC  S438137085  438137085    R438137085                                          Mitim s.r.l\n\n[63 rows x 6 columns]\nproducts with a factory today: 43\nindependent same-drug products: 32\n['0206-8860', '0206-8861', '0206-8862', '0338-9632', '0338-9636', '0338-9638', '44567-804', '55150-119', '55150-120', '55150-121', '55150-473', '55150-474', '63323-300', '63323-304', '63323-309', '63323-320', '63323-981', '63323-982', '63323-983', '65219-256', '65219-259', '65219-434', '65219-436', '71357-019', '71357-020', '71357-021', '71357-022', '71357-023', '72572-414', '83270-301', '83270-302', '83270-303']\n"
+    ],
+    "rows_sha256": "d9de953e625454d0d4fb420e3aeada81745df03044394740a584f7a79fa9f8a4"
+   },
+   "ms": 13.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nThere are 32 independent products of the same drug, and no substitutes. \"Closest\" = numerically the closest NDC labeler code to 35369. The closest among the candidates is 44567 (|44567\u221235369| = 9198 < any other candidate). I'll verify the details of 44567-804 and confirm that there are no other products on the same-drug labeler with a closer labeler that I've overlooked.\n\n",
+   "usage": {
+    "input_tokens": 8586,
+    "output_tokens": 2514,
+    "reasoning_tokens_in_output": 2007,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.35,
+   "calls": [
+    {
+     "id": "ec019f0e9",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"== 44567-804 details ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id, s.duns, s.name AS site, s.registrant_id, r.name AS registrant_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id='44567-804' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== all 35xxx labeler products with current factories ==\")\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT p.id, s.duns FROM product p\nJOIN made_at m ON m.product_id=p.id JOIN site s ON s.id=m.site_id\nWHERE p.id LIKE '35__%' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== labeler codes of independent candidates vs P ==\")\ncodes = sorted({'0206','0338','44567','55150','63323','65219','71357','72572','83270'})\nfor c in codes: print(c, abs(int(c)-35369))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"== 44567-804 details ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id, s.duns, s.name AS site, s.registrant_id, r.name AS registrant_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id='44567-804' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== all 35xxx labeler products with current factories ==\")\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT p.id, s.duns FROM product p\nJOIN made_at m ON m.product_id=p.id JOIN site s ON s.id=m.site_id\nWHERE p.id LIKE '35__%' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== labeler codes of independent candidates vs P ==\")\ncodes = sorted({'0206','0338','44567','55150','63323','65219','71357','72572','83270'})\nfor c in codes: print(c, abs(int(c)-35369))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"== 44567-804 details ==\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, p.drug_id, s.duns, s.name AS site, s.registrant_id, r.name AS registrant_name\nFROM product p\nJOIN labeler l ON l.id=p.labeler_id\nJOIN made_at m ON m.product_id=p.id\nJOIN site s ON s.id=m.site_id\nLEFT JOIN registrant r ON r.id=s.registrant_id\nWHERE p.id='44567-804' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== all 35xxx labeler products with current factories ==\")\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT p.id, s.duns FROM product p\nJOIN made_at m ON m.product_id=p.id JOIN site s ON s.id=m.site_id\nWHERE p.id LIKE '35__%' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\").df())\nprint(\"== labeler codes of independent candidates vs P ==\")\ncodes = sorted({'0206','0338','44567','55150','63323','65219','71357','72572','83270'})\nfor c in codes: print(c, abs(int(c)-35369))"
+    },
+    "rows": [
+     "== 44567-804 details ==\n          id                         name                labeler                        drug_id       duns                                                 site registrant_id                                  registrant_name\n0  44567-804  Piperacillin and Tazobactam  WG Critical Care, LLC  PIPERACILLIN + TAZOBACTAM|INJ  432432581  Istituto Biochimico Italiano Giovanni Lorenzini SpA    R432432581  Istituto Biochimico Italiano Giovanni Lorenzini\n== all 35xxx labeler products with current factories ==\n           id       duns\n0  35369-0503  554518058\n1  35369-0504  554518058\n2  35369-0501  554518058\n3  35369-0502  554518058\n== labeler codes of independent candidates vs P ==\n0206 35163\n0338 35031\n44567 9198\n55150 19781\n63323 27954\n65219 29850\n71357 35988\n72572 37203\n83270 47901\n"
+    ],
+    "rows_sha256": "c19716bdea3b562ac7596ca462d780ebb3b0677f9075fc360efa9bb0de6f9e44"
+   },
+   "ms": 119.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nAll confirmed. Regarding product P (35369-0502):\n- P's current factory (label version in effect as of 2026-12-10): **Shandong Anxin Pharmaceutical Co., Ltd.**, DUNS 554518058, registrant R554518058.\n- No SUBSTITUTE links exist for PIPERACILLIN + TAZOBACTAM|INJ, so scope is limited to the 73 same-drug products. 32 of them have an independent factory under their current labels (none of whose factories P names, and none whose registrant is R554518058 either).\n- Nearest NDC labeler code to 35369 among the 32: **44567** (difference 9198; none of the 35xxx labelers have a current independent factory \u2014 all Shandong Anxin's own products use the same plant). That product is **44567-804** (WG Critical Care, LLC, \"Piperacillin and Tazobactam\"), with its current factory being Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581, registrant R432432581).\n\n",
+   "usage": {
+    "input_tokens": 9931,
+    "output_tokens": 860,
+    "reasoning_tokens_in_output": 280,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 32.03,
+   "calls": [
+    {
+     "id": "94489b531",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 35369-0502 today is 44567-804 (Piperacillin and Tazobactam, WG Critical Care, LLC). It is the same-drug product with the NDC labeler number numerically closest to 35369 among products whose current label names only factories distinct from Shandong Anxin (DUNS 554518058) and not registered by its registrant R554518058; it is currently manufactured at Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581). No substitute-class candidates were needed, as none are recorded for this drug.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "44567-804"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "44567-804",
+       "35369-0502"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 35369-0502 today is 44567-804 (Piperacillin and Tazobactam, WG Critical Care, LLC). It is the same-drug product with the NDC labeler number numerically closest to 35369 among products whose current label names only factories distinct from Shandong Anxin (DUNS 554518058) and not registered by its registrant R554518058; it is currently manufactured at Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581). No substitute-class candidates were needed, as none are recorded for this drug.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "44567-804"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "44567-804",
+   "35369-0502"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 39991,
+  "output_tokens": 12715,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 6,
+ "tool_errors": 1,
+ "qid": "v2-N03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 50.0,
+ "backoff_wait_s": 37.0,
+ "cost_usd": 0.058536439999999995,
+ "score": {
+  "qid": "v2-N03",
+  "pattern": "N_nearest_independent",
+  "cluster": "PIPERACILLIN + TAZOBACTAM|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 6,
+  "tool_errors": 1,
+  "input_tokens": 39991,
+  "output_tokens": 12715,
+  "cost_usd": 0.058536439999999995,
+  "wall_s": 50.0
+ }
+}

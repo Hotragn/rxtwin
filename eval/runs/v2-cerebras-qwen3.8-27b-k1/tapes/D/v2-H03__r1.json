@@ -1,0 +1,177 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-18, which factories did the label of product 65219-241 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:26:52+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2454,
+    "output_tokens": 545,
+    "reasoning_tokens_in_output": 405,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.56,
+   "calls": [
+    {
+     "id": "ea1e12732",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '65219-241'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-18') AND date('2023-01-18') < m.to\nRETURN DISTINCT l.name, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops ORDER BY s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '65219-241'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-18') AND date('2023-01-18') < m.to\nRETURN DISTINCT l.name, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops ORDER BY s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '65219-241'})-[m:MADE_AT]->(s:Site)\nWHERE m.from <= date('2023-01-18') AND date('2023-01-18') < m.to\nRETURN DISTINCT l.name, s.duns, s.name, s.country, m.setid, m.version, m.from, m.to, m.ops ORDER BY s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "m.ops"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.name": "Fresenius Kabi USA, LLC",
+      "s.duns": "731170932",
+      "s.name": "Fresenius Kabi Norge AS",
+      "s.country": null,
+      "m.setid": "1b912c7e-f005-4af4-b683-083440964249",
+      "m.version": 4,
+      "m.from": "2023-01-18",
+      "m.to": "2024-05-24",
+      "m.ops": [
+       "analysis",
+       "manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "8541fbb84609fc1953f41ad5146f9b195093e4baa915d2d41faae40e32ebb79d"
+   },
+   "ms": 22.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe label of product 65219-241 in force on 2023-01-18 (setid 1b912c7e\u2026, version 4, in effect 2023-01-18 to 2024-05-24) names exactly one factory: **Fresenius Kabi Norge AS**, with operations analysis and manufacture, DUNS **731170932**.\n\n",
+   "usage": {
+    "input_tokens": 3005,
+    "output_tokens": 403,
+    "reasoning_tokens_in_output": 125,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.49,
+   "calls": [
+    {
+     "id": "82ed91b44",
+     "name": "submit_answer",
+     "args": {
+      "answer": "On 2023-01-18, the in-force label of product 65219-241 (Fresenius Kabi USA, LLC) named one factory: Fresenius Kabi Norge AS (DUNS 731170932).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "731170932"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "On 2023-01-18, the in-force label of product 65219-241 (Fresenius Kabi USA, LLC) named one factory: Fresenius Kabi Norge AS (DUNS 731170932).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "731170932"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 5459,
+  "output_tokens": 948,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-H03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.07,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0068169300000000006,
+ "score": {
+  "qid": "v2-H03",
+  "pattern": "H_dated_label",
+  "cluster": "CALCIUM CHLORIDE + DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 5459,
+  "output_tokens": 948,
+  "cost_usd": 0.0068169300000000006,
+  "wall_s": 8.07
+ }
+}

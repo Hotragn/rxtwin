@@ -1,0 +1,393 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0270-1316 (Bracco Diagnostics Inc). Would product 70436-127 (Slate Run Pharmaceuticals, LLC) be an independent backup today? Give the backup verdict for current product 0270-1316 and candidate 70436-127 today. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:05:15+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2482,
+    "output_tokens": 1073,
+    "reasoning_tokens_in_output": 818,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.82,
+   "calls": [
+    {
+     "id": "c110eedc2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country"
+     }
+    },
+    {
+     "id": "94d596564",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "m.setid",
+     "m.version",
+     "from",
+     "to",
+     "site_duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 6,
+    "rows": [
+     {
+      "m.setid": "797a11d7-dcd4-43ff-311b-3b48a10da2f2",
+      "m.version": 15,
+      "from": "2026-04-20",
+      "to": "9999-12-31",
+      "site_duns": "434078638",
+      "s.name": "PATHEON ITALIA SPA",
+      "s.country": "ITA"
+     },
+     {
+      "m.setid": "ae8c18c9-3e7d-4515-b980-120025a88fc1",
+      "m.version": 22,
+      "from": "2026-03-16",
+      "to": "9999-12-31",
+      "site_duns": "434078638",
+      "s.name": "PATHEON ITALIA SPA",
+      "s.country": "ITA"
+     },
+     {
+      "m.setid": "797a11d7-dcd4-43ff-311b-3b48a10da2f2",
+      "m.version": 15,
+      "from": "2026-04-20",
+      "to": "9999-12-31",
+      "site_duns": "430188286",
+      "s.name": "S.M. FARMACEUTICI SRL",
+      "s.country": "ITA"
+     },
+     {
+      "m.setid": "ae8c18c9-3e7d-4515-b980-120025a88fc1",
+      "m.version": 22,
+      "from": "2026-03-16",
+      "to": "9999-12-31",
+      "site_duns": "430188286",
+      "s.name": "S.M. FARMACEUTICI SRL",
+      "s.country": "ITA"
+     },
+     {
+      "m.setid": "797a11d7-dcd4-43ff-311b-3b48a10da2f2",
+      "m.version": 15,
+      "from": "2026-04-20",
+      "to": "9999-12-31",
+      "site_duns": "342104149",
+      "s.name": "BIPSO GmbH",
+      "s.country": "DEU"
+     },
+     {
+      "m.setid": "ae8c18c9-3e7d-4515-b980-120025a88fc1",
+      "m.version": 22,
+      "from": "2026-03-16",
+      "to": "9999-12-31",
+      "site_duns": "342104149",
+      "s.name": "BIPSO GmbH",
+      "s.country": "DEU"
+     }
+    ],
+    "rows_sha256": "e3a6fea1098940081fd3d46a5e86b09bb8f71a03925bb2486364647b00f3704e"
+   },
+   "ms": 7.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN m.setid, m.version, toString(m.from) AS from, toString(m.to) AS to, s.duns AS site_duns, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "m.setid",
+     "m.version",
+     "from",
+     "to",
+     "site_duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "m.setid": "69e9ab05-88f8-45f9-8bc1-ed33ab1385f0",
+      "m.version": 4,
+      "from": "2026-11-02",
+      "to": "9999-12-31",
+      "site_duns": "654561638",
+      "s.name": "Hainan Poly Pharm. Co., Ltd.",
+      "s.country": "CHN"
+     }
+    ],
+    "rows_sha256": "eddd7724c16dcca35777868314d9c40583c519fb0438b23387147ad27573dbfb"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products have factories named today. 0270-1316's current labels name three factories; 70436-127's current label names one. No factory is shared, so now I need the registrants of each factory.\n\n",
+   "usage": {
+    "input_tokens": 4020,
+    "output_tokens": 745,
+    "reasoning_tokens_in_output": 423,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.04,
+   "calls": [
+    {
+     "id": "d83bc8dc1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked"
+     }
+    },
+    {
+     "id": "d5b39dc5f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '0270-1316'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_duns",
+     "s.name",
+     "reg_duns",
+     "g.name",
+     "g.masked"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "site_duns": "434078638",
+      "s.name": "PATHEON ITALIA SPA",
+      "reg_duns": "079415560",
+      "g.name": "Patheon Manufacturing Services LLC",
+      "g.masked": false
+     },
+     {
+      "site_duns": "430188286",
+      "s.name": "S.M. FARMACEUTICI SRL",
+      "reg_duns": "430188286",
+      "g.name": "S.M. FARMACEUTICI SRL",
+      "g.masked": false
+     },
+     {
+      "site_duns": "342104149",
+      "s.name": "BIPSO GmbH",
+      "reg_duns": "849234661",
+      "g.name": "BRACCO DIAGNOSTICS INC",
+      "g.masked": false
+     }
+    ],
+    "rows_sha256": "c2b510af8c78086bb859e4ed85199c23c3f48e90bed2e2ce5ee7db9e4769d003"
+   },
+   "ms": 5.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '70436-127'})-[m:MADE_AT]->(s:Site)-[r:REGISTERED_BY]->(g:Registrant) WHERE m.from <= date('2026-12-10') AND date('2026-12-10') < m.to RETURN DISTINCT s.duns AS site_duns, s.name, g.duns AS reg_duns, g.name, g.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "site_duns",
+     "s.name",
+     "reg_duns",
+     "g.name",
+     "g.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "site_duns": "654561638",
+      "s.name": "Hainan Poly Pharm. Co., Ltd.",
+      "reg_duns": "654561638",
+      "g.name": "Hainan Poly Pharm. Co., Ltd.",
+      "g.masked": false
+     }
+    ],
+    "rows_sha256": "d53f99c7378378d6eff1d19add7648ce580a91dfec100d2c346699da2d165297"
+   },
+   "ms": 3.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo factories are shared between the two products, and no registrant is shared either (A's registrants: Patheon Manufacturing Services LLC, S.M. FARMACEUTICI SRL, BRACCO DIAGNOSTICS INC; B's: Hainan Poly Pharm. Co., Ltd.).\n\n",
+   "usage": {
+    "input_tokens": 5094,
+    "output_tokens": 831,
+    "reasoning_tokens_in_output": 419,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.27,
+   "calls": [
+    {
+     "id": "f717ec662",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. Today, 0270-1316's current label names factories PATHEON ITALIA SPA (434078638, registrant Patheon Manufacturing Services LLC), S.M. FARMACEUTICI SRL (430188286), and BIPSO GmbH (342104149, registrant Bracco Diagnostics Inc), while 70436-127's current label names only Hainan Poly Pharm. Co., Ltd. (654561638). No factory is shared and no factory of A has the same registrant as B's, so the backup verdict is NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0270-1316",
+       "70436-127"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0270-1316",
+       "70436-127",
+       "434078638",
+       "430188286",
+       "342104149",
+       "654561638",
+       "079415560",
+       "849234661"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. Today, 0270-1316's current label names factories PATHEON ITALIA SPA (434078638, registrant Patheon Manufacturing Services LLC), S.M. FARMACEUTICI SRL (430188286), and BIPSO GmbH (342104149, registrant Bracco Diagnostics Inc), while 70436-127's current label names only Hainan Poly Pharm. Co., Ltd. (654561638). No factory is shared and no factory of A has the same registrant as B's, so the backup verdict is NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0270-1316",
+   "70436-127"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0270-1316",
+   "70436-127",
+   "434078638",
+   "430188286",
+   "342104149",
+   "654561638",
+   "079415560",
+   "849234661"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11596,
+  "output_tokens": 2649,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "v2-B06",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.15,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01542705,
+ "score": {
+  "qid": "v2-B06",
+  "pattern": "B_backup_verdict",
+  "cluster": "IOPAMIDOL|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 8,
+  "cited_valid": 6,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 11596,
+  "output_tokens": 2649,
+  "cost_usd": 0.01542705,
+  "wall_s": 12.15
+ }
+}

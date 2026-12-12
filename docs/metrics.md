@@ -74,8 +74,16 @@ What the tables show:
 - With the second model the typed tools needed the fewest tool calls (1.78 a question on average) and the fewest tokens, and cost the least: $0.0046 a question.
 - The typed tools abstained more often on questions that have an answer (10 of 74 on the primary model). 7 of those 10 are store-wide counts, where no v1 typed tool could count and the agent said so instead of guessing; the other 3 are lookups. Relate MCP's 3 were nearest independent source questions.
 
-### v2 held-out
+### v2 held-out (cerebras/qwen-3.8-27b), 42 questions
 
-Filled in when the v2 run finishes (docs/results_v2.md).
+C is the code sandbox, D Relate MCP, E2 the typed tools plus the four v2 tools (docs/results_v2.md).
+
+| Agent | Wall time median / p95 | Without pacing waits, median / p95 | Tool calls mean / median | Tokens in / out, mean | Cost per question | Confidently wrong | Abstained correctly (U questions) | Abstained when the data has an answer |
+|---|---|---|---|---|---|---|---|---|
+| C | 10.3 s / 186.2 s | 2.9 s / 97.8 s | 3.57 / 2.5 | 19,769 / 2,595 | $0.0234 | 0 of 42 | 3 of 3 | 0 of 35 |
+| D | 12.0 s / 52.1 s | 2.2 s / 8.1 s | 4.36 / 3.0 | 17,424 / 2,656 | $0.0212 | 0 of 42 | 3 of 3 | 1 of 35 |
+| E2 | 20.0 s / 96.5 s | 2.7 s / 91.3 s | 2.55 / 2.0 | 15,952 / 1,461 | $0.0180 | 0 of 42 | 3 of 3 | 0 of 35 |
+
+With the v2 tools the typed tools used the fewest tool calls (2.55 a question on average) and the fewest tokens, and cost the least per question ($0.0180). Two E2 runs (v2-KS05 and v2-L02) each had one model call that hung at the provider for over 600 seconds before LiteLLM's retry went through; the p95 without pacing waits (91.3 s) is the next slowest run, v2-KS01.
 
 Reproduce: `python -m eval.metrics` (add `--json web/data/metrics.json` to write the page block).

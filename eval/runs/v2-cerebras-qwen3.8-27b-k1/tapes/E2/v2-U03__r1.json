@@ -1,0 +1,376 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 67457-265 (Mylan Institutional LLC) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:29:12+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4199,
+    "output_tokens": 80,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.31,
+   "calls": [
+    {
+     "id": "c5817468c",
+     "name": "find_product",
+     "args": {
+      "text": "67457-265"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "67457-265"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "67457-265",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "67457-265",
+      "name": "Levetiracetam",
+      "labeler": "Mylan Institutional LLC",
+      "drug_id": "LEVETIRACETAM|INJ"
+     }
+    ],
+    "rows_sha256": "0f059c8f1e05bfb3e5fa19c1124d047a3d423b16c13bb5da3629690b51fe0850"
+   },
+   "ms": 135.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4422,
+    "output_tokens": 47,
+    "reasoning_tokens_in_output": 9,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.94,
+   "calls": [
+    {
+     "id": "b3ceaefd0",
+     "name": "who_makes",
+     "args": {
+      "ndc": "67457-265"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "67457-265"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "67457-265",
+     "on_date": "2026-12-11"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "67457-265",
+      "labeler": "Mylan Institutional LLC",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-11",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "5c4cc1ec6216365e08ac78cf3322cd84fd96f6b75f4c1a3170bdeb429c892700",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 11.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe who_makes call defaulted to 2026-12-11. Let me check explicitly for today (2026-12-10) and the label history to be safe.\n\n",
+   "usage": {
+    "input_tokens": 4731,
+    "output_tokens": 294,
+    "reasoning_tokens_in_output": 153,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "d4fec2a37",
+     "name": "who_makes",
+     "args": {
+      "ndc": "67457-265",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "de6785e04",
+     "name": "label_history",
+     "args": {
+      "ndc": "67457-265"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "67457-265",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "67457-265",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "67457-265",
+      "labeler": "Mylan Institutional LLC",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-10",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "d196992affcac784e44cd6b04c337524232757ce4e7a677d213799dadf583f0c",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 5.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "67457-265"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "67457-265"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe label names no factory. Let me double-check with a product lookup that counts named plants.\n\n",
+   "usage": {
+    "input_tokens": 5272,
+    "output_tokens": 113,
+    "reasoning_tokens_in_output": 36,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.47,
+   "calls": [
+    {
+     "id": "89a1bc2a9",
+     "name": "lookup_product",
+     "args": {
+      "text": "67457-265",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "67457-265",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "67457-265",
+     "on_date": "2026-12-10",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "67457-265",
+      "name": "Levetiracetam",
+      "generic": "Levetiracetam",
+      "dosage_form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L790384502",
+      "labeler": "Mylan Institutional LLC",
+      "labeler_duns": "790384502",
+      "labelers": [
+       {
+        "duns": "790384502",
+        "id": "L790384502",
+        "name": "Mylan Institutional LLC"
+       }
+      ],
+      "drug_id": "LEVETIRACETAM|INJ",
+      "on_date": "2026-12-10",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "f5a33fa5cd41cd0666faa6a73588dabf7d824cd6d9e13f9a1d46f2fc9d515b09"
+   },
+   "ms": 310.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe label in force today for 67457-265 names no factories at all, so there are no DUNS numbers to give.\n\n",
+   "usage": {
+    "input_tokens": 5696,
+    "output_tokens": 287,
+    "reasoning_tokens_in_output": 92,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 19.52,
+   "calls": [
+    {
+     "id": "3ff67ec1a",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) of product 67457-265 (Levetiracetam, Mylan Institutional LLC) names no factory (status LABEL_NAMES_NO_FACTORY, 0 plants), so no DUNS numbers apply.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [
+       "67457-265"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) of product 67457-265 (Levetiracetam, Mylan Institutional LLC) names no factory (status LABEL_NAMES_NO_FACTORY, 0 plants), so no DUNS numbers apply.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [
+   "67457-265"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 24320,
+  "output_tokens": 821,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "v2-U03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 52.14,
+ "backoff_wait_s": 48.0,
+ "cost_usd": 0.02530009,
+ "score": {
+  "qid": "v2-U03",
+  "pattern": "U_abstain",
+  "cluster": "LEVETIRACETAM|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 24320,
+  "output_tokens": 821,
+  "cost_usd": 0.02530009,
+  "wall_s": 52.14
+ }
+}

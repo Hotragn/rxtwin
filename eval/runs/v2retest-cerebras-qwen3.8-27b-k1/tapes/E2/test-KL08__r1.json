@@ -1,0 +1,213 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug ATRACURIUM|INJ? Put the number in count.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:09:29+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4181,
+    "output_tokens": 122,
+    "reasoning_tokens_in_output": 86,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.33,
+   "calls": [
+    {
+     "id": "a8dbcfce2",
+     "name": "drug_labelers",
+     "args": {
+      "drug": "ATRACURIUM|INJ"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "drug_labelers",
+   "args_raw": {
+    "drug": "ATRACURIUM|INJ"
+   },
+   "result": {
+    "tool": "drug_labelers",
+    "args": {
+     "drug": "ATRACURIUM|INJ",
+     "on_date": "2026-12-11",
+     "limit": 50
+    },
+    "template_id": "drug_labelers@d066ea1499c6",
+    "rows": [
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "ATRACURIUM|INJ",
+      "drug": "ATRACURIUM",
+      "labelers": 3,
+      "labeler_id": "L968961354",
+      "labeler": "Eugia US LLC",
+      "labeler_duns": "968961354",
+      "products": 2,
+      "ndcs": [
+       "55150-216",
+       "55150-217"
+      ]
+     },
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "ATRACURIUM|INJ",
+      "drug": "ATRACURIUM",
+      "labelers": 3,
+      "labeler_id": "L141588017",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "products": 2,
+      "ndcs": [
+       "0409-1105",
+       "0409-1109"
+      ]
+     },
+     {
+      "verdict": "FOUND",
+      "on_date": "2026-12-11",
+      "drug_id": "ATRACURIUM|INJ",
+      "drug": "ATRACURIUM",
+      "labelers": 3,
+      "labeler_id": "L080548348",
+      "labeler": "Meitheal Pharmaceuticals Inc.",
+      "labeler_duns": "080548348",
+      "products": 2,
+      "ndcs": [
+       "71288-701",
+       "71288-702"
+      ]
+     }
+    ],
+    "rows_sha256": "7fd4a3a14ec9deac6a27cbc38a5e433c3d1aef6feb6afaf5dfbfd107ffda0f98",
+    "verdict": "FOUND",
+    "note": "Labelers with a product of this drug whose label is in force on the date."
+   },
+   "ms": 6.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe drug_labelers query for ATRACURIUM|INJ (as of today) shows three distinct labelers with labels in force: Eugia US LLC, Hospira, Inc., and Meitheal Pharmaceuticals Inc.\n\n",
+   "usage": {
+    "input_tokens": 4773,
+    "output_tokens": 332,
+    "reasoning_tokens_in_output": 98,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.7,
+   "calls": [
+    {
+     "id": "92dbcddfb",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three distinct labelers sell products of ATRACURIUM|INJ: Eugia US LLC, Hospira, Inc., and Meitheal Pharmaceuticals Inc.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "968961354",
+       "141588017",
+       "080548348"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "968961354",
+       "141588017",
+       "080548348"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three distinct labelers sell products of ATRACURIUM|INJ: Eugia US LLC, Hospira, Inc., and Meitheal Pharmaceuticals Inc.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "968961354",
+   "141588017",
+   "080548348"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "968961354",
+   "141588017",
+   "080548348"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8954,
+  "output_tokens": 454,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "test-KL08",
+ "run": 1,
+ "run_id": "v2retest-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.03,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.009540919999999998,
+ "score": {
+  "qid": "test-KL08",
+  "pattern": "K_lookup",
+  "cluster": "ATRACURIUM|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 8954,
+  "output_tokens": 454,
+  "cost_usd": 0.009540919999999998,
+  "wall_s": 2.03
+ }
+}

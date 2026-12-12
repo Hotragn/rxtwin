@@ -1,0 +1,195 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 68001-565, 10019-937, 68001-444, 68001-564, 68001-443, 10019-956, 50742-438, 14335-472. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 482730327 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:04:34+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1960,
+    "output_tokens": 380,
+    "reasoning_tokens_in_output": 120,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "256893d19",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncon = duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\n  AND s.duns = '482730327'\nORDER BY p.id\n\"\"\"\ndf = con.sql(q).df()\nprint(df)\nprint(df.shape)\n# also check the site exists\nprint(con.sql(\"SELECT * FROM site WHERE duns='482730327'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncon = duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\n  AND s.duns = '482730327'\nORDER BY p.id\n\"\"\"\ndf = con.sql(q).df()\nprint(df)\nprint(df.shape)\n# also check the site exists\nprint(con.sql(\"SELECT * FROM site WHERE duns='482730327'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncon = duckdb\nq = \"\"\"\nSELECT p.id AS ndc, p.name, m.site_id, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\n  AND s.duns = '482730327'\nORDER BY p.id\n\"\"\"\ndf = con.sql(q).df()\nprint(df)\nprint(df.shape)\n# also check the site exists\nprint(con.sql(\"SELECT * FROM site WHERE duns='482730327'\").df())"
+    },
+    "rows": [
+     "         ndc              name     site_id                                 setid  version   from_date     to_date                                              ops\n0  50742-438  ARSENIC TRIOXIDE  S482730327  c99b01b4-67ff-4793-8375-fe3a21c6c9be       10  2022-11-29  2025-12-11  [analysis, label, manufacture, pack, sterilize]\n1  68001-564  CYCLOPHOSPHAMIDE  S482730327  0afd2cc7-09e6-481a-afea-9d2e3742da46        2  2023-05-08  2024-11-07         [analysis, manufacture, pack, sterilize]\n2  68001-564  CYCLOPHOSPHAMIDE  S482730327  0afd2cc7-09e6-481a-afea-9d2e3742da46        7  2025-08-11  9999-12-31         [analysis, manufacture, pack, sterilize]\n3  68001-565  CYCLOPHOSPHAMIDE  S482730327  0afd2cc7-09e6-481a-afea-9d2e3742da46        2  2023-05-08  2024-11-07         [analysis, manufacture, pack, sterilize]\n4  68001-565  CYCLOPHOSPHAMIDE  S482730327  0afd2cc7-09e6-481a-afea-9d2e3742da46        7  2025-08-11  9999-12-31         [analysis, manufacture, pack, sterilize]\n(5, 8)\n           id       duns                          name country registrant_id\n0  S482730327  482730327  Ingenus Pharmaceuticals GmbH     CHE    R482730327\n"
+    ],
+    "rows_sha256": "d899e1bc7ef560f964db77353bcc18f1a3cf833b7f034554ed7293abe29ddec8"
+   },
+   "ms": 29.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3157,
+    "output_tokens": 707,
+    "reasoning_tokens_in_output": 462,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.71,
+   "calls": [
+    {
+     "id": "3e97b9606",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = f\"\"\"\nSELECT p.id,\n       COUNT(m.product_id) AS made_rows,\n       COUNT(*) FILTER (WHERE m.from_date <= '{d}' AND '{d}' < m.to_date AND s.duns='482730327') AS hit\nFROM product p\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\nGROUP BY p.id\nORDER BY p.id\n\"\"\"\nprint(con.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = f\"\"\"\nSELECT p.id,\n       COUNT(m.product_id) AS made_rows,\n       COUNT(*) FILTER (WHERE m.from_date <= '{d}' AND '{d}' < m.to_date AND s.duns='482730327') AS hit\nFROM product p\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\nGROUP BY p.id\nORDER BY p.id\n\"\"\"\nprint(con.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ncon = duckdb\nd = '2024-09-26'\nq = f\"\"\"\nSELECT p.id,\n       COUNT(m.product_id) AS made_rows,\n       COUNT(*) FILTER (WHERE m.from_date <= '{d}' AND '{d}' < m.to_date AND s.duns='482730327') AS hit\nFROM product p\nLEFT JOIN made_at m ON m.product_id = p.id\nLEFT JOIN site s ON s.id = m.site_id\nWHERE p.id IN ('68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472')\nGROUP BY p.id\nORDER BY p.id\n\"\"\"\nprint(con.sql(q).df())"
+    },
+    "rows": [
+     "          id  made_rows  hit\n0  10019-937          1    0\n1  10019-956          1    0\n2  14335-472          1    0\n3  50742-438          1    1\n4  68001-443          2    0\n5  68001-444          2    0\n6  68001-564          2    1\n7  68001-565          2    1\n"
+    ],
+    "rows_sha256": "187cec828f208d044ee56a2125d88c078c031b7445f3ae873408c969d8eea899"
+   },
+   "ms": 11.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThree products had labels in force on 2024-09-26 naming the factory with DUNS 482730327 (Ingenus Pharmaceuticals GmbH, CHE): 50742-438, 68001-564, and 68001-565.\n\n",
+   "usage": {
+    "input_tokens": 3888,
+    "output_tokens": 408,
+    "reasoning_tokens_in_output": 82,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.59,
+   "calls": [
+    {
+     "id": "8d18c02ca",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The products with a label in force on 2024-09-26 that named the plant with DUNS 482730327 as a factory are 50742-438 (Arsenic Trioxide), 68001-564 (Cyclophosphamide), and 68001-565 (Cyclophosphamide).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "50742-438",
+       "68001-564",
+       "68001-565"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "50742-438",
+       "68001-564",
+       "68001-565"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The products with a label in force on 2024-09-26 that named the plant with DUNS 482730327 as a factory are 50742-438 (Arsenic Trioxide), 68001-564 (Cyclophosphamide), and 68001-565 (Cyclophosphamide).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "50742-438",
+   "68001-564",
+   "68001-565"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "50742-438",
+   "68001-564",
+   "68001-565"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9005,
+  "output_tokens": 1495,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-L01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.93,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.0111425,
+ "score": {
+  "qid": "v2-L01",
+  "pattern": "L_list_check",
+  "cluster": "site:S482730327",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 9005,
+  "output_tokens": 1495,
+  "cost_usd": 0.0111425,
+  "wall_s": 6.93
+ }
+}

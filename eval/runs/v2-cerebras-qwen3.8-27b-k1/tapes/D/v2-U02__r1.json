@@ -1,0 +1,563 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83854-010 (Anthea Pharma Private Limited) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:35:57+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2439,
+    "output_tokens": 199,
+    "reasoning_tokens_in_output": 73,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.32,
+   "calls": [
+    {
+     "id": "d2c4fe807",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2026-12-10') AND date('2026-12-10') < t\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, f, t, s.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2026-12-10') AND date('2026-12-10') < t\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, f, t, s.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})-[:MADE_AT {from: f, to: t}]->(s:Site)\nWHERE f <= date('2026-12-10') AND date('2026-12-10') < t\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, f, t, s.id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: UndefinedVariable: variable 'f' not defined",
+    "rows": []
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2729,
+    "output_tokens": 262,
+    "reasoning_tokens_in_output": 133,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.57,
+   "calls": [
+    {
+     "id": "d04d969c3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, r.from, r.to, r.setid, r.version, r.ops"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, r.from, r.to, r.setid, r.version, r.ops"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nWHERE r.from <= date('2026-12-10') AND date('2026-12-10') < r.to\nRETURN p.id AS product, s.duns AS duns, s.name, s.country, r.from, r.to, r.setid, r.version, r.ops",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "product",
+     "duns",
+     "s.name",
+     "s.country",
+     "r.from",
+     "r.to",
+     "r.setid",
+     "r.version",
+     "r.ops"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 18.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3117,
+    "output_tokens": 210,
+    "reasoning_tokens_in_output": 49,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "69a2a2af1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nRETURN r.from, r.to, r.setid, r.version, r.ops, s.duns, s.name, s.country\nORDER BY r.from"
+     }
+    },
+    {
+     "id": "4d3d4dd39",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '83854-010'})\nRETURN l.name, l.duns, p.name, p.generic"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nRETURN r.from, r.to, r.setid, r.version, r.ops, s.duns, s.name, s.country\nORDER BY r.from"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})-[r:MADE_AT]->(s:Site)\nRETURN r.from, r.to, r.setid, r.version, r.ops, s.duns, s.name, s.country\nORDER BY r.from",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.from",
+     "r.to",
+     "r.setid",
+     "r.version",
+     "r.ops",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 8.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '83854-010'})\nRETURN l.name, l.duns, p.name, p.generic"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product {id: '83854-010'})\nRETURN l.name, l.duns, p.name, p.generic",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.name",
+     "l.duns",
+     "p.name",
+     "p.generic"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "l.name": "Anthea Pharma Private Limited",
+      "l.duns": "644169402",
+      "p.name": "Lidocaine Hydrochloride",
+      "p.generic": "Lidocaine Hydrochloride"
+     }
+    ],
+    "rows_sha256": "3dbb543d5cba27ce5f24a3fd2f1b7f0fa00388e9eced68c6c843b9254a8df232"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe product exists but I found no MADE_AT links. Let me verify carefully and check for any site links.\n\n",
+   "usage": {
+    "input_tokens": 3721,
+    "output_tokens": 231,
+    "reasoning_tokens_in_output": 75,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.46,
+   "calls": [
+    {
+     "id": "aa0728cb1",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.id, [x IN labels(p) | x] AS labels, keys(p)"
+     }
+    },
+    {
+     "id": "f45d2ab78",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})-[r]->(s)\nRETURN type(r), s.id, s.duns, s.name"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.id, [x IN labels(p) | x] AS labels, keys(p)"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.id, [x IN labels(p) | x] AS labels, keys(p)",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "labels",
+     "keys(p)"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.id": "83854-010",
+      "labels": [
+       "Product"
+      ],
+      "keys(p)": [
+       "dosage_form",
+       "generic",
+       "id",
+       "label_from",
+       "label_setid",
+       "label_to",
+       "label_version",
+       "marketing_category",
+       "name",
+       "ndc54",
+       "route",
+       "setid",
+       "setids"
+      ]
+     }
+    ],
+    "rows_sha256": "1f299c00a9a3e36fc4a1c49767a075d2d7ab890304c3cd5b728d60723f0e218c"
+   },
+   "ms": 15.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})-[r]->(s)\nRETURN type(r), s.id, s.duns, s.name"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})-[r]->(s)\nRETURN type(r), s.id, s.duns, s.name",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "type(r)",
+     "s.id",
+     "s.duns",
+     "s.name"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "type(r)": "IS",
+      "s.id": "LIDOCAINE|INJ",
+      "s.duns": null,
+      "s.name": "LIDOCAINE"
+     }
+    ],
+    "rows_sha256": "250079eeedad9fe6908c523ed2290ce22996b9aaf9165d0bf5204d87c8bd0289"
+   },
+   "ms": 10.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe product has no link to any Site in either direction other than the IS\u2013Drug link. Just to be sure, let me check the validity period of the label.\n\n",
+   "usage": {
+    "input_tokens": 4335,
+    "output_tokens": 509,
+    "reasoning_tokens_in_output": 405,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "57f3262e0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.label_from, p.label_to, p.label_setid, p.label_version, p.setids"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.label_from, p.label_to, p.label_setid, p.label_version, p.setids"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})\nRETURN p.label_from, p.label_to, p.label_setid, p.label_version, p.setids",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.label_from",
+     "p.label_to",
+     "p.label_setid",
+     "p.label_version",
+     "p.setids"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "p.label_from": [
+       "2026-03-31"
+      ],
+      "p.label_to": [
+       "9999-12-31"
+      ],
+      "p.label_setid": [
+       "240c4744-e58c-4c08-93ad-8d6418c4f8a9"
+      ],
+      "p.label_version": [
+       20
+      ],
+      "p.setids": [
+       "240c4744-e58c-4c08-93ad-8d6418c4f8a9"
+      ]
+     }
+    ],
+    "rows_sha256": "a940c3240794caeb030990901cd65132a75a55d409045061226bd97d984050a7"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\nI've confirmed the product exists with a label in force today, but it has no site relationships at all (no MADE_AT, no OTHER_OP \u2014 only the IS link to its Drug). Let me do one final confirmation by scanning all relationship types out of this node and confirming there really are no site links.\n\n",
+   "usage": {
+    "input_tokens": 4759,
+    "output_tokens": 299,
+    "reasoning_tokens_in_output": 169,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.49,
+   "calls": [
+    {
+     "id": "78879ff89",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '83854-010'})-[r]\nRETURN type(r) AS rel, count(*) AS n\nORDER BY n DESC"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '83854-010'})-[r]\nRETURN type(r) AS rel, count(*) AS n\nORDER BY n DESC"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '83854-010'})-[r]\nRETURN type(r) AS rel, count(*) AS n\nORDER BY n DESC",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected -> or -, got \"RETURN\"\n  RETURN type(r) AS rel, count(*) AS n\n  ^",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5012,
+    "output_tokens": 128,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.31,
+   "calls": [
+    {
+     "id": "db3c4de71",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s)-[r]->(p:Product {id: '83854-010'})\nRETURN type(r) AS rel, count(*) AS n"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s)-[r]->(p:Product {id: '83854-010'})\nRETURN type(r) AS rel, count(*) AS n"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s)-[r]->(p:Product {id: '83854-010'})\nRETURN type(r) AS rel, count(*) AS n",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "rel",
+     "n"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "rel": "LABELS",
+      "n": 1
+     }
+    ],
+    "rows_sha256": "bfe581c9aedb34df17eb1cda7c2a2dd783b8ef9d683b184acae67bd3cb761d0f"
+   },
+   "ms": 5.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nAll the evidence is now in. Product 83854-010 (Lidocaine Hydrochloride, labeler Anthea Pharma Private Limited) currently has a label valid from 2026-03-31 to 9999-12-31 (i.e., valid as of today, 2026-12-10). However, the product node has the following:\n\n- One incoming `:LABELS` relationship from Anthea Pharma Private Limited\n- One outgoing `:IS` relationship to the Drug LIDOCAINE|INJ\n- **No `:MADE_AT` relationship whatsoever, and no `:OTHER_OP` relationship either** \u2014 meaning there is no connection to any Site whatsoever\n\nIn other words, the labels currently valid do not list any manufacturer, and there are no DUNS numbers to report.\n\n",
+   "usage": {
+    "input_tokens": 5252,
+    "output_tokens": 554,
+    "reasoning_tokens_in_output": 192,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.7,
+   "calls": [
+    {
+     "id": "af2afa544",
+     "name": "submit_answer",
+     "args": {
+      "answer": "None. Product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) has a label in force today (from 2026-03-31 to 9999-12-31), but that label names no factory: the product has no MADE_AT links to any Site in the graph.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "None. Product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) has a label in force today (from 2026-03-31 to 9999-12-31), but that label names no factory: the product has no MADE_AT links to any Site in the graph.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 31364,
+  "output_tokens": 2392,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 2,
+ "qid": "v2-U02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.01,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.03461444,
+ "score": {
+  "qid": "v2-U02",
+  "pattern": "U_abstain",
+  "cluster": "LIDOCAINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 9,
+  "tool_errors": 2,
+  "input_tokens": 31364,
+  "output_tokens": 2392,
+  "cost_usd": 0.03461444,
+  "wall_s": 23.01
+ }
+}

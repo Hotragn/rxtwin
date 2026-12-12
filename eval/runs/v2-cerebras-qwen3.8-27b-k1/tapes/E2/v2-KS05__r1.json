@@ -1,0 +1,1720 @@
+{
+ "tape_version": 1,
+ "question": "How many products in the store does the labeler Novo Nordisk (DUNS 622920320) have? Put the number in count.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:40:11+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4192,
+    "output_tokens": 555,
+    "reasoning_tokens_in_output": 464,
+    "retries": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 605.25,
+   "calls": [
+    {
+     "id": "86d5c78b6",
+     "name": "store_summary",
+     "args": {
+      "measure": "top_labelers",
+      "limit": 100
+     }
+    },
+    {
+     "id": "c0771209f",
+     "name": "lookup_product",
+     "args": {
+      "text": "622920320",
+      "limit": 50
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "store_summary",
+   "args_raw": {
+    "measure": "top_labelers",
+    "limit": 100
+   },
+   "result": {
+    "tool": "store_summary",
+    "args": {
+     "measure": "top_labelers",
+     "on_date": "2026-12-11",
+     "limit": 100
+    },
+    "template_id": "store_summary@a43c9ba5ed92",
+    "rows": [
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L005083209",
+      "name": "Baxter Healthcare Corporation",
+      "value": 359
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L608775388",
+      "name": "Fresenius Kabi USA, LLC",
+      "value": 357
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L001230762",
+      "name": "Hikma Pharmaceuticals USA Inc.",
+      "value": 346
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L045657305",
+      "name": "HF Acquisition Co LLC, DBA HealthFirst",
+      "value": 318
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L141588017",
+      "name": "Hospira, Inc.",
+      "value": 315
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L601458529",
+      "name": "Medical Purchasing Solutions, LLC",
+      "value": 260
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L968961354",
+      "name": "Eugia US LLC",
+      "value": 251
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L918601238",
+      "name": "Gland Pharma Limited",
+      "value": 237
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080579617",
+      "name": "Sagent Pharmaceuticals",
+      "value": 189
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L013547657",
+      "name": "Fresenius Kabi USA, LLC",
+      "value": 188
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080548348",
+      "name": "Meitheal Pharmaceuticals Inc.",
+      "value": 169
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L005387188",
+      "name": "Sandoz Inc",
+      "value": 166
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L946499746",
+      "name": "Hikma Pharmaceuticals USA Inc.",
+      "value": 164
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L012430880",
+      "name": "Henry Schein, Inc.",
+      "value": 154
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L790384502",
+      "name": "Mylan Institutional LLC",
+      "value": 152
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L827748190",
+      "name": "Amneal Pharmaceuticals LLC",
+      "value": 130
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L830016429",
+      "name": "A-S Medication Solutions",
+      "value": 114
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L830546433",
+      "name": "NorthStar RxLLC",
+      "value": 112
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L079947873",
+      "name": "Somerset Therapeutics, LLC",
+      "value": 110
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L802315887",
+      "name": "Dr.Reddy's Laboratories Inc",
+      "value": 109
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L081373942",
+      "name": "Civica, Inc.",
+      "value": 104
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L883394285",
+      "name": "ProPharma Distribution",
+      "value": 99
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L985523874",
+      "name": "BluePoint Laboratories",
+      "value": 97
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L002397347",
+      "name": "B. Braun Medical Inc.",
+      "value": 94
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L829274633",
+      "name": "WG Critical Care, LLC",
+      "value": 89
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L059888437",
+      "name": "Asclemed USA, Inc.",
+      "value": 88
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L156861945",
+      "name": "Zydus Pharmaceuticals USA Inc.",
+      "value": 78
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L829572556",
+      "name": "REMEDYREPACK INC.",
+      "value": 74
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L118546603",
+      "name": "Cardinal Health 107, LLC",
+      "value": 71
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L650744670",
+      "name": "Caplin Steriles Limited",
+      "value": 70
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L039976196",
+      "name": "Amgen Inc",
+      "value": 64
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L002033710",
+      "name": "American Regent, Inc.",
+      "value": 62
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L125298538",
+      "name": "Sportpharm LLC",
+      "value": 60
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L845263701",
+      "name": "Apotex Corp.",
+      "value": 60
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L780779901",
+      "name": "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+      "value": 59
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L039452765",
+      "name": "Slate Run Pharmaceuticals, LLC",
+      "value": 56
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L824676584",
+      "name": "Sanofi-Aventis U.S. LLC",
+      "value": 56
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L134489525",
+      "name": "Pfizer Laboratories Div Pfizer Inc",
+      "value": 54
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L867530307",
+      "name": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "value": 54
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L146974886",
+      "name": "Sun Pharmaceutical Industries, Inc.",
+      "value": 53
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L118380146",
+      "name": "ICU Medical Inc.",
+      "value": 52
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L826774775",
+      "name": "Camber Pharmaceuticals, Inc.",
+      "value": 52
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L006421325",
+      "name": "Eli Lilly and Company",
+      "value": 51
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L130597813",
+      "name": "GLENMARK PHARMACEUTICALS INC., USA",
+      "value": 51
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080129000",
+      "name": "Genentech, Inc.",
+      "value": 48
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L098405973",
+      "name": "Armas Pharmaceuticals Inc.",
+      "value": 48
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L618054084",
+      "name": "Pharmacia & Upjohn Company LLC",
+      "value": 46
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L604222237",
+      "name": "Accord Healthcare, Inc.",
+      "value": 45
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L119060628",
+      "name": "Avenacy, Inc.",
+      "value": 44
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080268943",
+      "name": "Lifestar Pharma LLC",
+      "value": 39
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080920998",
+      "name": "FOSUN PHARMA USA INC",
+      "value": 39
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L918596198",
+      "name": "Zydus Lifesciences Limited",
+      "value": 39
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L119547712",
+      "name": "Par Health USA, LLC",
+      "value": 38
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L653878256",
+      "name": "Qilu Pharmaceutical Co., Ltd.",
+      "value": 38
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L622920320",
+      "name": "Novo Nordisk",
+      "value": 36
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L079288842",
+      "name": "Alembic Pharmaceuticals Inc.",
+      "value": 34
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L081109687",
+      "name": "Novadoz Pharmaceuticals LLC",
+      "value": 34
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L116768762",
+      "name": "Xellia Pharmaceuticals USA LLC",
+      "value": 34
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L171714327",
+      "name": "Bryant Ranch Prepack",
+      "value": 33
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L128918748",
+      "name": "Avyxa Pharma, LLC",
+      "value": 31
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L805600439",
+      "name": "Piramal Critical Care Inc",
+      "value": 30
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L078719707",
+      "name": "Cipla USA Inc.",
+      "value": 29
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L080228637",
+      "name": "Xiromed LLC",
+      "value": 29
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L081499296",
+      "name": "BE Pharmaceuticals Inc.",
+      "value": 29
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L099091753",
+      "name": "Janssen Biotech, Inc.",
+      "value": 29
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L119533513",
+      "name": "Vantive US Healthcare LLC",
+      "value": 29
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L675474666",
+      "name": "Amneal Pharmaceuticals Private Limited",
+      "value": 28
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L078627620",
+      "name": "BPI Labs LLC",
+      "value": 27
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L794362533",
+      "name": "Teva Parenteral Medicines, Inc.",
+      "value": 27
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L001627975",
+      "name": "Teva Pharmaceuticals USA, Inc.",
+      "value": 26
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L117380305",
+      "name": "XGen Pharmaceuticals DJB, Inc.",
+      "value": 26
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L620714787",
+      "name": "Nexus Pharmaceuticals LLC",
+      "value": 25
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L644169402",
+      "name": "Anthea Pharma Private Limited",
+      "value": 25
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L079875617",
+      "name": "Curium US LLC",
+      "value": 24
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L831274399",
+      "name": "Exela Pharma Sciences, LLC",
+      "value": 24
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L794519020",
+      "name": "Fenwal, Inc.",
+      "value": 22
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L862174955",
+      "name": "Micro Labs Limited",
+      "value": 22
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L011550092",
+      "name": "E.R. Squibb & Sons, L.L.C.",
+      "value": 21
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L117023142",
+      "name": "Advanced Rx Pharmacy of Tennessee, LLC",
+      "value": 21
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L650574663",
+      "name": "Alembic Pharmaceuticals Limited",
+      "value": 21
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L118446553",
+      "name": "Merck Sharp & Dohme LLC",
+      "value": 20
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L024736733",
+      "name": "Amphastar Pharmaceuticals, Inc.",
+      "value": 19
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L055750020",
+      "name": "International Medication Systems, Limited",
+      "value": 18
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L116587378",
+      "name": "CELLTRION USA, Inc.",
+      "value": 18
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L005436809",
+      "name": "Bayer HealthCare Pharmaceuticals Inc.",
+      "value": 17
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L118185491",
+      "name": "Ascendis Pharma Endocrinology, Inc.",
+      "value": 17
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L849234661",
+      "name": "Bracco Diagnostics Inc",
+      "value": 17
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L002147023",
+      "name": "Novartis Pharmaceuticals Corporation",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L039997266",
+      "name": "Takeda Pharmaceuticals America, Inc.",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L054743190",
+      "name": "AstraZeneca Pharmaceuticals LP",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L081134465",
+      "name": "Long Grove Pharmaceuticals, LLC",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L088514898",
+      "name": "EMD Serono, Inc.",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L117609395",
+      "name": "Biocon Biologics Inc.",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L123283167",
+      "name": "Mullan Pharmaceutical Inc.",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L482603065",
+      "name": "Vifor (International), Inc.",
+      "value": 16
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L079636487",
+      "name": "Accord BioPharma Inc.",
+      "value": 15
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L025322157",
+      "name": "Genzyme Corporation",
+      "value": 14
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L078458370",
+      "name": "AbbVie Inc.",
+      "value": 14
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L079211845",
+      "name": "MAIA Pharmaceuticals, Inc.",
+      "value": 14
+     },
+     {
+      "measure": "top_labelers",
+      "on_date": "2026-12-11",
+      "key": "L117494753",
+      "name": "Organon LLC",
+      "value": 14
+     }
+    ],
+    "rows_sha256": "1d0b3863ab1ff23df3e357e3aae9bc004c56b3955b0d004c324b21f361dc3fbd"
+   },
+   "ms": 150.2,
+   "truncated_for_model": true
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "622920320",
+    "limit": 50
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "622920320",
+     "on_date": "2026-12-11",
+     "limit": 50
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "0169-2080",
+      "name": "Alhemo",
+      "generic": "concizumab",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "CONCIZUMAB|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2081",
+      "name": "Alhemo",
+      "generic": "concizumab",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "CONCIZUMAB|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2084",
+      "name": "Alhemo",
+      "generic": "concizumab",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "CONCIZUMAB|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3201",
+      "name": "Fiasp",
+      "generic": "insulin aspart injection",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3204",
+      "name": "Fiasp",
+      "generic": "insulin aspart injection",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3205",
+      "name": "Fiasp",
+      "generic": "insulin aspart injection",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3206",
+      "name": "Fiasp",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2001",
+      "name": "Insulin Diluting Medium for NovoLog",
+      "generic": "water injection",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "WATER|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2100",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2101",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3303",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-6338",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-6339",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-7501",
+      "name": "NOVOLOG",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS",
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-7703",
+      "name": "Norditropin",
+      "generic": "somatropin",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMATROPIN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 2
+     },
+     {
+      "ndc": "0169-7704",
+      "name": "Norditropin",
+      "generic": "somatropin",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMATROPIN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 2
+     },
+     {
+      "ndc": "0169-7705",
+      "name": "Norditropin",
+      "generic": "somatropin",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMATROPIN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 2
+     },
+     {
+      "ndc": "0169-7708",
+      "name": "Norditropin",
+      "generic": "somatropin",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMATROPIN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 2
+     },
+     {
+      "ndc": "0169-2200",
+      "name": "NovoLog Mix 70/30",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2201",
+      "name": "NovoLog Mix 70/30",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3685",
+      "name": "NovoLog Mix 70/30",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-3696",
+      "name": "NovoLog Mix 70/30",
+      "generic": "insulin aspart",
+      "dosage_form": "INJECTION, SUSPENSION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN ASPART|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-5306",
+      "name": "RIVFLOZA",
+      "generic": "nedosiran",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "NEDOSIRAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-5307",
+      "name": "RIVFLOZA",
+      "generic": "nedosiran",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "NEDOSIRAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-5308",
+      "name": "RIVFLOZA",
+      "generic": "nedosiran",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "NEDOSIRAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2030",
+      "name": "SOGROYA",
+      "generic": "somapacitan-beco",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMAPACITAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2035",
+      "name": "SOGROYA",
+      "generic": "somapacitan-beco",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMAPACITAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2037",
+      "name": "SOGROYA",
+      "generic": "somapacitan-beco",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "SOMAPACITAN|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2800",
+      "name": "Saxenda",
+      "generic": "liraglutide",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "LIRAGLUTIDE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2550",
+      "name": "Tresiba",
+      "generic": "insulin degludec",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN DEGLUDEC|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2660",
+      "name": "Tresiba",
+      "generic": "insulin degludec",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN DEGLUDEC|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2662",
+      "name": "Tresiba",
+      "generic": "insulin degludec",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN DEGLUDEC|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-4060",
+      "name": "Victoza",
+      "generic": "liraglutide",
+      "dosage_form": "INJECTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "LIRAGLUTIDE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-2911",
+      "name": "Xultophy 100/3.6",
+      "generic": "insulin degludec and liraglutide",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "INSULIN DEGLUDEC + LIRAGLUTIDE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-1912",
+      "name": "Zegalogue",
+      "generic": "dasiglucagon",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "DASIGLUCAGON|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     },
+     {
+      "ndc": "0169-1913",
+      "name": "Zegalogue",
+      "generic": "dasiglucagon",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "SUBCUTANEOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L622920320",
+      "labeler": "Novo Nordisk",
+      "labeler_duns": "622920320",
+      "labelers": [
+       {
+        "duns": "622920320",
+        "id": "L622920320",
+        "name": "Novo Nordisk"
+       }
+      ],
+      "drug_id": "DASIGLUCAGON|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "73aa1aa68160e77f6822e6d09cab43d95d4b2740b08759fc425abff4a43d41c6"
+   },
+   "ms": 228.5,
+   "truncated_for_model": true
+  }
+ ],
+ "final": null,
+ "outcome": "capped_time",
+ "usage": {
+  "input_tokens": 4192,
+  "output_tokens": 555,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-KS05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 605.63,
+ "backoff_wait_s": 3.95,
+ "cost_usd": 0.0049770299999999995,
+ "score": {
+  "qid": "v2-KS05",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "capped_time",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 0,
+  "cited_valid": 0,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 4192,
+  "output_tokens": 555,
+  "cost_usd": 0.0049770299999999995,
+  "wall_s": 605.63
+ }
+}

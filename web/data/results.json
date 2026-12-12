@@ -233,5 +233,206 @@
   "Intervals are 95% paired bootstrap intervals clustered by drug (10,000 resamples, seed 20261210). Details and every pattern: docs/results.md.",
   "The typed tools interval's upper end is close to 0: 2.4% of the bootstrap resamples are at or above 0. The McNemar test agrees (Holm p 0.0068).",
   "Model cerebras/qwen-3.8-27b; run test-cerebras-qwen3.8-27b-k1."
- ]
+ ],
+ "v2": {
+  "title": "v2: new tools, judged on new questions",
+  "run": {
+   "model": "cerebras/qwen-3.8-27b",
+   "run_id": "v2-cerebras-qwen3.8-27b-k1",
+   "n_questions": 42,
+   "questions_in_set": 42,
+   "k": 1
+  },
+  "arms": [
+   {
+    "id": "C",
+    "name": "Code sandbox (pandas and DuckDB)",
+    "correct": 40,
+    "n": 42,
+    "accuracy": 0.9524,
+    "wilson_lo": 0.8421,
+    "wilson_hi": 0.9868,
+    "confidently_wrong": 0,
+    "abstain_correct": 3,
+    "abstain_n": 3,
+    "tool_calls_mean": 3.5714,
+    "outcomes": {
+     "answered": 42
+    }
+   },
+   {
+    "id": "D",
+    "name": "Relate MCP with free-form Cypher",
+    "correct": 38,
+    "n": 42,
+    "accuracy": 0.9048,
+    "wilson_lo": 0.7793,
+    "wilson_hi": 0.9623,
+    "confidently_wrong": 0,
+    "abstain_correct": 3,
+    "abstain_n": 3,
+    "tool_calls_mean": 4.3571,
+    "outcomes": {
+     "answered": 42
+    }
+   },
+   {
+    "id": "E2",
+    "name": "Typed tools v2 (the nine tools plus the v2 tools)",
+    "correct": 36,
+    "n": 42,
+    "accuracy": 0.8571,
+    "wilson_lo": 0.7216,
+    "wilson_hi": 0.9328,
+    "confidently_wrong": 0,
+    "abstain_correct": 3,
+    "abstain_n": 3,
+    "tool_calls_mean": 2.5476,
+    "outcomes": {
+     "answered": 41,
+     "capped_time": 1
+    }
+   }
+  ],
+  "comparisons": [
+   {
+    "label": "Typed tools v2 minus code sandbox",
+    "a": "E2",
+    "b": "C",
+    "diff": -0.0952,
+    "lo": -0.2115,
+    "hi": 0.0,
+    "words": "tie",
+    "graph_right_sandbox_wrong": 0,
+    "sandbox_right_graph_wrong": 4,
+    "mcnemar_p": 0.125,
+    "mcnemar_p_holm": 0.25,
+    "n_questions": 42,
+    "n_clusters": 36
+   },
+   {
+    "label": "Relate MCP minus code sandbox",
+    "a": "D",
+    "b": "C",
+    "diff": -0.0476,
+    "lo": -0.122,
+    "hi": 0.0,
+    "words": "tie",
+    "graph_right_sandbox_wrong": 0,
+    "sandbox_right_graph_wrong": 2,
+    "mcnemar_p": 0.5,
+    "mcnemar_p_holm": 0.5,
+    "n_questions": 42,
+    "n_clusters": 36
+   }
+  ],
+  "patterns": [
+   {
+    "id": "B_backup_verdict",
+    "name": "Backup verdict",
+    "n": 8,
+    "C": 8,
+    "D": 8,
+    "E2": 8,
+    "expected": "graph should win or tie"
+   },
+   {
+    "id": "N_nearest_independent",
+    "name": "Nearest independent source",
+    "n": 5,
+    "C": 5,
+    "D": 4,
+    "E2": 5,
+    "expected": "graph should win"
+   },
+   {
+    "id": "P_plant_exposure",
+    "name": "Plant exposure",
+    "n": 3,
+    "C": 3,
+    "D": 3,
+    "E2": 3,
+    "expected": "graph should win or tie"
+   },
+   {
+    "id": "H_dated_label",
+    "name": "Label in force on a date",
+    "n": 3,
+    "C": 3,
+    "D": 3,
+    "E2": 3,
+    "expected": "graph should win or tie"
+   },
+   {
+    "id": "U_abstain",
+    "name": "Data cannot answer (abstain)",
+    "n": 3,
+    "C": 3,
+    "D": 3,
+    "E2": 3,
+    "expected": "graph should win or tie"
+   },
+   {
+    "id": "L_list_check",
+    "name": "List checks",
+    "n": 7,
+    "C": 7,
+    "D": 7,
+    "E2": 7,
+    "expected": "tie"
+   },
+   {
+    "id": "K_lookup",
+    "name": "Lookups",
+    "n": 7,
+    "C": 5,
+    "D": 4,
+    "E2": 4,
+    "expected": "tie"
+   },
+   {
+    "id": "K_store_stat",
+    "name": "Store-wide counts",
+    "n": 6,
+    "C": 6,
+    "D": 6,
+    "E2": 3,
+    "expected": "tie"
+   }
+  ],
+  "links": {
+   "preregistration": "eval/PREREGISTRATION_v2.md",
+   "results": "docs/results_v2.md"
+  },
+  "retest": {
+   "label": "Retest on questions we had already seen (not a result)",
+   "n": 28,
+   "patterns": [
+    {
+     "id": "K_lookup",
+     "name": "Lookups",
+     "n": 16,
+     "E2": 10,
+     "E_v1": 9,
+     "C_v1": 12
+    },
+    {
+     "id": "K_store_stat",
+     "name": "Store-wide counts",
+     "n": 8,
+     "E2": 4,
+     "E_v1": 0,
+     "C_v1": 7
+    },
+    {
+     "id": "X_letter",
+     "name": "Company letter items",
+     "n": 4,
+     "E2": 4,
+     "E_v1": 2,
+     "C_v1": 4
+    }
+   ]
+  }
+ }
 }

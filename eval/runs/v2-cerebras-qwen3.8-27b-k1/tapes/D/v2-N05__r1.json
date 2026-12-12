@@ -1,0 +1,4018 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 60793-702 (Pfizer Laboratories Div Pfizer Inc). On 2024-09-26, name the nearest independent source for 60793-702, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:24:09+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2523,
+    "output_tokens": 501,
+    "reasoning_tokens_in_output": 408,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "d90b9e109",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    },
+    {
+     "id": "e8d07d914",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '60793-702'})<-[:LABELS]-(l:Labeler)-[]-() RETURN p, l"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 327.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '60793-702'})<-[:LABELS]-(l:Labeler)-[]-() RETURN p, l"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '60793-702'})<-[:LABELS]-(l:Labeler)-[]-() RETURN p, l",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p",
+     "l"
+    ],
+    "row_count": 53,
+    "rows": [
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     },
+     {
+      "p": {
+       "kind": "node",
+       "id": 5153,
+       "labels": [
+        "Product"
+       ],
+       "properties": {
+        "dosage_form": "INJECTION, SUSPENSION",
+        "generic": "penicillin G benzathine",
+        "id": "60793-702",
+        "label_from": [
+         "2022-08-22",
+         "2024-07-15",
+         "2026-07-24"
+        ],
+        "label_setid": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16",
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ],
+        "label_to": [
+         "2023-09-14",
+         "2026-07-24",
+         "9999-12-31"
+        ],
+        "label_version": [
+         31,
+         34,
+         35
+        ],
+        "marketing_category": "NDA",
+        "name": "BICILLIN L-A",
+        "ndc54": "60793-0702",
+        "route": [
+         "INTRAMUSCULAR"
+        ],
+        "setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+        "setids": [
+         "012d46f1-d0a0-4676-a879-cd320297ab16"
+        ]
+       }
+      },
+      "l": {
+       "kind": "node",
+       "id": 277,
+       "labels": [
+        "Labeler"
+       ],
+       "properties": {
+        "duns": "134489525",
+        "id": "L134489525",
+        "name": "Pfizer Laboratories Div Pfizer Inc"
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f623c6ba6ebd2af8eb3a27d1e9cd2c4b225d2f74f1a4e00f2586cded279f6f4f"
+   },
+   "ms": 6.6,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6333,
+    "output_tokens": 260,
+    "reasoning_tokens_in_output": 123,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "2e4d6dd31",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (e:Event {id: 'helene-2024'})-[:HIT]->(s:Site) RETURN e.name, s.duns, s.name, s.country"
+     }
+    },
+    {
+     "id": "79fdd0b89",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '60793-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.atc4"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (e:Event {id: 'helene-2024'})-[:HIT]->(s:Site) RETURN e.name, s.duns, s.name, s.country"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (e:Event {id: 'helene-2024'})-[:HIT]->(s:Site) RETURN e.name, s.duns, s.name, s.country",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "e.name",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "e.name": "Hurricane Helene floods Baxter North Cove (Marion, NC)",
+      "s.duns": "059140764",
+      "s.name": "Baxter Healthcare Corporation",
+      "s.country": "USA"
+     }
+    ],
+    "rows_sha256": "0063f8fa3cc63568ec1ce371cafe31b5e0b6903ecb1e936045c62e5567e97d91"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '60793-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.atc4"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '60793-702'})-[:IS]->(d:Drug) RETURN d.id, d.name, d.form_class, d.atc4",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "d.id",
+     "d.name",
+     "d.form_class",
+     "d.atc4"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "d.id": "PENICILLIN G BENZATHINE|INJ",
+      "d.name": "PENICILLIN G BENZATHINE",
+      "d.form_class": "INJ",
+      "d.atc4": [
+       "J01CE",
+       "S01AA"
+      ]
+     }
+    ],
+    "rows_sha256": "b7c98ecc011ecf8efb8d6c1620dd4a93d48ad37a7a58e025fcbe39e244655627"
+   },
+   "ms": 2.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6934,
+    "output_tokens": 790,
+    "reasoning_tokens_in_output": 563,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "e0eb6f10b",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product {id: '60793-702'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN r.setid, r.version, s.duns, s.name, s.country, reg.duns, reg.name, reg.masked"
+     }
+    },
+    {
+     "id": "2f2b992c2",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' RETURN p.id, p.name, p.generic, p.dosage_form, p.route"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product {id: '60793-702'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN r.setid, r.version, s.duns, s.name, s.country, reg.duns, reg.name, reg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product {id: '60793-702'})-[r:MADE_AT]->(s:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (s)-[:REGISTERED_BY]->(reg:Registrant) RETURN r.setid, r.version, s.duns, s.name, s.country, reg.duns, reg.name, reg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "r.setid",
+     "r.version",
+     "s.duns",
+     "s.name",
+     "s.country",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "r.setid": "012d46f1-d0a0-4676-a879-cd320297ab16",
+      "r.version": 34,
+      "s.duns": "962691478",
+      "s.name": "King Pharmaceuticals LLC",
+      "s.country": "USA",
+      "reg.duns": "113008515",
+      "reg.name": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "fe6163ccb1457708b412f3d580871248aa2ba2e6a3807bed07c13c2d889c4421"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' RETURN p.id, p.name, p.generic, p.dosage_form, p.route"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' RETURN p.id, p.name, p.generic, p.dosage_form, p.route",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.dosage_form",
+     "p.route"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.id": "84383-110",
+      "p.name": "Lentocilin",
+      "p.generic": "Penicillin G Benzathin",
+      "p.dosage_form": "INJECTION, POWDER, FOR SUSPENSION",
+      "p.route": [
+       "INTRAMUSCULAR"
+      ]
+     },
+     {
+      "p.id": "60793-701",
+      "p.name": "BICILLIN L-A",
+      "p.generic": "penicillin G benzathine",
+      "p.dosage_form": "INJECTION, SUSPENSION",
+      "p.route": [
+       "INTRAMUSCULAR"
+      ]
+     },
+     {
+      "p.id": "60793-700",
+      "p.name": "BICILLIN L-A",
+      "p.generic": "penicillin G benzathine",
+      "p.dosage_form": "INJECTION, SUSPENSION",
+      "p.route": [
+       "INTRAMUSCULAR"
+      ]
+     },
+     {
+      "p.id": "50090-1016",
+      "p.name": "BICILLIN L-A",
+      "p.generic": "penicillin G benzathine",
+      "p.dosage_form": "INJECTION, SUSPENSION",
+      "p.route": [
+       "INTRAMUSCULAR"
+      ]
+     }
+    ],
+    "rows_sha256": "1fd7fda713fcf34f1f361613aa131b83ed43c490da5f116a2fad553c065d86b0"
+   },
+   "ms": 9.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe target's factory on 2024-09-26 is King Pharmaceuticals LLC (DUNS 962691478), registered by Wyeth Pharmaceuticals LLC/Pfizer (113008515). The event hit Baxter (059140764). Now let me check each same-drug candidate's factories on that date.\n\n",
+   "usage": {
+    "input_tokens": 8014,
+    "output_tokens": 897,
+    "reasoning_tokens_in_output": 556,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "ca66268b4",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site {duns: '059140764'})-[:REGISTERED_BY]->(reg:Registrant) RETURN s.duns, reg.duns, reg.name, reg.masked"
+     }
+    },
+    {
+     "id": "a9d3d8283",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' OPTIONAL MATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) RETURN p.id, count(f) AS factories, collect(DISTINCT {duns: f.duns, name: f.name, reg: reg.name, regduns: reg.duns}) AS info"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site {duns: '059140764'})-[:REGISTERED_BY]->(reg:Registrant) RETURN s.duns, reg.duns, reg.name, reg.masked"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site {duns: '059140764'})-[:REGISTERED_BY]->(reg:Registrant) RETURN s.duns, reg.duns, reg.name, reg.masked",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.duns",
+     "reg.duns",
+     "reg.name",
+     "reg.masked"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.duns": "059140764",
+      "reg.duns": "005083209",
+      "reg.name": "Baxter Healthcare Corporation",
+      "reg.masked": false
+     }
+    ],
+    "rows_sha256": "555e7aadfc184d799b8839d9d0843c2d64c5dd1a0b497cc1a055c70b0dab0ef9",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 18.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' OPTIONAL MATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) RETURN p.id, count(f) AS factories, collect(DISTINCT {duns: f.duns, name: f.name, reg: reg.name, regduns: reg.duns}) AS info"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'}) WHERE p.id <> '60793-702' OPTIONAL MATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to OPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) RETURN p.id, count(f) AS factories, collect(DISTINCT {duns: f.duns, name: f.name, reg: reg.name, regduns: reg.duns}) AS info",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "factories",
+     "info"
+    ],
+    "row_count": 4,
+    "rows": [
+     {
+      "p.id": "84383-110",
+      "factories": 0,
+      "info": [
+       {
+        "duns": null,
+        "name": null,
+        "reg": null,
+        "regduns": null
+       }
+      ]
+     },
+     {
+      "p.id": "60793-701",
+      "factories": 1,
+      "info": [
+       {
+        "duns": "962691478",
+        "name": "King Pharmaceuticals LLC",
+        "reg": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+        "regduns": "113008515"
+       }
+      ]
+     },
+     {
+      "p.id": "60793-700",
+      "factories": 1,
+      "info": [
+       {
+        "duns": "962691478",
+        "name": "King Pharmaceuticals LLC",
+        "reg": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+        "regduns": "113008515"
+       }
+      ]
+     },
+     {
+      "p.id": "50090-1016",
+      "factories": 0,
+      "info": [
+       {
+        "duns": null,
+        "name": null,
+        "reg": null,
+        "regduns": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "11869a31d6426a37194461d397f8d03e1a6b0ffd39a03cc0592944350ac40497"
+   },
+   "ms": 2.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nNo same-drug candidates qualify (two share P's factory King 962691478; two name no factory). Fall back to SUBSTITUTE drugs.\n\n",
+   "usage": {
+    "input_tokens": 9235,
+    "output_tokens": 647,
+    "reasoning_tokens_in_output": 535,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "755162831",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'})-[s:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, s.basis, s.atc4"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'})-[s:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, s.basis, s.atc4"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (d:Drug {id: 'PENICILLIN G BENZATHINE|INJ'})-[s:SUBSTITUTE]-(o:Drug) RETURN o.id, o.name, s.basis, s.atc4",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "o.id",
+     "o.name",
+     "s.basis",
+     "s.atc4"
+    ],
+    "row_count": 11,
+    "rows": [
+     {
+      "o.id": "VANCOMYCIN|INJ",
+      "o.name": "VANCOMYCIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "TOBRAMYCIN|INJ",
+      "o.name": "TOBRAMYCIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "POLYMYXIN B|INJ",
+      "o.name": "POLYMYXIN B",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "PENICILLIN G|INJ",
+      "o.name": "PENICILLIN G",
+      "s.basis": "ATC4",
+      "s.atc4": "J01CE"
+     },
+     {
+      "o.id": "GENTAMICIN|INJ",
+      "o.name": "GENTAMICIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "ERYTHROMYCIN LACTOBIONATE|INJ",
+      "o.name": "ERYTHROMYCIN LACTOBIONATE",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "CHLORAMPHENICOL|INJ",
+      "o.name": "CHLORAMPHENICOL",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "CEFUROXIME|INJ",
+      "o.name": "CEFUROXIME",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "AZITHROMYCIN|INJ",
+      "o.name": "AZITHROMYCIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "AMPICILLIN|INJ",
+      "o.name": "AMPICILLIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     },
+     {
+      "o.id": "AMIKACIN|INJ",
+      "o.name": "AMIKACIN",
+      "s.basis": "ATC4",
+      "s.atc4": "S01AA"
+     }
+    ],
+    "rows_sha256": "47b1f9e1fa596d8ec8a3571b21d0d3d573d9967caafd3364fd7cd05fc490e0f5"
+   },
+   "ms": 10.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 10066,
+    "output_tokens": 806,
+    "reasoning_tokens_in_output": 479,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.72,
+   "calls": [
+    {
+     "id": "8ed887183",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['VANCOMYCIN|INJ','TOBRAMYCIN|INJ','POLYMYXIN B|INJ','PENICILLIN G|INJ','GENTAMICIN|INJ','ERYTHROMYCIN LACTOBIONATE|INJ','CHLORAMPHENICOL|INJ','CEFUROXIME|INJ','AZITHROMYCIN|INJ','AMPICILLIN|INJ','AMIKACIN|INJ']\nMATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to\nWHERE NOT f.duns IN ['962691478','059140764']\nAND NOT EXISTS { MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) WHERE reg.duns IN ['113008515','005083209'] }\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id, p.name, d.id, f.duns, f.name, f.country, reg.name AS regname\nORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['VANCOMYCIN|INJ','TOBRAMYCIN|INJ','POLYMYXIN B|INJ','PENICILLIN G|INJ','GENTAMICIN|INJ','ERYTHROMYCIN LACTOBIONATE|INJ','CHLORAMPHENICOL|INJ','CEFUROXIME|INJ','AZITHROMYCIN|INJ','AMPICILLIN|INJ','AMIKACIN|INJ']\nMATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to\nWHERE NOT f.duns IN ['962691478','059140764']\nAND NOT EXISTS { MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) WHERE reg.duns IN ['113008515','005083209'] }\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id, p.name, d.id, f.duns, f.name, f.country, reg.name AS regname\nORDER BY p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['VANCOMYCIN|INJ','TOBRAMYCIN|INJ','POLYMYXIN B|INJ','PENICILLIN G|INJ','GENTAMICIN|INJ','ERYTHROMYCIN LACTOBIONATE|INJ','CHLORAMPHENICOL|INJ','CEFUROXIME|INJ','AZITHROMYCIN|INJ','AMPICILLIN|INJ','AMIKACIN|INJ']\nMATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to\nWHERE NOT f.duns IN ['962691478','059140764']\nAND NOT EXISTS { MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) WHERE reg.duns IN ['113008515','005083209'] }\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id, p.name, d.id, f.duns, f.name, f.country, reg.name AS regname\nORDER BY p.id",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: unexpected token \"WHERE\"\n  WHERE NOT f.duns IN ['962691478','059140764']\n  ^",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 10792,
+    "output_tokens": 367,
+    "reasoning_tokens_in_output": 27,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.64,
+   "calls": [
+    {
+     "id": "33e064bf3",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['VANCOMYCIN|INJ','TOBRAMYCIN|INJ','POLYMYXIN B|INJ','PENICILLIN G|INJ','GENTAMICIN|INJ','ERYTHROMYCIN LACTOBIONATE|INJ','CHLORAMPHENICOL|INJ','CEFUROXIME|INJ','AZITHROMYCIN|INJ','AMPICILLIN|INJ','AMIKACIN|INJ']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to\nWITH p, d, f\nWHERE f IS NOT NULL AND NOT f.duns IN ['962691478','059140764'] AND NOT EXISTS { MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) WHERE reg.duns IN ['113008515','005083209'] }\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id, p.name, d.id, f.duns, f.name, f.country, reg.name AS regname\nORDER BY p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:IS]->(d:Drug) WHERE d.id IN ['VANCOMYCIN|INJ','TOBRAMYCIN|INJ','POLYMYXIN B|INJ','PENICILLIN G|INJ','GENTAMICIN|INJ','ERYTHROMYCIN LACTOBIONATE|INJ','CHLORAMPHENICOL|INJ','CEFUROXIME|INJ','AZITHROMYCIN|INJ','AMPICILLIN|INJ','AMIKACIN|INJ']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(f:Site) WHERE r.from <= date('2024-09-26') AND date('2024-09-26') < r.to\nWITH p, d, f\nWHERE f IS NOT NULL AND NOT f.duns IN ['962691478','059140764'] AND NOT EXISTS { MATCH (f)-[:REGISTERED_BY]->(reg:Registrant) WHERE reg.duns IN ['113008515','005083209'] }\nOPTIONAL MATCH (f)-[:REGISTERED_BY]->(reg:Registrant)\nRETURN p.id, p.name, d.id, f.duns, f.name, f.country, reg.name AS regname\nORDER BY p.id"
+   },
+   "refused": "budget"
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nI've run out of tool budget before completing the last verification query. Let me review what I established:\n\n**Established facts (verified):**\n- Target 60793-702 (BICILLIN L-A, PENICILLIN G BENZATHINE|INJ) has exactly one factory on 2024-09-26: **King Pharmaceuticals LLC (DUNS 962691478)**, registered by **Wyeth Pharmaceuticals LLC, subsidiary of Pfizer Inc. (DUNS 113008515)**.\n- Event helene-2024 hit only **Baxter site (DUNS 059140764)**, registered by **Baxter Healthcare Corporation (DUNS 005083209)**. It did not hit the target's factory.\n- Same-drug tier (checked first): all 4 other PENICILLIN G BENZATHINE|INJ products disqualified \u2014 60793-701 and 60793-700 name the *same* factory as P (962691478), so not independent; 84383-110 (Lentocilin) and 50090-1016 name no factory on that date.\n\n**Unfinished:** the fallback tier \u2014 I retrieved the 11 SUBSTITUTE drugs, but the query testing their products' factories against the forbidden sites/registrants was cut off by the tool budget, so no substitute NDC is verified. I must not guess an NDC.\n\n",
+   "usage": {
+    "input_tokens": 11162,
+    "output_tokens": 1903,
+    "reasoning_tokens_in_output": 1237,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 165.31,
+   "calls": [
+    {
+     "id": "c375fee19",
+     "name": "submit_answer",
+     "args": {
+      "answer": "",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "60793-702",
+       "962691478",
+       "113008515",
+       "059140764",
+       "005083209",
+       "60793-700",
+       "60793-701",
+       "84383-110",
+       "50090-1016"
+      ],
+      "unknown_reason": "The tool budget was exhausted before I could query the products of the 11 SUBSTITUTE drugs; the same-drug tier was fully verified with no qualifying source (60793-701 and 60793-700 share target's only factory King Pharmaceuticals 962691478; 84383-110 and 50090-1016 name no factory on 2024-09-26), but no substitute-tier NDC could be confirmed, and I will not guess one."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "60793-702",
+   "962691478",
+   "113008515",
+   "059140764",
+   "005083209",
+   "60793-700",
+   "60793-701",
+   "84383-110",
+   "50090-1016"
+  ],
+  "unknown_reason": "The tool budget was exhausted before I could query the products of the 11 SUBSTITUTE drugs; the same-drug tier was fully verified with no qualifying source (60793-701 and 60793-700 share target's only factory King Pharmaceuticals 962691478; 84383-110 and 50090-1016 name no factory on 2024-09-26), but no substitute-tier NDC could be confirmed, and I will not guess one."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 65059,
+  "output_tokens": 6171,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 10,
+ "tool_errors": 1,
+ "qid": "v2-N05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 187.07,
+ "backoff_wait_s": 31.0,
+ "cost_usd": 0.0736032,
+ "score": {
+  "qid": "v2-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "PENICILLIN G BENZATHINE|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": false,
+  "cited": 9,
+  "cited_valid": 9,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "input_tokens": 65059,
+  "output_tokens": 6171,
+  "cost_usd": 0.0736032,
+  "wall_s": 187.07
+ }
+}

@@ -1,0 +1,891 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 0409-9094 (Hospira, Inc.). On 2024-09-26, name the nearest independent source for 0409-9094, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:24:04+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4284,
+    "output_tokens": 305,
+    "reasoning_tokens_in_output": 271,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.01,
+   "calls": [
+    {
+     "id": "3264a3cc8",
+     "name": "find_product",
+     "args": {
+      "text": "0409-9094"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "0409-9094"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "0409-9094",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "0409-9094",
+      "name": "Fentanyl Citrate",
+      "labeler": "Hospira, Inc.",
+      "drug_id": "FENTANYL|INJ"
+     }
+    ],
+    "rows_sha256": "4dc746ae85fc33ac1600f9b57f94fda95acce06e53c2ba9f042935343a9463d1"
+   },
+   "ms": 102.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4501,
+    "output_tokens": 111,
+    "reasoning_tokens_in_output": 31,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.01,
+   "calls": [
+    {
+     "id": "90f954a84",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "0409-9094",
+      "avoid_event": "helene-2024",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "0409-9094",
+    "avoid_event": "helene-2024",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "0409-9094",
+     "on_date": "2024-09-26",
+     "avoid_event": "helene-2024",
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6027",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6027",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6028",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6028",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6029",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6029",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6030",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6030",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6247",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6247",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0641-6248",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Hikma Pharmaceuticals USA Inc.",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "0641-6248",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-04-10",
+        "setid": "ce5db1c2-feb1-4ad2-847a-d02e865bd47e",
+        "to": "2025-04-02",
+        "type": "MADE_AT",
+        "version": 14
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-806",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "840771732",
+      "site_name": "Fresenius Kabi USA, LLC",
+      "registrant": "Fresenius Kabi USA, LLC",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "63323-806",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S840771732",
+        "label": "Site",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-10-09",
+        "setid": "38d0c14a-a0c1-44cc-a939-0304eb8037d6",
+        "to": "2024-10-30",
+        "type": "MADE_AT",
+        "version": 8
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-808",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "964475045",
+      "site_name": "Fresenius Kabi, USA LLC",
+      "registrant": "Fresenius Kabi USA, LLC",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "63323-808",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S964475045",
+        "label": "Site",
+        "name": "Fresenius Kabi, USA LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-01-17",
+        "setid": "0c10e465-4117-48ba-a454-23ccb7a3fcc7",
+        "to": "2025-08-13",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-810",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "964475045",
+      "site_name": "Fresenius Kabi, USA LLC",
+      "registrant": "Fresenius Kabi USA, LLC",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "63323-810",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S964475045",
+        "label": "Site",
+        "name": "Fresenius Kabi, USA LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-01-17",
+        "setid": "0c10e465-4117-48ba-a454-23ccb7a3fcc7",
+        "to": "2025-08-13",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "0409-9094",
+      "on_date": "2024-09-26",
+      "avoid_event": "helene-2024",
+      "avoid_sites": [
+       "S093132819",
+       "S059140764"
+      ],
+      "avoid_registrants": [
+       "R005083209",
+       "R141588017"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "81565-205",
+      "candidate_name": "Fentanyl Citrate",
+      "candidate_labeler": "Phlow Corporation",
+      "site_duns": "946499746",
+      "site_name": "Hikma Pharmaceuticals USA Inc.",
+      "registrant": "Hikma Pharmaceuticals USA Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "0409-9094",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "FENTANYL|INJ",
+        "label": "Drug",
+        "name": "FENTANYL"
+       },
+       {
+        "key": "81565-205",
+        "label": "Product",
+        "name": "Fentanyl Citrate"
+       },
+       {
+        "key": "S946499746",
+        "label": "Site",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-06-14",
+        "setid": "58dcd3f7-e3d8-4929-a186-8f680a51ff11",
+        "to": "2025-10-03",
+        "type": "MADE_AT",
+        "version": 5
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "7c74869e8598e64dcb09d99d9d8488e2aa8608b43f7a447494d732d7ffe598f8",
+    "verdict": "FOUND",
+    "note": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit."
+   },
+   "ms": 22.9,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe search found an independent source: the closest one (same drug, 3 hops) is Hikma's Fentanyl Citrate product 0641-6027, which, according to the label in effect on 2024-09-26 (from 2024-04-10 to 2025-04-02), is manufactured at site DUNS 946499746 (Hikma Pharmaceuticals USA Inc.). This site and its manufacturer do not share any sites or manufacturers with 0409-9094's factory, or with the sites affected by Hurricane Helene (059140764 / 093132819).\n\n",
+   "usage": {
+    "input_tokens": 6778,
+    "output_tokens": 698,
+    "reasoning_tokens_in_output": 300,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "72a56a668",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 0409-9094 (Hospira Fentanyl Citrate) avoiding the Hurricane Helene hit sites on 2024-09-26 is 0641-6027, Fentanyl Citrate by Hikma Pharmaceuticals USA Inc., made at site DUNS 946499746, a same-drug product 3 hops away with no shared factory or registrant.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0641-6027"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0409-9094",
+       "0641-6027",
+       "946499746"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 0409-9094 (Hospira Fentanyl Citrate) avoiding the Hurricane Helene hit sites on 2024-09-26 is 0641-6027, Fentanyl Citrate by Hikma Pharmaceuticals USA Inc., made at site DUNS 946499746, a same-drug product 3 hops away with no shared factory or registrant.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0641-6027"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0409-9094",
+   "0641-6027",
+   "946499746"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15563,
+  "output_tokens": 1114,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-N01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 4.63,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.01706723,
+ "score": {
+  "qid": "v2-N01",
+  "pattern": "N_nearest_independent",
+  "cluster": "FENTANYL|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 15563,
+  "output_tokens": 1114,
+  "cost_usd": 0.01706723,
+  "wall_s": 4.63
+ }
+}

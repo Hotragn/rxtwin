@@ -1,0 +1,235 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 62064-122? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:09:10+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4191,
+    "output_tokens": 78,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.43,
+   "calls": [
+    {
+     "id": "904f44d4e",
+     "name": "find_product",
+     "args": {
+      "text": "62064-122"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "62064-122"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "62064-122",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "62064-122",
+      "name": "TROGARZO",
+      "labeler": "Theratechnologies Inc.",
+      "drug_id": "IBALIZUMAB|INJ"
+     }
+    ],
+    "rows_sha256": "decbf9d449d2c771f3f15bf7370ddd88ef841b76e38c4026276268be58863378"
+   },
+   "ms": 71.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4410,
+    "output_tokens": 77,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.29,
+   "calls": [
+    {
+     "id": "d1d54805a",
+     "name": "lookup_product",
+     "args": {
+      "text": "62064-122"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "62064-122"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "62064-122",
+     "on_date": "2026-12-11",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "62064-122",
+      "name": "TROGARZO",
+      "generic": "ibalizumab",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "BLA",
+      "labeler_id": "L252017520",
+      "labeler": "Theratechnologies Inc.",
+      "labeler_duns": "252017520",
+      "labelers": [
+       {
+        "duns": "252017520",
+        "id": "L252017520",
+        "name": "Theratechnologies Inc."
+       }
+      ],
+      "drug_id": "IBALIZUMAB|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "cf0e21bc5b9097502a1977f79c03663f489144ca4ad3f504a84be7c7b95abb52"
+   },
+   "ms": 183.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe labeler is Theratechnologies Inc., with DUNS number 252017520.\n\n",
+   "usage": {
+    "input_tokens": 4792,
+    "output_tokens": 253,
+    "reasoning_tokens_in_output": 51,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.46,
+   "calls": [
+    {
+     "id": "e42b7faca",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Product 62064-122 (TROGARZO, ibalizumab injection) is labeled by Theratechnologies Inc., whose DUNS number is 252017520.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "Theratechnologies Inc.",
+       "252017520"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "62064-122",
+       "252017520"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Product 62064-122 (TROGARZO, ibalizumab injection) is labeled by Theratechnologies Inc., whose DUNS number is 252017520.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "Theratechnologies Inc.",
+   "252017520"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "62064-122",
+   "252017520"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13393,
+  "output_tokens": 408,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-KL13",
+ "run": 1,
+ "run_id": "v2retest-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.43,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.01386699,
+ "score": {
+  "qid": "test-KL13",
+  "pattern": "K_lookup",
+  "cluster": "IBALIZUMAB|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 13393,
+  "output_tokens": 408,
+  "cost_usd": 0.01386699,
+  "wall_s": 10.43
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:29:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1843,
+    "output_tokens": 251,
+    "reasoning_tokens_in_output": 49,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.61,
+   "calls": [
+    {
+     "id": "2d16dc0bd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers, COUNT(DISTINCT p.id) AS n_products, COUNT(DISTINCT l.name) AS n_names\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nLEFT JOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT p.id, l.name, l.duns FROM product p JOIN drug d ON p.drug_id=d.id LEFT JOIN labeler l ON p.labeler_id=l.id WHERE d.id='TRILACICLIB DIHYDROCHLORIDE|INJ'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers, COUNT(DISTINCT p.id) AS n_products, COUNT(DISTINCT l.name) AS n_names\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nLEFT JOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT p.id, l.name, l.duns FROM product p JOIN drug d ON p.drug_id=d.id LEFT JOIN labeler l ON p.labeler_id=l.id WHERE d.id='TRILACICLIB DIHYDROCHLORIDE|INJ'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT COUNT(DISTINCT p.labeler_id) AS n_labelers, COUNT(DISTINCT p.id) AS n_products, COUNT(DISTINCT l.name) AS n_names\nFROM product p\nJOIN drug d ON p.drug_id = d.id\nLEFT JOIN labeler l ON p.labeler_id = l.id\nWHERE d.id = 'TRILACICLIB DIHYDROCHLORIDE|INJ'\n\"\"\"\nprint(duckdb.sql(q).df())\nprint(duckdb.sql(\"SELECT p.id, l.name, l.duns FROM product p JOIN drug d ON p.drug_id=d.id LEFT JOIN labeler l ON p.labeler_id=l.id WHERE d.id='TRILACICLIB DIHYDROCHLORIDE|INJ'\").df())"
+    },
+    "rows": [
+     "   n_labelers  n_products  n_names\n0           2           2        2\n           id                            name       duns\n0  73594-0101  Pharmacosmos Therapeutics Inc.  117344166\n1   73462-101           G1 Therapeutics, Inc.  828732813\n"
+    ],
+    "rows_sha256": "2db6797415d41b13ee3c4c2bc4b75c228919675e9d3d180d4c9ad1a2c0f9d7f4"
+   },
+   "ms": 69.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2425,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 30,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.63,
+   "calls": [
+    {
+     "id": "2ba2fedd8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "2 distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ: Pharmacosmos Therapeutics Inc. (NDC 73594-0101) and G1 Therapeutics, Inc. (NDC 73462-101).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "Pharmacosmos Therapeutics Inc.",
+       "G1 Therapeutics, Inc."
+      ],
+      "count": 2,
+      "cited_keys": [
+       "73594-0101",
+       "73462-101"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "2 distinct labelers sell products of drug TRILACICLIB DIHYDROCHLORIDE|INJ: Pharmacosmos Therapeutics Inc. (NDC 73594-0101) and G1 Therapeutics, Inc. (NDC 73462-101).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "Pharmacosmos Therapeutics Inc.",
+   "G1 Therapeutics, Inc."
+  ],
+  "count": 2,
+  "cited_keys": [
+   "73594-0101",
+   "73462-101"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4268,
+  "output_tokens": 478,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-KL05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.31,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00493754,
+ "score": {
+  "qid": "v2-KL05",
+  "pattern": "K_lookup",
+  "cluster": "TRILACICLIB DIHYDROCHLORIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4268,
+  "output_tokens": 478,
+  "cost_usd": 0.00493754,
+  "wall_s": 9.31
+ }
+}

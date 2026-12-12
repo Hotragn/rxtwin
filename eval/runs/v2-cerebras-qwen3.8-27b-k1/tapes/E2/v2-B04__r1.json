@@ -1,0 +1,327 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 69097-920 (Cipla USA Inc.). Would product 81607-018 (Orbicular Pharmaceutical Technologies Private Limited) be an independent backup today? Give the backup verdict for current product 69097-920 and candidate 81607-018 today. Put the verdict in the verdict field.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:30:16+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4245,
+    "output_tokens": 142,
+    "reasoning_tokens_in_output": 75,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.51,
+   "calls": [
+    {
+     "id": "d2e030752",
+     "name": "find_product",
+     "args": {
+      "text": "69097-920"
+     }
+    },
+    {
+     "id": "44eb4edb6",
+     "name": "find_product",
+     "args": {
+      "text": "81607-018"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "69097-920"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "69097-920",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "69097-920",
+      "name": "LIRAGLUTIDE",
+      "labeler": "Cipla USA Inc.",
+      "drug_id": "LIRAGLUTIDE|INJ"
+     }
+    ],
+    "rows_sha256": "7508471fc689559a943b7d100ca4d87a2be9168db5a648a375d9731ddc67c9f3"
+   },
+   "ms": 158.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "81607-018"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "81607-018",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "81607-018",
+      "name": "LIRAGLUTIDE",
+      "labeler": "Orbicular Pharmaceutical Technologies Private Limited",
+      "drug_id": "LIRAGLUTIDE|INJ"
+     }
+    ],
+    "rows_sha256": "380781f2498ca5693ab5c41e06722019f7e4fd49af4086452640f118187640b9"
+   },
+   "ms": 86.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4686,
+    "output_tokens": 101,
+    "reasoning_tokens_in_output": 20,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.54,
+   "calls": [
+    {
+     "id": "2b957141c",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "69097-920",
+      "candidate_ndc": "81607-018",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "69097-920",
+    "candidate_ndc": "81607-018",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "69097-920",
+     "candidate_ndc": "81607-018",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "69097-920",
+      "candidate_input": "81607-018",
+      "current_ndc": "69097-920",
+      "current_labeler": "Cipla USA Inc.",
+      "candidate_ndc": "81607-018",
+      "candidate_labeler": "Orbicular Pharmaceutical Technologies Private Limited",
+      "on_date": "2026-12-10",
+      "verdict": "SAME_REGISTRANT",
+      "fact": "SHARED_REGISTRANT",
+      "side": "both",
+      "nodes": [
+       {
+        "key": "69097-920",
+        "label": "Product",
+        "name": "LIRAGLUTIDE"
+       },
+       {
+        "key": "S858971074",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "R918601238",
+        "label": "Registrant",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "S918601238",
+        "label": "Site",
+        "name": "GLAND PHARMA LIMITED"
+       },
+       {
+        "key": "81607-018",
+        "label": "Product",
+        "name": "LIRAGLUTIDE"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-10-16",
+        "setid": "8fe557ae-4ff0-47a2-8ec3-37bb0fbdcc64",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 3
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       },
+       {
+        "from": "2026-10-19",
+        "setid": "bb66a46c-9019-4a98-8e5d-581109facfba",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 2
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "0e2bd827a582b00f2c44a2abf6f352fe688f56655b644b41026eac960fb95625",
+    "verdict": "SAME_REGISTRANT",
+    "note": "No shared factory, but a factory of each is registered with the FDA by the same company."
+   },
+   "ms": 19.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe check came back as SAME_REGISTRANT \u2014 neither product lists a shared factory, but both list facilities registered with the same company, GLAND PHARMA LIMITED. In other words, this candidate is **not** an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 5487,
+    "output_tokens": 348,
+    "reasoning_tokens_in_output": 50,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.72,
+   "calls": [
+    {
+     "id": "de7b91ed8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 81607-018 (Orbicular) would not be an independent backup for 69097-920 (Cipla USA) today. The labels name no shared factory, but a factory of each product is registered with the FDA by the same company, GLAND PHARMA LIMITED, so the verdict is SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "69097-920",
+       "81607-018"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "69097-920",
+       "81607-018",
+       "0858971074",
+       "0918601238",
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 81607-018 (Orbicular) would not be an independent backup for 69097-920 (Cipla USA) today. The labels name no shared factory, but a factory of each product is registered with the FDA by the same company, GLAND PHARMA LIMITED, so the verdict is SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "69097-920",
+   "81607-018"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "69097-920",
+   "81607-018",
+   "0858971074",
+   "0918601238",
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14418,
+  "output_tokens": 591,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.04,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.01515441,
+ "score": {
+  "qid": "v2-B04",
+  "pattern": "B_backup_verdict",
+  "cluster": "LIRAGLUTIDE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 14418,
+  "output_tokens": 591,
+  "cost_usd": 0.01515441,
+  "wall_s": 21.04
+ }
+}

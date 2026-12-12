@@ -1,0 +1,202 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 55150-282, 55150-207, 0781-3000, 0143-9398, 72572-416, 25021-161, 0409-1390, 68001-324, 0143-9485, 63323-507, 43598-901, 70594-076, 55150-208, 44647-051, 63323-823, 68001-323. Which of them had a label in force on 2023-07-19 that named the plant with DUNS 864425497 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:30:49+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2632,
+    "output_tokens": 374,
+    "reasoning_tokens_in_output": 84,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.44,
+   "calls": [
+    {
+     "id": "b140fcf45",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['55150-282','55150-207','0781-3000','0143-9398','72572-416','25021-161','0409-1390','68001-324','0143-9485','63323-507','43598-901','70594-076','55150-208','44647-051','63323-823','68001-323']\nAND s.duns = '864425497'\nAND m.from <= date('2023-07-19') AND date('2023-07-19') < m.to\nRETURN DISTINCT p.id AS ndc, m.from, m.to, m.setid, m.version\nORDER BY ndc"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['55150-282','55150-207','0781-3000','0143-9398','72572-416','25021-161','0409-1390','68001-324','0143-9485','63323-507','43598-901','70594-076','55150-208','44647-051','63323-823','68001-323']\nAND s.duns = '864425497'\nAND m.from <= date('2023-07-19') AND date('2023-07-19') < m.to\nRETURN DISTINCT p.id AS ndc, m.from, m.to, m.setid, m.version\nORDER BY ndc"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site)\nWHERE p.id IN ['55150-282','55150-207','0781-3000','0143-9398','72572-416','25021-161','0409-1390','68001-324','0143-9485','63323-507','43598-901','70594-076','55150-208','44647-051','63323-823','68001-323']\nAND s.duns = '864425497'\nAND m.from <= date('2023-07-19') AND date('2023-07-19') < m.to\nRETURN DISTINCT p.id AS ndc, m.from, m.to, m.setid, m.version\nORDER BY ndc",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "m.from",
+     "m.to",
+     "m.setid",
+     "m.version"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "ndc": "55150-207",
+      "m.from": "2023-04-05",
+      "m.to": "2024-12-30",
+      "m.setid": "bf1d3433-9e3f-40a0-8bff-c8ceaa8bab7c",
+      "m.version": 8
+     },
+     {
+      "ndc": "55150-208",
+      "m.from": "2023-04-05",
+      "m.to": "2024-12-30",
+      "m.setid": "bf1d3433-9e3f-40a0-8bff-c8ceaa8bab7c",
+      "m.version": 8
+     },
+     {
+      "ndc": "55150-282",
+      "m.from": "2023-02-28",
+      "m.to": "2024-07-10",
+      "m.setid": "31bcf16f-e0c1-47d1-9852-de898a856f6e",
+      "m.version": 6
+     }
+    ],
+    "rows_sha256": "0f5d2f3b802e5c9b48eee495148c657aadcd3da66701d6c64eda91a38d320ae6",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 12.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThree products on the list had a label in force on 2023-07-19 naming DUNS 864425497 as a factory (MADE_AT link with from \u2264 2023-07-19 < to):\n\n- 55150-207 (label version in force 2023-04-05 \u2192 2024-12-30)\n- 55150-208 (same, 2023-04-05 \u2192 2024-12-30)\n- 55150-282 (label version in force 2023-02-28 \u2192 2024-07-10)\n\n",
+   "usage": {
+    "input_tokens": 3703,
+    "output_tokens": 693,
+    "reasoning_tokens_in_output": 275,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.64,
+   "calls": [
+    {
+     "id": "6e977c656",
+     "name": "submit_answer",
+     "args": {
+      "answer": "55150-282, 55150-207, and 55150-208 each had a label in force on 2023-07-19 that named the plant with DUNS 864425497 as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "55150-282",
+       "55150-207",
+       "55150-208"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "55150-282",
+       "55150-207",
+       "55150-208",
+       "864425497"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "55150-282, 55150-207, and 55150-208 each had a label in force on 2023-07-19 that named the plant with DUNS 864425497 as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "55150-282",
+   "55150-207",
+   "55150-208"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "55150-282",
+   "55150-207",
+   "55150-208",
+   "864425497"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 6335,
+  "output_tokens": 1067,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-L07",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.09,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.007861479999999999,
+ "score": {
+  "qid": "v2-L07",
+  "pattern": "L_list_check",
+  "cluster": "site:S864425497",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 3,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 6335,
+  "output_tokens": 1067,
+  "cost_usd": 0.007861479999999999,
+  "wall_s": 10.09
+ }
+}

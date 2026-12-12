@@ -1,0 +1,237 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 69097-920 (Cipla USA Inc.). Would product 81607-018 (Orbicular Pharmaceutical Technologies Private Limited) be an independent backup today? Give the backup verdict for current product 69097-920 and candidate 81607-018 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:29:37+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1899,
+    "output_tokens": 524,
+    "reasoning_tokens_in_output": 325,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.64,
+   "calls": [
+    {
+     "id": "7f4d27fd9",
+     "name": "run_python",
+     "args": {
+      "code": "import pandas as pd\nfrom dateutil.relativedelta import relativedelta\n\n# Look up the two products\nprods = pd.read_sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\", \n                    con=None) if False else None\n\nimport duckdb\ndf_prod = duckdb.sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\").df()\nprint(df_prod)\ndf_lab = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('69097-920','81607-018'))\").df()\nprint(df_lab)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import pandas as pd\nfrom dateutil.relativedelta import relativedelta\n\n# Look up the two products\nprods = pd.read_sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\", \n                    con=None) if False else None\n\nimport duckdb\ndf_prod = duckdb.sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\").df()\nprint(df_prod)\ndf_lab = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('69097-920','81607-018'))\").df()\nprint(df_lab)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import pandas as pd\nfrom dateutil.relativedelta import relativedelta\n\n# Look up the two products\nprods = pd.read_sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\", \n                    con=None) if False else None\n\nimport duckdb\ndf_prod = duckdb.sql(\"SELECT * FROM product WHERE id IN ('69097-920','81607-018')\").df()\nprint(df_prod)\ndf_lab = duckdb.sql(\"SELECT * FROM labeler WHERE id IN (SELECT labeler_id FROM product WHERE id IN ('69097-920','81607-018'))\").df()\nprint(df_lab)"
+    },
+    "rows": [
+     "          id         name      generic                                 setid           route          dosage_form marketing_category  labeler_id          drug_id\n0  69097-920  LIRAGLUTIDE  LIRAGLUTIDE  8fe557ae-4ff0-47a2-8ec3-37bb0fbdcc64  [SUBCUTANEOUS]  INJECTION, SOLUTION               ANDA  L078719707  LIRAGLUTIDE|INJ\n1  81607-018  LIRAGLUTIDE  LIRAGLUTIDE  bb66a46c-9019-4a98-8e5d-581109facfba  [SUBCUTANEOUS]  INJECTION, SOLUTION               ANDA  L858874366  LIRAGLUTIDE|INJ\n           id                                                   name       duns\n0  L078719707                                         Cipla USA Inc.  078719707\n1  L858874366  Orbicular Pharmaceutical Technologies Private Limited  858874366\n"
+    ],
+    "rows_sha256": "986d0daba6c13a6b9950bdb3b5cff1c91df940cec1b9d172838d033968127e68"
+   },
+   "ms": 64.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are liraglutide injections (same drug ID `LIRAGLUTIDE|INJ`). Now let me find the factories named on each label in force today (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 2664,
+    "output_tokens": 304,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "0be7b2540",
+     "name": "run_python",
+     "args": {
+      "code": "# MADE_AT links in force today for each product\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# MADE_AT links in force today for each product\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# MADE_AT links in force today for each product\nq = \"\"\"\nSELECT m.product_id, m.setid, m.version, m.from_date, m.to_date, m.ops,\n       s.id AS site_id, s.duns, s.name, s.country, s.registrant_id,\n       r.name AS reg_name, r.masked\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nLEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "  product_id                                 setid  version   from_date     to_date                                   ops     site_id       duns                  name country registrant_id              reg_name  masked\n0  69097-920  8fe557ae-4ff0-47a2-8ec3-37bb0fbdcc64        3  2026-10-16  9999-12-31  [analysis, label, manufacture, pack]  S858971074  858971074  GLAND PHARMA LIMITED     IND    R918601238  GLAND PHARMA LIMITED   False\n1  81607-018  bb66a46c-9019-4a98-8e5d-581109facfba        2  2026-10-19  9999-12-31  [analysis, label, manufacture, pack]  S918601238  918601238  GLAND PHARMA LIMITED     IND    R918601238  GLAND PHARMA LIMITED   False\n"
+    ],
+    "rows_sha256": "903448afcbc89017e6294d2dfaafd2b5e8829a1179e3598b38ed7570582af085"
+   },
+   "ms": 52.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products each name exactly one current factory. Let me verify the registrants match and double-check there are no other factory links in force.\n\n",
+   "usage": {
+    "input_tokens": 3513,
+    "output_tokens": 1040,
+    "reasoning_tokens_in_output": 617,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.98,
+   "calls": [
+    {
+     "id": "beeef0e6a",
+     "name": "run_python",
+     "args": {
+      "code": "# Count all made_at links in force today per product, and confirm registrant identity\nq2 = \"\"\"\nSELECT m.product_id, COUNT(*) AS n, COUNT(DISTINCT m.site_id) AS n_sites,\n       COUNT(DISTINCT s.registrant_id) AS n_regs\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.product_id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# Registrant details\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id = 'R918601238'\").df())\n\n# Any shared site between the two products ever (to be thorough about today's label only - already done)\nprint(\"Shared factory today:\", \n      set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='69097-920' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id'])\n      & set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='81607-018' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id']))"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Count all made_at links in force today per product, and confirm registrant identity\nq2 = \"\"\"\nSELECT m.product_id, COUNT(*) AS n, COUNT(DISTINCT m.site_id) AS n_sites,\n       COUNT(DISTINCT s.registrant_id) AS n_regs\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.product_id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# Registrant details\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id = 'R918601238'\").df())\n\n# Any shared site between the two products ever (to be thorough about today's label only - already done)\nprint(\"Shared factory today:\", \n      set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='69097-920' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id'])\n      & set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='81607-018' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id']))"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Count all made_at links in force today per product, and confirm registrant identity\nq2 = \"\"\"\nSELECT m.product_id, COUNT(*) AS n, COUNT(DISTINCT m.site_id) AS n_sites,\n       COUNT(DISTINCT s.registrant_id) AS n_regs\nFROM made_at m JOIN site s ON s.id = m.site_id\nWHERE m.product_id IN ('69097-920','81607-018')\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\nGROUP BY m.product_id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# Registrant details\nprint(duckdb.sql(\"SELECT * FROM registrant WHERE id = 'R918601238'\").df())\n\n# Any shared site between the two products ever (to be thorough about today's label only - already done)\nprint(\"Shared factory today:\", \n      set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='69097-920' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id'])\n      & set(duckdb.sql(\"\"\"SELECT DISTINCT m.site_id FROM made_at m WHERE m.product_id='81607-018' AND m.from_date<='2026-12-10' AND '2026-12-10'<m.to_date\"\"\").df()['site_id']))"
+    },
+    "rows": [
+     "  product_id  n  n_sites  n_regs\n0  81607-018  1        1       1\n1  69097-920  1        1       1\n           id       duns                  name  masked\n0  R918601238  918601238  GLAND PHARMA LIMITED   False\nShared factory today: set()\n"
+    ],
+    "rows_sha256": "d156a109e0ed1f9a69fdd81b1839f6700e0d41c9092acca4d07e3bd64ee227e2"
+   },
+   "ms": 34.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nAll evidence gathered. Analysis:\n\n**Today (2026-12-10)** for 69097-920 and 81607-018:\n- **69097-920** (Cipla, liraglutide): current label version 3 (2026-10-16 \u2192 9999-12-31) names one factory \u2014 site **S858971074** (DUNS 858971074, \"GLAND PHARMA LIMITED\", India), registrant **R918601238 / GLAND PHARMA LIMITED**.\n- **81607-018** (Orbicular, liraglutide): current label version 2 (2026-10-19 \u2192 9999-12-31) names one factory \u2014 site **S918601238** (DUNS 918601238, \"GLAND PHARMA LIMITED\", India), registrant **R918601238 / GLAND PHARMA LIMITED**.\n\n**Backup check order:**\n1. UNKNOWN? No \u2014 both labels name at least one factory.\n2. SAME_PLANT? No \u2014 the factories are different sites (DUNS 858971074 vs 918601238).\n3. SAME_REGISTRANT? **Yes** \u2014 both factories are registered by the same registrant, GLAND PHARMA LIMITED (R918601238, not masked).\n\nSo although 81607-018 is labeled by a different company (Orbicular) and comes from a different physical site, both sources trace to the same FDA registrant (Gland Pharma) \u2014 it is **not** an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 4528,
+    "output_tokens": 1321,
+    "reasoning_tokens_in_output": 628,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 28.25,
+   "calls": [
+    {
+     "id": "0c1136f4d",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No \u2014 81607-018 would not be an independent backup for 69097-920 today. Both current labels each name one factory, the sites differ (DUNS 858971074 vs 918601238), but both are registered by the same FDA registrant, GLAND PHARMA LIMITED (DUNS 918601238). Verdict: SAME_REGISTRANT.",
+      "verdict": "SAME_REGISTRANT",
+      "keys": [
+       "69097-920",
+       "81607-018"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "69097-920",
+       "81607-018",
+       "858971074",
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No \u2014 81607-018 would not be an independent backup for 69097-920 today. Both current labels each name one factory, the sites differ (DUNS 858971074 vs 918601238), but both are registered by the same FDA registrant, GLAND PHARMA LIMITED (DUNS 918601238). Verdict: SAME_REGISTRANT.",
+  "verdict": "SAME_REGISTRANT",
+  "keys": [
+   "69097-920",
+   "81607-018"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "69097-920",
+   "81607-018",
+   "858971074",
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12604,
+  "output_tokens": 3189,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 30.56,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.01722957,
+ "score": {
+  "qid": "v2-B04",
+  "pattern": "B_backup_verdict",
+  "cluster": "LIRAGLUTIDE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 12604,
+  "output_tokens": 3189,
+  "cost_usd": 0.01722957,
+  "wall_s": 30.56
+ }
+}

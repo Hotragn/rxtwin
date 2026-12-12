@@ -1,0 +1,386 @@
+{
+ "tape_version": 1,
+ "question": "On 2024-02-08, which factories did the label of product 67684-4230 (Guerbet LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:31:32+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4213,
+    "output_tokens": 157,
+    "reasoning_tokens_in_output": 99,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.38,
+   "calls": [
+    {
+     "id": "6def5c4d8",
+     "name": "lookup_product",
+     "args": {
+      "text": "67684-4230",
+      "on_date": "2024-02-08"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "67684-4230",
+    "on_date": "2024-02-08"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "67684-4230",
+     "on_date": "2024-02-08",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "67684-4230",
+      "name": "ELUCIREM",
+      "generic": "gadopiclenol",
+      "dosage_form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "NDA",
+      "labeler_id": "L037876096",
+      "labeler": "Guerbet LLC",
+      "labeler_duns": "037876096",
+      "labelers": [
+       {
+        "duns": "037876096",
+        "id": "L037876096",
+        "name": "Guerbet LLC"
+       }
+      ],
+      "drug_id": "GADOPICLENOL|INJ",
+      "on_date": "2024-02-08",
+      "label_in_force": true,
+      "plants": 1
+     }
+    ],
+    "rows_sha256": "0d25cf1a82c28e60997e7ebb1c4e8e2acfabc03d8e4c91854d32d03fde32b6c3"
+   },
+   "ms": 253.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4617,
+    "output_tokens": 105,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.59,
+   "calls": [
+    {
+     "id": "e5dcd8b9e",
+     "name": "who_makes",
+     "args": {
+      "ndc": "67684-4230",
+      "on_date": "2024-02-08"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "67684-4230",
+    "on_date": "2024-02-08"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "67684-4230",
+     "on_date": "2024-02-08"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "67684-4230",
+      "labeler": "Guerbet LLC",
+      "site_duns": "109024984",
+      "site_name": "LIEBEL-FLARSHEIM COMPANY LLC",
+      "registrant": "LIEBEL-FLARSHEIM COMPANY LLC.",
+      "registrant_duns": "109024984",
+      "from": "2024-02-08",
+      "to": "2024-12-30",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 5,
+      "on_date": "2024-02-08",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "2ceb777f9d04298a32847b173b2f3f5411c62f05da6d26505f532fb766561b23",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 3.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5042,
+    "output_tokens": 243,
+    "reasoning_tokens_in_output": 206,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.68,
+   "calls": [
+    {
+     "id": "af496dee2",
+     "name": "label_history",
+     "args": {
+      "ndc": "67684-4230"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "67684-4230"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "67684-4230"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 3,
+      "from": "2022-11-10",
+      "to": "2023-12-29",
+      "role": "factory",
+      "site_duns": "109024984",
+      "site_name": "LIEBEL-FLARSHEIM COMPANY LLC",
+      "ops": [
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 3,
+      "from": "2022-11-10",
+      "to": "2023-12-29",
+      "role": "other",
+      "site_duns": "503171949",
+      "site_name": "Guerbet",
+      "ops": [
+       "api manufacture"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 5,
+      "from": "2024-02-08",
+      "to": "2024-12-30",
+      "role": "factory",
+      "site_duns": "109024984",
+      "site_name": "LIEBEL-FLARSHEIM COMPANY LLC",
+      "ops": [
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 5,
+      "from": "2024-02-08",
+      "to": "2024-12-30",
+      "role": "other",
+      "site_duns": "503171949",
+      "site_name": "Guerbet",
+      "ops": [
+       "api manufacture"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 13,
+      "from": "2026-03-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "109024984",
+      "site_name": "LIEBEL-FLARSHEIM COMPANY LLC",
+      "ops": [
+       "label",
+       "manufacture",
+       "pack"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 13,
+      "from": "2026-03-12",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "342104149",
+      "site_name": "BIPSO GmbH",
+      "ops": [
+       "manufacture"
+      ]
+     },
+     {
+      "ndc": "67684-4230",
+      "setid": "ca582f31-1042-487f-82e4-533f1b541902",
+      "version": 13,
+      "from": "2026-03-12",
+      "to": "9999-12-31",
+      "role": "other",
+      "site_duns": "503171949",
+      "site_name": "Guerbet",
+      "ops": [
+       "api manufacture"
+      ]
+     }
+    ],
+    "rows_sha256": "74df4291a6c691a6b76a57fe0ddd74b982d72be34223676f350b415a99db6bf9"
+   },
+   "ms": 1.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nOn 2024-02-08, the effective label is version 5 (setid ca582f31\u2026, valid period 2024-02-08 to 2024-12-30), and it lists only one factory (manufacturing operation): LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984. The Guerbet site (DUNS 503171949) is listed on the label only for API manufacturing, which is not a factory operation.\n\n",
+   "usage": {
+    "input_tokens": 6167,
+    "output_tokens": 598,
+    "reasoning_tokens_in_output": 225,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.73,
+   "calls": [
+    {
+     "id": "0569a4103",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of 67684-4230 (Guerbet LLC, ELUCIREM) in force on 2024-02-08 named one factory: LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984 (registrant LIEBEL-FLARSHEIM COMPANY LLC. DUNS 109024984). The Guerbet site (DUNS 503171949) is named only for API manufacture, not as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "109024984"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "67684-4230",
+       "109024984"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of 67684-4230 (Guerbet LLC, ELUCIREM) in force on 2024-02-08 named one factory: LIEBEL-FLARSHEIM COMPANY LLC, DUNS 109024984 (registrant LIEBEL-FLARSHEIM COMPANY LLC. DUNS 109024984). The Guerbet site (DUNS 503171949) is named only for API manufacture, not as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "109024984"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "67684-4230",
+   "109024984"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 20039,
+  "output_tokens": 1103,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-H02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 22.62,
+ "backoff_wait_s": 20.0,
+ "cost_usd": 0.02148208,
+ "score": {
+  "qid": "v2-H02",
+  "pattern": "H_dated_label",
+  "cluster": "GADOPICLENOL|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 20039,
+  "output_tokens": 1103,
+  "cost_usd": 0.02148208,
+  "wall_s": 22.62
+ }
+}

@@ -1,0 +1,868 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 55150-282, 55150-207, 0781-3000, 0143-9398, 72572-416, 25021-161, 0409-1390, 68001-324, 0143-9485, 63323-507, 43598-901, 70594-076, 55150-208, 44647-051, 63323-823, 68001-323. Which of them had a label in force on 2023-07-19 that named the plant with DUNS 864425497 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:30:49+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4394,
+    "output_tokens": 303,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.88,
+   "calls": [
+    {
+     "id": "670f11f2b",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "55150-282",
+       "55150-207",
+       "0781-3000",
+       "0143-9398",
+       "72572-416",
+       "25021-161",
+       "0409-1390",
+       "68001-324",
+       "0143-9485",
+       "63323-507",
+       "43598-901",
+       "70594-076",
+       "55150-208",
+       "44647-051",
+       "63323-823",
+       "68001-323"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "864425497"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "55150-282",
+     "55150-207",
+     "0781-3000",
+     "0143-9398",
+     "72572-416",
+     "25021-161",
+     "0409-1390",
+     "68001-324",
+     "0143-9485",
+     "63323-507",
+     "43598-901",
+     "70594-076",
+     "55150-208",
+     "44647-051",
+     "63323-823",
+     "68001-323"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "864425497"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "55150-282",
+      "55150-207",
+      "0781-3000",
+      "0143-9398",
+      "72572-416",
+      "25021-161",
+      "0409-1390",
+      "68001-324",
+      "0143-9485",
+      "63323-507",
+      "43598-901",
+      "70594-076",
+      "55150-208",
+      "44647-051",
+      "63323-823",
+      "68001-323"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "864425497"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "55150-282",
+      "ndc": "55150-282",
+      "name": "Ertapenem",
+      "labeler": "Eugia US LLC",
+      "labeler_duns": "968961354",
+      "labelers": [
+       {
+        "duns": "968961354",
+        "id": "L968961354",
+        "name": "Eugia US LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "864425497",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED",
+        "registrant": "EUGIA Pharma Specialities Limited",
+        "registrant_id": "R650804896"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 2,
+      "input": "55150-207",
+      "ndc": "55150-207",
+      "name": "Meropenem",
+      "labeler": "Eugia US LLC",
+      "labeler_duns": "968961354",
+      "labelers": [
+       {
+        "duns": "968961354",
+        "id": "L968961354",
+        "name": "Eugia US LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "864425497",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED",
+        "registrant": "EUGIA Pharma Specialities Limited",
+        "registrant_id": "R650804896"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 3,
+      "input": "0781-3000",
+      "ndc": "0781-3000",
+      "name": "MEROPENEM",
+      "labeler": "Sandoz Inc",
+      "labeler_duns": "005387188",
+      "labelers": [
+       {
+        "duns": "005387188",
+        "id": "L005387188",
+        "name": "Sandoz Inc"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 4,
+      "input": "0143-9398",
+      "ndc": "0143-9398",
+      "name": "ertapenem sodium",
+      "labeler": "Hikma Pharmaceuticals USA Inc.",
+      "labeler_duns": "001230762",
+      "labelers": [
+       {
+        "duns": "001230762",
+        "id": "L001230762",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 5,
+      "input": "72572-416",
+      "ndc": "72572-416",
+      "name": "MEROPENEM",
+      "labeler": "Civica, Inc.",
+      "labeler_duns": "081373942",
+      "labelers": [
+       {
+        "duns": "081373942",
+        "id": "L081373942",
+        "name": "Civica, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 6,
+      "input": "25021-161",
+      "ndc": "25021-161",
+      "name": "Meropenem",
+      "labeler": "Sagent Pharmaceuticals",
+      "labeler_duns": "080579617",
+      "labelers": [
+       {
+        "duns": "080579617",
+        "id": "L080579617",
+        "name": "Sagent Pharmaceuticals"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": false,
+      "status": "NO_LABEL_IN_FORCE",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 7,
+      "input": "0409-1390",
+      "ndc": "0409-1390",
+      "name": "Meropenem",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 8,
+      "input": "68001-324",
+      "ndc": "68001-324",
+      "name": "Meropenem",
+      "labeler": "BluePoint Laboratories",
+      "labeler_duns": "985523874",
+      "labelers": [
+       {
+        "duns": "985523874",
+        "id": "L985523874",
+        "name": "BluePoint Laboratories"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "658858084",
+        "name": "Savior Lifetec Corporation Tainan Branch Injection Plant",
+        "registrant": "Savior Lifetec Corporation",
+        "registrant_id": "R658684423"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 9,
+      "input": "0143-9485",
+      "ndc": "0143-9485",
+      "name": "Meropenem",
+      "labeler": "Hikma Pharmaceuticals USA Inc.",
+      "labeler_duns": "001230762",
+      "labelers": [
+       {
+        "duns": "001230762",
+        "id": "L001230762",
+        "name": "Hikma Pharmaceuticals USA Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": false,
+      "status": "NO_LABEL_IN_FORCE",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 10,
+      "input": "63323-507",
+      "ndc": "63323-507",
+      "name": "Meropenem",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "labeler_duns": "608775388",
+      "labelers": [
+       {
+        "duns": "608775388",
+        "id": "L608775388",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "439962157",
+        "name": "ACS DOBFAR SPA",
+        "registrant": "ACS DOBFAR SPA",
+        "registrant_id": "R439962157"
+       },
+       {
+        "duns": "481761344",
+        "name": "Zambon Switzerland Ltd",
+        "registrant": "Zambon Switzerland Ltd",
+        "registrant_id": "R481761344"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 11,
+      "input": "43598-901",
+      "ndc": "43598-901",
+      "name": "ERTAPENEM SODIUM",
+      "labeler": "Dr.Reddy's Laboratories Inc",
+      "labeler_duns": "802315887",
+      "labelers": [
+       {
+        "duns": "802315887",
+        "id": "L802315887",
+        "name": "Dr.Reddy's Laboratories Inc"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "858971074",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 12,
+      "input": "70594-076",
+      "ndc": "70594-076",
+      "name": "MEROPENEM",
+      "labeler": "Xellia Pharmaceuticals USA LLC",
+      "labeler_duns": "116768762",
+      "labelers": [
+       {
+        "duns": "116768762",
+        "id": "L116768762",
+        "name": "Xellia Pharmaceuticals USA LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 13,
+      "input": "55150-208",
+      "ndc": "55150-208",
+      "name": "Meropenem",
+      "labeler": "Eugia US LLC",
+      "labeler_duns": "968961354",
+      "labelers": [
+       {
+        "duns": "968961354",
+        "id": "L968961354",
+        "name": "Eugia US LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "864425497",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED",
+        "registrant": "EUGIA Pharma Specialities Limited",
+        "registrant_id": "R650804896"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 14,
+      "input": "44647-051",
+      "ndc": "44647-051",
+      "name": "Ertapenem",
+      "labeler": "Savior Lifetec Corporation",
+      "labeler_duns": "658684423",
+      "labelers": [
+       {
+        "duns": "658684423",
+        "id": "L658684423",
+        "name": "Savior Lifetec Corporation"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 15,
+      "input": "63323-823",
+      "ndc": "63323-823",
+      "name": "Ertapenem",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "labeler_duns": "608775388",
+      "labelers": [
+       {
+        "duns": "608775388",
+        "id": "L608775388",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "439962157",
+        "name": "ACS DOBFAR SPA",
+        "registrant": "ACS DOBFAR SPA",
+        "registrant_id": "R439962157"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 16,
+      "input": "68001-323",
+      "ndc": "68001-323",
+      "name": "Meropenem",
+      "labeler": "BluePoint Laboratories",
+      "labeler_duns": "985523874",
+      "labelers": [
+       {
+        "duns": "985523874",
+        "id": "L985523874",
+        "name": "BluePoint Laboratories"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "658858084",
+        "name": "Savior Lifetec Corporation Tainan Branch Injection Plant",
+        "registrant": "Savior Lifetec Corporation",
+        "registrant_id": "R658684423"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     }
+    ],
+    "rows_sha256": "ed616768412e272a1a200f4e39fae46580623f8cac821f01472f781a05b7e0db"
+   },
+   "ms": 11.5,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe first result was truncated. Let me get the verdicts for the remaining products.\n\n",
+   "usage": {
+    "input_tokens": 7053,
+    "output_tokens": 567,
+    "reasoning_tokens_in_output": 413,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.78,
+   "calls": [
+    {
+     "id": "e315aac49",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "43598-901",
+       "70594-076",
+       "55150-208",
+       "44647-051",
+       "63323-823",
+       "68001-323"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "864425497"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "43598-901",
+     "70594-076",
+     "55150-208",
+     "44647-051",
+     "63323-823",
+     "68001-323"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "864425497"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "43598-901",
+      "70594-076",
+      "55150-208",
+      "44647-051",
+      "63323-823",
+      "68001-323"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "864425497"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "43598-901",
+      "ndc": "43598-901",
+      "name": "ERTAPENEM SODIUM",
+      "labeler": "Dr.Reddy's Laboratories Inc",
+      "labeler_duns": "802315887",
+      "labelers": [
+       {
+        "duns": "802315887",
+        "id": "L802315887",
+        "name": "Dr.Reddy's Laboratories Inc"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "858971074",
+        "name": "GLAND PHARMA LIMITED",
+        "registrant": "GLAND PHARMA LIMITED",
+        "registrant_id": "R918601238"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 2,
+      "input": "70594-076",
+      "ndc": "70594-076",
+      "name": "MEROPENEM",
+      "labeler": "Xellia Pharmaceuticals USA LLC",
+      "labeler_duns": "116768762",
+      "labelers": [
+       {
+        "duns": "116768762",
+        "id": "L116768762",
+        "name": "Xellia Pharmaceuticals USA LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 3,
+      "input": "55150-208",
+      "ndc": "55150-208",
+      "name": "Meropenem",
+      "labeler": "Eugia US LLC",
+      "labeler_duns": "968961354",
+      "labelers": [
+       {
+        "duns": "968961354",
+        "id": "L968961354",
+        "name": "Eugia US LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "864425497",
+        "name": "EUGIA PHARMA SPECIALITIES LIMITED",
+        "registrant": "EUGIA Pharma Specialities Limited",
+        "registrant_id": "R650804896"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 4,
+      "input": "44647-051",
+      "ndc": "44647-051",
+      "name": "Ertapenem",
+      "labeler": "Savior Lifetec Corporation",
+      "labeler_duns": "658684423",
+      "labelers": [
+       {
+        "duns": "658684423",
+        "id": "L658684423",
+        "name": "Savior Lifetec Corporation"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "UNKNOWN"
+     },
+     {
+      "line": 5,
+      "input": "63323-823",
+      "ndc": "63323-823",
+      "name": "Ertapenem",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "labeler_duns": "608775388",
+      "labelers": [
+       {
+        "duns": "608775388",
+        "id": "L608775388",
+        "name": "Fresenius Kabi USA, LLC"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "439962157",
+        "name": "ACS DOBFAR SPA",
+        "registrant": "ACS DOBFAR SPA",
+        "registrant_id": "R439962157"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     },
+     {
+      "line": 6,
+      "input": "68001-323",
+      "ndc": "68001-323",
+      "name": "Meropenem",
+      "labeler": "BluePoint Laboratories",
+      "labeler_duns": "985523874",
+      "labelers": [
+       {
+        "duns": "985523874",
+        "id": "L985523874",
+        "name": "BluePoint Laboratories"
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "658858084",
+        "name": "Savior Lifetec Corporation Tainan Branch Injection Plant",
+        "registrant": "Savior Lifetec Corporation",
+        "registrant_id": "R658684423"
+       }
+      ],
+      "event": null,
+      "plant": "864425497",
+      "exposure": "NO_SHARED_SOURCE"
+     }
+    ],
+    "rows_sha256": "ac18e708e91007b50eef20a372fb8b9c8e35d0ff63cb4b8e154633685d93a17d"
+   },
+   "ms": 8.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe results are complete. Three products had labels in force on 2023-07-19 naming the plant with DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) as a factory:\n- **55150-282** (Ertapenem, Eugia US LLC) \u2014 SAME_PLANT\n- **55150-207** (Meropenem, Eugia US LLC) \u2014 SAME_PLANT\n- **55150-208** (Meropenem, Eugia US LLC) \u2014 SAME_PLANT\n\n",
+   "usage": {
+    "input_tokens": 8741,
+    "output_tokens": 881,
+    "reasoning_tokens_in_output": 464,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 33.89,
+   "calls": [
+    {
+     "id": "64ab8217e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three products on the list had a label in force on 2023-07-19 that named plant DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) as a factory: 55150-282, 55150-207, and 55150-208 (all Eugia US LLC). The remaining products either named other plants, named no plant, or had no label in force on that date.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "55150-282",
+       "55150-207",
+       "55150-208"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "55150-282",
+       "55150-207",
+       "55150-208",
+       "864425497"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three products on the list had a label in force on 2023-07-19 that named plant DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) as a factory: 55150-282, 55150-207, and 55150-208 (all Eugia US LLC). The remaining products either named other plants, named no plant, or had no label in force on that date.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "55150-282",
+   "55150-207",
+   "55150-208"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "55150-282",
+   "55150-207",
+   "55150-208",
+   "864425497"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 20188,
+  "output_tokens": 1751,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-L07",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 44.57,
+ "backoff_wait_s": 42.0,
+ "cost_usd": 0.02259511,
+ "score": {
+  "qid": "v2-L07",
+  "pattern": "L_list_check",
+  "cluster": "site:S864425497",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 20188,
+  "output_tokens": 1751,
+  "cost_usd": 0.02259511,
+  "wall_s": 44.57
+ }
+}

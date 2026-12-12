@@ -1,0 +1,791 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 68001-565, 10019-937, 68001-444, 68001-564, 68001-443, 10019-956, 50742-438, 14335-472. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 482730327 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:04:41+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2544,
+    "output_tokens": 315,
+    "reasoning_tokens_in_output": 170,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.51,
+   "calls": [
+    {
+     "id": "eaf97c8c7",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[:MADE_AT {from: $d, to: $d}]->(s:Site)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[:MADE_AT {from: $d, to: $d}]->(s:Site)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[:MADE_AT {from: $d, to: $d}]->(s:Site)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id",
+     "parameters": {}
+    },
+    "classify": "r",
+    "error": "Error: semantic error: ParameterMissing: Expected parameter(s): d",
+    "rows": []
+   },
+   "ms": 24.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe parameters weren't passed. Let me retry with explicit parameters.\n\n",
+   "usage": {
+    "input_tokens": 2872,
+    "output_tokens": 234,
+    "reasoning_tokens_in_output": 19,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.9,
+   "calls": [
+    {
+     "id": "41f5be959",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {id: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, r.setid, r.version, r.from, r.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {id: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, r.setid, r.version, r.from, r.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {id: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, r.setid, r.version, r.from, r.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 0,
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "ms": 16.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nNo rows \u2014 let me verify the Site node's properties (id vs duns) and check whether that DUNS exists at all.\n\n",
+   "usage": {
+    "input_tokens": 3406,
+    "output_tokens": 211,
+    "reasoning_tokens_in_output": 74,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.53,
+   "calls": [
+    {
+     "id": "4e399f8dc",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (s:Site) WHERE s.duns = '482730327' OR s.id = '482730327' RETURN s.id, s.duns, s.name, s.country LIMIT 5"
+     }
+    },
+    {
+     "id": "d18904155",
+     "name": "get_schema",
+     "args": {
+      "sample_size": 50
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (s:Site) WHERE s.duns = '482730327' OR s.id = '482730327' RETURN s.id, s.duns, s.name, s.country LIMIT 5"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (s:Site) WHERE s.duns = '482730327' OR s.id = '482730327' RETURN s.id, s.duns, s.name, s.country LIMIT 5",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 1,
+    "rows": [
+     {
+      "s.id": "S482730327",
+      "s.duns": "482730327",
+      "s.name": "Ingenus Pharmaceuticals GmbH",
+      "s.country": "CHE"
+     }
+    ],
+    "rows_sha256": "29dc4fbb139cebc761b497ac5717d90861b19a722f8918c5b26398c2ed2d0972"
+   },
+   "ms": 12.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": 50
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": 50
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "70d81a543e7af60ad04a858c71d67fb2dc962b1b01d66c9700c350404e44ad5d"
+   },
+   "ms": 24.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nThe site's identifier is `S482730327` (DUNS 482730327). Let me redo the factory check with the correct site ID.\n\n",
+   "usage": {
+    "input_tokens": 4575,
+    "output_tokens": 297,
+    "reasoning_tokens_in_output": 46,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.72,
+   "calls": [
+    {
+     "id": "1974fa759",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, s.name AS site, r.setid, r.version, r.from, r.to"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, s.name AS site, r.setid, r.version, r.from, r.to"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[r:MADE_AT]->(s:Site {duns: '482730327'})\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\n  AND r.from <= date('2024-09-26') AND r.to > date('2024-09-26')\nRETURN p.id AS ndc, s.name AS site, r.setid, r.version, r.from, r.to",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "site",
+     "r.setid",
+     "r.version",
+     "r.from",
+     "r.to"
+    ],
+    "row_count": 3,
+    "rows": [
+     {
+      "ndc": "68001-565",
+      "site": "Ingenus Pharmaceuticals GmbH",
+      "r.setid": "0afd2cc7-09e6-481a-afea-9d2e3742da46",
+      "r.version": 2,
+      "r.from": "2023-05-08",
+      "r.to": "2024-11-07"
+     },
+     {
+      "ndc": "68001-564",
+      "site": "Ingenus Pharmaceuticals GmbH",
+      "r.setid": "0afd2cc7-09e6-481a-afea-9d2e3742da46",
+      "r.version": 2,
+      "r.from": "2023-05-08",
+      "r.to": "2024-11-07"
+     },
+     {
+      "ndc": "50742-438",
+      "site": "Ingenus Pharmaceuticals GmbH",
+      "r.setid": "c99b01b4-67ff-4793-8375-fe3a21c6c9be",
+      "r.version": 10,
+      "r.from": "2022-11-29",
+      "r.to": "2025-12-11"
+     }
+    ],
+    "rows_sha256": "9e6fc8ebc506c3d5af9f0026e90a8f02e8961f743c9eb5a284e8e0f0fdde8015",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 17.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThree products matched. To confirm the interpretation of the results, I'll verify that all 8 listed products exist within the graph (that is, that the remaining 5 products were simply not listed as the factory).\n\n",
+   "usage": {
+    "input_tokens": 5567,
+    "output_tokens": 624,
+    "reasoning_tokens_in_output": 416,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.78,
+   "calls": [
+    {
+     "id": "ce022709a",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id AS ndc, p.name, count({ MATCH (p)-[:MADE_AT]->(s) WHERE s.duns='482730327' }) AS ever_factory"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id AS ndc, p.name, count({ MATCH (p)-[:MADE_AT]->(s) WHERE s.duns='482730327' }) AS ever_factory"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nRETURN p.id AS ndc, p.name, count({ MATCH (p)-[:MADE_AT]->(s) WHERE s.duns='482730327' }) AS ever_factory",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: expected Colon, got \"(\" (LeftParen)\n  RETURN p.id AS ndc, p.name, count({ MATCH (p)-[:MADE_AT]->(s) WHERE s.duns='482730327' }) AS ever_factory\n                                            ^",
+    "rows": []
+   },
+   "ms": 0.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6030,
+    "output_tokens": 239,
+    "reasoning_tokens_in_output": 15,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.56,
+   "calls": [
+    {
+     "id": "8c633df7e",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26) THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26) THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26) THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever",
+     "parameters": {}
+    },
+    "classify": null,
+    "error": "ProgrammingError: syntax error: parse error: unexpected token \"unterminated string\" (Error) at line 5, col 78\n         count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26) THEN r END) AS in_force_0926,\n                                                                               ^",
+    "rows": []
+   },
+   "ms": 0.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\nTypo in the date string. Retrying.\n\n",
+   "usage": {
+    "input_tokens": 6588,
+    "output_tokens": 244,
+    "reasoning_tokens_in_output": 9,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.53,
+   "calls": [
+    {
+     "id": "e3d14279f",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26') THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26') THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)\nWHERE p.id IN ['68001-565','10019-937','68001-444','68001-564','68001-443','10019-956','50742-438','14335-472']\nOPTIONAL MATCH (p)-[r:MADE_AT]->(s:Site {duns:'482730327'})\nRETURN p.id AS ndc,\n       count(DISTINCT CASE WHEN r.from <= date('2024-09-26') AND r.to > date('2024-09-26') THEN r END) AS in_force_0926,\n       count(DISTINCT r) AS ever",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "ndc",
+     "in_force_0926",
+     "ever"
+    ],
+    "row_count": 8,
+    "rows": [
+     {
+      "ndc": "10019-937",
+      "in_force_0926": 0,
+      "ever": 0
+     },
+     {
+      "ndc": "10019-956",
+      "in_force_0926": 0,
+      "ever": 0
+     },
+     {
+      "ndc": "14335-472",
+      "in_force_0926": 0,
+      "ever": 0
+     },
+     {
+      "ndc": "50742-438",
+      "in_force_0926": 1,
+      "ever": 1
+     },
+     {
+      "ndc": "68001-443",
+      "in_force_0926": 0,
+      "ever": 0
+     },
+     {
+      "ndc": "68001-444",
+      "in_force_0926": 0,
+      "ever": 0
+     },
+     {
+      "ndc": "68001-564",
+      "in_force_0926": 1,
+      "ever": 2
+     },
+     {
+      "ndc": "68001-565",
+      "in_force_0926": 1,
+      "ever": 2
+     }
+    ],
+    "rows_sha256": "e3eab4d451a75da5bd8eabafec8cbbc06febd7cf337b551341a1a5475fa6247c",
+    "notifications": [
+     {
+      "code": "Relate.Notification.Statement.MissingIndex",
+      "gql_status": "03C91",
+      "severity": "INFORMATION",
+      "category": "PERFORMANCE",
+      "title": "Missing index",
+      "description": "the equality predicate on duns filters :Site without a range index on (:Site {duns})",
+      "remedy": "CREATE INDEX relate_Site__duns FOR (n:Site) ON (n.duns)",
+      "operator_id": 1
+     }
+    ]
+   },
+   "ms": 4.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\nAll 8 products have been confirmed in the graph. When DUNS 482730327 (Ingenus Pharmaceuticals GmbH, CHE) is named as a manufacturing facility in the label of 2024-09-26:\n\n- **68001-565** \u2014 the version 2 label is effective from 2023-05-08 to 2024-11-07 (covers 2024-09-26) \u2713\n- **68001-564** \u2014 the same version 2 label, effective from 2023-05-08 to 2024-11-07 \u2713\n- **50742-438** \u2014 the version 10 label is effective from 2022-11-29 to 2025-12-11 \u2713\n\nThe other five (10019-937, 10019-956, 14335-472, 68001-443, 68001-444) do not name this factory in any label version.\n\n",
+   "usage": {
+    "input_tokens": 7524,
+    "output_tokens": 743,
+    "reasoning_tokens_in_output": 230,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.93,
+   "calls": [
+    {
+     "id": "07a1768d2",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three products had a label in force on 2024-09-26 naming the plant with DUNS 482730327 (Ingenus Pharmaceuticals GmbH) as a factory: 68001-565, 68001-564, and 50742-438.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "68001-565",
+       "68001-564",
+       "50742-438"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "68001-565",
+       "68001-564",
+       "50742-438"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three products had a label in force on 2024-09-26 naming the plant with DUNS 482730327 (Ingenus Pharmaceuticals GmbH) as a factory: 68001-565, 68001-564, and 50742-438.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "68001-565",
+   "68001-564",
+   "50742-438"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "68001-565",
+   "68001-564",
+   "50742-438"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 39106,
+  "output_tokens": 2907,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 8,
+ "tool_errors": 3,
+ "qid": "v2-L01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 34.56,
+ "backoff_wait_s": 28.0,
+ "cost_usd": 0.04304637,
+ "score": {
+  "qid": "v2-L01",
+  "pattern": "L_list_check",
+  "cluster": "site:S482730327",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 8,
+  "tool_errors": 3,
+  "input_tokens": 39106,
+  "output_tokens": 2907,
+  "cost_usd": 0.04304637,
+  "wall_s": 34.56
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83854-010 (Anthea Pharma Private Limited) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:36:20+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4201,
+    "output_tokens": 69,
+    "reasoning_tokens_in_output": 35,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.31,
+   "calls": [
+    {
+     "id": "7d09d4fd6",
+     "name": "find_product",
+     "args": {
+      "text": "83854-010"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "83854-010"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "83854-010",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "83854-010",
+      "name": "Lidocaine Hydrochloride",
+      "labeler": "Anthea Pharma Private Limited",
+      "drug_id": "LIDOCAINE|INJ"
+     }
+    ],
+    "rows_sha256": "1661b453e740cda93a70221b3c3cbf6a600ee597573bae7ae41fa7801302a6f3"
+   },
+   "ms": 107.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4425,
+    "output_tokens": 87,
+    "reasoning_tokens_in_output": 27,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 2.57,
+   "calls": [
+    {
+     "id": "49e7f9f74",
+     "name": "who_makes",
+     "args": {
+      "ndc": "83854-010",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "83854-010",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "83854-010",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "83854-010",
+      "labeler": "Anthea Pharma Private Limited",
+      "site_duns": null,
+      "site_name": null,
+      "registrant": null,
+      "registrant_duns": null,
+      "from": null,
+      "to": null,
+      "setid": null,
+      "version": null,
+      "on_date": "2026-12-10",
+      "status": "LABEL_NAMES_NO_FACTORY"
+     }
+    ],
+    "rows_sha256": "782443540311f245c20a21b8574a1b6a1941c45ac61b1791f54ea39606e8b033",
+    "status": "LABEL_NAMES_NO_FACTORY",
+    "note": "No label of this product in force on that date names a factory."
+   },
+   "ms": 2.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4764,
+    "output_tokens": 171,
+    "reasoning_tokens_in_output": 135,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.43,
+   "calls": [
+    {
+     "id": "c5a6bdd5f",
+     "name": "label_history",
+     "args": {
+      "ndc": "83854-010"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "83854-010"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "83854-010"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [],
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "note": "No rows: nothing in the store matches."
+   },
+   "ms": 1.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4940,
+    "output_tokens": 156,
+    "reasoning_tokens_in_output": 39,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "01e33b50c",
+     "name": "lookup_product",
+     "args": {
+      "text": "83854-010",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "ed9f6f69c",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "83854-010"
+      ],
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "83854-010",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "83854-010",
+     "on_date": "2026-12-10",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "83854-010",
+      "name": "Lidocaine Hydrochloride",
+      "generic": "Lidocaine Hydrochloride",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INFILTRATION"
+      ],
+      "marketing_category": "ANDA",
+      "labeler_id": "L644169402",
+      "labeler": "Anthea Pharma Private Limited",
+      "labeler_duns": "644169402",
+      "labelers": [
+       {
+        "duns": "644169402",
+        "id": "L644169402",
+        "name": "Anthea Pharma Private Limited"
+       }
+      ],
+      "drug_id": "LIDOCAINE|INJ",
+      "on_date": "2026-12-10",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "41d85ab9bab8305a5e33265dedf467c684c7ec66939fb89a8db9d61018b112e1"
+   },
+   "ms": 225.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "83854-010"
+    ],
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "83854-010"
+     ],
+     "on_date": "2026-12-10",
+     "event": null,
+     "plant": null
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "83854-010",
+      "ndc": "83854-010",
+      "name": "Lidocaine Hydrochloride",
+      "labeler": "Anthea Pharma Private Limited",
+      "labeler_duns": "644169402",
+      "labelers": [
+       {
+        "duns": "644169402",
+        "id": "L644169402",
+        "name": "Anthea Pharma Private Limited"
+       }
+      ],
+      "on_date": "2026-12-10",
+      "label_in_force": true,
+      "status": "NO_PLANT_NAMED",
+      "plants": [],
+      "event": null,
+      "plant": null,
+      "exposure": null
+     }
+    ],
+    "rows_sha256": "782396b3c2fb4eab1a6f22a0c4efed7b846e45cbc771f39df67c42e822450237"
+   },
+   "ms": 4.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nThe label in effect today (2026-12-10) for NDC 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) does not specify a single factory. This has been confirmed by three independent checks: who_makes returns the status LABEL_NAMES_NO_FACTORY, check_list returns \"NO_PLANT_NAMED\" with an empty plant list, and lookup_product reports that the label specifies 0 factories (sites specified for other operations such as pack or label would be counted at least, but here the plant count is zero).\n\n",
+   "usage": {
+    "input_tokens": 5729,
+    "output_tokens": 466,
+    "reasoning_tokens_in_output": 152,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.62,
+   "calls": [
+    {
+     "id": "ead34aa57",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) for product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) names no factories; it names no plant at all as a manufacture site, so there are no DUNS numbers to report.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": 0,
+      "cited_keys": [
+       "83854-010"
+      ],
+      "unknown_reason": "Empty if I answered. If the data cannot answer, the reason in one sentence."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) for product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) names no factories; it names no plant at all as a manufacture site, so there are no DUNS numbers to report.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": 0,
+  "cited_keys": [
+   "83854-010"
+  ],
+  "unknown_reason": "Empty if I answered. If the data cannot answer, the reason in one sentence."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 24059,
+  "output_tokens": 949,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 5,
+ "tool_errors": 0,
+ "qid": "v2-U02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 28.68,
+ "backoff_wait_s": 26.0,
+ "cost_usd": 0.02523242,
+ "score": {
+  "qid": "v2-U02",
+  "pattern": "U_abstain",
+  "cluster": "LIDOCAINE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "input_tokens": 24059,
+  "output_tokens": 949,
+  "cost_usd": 0.02523242,
+  "wall_s": 28.68
+ }
+}

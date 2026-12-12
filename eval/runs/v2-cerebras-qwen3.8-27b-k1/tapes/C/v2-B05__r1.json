@@ -1,0 +1,222 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0270-0083 (Bracco Diagnostics Inc). Would product 45567-0455 (Sun Pharmaceutical Industries, Inc.) be an independent backup on 2024-09-26? Give the backup verdict for current product 0270-0083 and candidate 45567-0455 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:27:58+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1921,
+    "output_tokens": 803,
+    "reasoning_tokens_in_output": 542,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.15,
+   "calls": [
+    {
+     "id": "63ccea9bf",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler_name, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0270-0083','45567-0455')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    },
+    {
+     "id": "e4b1c3dd8",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE product_id IN ('0270-0083','45567-0455')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\nORDER BY product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler_name, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0270-0083','45567-0455')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, p.generic, p.drug_id, l.name AS labeler_name, l.duns AS labeler_duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.id IN ('0270-0083','45567-0455')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "           id                                                     name                                                  generic         drug_id                         labeler_name labeler_duns\n0   0270-0083                                                 Choletec                                               Mebrofenin  MEBROFENIN|INJ               Bracco Diagnostics Inc    849234661\n1  45567-0455  Kit for the Preparation of Technetium Tc 99m Mebrofenin  Kit for the Preparation of Technetium Tc 99m Mebrofenin  MEBROFENIN|INJ  Sun Pharmaceutical Industries, Inc.    037074409\n"
+    ],
+    "rows_sha256": "d7d208fc3866766f2cfa77b6b6ad974c83a743f12a581d2f5531dc596e52cdbe"
+   },
+   "ms": 40.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE product_id IN ('0270-0083','45567-0455')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\nORDER BY product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE product_id IN ('0270-0083','45567-0455')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\nORDER BY product_id\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "   product_id     site_id   from_date     to_date                                 setid  version                      ops\n0   0270-0083  S069263643  2024-06-14  2025-12-08  fd085485-998d-42a3-879a-b2d96cb8aed7        9  [analysis, manufacture]\n1  45567-0455  S037074409  2024-09-09  9999-12-31  11492bd5-2ade-4eb4-a23c-b9be99c0d51a       11            [manufacture]\n"
+    ],
+    "rows_sha256": "6771589b39d983afa0c130ef1b3a823200a4211186d934b8b3200747aa0f2101"
+   },
+   "ms": 14.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2942,
+    "output_tokens": 261,
+    "reasoning_tokens_in_output": 136,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.54,
+   "calls": [
+    {
+     "id": "43dbc7217",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.name AS reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S069263643','S037074409')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.name AS reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S069263643','S037074409')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT s.id, s.duns, s.name, s.country, r.id AS reg_id, r.name AS reg_name, r.masked\nFROM site s LEFT JOIN registrant r ON r.id = s.registrant_id\nWHERE s.id IN ('S069263643','S037074409')\n\"\"\"\nprint(duckdb.sql(q).df().to_string())"
+    },
+    "rows": [
+     "           id       duns                                 name country      reg_id                             reg_name  masked\n0  S069263643  069263643              Jubilant HollisterStier     USA  R069263643          Jubilant HollisterStier LLC   False\n1  S037074409  037074409  Sun Pharmaceutical Industries, Inc.     USA  R146974886  Sun Pharmaceutical Industries, Inc.   False\n"
+    ],
+    "rows_sha256": "b30a98c5cce6215458ca6c9419954689523166823eaa1b85ac7534c7917fc5fb"
+   },
+   "ms": 8.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nOn 2024-09-26, both labels name exactly one factory each, and they are different sites with different registrants.\n\n- **0270-0083 (Choletec, Bracco)**: factory S069263643 (Jubilant HollisterStier, DUNS 069263643), registered by Jubilant HollisterStier LLC \u2014 from 2024-06-14 to 2025-12-08, so in force on 2024-09-26.\n- **45567-0455 (Sun Mebrofenin Kit)**: factory S037074409 (Sun Pharmaceutical Industries, Inc., DUNS 037074409), registered by Sun Pharmaceutical Industries, Inc. \u2014 current label from 2024-09-09.\n\nNo shared factory (the sites are different) and no shared registrant (Jubilant HollisterStier LLC \u2260 Sun Pharmaceutical Industries, Inc.). Both labels name a factory, so not UNKNOWN. Verdict: **NO_SHARED_SOURCE** \u2014 i.e., the Sun product would be an independent backup with no shared manufacturing source.\n\n",
+   "usage": {
+    "input_tokens": 3396,
+    "output_tokens": 888,
+    "reasoning_tokens_in_output": 347,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.97,
+   "calls": [
+    {
+     "id": "f2ad831ff",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes. On 2024-09-26, 0270-0083 is made at Jubilant HollisterStier (DUNS 069263643) and 45567-0455 at Sun Pharmaceutical Industries, Inc. (DUNS 037074409): neither factory is shared and their registrants differ, so the backup verdict is NO_SHARED_SOURCE (an independent backup).",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0270-0083",
+       "45567-0455"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0270-0083",
+       "45567-0455",
+       "069263643",
+       "037074409"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes. On 2024-09-26, 0270-0083 is made at Jubilant HollisterStier (DUNS 069263643) and 45567-0455 at Sun Pharmaceutical Industries, Inc. (DUNS 037074409): neither factory is shared and their registrants differ, so the backup verdict is NO_SHARED_SOURCE (an independent backup).",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0270-0083",
+   "45567-0455"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0270-0083",
+   "45567-0455",
+   "069263643",
+   "037074409"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8259,
+  "output_tokens": 1952,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.72,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.01108489,
+ "score": {
+  "qid": "v2-B05",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEBROFENIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 8259,
+  "output_tokens": 1952,
+  "cost_usd": 0.01108489,
+  "wall_s": 9.72
+ }
+}

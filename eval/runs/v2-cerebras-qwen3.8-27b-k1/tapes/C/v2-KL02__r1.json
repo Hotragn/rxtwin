@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "How many distinct labelers sell products of drug SEVELAMER|INJ? Put the number in count.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:07:24+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1834,
+    "output_tokens": 305,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.58,
+   "calls": [
+    {
+     "id": "ac709ebad",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name AS labeler_name, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'SEVELAMER|INJ'\n\"\"\").df()\nprint(df)\nprint(\"distinct labelers:\", df.labeler_id.nunique())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name AS labeler_name, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'SEVELAMER|INJ'\n\"\"\").df()\nprint(df)\nprint(\"distinct labelers:\", df.labeler_id.nunique())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ndf = duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.generic, p.labeler_id, l.name AS labeler_name, l.duns\nFROM product p JOIN labeler l ON l.id = p.labeler_id\nWHERE p.drug_id = 'SEVELAMER|INJ'\n\"\"\").df()\nprint(df)\nprint(\"distinct labelers:\", df.labeler_id.nunique())"
+    },
+    "rows": [
+     "           id                     name                  generic  labeler_id              labeler_name       duns\n0   0904-7209  sevelamer hydrochloride  sevelamer hydrochloride  L191427277     Major Pharmaceuticals  191427277\n1  55154-2647  sevelamer hydrochloride  sevelamer hydrochloride  L118546603  Cardinal Health 107, LLC  118546603\ndistinct labelers: 2\n"
+    ],
+    "rows_sha256": "f0a93cee1d3c41263a8b77273954fe5ba668d2342214f49f9ab6d2019d66f123"
+   },
+   "ms": 12.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nTwo products are linked to the drug SEVELAMER|INJ, and they have two different labelers (Major Pharmaceuticals and Cardinal Health 107, LLC).\n\n",
+   "usage": {
+    "input_tokens": 2290,
+    "output_tokens": 286,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.49,
+   "calls": [
+    {
+     "id": "73c210eae",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Two distinct labelers sell products of drug SEVELAMER|INJ: Major Pharmaceuticals (NDC 0904-7209) and Cardinal Health 107, LLC (NDC 55154-2647).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0904-7209",
+       "55154-2647"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "0904-7209",
+       "55154-2647"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Two distinct labelers sell products of drug SEVELAMER|INJ: Major Pharmaceuticals (NDC 0904-7209) and Cardinal Health 107, LLC (NDC 55154-2647).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0904-7209",
+   "55154-2647"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "0904-7209",
+   "55154-2647"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4124,
+  "output_tokens": 591,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-KL02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.08,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.004963349999999999,
+ "score": {
+  "qid": "v2-KL02",
+  "pattern": "K_lookup",
+  "cluster": "SEVELAMER|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4124,
+  "output_tokens": 591,
+  "cost_usd": 0.004963349999999999,
+  "wall_s": 7.08
+ }
+}

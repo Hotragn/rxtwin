@@ -1,0 +1,478 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83854-010 (Anthea Pharma Private Limited) name? Give their DUNS numbers. Put the DUNS numbers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:35:47+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1855,
+    "output_tokens": 244,
+    "reasoning_tokens_in_output": 68,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.22,
+   "calls": [
+    {
+     "id": "96b28d36b",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 200)\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l USING(id) \n\"\"\").df()\n# fix: product's labeler_id -> labeler.id\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '83854-010'\n\"\"\").df()\nprint(q)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 200)\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l USING(id) \n\"\"\").df()\n# fix: product's labeler_id -> labeler.id\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '83854-010'\n\"\"\").df()\nprint(q)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 200)\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns\nFROM product p JOIN labeler l USING(id) \n\"\"\").df()\n# fix: product's labeler_id -> labeler.id\nq = duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name AS labeler, l.duns AS labeler_duns, p.drug_id\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id = '83854-010'\n\"\"\").df()\nprint(q)"
+    },
+    "rows": [
+     "          id                     name                        labeler labeler_duns        drug_id\n0  83854-010  Lidocaine Hydrochloride  Anthea Pharma Private Limited    644169402  LIDOCAINE|INJ\n"
+    ],
+    "rows_sha256": "26640a6d43c8a08c608a623377a50caad515055facbff6d0dbc30bbb8274661d"
+   },
+   "ms": 29.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2347,
+    "output_tokens": 181,
+    "reasoning_tokens_in_output": 32,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.45,
+   "calls": [
+    {
+     "id": "16b52130d",
+     "name": "run_python",
+     "args": {
+      "code": "q2 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q2)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q2 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q2)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q2 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n  AND m.from_date <= '2026-12-10' AND '2026-12-10' < m.to_date\n\"\"\").df()\nprint(q2)"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, duns, site_name, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "6d625b9936eff1506d8535646ea20f3164ed1139caa580c69ac8f782c8d2ffe9"
+   },
+   "ms": 10.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2758,
+    "output_tokens": 235,
+    "reasoning_tokens_in_output": 24,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.41,
+   "calls": [
+    {
+     "id": "fa6eb3f99",
+     "name": "run_python",
+     "args": {
+      "code": "q3 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"MADE_AT all:\", q3)\nq4 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM other_op m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"OTHER_OP all:\", q4)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q3 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"MADE_AT all:\", q3)\nq4 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM other_op m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"OTHER_OP all:\", q4)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q3 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"MADE_AT all:\", q3)\nq4 = duckdb.sql(\"\"\"\nSELECT m.product_id, m.site_id, s.duns, s.name AS site_name, m.from_date, m.to_date, m.setid, m.version, m.ops\nFROM other_op m JOIN site s ON m.site_id = s.id\nWHERE m.product_id = '83854-010'\n\"\"\").df()\nprint(\"OTHER_OP all:\", q4)"
+    },
+    "rows": [
+     "MADE_AT all: Empty DataFrame\nColumns: [product_id, site_id, duns, site_name, from_date, to_date, setid, version, ops]\nIndex: []\nOTHER_OP all: Empty DataFrame\nColumns: [product_id, site_id, duns, site_name, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "437f2a907c5f1fc40e18e8e8ade3836af6ea8ef8f22417d9889d32eed3645946"
+   },
+   "ms": 14.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3345,
+    "output_tokens": 239,
+    "reasoning_tokens_in_output": 79,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.08,
+   "calls": [
+    {
+     "id": "a24cbe2dc",
+     "name": "run_python",
+     "args": {
+      "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id = '83854-010'\").df()\nprint(p)\nsetid = p['setid'].iloc[0]\nprint(\"setid:\", setid)\nq5 = duckdb.sql(\"\"\"\nSELECT * FROM made_at WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"made_at for setid:\", q5)\nq6 = duckdb.sql(\"\"\"\nSELECT * FROM other_op WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"other_op for setid:\", q6)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id = '83854-010'\").df()\nprint(p)\nsetid = p['setid'].iloc[0]\nprint(\"setid:\", setid)\nq5 = duckdb.sql(\"\"\"\nSELECT * FROM made_at WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"made_at for setid:\", q5)\nq6 = duckdb.sql(\"\"\"\nSELECT * FROM other_op WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"other_op for setid:\", q6)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "p = duckdb.sql(\"SELECT * FROM product WHERE id = '83854-010'\").df()\nprint(p)\nsetid = p['setid'].iloc[0]\nprint(\"setid:\", setid)\nq5 = duckdb.sql(\"\"\"\nSELECT * FROM made_at WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"made_at for setid:\", q5)\nq6 = duckdb.sql(\"\"\"\nSELECT * FROM other_op WHERE setid = ?\n\"\"\", [setid]).df()\nprint(\"other_op for setid:\", q6)"
+    },
+    "rows": [
+     "          id                     name                  generic                                 setid           route          dosage_form marketing_category  labeler_id        drug_id\n0  83854-010  Lidocaine Hydrochloride  Lidocaine Hydrochloride  240c4744-e58c-4c08-93ad-8d6418c4f8a9  [INFILTRATION]  INJECTION, SOLUTION               ANDA  L644169402  LIDOCAINE|INJ\nsetid: 240c4744-e58c-4c08-93ad-8d6418c4f8a9\n"
+    ],
+    "rows_sha256": "1ef2b9fc9aee1d7bb34d054da9362d3837ecbde27ce0e0e4fad02356fd123c4f",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_81s0a3k9/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    p = duckdb.sql(\"SELECT * FROM product WHERE id = '83854-010'\").df()\n      ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_81s0a3k9/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 5, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 13.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4157,
+    "output_tokens": 282,
+    "reasoning_tokens_in_output": 94,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.51,
+   "calls": [
+    {
+     "id": "7ac7c7843",
+     "name": "run_python",
+     "args": {
+      "code": "sql = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql).df())\nsql2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "sql = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql).df())\nsql2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "sql = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM made_at \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql).df())\nsql2 = \"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops FROM other_op \nWHERE setid = '240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\"\nprint(duckdb.sql(sql2).df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n"
+    ],
+    "rows_sha256": "c11b26e3b06dbe53623bbe72da424b132ff143263d5e8617bd918c77c9d99bc4"
+   },
+   "ms": 15.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4680,
+    "output_tokens": 249,
+    "reasoning_tokens_in_output": 65,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.57,
+   "calls": [
+    {
+     "id": "cd9964b75",
+     "name": "run_python",
+     "args": {
+      "code": "print(\"distinct product_ids in made_at (sample):\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df())\nprint(duckdb.sql(\"SELECT DISTINCT setid FROM made_at LIMIT 10\").df())\nprint(\"---products with LIDOCAINE INJ drug or Anthea labeler---\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid FROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE l.duns='644169402' OR p.drug_id='LIDOCAINE|INJ'\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(\"distinct product_ids in made_at (sample):\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df())\nprint(duckdb.sql(\"SELECT DISTINCT setid FROM made_at LIMIT 10\").df())\nprint(\"---products with LIDOCAINE INJ drug or Anthea labeler---\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid FROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE l.duns='644169402' OR p.drug_id='LIDOCAINE|INJ'\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(\"distinct product_ids in made_at (sample):\")\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at LIMIT 20\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM made_at\").df())\nprint(duckdb.sql(\"SELECT DISTINCT setid FROM made_at LIMIT 10\").df())\nprint(\"---products with LIDOCAINE INJ drug or Anthea labeler---\")\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, p.setid FROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE l.duns='644169402' OR p.drug_id='LIDOCAINE|INJ'\n\"\"\").df())"
+    },
+    "rows": [
+     "distinct product_ids in made_at (sample):\n   product_id\n0   0003-2187\n1   0004-0298\n2   0008-0100\n3   0008-0423\n4   0008-0923\n5   0008-4001\n6   0008-4510\n7   0008-4990\n8   0008-4994\n9   0009-0003\n10  0009-0005\n11  0009-0011\n12  0009-0013\n13  0009-0016\n14  0009-0018\n15  0009-0039\n16  0009-0047\n17  0009-0082\n18  0009-0085\n19  0009-0086\n   count_star()\n0         11519\n                                  setid\n0  0836c6ac-ee37-5640-2fed-a3185a0b16eb\n1  37241e87-4af4-4dc3-a1aa-ea6f20d8dc40\n2  cc7014b1-c775-411d-b374-8113248b4077\n3  6d0f94b4-82ca-37c7-edb0-4f0702cf6c8d\n4  51e4144a-489e-436c-609a-39305f8f56ba\n5  f39b3e7d-39d2-4c8a-9974-4ab885241880\n6  32fd2bb2-1cfa-4250-feb8-d7956c794e05\n7  2ccdb48e-c14a-4eeb-348c-4920ccfd7465\n8  fd826e47-1b77-4ffd-bb22-fda3379903b0\n9  cd99be87-c8d9-48d6-a8e5-e081052e3f19\n---products with LIDOCAINE INJ drug or Anthea labeler---\n            id                     name                                 setid\n0    0143-9172                Lidocaine  5523fdfe-69fd-49a5-b51f-73e2223d49a9\n1    0143-9173                Lidocaine  5523fdfe-69fd-49a5-b51f-73e2223d49a9\n2    0143-9575                Lidocaine  5523fdfe-69fd-49a5-b51f-73e2223d49a9\n3    0143-9576                Lidocaine  5523fdfe-69fd-49a5-b51f-73e2223d49a9\n4    0143-9577                Lidocaine  5523fdfe-69fd-49a5-b51f-73e2223d49a9\n..         ...                      ...                                   ...\n209  85766-063                Lidocaine  cffda6fc-7e85-4c48-9623-2551d3552d7d\n210  85766-187  Lidocaine Hydrochloride  def640dd-bce2-4c18-9ee1-4a1cd5852e89\n211  85766-201                Lidocaine  7adb9ab0-ef91-4c51-baa3-a0b7e12df077\n212  85766-211  Lidocaine Hydrochloride  5b74b6f4-f26f-4243-8060-cd1777907984\n213  85766-256            Xylocaine MPF  50aa6133-0776-4714-9821-fe8581f635ca\n\n[214 rows x 3 columns]\n"
+    ],
+    "rows_sha256": "c718b9e9ba79bddcf0e2384e2237677b41e5eba7d98934781522309ee9df32d2"
+   },
+   "ms": 30.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6358,
+    "output_tokens": 342,
+    "reasoning_tokens_in_output": 131,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 20.65,
+   "calls": [
+    {
+     "id": "d32a55f44",
+     "name": "run_python",
+     "args": {
+      "code": "# Check any product_id containing 83854\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '%83854%' OR product_id LIKE '%010%'\").df().head(20))\nprint(\"---\")\n# Check all products with this setid in made_at (other products sharing label setid)\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE setid='240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\").df())\nprint(\"--- any product id prefix 83854 in product table ---\")\nprint(duckdb.sql(\"SELECT id, name, setid FROM product WHERE id LIKE '83854%'\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Check any product_id containing 83854\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '%83854%' OR product_id LIKE '%010%'\").df().head(20))\nprint(\"---\")\n# Check all products with this setid in made_at (other products sharing label setid)\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE setid='240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\").df())\nprint(\"--- any product id prefix 83854 in product table ---\")\nprint(duckdb.sql(\"SELECT id, name, setid FROM product WHERE id LIKE '83854%'\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Check any product_id containing 83854\nprint(duckdb.sql(\"SELECT DISTINCT product_id FROM made_at WHERE product_id LIKE '%83854%' OR product_id LIKE '%010%'\").df().head(20))\nprint(\"---\")\n# Check all products with this setid in made_at (other products sharing label setid)\nprint(duckdb.sql(\"\"\"\nSELECT DISTINCT product_id FROM made_at WHERE setid='240c4744-e58c-4c08-93ad-8d6418c4f8a9'\n\"\"\").df())\nprint(\"--- any product id prefix 83854 in product table ---\")\nprint(duckdb.sql(\"SELECT id, name, setid FROM product WHERE id LIKE '83854%'\").df())"
+    },
+    "rows": [
+     "    product_id\n0    0409-5010\n1    83854-004\n2    83854-024\n3   87668-0100\n4    0338-0104\n5    0338-6010\n6    0362-0101\n7    0955-1010\n8   12496-0100\n9   51754-0103\n10  51754-0108\n11   83854-049\n12  87233-0100\n13   63323-010\n14   65219-010\n15   71045-010\n16   73606-010\n17   83854-039\n18   83854-048\n19   0069-0106\n---\nEmpty DataFrame\nColumns: [product_id]\nIndex: []\n--- any product id prefix 83854 in product table ---\n           id                       name                                 setid\n0   83854-001         SODIUM BICARBONATE  0df8cf62-4b49-4ec4-aae4-c4a3e6d76549\n1   83854-002                 LACOSAMIDE  b4f2620a-2047-4b33-bb75-18702f6c55e6\n2   83854-003                 OLANZAPINE  e6ffcc56-63f9-4b12-a07a-c6177ffef5e8\n3   83854-004  Bupivacaine Hydrochloride  4e0cff98-ad0e-494d-8316-b7cdfad6a876\n4   83854-005  Bupivacaine Hydrochloride  4e0cff98-ad0e-494d-8316-b7cdfad6a876\n5   83854-006  Bupivacaine Hydrochloride  4e0cff98-ad0e-494d-8316-b7cdfad6a876\n6   83854-007                 Bumetanide  9058fc52-f3f6-4d7f-b2a0-b1e2c714b133\n7   83854-009    Lidocaine Hydrochloride  240c4744-e58c-4c08-93ad-8d6418c4f8a9\n8   83854-010    Lidocaine Hydrochloride  240c4744-e58c-4c08-93ad-8d6418c4f8a9\n9   83854-011    Lidocaine Hydrochloride  240c4744-e58c-4c08-93ad-8d6418c4f8a9\n10  83854-012    Lidocaine Hydrochloride  240c4744-e58c-4c08-93ad-8d6418c4f8a9\n11  83854-013  ROPIVACAINE HYDROCHLORIDE  f2b54355-a596-4f97-aeaa-d93e3984c42d\n12  83854-014  ROPIVACAINE HYDROCHLORIDE  f2b54355-a596-4f97-aeaa-d93e3984c42d\n13  83854-015  ROPIVACAINE HYDROCHLORIDE  f2b54355-a596-4f97-aeaa-d93e3984c42d\n14  83854-017  NOREPINEPHRINE BITARTRATE  52e22892-4fc3-4f53-9f39-0b5c66da3040\n15  83854-018                   PROPOFOL  f23fe3c5-aa37-4ecc-ad76-f13c1a1dabe2\n16  83854-019     THIAMINE HYDROCHLORIDE  3b158781-a8ed-4961-a441-eb0e222f3ba8\n17  83854-021      KETROLAC TROMETHAMINE  7a7c8579-d423-4699-9435-69c4d127c654\n18  83854-022     KETOROLAC TROMETHAMINE  7a7c8579-d423-4699-9435-69c4d127c654\n19  83854-024     KETOROLAC TROMETHAMINE  7a7c8579-d423-4699-9435-69c4d127c654\n20  83854-035                 Bumetanide  9058fc52-f3f6-4d7f-b2a0-b1e2c714b133\n21  83854-038  Bupivacaine Hydrochloride  4e0cff98-ad0e-494d-8316-b7cdfad6a876\n22  83854-039  Bupivacaine Hydrochloride  4e0cff98-ad0e-494d-8316-b7cdfad6a876\n23  83854-048                FLUORESCEIN  fbf07435-b6c0-49a5-a393-44617e3f451a\n24  83854-049                Epinephrine  afdca4d3-d3bd-4698-ba41-656631f95eb9\n"
+    ],
+    "rows_sha256": "e01afb5f80162161e455658cadf9ba069a5bde3877f8fe22568aaca804e85f31"
+   },
+   "ms": 23.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8571,
+    "output_tokens": 535,
+    "reasoning_tokens_in_output": 256,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 12.68,
+   "calls": [
+    {
+     "id": "9fa87acbc",
+     "name": "run_python",
+     "args": {
+      "code": "print(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM made_at WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\nprint(\"--- other_op ---\")\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM other_op WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\n# How does made_at setids compare to product setids in general? sample of joins\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id WHERE m.setid=p.setid\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "print(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM made_at WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\nprint(\"--- other_op ---\")\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM other_op WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\n# How does made_at setids compare to product setids in general? sample of joins\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id WHERE m.setid=p.setid\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "print(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM made_at WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\nprint(\"--- other_op ---\")\nprint(duckdb.sql(\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops \nFROM other_op WHERE product_id IN ('83854-009','83854-010','83854-011','83854-012')\n\"\"\").df())\n# How does made_at setids compare to product setids in general? sample of joins\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id WHERE m.setid=p.setid\n\"\"\").df())\nprint(duckdb.sql(\"\"\"\nSELECT COUNT(*) FROM made_at m JOIN product p ON m.product_id=p.id\n\"\"\").df())"
+    },
+    "rows": [
+     "Empty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n--- other_op ---\nEmpty DataFrame\nColumns: [product_id, site_id, from_date, to_date, setid, version, ops]\nIndex: []\n   count_star()\n0         10834\n   count_star()\n0         11519\n"
+    ],
+    "rows_sha256": "540a0e7fe38b5e0ee7b9cba4b89d3194e4acb88a0cd3699412947a863a93ea00"
+   },
+   "ms": 36.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 9320,
+    "output_tokens": 503,
+    "reasoning_tokens_in_output": 200,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 21.28,
+   "calls": [
+    {
+     "id": "83ad19836",
+     "name": "run_python",
+     "args": {
+      "code": "# Any Anthea product that has a made_at row?\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\nWHERE l.duns = '644169402'\n\"\"\").df())\nprint(\"---\")\n# 83854-004 and 83854-024 rows in made_at (which NDC labeler do they have?)\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name as labeler, m.site_id, s.name as site, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON m.product_id = p.id\nJOIN labeler l ON p.labeler_id = l.id\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id IN ('83854-004','83854-024','83854-049','83854-039','83854-048')\n\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 8,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Any Anthea product that has a made_at row?\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\nWHERE l.duns = '644169402'\n\"\"\").df())\nprint(\"---\")\n# 83854-004 and 83854-024 rows in made_at (which NDC labeler do they have?)\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name as labeler, m.site_id, s.name as site, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON m.product_id = p.id\nJOIN labeler l ON p.labeler_id = l.id\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id IN ('83854-004','83854-024','83854-049','83854-039','83854-048')\n\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Any Anthea product that has a made_at row?\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, m.site_id, m.from_date, m.to_date, m.version, m.ops\nFROM product p\nJOIN labeler l ON p.labeler_id = l.id\nJOIN made_at m ON m.product_id = p.id\nWHERE l.duns = '644169402'\n\"\"\").df())\nprint(\"---\")\n# 83854-004 and 83854-024 rows in made_at (which NDC labeler do they have?)\nprint(duckdb.sql(\"\"\"\nSELECT p.id, p.name, l.name as labeler, m.site_id, s.name as site, m.from_date, m.to_date\nFROM made_at m\nJOIN product p ON m.product_id = p.id\nJOIN labeler l ON p.labeler_id = l.id\nJOIN site s ON m.site_id = s.id\nWHERE m.product_id IN ('83854-004','83854-024','83854-049','83854-039','83854-048')\n\"\"\").df())"
+    },
+    "rows": [
+     "           id                       name     site_id   from_date     to_date  version                                   ops\n0   83854-001         SODIUM BICARBONATE  S644169402  2025-06-30  9999-12-31        3                         [manufacture]\n1   83854-004  Bupivacaine Hydrochloride  S644169402  2026-09-30  9999-12-31        7                         [manufacture]\n2   83854-005  Bupivacaine Hydrochloride  S644169402  2026-09-30  9999-12-31        7                         [manufacture]\n3   83854-006  Bupivacaine Hydrochloride  S644169402  2026-09-30  9999-12-31        7                         [manufacture]\n4   83854-018                   PROPOFOL  S644169402  2026-09-30  9999-12-31        6                         [manufacture]\n5   83854-019     THIAMINE HYDROCHLORIDE  S644169402  2026-11-25  9999-12-31        3                         [manufacture]\n6   83854-021      KETROLAC TROMETHAMINE  S644169402  2026-09-30  9999-12-31        3                         [manufacture]\n7   83854-022     KETOROLAC TROMETHAMINE  S644169402  2026-09-30  9999-12-31        3                         [manufacture]\n8   83854-024     KETOROLAC TROMETHAMINE  S644169402  2026-09-30  9999-12-31        3                         [manufacture]\n9   83854-038  Bupivacaine Hydrochloride  S644169402  2026-09-30  9999-12-31        7                         [manufacture]\n10  83854-039  Bupivacaine Hydrochloride  S644169402  2026-09-30  9999-12-31        7                         [manufacture]\n11  83854-048                FLUORESCEIN  S644169402  2026-10-19  9999-12-31        1  [analysis, label, manufacture, pack]\n12  83854-049                Epinephrine  S644169402  2026-12-01  9999-12-31        1  [analysis, label, manufacture, pack]\n---\n          id                       name                        labeler     site_id                           site   from_date     to_date\n0  83854-004  Bupivacaine Hydrochloride  Anthea Pharma Private Limited  S644169402  Anthea Pharma Private Limited  2026-09-30  9999-12-31\n1  83854-024     KETOROLAC TROMETHAMINE  Anthea Pharma Private Limited  S644169402  Anthea Pharma Private Limited  2026-09-30  9999-12-31\n2  83854-039  Bupivacaine Hydrochloride  Anthea Pharma Private Limited  S644169402  Anthea Pharma Private Limited  2026-09-30  9999-12-31\n3  83854-048                FLUORESCEIN  Anthea Pharma Private Limited  S644169402  Anthea Pharma Private Limited  2026-10-19  9999-12-31\n4  83854-049                Epinephrine  Anthea Pharma Private Limited  S644169402  Anthea Pharma Private Limited  2026-12-01  9999-12-31\n"
+    ],
+    "rows_sha256": "68d273eb1a1693ae1348d76f662f63c71214cfd7d2c4a7c7f9887c248d65c8f4"
+   },
+   "ms": 28.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 9,
+   "text": "\n\nThe evidence is clear. Product 83854-010 (Lidocaine Hydrochloride, labeler: Anthea Pharma Private Limited, DUNS 644169402) belongs to label setid `240c4744-e58c-4c08-93ad-8d6418c4f8a9`, but this product has **no rows at all** in `made_at`, nor any in `other_op` \u2014 neither today's label version nor any past version of this label setid states that a facility is a manufacturing site. (Sister Anthea products do have facility rows, but none exist for this NDC.) Therefore, the label in effect does not specify any facility.\n\n",
+   "usage": {
+    "input_tokens": 11260,
+    "output_tokens": 1275,
+    "reasoning_tokens_in_output": 933,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 104.75,
+   "calls": [
+    {
+     "id": "ad6783774",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) of product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) names no factories: there is no MADE_AT record for this product or its label setid, so no DUNS numbers can be given.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [],
+      "count": -1,
+      "cited_keys": [
+       "83854-010"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) of product 83854-010 (Lidocaine Hydrochloride, Anthea Pharma Private Limited) names no factories: there is no MADE_AT record for this product or its label setid, so no DUNS numbers can be given.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [],
+  "count": -1,
+  "cited_keys": [
+   "83854-010"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 54651,
+  "output_tokens": 4085,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 9,
+ "tool_errors": 1,
+ "qid": "v2-U02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 179.8,
+ "backoff_wait_s": 82.0,
+ "cost_usd": 0.06019114,
+ "score": {
+  "qid": "v2-U02",
+  "pattern": "U_abstain",
+  "cluster": "LIDOCAINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": true,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 9,
+  "tool_errors": 1,
+  "input_tokens": 54651,
+  "output_tokens": 4085,
+  "cost_usd": 0.06019114,
+  "wall_s": 179.8
+ }
+}

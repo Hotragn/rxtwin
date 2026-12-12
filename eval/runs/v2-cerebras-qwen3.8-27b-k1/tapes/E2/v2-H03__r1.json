@@ -1,0 +1,226 @@
+{
+ "tape_version": 1,
+ "question": "On 2023-01-18, which factories did the label of product 65219-241 (Fresenius Kabi USA, LLC) in force on that date name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:27:00+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4216,
+    "output_tokens": 271,
+    "reasoning_tokens_in_output": 237,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.52,
+   "calls": [
+    {
+     "id": "8edd08cd2",
+     "name": "find_product",
+     "args": {
+      "text": "65219-241"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "65219-241"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "65219-241",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "65219-241",
+      "name": "Lactated Ringers and Dextrose",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "drug_id": "CALCIUM CHLORIDE + DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ"
+     }
+    ],
+    "rows_sha256": "62546c8576bb588b1d1fe77f7a78256df2ddb32a0b2473adcc106b7c8ce90657"
+   },
+   "ms": 71.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4476,
+    "output_tokens": 97,
+    "reasoning_tokens_in_output": 37,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.47,
+   "calls": [
+    {
+     "id": "9d6fd6022",
+     "name": "who_makes",
+     "args": {
+      "ndc": "65219-241",
+      "on_date": "2023-01-18"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "65219-241",
+    "on_date": "2023-01-18"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "65219-241",
+     "on_date": "2023-01-18"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "65219-241",
+      "labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "731170932",
+      "site_name": "Fresenius Kabi Norge AS",
+      "registrant": null,
+      "registrant_duns": null,
+      "from": "2023-01-18",
+      "to": "2024-05-24",
+      "setid": "1b912c7e-f005-4af4-b683-083440964249",
+      "version": 4,
+      "on_date": "2023-01-18",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "0c10a48b07a69b810512704e23d157f131e3ad73432340906ec9ad8e8e0b4800",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 3.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe label in force on 2023-01-18 (version 4, in force 2023-01-18 to 2024-05-24) names one factory:\n\n**Fresenius Kabi Norge AS** \u2014 DUNS **731170932**\n\n",
+   "usage": {
+    "input_tokens": 4879,
+    "output_tokens": 298,
+    "reasoning_tokens_in_output": 49,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.68,
+   "calls": [
+    {
+     "id": "d5cea4cc8",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label of 65219-241 in force on 2023-01-18 named one factory: Fresenius Kabi Norge AS (DUNS 731170932).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "731170932"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "65219-241",
+       "731170932"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label of 65219-241 in force on 2023-01-18 named one factory: Fresenius Kabi Norge AS (DUNS 731170932).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "731170932"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "65219-241",
+   "731170932"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13571,
+  "output_tokens": 666,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-H03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 8.74,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.014427629999999999,
+ "score": {
+  "qid": "v2-H03",
+  "pattern": "H_dated_label",
+  "cluster": "CALCIUM CHLORIDE + DEXTROSE + POTASSIUM CHLORIDE + SODIUM CHLORIDE + SODIUM LACTATE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 13571,
+  "output_tokens": 666,
+  "cost_usd": 0.014427629999999999,
+  "wall_s": 8.74
+ }
+}

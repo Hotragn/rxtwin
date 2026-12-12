@@ -1,0 +1,350 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 67457-430 (Mylan Institutional LLC). Would product 61703-326 (Hospira, Inc.) be an independent backup today? Give the backup verdict for current product 67457-430 and candidate 61703-326 today. Put the verdict in the verdict field.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:39:07+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4242,
+    "output_tokens": 109,
+    "reasoning_tokens_in_output": 40,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.58,
+   "calls": [
+    {
+     "id": "7d11fcb08",
+     "name": "lookup_product",
+     "args": {
+      "text": "67457-430"
+     }
+    },
+    {
+     "id": "c249e2a9a",
+     "name": "lookup_product",
+     "args": {
+      "text": "61703-326"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "67457-430"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "67457-430",
+     "on_date": "2026-12-11",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "67457-430",
+      "name": "Pamidronate Disodium",
+      "generic": "Pamidronate Disodium",
+      "dosage_form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "ANDA",
+      "labeler_id": "L790384502",
+      "labeler": "Mylan Institutional LLC",
+      "labeler_duns": "790384502",
+      "labelers": [
+       {
+        "duns": "790384502",
+        "id": "L790384502",
+        "name": "Mylan Institutional LLC"
+       }
+      ],
+      "drug_id": "PAMIDRONATE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 0
+     }
+    ],
+    "rows_sha256": "24467fc89efb9bb765307e85e0645ea1dcba458341b1cc402be7c11c88e17539"
+   },
+   "ms": 308.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "61703-326"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "61703-326",
+     "on_date": "2026-12-11",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "61703-326",
+      "name": "Pamidronate Disodium",
+      "generic": "PAMIDRONATE DISODIUM",
+      "dosage_form": "INJECTION, SOLUTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "ANDA",
+      "labeler_id": "L141588017",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "drug_id": "PAMIDRONATE|INJ",
+      "on_date": "2026-12-11",
+      "label_in_force": true,
+      "plants": 1
+     }
+    ],
+    "rows_sha256": "b5ed23d1b41f6525a39fad81c0f0b6850f17877eed45b64e7efb475a49547ef9"
+   },
+   "ms": 189.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth products found. Now let me run the backup check for today (2026-12-10).\n\n",
+   "usage": {
+    "input_tokens": 5000,
+    "output_tokens": 338,
+    "reasoning_tokens_in_output": 231,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.59,
+   "calls": [
+    {
+     "id": "0a1be7495",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "67457-430",
+      "candidate_ndc": "61703-326",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "67457-430",
+    "candidate_ndc": "61703-326",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "67457-430",
+     "candidate_ndc": "61703-326",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "67457-430",
+      "candidate_input": "61703-326",
+      "current_ndc": "67457-430",
+      "current_labeler": "Mylan Institutional LLC",
+      "candidate_ndc": "61703-326",
+      "candidate_labeler": "Hospira, Inc.",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "61703-326",
+        "label": "Product",
+        "name": "Pamidronate Disodium"
+       },
+       {
+        "key": "S758967652",
+        "label": "Site",
+        "name": "Hospira Australia Pty Ltd"
+       },
+       {
+        "key": "R141588017",
+        "label": "Registrant",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2026-05-15",
+        "setid": "9b6a9a3b-71c9-4dcb-b857-5d1de25c3a23",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 24
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "67457-430",
+      "candidate_input": "61703-326",
+      "current_ndc": "67457-430",
+      "current_labeler": "Mylan Institutional LLC",
+      "candidate_ndc": "61703-326",
+      "candidate_labeler": "Hospira, Inc.",
+      "on_date": "2026-12-10",
+      "verdict": "UNKNOWN",
+      "fact": "NO_FACTORY_ON_LABEL",
+      "side": "current",
+      "nodes": [],
+      "rels": []
+     }
+    ],
+    "rows_sha256": "9595c81b61b02b48ee1863a0ee577acfa82192b16523a838fc3b9f1bded8d936",
+    "verdict": "UNKNOWN",
+    "note": "A label in force on that date names no factory, so the check cannot say. This is not a sign of independence."
+   },
+   "ms": 4.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5786,
+    "output_tokens": 375,
+    "reasoning_tokens_in_output": 127,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.67,
+   "calls": [
+    {
+     "id": "002cd7c62",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No determination can be made: the current product 67457-430 (Mylan Institutional LLC, Pamidronate Disodium) has a label in force today that names no factory, so independence of candidate 61703-326 (Hospira, Inc.) cannot be confirmed. The backup verdict is UNKNOWN.",
+      "verdict": "UNKNOWN",
+      "keys": [
+       "67457-430",
+       "61703-326"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "67457-430",
+       "61703-326"
+      ],
+      "unknown_reason": "The label in force today for current product 67457-430 names no factory, so the backup check cannot say whether candidate 61703-326 is independent."
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No determination can be made: the current product 67457-430 (Mylan Institutional LLC, Pamidronate Disodium) has a label in force today that names no factory, so independence of candidate 61703-326 (Hospira, Inc.) cannot be confirmed. The backup verdict is UNKNOWN.",
+  "verdict": "UNKNOWN",
+  "keys": [
+   "67457-430",
+   "61703-326"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "67457-430",
+   "61703-326"
+  ],
+  "unknown_reason": "The label in force today for current product 67457-430 names no factory, so the backup check cannot say whether candidate 61703-326 is independent."
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 15028,
+  "output_tokens": 822,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B07",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.34,
+ "backoff_wait_s": 19.0,
+ "cost_usd": 0.0161025,
+ "score": {
+  "qid": "v2-B07",
+  "pattern": "B_backup_verdict",
+  "cluster": "PAMIDRONATE|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": true,
+  "unknowable": true,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 15028,
+  "output_tokens": 822,
+  "cost_usd": 0.0161025,
+  "wall_s": 21.34
+ }
+}

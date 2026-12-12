@@ -1,0 +1,187 @@
+{
+ "tape_version": 1,
+ "question": "Which plant was named as a factory by the most products' labels in force on 2023-07-19? Give its DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:30:27+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1851,
+    "output_tokens": 421,
+    "reasoning_tokens_in_output": 274,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.62,
+   "calls": [
+    {
+     "id": "d38b51503",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT m.site_id, s.duns, count(*) AS rows, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY m.site_id, s.duns\nORDER BY prods DESC, rows DESC\nLIMIT 20\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT m.site_id, s.duns, count(*) AS rows, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY m.site_id, s.duns\nORDER BY prods DESC, rows DESC\nLIMIT 20\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT m.site_id, s.duns, count(*) AS rows, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY m.site_id, s.duns\nORDER BY prods DESC, rows DESC\nLIMIT 20\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "       site_id       duns  rows  prods\n0   S918601238  918601238   198    191\n1   S650498244  650498244   172    165\n2   S023648251  023648251   187    128\n3   S093132819  093132819   143    128\n4   S840771732  840771732   167    122\n5   S452742943  452742943   107    107\n6   S030606222  030606222    99     95\n7   S059140764  059140764    95     92\n8   S858971074  858971074    85     85\n9   S650744670  650744670    80     80\n10  S189326168  189326168    76     76\n11  S946499746  946499746    75     75\n12  S650540227  650540227    69     69\n13  S731170932  731170932    71     68\n14  S618054084  618054084    61     55\n15  S194684502  194684502    52     52\n16  S201719960  201719960    45     45\n17  S758967652  758967652    50     44\n18  S677236695  677236695    42     42\n19  S860037912  860037912    46     40\n"
+    ],
+    "rows_sha256": "5a926151d83ddf3247bb4245d9118433af42e5f0808e48135839398dfa359b0b"
+   },
+   "ms": 27.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2899,
+    "output_tokens": 189,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.42,
+   "calls": [
+    {
+     "id": "a53ed67fd",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT s.duns, s.name, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.site_id = 'S918601238'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY s.duns, s.name\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT s.duns, s.name, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.site_id = 'S918601238'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY s.duns, s.name\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT s.duns, s.name, count(DISTINCT m.product_id) AS prods\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nWHERE m.site_id = 'S918601238'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nGROUP BY s.duns, s.name\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "        duns                  name  prods\n0  918601238  GLAND PHARMA LIMITED    191\n"
+    ],
+    "rows_sha256": "a4ab8eec44d687edc248c54f57431e1463b5c72c31b5ffc1332178935687b049"
+   },
+   "ms": 16.6,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe site S918601238 (GLAND PHARMA LIMITED) was designated as a factory on the labels that were in effect as of 2023-07-19 for 191 distinct products, exceeding the next closest site (650498244, 165 products).\n\n",
+   "usage": {
+    "input_tokens": 3303,
+    "output_tokens": 336,
+    "reasoning_tokens_in_output": 97,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 8.74,
+   "calls": [
+    {
+     "id": "72440b77e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "GLAND PHARMA LIMITED, DUNS 918601238, was named as a factory by the most products' labels in force on 2023-07-19 (191 products).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "918601238"
+      ],
+      "count": 191,
+      "cited_keys": [
+       "918601238"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "GLAND PHARMA LIMITED, DUNS 918601238, was named as a factory by the most products' labels in force on 2023-07-19 (191 products).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "918601238"
+  ],
+  "count": 191,
+  "cited_keys": [
+   "918601238"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8053,
+  "output_tokens": 946,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-KS04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.83,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.00938201,
+ "score": {
+  "qid": "v2-KS04",
+  "pattern": "K_store_stat",
+  "cluster": "store",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8053,
+  "output_tokens": 946,
+  "cost_usd": 0.00938201,
+  "wall_s": 9.83
+ }
+}

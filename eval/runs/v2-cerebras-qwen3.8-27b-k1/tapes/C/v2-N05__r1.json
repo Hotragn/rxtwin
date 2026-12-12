@@ -1,0 +1,450 @@
+{
+ "tape_version": 1,
+ "question": "Event helene-2024 (Hurricane Helene floods Baxter North Cove (Marion, NC)) hit on 2024-09-26. A buyer relies on product 60793-702 (Pfizer Laboratories Div Pfizer Inc). On 2024-09-26, name the nearest independent source for 60793-702, avoiding the sites that event hit. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:24:09+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1939,
+    "output_tokens": 1020,
+    "reasoning_tokens_in_output": 793,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "3d7f8558f",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l USING(id)\nWHERE p.id='60793-702'\n\"\"\"\n# careful: labeler join on labeler_id\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id='60793-702'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nprint(duckdb.sql(\"SELECT * FROM event WHERE id LIKE '%helene%'\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l USING(id)\nWHERE p.id='60793-702'\n\"\"\"\n# careful: labeler join on labeler_id\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id='60793-702'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nprint(duckdb.sql(\"SELECT * FROM event WHERE id LIKE '%helene%'\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\npd.set_option('display.width', 250)\npd.set_option('display.max_columns', 50)\n\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l USING(id)\nWHERE p.id='60793-702'\n\"\"\"\n# careful: labeler join on labeler_id\nq = \"\"\"\nSELECT p.id ndc, p.name pname, p.generic, p.drug_id, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id='60793-702'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nprint(duckdb.sql(\"SELECT * FROM event WHERE id LIKE '%helene%'\").df())\nprint(duckdb.sql(\"SELECT * FROM event_hit\").df())"
+    },
+    "rows": [
+     "         ndc         pname                  generic                      drug_id                             labeler\n0  60793-702  BICILLIN L-A  penicillin G benzathine  PENICILLIN G BENZATHINE|INJ  Pfizer Laboratories Div Pfizer Inc\n            id                                                    name        date\n0  helene-2024  Hurricane Helene floods Baxter North Cove (Marion, NC)  2024-09-26\n           event_id     site_id   from_date\n0       helene-2024  S059140764  2024-09-26\n1  rocky-mount-2023  S093132819  2023-07-19\n"
+    ],
+    "rows_sha256": "a73782b92ef1a99f1997238b1a3f067b120532afd296ca6cea0a6bdea5e7d7e9"
+   },
+   "ms": 21.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2661,
+    "output_tokens": 974,
+    "reasoning_tokens_in_output": 538,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "d0b70b331",
+     "name": "run_python",
+     "args": {
+      "code": "# P's factories as of 2024-09-26\nq = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name site_name, r.duns reg_duns, r.name reg_name, r.masked, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id='60793-702' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# same drug products\nq2 = \"\"\"\nSELECT DISTINCT p2.id, p2.name, p2.labeler_id\nFROM product p1 JOIN product p2 ON p1.drug_id=p2.drug_id\nWHERE p1.id='60793-702' AND p2.id <> '60793-702'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# substitutes\nq3 = \"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PENICILLIN G BENZATHINE|INJ' OR drug_id_b='PENICILLIN G BENZATHINE|INJ'\n\"\"\"\nprint(duckdb.sql(q3).df())\n\n# event hit site details\nq4 = \"\"\"\nSELECT s.*, r.name reg_name, r.duns reg_duns, r.masked\nFROM event_hit eh JOIN site s ON eh.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE eh.event_id='helene-2024' AND eh.from_date <= '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# P's factories as of 2024-09-26\nq = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name site_name, r.duns reg_duns, r.name reg_name, r.masked, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id='60793-702' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# same drug products\nq2 = \"\"\"\nSELECT DISTINCT p2.id, p2.name, p2.labeler_id\nFROM product p1 JOIN product p2 ON p1.drug_id=p2.drug_id\nWHERE p1.id='60793-702' AND p2.id <> '60793-702'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# substitutes\nq3 = \"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PENICILLIN G BENZATHINE|INJ' OR drug_id_b='PENICILLIN G BENZATHINE|INJ'\n\"\"\"\nprint(duckdb.sql(q3).df())\n\n# event hit site details\nq4 = \"\"\"\nSELECT s.*, r.name reg_name, r.duns reg_duns, r.masked\nFROM event_hit eh JOIN site s ON eh.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE eh.event_id='helene-2024' AND eh.from_date <= '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# P's factories as of 2024-09-26\nq = \"\"\"\nSELECT m.setid, m.version, m.from_date, m.to_date, s.duns, s.name site_name, r.duns reg_duns, r.name reg_name, r.masked, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE m.product_id='60793-702' AND m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q).df())\n\n# same drug products\nq2 = \"\"\"\nSELECT DISTINCT p2.id, p2.name, p2.labeler_id\nFROM product p1 JOIN product p2 ON p1.drug_id=p2.drug_id\nWHERE p1.id='60793-702' AND p2.id <> '60793-702'\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# substitutes\nq3 = \"\"\"\nSELECT * FROM substitute\nWHERE drug_id_a='PENICILLIN G BENZATHINE|INJ' OR drug_id_b='PENICILLIN G BENZATHINE|INJ'\n\"\"\"\nprint(duckdb.sql(q3).df())\n\n# event hit site details\nq4 = \"\"\"\nSELECT s.*, r.name reg_name, r.duns reg_duns, r.masked\nFROM event_hit eh JOIN site s ON eh.site_id=s.id LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE eh.event_id='helene-2024' AND eh.from_date <= '2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+    },
+    "rows": [
+     "                                  setid  version   from_date     to_date       duns                 site_name   reg_duns                                                reg_name  masked                                   ops\n0  012d46f1-d0a0-4676-a879-cd320297ab16       34  2024-07-15  2026-07-24  962691478  King Pharmaceuticals LLC  113008515  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.   False  [analysis, label, manufacture, pack]\n           id          name  labeler_id\n0   60793-700  BICILLIN L-A  L134489525\n1   60793-701  BICILLIN L-A  L134489525\n2   84383-110    Lentocilin  L449132927\n3  50090-1016  BICILLIN L-A  L830016429\n                        drug_id_a                    drug_id_b basis   atc4\n0                    AMIKACIN|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n1                  AMPICILLIN|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n2                AZITHROMYCIN|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n3                  CEFUROXIME|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n4             CHLORAMPHENICOL|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n5   ERYTHROMYCIN LACTOBIONATE|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n6                  GENTAMICIN|INJ  PENICILLIN G BENZATHINE|INJ  ATC4  S01AA\n7     PENICILLIN G BENZATHINE|INJ             PENICILLIN G|INJ  ATC4  J01CE\n8     PENICILLIN G BENZATHINE|INJ              POLYMYXIN B|INJ  ATC4  S01AA\n9     PENICILLIN G BENZATHINE|INJ               TOBRAMYCIN|INJ  ATC4  S01AA\n10    PENICILLIN G BENZATHINE|INJ               VANCOMYCIN|INJ  ATC4  S01AA\n           id       duns                           name country registrant_id                       reg_name   reg_duns  masked\n0  S059140764  059140764  Baxter Healthcare Corporation     USA    R005083209  Baxter Healthcare Corporation  005083209   False\n"
+    ],
+    "rows_sha256": "415840c8d716af33f835000f94c6dd20479890fdf7efc9b51464f7ce382dd1e8"
+   },
+   "ms": 63.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4367,
+    "output_tokens": 856,
+    "reasoning_tokens_in_output": 601,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.84,
+   "calls": [
+    {
+     "id": "8285fd58b",
+     "name": "run_python",
+     "args": {
+      "code": "# Check same-drug candidates: factories on 2024-09-26\nq = \"\"\"\nWITH cand AS (\n  SELECT p.id, p.name, p.labeler_id\n  FROM product p\n  WHERE p.drug_id='PENICILLIN G BENZATHINE|INJ' AND p.id <> '60793-702'\n)\nSELECT c.id cand_ndc, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name\nFROM cand c\nLEFT JOIN made_at m ON m.product_id=c.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nORDER BY cand_ndc\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Check same-drug candidates: factories on 2024-09-26\nq = \"\"\"\nWITH cand AS (\n  SELECT p.id, p.name, p.labeler_id\n  FROM product p\n  WHERE p.drug_id='PENICILLIN G BENZATHINE|INJ' AND p.id <> '60793-702'\n)\nSELECT c.id cand_ndc, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name\nFROM cand c\nLEFT JOIN made_at m ON m.product_id=c.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nORDER BY cand_ndc\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Check same-drug candidates: factories on 2024-09-26\nq = \"\"\"\nWITH cand AS (\n  SELECT p.id, p.name, p.labeler_id\n  FROM product p\n  WHERE p.drug_id='PENICILLIN G BENZATHINE|INJ' AND p.id <> '60793-702'\n)\nSELECT c.id cand_ndc, c.name, m.setid, m.version, m.from_date, m.to_date,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name\nFROM cand c\nLEFT JOIN made_at m ON m.product_id=c.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nORDER BY cand_ndc\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "     cand_ndc          name                                 setid  version   from_date     to_date  site_duns                 site_name   reg_duns                                                reg_name\n0  50090-1016  BICILLIN L-A                                   NaN     <NA>         NaN         NaN        NaN                       NaN        NaN                                                     NaN\n1   60793-700  BICILLIN L-A  012d46f1-d0a0-4676-a879-cd320297ab16       34  2024-07-15  2026-07-24  962691478  King Pharmaceuticals LLC  113008515  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.\n2   60793-701  BICILLIN L-A  012d46f1-d0a0-4676-a879-cd320297ab16       34  2024-07-15  2026-07-24  962691478  King Pharmaceuticals LLC  113008515  Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.\n3   84383-110    Lentocilin                                   NaN     <NA>         NaN         NaN        NaN                       NaN        NaN                                                     NaN\n"
+    ],
+    "rows_sha256": "a72182f2a883fdd5acf8a2b1afe89b608017be58694275308150d27cdc51aa44"
+   },
+   "ms": 21.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5299,
+    "output_tokens": 1049,
+    "reasoning_tokens_in_output": 654,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 11.97,
+   "calls": [
+    {
+     "id": "266589008",
+     "name": "run_python",
+     "args": {
+      "code": "# Substitute-neighbor drugs\nneigh = ['AMIKACIN|INJ','AMPICILLIN|INJ','AZITHROMYCIN|INJ','CEFUROXIME|INJ','CHLORAMPHENICOL|INJ',\n         'ERYTHROMYCIN LACTOBIONATE|INJ','GENTAMICIN|INJ','PENICILLIN G|INJ','POLYMYXIN B|INJ',\n         'TOBRAMYCIN|INJ','VANCOMYCIN|INJ']\n\nq = f\"\"\"\nSELECT p.id cand_ndc, p.name, p.drug_id, l.name labeler,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name,\n       m.from_date, m.to_date, m.version\nFROM product p\nJOIN labeler l ON p.labeler_id=l.id\nLEFT JOIN made_at m ON m.product_id=p.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE p.drug_id IN ({','.join(\"'%s'\"%d for d in neigh)})\nORDER BY p.drug_id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_csv('/tmp/neigh.csv', index=False)\nprint(len(df))\nprint(df[['cand_ndc','name','drug_id','labeler','site_duns','site_name','reg_duns','from_date','to_date']].to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "# Substitute-neighbor drugs\nneigh = ['AMIKACIN|INJ','AMPICILLIN|INJ','AZITHROMYCIN|INJ','CEFUROXIME|INJ','CHLORAMPHENICOL|INJ',\n         'ERYTHROMYCIN LACTOBIONATE|INJ','GENTAMICIN|INJ','PENICILLIN G|INJ','POLYMYXIN B|INJ',\n         'TOBRAMYCIN|INJ','VANCOMYCIN|INJ']\n\nq = f\"\"\"\nSELECT p.id cand_ndc, p.name, p.drug_id, l.name labeler,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name,\n       m.from_date, m.to_date, m.version\nFROM product p\nJOIN labeler l ON p.labeler_id=l.id\nLEFT JOIN made_at m ON m.product_id=p.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE p.drug_id IN ({','.join(\"'%s'\"%d for d in neigh)})\nORDER BY p.drug_id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_csv('/tmp/neigh.csv', index=False)\nprint(len(df))\nprint(df[['cand_ndc','name','drug_id','labeler','site_duns','site_name','reg_duns','from_date','to_date']].to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "# Substitute-neighbor drugs\nneigh = ['AMIKACIN|INJ','AMPICILLIN|INJ','AZITHROMYCIN|INJ','CEFUROXIME|INJ','CHLORAMPHENICOL|INJ',\n         'ERYTHROMYCIN LACTOBIONATE|INJ','GENTAMICIN|INJ','PENICILLIN G|INJ','POLYMYXIN B|INJ',\n         'TOBRAMYCIN|INJ','VANCOMYCIN|INJ']\n\nq = f\"\"\"\nSELECT p.id cand_ndc, p.name, p.drug_id, l.name labeler,\n       s.duns site_duns, s.name site_name, r.duns reg_duns, r.name reg_name,\n       m.from_date, m.to_date, m.version\nFROM product p\nJOIN labeler l ON p.labeler_id=l.id\nLEFT JOIN made_at m ON m.product_id=p.id AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\nLEFT JOIN site s ON m.site_id=s.id\nLEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE p.drug_id IN ({','.join(\"'%s'\"%d for d in neigh)})\nORDER BY p.drug_id, p.id\n\"\"\"\ndf = duckdb.sql(q).df()\ndf.to_csv('/tmp/neigh.csv', index=False)\nprint(len(df))\nprint(df[['cand_ndc','name','drug_id','labeler','site_duns','site_name','reg_duns','from_date','to_date']].to_string())"
+    },
+    "rows": [
+     "327\n       cand_ndc                                   name                        drug_id                                                        labeler  site_duns                                                   site_name   reg_duns   from_date     to_date\n0     0641-6166                       Amikacin Sulfate                   AMIKACIN|INJ                                 Hikma Pharmaceuticals USA Inc.  946499746                              Hikma Pharmaceuticals USA Inc.  946499746  2024-04-10  9999-12-31\n1     0641-6167                       Amikacin Sulfate                   AMIKACIN|INJ                                 Hikma Pharmaceuticals USA Inc.  946499746                              Hikma Pharmaceuticals USA Inc.  946499746  2024-04-10  9999-12-31\n2     23155-290                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.  675467924                              Emcure Pharmaceuticals Limited  916921919  2024-06-19  2025-06-25\n3     23155-785                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.  675467924                              Emcure Pharmaceuticals Limited  916921919  2023-03-27  2025-06-23\n4     23155-786                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.  675467924                              Emcure Pharmaceuticals Limited  916921919  2023-03-27  2025-06-23\n5     25021-173                       amikacin sulfate                   AMIKACIN|INJ                                         Sagent Pharmaceuticals        NaN                                                         NaN        NaN         NaN         NaN\n6     63323-815                       Amikacin Sulfate                   AMIKACIN|INJ                                        Fresenius Kabi USA, LLC  303448575                                 Fresenius Kabi Austria GmbH  303448575  2023-07-07  9999-12-31\n7    67184-0569                       Amikacin Sulfate                   AMIKACIN|INJ                                  Qilu Pharmaceutical Co., Ltd.  544532200  Qilu Pharmaceutical Co., Ltd. (Biological Industrial Park)  653878256  2024-03-26  2025-12-11\n8    67184-0570                       Amikacin Sulfate                   AMIKACIN|INJ                                  Qilu Pharmaceutical Co., Ltd.  544532200  Qilu Pharmaceutical Co., Ltd. (Biological Industrial Park)  653878256  2024-03-26  2025-12-11\n9    83301-0022                       Amikacin Sulfate                   AMIKACIN|INJ                                     Mullan Pharmaceutical Inc.        NaN                                                         NaN        NaN         NaN         NaN\n10   83301-0023                       Amikacin Sulfate                   AMIKACIN|INJ                                     Mullan Pharmaceutical Inc.        NaN                                                         NaN        NaN         NaN         NaN\n11    0404-9760                             AMPICILLIN                 AMPICILLIN|INJ                                             Henry Schein, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n12    0404-9818                             AMPICILLIN                 AMPICILLIN|INJ                                             Henry Schein, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n13    0781-3400                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n14    0781-3402                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n15    0781-3404                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n16    0781-3407                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n17    0781-3408                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n18    0781-3409                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n19    0781-3412                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n20    0781-3413                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n21    0781-9242                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n22    0781-9250                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n23    0781-9261                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n24    0781-9273                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n25    0781-9401                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n26    0781-9402                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n27    0781-9404                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n28    0781-9407                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n29    0781-9408                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n30    0781-9409                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n31    0781-9412                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n32    0781-9413                             Ampicillin                 AMPICILLIN|INJ                                                     Sandoz Inc        NaN                                                         NaN        NaN         NaN         NaN\n33    25021-136                             ampicillin                 AMPICILLIN|INJ                                         Sagent Pharmaceuticals        NaN                                                         NaN        NaN         NaN         NaN\n34    25021-137                             ampicillin                 AMPICILLIN|INJ                                         Sagent Pharmaceuticals        NaN                                                         NaN        NaN         NaN         NaN\n35    25021-197                      Ampicillin Sodium                 AMPICILLIN|INJ                                         Sagent Pharmaceuticals        NaN                                                         NaN        NaN         NaN         NaN\n36    44567-100                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n37    44567-101                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n38    44567-102                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n39    44567-103                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n40    44567-104                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n41    44567-105                             Ampicillin                 AMPICILLIN|INJ                                          WG Critical Care, LLC        NaN                                                         NaN        NaN         NaN         NaN\n42   51662-1560                             AMPICILLIN                 AMPICILLIN|INJ                         HF Acquisition Co LLC, DBA HealthFirst        NaN                                                         NaN        NaN         NaN         NaN\n43   51662-1595                             AMPICILLIN                 AMPICILLIN|INJ                         HF Acquisition Co LLC, DBA HealthFirst        NaN                                                         NaN        NaN         NaN         NaN\n44    55150-111                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  918917683                                    Aurobindo Pharma Limited  650082092  2024-02-08  2025-08-22\n45    55150-111                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  650921856                                   EUGIA SEZ PRIVATE LIMITED  650804896  2024-02-08  2025-08-22\n46    55150-112                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  650921856                                   EUGIA SEZ PRIVATE LIMITED  650804896  2024-02-08  2025-08-22\n47    55150-112                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  918917683                                    Aurobindo Pharma Limited  650082092  2024-02-08  2025-08-22\n48    55150-113                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  650921856                                   EUGIA SEZ PRIVATE LIMITED  650804896  2024-02-08  2025-08-22\n49    55150-113                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  918917683                                    Aurobindo Pharma Limited  650082092  2024-02-08  2025-08-22\n50    55150-114                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  650921856                                   EUGIA SEZ PRIVATE LIMITED  650804896  2024-02-08  2025-08-22\n51    55150-114                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  918917683                                    Aurobindo Pharma Limited  650082092  2024-02-08  2025-08-22\n52    55150-115                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  918917683                                    Aurobindo Pharma Limited  650082092  2024-02-05  2025-08-22\n53    55150-115                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC  650921856                                   EUGIA SEZ PRIVATE LIMITED  650804896  2024-02-05  2025-08-22\n54    65219-014                             Ampicillin                 AMPICILLIN|INJ                                        Fresenius Kabi USA, LLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2022-10-27  9999-12-31\n55    65219-016                             Ampicillin                 AMPICILLIN|INJ                                        Fresenius Kabi USA, LLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2022-10-27  9999-12-31\n56    65219-018                             Ampicillin                 AMPICILLIN|INJ                                        Fresenius Kabi USA, LLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2022-10-27  9999-12-31\n57    65219-020                             Ampicillin                 AMPICILLIN|INJ                                        Fresenius Kabi USA, LLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2022-10-27  9999-12-31\n58   71872-7086                             Ampicillin                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n59   71872-7139                             Ampicillin                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n60   71872-7240                             Ampicillin                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n61   71872-7249                             Ampicillin                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n62   71872-7332                             Ampicillin                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n63   71872-7342                      Ampicillin sodium                 AMPICILLIN|INJ                              Medical Purchasing Solutions, LLC        NaN                                                         NaN        NaN         NaN         NaN\n64    72485-421                             Ampicillin                 AMPICILLIN|INJ                                     Armas Pharmaceuticals Inc.  650391548  Onesource Specialty Private Limited - Beta Lactam Division  867530307  2023-11-13  2025-12-11\n65    72485-422                      Ampicillin sodium                 AMPICILLIN|INJ                                     Armas Pharmaceuticals Inc.  650391548  Onesource Specialty Private Limited - Beta Lactam Division  867530307  2023-11-13  2025-12-11\n66    72485-423                             Ampicillin                 AMPICILLIN|INJ                                     Armas Pharmaceuticals Inc.        NaN                                                         NaN        NaN         NaN         NaN\n67    72572-016                             AMPICILLIN                 AMPICILLIN|INJ                                                   Civica, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n68    72572-017                             AMPICILLIN                 AMPICILLIN|INJ                                                   Civica, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n69    72572-093                      Ampicillin sodium                 AMPICILLIN|INJ                                                   Civica, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n70    72572-094                      Ampicillin sodium                 AMPICILLIN|INJ                                                   Civica, Inc.        NaN                                                         NaN        NaN         NaN         NaN\n71    72603-221                             Ampicillin                 AMPICILLIN|INJ                                                NorthStar RxLLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2024-03-01  2026-11-09\n72    72603-363                             Ampicillin                 AMPICILLIN|INJ                                                NorthStar RxLLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2024-03-01  2026-11-09\n73    72603-454                             Ampicillin                 AMPICILLIN|INJ                                                NorthStar RxLLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2024-03-01  2026-11-09\n74    72603-578                             Ampicillin                 AMPICILLIN|INJ                                                NorthStar RxLLC  432432581         Istituto Biochimico Italiano Giovanni Lorenzini SpA  432432581  2024-03-01  2026-08-12\n75    83270-311                             Ampicillin                 AMPICILLIN|INJ                             ONESOURCE SPECIALTY PHARMA LIMITED        NaN                                                         NaN        NaN         NaN         NaN\n76    83270-312                             Ampicillin                 AMPICILLIN|INJ                             ONESOURCE SPECIALTY PHARMA LIMITED        NaN                                                         NaN        NaN         NaN         NaN\n77    83270-313                             Ampicillin                 AMPICILLIN|INJ                     \n...[output cut at 20000 characters]"
+    ],
+    "rows_sha256": "4d4bc90976fb658d05e39cf5c846b3328c3b6ee7d0ce55e35bca618995498bcf"
+   },
+   "ms": 51.8,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 7165,
+    "output_tokens": 741,
+    "reasoning_tokens_in_output": 346,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.82,
+   "calls": [
+    {
+     "id": "3ae571564",
+     "name": "run_python",
+     "args": {
+      "code": "excl_sites = {'962691478', '059140764'}\nexcl_regs = {'113008515', '005083209'}\n\nd = pd.read_csv('/tmp/neigh.csv', dtype=str).fillna({'site_duns':'','reg_duns':''})\n# any factory rows?\nany_f = d['site_duns'].str.len()>0\n\n# A candidate is independent if:\n#  - has at least one factory on the date\n#  - none of its factories in excl_sites and none reg in excl_regs\nfact = d[any_f]\nfact_by_cand = fact.groupby('cand_ndc').agg(\n    factories=('site_duns', lambda s: list(s)),\n    regs=('reg_duns', lambda s: list(s)),\n    name=('name','first'), drug_id=('drug_id','first'), labeler=('labeler','first')\n).reset_index()\nfact_by_cand = fact_by_cand.assign(\n    has_excl_site=lambda x: x.factories.apply(lambda L: any(s in excl_sites for s in L)),\n    has_excl_reg=lambda x: x.regs.apply(lambda L: any(s in excl_regs for s in L)),\n)\nprint(\"candidates with factories (neighbors):\")\nprint(fact_by_cand.to_string())\nok = fact_by_cand[~fact_by_cand.has_excl_site & ~fact_by_cand.has_excl_reg]\nprint(\"\\nINDEPENDENT:\", len(ok))\nprint(ok[['cand_ndc','name','drug_id','labeler','factories','regs']].to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 4,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "excl_sites = {'962691478', '059140764'}\nexcl_regs = {'113008515', '005083209'}\n\nd = pd.read_csv('/tmp/neigh.csv', dtype=str).fillna({'site_duns':'','reg_duns':''})\n# any factory rows?\nany_f = d['site_duns'].str.len()>0\n\n# A candidate is independent if:\n#  - has at least one factory on the date\n#  - none of its factories in excl_sites and none reg in excl_regs\nfact = d[any_f]\nfact_by_cand = fact.groupby('cand_ndc').agg(\n    factories=('site_duns', lambda s: list(s)),\n    regs=('reg_duns', lambda s: list(s)),\n    name=('name','first'), drug_id=('drug_id','first'), labeler=('labeler','first')\n).reset_index()\nfact_by_cand = fact_by_cand.assign(\n    has_excl_site=lambda x: x.factories.apply(lambda L: any(s in excl_sites for s in L)),\n    has_excl_reg=lambda x: x.regs.apply(lambda L: any(s in excl_regs for s in L)),\n)\nprint(\"candidates with factories (neighbors):\")\nprint(fact_by_cand.to_string())\nok = fact_by_cand[~fact_by_cand.has_excl_site & ~fact_by_cand.has_excl_reg]\nprint(\"\\nINDEPENDENT:\", len(ok))\nprint(ok[['cand_ndc','name','drug_id','labeler','factories','regs']].to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "excl_sites = {'962691478', '059140764'}\nexcl_regs = {'113008515', '005083209'}\n\nd = pd.read_csv('/tmp/neigh.csv', dtype=str).fillna({'site_duns':'','reg_duns':''})\n# any factory rows?\nany_f = d['site_duns'].str.len()>0\n\n# A candidate is independent if:\n#  - has at least one factory on the date\n#  - none of its factories in excl_sites and none reg in excl_regs\nfact = d[any_f]\nfact_by_cand = fact.groupby('cand_ndc').agg(\n    factories=('site_duns', lambda s: list(s)),\n    regs=('reg_duns', lambda s: list(s)),\n    name=('name','first'), drug_id=('drug_id','first'), labeler=('labeler','first')\n).reset_index()\nfact_by_cand = fact_by_cand.assign(\n    has_excl_site=lambda x: x.factories.apply(lambda L: any(s in excl_sites for s in L)),\n    has_excl_reg=lambda x: x.regs.apply(lambda L: any(s in excl_regs for s in L)),\n)\nprint(\"candidates with factories (neighbors):\")\nprint(fact_by_cand.to_string())\nok = fact_by_cand[~fact_by_cand.has_excl_site & ~fact_by_cand.has_excl_reg]\nprint(\"\\nINDEPENDENT:\", len(ok))\nprint(ok[['cand_ndc','name','drug_id','labeler','factories','regs']].to_string())"
+    },
+    "rows": [
+     "candidates with factories (neighbors):\n       cand_ndc                                                                                 factories                                                                                      regs                                   name                        drug_id                                                        labeler  has_excl_site  has_excl_reg\n0     0069-0400                                                                    [618054084, 896293920]                                                                    [113480771, 039976196]                              Zithromax               AZITHROMYCIN|INJ                             Pfizer Laboratories Div Pfizer Inc          False         False\n1     0069-3150                                                                               [618054084]                                                                               [113480771]                              Zithromax               AZITHROMYCIN|INJ                             Pfizer Laboratories Div Pfizer Inc          False         False\n2     0143-9161                                                                               [544416542]                                                                               [544416542]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n3     0143-9162                                                                               [544416542]                                                                               [544416542]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n4     0143-9163                                                                               [544416542]                                                                               [544416542]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n5     0143-9164                                                                               [544416542]                                                                               [544416542]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n6     0143-9567                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n7     0143-9568                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n8     0143-9569                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n9     0143-9976                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n10    0143-9977                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n11    0143-9979                                                                               [452742943]                                                                               [452742943]                             Cefuroxime                 CEFUROXIME|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n12    0338-0122                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n13    0338-0124                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n14    0338-0503                                                                               [189326168]                                                                               [005083209]  Gentamicin Sulfate in Sodium Chloride                 GENTAMICIN|INJ                                  Baxter Healthcare Corporation          False          True\n15    0338-0505                                                                               [189326168]                                                                               [005083209]  Gentamicin Sulfate in Sodium Chloride                 GENTAMICIN|INJ                                  Baxter Healthcare Corporation          False          True\n16    0338-0507                                                                               [189326168]                                                                               [005083209]  Gentamicin Sulfate in Sodium Chloride                 GENTAMICIN|INJ                                  Baxter Healthcare Corporation          False          True\n17    0338-0509                                                                               [189326168]                                                                               [005083209]  Gentamicin Sulfate in Sodium Chloride                 GENTAMICIN|INJ                                  Baxter Healthcare Corporation          False          True\n18    0338-0511                                                                               [189326168]                                                                               [005083209]  Gentamicin Sulfate in Sodium Chloride                 GENTAMICIN|INJ                                  Baxter Healthcare Corporation          False          True\n19    0338-1023                                                                               [194684502]                                                                               [005083209]                 PENICILLIN G POTASSIUM               PENICILLIN G|INJ                                  Baxter Healthcare Corporation          False          True\n20    0338-1025                                                                               [194684502]                                                                               [005083209]                 PENICILLIN G POTASSIUM               PENICILLIN G|INJ                                  Baxter Healthcare Corporation          False          True\n21    0338-3551                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n22    0338-3552                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n23    0338-3580                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n24    0338-3581                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n25    0338-3582                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n26    0338-3583                                                                               [194684502]                                                                               [005083209]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                  Baxter Healthcare Corporation          False          True\n27    0409-1207                                                                               [093132819]                                                                               [141588017]                     Gentamicin Sulfate                 GENTAMICIN|INJ                                                  Hospira, Inc.          False         False\n28    0409-1319                                                                               [030606222]                                                                               [141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n29    0409-3515                                                                               [030606222]                                                                               [141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n30    0409-3578                                                                               [093132819]                                                                               [141588017]                             TOBRAMYCIN                 TOBRAMYCIN|INJ                                                  Hospira, Inc.          False         False\n31    0409-4332                                                                               [030606222]                                                                               [141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n32    0409-6482                                                                               [030606222]                                                                               [141588017]                Erythrocin Lactobionate  ERYTHROMYCIN LACTOBIONATE|INJ                                                  Hospira, Inc.          False         False\n33    0409-6509                                                                    [030606222, 030606222]                                                                    [141588017, 141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n34    0409-6531                                                                               [030606222]                                                                               [141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n35    0409-6533                                                                    [030606222, 030606222]                                                                    [141588017, 141588017]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                  Hospira, Inc.          False         False\n36    0641-6166                                                                               [946499746]                                                                               [946499746]                       Amikacin Sulfate                   AMIKACIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n37    0641-6167                                                                               [946499746]                                                                               [946499746]                       Amikacin Sulfate                   AMIKACIN|INJ                                 Hikma Pharmaceuticals USA Inc.          False         False\n38    23155-290                                                                               [675467924]                                                                               [916921919]                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.          False         False\n39    23155-785                                                                               [675467924]                                                                               [916921919]                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.          False         False\n40    23155-786                                                                               [675467924]                                                                               [916921919]                       Amikacin Sulfate                   AMIKACIN|INJ  Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.          False         False\n41    31722-210                                                                               [872341023]                                                                               [872341023]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                   Camber Pharmaceuticals, Inc.          False         False\n42    31722-211                                                                               [872341023]                                                                               [872341023]               VANCOMYCIN HYDROCHLORIDE                 VANCOMYCIN|INJ                                   Camber Pharmaceuticals, Inc.          False         False\n43    55150-111                                                                    [918917683, 650921856]                                                                    [650082092, 650804896]                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC          False         False\n44    55150-112                                                                    [650921856, 918917683]                                                                    [650804896, 650082092]                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC          False         False\n45    55150-113                                                                    [650921856, 918917683]                                                                    [650804896, 650082092]                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC          False         False\n46    55150-114                                                                    [650921856, 918917683]                                                                    [650804896, 650082092]                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC          False         False\n47    55150-115                                                                    [918917683, 650921856]                                                                    [650082092, 650804896]                             Ampicillin                 AMPICILLIN|INJ                                                   Eugia US LLC          False         False\n48    55150-174                                                                               [650498244]                                                                               [650804896]                           Azithromycin               AZITHROMYCIN|INJ                                                   Eugia US LLC          False         False\n49    55150-203                                                                               [650498244]                                                                               [650804896]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                   Eugia US LLC          False         False\n50    55150-204                                                                               [650498244]                                                                               [650804896]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                   Eugia US LLC          False         False\n51    55150-205                                                                               [650498244]                                                                               [650804896]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                   Eugia US LLC          False         False\n52    55150-206                                                                               [650498244]                                                                               [650804896]               Vancomycin Hydrochloride                 VANCOMYCIN|INJ                                                   Eugia US LLC          False         False\n53    55150-234                                                                               [650498244]                                                                               [650804896]                            Polymyxin B                POLYMYXIN B|INJ                                                   Eugia US LLC          False         False\n54    55150-401                                                                               [650498244]                                                                               [650804896]                             Gentamicin                 GENTAMICIN|INJ      \n...[output cut at 20000 characters]"
+    ],
+    "rows_sha256": "feb0f2b3a222e3d47826e70df6346facead698f3a91e471b68737d928fd75acf"
+   },
+   "ms": 49.7,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 5,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 8651,
+    "output_tokens": 642,
+    "reasoning_tokens_in_output": 543,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 162.01,
+   "calls": [
+    {
+     "id": "902ab0217",
+     "name": "run_python",
+     "args": {
+      "code": "pg = ok[ok.drug_id=='PENICILLIN G|INJ']\nprint(pg.to_string())\nprint()\n# also check which neighbor products overall have a factory\nby_drug = ok.groupby('drug_id').aggregation = None\nprint(ok.groupby('drug_id')['cand_ndc'].agg(list).to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 5,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "pg = ok[ok.drug_id=='PENICILLIN G|INJ']\nprint(pg.to_string())\nprint()\n# also check which neighbor products overall have a factory\nby_drug = ok.groupby('drug_id').aggregation = None\nprint(ok.groupby('drug_id')['cand_ndc'].agg(list).to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "pg = ok[ok.drug_id=='PENICILLIN G|INJ']\nprint(pg.to_string())\nprint()\n# also check which neighbor products overall have a factory\nby_drug = ok.groupby('drug_id').aggregation = None\nprint(ok.groupby('drug_id')['cand_ndc'].agg(list).to_string())"
+    },
+    "rows": [
+     "      cand_ndc    factories         regs                    name           drug_id          labeler  has_excl_site  has_excl_reg\n110  72603-210  [432432581]  [432432581]  Penicillin G Potassium  PENICILLIN G|INJ  NorthStar RxLLC          False         False\n112  72603-345  [432432581]  [432432581]  Penicillin G Potassium  PENICILLIN G|INJ  NorthStar RxLLC          False         False\n\ndrug_id\nAMIKACIN|INJ                     [0641-6166, 0641-6167, 23155-290, 23155-785, 23155-786, 63323-815, 67184-056...\nAMPICILLIN|INJ                   [55150-111, 55150-112, 55150-113, 55150-114, 55150-115, 65219-014, 65219-016...\nAZITHROMYCIN|INJ                   [0069-0400, 0069-3150, 55150-174, 63323-398, 68083-199, 70095-025, 70436-019]\nCEFUROXIME|INJ                                [0143-9567, 0143-9568, 0143-9569, 0143-9976, 0143-9977, 0143-9979]\nCHLORAMPHENICOL|INJ                                                                                  [63323-011]\nERYTHROMYCIN LACTOBIONATE|INJ                                                                        [0409-6482]\nGENTAMICIN|INJ                                [0409-1207, 55150-401, 55150-402, 55150-403, 63323-010, 63323-173]\nPENICILLIN G|INJ                                                                          [72603-210, 72603-345]\nPOLYMYXIN B|INJ                                                     [55150-234, 63323-321, 63323-367, 68083-174]\nTOBRAMYCIN|INJ                   [0409-3578, 55150-470, 63323-303, 63323-305, 63323-306, 68083-241, 68083-253...\nVANCOMYCIN|INJ                   [0143-9161, 0143-9162, 0143-9163, 0143-9164, 0409-1319, 0409-3515, 0409-4332...\n"
+    ],
+    "rows_sha256": "3cb56da71292aee78159bd25ad5618aa5e7c7a1e81fa0e0d1cb70a6a8f6b6d3c"
+   },
+   "ms": 37.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 6,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 9808,
+    "output_tokens": 913,
+    "reasoning_tokens_in_output": 645,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.02,
+   "calls": [
+    {
+     "id": "c8ada314f",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT c.cand_ndc, c.factories, c.regs, c.labeler,\n       p.generic, p.route, p.dosage_form, p.marketing_category,\n       s.duns site_duns, s.name site_name, r.name reg_name\nFROM product p\nJOIN site s ON s.duns='432432581'\nJOIN registrant r ON r.duns='432432581'\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\n# Also confirm only-1-step: substitute link basis/atc4 for these pairs\nprint(duckdb.sql(\"\"\"SELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a LIKE 'PENICILLIN%' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b LIKE 'PENICILLIN%' AND drug_id_a='PENICILLIN G|INJ')\"\"\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 6,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT c.cand_ndc, c.factories, c.regs, c.labeler,\n       p.generic, p.route, p.dosage_form, p.marketing_category,\n       s.duns site_duns, s.name site_name, r.name reg_name\nFROM product p\nJOIN site s ON s.duns='432432581'\nJOIN registrant r ON r.duns='432432581'\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\n# Also confirm only-1-step: substitute link basis/atc4 for these pairs\nprint(duckdb.sql(\"\"\"SELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a LIKE 'PENICILLIN%' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b LIKE 'PENICILLIN%' AND drug_id_a='PENICILLIN G|INJ')\"\"\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT c.cand_ndc, c.factories, c.regs, c.labeler,\n       p.generic, p.route, p.dosage_form, p.marketing_category,\n       s.duns site_duns, s.name site_name, r.name reg_name\nFROM product p\nJOIN site s ON s.duns='432432581'\nJOIN registrant r ON r.duns='432432581'\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\n# Also confirm only-1-step: substitute link basis/atc4 for these pairs\nprint(duckdb.sql(\"\"\"SELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a LIKE 'PENICILLIN%' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b LIKE 'PENICILLIN%' AND drug_id_a='PENICILLIN G|INJ')\"\"\").df())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_83cfp9pc/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    q = \"\"\"\n      ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_83cfp9pc/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 10, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.BinderException: Binder Error: Referenced table \"c\" not found!\nCandidate tables: \"p\"\n"
+   },
+   "ms": 185.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 7,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 10718,
+    "output_tokens": 438,
+    "reasoning_tokens_in_output": 25,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.76,
+   "calls": [
+    {
+     "id": "db1034f9a",
+     "name": "run_python",
+     "args": {
+      "code": "q = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT s.id, s.duns, s.name site_name, s.country, r.duns reg_duns, r.name reg_name\nFROM site s LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE s.duns='432432581'\n\"\"\"\nprint(duckdb.sql(q2).df())\nq3 = \"\"\"\nSELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a='PENICILLIN G BENZATHINE|INJ' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b='PENICILLIN G BENZATHINE|INJ' AND drug_id_a='PENICILLIN G|INJ')\n\"\"\"\nprint(duckdb.sql(q3).df())\nq4 = \"\"\"\nSELECT m.product_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('72603-210','72603-345') AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 7,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "q = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT s.id, s.duns, s.name site_name, s.country, r.duns reg_duns, r.name reg_name\nFROM site s LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE s.duns='432432581'\n\"\"\"\nprint(duckdb.sql(q2).df())\nq3 = \"\"\"\nSELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a='PENICILLIN G BENZATHINE|INJ' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b='PENICILLIN G BENZATHINE|INJ' AND drug_id_a='PENICILLIN G|INJ')\n\"\"\"\nprint(duckdb.sql(q3).df())\nq4 = \"\"\"\nSELECT m.product_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('72603-210','72603-345') AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "q = \"\"\"\nSELECT p.id, p.name, p.generic, p.route, p.dosage_form, p.marketing_category, l.name labeler\nFROM product p JOIN labeler l ON p.labeler_id=l.id\nWHERE p.id IN ('72603-210','72603-345')\n\"\"\"\nprint(duckdb.sql(q).df())\nq2 = \"\"\"\nSELECT s.id, s.duns, s.name site_name, s.country, r.duns reg_duns, r.name reg_name\nFROM site s LEFT JOIN registrant r ON s.registrant_id=r.id\nWHERE s.duns='432432581'\n\"\"\"\nprint(duckdb.sql(q2).df())\nq3 = \"\"\"\nSELECT drug_id_a, drug_id_b, basis, atc4 FROM substitute\nWHERE (drug_id_a='PENICILLIN G BENZATHINE|INJ' AND drug_id_b='PENICILLIN G|INJ')\n   OR (drug_id_b='PENICILLIN G BENZATHINE|INJ' AND drug_id_a='PENICILLIN G|INJ')\n\"\"\"\nprint(duckdb.sql(q3).df())\nq4 = \"\"\"\nSELECT m.product_id, s.duns, s.name, m.from_date, m.to_date, m.version, m.ops\nFROM made_at m JOIN site s ON m.site_id=s.id\nWHERE m.product_id IN ('72603-210','72603-345') AND m.from_date<='2024-09-26' AND m.to_date>'2024-09-26'\n\"\"\"\nprint(duckdb.sql(q4).df())"
+    },
+    "rows": [
+     "          id                    name                 generic                         route                      dosage_form marketing_category          labeler\n0  72603-210  Penicillin G Potassium  Penicillin G Potassium  [INTRAMUSCULAR, INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION               ANDA  NorthStar RxLLC\n1  72603-345  Penicillin G Potassium  Penicillin G Potassium                 [INTRAVENOUS]  INJECTION, POWDER, FOR SOLUTION               ANDA  NorthStar RxLLC\n           id       duns                                            site_name country   reg_duns                                         reg_name\n0  S432432581  432432581  Istituto Biochimico Italiano Giovanni Lorenzini SpA     ITA  432432581  Istituto Biochimico Italiano Giovanni Lorenzini\n                     drug_id_a         drug_id_b basis   atc4\n0  PENICILLIN G BENZATHINE|INJ  PENICILLIN G|INJ  ATC4  J01CE\n  product_id       duns                                                 name   from_date     to_date  version            ops\n0  72603-210  432432581  Istituto Biochimico Italiano Giovanni Lorenzini SpA  2024-07-01  2026-11-09        2  [manufacture]\n1  72603-345  432432581  Istituto Biochimico Italiano Giovanni Lorenzini SpA  2024-07-01  2026-11-09        2  [manufacture]\n"
+    ],
+    "rows_sha256": "eef12c15f87f1717b23840ed8f3a67b412ffbda8128b40c0c5f34b4460436be4"
+   },
+   "ms": 80.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 8,
+   "text": "\n\nAll evidence gathered. Let me verify the logic chain once more before submitting:\n\n**Product 60793-702** (BICILLIN L\u2011A, penicillin G benzathine): as of 2024-09-26 its label (v34, 2024-07-15\u21922026-07-24) names exactly one factory \u2014 King Pharmaceuticals LLC (DUNS 962691478), registrant Wyeth Pharmaceuticals LLC (DUNS 113008515).\n\n**Exclusion set** = P's factories + event-hit site (Baxter, DUNS 059140764) + their registrants (113008515, 005083209).\n\n**Same drug (PENICILLIN G BENZATHINE|INJ):** 60793-700/60793-701 name only P's own factory; 84383-110 and 50090-1016 have no factory named \u2192 None qualifies.\n\n**One SUBSTITUTE step away:** Penicillin G|INJ (ATC4 J01CE) \u2014 the closest penicillin link \u2014 has 72603-210 / 72603-345 (Penicillin G Potassium, NorthStar RxLLC), both of which list Istituto Biochimico Italiano Giovanni Lorenzini SpA (DUNS 432432581, IT; registrant DUNS 432432581) as their sole factory (v2, 2024-07-01\u21922026-11-09). That site is not P's factory, was not hit by Helene, and is not registered by any of the excluded registrants \u2192 independent. 72603-210 is the closest match since it is IM/IV, matching P's intramuscular route.\n\n",
+   "usage": {
+    "input_tokens": 12049,
+    "output_tokens": 1577,
+    "reasoning_tokens_in_output": 796,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 85.55,
+   "calls": [
+    {
+     "id": "44b8307b9",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Nearest independent source is 72603-210 (Penicillin G Potassium injection, NorthStar RxLLC): no same-drug (penicillin G benzathine) product offered a clean source (60793-700/701 share P's King Pharmaceuticals factory; Lentocilin and 50090-1016 name none), and this nearby penicillin G substitute's label names only factory 432432581 (Istituto Biochimico Italiano Giovanni Lorenzini SpA, Italy), which is not a factory of 60793-702, was not hit by Hurricane Helene, and is not registered by any excluded registrant.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "72603-210"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "72603-210",
+       "432432581",
+       "60793-702",
+       "962691478",
+       "059140764"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Nearest independent source is 72603-210 (Penicillin G Potassium injection, NorthStar RxLLC): no same-drug (penicillin G benzathine) product offered a clean source (60793-700/701 share P's King Pharmaceuticals factory; Lentocilin and 50090-1016 name none), and this nearby penicillin G substitute's label names only factory 432432581 (Istituto Biochimico Italiano Giovanni Lorenzini SpA, Italy), which is not a factory of 60793-702, was not hit by Hurricane Helene, and is not registered by any excluded registrant.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "72603-210"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "72603-210",
+   "432432581",
+   "60793-702",
+   "962691478",
+   "059140764"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 62657,
+  "output_tokens": 8210,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 8,
+ "tool_errors": 1,
+ "qid": "v2-N05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 282.48,
+ "backoff_wait_s": 121.0,
+ "cost_usd": 0.07426333,
+ "score": {
+  "qid": "v2-N05",
+  "pattern": "N_nearest_independent",
+  "cluster": "PENICILLIN G BENZATHINE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 5,
+  "tool_calls": 8,
+  "tool_errors": 1,
+  "input_tokens": 62657,
+  "output_tokens": 8210,
+  "cost_usd": 0.07426333,
+  "wall_s": 282.48
+ }
+}

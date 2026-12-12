@@ -1,0 +1,282 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 10019-956, 10019-955, 65219-135, 65219-133, 16714-857, 0781-3530, 68001-443, 14335-472, 25021-248, 10019-945, 83831-118, 42658-034, 83831-120, 83634-206, 65219-131, 10019-938, 10019-943, 83703-551, 10019-936, 42658-033. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 699507972 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:39:30+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2092,
+    "output_tokens": 550,
+    "reasoning_tokens_in_output": 322,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.57,
+   "calls": [
+    {
+     "id": "94b8c90ed",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT id, name, country, registrant_id, duns FROM site WHERE duns='699507972'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, p.name, m.from_date, m.to_date, m.version, m.setid\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id AND s.duns='699507972'\nWHERE m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# also check all NDC formats in product table samples\nprint(duckdb.sql(\"SELECT id FROM product LIMIT 10\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT id, name, country, registrant_id, duns FROM site WHERE duns='699507972'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, p.name, m.from_date, m.to_date, m.version, m.setid\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id AND s.duns='699507972'\nWHERE m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# also check all NDC formats in product table samples\nprint(duckdb.sql(\"SELECT id FROM product LIMIT 10\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT id, name, country, registrant_id, duns FROM site WHERE duns='699507972'\n\"\"\"\nprint(duckdb.sql(q).df())\n\nq2 = \"\"\"\nSELECT p.id, p.name, m.from_date, m.to_date, m.version, m.setid\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id AND s.duns='699507972'\nWHERE m.from_date <= '2024-09-26' AND m.to_date > '2024-09-26'\nORDER BY p.id\n\"\"\"\nprint(duckdb.sql(q2).df())\n\n# also check all NDC formats in product table samples\nprint(duckdb.sql(\"SELECT id FROM product LIMIT 10\").df())"
+    },
+    "rows": [
+     "           id                                                           name country registrant_id       duns\n0  S699507972  Jiangsu Hengrui Pharmaceuticals Co., Ltd. (Jinqiao Road Site)     CHN    R654147255  699507972\n          id              name   from_date     to_date  version                                 setid\n0  65219-131  Cyclophosphamide  2023-11-17  2024-10-22        1  31986d36-a1bf-4903-93a4-ce7386241ba1\n1  65219-133  Cyclophosphamide  2023-11-17  2024-10-22        1  31986d36-a1bf-4903-93a4-ce7386241ba1\n2  65219-135  Cyclophosphamide  2023-11-17  2024-10-22        1  31986d36-a1bf-4903-93a4-ce7386241ba1\n          id\n0  0002-0800\n1  0002-1200\n2  0002-1220\n3  0002-1436\n4  0002-1442\n5  0002-1445\n6  0002-2377\n7  0002-3115\n8  0002-3116\n9  0002-5137\n"
+    ],
+    "rows_sha256": "eea8079dcc469011855e1c9aa559441d9adeb0085a31d9018be8fec45b50200d"
+   },
+   "ms": 35.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe plant matches three candidates so far, but I need to check the buyer list for IDs that may be stored with leading zeros.\n\n",
+   "usage": {
+    "input_tokens": 3088,
+    "output_tokens": 695,
+    "reasoning_tokens_in_output": 392,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.69,
+   "calls": [
+    {
+     "id": "907551203",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nfor b in buyer:\n    r = duckdb.sql(\"SELECT id FROM product WHERE id = ?\", [b]).df()\n    print(b, 'EXACT:', r['id'].tolist())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nfor b in buyer:\n    r = duckdb.sql(\"SELECT id FROM product WHERE id = ?\", [b]).df()\n    print(b, 'EXACT:', r['id'].tolist())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nfor b in buyer:\n    r = duckdb.sql(\"SELECT id FROM product WHERE id = ?\", [b]).df()\n    print(b, 'EXACT:', r['id'].tolist())"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_81s0a3k9/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_81s0a3k9/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 4, in <module>\nTypeError: module_sql() takes 1 positional argument but 2 were given\n"
+   },
+   "ms": 2.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3972,
+    "output_tokens": 425,
+    "reasoning_tokens_in_output": 49,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.58,
+   "calls": [
+    {
+     "id": "4bd632771",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nids = duckdb.sql(\"SELECT id FROM product\").df()['id'].tolist()\nidset = set(ids)\nfor b in buyer:\n    print(b, 'EXACT' if b in idset else 'MISSING')\n# check leading-zero-padded variants for missing\nmissing = [b for b in buyer if b not in idset]\nfor b in missing:\n    parts = b.split('-')\n    cand = [f\"{parts[0].zfill(5)}-{parts[1]}\"]\n    for c in cand:\n        print('  try', c, 'EXACT' if c in idset else 'MISSING')"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nids = duckdb.sql(\"SELECT id FROM product\").df()['id'].tolist()\nidset = set(ids)\nfor b in buyer:\n    print(b, 'EXACT' if b in idset else 'MISSING')\n# check leading-zero-padded variants for missing\nmissing = [b for b in buyer if b not in idset]\nfor b in missing:\n    parts = b.split('-')\n    cand = [f\"{parts[0].zfill(5)}-{parts[1]}\"]\n    for c in cand:\n        print('  try', c, 'EXACT' if c in idset else 'MISSING')"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\nids = duckdb.sql(\"SELECT id FROM product\").df()['id'].tolist()\nidset = set(ids)\nfor b in buyer:\n    print(b, 'EXACT' if b in idset else 'MISSING')\n# check leading-zero-padded variants for missing\nmissing = [b for b in buyer if b not in idset]\nfor b in missing:\n    parts = b.split('-')\n    cand = [f\"{parts[0].zfill(5)}-{parts[1]}\"]\n    for c in cand:\n        print('  try', c, 'EXACT' if c in idset else 'MISSING')"
+    },
+    "rows": [
+     "10019-956 EXACT\n10019-955 EXACT\n65219-135 EXACT\n65219-133 EXACT\n16714-857 EXACT\n0781-3530 EXACT\n68001-443 EXACT\n14335-472 EXACT\n25021-248 EXACT\n10019-945 EXACT\n83831-118 EXACT\n42658-034 EXACT\n83831-120 EXACT\n83634-206 EXACT\n65219-131 EXACT\n10019-938 EXACT\n10019-943 EXACT\n83703-551 EXACT\n10019-936 EXACT\n42658-033 EXACT\n"
+    ],
+    "rows_sha256": "2c0d5ff5a5adcd59782bdd1ee42a66967c86029248435eaaf3b1b0b0094e562b"
+   },
+   "ms": 13.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nAll 20 products exist. The main query already found exactly those matching the date. Let me cross-check against the full buyer list directly.\n\n",
+   "usage": {
+    "input_tokens": 5044,
+    "output_tokens": 675,
+    "reasoning_tokens_in_output": 302,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 10.84,
+   "calls": [
+    {
+     "id": "f18d19301",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\n# all made_at links for these products to ANY site (for context) that touch the DUNS site, any dates\nq = f\"\"\"\nSELECT p.id, s.duns, m.from_date, m.to_date, m.ops, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ({', '.join(repr(b) for b in buyer)})\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 3,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\n# all made_at links for these products to ANY site (for context) that touch the DUNS site, any dates\nq = f\"\"\"\nSELECT p.id, s.duns, m.from_date, m.to_date, m.ops, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ({', '.join(repr(b) for b in buyer)})\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nbuyer = ['10019-956','10019-955','65219-135','65219-133','16714-857','0781-3530','68001-443','14335-472','25021-248','10019-945','83831-118','42658-034','83831-120','83634-206','65219-131','10019-938','10019-943','83703-551','10019-936','42658-033']\n# all made_at links for these products to ANY site (for context) that touch the DUNS site, any dates\nq = f\"\"\"\nSELECT p.id, s.duns, m.from_date, m.to_date, m.ops, m.version\nFROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE p.id IN ({', '.join(repr(b) for b in buyer)})\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "           id       duns   from_date     to_date                                                               ops  version\n0   10019-936  344276063  2023-02-09  2024-09-06  [analysis, api manufacture, label, manufacture, pack, sterilize]       10\n1   10019-938  344276063  2023-02-09  2024-11-21  [analysis, api manufacture, label, manufacture, pack, sterilize]       12\n2   10019-943  344276063  2023-02-09  2024-11-21  [analysis, api manufacture, label, manufacture, pack, sterilize]       11\n3   10019-945  344276063  2023-02-09  2024-11-21  [analysis, api manufacture, label, manufacture, pack, sterilize]       11\n4   10019-955  344276063  2023-02-08  2024-08-15  [analysis, api manufacture, label, manufacture, pack, sterilize]       13\n5   10019-956  344276063  2023-02-08  2024-08-15  [analysis, api manufacture, label, manufacture, pack, sterilize]       13\n6   14335-472  654561638  2025-01-06  9999-12-31                                                     [manufacture]        1\n7   42658-033  654561638  2026-10-19  9999-12-31                                                     [manufacture]        1\n8   42658-034  654561638  2026-10-19  9999-12-31                                                     [manufacture]        1\n9   65219-131  699507972  2023-11-17  2024-10-22                    [analysis, api manufacture, manufacture, pack]        1\n10  65219-131  699507972  2024-10-22  9999-12-31                    [analysis, api manufacture, manufacture, pack]        2\n11  65219-133  699507972  2023-11-17  2024-10-22                    [analysis, api manufacture, manufacture, pack]        1\n12  65219-133  699507972  2024-10-22  9999-12-31                    [analysis, api manufacture, manufacture, pack]        2\n13  65219-135  699507972  2023-11-17  2024-10-22                    [analysis, api manufacture, manufacture, pack]        1\n14  65219-135  699507972  2024-10-22  9999-12-31                    [analysis, api manufacture, manufacture, pack]        2\n15  68001-443  344276063  2020-10-21  2024-12-30  [analysis, api manufacture, label, manufacture, pack, sterilize]        1\n16  68001-443  344276063  2026-02-16  9999-12-31                   [analysis, label, manufacture, pack, sterilize]        4\n17  83831-118  650446243  2024-08-02  9999-12-31                                     [analysis, manufacture, pack]        3\n"
+    ],
+    "rows_sha256": "b0fbde72862cd0b6d1b7d982d9945f98e5493bab56aeff1cb6794132fecf105c"
+   },
+   "ms": 20.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 4,
+   "text": "\n\nCross-check complete: of the 20 products on the candidate list, only 65219-131, 65219-133, and 65219-135 have made_at (factory) links to DUNS 699507972 (Jiangsu Hengrui, China) \u2014 under label versions in effect from 2023-11-17 to 2024-10-22, which covers 2024-09-26, and the operation includes \"manufacture\". No other candidate listed that site, neither in made_at nor as a factory (other products only show DUNS in different sites).\n\n",
+   "usage": {
+    "input_tokens": 7000,
+    "output_tokens": 655,
+    "reasoning_tokens_in_output": 213,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.62,
+   "calls": [
+    {
+     "id": "028e54384",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three of the listed products had a label in force on 2024-09-26 naming the plant with DUNS 699507972 as a factory: 65219-131, 65219-133, and 65219-135 (Cyclophosphamide; label version 1 in force 2023-11-17 to 2024-10-22, manufacture operation listed).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "65219-131",
+       "65219-133",
+       "65219-135"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "65219-131",
+       "65219-133",
+       "65219-135",
+       "699507972"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three of the listed products had a label in force on 2024-09-26 naming the plant with DUNS 699507972 as a factory: 65219-131, 65219-133, and 65219-135 (Cyclophosphamide; label version 1 in force 2023-11-17 to 2024-10-22, manufacture operation listed).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "65219-131",
+   "65219-133",
+   "65219-135"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "65219-131",
+   "65219-133",
+   "65219-135",
+   "699507972"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 21196,
+  "output_tokens": 3000,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 1,
+ "qid": "v2-L02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 21.37,
+ "backoff_wait_s": 17.0,
+ "cost_usd": 0.02545404,
+ "score": {
+  "qid": "v2-L02",
+  "pattern": "L_list_check",
+  "cluster": "site:S699507972",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 4,
+  "cited_valid": 4,
+  "tool_calls": 4,
+  "tool_errors": 1,
+  "input_tokens": 21196,
+  "output_tokens": 3000,
+  "cost_usd": 0.02545404,
+  "wall_s": 21.37
+ }
+}

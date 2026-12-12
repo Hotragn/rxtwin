@@ -1,0 +1,237 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 80735-820 (Cipla Therapeutics Inc.). Would product 69097-820 (Cipla USA Inc.) be an independent backup on 2023-07-19? Give the backup verdict for current product 80735-820 and candidate 69097-820 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:32:28+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1920,
+    "output_tokens": 1312,
+    "reasoning_tokens_in_output": 1103,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.93,
+   "calls": [
+    {
+     "id": "f1d527dab",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\n# Find the two products\nrows = duckdb.sql(\"SELECT * FROM product WHERE id IN ('80735-820','69097-820')\").df()\nprint(rows)\nprint()\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler, p.drug_id, p.generic, p.name\nFROM product p JOIN labeler l USING (id) WHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\ndrugs = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('80735-820','69097-820'))\").df()\nprint(drugs)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\n# Find the two products\nrows = duckdb.sql(\"SELECT * FROM product WHERE id IN ('80735-820','69097-820')\").df()\nprint(rows)\nprint()\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler, p.drug_id, p.generic, p.name\nFROM product p JOIN labeler l USING (id) WHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\ndrugs = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('80735-820','69097-820'))\").df()\nprint(drugs)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\n# Find the two products\nrows = duckdb.sql(\"SELECT * FROM product WHERE id IN ('80735-820','69097-820')\").df()\nprint(rows)\nprint()\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler, p.drug_id, p.generic, p.name\nFROM product p JOIN labeler l USING (id) WHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\ndrugs = duckdb.sql(\"SELECT * FROM drug WHERE id IN (SELECT drug_id FROM product WHERE id IN ('80735-820','69097-820'))\").df()\nprint(drugs)"
+    },
+    "rows": [
+     "          id                 name     generic                                 setid          route dosage_form marketing_category  labeler_id         drug_id\n0  69097-820  Zemdri (plazomicin)  Plazomicin  eccf9fd9-53ac-4252-a106-5567b3a82a70  [INTRAVENOUS]   INJECTION                NDA  L078719707  PLAZOMICIN|INJ\n1  80735-820  Zemdri (plazomicin)  Plazomicin  1243fcd3-de84-428b-901e-d83d65e4d98c  [INTRAVENOUS]   INJECTION                NDA  L117565108  PLAZOMICIN|INJ\n\nEmpty DataFrame\nColumns: [id, labeler, drug_id, generic, name]\nIndex: []\n               id        name form_class  short shortage_status shortage_snapshot\n0  PLAZOMICIN|INJ  PLAZOMICIN        INJ  False                        2026-12-09\n"
+    ],
+    "rows_sha256": "33c02f16e5e5c1a1b8a932208fac4beb4838e5135f84f8a0672ea7a3fb967aea"
+   },
+   "ms": 24.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2697,
+    "output_tokens": 471,
+    "reasoning_tokens_in_output": 135,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.63,
+   "calls": [
+    {
+     "id": "ed42e377c",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\nprint()\nd = '2023-07-19'\nfor pid in ['80735-820','69097-820']:\n    print(pid)\n    m = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(m)\n    o = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, m.ops\n    FROM other_op m JOIN site s ON m.site_id = s.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(o)\n    print()"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\nprint()\nd = '2023-07-19'\nfor pid in ['80735-820','69097-820']:\n    print(pid)\n    m = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(m)\n    o = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, m.ops\n    FROM other_op m JOIN site s ON m.site_id = s.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(o)\n    print()"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nlab = duckdb.sql(\"\"\"\nSELECT p.id, l.name AS labeler\nFROM product p JOIN labeler l ON p.labeler_id = l.id\nWHERE p.id IN ('80735-820','69097-820')\n\"\"\").df()\nprint(lab)\nprint()\nd = '2023-07-19'\nfor pid in ['80735-820','69097-820']:\n    print(pid)\n    m = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(m)\n    o = duckdb.sql(f\"\"\"\n    SELECT s.id AS duns, s.name, m.ops\n    FROM other_op m JOIN site s ON m.site_id = s.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '{d}' AND '{d}' < m.to_date\n    \"\"\").df()\n    print(o)\n    print()"
+    },
+    "rows": [
+     "          id                  labeler\n0  69097-820           Cipla USA Inc.\n1  80735-820  Cipla Therapeutics Inc.\n\n80735-820\n         duns           name   reg_duns       reg_name  masked\n0  S030606222  Hospira, Inc.  141588017  Hospira, Inc.   False\n         duns                                        name                          ops\n0  S053217022                         AndersonBrecon Inc.                [label, pack]\n1  S063722102      North American Science Associates, LLC                   [analysis]\n2  S069777290        Eurofins Lancaster Laboratories, LLC                   [analysis]\n3  S449818434  Hovione FarmaCiencia SA (Hovione Portugal)  [analysis, api manufacture]\n4  S480739627                                  Solvias AG                   [analysis]\n\n69097-820\n         duns           name   reg_duns       reg_name  masked\n0  S030606222  Hospira, Inc.  141588017  Hospira, Inc.   False\n         duns                                        name                          ops\n0  S053217022                         AndersonBrecon Inc.                [label, pack]\n1  S063722102      North American Science Associates, LLC                   [analysis]\n2  S069777290        Eurofins Lancaster Laboratories, LLC                   [analysis]\n3  S449818434  Hovione FarmaCiencia SA (Hovione Portugal)  [analysis, api manufacture]\n4  S480739627                                  Solvias AG                   [analysis]\n\n"
+    ],
+    "rows_sha256": "f53b9163d72cfd980ff08728edd2496c57498e199c5bee7837743e79e7a409ab"
+   },
+   "ms": 41.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products share the Zemdri (plazomicin) drug. Let me get the actual DUNS numbers properly:\n\n",
+   "usage": {
+    "input_tokens": 3906,
+    "output_tokens": 760,
+    "reasoning_tokens_in_output": 546,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.76,
+   "calls": [
+    {
+     "id": "8c9cc6e75",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nfor pid in ['80735-820','69097-820']:\n    m = duckdb.sql(f\"\"\"\n    SELECT m.ops, s.id AS site_id, s.duns, s.name AS site, r.duns AS reg_duns, r.name AS reg_name\n    FROM made_at m JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\n    \"\"\").df()\n    print(pid); print(m)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nfor pid in ['80735-820','69097-820']:\n    m = duckdb.sql(f\"\"\"\n    SELECT m.ops, s.id AS site_id, s.duns, s.name AS site, r.duns AS reg_duns, r.name AS reg_name\n    FROM made_at m JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\n    \"\"\").df()\n    print(pid); print(m)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nfor pid in ['80735-820','69097-820']:\n    m = duckdb.sql(f\"\"\"\n    SELECT m.ops, s.id AS site_id, s.duns, s.name AS site, r.duns AS reg_duns, r.name AS reg_name\n    FROM made_at m JOIN site s ON m.site_id = s.id\n    LEFT JOIN registrant r ON s.registrant_id = r.id\n    WHERE m.product_id = '{pid}' AND m.from_date <= '2023-07-19' AND '2023-07-19' < m.to_date\n    \"\"\").df()\n    print(pid); print(m)"
+    },
+    "rows": [
+     "80735-820\n                       ops     site_id       duns           site   reg_duns       reg_name\n0  [analysis, manufacture]  S030606222  030606222  Hospira, Inc.  141588017  Hospira, Inc.\n69097-820\n                       ops     site_id       duns           site   reg_duns       reg_name\n0  [analysis, manufacture]  S030606222  030606222  Hospira, Inc.  141588017  Hospira, Inc.\n"
+    ],
+    "rows_sha256": "f68124b9e698b0c2d66b3f0e45680b0c02d6d3c46c82f11dd54a100ff395e8b3"
+   },
+   "ms": 27.0,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth products are the same drug (PLAZOMICIN|INJ), and on 2023-07-19 each label names exactly one factory: DUNS 030606222 (Hospira, Inc.). They share that factory, so per the backup check order, the verdict is SAME_PLANT \u2014 the buyer's candidate is **not** an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 4554,
+    "output_tokens": 496,
+    "reasoning_tokens_in_output": 130,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.68,
+   "calls": [
+    {
+     "id": "fbd443093",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. On 2023-07-19, both 80735-820 (Cipla Therapeutics Inc.) and 69097-820 (Cipla USA Inc.) name the same single factory, DUNS 030606222 (Hospira, Inc., registrant 141588017). The backup verdict is SAME_PLANT, so 69097-820 is not an independent backup of 80735-820.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "80735-820",
+       "69097-820",
+       "030606222"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "80735-820",
+       "69097-820",
+       "030606222"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. On 2023-07-19, both 80735-820 (Cipla Therapeutics Inc.) and 69097-820 (Cipla USA Inc.) name the same single factory, DUNS 030606222 (Hospira, Inc., registrant 141588017). The backup verdict is SAME_PLANT, so 69097-820 is not an independent backup of 80735-820.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "80735-820",
+   "69097-820",
+   "030606222"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "80735-820",
+   "69097-820",
+   "030606222"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 13077,
+  "output_tokens": 3039,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 11.09,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01747434,
+ "score": {
+  "qid": "v2-B02",
+  "pattern": "B_backup_verdict",
+  "cluster": "PLAZOMICIN|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 13077,
+  "output_tokens": 3039,
+  "cost_usd": 0.01747434,
+  "wall_s": 11.09
+ }
+}

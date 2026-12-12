@@ -1,0 +1,325 @@
+{
+ "tape_version": 1,
+ "question": "Which factories does the label in force today of product 83270-177 name? Give their DUNS numbers. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:12:56+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4191,
+    "output_tokens": 167,
+    "reasoning_tokens_in_output": 77,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.34,
+   "calls": [
+    {
+     "id": "4a405089b",
+     "name": "find_product",
+     "args": {
+      "text": "83270-177"
+     }
+    },
+    {
+     "id": "02f2fb3dd",
+     "name": "lookup_product",
+     "args": {
+      "text": "83270-177",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "83270-177"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "83270-177",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "83270-177",
+      "name": "METOPROLOL",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "drug_id": "METOPROLOL|INJ"
+     }
+    ],
+    "rows_sha256": "b1ea99782b03e87ea2c9a61c7bf5133d838f707a1f489f1a13f26a0e7f56ac0b"
+   },
+   "ms": 88.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "lookup_product",
+   "args_raw": {
+    "text": "83270-177",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "lookup_product",
+    "args": {
+     "text": "83270-177",
+     "on_date": "2026-12-10",
+     "limit": 10
+    },
+    "template_id": "lookup_product@1025c693d09c",
+    "rows": [
+     {
+      "ndc": "83270-177",
+      "name": "METOPROLOL",
+      "generic": "Metoprolol Tartrate Injection",
+      "dosage_form": "INJECTION",
+      "route": [
+       "INTRAVENOUS"
+      ],
+      "marketing_category": "ANDA",
+      "labeler_id": "L867530307",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "labeler_duns": "867530307",
+      "labelers": [
+       {
+        "duns": "867530307",
+        "id": "L867530307",
+        "name": "ONESOURCE SPECIALTY PHARMA LIMITED"
+       }
+      ],
+      "drug_id": "METOPROLOL|INJ",
+      "on_date": "2026-12-10",
+      "label_in_force": true,
+      "plants": 1
+     }
+    ],
+    "rows_sha256": "0160c69568dfe4ecc97df43a7dee30dec0708756a9065eb70e28bec90780a026"
+   },
+   "ms": 208.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4814,
+    "output_tokens": 139,
+    "reasoning_tokens_in_output": 44,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.38,
+   "calls": [
+    {
+     "id": "dbca6fd30",
+     "name": "who_makes",
+     "args": {
+      "ndc": "83270-177",
+      "on_date": "2026-12-10"
+     }
+    },
+    {
+     "id": "f0f9c19ae",
+     "name": "label_history",
+     "args": {
+      "ndc": "83270-177"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "who_makes",
+   "args_raw": {
+    "ndc": "83270-177",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "who_makes",
+    "args": {
+     "ndc": "83270-177",
+     "on_date": "2026-12-10"
+    },
+    "template_id": "who_makes@38bd4642c7ff",
+    "rows": [
+     {
+      "ndc": "83270-177",
+      "labeler": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "site_duns": "676199117",
+      "site_name": "Onesource Specialty Pharma Limited",
+      "registrant": "ONESOURCE SPECIALTY PHARMA LIMITED",
+      "registrant_duns": "867530307",
+      "from": "2026-07-23",
+      "to": "9999-12-31",
+      "setid": "05946833-9d66-4832-a0d8-b91b1ff01b8b",
+      "version": 1,
+      "on_date": "2026-12-10",
+      "status": "NAMED"
+     }
+    ],
+    "rows_sha256": "f4f41442c68290d4eae56d920214b3ea84f531adb4aa0fb6ba449dae5323c16f",
+    "status": "NAMED",
+    "note": "The labels in force on that date name these factories."
+   },
+   "ms": 1.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "label_history",
+   "args_raw": {
+    "ndc": "83270-177"
+   },
+   "result": {
+    "tool": "label_history",
+    "args": {
+     "ndc": "83270-177"
+    },
+    "template_id": "label_history@2bed3ef82ea7",
+    "rows": [
+     {
+      "ndc": "83270-177",
+      "setid": "05946833-9d66-4832-a0d8-b91b1ff01b8b",
+      "version": 1,
+      "from": "2026-07-23",
+      "to": "9999-12-31",
+      "role": "factory",
+      "site_duns": "676199117",
+      "site_name": "Onesource Specialty Pharma Limited",
+      "ops": [
+       "analysis",
+       "label",
+       "manufacture",
+       "pack",
+       "sterilize"
+      ]
+     }
+    ],
+    "rows_sha256": "87aceca13af243588c8ed08b10f52a769002d0df105dbc467d1cb11e9bbee4ce"
+   },
+   "ms": 5.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 5518,
+    "output_tokens": 250,
+    "reasoning_tokens_in_output": 57,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "3ce60edd7",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The label in force today (2026-12-10) of product 83270-177 (Metoprolol Tartrate Injection, ONESOURCE SPECIALTY PHARMA LIMITED) names one factory: Onesource Specialty Pharma Limited, with DUNS 676199117.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "676199117"
+      ],
+      "count": 1,
+      "cited_keys": [
+       "83270-177",
+       "676199117"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The label in force today (2026-12-10) of product 83270-177 (Metoprolol Tartrate Injection, ONESOURCE SPECIALTY PHARMA LIMITED) names one factory: Onesource Specialty Pharma Limited, with DUNS 676199117.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "676199117"
+  ],
+  "count": 1,
+  "cited_keys": [
+   "83270-177",
+   "676199117"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 14523,
+  "output_tokens": 556,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 4,
+ "tool_errors": 0,
+ "qid": "test-KL12",
+ "run": 1,
+ "run_id": "v2retest-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.46,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.015206210000000001,
+ "score": {
+  "qid": "test-KL12",
+  "pattern": "K_lookup",
+  "cluster": "METOPROLOL|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "input_tokens": 14523,
+  "output_tokens": 556,
+  "cost_usd": 0.015206210000000001,
+  "wall_s": 10.46
+ }
+}

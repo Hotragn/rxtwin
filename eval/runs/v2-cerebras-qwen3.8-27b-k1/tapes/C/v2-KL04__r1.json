@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "Which company is the labeler of product 70511-101? Give the labeler's DUNS number. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:05:29+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1845,
+    "output_tokens": 125,
+    "reasoning_tokens_in_output": 28,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.51,
+   "calls": [
+    {
+     "id": "4107b6264",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '70511-101'\n\"\"\"\nprint(duckdb.sql(q).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '70511-101'\n\"\"\"\nprint(duckdb.sql(q).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nq = \"\"\"\nSELECT p.id, p.name, l.name AS labeler_name, l.duns\nFROM product p\nJOIN labeler l ON l.id = p.labeler_id\nWHERE p.id = '70511-101'\n\"\"\"\nprint(duckdb.sql(q).df())"
+    },
+    "rows": [
+     "          id                                      name                labeler_name       duns\n0  70511-101  SODIUM PHENYLACETATE AND SODIUM BENZOATE  MAIA Pharmaceuticals, Inc.  079211845\n"
+    ],
+    "rows_sha256": "93ae00f4db56251175d81f93769d527bc7b1a7f1a8b7cff15369caced49fce37"
+   },
+   "ms": 11.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2177,
+    "output_tokens": 225,
+    "reasoning_tokens_in_output": 55,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 4.01,
+   "calls": [
+    {
+     "id": "8470bbe50",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The labeler of product 70511-101 is MAIA Pharmaceuticals, Inc., with DUNS number 079211845.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "70511-101",
+       "079211845"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70511-101",
+       "079211845"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The labeler of product 70511-101 is MAIA Pharmaceuticals, Inc., with DUNS number 079211845.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "70511-101",
+   "079211845"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70511-101",
+   "079211845"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4022,
+  "output_tokens": 350,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-KL04",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 7.53,
+ "backoff_wait_s": 6.0,
+ "cost_usd": 0.00450328,
+ "score": {
+  "qid": "v2-KL04",
+  "pattern": "K_lookup",
+  "cluster": "PHENYLACETATE + SODIUM BENZOATE|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": false,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4022,
+  "output_tokens": 350,
+  "cost_usd": 0.00450328,
+  "wall_s": 7.53
+ }
+}

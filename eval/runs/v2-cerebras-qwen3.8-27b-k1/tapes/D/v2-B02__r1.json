@@ -1,0 +1,586 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 80735-820 (Cipla Therapeutics Inc.). Would product 69097-820 (Cipla USA Inc.) be an independent backup on 2023-07-19? Give the backup verdict for current product 80735-820 and candidate 69097-820 on 2023-07-19. Put the verdict in the verdict field.",
+ "arm": "D",
+ "toolset": {
+  "kind": "relate-mcp",
+  "server": {
+   "name": "relate-mcp",
+   "version": "1.6.0"
+  },
+  "tools": [
+   "read_cypher",
+   "get_schema"
+  ],
+  "gate": "relate classify must return r",
+  "statement_timeout_s": 10.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:32:39+00:00",
+ "system_sha256": "a9aa55af09c9477e574c4faee7400c37a13008178361335de2cee76c0a4a4210",
+ "tools_sha256": "b34b0c12660cab112ab5bca13953e07e1db94683472720b8bf2e79498293c3ab",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2504,
+    "output_tokens": 817,
+    "reasoning_tokens_in_output": 683,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.78,
+   "calls": [
+    {
+     "id": "ccca3821c",
+     "name": "get_schema",
+     "args": {
+      "sample_size": -1
+     }
+    },
+    {
+     "id": "08ceeb859",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id IN ['80735-820','69097-820'] RETURN l.id, l.name, l.duns, p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "get_schema",
+   "args_raw": {
+    "sample_size": -1
+   },
+   "result": {
+    "tool": "get_schema",
+    "args": {
+     "sample_size": -1
+    },
+    "rows": [
+     {
+      "Drug": {
+       "type": "node",
+       "count": 927,
+       "properties": {
+        "form_class": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "short": {
+         "type": "Boolean"
+        },
+        "shortage_snapshot": {
+         "type": "Temporal"
+        },
+        "atc4": {
+         "type": "List"
+        },
+        "shortage_status": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "SUBSTITUTE": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ],
+         "properties": {
+          "atc4": {
+           "type": "String"
+          },
+          "basis": {
+           "type": "String"
+          }
+         }
+        }
+       }
+      },
+      "Event": {
+       "type": "node",
+       "count": 2,
+       "properties": {
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "HIT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          }
+         }
+        }
+       }
+      },
+      "Labeler": {
+       "type": "node",
+       "count": 534,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "LABELS": {
+         "direction": "out",
+         "labels": [
+          "Product"
+         ]
+        }
+       }
+      },
+      "Product": {
+       "type": "node",
+       "count": 8844,
+       "properties": {
+        "dosage_form": {
+         "type": "String"
+        },
+        "generic": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "label_from": {
+         "type": "List"
+        },
+        "label_setid": {
+         "type": "List"
+        },
+        "label_to": {
+         "type": "List"
+        },
+        "label_version": {
+         "type": "List"
+        },
+        "marketing_category": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "ndc54": {
+         "type": "String"
+        },
+        "route": {
+         "type": "List"
+        },
+        "setid": {
+         "type": "String"
+        },
+        "setids": {
+         "type": "List"
+        }
+       },
+       "relationships": {
+        "IS": {
+         "direction": "out",
+         "labels": [
+          "Drug"
+         ]
+        },
+        "MADE_AT": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        },
+        "OTHER_OP": {
+         "direction": "out",
+         "labels": [
+          "Site"
+         ],
+         "properties": {
+          "from": {
+           "type": "Temporal"
+          },
+          "ops": {
+           "type": "List"
+          },
+          "setid": {
+           "type": "String"
+          },
+          "to": {
+           "type": "Temporal"
+          },
+          "version": {
+           "type": "Integer"
+          }
+         }
+        }
+       }
+      },
+      "Registrant": {
+       "type": "node",
+       "count": 574,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "masked": {
+         "type": "Boolean"
+        },
+        "name": {
+         "type": "String"
+        }
+       }
+      },
+      "Site": {
+       "type": "node",
+       "count": 976,
+       "properties": {
+        "duns": {
+         "type": "String"
+        },
+        "id": {
+         "type": "String"
+        },
+        "name": {
+         "type": "String"
+        },
+        "country": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "REGISTERED_BY": {
+         "direction": "out",
+         "labels": [
+          "Registrant"
+         ]
+        }
+       }
+      },
+      "Source": {
+       "type": "node",
+       "count": 3,
+       "properties": {
+        "checked": {
+         "type": "Temporal"
+        },
+        "date": {
+         "type": "Temporal"
+        },
+        "id": {
+         "type": "String"
+        },
+        "publisher": {
+         "type": "String"
+        },
+        "quote": {
+         "type": "String"
+        },
+        "title": {
+         "type": "String"
+        },
+        "url": {
+         "type": "String"
+        }
+       },
+       "relationships": {
+        "ABOUT": {
+         "direction": "out",
+         "labels": [
+          "Event",
+          "Product",
+          "Site"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "rows_sha256": "f4e53cb177a3b24dcc062580b00514eba9aba189bf4c1a046e3f04ed3222a3a7"
+   },
+   "ms": 338.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id IN ['80735-820','69097-820'] RETURN l.id, l.name, l.duns, p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (l:Labeler)-[:LABELS]->(p:Product) WHERE p.id IN ['80735-820','69097-820'] RETURN l.id, l.name, l.duns, p.id, p.name, p.generic, p.setid, p.route, p.dosage_form, p.marketing_category",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "l.id",
+     "l.name",
+     "l.duns",
+     "p.id",
+     "p.name",
+     "p.generic",
+     "p.setid",
+     "p.route",
+     "p.dosage_form",
+     "p.marketing_category"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "l.id": "L078719707",
+      "l.name": "Cipla USA Inc.",
+      "l.duns": "078719707",
+      "p.id": "69097-820",
+      "p.name": "Zemdri (plazomicin)",
+      "p.generic": "Plazomicin",
+      "p.setid": "eccf9fd9-53ac-4252-a106-5567b3a82a70",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION",
+      "p.marketing_category": "NDA"
+     },
+     {
+      "l.id": "L117565108",
+      "l.name": "Cipla Therapeutics Inc.",
+      "l.duns": "117565108",
+      "p.id": "80735-820",
+      "p.name": "Zemdri (plazomicin)",
+      "p.generic": "Plazomicin",
+      "p.setid": "1243fcd3-de84-428b-901e-d83d65e4d98c",
+      "p.route": [
+       "INTRAVENOUS"
+      ],
+      "p.dosage_form": "INJECTION",
+      "p.marketing_category": "NDA"
+     }
+    ],
+    "rows_sha256": "3c5ad35ca9f96b8913f918b78879e7218699491e3d90f5ea606d8fc4224dd5ea"
+   },
+   "ms": 5.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth are Zemdri (plazomicin). Now let me find the factories named by each product's label in force on 2023-07-19.\n\n",
+   "usage": {
+    "input_tokens": 4113,
+    "output_tokens": 227,
+    "reasoning_tokens_in_output": 42,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.36,
+   "calls": [
+    {
+     "id": "93f2b6be0",
+     "name": "read_cypher",
+     "args": {
+      "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['80735-820','69097-820'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name, s.country\nORDER BY p.id, s.duns"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "read_cypher",
+   "args_raw": {
+    "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['80735-820','69097-820'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name, s.country\nORDER BY p.id, s.duns"
+   },
+   "result": {
+    "tool": "read_cypher",
+    "args": {
+     "statement": "MATCH (p:Product)-[m:MADE_AT]->(s:Site) WHERE p.id IN ['80735-820','69097-820'] AND m.from <= date('2023-07-19') AND m.to > date('2023-07-19') RETURN p.id, m.setid, m.version, m.from, m.to, m.ops, s.id, s.duns, s.name, s.country\nORDER BY p.id, s.duns",
+     "parameters": {}
+    },
+    "classify": "r",
+    "columns": [
+     "p.id",
+     "m.setid",
+     "m.version",
+     "m.from",
+     "m.to",
+     "m.ops",
+     "s.id",
+     "s.duns",
+     "s.name",
+     "s.country"
+    ],
+    "row_count": 2,
+    "rows": [
+     {
+      "p.id": "69097-820",
+      "m.setid": "eccf9fd9-53ac-4252-a106-5567b3a82a70",
+      "m.version": 3,
+      "m.from": "2023-02-28",
+      "m.to": "2024-12-23",
+      "m.ops": [
+       "analysis",
+       "manufacture"
+      ],
+      "s.id": "S030606222",
+      "s.duns": "030606222",
+      "s.name": "Hospira, Inc.",
+      "s.country": "USA"
+     },
+     {
+      "p.id": "80735-820",
+      "m.setid": "1243fcd3-de84-428b-901e-d83d65e4d98c",
+      "m.version": 2,
+      "m.from": "2023-02-28",
+      "m.to": "9999-12-31",
+      "m.ops": [
+       "analysis",
+       "manufacture"
+      ],
+      "s.id": "S030606222",
+      "s.duns": "030606222",
+      "s.name": "Hospira, Inc.",
+      "s.country": "USA"
+     }
+    ],
+    "rows_sha256": "4c9aadadc036185b36d4261050cb6691d872da87fad669231a0a9f945ac2f5b5"
+   },
+   "ms": 6.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nBoth products' labels in force on 2023-07-19 name exactly one factory each \u2014 and it's the same one:\n\n- **80735-820** (Cipla Therapeutics Inc.), label version 2 (in force 2023-02-28 \u2192 current): factories = S030606222 (DUNS 030606222, Hospira, Inc., USA) \u2014 ops: analysis, manufacture.\n- **69097-820** (Cipla USA Inc.), label version 3 (in force 2023-02-28 \u2192 2024-12-23): factories = S030606222 (DUNS 030606222, Hospira, Inc., USA) \u2014 ops: analysis, manufacture.\n\nApplying the backup check in order: neither label is factory-less (so not UNKNOWN), and the two products share a factory (S030606222) \u2192 **SAME_PLANT**. The candidate is not an independent backup; it comes from the same plant.\n\n",
+   "usage": {
+    "input_tokens": 4887,
+    "output_tokens": 872,
+    "reasoning_tokens_in_output": 367,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.77,
+   "calls": [
+    {
+     "id": "5c6a3686f",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. On 2023-07-19, both 80735-820 (Cipla Therapeutics Inc.) and 69097-820 (Cipla USA Inc.) name the same single factory, S030606222 (DUNS 030606222, Hospira, Inc., USA), so the backup verdict is SAME_PLANT.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "80735-820",
+       "69097-820"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "80735-820",
+       "69097-820",
+       "030606222"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. On 2023-07-19, both 80735-820 (Cipla Therapeutics Inc.) and 69097-820 (Cipla USA Inc.) name the same single factory, S030606222 (DUNS 030606222, Hospira, Inc., USA), so the backup verdict is SAME_PLANT.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "80735-820",
+   "69097-820"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "80735-820",
+   "69097-820",
+   "030606222"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 11504,
+  "output_tokens": 1916,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 0,
+ "qid": "v2-B02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.26,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.0142438,
+ "score": {
+  "qid": "v2-B02",
+  "pattern": "B_backup_verdict",
+  "cluster": "PLAZOMICIN|INJ",
+  "arm": "D",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "input_tokens": 11504,
+  "output_tokens": 1916,
+  "cost_usd": 0.0142438,
+  "wall_s": 9.26
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 72572-414, 81284-155, 63323-320, 0206-8861, 63323-981, 44567-803, 65219-434, 0781-3180, 71357-021, 68001-507, 71357-020, 63323-982, 65219-259, 63323-983, 0781-3113. Which of them had a label in force on 2024-09-26 that named the plant with DUNS 338690598 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:32:05+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2037,
+    "output_tokens": 467,
+    "reasoning_tokens_in_output": 136,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.5,
+   "calls": [
+    {
+     "id": "838685e14",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb, pandas as pd\n\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns = '338690598'\").df()\nprint(sites)\n\nids = ['72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113']\ndf = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='338690598')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(df)\nprint(df[df.product_id.isin(ids)])"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb, pandas as pd\n\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns = '338690598'\").df()\nprint(sites)\n\nids = ['72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113']\ndf = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='338690598')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(df)\nprint(df[df.product_id.isin(ids)])"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb, pandas as pd\n\nsites = duckdb.sql(\"SELECT * FROM site WHERE duns = '338690598'\").df()\nprint(sites)\n\nids = ['72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113']\ndf = duckdb.sql(f\"\"\"\nSELECT product_id, site_id, from_date, to_date, setid, version, ops\nFROM made_at\nWHERE site_id = (SELECT id FROM site WHERE duns='338690598')\n  AND from_date <= '2024-09-26' AND '2024-09-26' < to_date\n\"\"\").df()\nprint(df)\nprint(df[df.product_id.isin(ids)])"
+    },
+    "rows": [
+     "           id       duns                        name country registrant_id\n0  S338690598  338690598  Haupt Pharma Latina S.r.l.     ITA    R832651025\n  product_id     site_id   from_date     to_date                                 setid  version                            ops\n0  63323-981  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n1  63323-981  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n2  63323-982  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n3  63323-982  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n4  63323-983  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n5  63323-983  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n  product_id     site_id   from_date     to_date                                 setid  version                            ops\n0  63323-981  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n1  63323-981  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n2  63323-982  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n3  63323-982  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n4  63323-983  S338690598  2022-10-31  9999-12-31  1eb40c84-0cb3-4648-a39f-f4ebc4dbcb16        4  [analysis, manufacture, pack]\n5  63323-983  S338690598  2022-11-04  9999-12-31  dc8208ea-a632-4291-a90b-2eba9a33bb40        6  [analysis, manufacture, pack]\n"
+    ],
+    "rows_sha256": "fa3cabdc70e60ecb2aa71e7cafa3c068d68038df3ccffe74369fbeec53d19bb5"
+   },
+   "ms": 44.4,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3944,
+    "output_tokens": 613,
+    "reasoning_tokens_in_output": 294,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.71,
+   "calls": [
+    {
+     "id": "079de7cbf",
+     "name": "run_python",
+     "args": {
+      "code": "out = duckdb.sql(\"\"\"\nSELECT id, name FROM product\nWHERE id IN ('63323-981','63323-982','63323-983')\n\"\"\".df())\nprint(out)\n# double-check no other list product links to this site under any dates (manufacture or even other ops)\nchk = duckdb.sql(\"\"\"\nSELECT product_id, MIN(from_date) f, MAX(to_date) t\nFROM made_at\nWHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113')\nGROUP BY 1\n\"\"\").df()\nprint(chk)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "out = duckdb.sql(\"\"\"\nSELECT id, name FROM product\nWHERE id IN ('63323-981','63323-982','63323-983')\n\"\"\".df())\nprint(out)\n# double-check no other list product links to this site under any dates (manufacture or even other ops)\nchk = duckdb.sql(\"\"\"\nSELECT product_id, MIN(from_date) f, MAX(to_date) t\nFROM made_at\nWHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113')\nGROUP BY 1\n\"\"\").df()\nprint(chk)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "out = duckdb.sql(\"\"\"\nSELECT id, name FROM product\nWHERE id IN ('63323-981','63323-982','63323-983')\n\"\"\".df())\nprint(out)\n# double-check no other list product links to this site under any dates (manufacture or even other ops)\nchk = duckdb.sql(\"\"\"\nSELECT product_id, MIN(from_date) f, MAX(to_date) t\nFROM made_at\nWHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113')\nGROUP BY 1\n\"\"\").df()\nprint(chk)"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    out = duckdb.sql(\"\"\"\n        ^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 4, in <module>\nAttributeError: 'str' object has no attribute 'df'\n"
+   },
+   "ms": 2.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nQuoting issue; let me rewrite on a single line.\n\n",
+   "usage": {
+    "input_tokens": 4888,
+    "output_tokens": 331,
+    "reasoning_tokens_in_output": 31,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.58,
+   "calls": [
+    {
+     "id": "766415f24",
+     "name": "run_python",
+     "args": {
+      "code": "out = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('63323-981','63323-982','63323-983')\").df()\nprint(out)\nchk = duckdb.sql(\"SELECT product_id, MIN(from_date) f, MAX(to_date) t FROM made_at WHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113') GROUP BY 1\").df()\nprint(chk)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "out = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('63323-981','63323-982','63323-983')\").df()\nprint(out)\nchk = duckdb.sql(\"SELECT product_id, MIN(from_date) f, MAX(to_date) t FROM made_at WHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113') GROUP BY 1\").df()\nprint(chk)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "out = duckdb.sql(\"SELECT id, name FROM product WHERE id IN ('63323-981','63323-982','63323-983')\").df()\nprint(out)\nchk = duckdb.sql(\"SELECT product_id, MIN(from_date) f, MAX(to_date) t FROM made_at WHERE site_id='S338690598' AND product_id IN ('72572-414','81284-155','63323-320','0206-8861','63323-981','44567-803','65219-434','0781-3180','71357-021','68001-507','71357-020','63323-982','65219-259','63323-983','0781-3113') GROUP BY 1\").df()\nprint(chk)"
+    },
+    "rows": [
+     "          id                         name\n0  63323-981  Piperacillin and Tazobactam\n1  63323-982  Piperacillin and Tazobactam\n2  63323-983  Piperacillin and Tazobactam\n  product_id           f           t\n0  63323-981  2022-10-31  9999-12-31\n1  63323-982  2022-10-31  9999-12-31\n2  63323-983  2022-10-31  9999-12-31\n"
+    ],
+    "rows_sha256": "a81ed32ff9ed51547997e23a902e29fd9b76e554e0b8a4637653e284a9841367"
+   },
+   "ms": 25.9,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nOnly the three Piperacillin and Tazobactam products (63323-981, 63323-982, 63323-983) name site S338690598 (Haupt Pharma Latina S.r.l., IT, DUNS 338690598) as a factory, with the link in force from 2022-11-04 (and earlier version from 2022-10-31) through the current label (to 9999-12-31), which covers 2024-09-26, and includes a manufacture operation. No other listed product has a MADE_AT link to that site.\n\n",
+   "usage": {
+    "input_tokens": 5748,
+    "output_tokens": 592,
+    "reasoning_tokens_in_output": 194,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.96,
+   "calls": [
+    {
+     "id": "6cded862e",
+     "name": "submit_answer",
+     "args": {
+      "answer": "63323-981, 63323-982, and 63323-983 (the three Piperacillin and Tazobactam products) had labels in force on 2024-09-26 that named the plant with DUNS 338690598 (Haupt Pharma Latina S.r.l., IT) as a factory.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "63323-981",
+       "63323-982",
+       "63323-983"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "338690598"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "63323-981, 63323-982, and 63323-983 (the three Piperacillin and Tazobactam products) had labels in force on 2024-09-26 that named the plant with DUNS 338690598 (Haupt Pharma Latina S.r.l., IT) as a factory.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "63323-981",
+   "63323-982",
+   "63323-983"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "338690598"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 16617,
+  "output_tokens": 2003,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "v2-L03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 12.83,
+ "backoff_wait_s": 9.0,
+ "cost_usd": 0.0194353,
+ "score": {
+  "qid": "v2-L03",
+  "pattern": "L_list_check",
+  "cluster": "site:S338690598",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 1,
+  "cited_valid": 1,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 16617,
+  "output_tokens": 2003,
+  "cost_usd": 0.0194353,
+  "wall_s": 12.83
+ }
+}

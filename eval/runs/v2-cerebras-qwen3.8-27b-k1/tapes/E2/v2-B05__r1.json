@@ -1,0 +1,264 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 0270-0083 (Bracco Diagnostics Inc). Would product 45567-0455 (Sun Pharmaceutical Industries, Inc.) be an independent backup on 2024-09-26? Give the backup verdict for current product 0270-0083 and candidate 45567-0455 on 2024-09-26. Put the verdict in the verdict field.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T22:28:18+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4267,
+    "output_tokens": 142,
+    "reasoning_tokens_in_output": 60,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.53,
+   "calls": [
+    {
+     "id": "0965c4efd",
+     "name": "check_backup",
+     "args": {
+      "current_ndc": "0270-0083",
+      "candidate_ndc": "45567-0455",
+      "on_date": "2024-09-26"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_backup",
+   "args_raw": {
+    "current_ndc": "0270-0083",
+    "candidate_ndc": "45567-0455",
+    "on_date": "2024-09-26"
+   },
+   "result": {
+    "tool": "check_backup",
+    "args": {
+     "current_ndc": "0270-0083",
+     "candidate_ndc": "45567-0455",
+     "on_date": "2024-09-26"
+    },
+    "template_id": "check_backup_list@c17644f969ec",
+    "rows": [
+     {
+      "pair": 0,
+      "current_input": "0270-0083",
+      "candidate_input": "45567-0455",
+      "current_ndc": "0270-0083",
+      "current_labeler": "Bracco Diagnostics Inc",
+      "candidate_ndc": "45567-0455",
+      "candidate_labeler": "Sun Pharmaceutical Industries, Inc.",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "candidate",
+      "nodes": [
+       {
+        "key": "45567-0455",
+        "label": "Product",
+        "name": "Kit for the Preparation of Technetium Tc 99m Mebrofenin"
+       },
+       {
+        "key": "S037074409",
+        "label": "Site",
+        "name": "Sun Pharmaceutical Industries, Inc."
+       },
+       {
+        "key": "R146974886",
+        "label": "Registrant",
+        "name": "Sun Pharmaceutical Industries, Inc."
+       }
+      ],
+      "rels": [
+       {
+        "from": "2024-09-09",
+        "setid": "11492bd5-2ade-4eb4-a23c-b9be99c0d51a",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 11
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     },
+     {
+      "pair": 0,
+      "current_input": "0270-0083",
+      "candidate_input": "45567-0455",
+      "current_ndc": "0270-0083",
+      "current_labeler": "Bracco Diagnostics Inc",
+      "candidate_ndc": "45567-0455",
+      "candidate_labeler": "Sun Pharmaceutical Industries, Inc.",
+      "on_date": "2024-09-26",
+      "verdict": "NO_SHARED_SOURCE",
+      "fact": "OWN_FACTORY",
+      "side": "current",
+      "nodes": [
+       {
+        "key": "0270-0083",
+        "label": "Product",
+        "name": "Choletec"
+       },
+       {
+        "key": "S069263643",
+        "label": "Site",
+        "name": "Jubilant HollisterStier"
+       },
+       {
+        "key": "R069263643",
+        "label": "Registrant",
+        "name": "Jubilant HollisterStier LLC"
+       }
+      ],
+      "rels": [
+       {
+        "from": "2024-06-14",
+        "setid": "fd085485-998d-42a3-879a-b2d96cb8aed7",
+        "to": "2025-12-08",
+        "type": "MADE_AT",
+        "version": 9
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "REGISTERED_BY",
+        "version": null
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "1d6be6d83afe0aac662f19f544b883fa4f64d9a1d0e0a06562c9819300d9a608",
+    "verdict": "NO_SHARED_SOURCE",
+    "note": "Both labels name at least one factory, and they share no factory and no registrant."
+   },
+   "ms": 9.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nBoth labels were valid on 2024-09-26 and each specified a single manufacturing plant: Choletec 0270-0083 is manufactured at Jubilant HollisterStier (registered by Jubilant HollisterStier LLC), and 45567-0455 is manufactured at Sun Pharmaceutical Industries (registered by Sun Pharmaceutical Industries, Inc.). Since they share neither a plant nor a registrant, the candidate is an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 5247,
+    "output_tokens": 495,
+    "reasoning_tokens_in_output": 129,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.68,
+   "calls": [
+    {
+     "id": "aa9df0c3c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Yes. On 2024-09-26, 0270-0083's label in force names Jubilant HollisterStier (registrant Jubilant HollisterStier LLC) as its factory, and 45567-0455's label in force names Sun Pharmaceutical Industries, Inc. (its own registrant). The two products share neither a factory site nor a registrant, so the candidate would be an independent backup; verdict NO_SHARED_SOURCE.",
+      "verdict": "NO_SHARED_SOURCE",
+      "keys": [
+       "0270-0083",
+       "45567-0455",
+       "069263643",
+       "037074409"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "0270-0083",
+       "45567-0455"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Yes. On 2024-09-26, 0270-0083's label in force names Jubilant HollisterStier (registrant Jubilant HollisterStier LLC) as its factory, and 45567-0455's label in force names Sun Pharmaceutical Industries, Inc. (its own registrant). The two products share neither a factory site nor a registrant, so the candidate would be an independent backup; verdict NO_SHARED_SOURCE.",
+  "verdict": "NO_SHARED_SOURCE",
+  "keys": [
+   "0270-0083",
+   "45567-0455",
+   "069263643",
+   "037074409"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "0270-0083",
+   "45567-0455"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 9514,
+  "output_tokens": 637,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-B05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 2.21,
+ "backoff_wait_s": 1.0,
+ "cost_usd": 0.01036799,
+ "score": {
+  "qid": "v2-B05",
+  "pattern": "B_backup_verdict",
+  "cluster": "MEBROFENIN|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 9514,
+  "output_tokens": 637,
+  "cost_usd": 0.01036799,
+  "wall_s": 2.21
+ }
+}

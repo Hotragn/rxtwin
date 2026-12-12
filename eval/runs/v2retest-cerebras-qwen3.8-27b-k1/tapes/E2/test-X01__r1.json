@@ -1,0 +1,756 @@
+{
+ "tape_version": 1,
+ "question": "A Pfizer Hospital US letter of Jan 17 2024 (Inventory Management Update for Pfizer Hospital Rocky Mount Products) lists products after the Jul 19 2023 tornado at Rocky Mount, NC. Of these products, 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157, which had a label in force on 2023-07-19 that named the plant with DUNS 093132819 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-12T00:10:27+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4390,
+    "output_tokens": 293,
+    "reasoning_tokens_in_output": 91,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.61,
+   "calls": [
+    {
+     "id": "2871d45b1",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "093132819"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "0409-1141",
+     "0409-1775",
+     "0409-2344",
+     "0409-3294",
+     "0409-3299",
+     "0409-4092",
+     "0409-5555",
+     "0409-5820",
+     "0409-6625",
+     "0409-7391",
+     "0409-9104",
+     "0409-9157"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "093132819"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "0409-1141",
+      "0409-1775",
+      "0409-2344",
+      "0409-3294",
+      "0409-3299",
+      "0409-4092",
+      "0409-5555",
+      "0409-5820",
+      "0409-6625",
+      "0409-7391",
+      "0409-9104",
+      "0409-9157"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "093132819"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "0409-1141",
+      "ndc": "0409-1141",
+      "name": "SODIUM CHLORIDE",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 2,
+      "input": "0409-1775",
+      "ndc": "0409-1775",
+      "name": "Dextrose",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 3,
+      "input": "0409-2344",
+      "ndc": "0409-2344",
+      "name": "DOBUTAMINE",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 4,
+      "input": "0409-3294",
+      "ndc": "0409-3294",
+      "name": "Potassium Acetate",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       },
+       {
+        "duns": "860037912",
+        "name": "Pfizer Healthcare India Private Limited",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 5,
+      "input": "0409-3299",
+      "ndc": "0409-3299",
+      "name": "Sodium Acetate",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       },
+       {
+        "duns": "860037912",
+        "name": "Pfizer Healthcare India Private Limited",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 6,
+      "input": "0409-4092",
+      "ndc": "0409-4092",
+      "name": "COPPER",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 7,
+      "input": "0409-5555",
+      "ndc": "0409-5555",
+      "name": "Sodium Bicarbonate",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 8,
+      "input": "0409-5820",
+      "ndc": "0409-5820",
+      "name": "DOPamine Hydrochloride",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 9,
+      "input": "0409-6625",
+      "ndc": "0409-6625",
+      "name": "SODIUM BICARBONATE",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 10,
+      "input": "0409-7391",
+      "ndc": "0409-7391",
+      "name": "Sodium Phosphates",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 11,
+      "input": "0409-9104",
+      "ndc": "0409-9104",
+      "name": "DOPamine Hydrochloride",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 12,
+      "input": "0409-9157",
+      "ndc": "0409-9157",
+      "name": "Vitamin K1",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     }
+    ],
+    "rows_sha256": "04557b185c0cbc5aaffda7b76e63c0833c0c986d2bdc54a14e51dfdd185e2dca"
+   },
+   "ms": 7.8,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe first nine all match; let me verify the last three.\n\n",
+   "usage": {
+    "input_tokens": 7103,
+    "output_tokens": 194,
+    "reasoning_tokens_in_output": 77,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 6.76,
+   "calls": [
+    {
+     "id": "bb3f620f5",
+     "name": "check_list",
+     "args": {
+      "ndcs": [
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "on_date": "2023-07-19",
+      "plant": "093132819"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "check_list",
+   "args_raw": {
+    "ndcs": [
+     "0409-7391",
+     "0409-9104",
+     "0409-9157"
+    ],
+    "on_date": "2023-07-19",
+    "plant": "093132819"
+   },
+   "result": {
+    "tool": "check_list",
+    "args": {
+     "ndcs": [
+      "0409-7391",
+      "0409-9104",
+      "0409-9157"
+     ],
+     "on_date": "2023-07-19",
+     "event": null,
+     "plant": "093132819"
+    },
+    "template_id": "check_list@45f31cfa9afe",
+    "rows": [
+     {
+      "line": 1,
+      "input": "0409-7391",
+      "ndc": "0409-7391",
+      "name": "Sodium Phosphates",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 2,
+      "input": "0409-9104",
+      "ndc": "0409-9104",
+      "name": "DOPamine Hydrochloride",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     },
+     {
+      "line": 3,
+      "input": "0409-9157",
+      "ndc": "0409-9157",
+      "name": "Vitamin K1",
+      "labeler": "Hospira, Inc.",
+      "labeler_duns": "141588017",
+      "labelers": [
+       {
+        "duns": "141588017",
+        "id": "L141588017",
+        "name": "Hospira, Inc."
+       }
+      ],
+      "on_date": "2023-07-19",
+      "label_in_force": true,
+      "status": "NAMED",
+      "plants": [
+       {
+        "duns": "093132819",
+        "name": "Hospira, Inc.",
+        "registrant": "Hospira, Inc.",
+        "registrant_id": "R141588017"
+       }
+      ],
+      "event": null,
+      "plant": "093132819",
+      "exposure": "SAME_PLANT"
+     }
+    ],
+    "rows_sha256": "30863f314d241aeac52f6081a45b659e14be9cedc3226c95378fe56e26280218"
+   },
+   "ms": 3.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nAll 12 products had labels in force on 2023-07-19 that named plant DUNS 093132819 as a factory.\n\n",
+   "usage": {
+    "input_tokens": 8106,
+    "output_tokens": 736,
+    "reasoning_tokens_in_output": 144,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 9.77,
+   "calls": [
+    {
+     "id": "654cdaf97",
+     "name": "submit_answer",
+     "args": {
+      "answer": "All 12 listed products had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc., Rocky Mount, NC) as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157"
+      ],
+      "count": 12,
+      "cited_keys": [
+       "0409-1141",
+       "0409-1775",
+       "0409-2344",
+       "0409-3294",
+       "0409-3299",
+       "0409-4092",
+       "0409-5555",
+       "0409-5820",
+       "0409-6625",
+       "0409-7391",
+       "0409-9104",
+       "0409-9157",
+       "093132819"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "All 12 listed products had a label in force on 2023-07-19 naming the plant with DUNS 093132819 (Hospira, Inc., Rocky Mount, NC) as a factory: 0409-1141, 0409-1775, 0409-2344, 0409-3294, 0409-3299, 0409-4092, 0409-5555, 0409-5820, 0409-6625, 0409-7391, 0409-9104, 0409-9157.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157"
+  ],
+  "count": 12,
+  "cited_keys": [
+   "0409-1141",
+   "0409-1775",
+   "0409-2344",
+   "0409-3294",
+   "0409-3299",
+   "0409-4092",
+   "0409-5555",
+   "0409-5820",
+   "0409-6625",
+   "0409-7391",
+   "0409-9104",
+   "0409-9157",
+   "093132819"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 19599,
+  "output_tokens": 1223,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "test-X01",
+ "run": 1,
+ "run_id": "v2retest-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 23.16,
+ "backoff_wait_s": 21.0,
+ "cost_usd": 0.02122528,
+ "score": {
+  "qid": "test-X01",
+  "pattern": "X_letter",
+  "cluster": "letter:pfizer-rocky-mount-2024-01-17-event-date",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 13,
+  "cited_valid": 13,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 19599,
+  "output_tokens": 1223,
+  "cost_usd": 0.02122528,
+  "wall_s": 23.16
+ }
+}

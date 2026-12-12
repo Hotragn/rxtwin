@@ -19,3 +19,8 @@ relate wrote "FINAL v2 tools: 5527265" at 17:23 ET (relate's notes). Step 2 was 
 - **The change:** the held-out run may go on until 19:20 ET (eval/PREREGISTRATION_v2.md said 17:30). The budget stop stays: v2 runs stop when new spend since the 07:59 ET reading reaches $8.00 at list price. Whatever has finished on all three agents at the stop is analysed, as pre-registered, with the count next to every number. The retest runs only if the held-out set finishes before 19:20.
 - **Workers:** 2 instead of 3, to use less memory. This changes only how many runs are in flight at once, not any run.
 - **What has been seen of v2 results:** nothing has been analysed. While checking where the stopped run had got to, ml printed the last two lines of the run log, which show two runs' scores: D on v2-N03 and C on v2-N02, both scored correct. No other v2 answer or score has been read. Until 19:20 only tape counts are checked, never the log's score lines or the tapes' contents.
+
+## 3. Fri December 11, 19:20 ET: the retest ran before the note to skip it arrived
+
+- The held-out set finished all 126 runs at 19:07 ET, before the 19:20 stop, so under entry 2 the retest started (E2 on the 28 v1 questions in the store-wide count, lookup and letter patterns). It finished at 19:13 for $0.46 at list price, under the $8.00 stop.
+- The CTO's 19:15 note asked to skip it to keep budget. It had already finished. It is reported in docs/results_v2.md under "Retest on questions I had already seen (not a result)", as pre-registered, and never as a result.

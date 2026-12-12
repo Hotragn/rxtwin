@@ -1,0 +1,149 @@
+{
+ "tape_version": 1,
+ "question": "List the NDC of every product whose label in force today names the plant with DUNS 985084409 as a factory. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:33:43+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1849,
+    "output_tokens": 335,
+    "reasoning_tokens_in_output": 153,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.59,
+   "calls": [
+    {
+     "id": "0f6b115a9",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, p.name AS product_name,\n       m.from_date, m.to_date, m.version, m.setid, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '985084409'\n  AND m.from_date <= '{today}' AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, p.name AS product_name,\n       m.from_date, m.to_date, m.version, m.setid, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '985084409'\n  AND m.from_date <= '{today}' AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\nq = f\"\"\"\nSELECT s.id AS site_id, s.duns, s.name,\n       m.product_id, p.name AS product_name,\n       m.from_date, m.to_date, m.version, m.setid, m.ops\nFROM made_at m\nJOIN site s ON s.id = m.site_id\nJOIN product p ON p.id = m.product_id\nWHERE s.duns = '985084409'\n  AND m.from_date <= '{today}' AND m.to_date > '{today}'\nORDER BY m.product_id\n\"\"\"\ndf = duckdb.sql(q).df()\nprint(df.to_string())"
+    },
+    "rows": [
+     "      site_id       duns                               name  product_id product_name   from_date     to_date  version                                 setid                             ops\n0  S985084409  985084409  Helsinn Birex Pharmaceuticals LTD   69639-106      AKYNZEO  2026-06-25  9999-12-31       19  8e47618e-af46-4d82-94e8-1507c042252d  [analysis, label, manufacture]\n1  S985084409  985084409  Helsinn Birex Pharmaceuticals LTD  73594-0231      AKYNZEO  2026-11-26  9999-12-31        1  d53aad46-1dc6-4b09-a44c-8c175ffa53e6         [analysis, manufacture]\n"
+    ],
+    "rows_sha256": "9c05178bb01eaf5a2bff7035579fd55eca3c4c3b16a621908aa4befff9821480"
+   },
+   "ms": 23.8,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe query found exactly two products whose current labels (in force today, 2026-12-10) name the plant with DUNS 985084409 as a factory site:\n\n- **69639-106** (AKYNZEO) \u2014 label version in force since 2026-06-25, with manufacture listed\n- **73594-0231** (AKYNZEO) \u2014 label in force since 2026-11-26, with manufacture listed\n\n",
+   "usage": {
+    "input_tokens": 2551,
+    "output_tokens": 388,
+    "reasoning_tokens_in_output": 89,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.58,
+   "calls": [
+    {
+     "id": "285374616",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The products are 69639-106 (AKYNZEO) and 73594-0231 (AKYNZEO).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "69639-106",
+       "73594-0231"
+      ],
+      "count": 2,
+      "cited_keys": [
+       "69639-106",
+       "73594-0231"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The products are 69639-106 (AKYNZEO) and 73594-0231 (AKYNZEO).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "69639-106",
+   "73594-0231"
+  ],
+  "count": 2,
+  "cited_keys": [
+   "69639-106",
+   "73594-0231"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4400,
+  "output_tokens": 723,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-P02",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.19,
+ "backoff_wait_s": 5.0,
+ "cost_usd": 0.0054332700000000005,
+ "score": {
+  "qid": "v2-P02",
+  "pattern": "P_plant_exposure",
+  "cluster": "site:S985084409",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 2,
+  "cited_valid": 2,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4400,
+  "output_tokens": 723,
+  "cost_usd": 0.0054332700000000005,
+  "wall_s": 6.19
+ }
+}

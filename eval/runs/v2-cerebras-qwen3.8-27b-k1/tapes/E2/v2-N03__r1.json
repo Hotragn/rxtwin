@@ -1,0 +1,1506 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 35369-0502 (Shandong Anxin Pharmaceutical Co., Ltd.). Today, name the nearest independent source for 35369-0502. Put the NDC of the product you pick in keys (one NDC). If there is none, leave keys empty and say why in unknown_reason.",
+ "arm": "E2",
+ "toolset": {
+  "kind": "typed",
+  "tools": [
+   "check_against_event",
+   "check_backup",
+   "check_list",
+   "drug_labelers",
+   "find_product",
+   "label_history",
+   "lookup_product",
+   "nearest_independent_source",
+   "outage_impact",
+   "plant_exposure",
+   "plants_you_cant_lose",
+   "store_summary",
+   "who_makes"
+  ],
+  "templates": "rxtwin/templates.json + rxtwin/templates_v2.json"
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:26:32+00:00",
+ "system_sha256": "8f86cf1b31d84857e9195c2e44a0c79ce42a492115537d60e5e50ba3a486e04f",
+ "tools_sha256": "bc0979979d26460abe5a3d115180126318df4b64d95f3ff4637473b60f11b7e4",
+ "tool_budget": 10,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 4234,
+    "output_tokens": 283,
+    "reasoning_tokens_in_output": 187,
+    "retries": 0,
+    "cache_hit": 1
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.0,
+   "calls": [
+    {
+     "id": "0094600f1",
+     "name": "find_product",
+     "args": {
+      "text": "35369-0502"
+     }
+    },
+    {
+     "id": "c26b9f90c",
+     "name": "nearest_independent_source",
+     "args": {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "find_product",
+   "args_raw": {
+    "text": "35369-0502"
+   },
+   "result": {
+    "tool": "find_product",
+    "args": {
+     "text": "35369-0502",
+     "limit": 10
+    },
+    "template_id": "find_product@8c8e0ad47e5a",
+    "rows": [
+     {
+      "ndc": "35369-0502",
+      "name": "Piperacillin and Tazobactam",
+      "labeler": "Shandong Anxin Pharmaceutical Co., Ltd.",
+      "drug_id": "PIPERACILLIN + TAZOBACTAM|INJ"
+     }
+    ],
+    "rows_sha256": "110419e61cc752f5c8d9ef04dfc0ec956b1c8d397001f6d8004ffce42c707650"
+   },
+   "ms": 73.5,
+   "truncated_for_model": false
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "nearest_independent_source",
+   "args_raw": {
+    "ndc": "35369-0502",
+    "on_date": "2026-12-10"
+   },
+   "result": {
+    "tool": "nearest_independent_source",
+    "args": {
+     "ndc": "35369-0502",
+     "on_date": "2026-12-10",
+     "avoid_event": null,
+     "limit": 20
+    },
+    "template_id": "nearest_independent_source@30c23962013f",
+    "rows": [
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0206-8860",
+      "candidate_name": "Zosyn in Galaxy Containers",
+      "candidate_labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0206-8860",
+        "label": "Product",
+        "name": "Zosyn in Galaxy Containers"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-24",
+        "setid": "8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0206-8861",
+      "candidate_name": "Zosyn in Galaxy Containers",
+      "candidate_labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0206-8861",
+        "label": "Product",
+        "name": "Zosyn in Galaxy Containers"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-24",
+        "setid": "8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0206-8862",
+      "candidate_name": "Zosyn in Galaxy Containers",
+      "candidate_labeler": "Wyeth Pharmaceuticals LLC, a subsidiary of Pfizer Inc.",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0206-8862",
+        "label": "Product",
+        "name": "Zosyn in Galaxy Containers"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2023-03-24",
+        "setid": "8ab9d90d-2f7f-4599-a44f-3d0a8f8ab623",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 1
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0338-9632",
+      "candidate_name": "Zosyn",
+      "candidate_labeler": "Baxter Healthcare Corporation",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0338-9632",
+        "label": "Product",
+        "name": "Zosyn"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2026-11-25",
+        "setid": "8db6bd91-2106-4bfd-8cc8-38aaf1e18d17",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0338-9636",
+      "candidate_name": "Zosyn",
+      "candidate_labeler": "Baxter Healthcare Corporation",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0338-9636",
+        "label": "Product",
+        "name": "Zosyn"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2026-11-25",
+        "setid": "8db6bd91-2106-4bfd-8cc8-38aaf1e18d17",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "0338-9638",
+      "candidate_name": "Zosyn",
+      "candidate_labeler": "Baxter Healthcare Corporation",
+      "site_duns": "194684502",
+      "site_name": "Baxter Healthcare Corporation",
+      "registrant": "Baxter Healthcare Corporation",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "0338-9638",
+        "label": "Product",
+        "name": "Zosyn"
+       },
+       {
+        "key": "S194684502",
+        "label": "Site",
+        "name": "Baxter Healthcare Corporation"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2026-11-25",
+        "setid": "8db6bd91-2106-4bfd-8cc8-38aaf1e18d17",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 9
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "44567-804",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "WG Critical Care, LLC",
+      "site_duns": "432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "registrant": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "44567-804",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S432432581",
+        "label": "Site",
+        "name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2026-09-24",
+        "setid": "17a400ae-cbaa-4d07-95f4-c6917dfc0585",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 16
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-119",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-119",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S650921856",
+        "label": "Site",
+        "name": "EUGIA SEZ PRIVATE LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-119",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "registrant": "Aurobindo Pharma Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-119",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S918917683",
+        "label": "Site",
+        "name": "Aurobindo Pharma Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-120",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-120",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S650921856",
+        "label": "Site",
+        "name": "EUGIA SEZ PRIVATE LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-120",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "registrant": "Aurobindo Pharma Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-120",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S918917683",
+        "label": "Site",
+        "name": "Aurobindo Pharma Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-121",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-121",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S650921856",
+        "label": "Site",
+        "name": "EUGIA SEZ PRIVATE LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-121",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "918917683",
+      "site_name": "Aurobindo Pharma Limited",
+      "registrant": "Aurobindo Pharma Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-121",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S918917683",
+        "label": "Site",
+        "name": "Aurobindo Pharma Limited"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2025-08-22",
+        "setid": "39e19789-de4b-4fd1-ab1c-92f59496f496",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 22
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-473",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-473",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S650921856",
+        "label": "Site",
+        "name": "EUGIA SEZ PRIVATE LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-09-09",
+        "setid": "80f4bdb8-131e-4485-b7a2-accd596d4cde",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 3
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "55150-474",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Eugia US LLC",
+      "site_duns": "650921856",
+      "site_name": "EUGIA SEZ PRIVATE LIMITED",
+      "registrant": "EUGIA Pharma Specialities Limited",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "55150-474",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S650921856",
+        "label": "Site",
+        "name": "EUGIA SEZ PRIVATE LIMITED"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-09-09",
+        "setid": "80f4bdb8-131e-4485-b7a2-accd596d4cde",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 3
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-300",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "registrant": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "63323-300",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S432432581",
+        "label": "Site",
+        "name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-10-23",
+        "setid": "ba87ade3-4d41-40c0-9f6a-27e121a4136d",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-304",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "registrant": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "63323-304",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S432432581",
+        "label": "Site",
+        "name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-10-23",
+        "setid": "2cfa6723-175b-4c4d-8212-266844b07610",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-309",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "registrant": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "63323-309",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S432432581",
+        "label": "Site",
+        "name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-10-23",
+        "setid": "ba87ade3-4d41-40c0-9f6a-27e121a4136d",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-320",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "432432581",
+      "site_name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA",
+      "registrant": "Istituto Biochimico Italiano Giovanni Lorenzini",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "63323-320",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S432432581",
+        "label": "Site",
+        "name": "Istituto Biochimico Italiano Giovanni Lorenzini SpA"
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2024-10-23",
+        "setid": "ba87ade3-4d41-40c0-9f6a-27e121a4136d",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 4
+       }
+      ]
+     },
+     {
+      "ndc": "35369-0502",
+      "on_date": "2026-12-10",
+      "avoid_event": null,
+      "avoid_sites": [
+       "S554518058"
+      ],
+      "avoid_registrants": [
+       "R554518058"
+      ],
+      "verdict": "FOUND",
+      "candidate_ndc": "63323-981",
+      "candidate_name": "Piperacillin and Tazobactam",
+      "candidate_labeler": "Fresenius Kabi USA, LLC",
+      "site_duns": "338690598",
+      "site_name": "Haupt Pharma Latina S.r.l.",
+      "registrant": "Haupt Pharma Inc.",
+      "hops": 3,
+      "same_drug": true,
+      "nodes": [
+       {
+        "key": "35369-0502",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "PIPERACILLIN + TAZOBACTAM|INJ",
+        "label": "Drug",
+        "name": "PIPERACILLIN + TAZOBACTAM"
+       },
+       {
+        "key": "63323-981",
+        "label": "Product",
+        "name": "Piperacillin and Tazobactam"
+       },
+       {
+        "key": "S338690598",
+        "label": "Site",
+        "name": "Haupt Pharma Latina S.r.l."
+       }
+      ],
+      "rels": [
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": null,
+        "setid": null,
+        "to": null,
+        "type": "IS",
+        "version": null
+       },
+       {
+        "from": "2022-11-04",
+        "setid": "dc8208ea-a632-4291-a90b-2eba9a33bb40",
+        "to": "9999-12-31",
+        "type": "MADE_AT",
+        "version": 6
+       }
+      ]
+     }
+    ],
+    "rows_sha256": "8251a145a7616711dc7689e533cffbc54bfbff0b0b36f6911693565d1b8043d7",
+    "verdict": "FOUND",
+    "note": "Found a product whose named factories share no site and no registrant with the product's own factories or the plants the event hit."
+   },
+   "ms": 8.7,
+   "truncated_for_model": true
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 6623,
+    "output_tokens": 680,
+    "reasoning_tokens_in_output": 415,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.15,
+   "calls": [
+    {
+     "id": "d290d81d6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "The nearest independent source for 35369-0502 (Shandong Anxin Piperacillin and Tazobactam) today is Zosyn in Galaxy Containers, NDC 0206-8860 (Wyeth Pharmaceuticals), same drug, 3 hops away, made at Baxter's site (DUNS 194684502) whose registrant does not overlap with the source named on 35369-0502's label.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "0206-8860"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "35369-0502",
+       "0206-8860",
+       "0338-0502",
+       "554518058",
+       "194684502"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "The nearest independent source for 35369-0502 (Shandong Anxin Piperacillin and Tazobactam) today is Zosyn in Galaxy Containers, NDC 0206-8860 (Wyeth Pharmaceuticals), same drug, 3 hops away, made at Baxter's site (DUNS 194684502) whose registrant does not overlap with the source named on 35369-0502's label.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "0206-8860"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "35369-0502",
+   "0206-8860",
+   "0338-0502",
+   "554518058",
+   "194684502"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 10857,
+  "output_tokens": 963,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-N03",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 6.13,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0121833,
+ "score": {
+  "qid": "v2-N03",
+  "pattern": "N_nearest_independent",
+  "cluster": "PIPERACILLIN + TAZOBACTAM|INJ",
+  "arm": "E2",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 5,
+  "cited_valid": 4,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 10857,
+  "output_tokens": 963,
+  "cost_usd": 0.0121833,
+  "wall_s": 6.13
+ }
+}

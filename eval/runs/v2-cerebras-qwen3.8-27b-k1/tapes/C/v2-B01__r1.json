@@ -1,0 +1,238 @@
+{
+ "tape_version": 1,
+ "question": "A buyer relies on product 70710-1875 (Zydus Pharmaceuticals USA Inc.). Would product 70771-1971 (Zydus Lifesciences Limited) be an independent backup today? Give the backup verdict for current product 70710-1875 and candidate 70771-1971 today. Put the verdict in the verdict field.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:28:13+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 1904,
+    "output_tokens": 436,
+    "reasoning_tokens_in_output": 278,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 1.56,
+   "calls": [
+    {
+     "id": "692ba23ee",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\n\n# Product details\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, l.name AS labeler_name, d.name AS drug_name, d.route? AS _\n    FROM product p JOIN labeler l ON p.labeler_id=l.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(ndc)\n    print(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\n\n# Product details\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, l.name AS labeler_name, d.name AS drug_name, d.route? AS _\n    FROM product p JOIN labeler l ON p.labeler_id=l.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(ndc)\n    print(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\n\n# Product details\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, l.name AS labeler_name, d.name AS drug_name, d.route? AS _\n    FROM product p JOIN labeler l ON p.labeler_id=l.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(ndc)\n    print(df)"
+    },
+    "rows": [
+     ""
+    ],
+    "rows_sha256": "055539df4a0b804c58caf46c0cd2941af10d64c1395ddd8e50b5f55d945841e6",
+    "error": "Traceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 21, in <module>\n    val = eval(compile(code, \"<cell>\", \"eval\"), g)\n               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 1\n    import duckdb\n    ^^^^^^\nSyntaxError: invalid syntax\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/tmp/rxtwin_sandbox_wueb4ebo/worker.py\", line 25, in <module>\n    exec(compile(code, \"<cell>\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<cell>\", line 6, in <module>\n  File \"/workspace/relate/product/.venv/lib/python3.13/site-packages/duckdb/_relation.py\", line 4467, in module_sql\n    return sql(_connection(connection), query, alias, params)\n_duckdb.ParserException: Parser Error: syntax error at or near \"?\"\n\nLINE 2: ....generic, l.name AS labeler_name, d.name AS drug_name, d.route? AS _\n                                                                         ^\n"
+   },
+   "ms": 9.2,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2607,
+    "output_tokens": 179,
+    "reasoning_tokens_in_output": 15,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.43,
+   "calls": [
+    {
+     "id": "209563d68",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, p.route, l.name AS labeler_name, d.name AS drug_name, d.shortage_status\n    FROM product p\n    JOIN labeler l ON p.labeler_id=l.id\n    JOIN drug d ON p.drug_id=d.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(df)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, p.route, l.name AS labeler_name, d.name AS drug_name, d.shortage_status\n    FROM product p\n    JOIN labeler l ON p.labeler_id=l.id\n    JOIN drug d ON p.drug_id=d.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(df)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    df = duckdb.sql(f\"\"\"\n    SELECT p.id, p.name, p.generic, p.route, l.name AS labeler_name, d.name AS drug_name, d.shortage_status\n    FROM product p\n    JOIN labeler l ON p.labeler_id=l.id\n    JOIN drug d ON p.drug_id=d.id\n    WHERE p.id='{ndc}'\n    \"\"\").df()\n    print(df)"
+    },
+    "rows": [
+     "           id               name            generic                          route                    labeler_name          drug_name shortage_status\n0  70710-1875  CALCITONIN SALMON  CALCITONIN SALMON  [INTRAMUSCULAR, SUBCUTANEOUS]  Zydus Pharmaceuticals USA Inc.  CALCITONIN SALMON                \n           id               name            generic                          route                labeler_name          drug_name shortage_status\n0  70771-1971  CALCITONIN SALMON  CALCITONIN SALMON  [INTRAMUSCULAR, SUBCUTANEOUS]  Zydus Lifesciences Limited  CALCITONIN SALMON                \n"
+    ],
+    "rows_sha256": "baacbde49e26f4d9b8707363972435324d5985a172aef1bbca334223681ef7ac"
+   },
+   "ms": 25.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 3171,
+    "output_tokens": 441,
+    "reasoning_tokens_in_output": 63,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.68,
+   "calls": [
+    {
+     "id": "877a2ae68",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    print('===', ndc, 'factories (made_at) in force today')\n    df = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df)\n    print('===', ndc, 'other_op sites in force today')\n    df2 = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.name AS reg_name\n    FROM other_op m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df2)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 2,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    print('===', ndc, 'factories (made_at) in force today')\n    df = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df)\n    print('===', ndc, 'other_op sites in force today')\n    df2 = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.name AS reg_name\n    FROM other_op m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df2)"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\ntoday = '2026-12-10'\n\nfor ndc in ['70710-1875','70771-1971']:\n    print('===', ndc, 'factories (made_at) in force today')\n    df = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.duns AS reg_duns, r.name AS reg_name, r.masked\n    FROM made_at m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df)\n    print('===', ndc, 'other_op sites in force today')\n    df2 = duckdb.sql(f\"\"\"\n    SELECT m.setid, m.version, m.from_date, m.to_date, m.ops, s.id AS site_id, s.duns, s.name AS site_name, r.name AS reg_name\n    FROM other_op m\n    JOIN site s ON m.site_id=s.id\n    LEFT JOIN registrant r ON s.registrant_id=r.id\n    WHERE m.product_id='{ndc}' AND m.from_date <= '{today}' AND '{today}' < m.to_date\n    ORDER BY s.duns\n    \"\"\").df()\n    print(df2)"
+    },
+    "rows": [
+     "=== 70710-1875 factories (made_at) in force today\n                                  setid  version   from_date     to_date                      ops     site_id       duns                   site_name   reg_duns                    reg_name  masked\n0  0365ebf8-0cb6-49ce-bfde-707d42b9ab00        1  2026-04-10  9999-12-31  [analysis, manufacture]  S873671928  873671928  Zydus Lifesciences Limited  873671928  Zydus Lifesciences Limited   False\n=== 70710-1875 other_op sites in force today\nEmpty DataFrame\nColumns: [setid, version, from_date, to_date, ops, site_id, duns, site_name, reg_name]\nIndex: []\n=== 70771-1971 factories (made_at) in force today\n                                  setid  version   from_date     to_date                                       ops     site_id       duns                   site_name   reg_duns  \\\n0  6a0fdcc3-9dca-4936-8601-9ec87457263d        1  2026-04-10  9999-12-31  [analysis, api manufacture, manufacture]  S873671928  873671928  Zydus Lifesciences Limited  873671928   \n\n                     reg_name  masked  \n0  Zydus Lifesciences Limited   False  \n=== 70771-1971 other_op sites in force today\nEmpty DataFrame\nColumns: [setid, version, from_date, to_date, ops, site_id, duns, site_name, reg_name]\nIndex: []\n"
+    ],
+    "rows_sha256": "2c32b53650dcbde991065b9dbe6d7f2cd0389d90df37607c0ce1431490f85fde"
+   },
+   "ms": 77.1,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 3,
+   "text": "\n\nBoth products are CALCITONIN SALMON products with one factory each in their current labels:\n- 70710-1875 (Zydus Pharmaceuticals USA Inc.): factory = site 873671928 (Zydus Lifesciences Limited), ops [analysis, manufacture], in force since 2026-04-10 (current).\n- 70771-1971 (Zydus Lifesciences Limited): factory = site 873671928 (Zydus Lifesciences Limited), ops [analysis, api manufacture, manufacture], in force since 2026-04-10 (current).\n\nBoth labels name a factory (not UNKNOWN), and they share factory DUNS 873671928, so the verdict is SAME_PLANT \u2014 it would not be an independent backup.\n\n",
+   "usage": {
+    "input_tokens": 4484,
+    "output_tokens": 1000,
+    "reasoning_tokens_in_output": 553,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 7.01,
+   "calls": [
+    {
+     "id": "fd54d657c",
+     "name": "submit_answer",
+     "args": {
+      "answer": "No. Both 70710-1875 (Zydus Pharmaceuticals USA Inc.) and 70771-1971 (Zydus Lifesciences Limited) are manufacture-named at the same factory, site DUNS 873671928 (Zydus Lifesciences Limited), on their current labels in force today, so it is not an independent backup.",
+      "verdict": "SAME_PLANT",
+      "keys": [
+       "70710-1875",
+       "70771-1971",
+       "873671928"
+      ],
+      "count": -1,
+      "cited_keys": [
+       "70710-1875",
+       "70771-1971",
+       "873671928"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "No. Both 70710-1875 (Zydus Pharmaceuticals USA Inc.) and 70771-1971 (Zydus Lifesciences Limited) are manufacture-named at the same factory, site DUNS 873671928 (Zydus Lifesciences Limited), on their current labels in force today, so it is not an independent backup.",
+  "verdict": "SAME_PLANT",
+  "keys": [
+   "70710-1875",
+   "70771-1971",
+   "873671928"
+  ],
+  "count": -1,
+  "cited_keys": [
+   "70710-1875",
+   "70771-1971",
+   "873671928"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 12166,
+  "output_tokens": 2056,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 3,
+ "tool_errors": 1,
+ "qid": "v2-B01",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 9.79,
+ "backoff_wait_s": 7.0,
+ "cost_usd": 0.015107780000000001,
+ "score": {
+  "qid": "v2-B01",
+  "pattern": "B_backup_verdict",
+  "cluster": "CALCITONIN SALMON|INJ",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 3,
+  "tool_errors": 1,
+  "input_tokens": 12166,
+  "output_tokens": 2056,
+  "cost_usd": 0.015107780000000001,
+  "wall_s": 9.79
+ }
+}

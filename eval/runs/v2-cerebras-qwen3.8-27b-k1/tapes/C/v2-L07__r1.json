@@ -1,0 +1,195 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 55150-282, 55150-207, 0781-3000, 0143-9398, 72572-416, 25021-161, 0409-1390, 68001-324, 0143-9485, 63323-507, 43598-901, 70594-076, 55150-208, 44647-051, 63323-823, 68001-323. Which of them had a label in force on 2023-07-19 that named the plant with DUNS 864425497 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:30:39+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2048,
+    "output_tokens": 665,
+    "reasoning_tokens_in_output": 548,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 3.68,
+   "calls": [
+    {
+     "id": "2aabcce3a",
+     "name": "run_python",
+     "args": {
+      "code": "t = duckdb.sql(\"\"\"\nSELECT * FROM site WHERE duns='864425497'\n\"\"\").df()\nprint(t)\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(duckdb.sql(\"SELECT * FROM product LIMIT 5\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM product\").df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "t = duckdb.sql(\"\"\"\nSELECT * FROM site WHERE duns='864425497'\n\"\"\").df()\nprint(t)\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(duckdb.sql(\"SELECT * FROM product LIMIT 5\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM product\").df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "t = duckdb.sql(\"\"\"\nSELECT * FROM site WHERE duns='864425497'\n\"\"\").df()\nprint(t)\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 250)\nprint(duckdb.sql(\"SELECT * FROM product LIMIT 5\").df())\nprint(duckdb.sql(\"SELECT COUNT(*) FROM product\").df())"
+    },
+    "rows": [
+     "           id       duns                               name country registrant_id\n0  S864425497  864425497  EUGIA PHARMA SPECIALITIES LIMITED     IND    R650804896\n          id             name            generic                                 setid           route          dosage_form marketing_category  labeler_id                drug_id\n0  0002-0800  Sterile Diluent            diluent  c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325              WATER|INJ\n1  0002-1200           Amyvid   Florbetapir F 18  bb5a5043-0f51-11df-8a39-0800200c9a66   [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L006421325   FLORBETAPIR F 18|INJ\n2  0002-1220           TAUVID  Flortaucipir F-18  b483abad-5230-462a-adfb-1a65160f01d0   [INTRAVENOUS]  INJECTION, SOLUTION                NDA  L006421325  FLORTAUCIPIR F 18|INJ\n3  0002-1436         EMGALITY  galcanezumab-gnlm  33a147be-233a-40e8-a55e-e40936e28db0  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325       GALCANEZUMAB|INJ\n4  0002-1442            Omvoh   mirikizumab-mrkz  472cbe04-263e-433d-9a0f-58c1b50b715a  [SUBCUTANEOUS]  INJECTION, SOLUTION                BLA  L006421325        MIRIKIZUMAB|INJ\n   count_star()\n0          8844\n"
+    ],
+    "rows_sha256": "555cb34dfbd60f88b8f79844b0db94306244594f332a3b505adc6b0a2f35cb2a"
+   },
+   "ms": 20.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2941,
+    "output_tokens": 269,
+    "reasoning_tokens_in_output": 124,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 5.74,
+   "calls": [
+    {
+     "id": "f90444721",
+     "name": "run_python",
+     "args": {
+      "code": "t = duckdb.sql(\"\"\"\nSELECT DISTINCT p.id AS ndc, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S864425497'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nORDER BY p.id\n\"\"\").df()\nprint(t.to_string())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 1,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "t = duckdb.sql(\"\"\"\nSELECT DISTINCT p.id AS ndc, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S864425497'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nORDER BY p.id\n\"\"\").df()\nprint(t.to_string())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "t = duckdb.sql(\"\"\"\nSELECT DISTINCT p.id AS ndc, m.setid, m.version, m.from_date, m.to_date, m.ops\nFROM made_at m\nJOIN product p ON p.id = m.product_id\nWHERE m.site_id = 'S864425497'\n  AND m.from_date <= '2023-07-19' AND m.to_date > '2023-07-19'\nORDER BY p.id\n\"\"\").df()\nprint(t.to_string())"
+    },
+    "rows": [
+     "         ndc                                 setid  version   from_date     to_date                                             ops\n0  55150-207  bf1d3433-9e3f-40a0-8bff-c8ceaa8bab7c        8  2023-04-05  2024-12-30        [analysis, api manufacture, manufacture]\n1  55150-208  bf1d3433-9e3f-40a0-8bff-c8ceaa8bab7c        8  2023-04-05  2024-12-30        [analysis, api manufacture, manufacture]\n2  55150-282  31bcf16f-e0c1-47d1-9852-de898a856f6e        6  2023-02-28  2024-07-10  [analysis, api manufacture, manufacture, pack]\n"
+    ],
+    "rows_sha256": "7ba3b74c26fb57bf33e55c2a52e9af984033fe813c6221173f4713a6056cee66"
+   },
+   "ms": 36.3,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 2,
+   "text": "\n\nThe site with DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) is named as a factory on labels in force on 2023-07-19 for three NDCs: 55150-207, 55150-208, and 55150-282 \u2014 all three are on the buyer's list.\n\n",
+   "usage": {
+    "input_tokens": 3567,
+    "output_tokens": 585,
+    "reasoning_tokens_in_output": 247,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.72,
+   "calls": [
+    {
+     "id": "dabfdf2e6",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Three of the listed products had a label in force on 2023-07-19 naming the plant with DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) as a factory: 55150-207, 55150-208, and 55150-282.",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "55150-207",
+       "55150-208",
+       "55150-282"
+      ],
+      "count": 3,
+      "cited_keys": [
+       "55150-207",
+       "55150-208",
+       "55150-282"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Three of the listed products had a label in force on 2023-07-19 naming the plant with DUNS 864425497 (EUGIA PHARMA SPECIALITIES LIMITED) as a factory: 55150-207, 55150-208, and 55150-282.",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "55150-207",
+   "55150-208",
+   "55150-282"
+  ],
+  "count": 3,
+  "cited_keys": [
+   "55150-207",
+   "55150-208",
+   "55150-282"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 8556,
+  "output_tokens": 1519,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "qid": "v2-L07",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 10.2,
+ "backoff_wait_s": 8.0,
+ "cost_usd": 0.01073375,
+ "score": {
+  "qid": "v2-L07",
+  "pattern": "L_list_check",
+  "cluster": "site:S864425497",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 3,
+  "cited_valid": 3,
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "input_tokens": 8556,
+  "output_tokens": 1519,
+  "cost_usd": 0.01073375,
+  "wall_s": 10.2
+ }
+}

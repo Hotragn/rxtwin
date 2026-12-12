@@ -1,0 +1,179 @@
+{
+ "tape_version": 1,
+ "question": "A buyer has a list of products: 69097-907, 15054-1090, 76282-720, 69097-870, 69097-908, 15054-1060, 69097-880, 76282-719, 69097-890, 69097-906, 76282-718, 15054-1120, 70121-2517. Which of them had a label in force today that named the plant with DUNS 503272186 as a factory? List their NDCs. Put the identifiers in keys.",
+ "arm": "C",
+ "toolset": {
+  "kind": "python-sandbox",
+  "tools": [
+   "run_python"
+  ],
+  "network": "off (unshare -rn)",
+  "call_timeout_s": 30.0
+ },
+ "model": {
+  "provider": "litellm",
+  "model": "cerebras/qwen-3.8-27b",
+  "options": {}
+ },
+ "recorded_at": "2026-12-11T23:28:45+00:00",
+ "system_sha256": "4bce8e28a0612be10e77923deeb9a2adf57caf115471c2914d7a5e0d67bdd25d",
+ "tools_sha256": "14a6e9b76fb1838afb05d34e84756b1b9b271f2a873b6b600efb533db53c246d",
+ "tool_budget": 20,
+ "steps": [
+  {
+   "type": "model",
+   "turn": 0,
+   "text": "\n\n",
+   "usage": {
+    "input_tokens": 2008,
+    "output_tokens": 186,
+    "reasoning_tokens_in_output": 56,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.55,
+   "calls": [
+    {
+     "id": "515613afa",
+     "name": "run_python",
+     "args": {
+      "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name FROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '503272186' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "turn": 0,
+   "tool": "run_python",
+   "args_raw": {
+    "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name FROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '503272186' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())"
+   },
+   "result": {
+    "tool": "run_python",
+    "args": {
+     "code": "import duckdb\nsql = \"\"\"\nSELECT p.id, p.name FROM product p\nJOIN made_at m ON m.product_id = p.id\nJOIN site s ON s.id = m.site_id\nWHERE s.duns = '503272186' AND m.from_date <= '2026-12-10' AND m.to_date > '2026-12-10'\n\"\"\"\nprint(duckdb.sql(sql).df())"
+    },
+    "rows": [
+     "          id                name\n0  69097-870  Lanreotide Acetate\n1  69097-880  Lanreotide Acetate\n2  69097-890  Lanreotide Acetate\n3  69097-906  LANREOTIDE ACETATE\n4  69097-907  LANREOTIDE ACETATE\n5  69097-908  LANREOTIDE ACETATE\n6  76282-718  LANREOTIDE ACETATE\n7  76282-719  LANREOTIDE ACETATE\n8  76282-720  LANREOTIDE ACETATE\n"
+    ],
+    "rows_sha256": "97f3fe974744bbd223394e385e4ed61d75cd05d0af47bae52160946e35d9d561"
+   },
+   "ms": 29.7,
+   "truncated_for_model": false
+  },
+  {
+   "type": "model",
+   "turn": 1,
+   "text": "\n\nThe query directly answered the question \u2014 products whose label now in force (from \u2264 2026-12-10 < to) specify DUNS 503272186 as a **factory** (MADE_AT). Of the 13 NDCs on the buyer's list, 9 match; 15054-1090, 15054-1060, 15054-1120, and 70121-2517 do not name that plant as a factory.\n\n",
+   "usage": {
+    "input_tokens": 2539,
+    "output_tokens": 1154,
+    "reasoning_tokens_in_output": 592,
+    "retries": 0
+   },
+   "stop": "tool_calls",
+   "latency_s": 0.82,
+   "calls": [
+    {
+     "id": "49b423373",
+     "name": "submit_answer",
+     "args": {
+      "answer": "Nine of the listed products had a label in force today naming DUNS 503272186 as a factory: 69097-907, 76282-720, 69097-870, 69097-908, 69097-880, 69097-890, 69097-906, 76282-719, and 76282-718 (all lanreotide acetate products).",
+      "verdict": "NOT_APPLICABLE",
+      "keys": [
+       "69097-907",
+       "76282-720",
+       "69097-870",
+       "69097-908",
+       "69097-880",
+       "69097-890",
+       "69097-906",
+       "76282-719",
+       "76282-718"
+      ],
+      "count": 9,
+      "cited_keys": [
+       "69097-907",
+       "76282-720",
+       "69097-870",
+       "69097-908",
+       "69097-880",
+       "69097-890",
+       "69097-906",
+       "76282-719",
+       "76282-718",
+       "503272186"
+      ],
+      "unknown_reason": ""
+     }
+    }
+   ]
+  }
+ ],
+ "final": {
+  "answer": "Nine of the listed products had a label in force today naming DUNS 503272186 as a factory: 69097-907, 76282-720, 69097-870, 69097-908, 69097-880, 69097-890, 69097-906, 76282-719, and 76282-718 (all lanreotide acetate products).",
+  "verdict": "NOT_APPLICABLE",
+  "keys": [
+   "69097-907",
+   "76282-720",
+   "69097-870",
+   "69097-908",
+   "69097-880",
+   "69097-890",
+   "69097-906",
+   "76282-719",
+   "76282-718"
+  ],
+  "count": 9,
+  "cited_keys": [
+   "69097-907",
+   "76282-720",
+   "69097-870",
+   "69097-908",
+   "69097-880",
+   "69097-890",
+   "69097-906",
+   "76282-719",
+   "76282-718",
+   "503272186"
+  ],
+  "unknown_reason": ""
+ },
+ "outcome": "answered",
+ "usage": {
+  "input_tokens": 4547,
+  "output_tokens": 1340,
+  "thinking_tokens": 0
+ },
+ "tool_calls": 1,
+ "tool_errors": 0,
+ "qid": "v2-L05",
+ "run": 1,
+ "run_id": "v2-cerebras-qwen3.8-27b-k1",
+ "store_sha256": "3ffcbf8762f60e0e56d1d3c820e69218e6de66642b00cb7d539026bd6709aab4",
+ "wall_s": 1.39,
+ "backoff_wait_s": 0.0,
+ "cost_usd": 0.0064981299999999995,
+ "score": {
+  "qid": "v2-L05",
+  "pattern": "L_list_check",
+  "cluster": "site:S503272186",
+  "arm": "C",
+  "run": 1,
+  "model": "cerebras/qwen-3.8-27b",
+  "outcome": "answered",
+  "correct": true,
+  "confidently_wrong": false,
+  "abstained": false,
+  "unknowable": false,
+  "cited": 10,
+  "cited_valid": 9,
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "input_tokens": 4547,
+  "output_tokens": 1340,
+  "cost_usd": 0.0064981299999999995,
+  "wall_s": 1.39
+ }
+}
