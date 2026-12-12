@@ -5,11 +5,21 @@
 When a drug plant goes down, hospital buyers switch to the same drug from a different company. Often that backup comes from the same plant, because many companies sell products made in one shared plant, and the box does not say so. RxTwin makes that visible across the whole US injectable market. It joins FDA labels (DailyMed), FDA's establishment registration list and FDA's drug shortage list into one [Relate](https://relatedb.ai) graph, and gives a buyer, or the buyer's AI agent, tools that answer "does this backup share a plant with what I buy now?" with a verdict and the graph path behind it. Every number below can be recomputed from the graph, in your browser or from the command line.
 
 <!-- TODO before publishing: live page link, video link. -->
-**[Live page](#try-it)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
+**[Live page](#try-it)** · **[Quickstart](#quickstart)** · **[How it works](#how-it-works-end-to-end)** · **[Results](#results)** · **[For judges](#for-judges)** · **[Docs](#docs)**
 
 ![The RxTwin page: the Fenwal ACD-A label in force on September 26, 2024, with its factory line circled, and the SAME_PLANT verdict from the graph](docs/img/first-screen-1440.png)
 
 Relate 1.6.0, pinned. Mode: single file. The graph is one file, `store/rxtwin.rl`, committed in this repo.
+
+**At a glance**
+
+| | |
+|---|---|
+| What I built | A check a buyer, or the buyer's AI agent, runs before switching to a backup drug: does the backup's label name the same plant as the product it replaces, on that date? Four ways in: the browser, the CLI, an HTTP API and MCP. |
+| Why Relate | The question is a dated path (product, label version, plant, registrant), and Relate keeps that whole graph in one file that runs the same in Python, behind MCP and, compiled to WebAssembly, in your browser tab with no server. Its classify check lets an agent run its own read-only Cypher safely. [More](#why-relate) |
+| What I measured | How often the shared plant problem occurs across the whole FDA graph ([the problem, at scale](#the-problem-at-scale)); three AI agents on 90 frozen questions, scored against keys computed before any run ([Results](#results)); and query speed, cost and reliability ([Engineering metrics](#engineering-metrics)). |
+| Why it matters | A backup that shares the failed plant fails with it. A buyer's agent that calls such a backup independent sends the hospital into the same outage, so the eval counts those answers on their own, and every answer carries its path and a row hash anyone can recheck. |
+
 
 **Credits.** ProPublica's Rx Inspector matched more than 39,250 generic drug products to a "manufacturing facility", using FDA's registration list, which carries an FDA establishment identifier and a DUNS number for each site ([methodology](https://www.propublica.org/article/rx-inspector-fda-generic-drug-tool-methodology)). Galdin (2023, "Resilience of Global Supply Chains and Generic Drug Shortages", Princeton job market paper, no DOI) mapped injectables to plants and shortages. Gallery entry #131 Same Batch walks the same upstream-source path pattern on FDA data. #97 No Substitute asks whether a substitute exists; RxTwin asks which plant it shares. That the same plant sits behind different labelers is not my discovery. What RxTwin adds is the check, run by an agent at the moment a buyer picks a backup, with the evidence attached.
 
