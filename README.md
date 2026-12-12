@@ -308,6 +308,21 @@ I built the code, tests and write-up with Claude Code (Claude Opus 5.5), run as 
 
 The eval's agents ran on `qwen-3.8-27b` on Cerebras through LiteLLM, the pre-registered primary model, and on `gpt-oss-120b` on Cerebras as a second model reported apart. Earlier harness tests used the Groq and Gemini free tiers; none of those runs is scored.
 
+## Engineering metrics
+
+All measured on one machine (Intel Xeon, 8 cores, 16 GB RAM, Linux, Python 3.13.5, Relate v1.6.0, headless Chrome 156) on December 11, 2026. Method and every number: [docs/metrics.md](docs/metrics.md).
+
+| What | Measured |
+|---|---|
+| Store | `store/rxtwin.rl` is 2.1 MB: 11,860 nodes and 38,303 relationships. Cold start to the first answer: 197 ms with the relate CLI, 285 ms from Python (median of 5). |
+| Query speed | p50 over 10 timed runs per tool. The verdict tools (`check_backup`, `check_against_event`, `plant_exposure`, `nearest_independent_source`) answer in 2 to 5 ms in Python and 4 to 11 ms in Relate WebAssembly in the browser. The slowest, `outage_impact`, takes about 1.2 s in Python and 2.1 s in the browser. All three engines (Python, the CLI and WebAssembly) return the same row hash for every call, or the run fails. |
+| Browser | Relate WebAssembly (3.4 MB gzipped) and the graph export (0.9 MB gzipped) load and give the first answer in 7.9 s on this machine, with no server. |
+| Agents (v1, `qwen-3.8-27b`) | Median time per question without the eval's pacing waits: 2.2 s (code sandbox), 2.4 s (Relate MCP), 1.8 s (typed tools). Cost per question at list price: $0.0250, $0.0205 and $0.0217. Confidently wrong: 1, 0 and 0 of 90. |
+| CI | GitHub Actions run 48897711753: 314 tests passed, 1 skipped, in 330 s. |
+| Fresh clone | `make relate`, `make setup` and `make demo` from a clean clone, with no Relate installed before: `SAME_PLANT` with the Fenwal row hash. `make test`: 310 passed. |
+| Rebuild | Two builds of the store from `data/csv` give the same graph hash. The `.rl` file's own bytes differ between builds, so every check hashes the graph, never the file. |
+| Deployment | The site is 84 static files (about 20 MB). A static host serves it; every answer runs in the browser. |
+
 ## Repository layout
 
 | Folder | What it holds |
@@ -322,8 +337,6 @@ The eval's agents ran on `qwen-3.8-27b` on Cerebras through LiteLLM, the pre-reg
 | `docs/` | Method, schema, Relate usage, results, sources, the numbers registry and the FAQ. |
 | `scripts/` | Install, smoke test and deployment helpers. |
 | `team/` | How the work was split between Claude Code sessions: briefs, decisions and each session's notes. Kept as a record of the AI-assisted process. |
-
-<!-- METRICS: an "Engineering metrics" section goes above this one once docs/metrics.md lands (team/briefs/metrics.md): Relate query p50 and p95 in Python, the CLI and WASM; store size and cold open; agent latency, tool calls, tokens, cost per question, confidently wrong and abstention per arm; CI tests and runtime; fresh-clone times; the deterministic graph hash; the static deployment. -->
 
 ## Docs
 
