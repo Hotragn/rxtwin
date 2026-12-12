@@ -1,6 +1,6 @@
 # RxTwin demo video: narration
 
-Draft by research, Fri Dec 11, 19:10 ET, shaped on the five moments in team/briefs/video.md (one per judging criterion). Final after the v2 recount (about 19:40): only the bracketed v2 sentence is missing. Read at a calm pace. The registry ids at the end of each part are not read aloud. Every number is checked against docs/numbers.json. Voice: "I" for what Hotragn did; no adjectives about the product.
+Final, Fri Dec 11, 20:00 ET, after research's independent v2 recount. Shaped on the five moments in the video brief (one per judging criterion). Read at a calm pace. The registry ids at the end of each part are not read aloud. Every number is checked against docs/numbers.json. Voice: "I" for what Hotragn did; no adjectives about the product.
 
 ## Opening, the problem (/ , the scale numbers computing live with their hash)
 
@@ -34,16 +34,17 @@ ids: tape.typed.calls, tape.typed.answer_ndc
 
 ## 5. Documentation and reproducibility (make numbers passing; the pre-registration commit beside the results)
 
-make numbers recomputes every number shown here. I froze the questions and the scoring rule in commit 3b0af13 before any run. One model answered 90 questions three ways: a code sandbox got 84 right, Relate MCP 82, my typed tools 73. MCP tied the sandbox, and the sandbox beat my tools. [v2, about 25 words: on 42 new questions, ...]
+make numbers recomputes every number shown here. I froze the questions and the scoring rule in commit 3b0af13 before any run. One model answered 90 questions three ways: a code sandbox got 84 right, Relate MCP 82, my typed tools 73. MCP tied the sandbox, and the sandbox beat my tools. Then I added four tools and asked 42 new questions: sandbox 40, Relate MCP 38, my tools 36. Under the same rule, both are ties.
 
-ids: eval.freeze_commit, eval.C.of, eval.D.of, eval.E.of, the v2 entries
+ids: eval.freeze_commit, eval.C.of, eval.D.of, eval.E.of, eval2.C.of, eval2.D.of, eval2.E2.of, eval2.E2-C.ci, eval2.D-C.ci (both contain 0: Tie)
 
 ## Close (/ , the repo link)
 
 The store, every run and every source are in the repo.
 
 ## Notes
-- About 265 spoken words before the v2 sentence, about 290 with it (about 2 minutes at 150 a minute). If the cut runs long, drop "The other 2 are not in my data." first, then "In a shortage,".
+- About 295 spoken words (just under 2 minutes at 150 a minute). If the cut runs long, drop "The other 2 are not in my data." first, then "In a shortage,", then "Each" sentences of moment 2.
+- v2: "both are ties" is the pre-registered word for intervals that contain 0 (E2 minus sandbox -21.2 to 0.0, Relate MCP minus sandbox -12.2 to 0.0). Do not say the tools "caught up" or "won".
 - "Version 6 to version 7" is what the shot shows. The date of the change (November 26, 2025) is registered (label.v7_published_prose) if the shot holds on it.
 - "Shares no plant with North Cove": the verdict is `NO_SHARED_SOURCE` (no shared plant and no shared registrant). The shorter wording is true.
 - Moment 2 names no count of broken products, because the shot picks the plant. If qa's shot fixes the plant, register its count and say it.
