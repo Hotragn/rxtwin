@@ -101,6 +101,24 @@ function cleanArgs(t, args) {
   return out;
 }
 
+// The same limits as rxtwin/inputs.py check(): a list counted as sent (before repeats are dropped), and no limit below 1.
+function checkLimits(t, args) {
+  for (const [name, p] of Object.entries(t.params)) {
+    const value = args[name];
+    if (value === null || value === undefined) continue;
+    if (p.kind === "ndc_list") {
+      const items = typeof value === "string" ? value.split(/[\n,;]+/) : value;
+      if (Array.isArray(items)) {
+        const n = items.filter((x) => x !== null && x !== undefined && String(x).trim() !== "").length;
+        if (n > p.max) throw new ToolInputError(`at most ${p.max} NDCs in one call, got ${n}; split the list`);
+      }
+    } else if (p.kind === "limit" && (typeof value === "number" || typeof value === "string")) {
+      const text = String(value).trim();
+      if (/^-?\d+$/.test(text) && parseInt(text, 10) < 1) throw new ToolInputError(`${name} must be at least 1, got ${value}`);
+    }
+  }
+}
+
 export function localToday() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -133,6 +151,7 @@ export function normalize(spec, tool, args, today) {
   const t = spec.tools[tool] || spec.aliases[tool];
   if (!t) throw new ToolInputError(`unknown tool "${tool}"`);
   today = today || localToday();
+  checkLimits(t, args || {});
   args = cleanArgs(t, { ...(args || {}) });
   const unknown = Object.keys(args).filter((k) => !(k in t.params)).sort();
   if (unknown.length) throw new ToolInputError(`unknown argument(s) for ${tool}: ${unknown.join(", ")}`);

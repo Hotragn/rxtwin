@@ -155,3 +155,24 @@ def test_store_summary_input_rules(tools):
     with pytest.raises(ToolInputError, match="measure must be one of totals"):
         tools.run("store_summary", {"measure": "everything"})
     assert tools.run("store_summary", {"measure": " TOP_PLANTS ", "limit": 2})["args"]["measure"] == "top_plants"
+
+
+def test_surface_limits():
+    """rxtwin/inputs.py, in front of every surface: a list is counted as sent, and a limit below 1 is refused."""
+    from rxtwin import inputs
+    inputs.install()
+    t = Tools(STORE, today=TODAY)
+    try:
+        with pytest.raises(ToolInputError, match="at most 50 NDCs in one call, got 51; split the list"):
+            t.run("check_list", {"ndcs": ["0942-0641"] * 51})
+        with pytest.raises(ToolInputError, match="at most 50 NDCs in one call, got 51"):
+            t.run("check_list", {"ndcs": ",".join(["0942-0641"] * 51)})
+        assert len(t.run("check_list", {"ndcs": ["0942-0641"] * 50})["rows"]) == 1
+        for bad in (0, "0", -3):
+            with pytest.raises(ToolInputError, match="limit must be at least 1"):
+                t.run("store_summary", {"measure": "top_labelers", "limit": bad})
+            with pytest.raises(ToolInputError, match="limit must be at least 1"):
+                t.run("find_product", {"text": "heparin", "limit": bad})
+        assert len(t.run("store_summary", {"measure": "top_labelers", "limit": 1})["rows"]) == 1
+    finally:
+        t.close()

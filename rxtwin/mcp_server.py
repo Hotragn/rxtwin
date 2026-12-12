@@ -37,8 +37,8 @@ Event = Annotated[str | None, Field(description="Event id, e.g. 'helene-2024'.")
 
 
 def build_server(store: str | Path | None = None) -> MCPServer:
-    from . import templates_v2
-    templates_v2.install()  # the v2 tools and the NDC cleaning (templates.json itself stays frozen)
+    from . import inputs
+    inputs.install()  # the v2 tools, the NDC cleaning and the input limits (templates.json itself stays frozen)
     def open_store():
         tools = Tools(store or DEFAULT_STORE)
         return {"conn": tools.conn, "tools": tools, "guard": Guard(conn=tools.conn)}

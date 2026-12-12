@@ -68,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
     o.add_argument("event")
     o.add_argument("--date")
     ls = sub.add_parser("list", help="check up to 50 NDCs at once, against a date, an event or a plant (v2)")
-    ls.add_argument("ndcs", nargs="+", help="NDCs, or one file with one NDC per line (commas also split)")
+    ls.add_argument("ndcs", nargs="*", help="NDCs, or one file with one NDC per line (commas also split)")
     ls.add_argument("--date")
     ls.add_argument("--event")
     ls.add_argument("--plant", help="a plant's DUNS")
@@ -101,8 +101,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from . import templates_v2
-    templates_v2.install()  # the site and v2 tools, and the NDC cleaning, for every command
+    from . import inputs
+    inputs.install()  # the site and v2 tools, the NDC cleaning and the input limits, for every command
     args = build_parser().parse_args(argv)
     if args.cmd == "serve-mcp":
         from .mcp_server import main as serve

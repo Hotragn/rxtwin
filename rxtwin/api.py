@@ -35,7 +35,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import site_templates, templates_v2
+from . import inputs, site_templates, templates_v2
 from .export import export_graph, rebuild_in_memory
 from .guard import DEFAULT_TIMEOUT_S as TIMEOUT_S, Guard
 from .owner import BUSY, NoQueue, Owner, close_at_exit
@@ -43,7 +43,7 @@ from .rerun import bound_params
 from .tools import DEFAULT_STORE, SPEC, ToolInputError, Tools, _date, template_id
 from .whatif import what_if_on
 
-templates_v2.install()  # site and v2 templates, and the NDC cleaning (templates.json itself stays frozen)
+inputs.install()  # site and v2 templates, the NDC cleaning and the input limits (templates.json itself stays frozen)
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB_ROOT = ROOT / "web"
