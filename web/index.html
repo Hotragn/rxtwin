@@ -81,6 +81,12 @@
     </svg>
   </figure>
   </div>
+  <nav class="start-here" aria-label="Start here">
+    <span class="start-label">Start here</span>
+    <a href="#scale">See the problem</a>
+    <a href="#check">Check a drug or plant</a>
+    <a href="#results">What I measured</a>
+  </nav>
   <div class="scale" id="scale" hidden>
     <dl class="scale-grid" id="scale-out"></dl>
     <p class="scale-note" id="scale-note"></p>
@@ -91,7 +97,7 @@
 <section class="screen" id="disruptions" aria-labelledby="disruptions-title">
   <header class="screen-head">
     <h2 id="disruptions-title">Two real plant disruptions, the same pattern</h2>
-    <p>Each card asks the graph two things about the day the plant went down: which labels named that plant, and what a buyer's backup check would have said. Both run live in this tab.</p>
+    <p>For the day each plant went down, each card asks the graph two things: which labels named that plant, and what a buyer's backup check would have said. Both answers run live in this tab.</p>
   </header>
   <div class="events">
     <article class="event card" id="event-north-cove" aria-labelledby="ev-nc-title">
@@ -152,13 +158,21 @@
     <li><h3>The plant it names</h3><p>That plant is matched to FDA's registration list by its DUNS number.</p></li>
     <li><h3>The firm that registered it</h3><p>Two products share a source when their labels name the same plant, or plants registered by the same firm.</p></li>
   </ol>
-  <p class="screen-more">One Relate 1.6.0 graph holds all three, and the same typed queries run in this tab, the command line, the API and an agent's tools. <a href="docs/">How it works, in full</a>.</p>
+  <div class="why">
+    <h3 id="why-relate">Why I chose Relate</h3>
+    <ul class="why-list" aria-labelledby="why-relate">
+      <li><strong>One file.</strong> The whole graph is one Relate 1.6.0 file, and the same queries run in Python, over MCP and in this tab.</li>
+      <li><strong>Dates on the edges.</strong> Each link from a product to a plant carries the dates its label was in force, so every answer is as of a day.</li>
+      <li><strong>Safe for agents.</strong> Relate classifies every Cypher statement before it runs, so an agent's own query can only read.</li>
+    </ul>
+  </div>
+  <p class="screen-more"><a href="docs/">How it works, in full</a>.</p>
 </section>
 
 <section class="screen" id="results" aria-labelledby="results-title">
   <header class="screen-head">
-    <h2 id="results-title">Results</h2>
-    <p>One model answered a frozen set of questions three ways. The questions, keys and decision rule were written down and hashed before any agent ran.</p>
+    <h2 id="results-title">What I measured</h2>
+    <p>I asked one model the same frozen questions three ways: with a code sandbox, with Relate's MCP server, and with my typed tools. I wrote down and hashed the questions, the answer keys and the decision rule before any agent ran.</p>
   </header>
   <div id="results-out"><p class="muted">Loading the results...</p></div>
 </section>

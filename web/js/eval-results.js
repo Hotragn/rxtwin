@@ -268,6 +268,15 @@ export async function mountEvalSummary(root) {
       Number.isFinite(a.wilson_lo) ? h('dd', { class: 'score-ci' }, `95% interval ${pct(a.wilson_lo)} to ${pct(a.wilson_hi)}`) : ''))));
   }
   out.push(wordsLine(comps));
+  // Why the measures matter: a confidently wrong answer is the one a buyer cannot afford.
+  const sandbox = arms.find((a) => a.id === 'C');
+  const graph = arms.filter((a) => a.id !== 'C');
+  if (sandbox && graph.length && [sandbox, ...graph].every((a) => Number.isFinite(a.confidently_wrong))) {
+    const g = graph.map((a) => a.confidently_wrong);
+    out.push(h('p', { class: 'res-why' }, 'A buyer\'s agent must never call a backup independent when it is not. ',
+      g.every((n) => n === g[0]) ? `Both graph agents gave ${g[0]} such answers; ` : `The graph agents gave ${g.join(' and ')} such answers; `,
+      `the code sandbox gave ${sandbox.confidently_wrong}.`));
+  }
   // Where the gap is: the pattern with the widest distance between the best and the worst agent.
   const pats = (r.patterns ?? []).filter((p) => arms.every((a) => Number.isFinite(p[a.id])));
   if (arms.length > 1 && pats.length) {
