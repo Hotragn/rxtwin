@@ -18,7 +18,7 @@ From docs/results.md, word for word in its numbers. One model (qwen-3.8-27b on C
 
 ## What changed for v2
 
-The v1 run showed three gaps in the typed tools. relate added four tools for those buyer jobs, in rxtwin/templates_v2.json, built from the jobs and not from the wording of the questions v1 missed:
+The v1 run showed three gaps in the typed tools. I added four tools for those buyer jobs, in rxtwin/templates_v2.json, built from the jobs and not from the wording of the questions v1 missed:
 - `check_list`: up to 50 products in one call, against a date, an event or a plant;
 - `store_summary`: named counts over the whole store as of a date;
 - `drug_labelers`: every labeler selling a drug, with product counts and DUNS numbers;
@@ -29,7 +29,7 @@ Arm E2 is the nine v1 tools plus these four, with the same 10-call budget. The c
 ## How v2 was kept honest
 
 - The 42 held-out questions were generated with a new seed and frozen (e58fedc) before the new tools existed. None is about a drug any v1 question used. Every key was computed twice, in Python and in Cypher, with 0 disagreements.
-- E2's tools, prompt and schemas were frozen (83044d6) on relate's final tool files before the first scored v2 run. relate never opened the question file.
+- E2's tools, prompt and schemas were frozen (83044d6) on the final tool files before the first scored v2 run. The tools were written without opening the question file.
 - eval/AMENDMENTS_v2.md records every change after the freeze: a first start on a tool file that had changed after the freeze, stopped after 5 runs and never scored (1, 1a); and the time stop moved from 17:30 to 19:20 ET because the machine paused for 53 minutes (2).
 - Before the time stop moved, I saw two v2 scores in the run log while checking where a stopped run had got to (D on v2-N03 and C on v2-N02, both correct). That is written in amendment 2. Nothing else was read before the run ended.
 
@@ -83,7 +83,7 @@ What that means, plainly:
 | Store-wide counts | 6 | 6 | 6 | 3 | tie |
 
 The 6 questions E2 got wrong:
-- **3 store-wide counts.** On v2-KS01 (products whose label in force on 2024-09-26 named no plant) E2 called `store_summary` and answered 2,953; the key is 5,025. On v2-KS03 (plants named by a label in force on 2024-09-26) it answered 374; the key is 373. On v2-KS05 (how many products Novo Nordisk has) one model call hung at the provider for 605 seconds before LiteLLM's retry, so the run passed the 300-second wall limit and is scored wrong, as in v1. I have not yet checked whether the two wrong counts come from the tool or from how the agent read it; research's recount looks at them.
+- **3 store-wide counts.** On v2-KS01 (products whose label in force on 2024-09-26 named no plant) E2 called `store_summary` and answered 2,953; the key is 5,025. On v2-KS03 (plants named by a label in force on 2024-09-26) it answered 374; the key is 373. On v2-KS05 (how many products Novo Nordisk has) one model call hung at the provider for 605 seconds before LiteLLM's retry, so the run passed the 300-second wall limit and is scored wrong, as in v1. On v2-KS01 the question and its key disagree: under docs/schema.md, a product whose label in force that day names no factory is the tool's 2,953, which is E2's answer; the key, 5,025, also counts the 2,072 products with no label on record that day. It stays scored wrong, as pre-registered. On v2-KS03 the tool was right and the agent was not: `store_summary`'s plants by country add up to 373, and E2 added them up to 374.
 - **3 labeler lookups** (v2-KL01, v2-KL04, v2-KL07). E2 found the right DUNS with `lookup_product` each time but put the product's NDC in the keys next to it, and the scorer wants the DUNS alone, as in v1. The code sandbox and Relate MCP also missed v2-KL04 and v2-KL07, and Relate MCP missed v2-KL01.
 
 Relate MCP's fourth miss was v2-N05, a nearest independent source question.
@@ -111,7 +111,7 @@ Method and machine: docs/metrics.md. Wall time is mostly the provider's response
 
 ## Retest on questions I had already seen (not a result)
 
-After the held-out set finished at 19:07 ET, E2 ran on the 28 v1 test questions in the patterns the new tools target, as amendment 2 allowed when the held-out set finished before 19:20. The CTO's 19:15 note said to skip it to save budget, but it had already finished at 19:13, for $0.46. It is shown here as pre-registered: next to v1's results on the same questions, with no interval, no test and no decision words. These questions were seen before the tools were built, so this shows only whether the tools do what they were built for.
+After the held-out set finished at 19:07 ET, E2 ran on the 28 v1 test questions in the patterns the new tools target, as amendment 2 allowed when the held-out set finished before 19:20. A 19:15 note said to skip it to save budget, but it had already finished at 19:13, for $0.46. It is shown here as pre-registered: next to v1's results on the same questions, with no interval, no test and no decision words. These questions were seen before the tools were built, so this shows only whether the tools do what they were built for.
 
 | Pattern | Questions | Typed tools v2 (retest) | Typed tools in v1 | Code sandbox in v1 |
 |---|---|---|---|---|

@@ -63,7 +63,7 @@ function scaleItems(row) {
     items.push({
       value: `${num(row.shortage_drugs_shared_plant)} of ${num(row.shortage_drugs)}`,
       label: 'drugs in shortage have two or more labelers sharing a plant',
-      def: `Drugs on FDA's shortage list (openFDA, ${fmtDay(row.shortage_snapshot)}). ${num(row.shortage_drugs_one_plant)} of them name exactly one plant.`,
+      def: `Drugs on FDA's shortage list (openFDA, ${fmtDay(row.shortage_snapshot)}). Another ${num(row.shortage_drugs_one_plant)} name exactly one plant.`,
     });
   }
   return items;

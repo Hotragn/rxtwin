@@ -3841,7 +3841,7 @@
         },
         {
           "file": "README.md",
-          "text": "For 8 more, every label that names a plant names the same one"
+          "text": "For 8 more, every label that names a plant names the same one; 6 of those 8 drugs have only one labeler."
         }
       ],
       "format": "int"
@@ -5572,6 +5572,25 @@
         {
           "file": "docs/metrics.md",
           "text": "hung at the provider for over 600 seconds"
+        }
+      ]
+    },
+    {
+      "id": "scale.one_plant_one_labeler",
+      "value": "6",
+      "what": "Of the 8 shortage drugs whose labels name one single plant, drugs sold by only one labeler in all (the other 2, penicillin G benzathine and sterile water for irrigation, have 3 labelers, but only one names a plant). Date 2026-12-10",
+      "kind": "command",
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import collections\nfrom research.scale import rows\nd='2026-12-10'\nlab=collections.defaultdict(set)\nfor l,p in rows('labels.csv'): lab[p].add(l)\ndrug={p:x for p,x in rows('is.csv')}\nshort={r[0] for r in rows('drug.csv') if r[3]=='true'}\npl=collections.defaultdict(set)\nfor p,s,f,t,*_ in rows('made_at.csv'):\n    if f<=d<t: pl[p].add(s)\nn=0\nfor dr in short:\n    ps=[p for p in drug if drug[p]==dr]\n    if len(set().union(*(pl[p] for p in ps)))==1 and len(set().union(*(lab[p] for p in ps)))==1: n+=1\nprint(n)"
+        ]
+      },
+      "appears": [
+        {
+          "file": "README.md",
+          "text": "For 8 more, every label that names a plant names the same one; 6 of those 8 drugs have only one labeler."
         }
       ]
     }
