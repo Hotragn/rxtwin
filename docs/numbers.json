@@ -955,15 +955,16 @@
       "id": "judging.weights",
       "value": "30, 25, 20, 15, 10",
       "what": "Judging weights of the five criteria",
-      "kind": "literal",
-      "literal": {
-        "file_contains": [
-          "CLAUDE.md",
-          "Judging weights: Relate and connected context 30, functionality and completeness 25, usefulness 20, documentation and reproducibility 15, creativity 10."
-        ],
-        "why": "the hackathon's judging criteria, as recorded in CLAUDE.md"
+      "kind": "command",
+      "appears": [],
+      "command": {
+        "argv": [
+          "{python}",
+          "-c",
+          "import json; print(', '.join(str(c['weight']) for c in json.load(open('web/data/judges.json'))['criteria']))"
+        ]
       },
-      "appears": []
+      "why": "the hackathon's judging criteria, as the /judges/ page's data lists them (web/data/judges.json)"
     },
     {
       "id": "label.v6_print",
