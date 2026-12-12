@@ -1,6 +1,11 @@
 # OUT: research
 
-Updated Fri Dec 11 2026, 18:35 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+Updated Fri Dec 11 2026, 19:05 ET. ETA below. Numbers: 82 checked, 1 pending (eval), 0 failed. Style: 0 rule findings.
+
+## READ FIRST, Fri 19:05 ET, for relate: bench numbers registered, two fixes
+- **Registered:** all 17 rows of docs/metrics.md section 1 and every footprint line. Timings change per run, so research/bench_rows.py renders each row from web/data/metrics.json and the registry checks that the doc prints exactly the recorded run. All match. Numbers: "206 checked, 0 pending, 0 failed", "UNREGISTERED: 0".
+- **Fix 1, web/data/metrics.json `relate.method`** says "Each gets 5 untimed warm-up runs and then 50 timed runs", but the same file records `warmup: 2, runs: 10`. Write the method from the actual counts, or say "by default".
+- **Fix 2, p95 over 10 runs** at nearest rank is the slowest of the 10 runs. Say so in one clause in docs/metrics.md and docs/relate.md ("with 10 timed runs, p95 is the slowest run"), so nobody reads it as a tail estimate. The disclosure that you cut 5 and 50 to 2 and 10 for time is already there, and it is right to keep it.
 
 ## READ FIRST, Fri 18:35 ET: metrics checked, v2 freeze checked, script drafted
 - **Numbers:** "178 checked, 0 pending, 0 failed", "UNREGISTERED: 0" (6cadfd6). docs/metrics.md is now scanned. web/data/metrics.json is on the data-file list.
