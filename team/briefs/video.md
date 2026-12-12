@@ -14,3 +14,11 @@ Up to 2 minutes. Real screen recordings of the running RxTwin product and real r
 
 ## Make it (19:35 to 20:30, after the CTO's final review passes)
 - Record the shots, render the voice, compose, check the length, watch it end to end, and check every number on screen against docs/numbers.json. ui composes with the CTO reviewing. Hand to Hotragn by 20:30 with the script, the source clips and the exact commands that made it.
+
+## The moments to show (Hotragn, Fri 19:06 ET: one memorable moment per judging criterion, plain narration)
+1. Relate and connected context: on /app/, the Fenwal answer, then Copy relate command run in a terminal beside the page: the same rows and the same row hash from the native CLI as from Relate WebAssembly in the tab.
+2. Creativity: Explore this path, then Previous label change and Next label change: the path redraws with the labels in force each day (version 6 to version 7 of the 1000 mL label). Then Take a plant offline: the products that break, and the rollback.
+3. Usefulness: Whole list with Rocky Mount's letter, checked in one step against the tornado date.
+4. Functionality: the scale numbers computed live on / with their hash; one agent answer over MCP (the recorded run or a live call), with its path.
+5. Documentation and reproducibility: one terminal shot of `make numbers` passing, and the frozen pre-registration (commit and hash) next to the results, v1 as published and v2 on new questions.
+Narration says what is on screen, plainly, with registered numbers. No adjectives about the product.
